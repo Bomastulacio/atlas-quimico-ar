@@ -102,6 +102,11 @@ const WORLD_SCALE = 0.042;
 const CENTER_PX = 285;
 const CENTER_PY = 378;
 
+const NATIONAL_TARGET: [number, number, number] = [0.0, 0, 1.9];
+const NATIONAL_DIST = 50.5;
+const NATIONAL_POLAR_DEG = 29;
+const NATIONAL_AZIM_DEG = -3;
+
 // Alturas contenidas: en reposo queda en color al ras; al hover sube apenas; al click recién emerge el bloque 3D
 const H_NEIGHBOR_DIM = 0.14;
 const H_STONE_BASE = 0.22;
@@ -512,7 +517,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         list.push({
           key: `prov-${pid}`,
           kind: 'prov',
-          priority: 65 + item.plantas.length * 2,
+          priority: pid === '94' ? 86 : 65 + item.plantas.length * 2,
           wx: built.centroid[0],
           wz: built.centroid[1],
           provId: pid,
@@ -764,24 +769,24 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     let stageW = Math.max(1, container.clientWidth);
     let stageH = Math.max(1, container.clientHeight);
 
-    const camera = new THREE.PerspectiveCamera(34, stageW / stageH, 0.25, 150);
-    const initPolar = THREE.MathUtils.degToRad(37);
-    const initAzim = THREE.MathUtils.degToRad(-4);
-    const initDist = 36.2;
+    const camera = new THREE.PerspectiveCamera(34, stageW / stageH, 0.25, 160);
+    const initPolar = THREE.MathUtils.degToRad(NATIONAL_POLAR_DEG);
+    const initAzim = THREE.MathUtils.degToRad(NATIONAL_AZIM_DEG);
+    const initDist = NATIONAL_DIST;
     camera.position.set(
-      0.25 + initDist * Math.sin(initPolar) * Math.sin(initAzim),
-      initDist * Math.cos(initPolar),
-      -0.25 + initDist * Math.sin(initPolar) * Math.cos(initAzim)
+      NATIONAL_TARGET[0] + initDist * Math.sin(initPolar) * Math.sin(initAzim),
+      NATIONAL_TARGET[1] + initDist * Math.cos(initPolar),
+      NATIONAL_TARGET[2] + initDist * Math.sin(initPolar) * Math.cos(initAzim)
     );
     renderer.setSize(stageW, stageH, false);
 
     const controls = new OrbitControls(camera, canvas);
-    controls.target.set(0.25, 0, -0.25);
+    controls.target.set(NATIONAL_TARGET[0], NATIONAL_TARGET[1], NATIONAL_TARGET[2]);
     controls.enableDamping = true;
     controls.dampingFactor = 0.12;
     controls.screenSpacePanning = false;
     controls.minDistance = 2.0;
-    controls.maxDistance = 42;
+    controls.maxDistance = 60;
     controls.minPolarAngle = THREE.MathUtils.degToRad(14);
     controls.maxPolarAngle = THREE.MathUtils.degToRad(60);
     controls.rotateSpeed = 0.65;
@@ -799,7 +804,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     keyLight.position.set(-14, 28, 18);
     scene.add(keyLight);
 
-    const seaGrid = new THREE.GridHelper(54, 27, 0xc7cfd9, 0xd1d8e2);
+    const seaGrid = new THREE.GridHelper(86, 43, 0xc7cfd9, 0xd1d8e2);
     seaGrid.position.y = -0.02;
     (seaGrid.material as THREE.Material).transparent = true;
     (seaGrid.material as THREE.Material).opacity = 0.38;
@@ -1772,7 +1777,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
     }
 
-    eng.flyTo([0.25, 0, -0.25], 36.2, 37, -4);
+    eng.flyTo(NATIONAL_TARGET, NATIONAL_DIST, NATIONAL_POLAR_DEG, NATIONAL_AZIM_DEG);
   }, [selectedId, selectedDeptId, departamentosGeo, projectCoord, projectWorld]);
 
   const toggleFullscreen = useCallback(() => {

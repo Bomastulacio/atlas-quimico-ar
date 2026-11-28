@@ -1,6 +1,6 @@
-import { memo, useMemo } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, Search, X } from 'lucide-react';
 import type { CoberturaDatos, Departamento, Producto } from '@/schemas';
 import type { GeoManifest, MapaDepartamentoResumen, MapaProvinciaResumen } from '@/data';
 import { CompanyLogo } from './CompanyLogo';
@@ -68,6 +68,76 @@ const TIPO_ZONA_META: Record<
   mixto: { label: 'Zona mixta', color: '#111214' },
 };
 
+const REGION_ORDER = ['Todas', 'Pampeana', 'Centro', 'NOA', 'NEA', 'Cuyo', 'Patagonia'] as const;
+
+function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
+
+function shortProvinceDisplayName(nombre: string, provinciaId: string): string {
+  if (provinciaId === '94') return 'Tierra del Fuego';
+  if (provinciaId === '02') return 'CABA';
+  return nombre;
+}
+
+function shortChainLabel(prod: Producto): string {
+  switch (prod.producto_id) {
+    case 'petroquimica':
+      return 'Petroquímica';
+    case 'glp-gas-natural':
+      return 'GLP y Gas';
+    case 'galvanizado-caliente':
+      return 'Galvanizado';
+    case 'farmoquimica-ifa':
+      return 'Farma (IFA)';
+    case 'bioetanol-maiz':
+      return 'Bioetanol maíz';
+    case 'bioetanol-cana':
+      return 'Bioetanol caña';
+    case 'citricos-limoneno':
+      return 'Limoneno';
+    case 'resina-colofonia':
+      return 'Colofonia';
+    case 'tanino-quebracho':
+      return 'Tanino';
+    case 'aceite-oliva':
+      return 'Oliva V.E.';
+    case 'celulosa-kraft':
+      return 'Celulosa Kraft';
+    case 'soda-solvay':
+      return 'Soda Solvay';
+    case 'cal-industrial':
+      return 'Cal industrial';
+    case 'sal-industrial':
+      return 'Sal industrial';
+    case 'cemento-clinker':
+      return 'Cemento / Clinker';
+    case 'oro-plata':
+      return 'Oro y plata';
+    case 'urea':
+      return 'Urea';
+    case 'litio':
+      return 'Litio';
+    case 'aluminio':
+      return 'Aluminio';
+    case 'algodon':
+      return 'Algodón';
+    case 'soja':
+      return 'Soja';
+    case 'biodiesel':
+      return 'Biodiésel';
+    case 'polipropileno':
+      return 'Polipropileno';
+    case 'metanol':
+      return 'Metanol';
+    default:
+      return prod.nombre.split('(')[0]!.trim();
+  }
+}
+
 export const ProvinceSidePanel = memo(function ProvinceSidePanel({
   selected,
   selectedDepartamento,
@@ -82,21 +152,65 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
   geoManifest,
   categoryAccent,
 }: ProvinceSidePanelProps) {
-  const { activas, sinDatosCount, totalDeptosConfiables } = useMemo(() => {
+  const [query, setQuery] = useState('');
+  const [selectedRegion, setSelectedRegion] = useState<string>('Todas');
+
+  const { activas, sinDatosCount, totalDeptosConfiables, regionCounts } = useMemo(() => {
     const activeList = allProvincias.filter((p) => p.dominante !== null);
     let sinDatos = 0;
     let totalDeptos = 0;
+    const counts = new Map<string, number>();
     for (const p of allProvincias) {
       if (p.provincia.cobertura_datos === 'sin_datos') sinDatos++;
       totalDeptos += p.departamentosConfiables.length;
+      if (p.dominante !== null) {
+        counts.set(p.provincia.region, (counts.get(p.provincia.region) ?? 0) + 1);
+      }
     }
-    return { activas: activeList, sinDatosCount: sinDatos, totalDeptosConfiables: totalDeptos };
+    return {
+      activas: activeList,
+      sinDatosCount: sinDatos,
+      totalDeptosConfiables: totalDeptos,
+      regionCounts: counts,
+    };
   }, [allProvincias]);
+
+  const indexedActivas = useMemo(
+    () =>
+      activas.map((item) => {
+        const allProds = item.dominante ? [item.dominante, ...item.secundarios] : [];
+        return {
+          item,
+          allProds,
+          haystack: normalizeSearchText(
+            [
+              item.provincia.nombre,
+              shortProvinceDisplayName(item.provincia.nombre, item.provincia.provincia_id),
+              item.provincia.region,
+              item.provincia.iso_3166_2,
+              ...allProds.map((p) => `${p.nombre} ${shortChainLabel(p)} ${p.categoria}`),
+              ...item.departamentosConfiables.map((d) => `${d.nombre} ${d.departamento_id}`),
+              ...item.plantas.map((pl) => `${pl.nombre} ${pl.localidad} ${pl.empresaNombre ?? ''}`),
+            ].join(' ')
+          ),
+        };
+      }),
+    [activas]
+  );
+
+  const filteredActivas = useMemo(() => {
+    const q = normalizeSearchText(query.trim());
+    return indexedActivas.filter(({ item, haystack }) => {
+      if (selectedRegion !== 'Todas' && item.provincia.region !== selectedRegion) return false;
+      if (q && !haystack.includes(q)) return false;
+      return true;
+    });
+  }, [indexedActivas, query, selectedRegion]);
 
   return (
     <aside
       aria-label="Ficha de jurisdicción o departamento seleccionado"
-      className="flex h-full flex-col border-t border-rule bg-stone-surface lg:border-t-0"
+      className="flex h-full min-h-0 flex-col bg-stone-surface"
     >
       <AnimatePresence initial={false} mode="wait">
         {selectedDepartamento ? (
@@ -106,9 +220,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
             transition={{ duration: 0.2, ease: PANEL_EASE }}
-            className="flex h-full flex-col justify-between"
+            className="flex h-full min-h-0 flex-col max-h-[620px] lg:max-h-none"
           >
-            <div>
+            <div className="shrink-0">
               {/* Filete superior según tipo de zona productiva */}
               <div
                 className="h-1 w-full transition-colors duration-200"
@@ -167,8 +281,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   </button>
                 </div>
               </div>
+            </div>
 
-              <div className="divide-y divide-rule px-6">
+              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-6">
                 {/* Cobertura y nota departamental */}
                 {(() => {
                   const cov = COBERTURA_META[selectedDepartamento.departamento.cobertura_datos];
@@ -362,9 +477,8 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   los partidos vecinos de referencia cartográfica.
                 </div>
               </div>
-            </div>
 
-            <div className="border-t border-rule px-6 py-3.5 text-[13px] text-ink-muted tabular-nums">
+            <div className="shrink-0 border-t border-rule px-6 py-3 text-[12.5px] text-ink-muted tabular-nums">
               Límites departamentales: IGN / API Georef v2.0 (
               {geoManifest.departamentos_oficial?.fecha_descarga ?? geoManifest.fecha_descarga})
             </div>
@@ -376,9 +490,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
             transition={{ duration: 0.2, ease: PANEL_EASE }}
-            className="flex h-full flex-col justify-between"
+            className="flex h-full min-h-0 flex-col max-h-[620px] lg:max-h-none"
           >
-            <div>
+            <div className="shrink-0">
               {/* Filete superior de ruptura cromática según cadena dominante */}
               <div
                 className="h-1 w-full transition-colors duration-200"
@@ -423,8 +537,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   </button>
                 </div>
               </div>
+            </div>
 
-              <div className="divide-y divide-rule px-6">
+              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-6">
                 {/* Cobertura de datos con jerarquía tipográfica pura */}
                 {(() => {
                   const cov = COBERTURA_META[selected.provincia.cobertura_datos];
@@ -672,109 +787,196 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   </div>
                 )}
               </div>
-            </div>
 
-            <div className="border-t border-rule px-6 py-3.5 text-[13px] text-ink-muted tabular-nums">
+            <div className="shrink-0 border-t border-rule px-6 py-3 text-[12.5px] text-ink-muted tabular-nums">
               Límites oficiales IGN / API Georef v2.0 ({geoManifest.fecha_descarga})
             </div>
           </motion.div>
         ) : (
-          /* Estado inicial del panel: resumen nacional y acceso directo a provincias activas */
+          /* Estado inicial del panel: explorador compacto con buscador por provincia, región o cadena */
           <motion.div
             key="overview"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: PANEL_EASE }}
-            className="flex h-full flex-col justify-between"
+            className="flex h-full max-h-[640px] min-h-0 flex-col lg:max-h-none"
           >
-            <div>
-              <div className="border-b border-rule px-6 py-5">
-                <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
-                  Explorá el territorio
-                </h2>
-                <p className="mt-2 text-[14px] text-ink-muted">
-                  Hacé click en cualquier provincia o acercá el mapa para revelar los{' '}
-                  {totalDeptosConfiables} departamentos con datos verificados (polos industriales,
-                  mineros y agroindustriales).
-                </p>
-              </div>
-
-              {/* Barra limpia de cobertura nacional */}
-              <div className="border-b border-rule px-6 py-5">
-                <div className="flex items-baseline justify-between text-[13px]">
-                  <span className="font-medium text-ink">Cobertura territorial actual</span>
-                  <span className="tabular-nums text-ink-muted">
-                    {activas.length} de {allProvincias.length} jurisdicciones
-                  </span>
+            {/* Cabecera compacta + cobertura + buscador + filtros de región */}
+            <div className="shrink-0 space-y-3 border-b border-rule px-5 py-4">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h2 className="font-display text-[19px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+                    Explorá el territorio
+                  </h2>
+                  <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
+                    {activas.length} de {allProvincias.length} jurisdicciones · {totalDeptosConfiables}{' '}
+                    deptos verificados
+                    {sinDatosCount > 0 ? ` · ${sinDatosCount} sin datos` : ''}
+                  </p>
                 </div>
-                <div className="mt-2.5 h-1.5 w-full bg-stone-subtle">
-                  <div
-                    className="h-full bg-cobalt"
-                    style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
-                  />
-                </div>
-                <p className="mt-2.5 text-[13px] text-ink-muted tabular-nums">
-                  {totalDeptosConfiables} departamentos Georef con datos confiables · {sinDatosCount}{' '}
-                  jurisdicciones marcadas como sin datos.
-                </p>
                 <a
                   href="/cobertura"
-                  className="mt-2.5 inline-flex items-center gap-1 text-[13px] font-medium text-cobalt hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 border border-rule bg-stone-bg px-2 py-1 text-[11.5px] font-medium text-cobalt transition-colors duration-150 hover:border-ink"
                 >
-                  <span>Ver indicador completo de cobertura</span>
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <span>Cobertura</span>
+                  <ArrowRight className="h-3 w-3" />
                 </a>
               </div>
 
-              {/* Lista interactiva de provincias con cadenas cargadas */}
-              <div className="px-6 py-5">
-                <p className="text-[13px] font-medium text-ink-muted">
-                  Jurisdicciones con cadenas verificadas
-                </p>
-                <ul className="mt-3 divide-y divide-rule">
-                  {activas.map((item) => {
+              <div className="h-1 w-full bg-stone-subtle">
+                <div
+                  className="h-full bg-cobalt transition-all duration-300"
+                  style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
+                />
+              </div>
+
+              {/* Buscador instantáneo en vivo */}
+              <div className="relative">
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+                <input
+                  type="search"
+                  value={query}
+                  onChange={(e) => setQuery(e.target.value)}
+                  placeholder="Buscar provincia, cadena, planta o empresa..."
+                  aria-label="Buscar provincia, cadena, planta o empresa"
+                  className="w-full border border-rule bg-stone-bg py-1.5 pl-8 pr-8 text-[13px] text-ink placeholder:text-ink-muted focus:border-ink focus:bg-white focus:outline-none"
+                />
+                {query !== '' && (
+                  <button
+                    type="button"
+                    onClick={() => setQuery('')}
+                    aria-label="Limpiar búsqueda"
+                    className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer p-0.5 text-ink-muted hover:text-ink"
+                  >
+                    <X className="h-3.5 w-3.5" />
+                  </button>
+                )}
+              </div>
+
+              {/* Filtros compactos por región */}
+              <div
+                role="tablist"
+                aria-label="Filtrar jurisdicciones por región"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {REGION_ORDER.map((reg) => {
+                  const count = reg === 'Todas' ? activas.length : (regionCounts.get(reg) ?? 0);
+                  if (reg !== 'Todas' && count === 0) return null;
+                  const active = selectedRegion === reg;
+                  return (
+                    <button
+                      key={reg}
+                      type="button"
+                      role="tab"
+                      aria-selected={active}
+                      onClick={() => setSelectedRegion(reg)}
+                      className={`cursor-pointer border px-2 py-0.5 text-[11.5px] font-medium transition-colors duration-150 tabular-nums ${
+                        active
+                          ? 'border-ink bg-ink text-white'
+                          : 'border-rule bg-stone-bg text-ink-muted hover:border-ink hover:text-ink'
+                      }`}
+                    >
+                      {reg} ({count})
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Lista scrolleable compacta con cadenas visibles por provincia */}
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 py-3">
+              {filteredActivas.length > 0 ? (
+                <ul className="space-y-2">
+                  {filteredActivas.map(({ item, allProds }) => {
                     const dom = item.dominante!;
-                    const accent = categoryAccent(dom.categoria);
+                    const domAccent = categoryAccent(dom.categoria);
+                    const displayName = shortProvinceDisplayName(
+                      item.provincia.nombre,
+                      item.provincia.provincia_id
+                    );
+                    const shownProds = allProds.slice(0, 3);
+                    const extraCount = allProds.length - shownProds.length;
+
                     return (
                       <li key={item.provincia.provincia_id}>
                         <button
                           type="button"
                           onClick={() => onSelectProvincia(item.provincia.provincia_id)}
-                          className="group flex w-full cursor-pointer items-center justify-between gap-3 py-3 text-left transition-colors duration-150 hover:text-cobalt"
+                          title={item.provincia.nombre}
+                          className="group flex w-full cursor-pointer flex-col gap-2 border border-rule bg-stone-bg/65 p-2.5 text-left transition-colors duration-150 hover:border-ink hover:bg-stone-surface"
                         >
-                          <div className="flex items-center gap-3">
-                            <span
-                              className="flex h-8 w-8 shrink-0 items-center justify-center bg-stone-subtle text-ink transition-colors duration-150 group-hover:bg-[var(--hover-accent)] group-hover:text-white"
-                              style={{ ['--hover-accent' as string]: accent }}
-                            >
-                              <ProductIcon iconId={dom.icono_id} size={15} />
-                            </span>
-                            <div>
-                              <p className="text-[15px] font-medium text-ink group-hover:text-cobalt">
-                                {item.provincia.nombre}
-                              </p>
-                              <p className="text-[13px] text-ink-muted tabular-nums">
-                                {dom.nombre}
-                                {item.secundarios.length > 0
-                                  ? ` y ${item.secundarios.length} más`
-                                  : ''}
-                                {item.departamentosConfiables.length > 0
-                                  ? ` · ${item.departamentosConfiables.length} depto${item.departamentosConfiables.length > 1 ? 's' : ''}`
-                                  : ''}
-                              </p>
+                          <div className="flex w-full items-center justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <span
+                                className="flex h-7 w-7 shrink-0 items-center justify-center bg-stone-subtle text-ink transition-colors duration-150 group-hover:bg-[var(--hover-accent)] group-hover:text-white"
+                                style={{ ['--hover-accent' as string]: domAccent }}
+                              >
+                                <ProductIcon iconId={dom.icono_id} size={14} />
+                              </span>
+                              <div className="min-w-0">
+                                <p className="truncate text-[14px] font-medium leading-tight text-ink group-hover:text-cobalt">
+                                  {displayName}
+                                </p>
+                                <p className="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
+                                  {item.provincia.region} · {item.plantas.length}{' '}
+                                  {item.plantas.length === 1 ? 'planta' : 'plantas'} ·{' '}
+                                  {item.departamentosConfiables.length}{' '}
+                                  {item.departamentosConfiables.length === 1 ? 'depto' : 'deptos'}
+                                </p>
+                              </div>
                             </div>
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-cobalt" />
                           </div>
-                          <ArrowRight className="h-4 w-4 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-cobalt" />
+
+                          {/* Chips legibles de cadenas que produce la jurisdicción */}
+                          <div className="flex flex-wrap items-center gap-1 pl-9.5">
+                            {shownProds.map((p) => (
+                              <span
+                                key={p.producto_id}
+                                className="inline-flex items-center gap-1 border border-rule/80 bg-stone-surface px-1.5 py-0.5 text-[11px] font-medium text-ink"
+                              >
+                                <span
+                                  className="h-1.5 w-1.5 shrink-0 rounded-full"
+                                  style={{ backgroundColor: categoryAccent(p.categoria) }}
+                                />
+                                <span>{shortChainLabel(p)}</span>
+                              </span>
+                            ))}
+                            {extraCount > 0 && (
+                              <span className="border border-rule bg-stone-subtle px-1.5 py-0.5 text-[11px] font-medium text-ink-muted tabular-nums">
+                                +{extraCount}
+                              </span>
+                            )}
+                          </div>
                         </button>
                       </li>
                     );
                   })}
                 </ul>
-              </div>
+              ) : (
+                <div className="border border-rule bg-stone-bg p-5 text-center">
+                  <p className="text-[13.5px] font-medium text-ink">
+                    No encontramos jurisdicciones para “{query}”
+                  </p>
+                  <p className="mt-1 text-[12px] text-ink-muted">
+                    Probá con una provincia, cadena (litio, urea, soja), planta o empresa.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      setSelectedRegion('Todas');
+                    }}
+                    className="mt-3 cursor-pointer border border-ink bg-ink px-3 py-1.5 text-[12px] font-medium text-white hover:bg-cobalt"
+                  >
+                    Restablecer filtros
+                  </button>
+                </div>
+              )}
             </div>
 
-            <div className="border-t border-rule px-6 py-3.5 text-[13px] text-ink-muted">
+            <div className="shrink-0 border-t border-rule px-5 py-3 text-[12.5px] text-ink-muted">
               Mapa bicontinental según Ley 26.651 · {geoManifest.organismo}
             </div>
           </motion.div>

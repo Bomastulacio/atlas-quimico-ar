@@ -1185,7 +1185,7 @@ export function ArgentinaMapExplorer({
             onPointerUp={is3D ? undefined : endDrag}
             onPointerCancel={is3D ? undefined : endDrag}
             onDoubleClick={is3D ? undefined : handleStageDoubleClick}
-            className={`relative overflow-hidden bg-sea-basin select-none lg:col-span-7 lg:border-r lg:border-rule xl:col-span-8 ${
+            className={`relative flex flex-col overflow-hidden bg-sea-basin select-none lg:col-span-7 lg:border-r lg:border-rule xl:col-span-8 ${
               is3D ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
             }`}
             style={is3D ? undefined : { touchAction: view.zoom > 1.05 ? 'none' : 'pan-y' }}
@@ -2081,21 +2081,27 @@ export function ArgentinaMapExplorer({
             </div>
           </div>
 
-          <div ref={sidePanelAnchorRef} id="panel-territorial" className="scroll-mt-20 lg:col-span-5 xl:col-span-4">
-            <ProvinceSidePanel
-              selected={selectedData}
-              selectedDepartamento={selectedDeptData}
-              selectedPlantaId={selectedPlantaId}
-              allProvincias={provinciasData}
-              onSelectProvincia={handleSelectProvincia}
-              onSelectDepartamento={handleSelectDepartamento}
-              onSelectPlantaId={handleSelectPlantaFromPanel}
-              onZoomToSelected={handleZoomToSelected}
-              onZoomToDepartamento={handleZoomToDepartamento}
-              esEjemplo={esEjemplo}
-              geoManifest={geoManifest}
-              categoryAccent={getCategoryAccent}
-            />
+          <div
+            ref={sidePanelAnchorRef}
+            id="panel-territorial"
+            className="scroll-mt-20 border-t border-rule lg:relative lg:border-t-0 lg:col-span-5 xl:col-span-4"
+          >
+            <div className="lg:absolute lg:inset-0">
+              <ProvinceSidePanel
+                selected={selectedData}
+                selectedDepartamento={selectedDeptData}
+                selectedPlantaId={selectedPlantaId}
+                allProvincias={provinciasData}
+                onSelectProvincia={handleSelectProvincia}
+                onSelectDepartamento={handleSelectDepartamento}
+                onSelectPlantaId={handleSelectPlantaFromPanel}
+                onZoomToSelected={handleZoomToSelected}
+                onZoomToDepartamento={handleZoomToDepartamento}
+                esEjemplo={esEjemplo}
+                geoManifest={geoManifest}
+                categoryAccent={getCategoryAccent}
+              />
+            </div>
           </div>
         </div>
       </div>
