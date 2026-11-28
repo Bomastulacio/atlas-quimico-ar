@@ -14,6 +14,7 @@ import type { DolarSelector, Empresa, MercadoSnapshot, Planta, Producto } from '
 import type { EmpresaConPlantas } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { CompanyLogo } from './CompanyLogo';
 import { CompanyMarketCard } from './CompanyMarketCard';
 import { ProductIcon } from './ProductIcon';
 
@@ -413,20 +414,30 @@ export function EmpresasExplorer({
                     <div className="flex flex-col justify-between p-6 lg:col-span-5 lg:border-r lg:border-rule">
                       <div>
                         <div className="flex flex-wrap items-start justify-between gap-3">
-                          <div>
-                            <h2 className="font-display text-[19px] font-medium leading-[1.2] tracking-[-0.018em] text-ink">
-                              <a
-                                href={`/empresas/${empresa.empresa_id}`}
-                                className="transition-colors duration-150 hover:text-cobalt"
-                              >
-                                {empresa.razon_social}
-                              </a>
-                            </h2>
-                            <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
-                              {CAPITAL_LABEL[empresa.tipo_capital]}
-                              {empresa.cuit ? ` · CUIT ${empresa.cuit}` : ''} ·{' '}
-                              {empProvs.map((p) => p.nombre).join(', ') || 'Sin planta fabril asignada'}
-                            </p>
+                          <div className="flex items-start gap-3">
+                            <CompanyLogo
+                              empresaId={empresa.empresa_id}
+                              empresaNombre={empresa.razon_social}
+                              size="md"
+                              accentColor={primaryAccent}
+                              fallbackIconId={empProds[0]?.icono_id}
+                              className="mt-0.5"
+                            />
+                            <div>
+                              <h2 className="font-display text-[19px] font-medium leading-[1.2] tracking-[-0.018em] text-ink">
+                                <a
+                                  href={`/empresas/${empresa.empresa_id}`}
+                                  className="transition-colors duration-150 hover:text-cobalt"
+                                >
+                                  {empresa.razon_social}
+                                </a>
+                              </h2>
+                              <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
+                                {CAPITAL_LABEL[empresa.tipo_capital]}
+                                {empresa.cuit ? ` · CUIT ${empresa.cuit}` : ''} ·{' '}
+                                {empProvs.map((p) => p.nombre).join(', ') || 'Sin planta fabril asignada'}
+                              </p>
+                            </div>
                           </div>
 
                           <div className="flex flex-wrap items-center gap-2">

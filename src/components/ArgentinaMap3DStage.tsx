@@ -1,8 +1,17 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, memo, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { geoTransverseMercator } from 'd3-geo';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
-import { Compass, Expand, Minimize2, Minus, MousePointerClick, Plus, RotateCcw } from 'lucide-react';
+import {
+  Compass,
+  Expand,
+  Map as MapIcon,
+  Minimize2,
+  Minus,
+  MousePointerClick,
+  Plus,
+  RotateCcw,
+} from 'lucide-react';
 import type { Departamento, Planta, Producto } from '@/schemas';
 import type {
   DepartamentosFeatureCollection,
@@ -12,7 +21,9 @@ import type {
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { prefetchProvinceGeo, useProvinceDeptGeo } from '@/lib/useProvinceDeptGeo';
-import { ProductIcon } from './ProductIcon';
+import { CompanyLogo } from './CompanyLogo';
+
+const LazyDepartmentRealMapStage = lazy(() => import('./DepartmentRealMapStage'));
 
 type PlantaConEmpresa = Planta & { empresaNombre: string | null };
 
@@ -387,8 +398,13 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
   const [touchFreeOrbit, setTouchFreeOrbit] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+  const [realMapOverride, setRealMapOverride] = useState<'auto' | 'force-real' | 'force-3d'>('auto');
 
   const { shard: provinceShard, loading: loadingShard } = useProvinceDeptGeo(selectedId);
+
+  useEffect(() => {
+    setRealMapOverride('auto');
+  }, [selectedDeptId]);
 
   const dataById = useMemo(
     () => new Map(provinciasData.map((p) => [p.provincia.provincia_id, p])),
@@ -398,6 +414,14 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     () => new Map(departamentosData.map((d) => [d.departamento.departamento_id, d])),
     [departamentosData]
   );
+
+  const selectedDeptInfo = selectedDeptId ? (deptById.get(selectedDeptId) ?? null) : null;
+  const isMultiPlantDept = (selectedDeptInfo?.plantas.length ?? 0) >= 2;
+  const showRealMap =
+    selectedDeptId !== null &&
+    selectedDeptInfo !== null &&
+    (realMapOverride === 'force-real' ||
+      (realMapOverride === 'auto' && isMultiPlantDept));
   const prodById = useMemo(
     () => new Map(productos.map((p) => [p.producto_id, p])),
     [productos]
@@ -1216,8 +1240,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             rec.edgeMat.color.set('#969CA8');
             rec.edgeMat.opacity = 0.65;
           } else if (isSel) {
-            // Recién al hacer click sobre la localidad emerge el relieve 3D protagonista
-            rec.targetH = H_CLICK_SELECTED;
+            // En polos multi-planta mantenemos el relieve contenido (evita torres altas sobre los pines);
+            // en el resto de departamentos recién al click emerge el bloque 3D protagonista
+            rec.targetH = info.plantas.length >= 2 ? 0.34 : H_CLICK_SELECTED;
             rec.topMat.color.set(zonaHex);
             rec.sideMat.color.set(darkerSideHex(zonaHex));
             rec.edgeMat.color.set('#FFFFFF');
@@ -1386,7 +1411,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             idKey: hoverKey,
             title: hit.nombre,
             subtitle: info
-              ? `${info.plantas.length} ${info.plantas.length === 1 ? 'fábrica registrada' : 'fábricas registradas'} · Click para elevar relieve`
+              ? `${info.plantas.length} ${info.plantas.length === 1 ? 'fábrica registrada · Click para elevar relieve' : 'fábricas registradas · Click para abrir mapa real'}`
               : 'Partido de referencia territorial · Sin plantas relevadas',
             accent: info ? getZoneHex(info.departamento.tipo_zona) : '#6B7280',
           });
@@ -1666,7 +1691,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
   useEffect(() => {
     const el = stageRef.current;
-    if (!el) return;
+    if (!el || showRealMap) return;
     let hintTimer: number | undefined;
 
     const onWheel = (e: WheelEvent) => {
@@ -1690,7 +1715,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       window.clearTimeout(hintTimer);
       el.removeEventListener('wheel', onWheel);
     };
-  }, [wheelUnlocked, isFullscreen]);
+  }, [wheelUnlocked, isFullscreen, showRealMap]);
 
   useEffect(() => {
     const eng = engineRef.current;
@@ -1704,13 +1729,15 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     if (!eng) return;
 
     if (selectedDeptId) {
+      const deptInfo = deptById.get(selectedDeptId);
+      const deptPolar = deptInfo && deptInfo.plantas.length >= 2 ? 24 : 45;
       const rec = eng.deptRecords.get(selectedDeptId);
       if (rec) {
         const bw = Math.max(0.22, rec.bounds[1][0] - rec.bounds[0][0]);
         const bz = Math.max(0.22, rec.bounds[1][1] - rec.bounds[0][1]);
         const span = Math.max(bw, bz);
         const dist = THREE.MathUtils.clamp(span * 2.35, 2.2, 5.4);
-        eng.flyTo([rec.centroid[0], 0.45, rec.centroid[1]], dist, 45, -7);
+        eng.flyTo([rec.centroid[0], 0.45, rec.centroid[1]], dist, deptPolar, -7);
         return;
       }
       const feat = departamentosGeo.features.find((f) => f.properties.id === selectedDeptId);
@@ -1718,7 +1745,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const built = buildExtrudedPrismGeometry(`dept-${selectedDeptId}`, deptBuiltGeoCache, feat.geometry, projectCoord);
         if (built) {
           const span = Math.max(built.bounds[1][0] - built.bounds[0][0], built.bounds[1][1] - built.bounds[0][1]);
-          eng.flyTo([built.centroid[0], 0.45, built.centroid[1]], THREE.MathUtils.clamp(span * 2.35, 2.2, 5.4), 45, -7);
+          eng.flyTo([built.centroid[0], 0.45, built.centroid[1]], THREE.MathUtils.clamp(span * 2.35, 2.2, 5.4), deptPolar, -7);
           return;
         }
       }
@@ -1764,6 +1791,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       className={`relative flex w-full items-center justify-center overflow-hidden bg-sea-basin ${isFullscreen ? 'h-screen' : 'h-[520px] sm:h-[640px] lg:h-[720px]'
         }`}
     >
+      <div className={showRealMap ? 'pointer-events-none invisible absolute inset-0' : 'relative h-full w-full'}>
       <canvas
         ref={canvasRef}
         aria-label="Mapa 3D interactivo de provincias, localidades y plantas industriales de Argentina"
@@ -1846,14 +1874,19 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   : 'border-ink/20 bg-white/96 text-ink shadow-[0_3px_10px_rgba(17,18,20,0.12)] hover:border-ink hover:bg-ink hover:text-white'
                   }`}
               >
-                {/* Emblema industrial vectorial limpio (cero mallas 3D en GPU) */}
-                <span
-                  className="flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white shadow-2xs ring-1 ring-inset ring-white/25"
-                  style={{ backgroundColor: lbl.accent }}
-                >
-                  {lbl.iconoId ? <ProductIcon iconId={lbl.iconoId} size={14} strokeWidth={1.9} /> : null}
-                </span>
-                <span className="flex items-baseline gap-1.5 whitespace-nowrap leading-none">
+                {/* Emblema corporativo PNG original + punto indicador de rubro */}
+                <CompanyLogo
+                  empresaId={lbl.planta.empresa_id}
+                  empresaNombre={lbl.planta.empresaNombre}
+                  size="sm"
+                  accentColor={lbl.accent}
+                  fallbackIconId={lbl.iconoId}
+                />
+                <span className="flex items-center gap-1.5 whitespace-nowrap leading-none">
+                  <span
+                    className="h-2 w-2 shrink-0 rounded-full"
+                    style={{ backgroundColor: lbl.accent }}
+                  />
                   <span className="text-[11.5px] font-semibold tracking-[-0.01em]">{lbl.title}</span>
                   {lbl.specialty && (
                     <span
@@ -2030,6 +2063,16 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
               ← {dataById.get(selectedId)!.provincia.nombre}
             </button>
           )}
+          {selectedDeptInfo && selectedDeptInfo.plantas.length > 0 && (
+            <button
+              type="button"
+              onClick={() => setRealMapOverride('force-real')}
+              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:text-cobalt"
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              <span>Mapa real</span>
+            </button>
+          )}
           {loadingShard && (
             <span className="pointer-events-none border border-rule bg-stone-surface/95 px-2 py-1 text-[11px] font-medium text-ink-muted shadow-xs">
               Cargando partidos...
@@ -2077,6 +2120,33 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           >
             Reactivar escena 3D
           </button>
+        </div>
+      )}
+      </div>
+
+      {showRealMap && selectedDeptInfo && (
+        <div className="relative z-20 h-full w-full">
+          <Suspense
+            fallback={
+              <div className="flex h-full w-full items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted">
+                Cargando mapa real del partido...
+              </div>
+            }
+          >
+            <LazyDepartmentRealMapStage
+              departamento={selectedDeptInfo}
+              departamentosGeo={departamentosGeo}
+              provinceShard={provinceShard}
+              plantas={selectedDeptInfo.plantas}
+              productos={productos}
+              selectedPlantaId={selectedPlantaId}
+              activeProductId={activeProductId}
+              onSelectPlanta={onSelectPlanta}
+              onBackToProvincia={() => onSelectDepartamento(null)}
+              onBackToNacional={() => onSelectProvincia(null)}
+              onSwitchTo3DRelief={() => setRealMapOverride('force-3d')}
+            />
+          </Suspense>
         </div>
       )}
     </div>

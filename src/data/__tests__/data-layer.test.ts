@@ -1,4 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { COMPANY_LOGOS, getCompanyLogo } from '@/lib/companyLogos';
 import {
   getCadenaValorTransversalData,
   getCoberturaDetallada,
@@ -453,5 +456,21 @@ describe('Capa única de acceso a datos (src/data)', () => {
         (v) => v.vinculo_id === 'b2b-ferrosur-lomanegra-ferrocarril' && v.volumen.valor === 3100
       )
     ).toBe(true);
+  });
+
+  it('valida los 44 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
+    const empresas = getEmpresasConPlantas().map((e) => e.empresa);
+    expect(empresas).toHaveLength(44);
+    for (const emp of empresas) {
+      const logo = getCompanyLogo(emp.empresa_id);
+      expect(logo, `Falta logo PNG para ${emp.empresa_id}`).not.toBeNull();
+      const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
+      expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
+    }
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(44);
+
+    const depts = getMapaDepartamentosData();
+    const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
+    expect(multiPlant).toEqual(['06056', '06245', '50063', '82084', '82119']);
   });
 });

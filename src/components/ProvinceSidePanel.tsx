@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, X } from 'lucide-react';
 import type { CoberturaDatos, Departamento, Producto } from '@/schemas';
 import type { GeoManifest, MapaDepartamentoResumen, MapaProvinciaResumen } from '@/data';
+import { CompanyLogo } from './CompanyLogo';
 import { ProductIcon } from './ProductIcon';
 
 interface ProvinceSidePanelProps {
@@ -290,7 +291,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                         </span>
                       </span>
                       {selectedDepartamento.plantas.length > 1 && (
-                        <span className="text-[12px] text-cobalt">Separadas en 3D</span>
+                        <span className="text-[12px] text-cobalt">Ubicadas en mapa real</span>
                       )}
                     </div>
                     <ul className="mt-3 space-y-2.5">
@@ -309,22 +310,21 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   pl.departamento_id
                                 )
                               }
-                              className={`cursor-pointer border p-3 transition-colors duration-150 ${
-                                isPlSelected
-                                  ? 'border-cobalt bg-stone-bg ring-1 ring-cobalt'
-                                  : 'border-rule bg-stone-bg/60 hover:border-ink'
-                              }`}
+                              className={`cursor-pointer border p-3 transition-colors duration-150 ${isPlSelected
+                                ? 'border-cobalt bg-stone-bg ring-1 ring-cobalt'
+                                : 'border-rule bg-stone-bg/60 hover:border-ink'
+                                }`}
                             >
                               <div className="flex items-start justify-between gap-2.5">
                                 <div className="flex items-start gap-2.5">
-                                  {prodPl && (
-                                    <span
-                                      className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-white"
-                                      style={{ backgroundColor: plAccent }}
-                                    >
-                                      <ProductIcon iconId={prodPl.icono_id} size={13} />
-                                    </span>
-                                  )}
+                                  <CompanyLogo
+                                    empresaId={pl.empresa_id}
+                                    empresaNombre={pl.empresaNombre}
+                                    size="sm"
+                                    accentColor={plAccent}
+                                    fallbackIconId={prodPl?.icono_id}
+                                    className="mt-0.5"
+                                  />
                                   <div>
                                     <p className="text-[14px] font-medium text-ink">{pl.nombre}</p>
                                     <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
@@ -627,21 +627,20 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                               onClick={() =>
                                 onSelectPlantaId?.(pl.planta_id, pl.departamento_id)
                               }
-                              className={`cursor-pointer border p-3 transition-colors duration-150 ${
-                                isPlSelected
-                                  ? 'border-cobalt bg-stone-bg ring-1 ring-cobalt'
-                                  : 'border-rule bg-stone-bg/60 hover:border-ink'
-                              }`}
+                              className={`cursor-pointer border p-3 transition-colors duration-150 ${isPlSelected
+                                ? 'border-cobalt bg-stone-bg ring-1 ring-cobalt'
+                                : 'border-rule bg-stone-bg/60 hover:border-ink'
+                                }`}
                             >
                               <div className="flex items-start gap-2.5">
-                                {prodPl && (
-                                  <span
-                                    className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center text-white"
-                                    style={{ backgroundColor: plAccent }}
-                                  >
-                                    <ProductIcon iconId={prodPl.icono_id} size={13} />
-                                  </span>
-                                )}
+                                <CompanyLogo
+                                  empresaId={pl.empresa_id}
+                                  empresaNombre={pl.empresaNombre}
+                                  size="sm"
+                                  accentColor={plAccent}
+                                  fallbackIconId={prodPl?.icono_id}
+                                  className="mt-0.5"
+                                />
                                 <div className="min-w-0 flex-1">
                                   <p className="text-[14px] font-medium text-ink">{pl.nombre}</p>
                                   <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">

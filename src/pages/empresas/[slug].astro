@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import { SiteHeader } from "@/components/SiteHeader";
+import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProductIcon } from "@/components/ProductIcon";
 import { CompanyLiveMarketWidget } from "@/components/CompanyLiveMarketWidget";
 import {
@@ -65,13 +66,13 @@ const ROL_SOCIETARIO_LABEL: Record<Empresa["rol_societario"], string> = {
   agrupamiento: "Agrupamiento sectorial",
 };
 
-const TIPO_VINCULO_LABEL: Record<VinculoB2B['tipo_vinculo'], string> = {
-  suministro_insumo: 'Suministro de insumo',
-  energia_electrica: 'Energía eléctrica',
-  logistica_ducto: 'Transporte por ducto',
-  logistica_puerto: 'Logística portuaria / ferroviaria',
-  ingenieria_montaje: 'Ingeniería y montaje',
-  comercializacion_producto: 'Comercialización',
+const TIPO_VINCULO_LABEL: Record<VinculoB2B["tipo_vinculo"], string> = {
+  suministro_insumo: "Suministro de insumo",
+  energia_electrica: "Energía eléctrica",
+  logistica_ducto: "Transporte por ducto",
+  logistica_puerto: "Logística portuaria / ferroviaria",
+  ingenieria_montaje: "Ingeniería y montaje",
+  comercializacion_producto: "Comercialización",
 };
 
 const RELACION_SOC_LABEL: Record<VinculoB2B["relacion_societaria"], string> = {
@@ -183,9 +184,18 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
               )}
             </div>
 
-            <h1 class="mt-3 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
-              {empresa.razon_social}
-            </h1>
+            <div class="mt-4 flex items-center gap-3.5">
+              <CompanyLogo
+                empresaId={empresa.empresa_id}
+                empresaNombre={empresa.razon_social}
+                size="lg"
+                accentColor={primaryAccent}
+                fallbackIconId={productos[0]?.icono_id}
+              />
+              <h1 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-medium leading-[1.08] tracking-[-0.03em] text-ink">
+                {empresa.razon_social}
+              </h1>
+            </div>
 
             <p class="mt-3 text-[15px] leading-relaxed text-ink-muted">
               {empresa.hechos_verificables}
@@ -485,12 +495,19 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
               {sociedadesVinculadas.map((filial) => (
                 <tr>
                   <td class="px-4 py-3">
-                    <a
-                      href={`/empresas/${filial.empresa_id}`}
-                      class="font-medium text-ink transition-colors duration-150 hover:text-cobalt"
-                    >
-                      {filial.razon_social}
-                    </a>
+                    <div class="flex items-center gap-2.5">
+                      <CompanyLogo
+                        empresaId={filial.empresa_id}
+                        empresaNombre={filial.razon_social}
+                        size="xs"
+                      />
+                      <a
+                        href={`/empresas/${filial.empresa_id}`}
+                        class="font-medium text-ink transition-colors duration-150 hover:text-cobalt"
+                      >
+                        {filial.razon_social}
+                      </a>
+                    </div>
                     <p class="mt-0.5 text-[12px] text-ink-muted">
                       {filial.hechos_verificables}
                     </p>
@@ -559,12 +576,19 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                   {vinculosComoCliente.map((v) => (
                     <tr>
                       <td class="px-4 py-3">
-                        <a
-                          href={`/empresas/${v.proveedor.empresa_id}`}
-                          class="font-medium text-cobalt hover:underline"
-                        >
-                          {v.proveedor.razon_social}
-                        </a>
+                        <div class="flex items-center gap-2.5">
+                          <CompanyLogo
+                            empresaId={v.proveedor.empresa_id}
+                            empresaNombre={v.proveedor.razon_social}
+                            size="xs"
+                          />
+                          <a
+                            href={`/empresas/${v.proveedor.empresa_id}`}
+                            class="font-medium text-cobalt hover:underline"
+                          >
+                            {v.proveedor.razon_social}
+                          </a>
+                        </div>
                         <p class="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
                           {v.proveedor.cuit
                             ? `CUIT ${v.proveedor.cuit}`
@@ -619,12 +643,19 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                   {vinculosComoProveedor.map((v) => (
                     <tr>
                       <td class="px-4 py-3">
-                        <a
-                          href={`/empresas/${v.cliente.empresa_id}`}
-                          class="font-medium text-cobalt hover:underline"
-                        >
-                          {v.cliente.razon_social}
-                        </a>
+                        <div class="flex items-center gap-2.5">
+                          <CompanyLogo
+                            empresaId={v.cliente.empresa_id}
+                            empresaNombre={v.cliente.razon_social}
+                            size="xs"
+                          />
+                          <a
+                            href={`/empresas/${v.cliente.empresa_id}`}
+                            class="font-medium text-cobalt hover:underline"
+                          >
+                            {v.cliente.razon_social}
+                          </a>
+                        </div>
                         <p class="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
                           {v.cliente.cuit
                             ? `CUIT ${v.cliente.cuit}`
