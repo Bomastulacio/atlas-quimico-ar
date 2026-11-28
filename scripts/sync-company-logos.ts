@@ -1,0 +1,684 @@
+import { createHash } from 'node:crypto';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import sharp from 'sharp';
+import empresasData from '../data/validated/empresas.json';
+
+interface LogoSourceSpec {
+  /** Títulos de archivo en Wikimedia Commons (prioridad alta por fidelidad vectorial oficial) */
+  wikimediaFiles?: string[];
+  /** URLs directas curadas de imagen/SVG oficial */
+  directUrls?: string[];
+  /** Páginas web oficiales a inspeccionar buscando <img logo>, inline <svg>, apple-touch-icon */
+  webPages?: string[];
+  /** Dominio para fallback controlado a favicon/marca de alta resolución (>= 64px) */
+  domain?: string;
+  /** Reutilizar el PNG de la sociedad matriz cuando la filial/VPU opera sin marca gráfica propia */
+  aliasTo?: string;
+}
+
+const OUT_DIR = path.resolve('public/logos/empresas');
+const MANIFEST_PATH = path.join(OUT_DIR, 'manifest.json');
+const TS_OUT_PATH = path.resolve('src/lib/companyLogos.ts');
+
+const UA = 'AtlasQuimicoArgentino/1.0 (https://atlas-quimico-ar.vercel.app)';
+
+const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
+  'ypf-sa': {
+    wikimediaFiles: ['File:Logo de YPF.svg', 'File:YPF S.A. logo.svg'],
+    webPages: ['https://www.ypf.com/'],
+    domain: 'ypf.com',
+  },
+  'dow-pbbpolisur': {
+    wikimediaFiles: ['File:Dow Chemical Company logo.svg', 'File:Dow_Chemical_Company_logo.svg'],
+    webPages: ['https://ar.dow.com/es-ar.html', 'https://www.dow.com/en-us.html'],
+    domain: 'dow.com',
+  },
+  'unipar-indupa': {
+    wikimediaFiles: ['File:Unipar Carbocloro logo.svg'],
+    webPages: ['https://unipar.com/es/acerca-de-unipar', 'https://unipar.com/es/'],
+    domain: 'unipar.com',
+  },
+  'rio-tinto-litio-ar': {
+    wikimediaFiles: ['File:Rio Tinto (corporation) logo.svg', 'File:Rio Tinto logo.svg'],
+    webPages: ['https://www.riotinto.com/'],
+    domain: 'riotinto.com',
+  },
+  'aluar-saic': {
+    wikimediaFiles: ['File:Aluar logo.svg', 'File:Logo Aluar.png'],
+    webPages: ['https://www.aluar.com.ar/'],
+    domain: 'aluar.com.ar',
+  },
+  'newmont-cerro-negro': {
+    wikimediaFiles: ['File:Newmont Corporation - Logo.svg', 'File:Newmont-Mining-Logo.svg'],
+    webPages: ['https://www.newmont.com/'],
+    domain: 'newmont.com',
+  },
+  'arauco-argentina-sa': {
+    wikimediaFiles: ['File:Arauco logo.svg', 'File:Celulosa Arauco y Constitución logo.svg'],
+    webPages: ['https://www.arauco.com/'],
+    domain: 'arauco.com',
+  },
+  'totalenergies-austral': {
+    wikimediaFiles: ['File:TotalEnergies logo.svg'],
+    webPages: ['https://totalenergies.com.ar/', 'https://totalenergies.com/'],
+    domain: 'totalenergies.com.ar',
+  },
+  'pampa-energia-sa': {
+    wikimediaFiles: ['File:Pampa Energía logo.svg', 'File:Pampa Energia logo.svg'],
+    webPages: ['https://www.pampa.com/'],
+    domain: 'pampa.com',
+  },
+  'tgs-sa': {
+    wikimediaFiles: ['File:TGS (Argentina) logo.svg', 'File:Transportadora de Gas del Sur logo.svg'],
+    webPages: ['https://www.tgs.com.ar/'],
+    domain: 'tgs.com.ar',
+  },
+  'transener-sa': {
+    wikimediaFiles: ['File:Transener logo.svg'],
+    webPages: ['https://www.transener.com.ar/', 'https://transener.com.ar/'],
+    domain: 'transener.com.ar',
+  },
+  'loma-negra-ciasa': {
+    wikimediaFiles: ['File:Loma Negra logo.svg', 'File:Loma Negra.svg'],
+    webPages: ['https://www.lomanegra.com/'],
+    domain: 'lomanegra.com',
+  },
+  'ferrosur-roca-sa': {
+    wikimediaFiles: ['File:Logo de Ferrosur Roca.svg', 'File:Ferrosur Roca logo.svg'],
+    webPages: ['https://www.ferrosur.com.ar/', 'https://ferrosur.com.ar/'],
+    domain: 'ferrosur.com.ar',
+  },
+  'ldc-argentina-sa': {
+    wikimediaFiles: ['File:Louis dreyfus logo.svg', 'File:Louis Dreyfus Company logo.svg'],
+    webPages: ['https://www.ldc.com/ar/es/', 'https://www.ldc.com/'],
+    domain: 'ldc.com',
+  },
+  'profertil-sa': {
+    wikimediaFiles: ['File:Profertil logo.svg', 'File:Profertil.png'],
+    webPages: ['https://www.profertil.com.ar/'],
+    domain: 'profertil.com.ar',
+  },
+  'petrocuyo-saic': {
+    webPages: ['https://www.petrocuyo.com/'],
+    domain: 'petrocuyo.com',
+  },
+  'molinos-agro-sa': {
+    webPages: ['https://molinosagro.com.ar/'],
+    domain: 'molinosagro.com.ar',
+  },
+  'renova-sa': {
+    directUrls: [
+      'https://renova.com.ar/config/img/favicon/android-icon-192x192.png',
+      'https://renova.com.ar/config/img/favicon/apple-icon-180x180.png',
+    ],
+    domain: 'renova.com.ar',
+  },
+  'buyatti-saica': {
+    webPages: ['https://buyatti.com.ar/'],
+    domain: 'buyatti.com.ar',
+  },
+  'caleras-san-juan-sa': {
+    webPages: ['https://calerassanjuan.com/'],
+    domain: 'calerassanjuan.com',
+  },
+  'polo-citricola-concordia': {
+    webPages: ['https://www.fecier.org.ar/'],
+    domain: 'fecier.org.ar',
+  },
+  'grupo-san-francisco-sa': {
+    webPages: ['https://gruposanfrancisco.com.ar/'],
+    domain: 'gruposanfrancisco.com.ar',
+  },
+  'bio4-argentina': {
+    webPages: ['https://bio4.com.ar/'],
+    domain: 'bio4.com.ar',
+  },
+  'aca-bio': {
+    directUrls: ['https://www.acacoop.com.ar/images/logo.png'],
+    webPages: ['https://www.acabio.com.ar/', 'https://www.acacoop.com.ar/'],
+    domain: 'acacoop.com.ar',
+  },
+  'bioenergetica-la-florida': {
+    directUrls: [
+      'https://balcanes.com.ar/icon.png',
+      'https://balcanes.com.ar/logoblancoamarillo.png',
+      'https://idep.gov.ar/webidep/wp-content/uploads/2021/07/logo-balcanes.jpg',
+    ],
+    webPages: ['https://balcanes.com.ar/'],
+    domain: 'balcanes.com.ar',
+  },
+  'alpat-saic': {
+    wikimediaFiles: ['File:Grupo Indalo (logo).png'],
+    webPages: ['https://alcalisdelapatagonia.com.ar/', 'https://grupoindalo.com.ar/'],
+    domain: 'alpat.com.ar',
+  },
+  'cerro-vanguardia-sa': {
+    webPages: ['https://www.cerrovanguardia.com.ar/'],
+    domain: 'cerrovanguardia.com.ar',
+  },
+  'dos-anclas-ciba': {
+    directUrls: ['https://www.dosanclas.com.ar/wp-content/uploads/2025/11/Capa_1-2-5.svg'],
+    webPages: ['https://www.dosanclas.com.ar/'],
+    domain: 'dosanclas.com.ar',
+  },
+  'cementos-avellaneda-sa': {
+    webPages: ['https://www.cementosavellaneda.com.ar/'],
+    domain: 'cementosavellaneda.com.ar',
+  },
+  'unitan-saica': {
+    directUrls: [
+      'https://unitan.net/wp-content/uploads/2025/06/Mesa-de-trabajo-1@2x.png',
+      'https://unitan.net/wp-content/uploads/2025/06/Mesa-de-trabajo-2.png',
+    ],
+    webPages: ['https://www.unitan.net/'],
+    domain: 'unitan.net',
+  },
+  'valle-de-la-puerta-sa': {
+    webPages: ['https://valledelapuerta.com.ar/'],
+    domain: 'valledelapuerta.com.ar',
+  },
+  'agro-aceitunera-sa': {
+    webPages: ['https://agroaceitunera.com.ar/', 'https://nucete.com/'],
+    domain: 'agroaceitunera.com.ar',
+  },
+  'maprimed-sa': {
+    webPages: ['https://www.maprimed.com/', 'https://www.insudpharma.com/'],
+    domain: 'maprimed.com',
+  },
+  'druetta-hnos-sa': {
+    webPages: ['https://www.druetta.com.ar/'],
+    domain: 'druetta.com.ar',
+  },
+  'minera-del-altiplano-sa': {
+    aliasTo: 'rio-tinto-litio-ar',
+  },
+  'sales-de-jujuy-sa': {
+    webPages: ['https://salesdejujuy.com/', 'https://www.salesdejujuy.com/'],
+    domain: 'salesdejujuy.com',
+  },
+  'rincon-mining-rigi': {
+    aliasTo: 'rio-tinto-litio-ar',
+  },
+  'hidroelectrica-futaleufu-sa': {
+    directUrls: [
+      'https://www.chfutaleufu.com.ar/images/headerHome1.jpg',
+      'https://www.chfutaleufu.com.ar/images/botHome.jpg',
+    ],
+    webPages: ['https://www.chfutaleufu.com.ar/'],
+    domain: 'chfutaleufu.com.ar',
+  },
+  'infa-sau': {
+    webPages: ['https://www.infa.com.ar/', 'https://infa.com.ar/'],
+    domain: 'infa.com.ar',
+  },
+  'compania-mega-sa': {
+    directUrls: [
+      'https://www.ciamega.com.ar/static/img/logo-azul.png',
+      'https://www.ciamega.com.ar/static/img/logo-blanco.png',
+    ],
+    webPages: ['https://www.ciamega.com.ar/'],
+    domain: 'ciamega.com.ar',
+  },
+  'ypf-energia-electrica-sa': {
+    wikimediaFiles: ['File:YPF Luz logo.svg'],
+    webPages: ['https://www.ypfluz.com/'],
+    domain: 'ypfluz.com',
+  },
+  'opessa-ypf': {
+    aliasTo: 'ypf-sa',
+  },
+  'oldelval-sa': {
+    directUrls: [
+      'https://www.oldelval.com/wp-content/uploads/2020/02/isologo.png',
+      'https://www.oldelval.com/wp-content/uploads/2020/02/favicon-oldelval.png',
+    ],
+    webPages: ['https://www.oldelval.com/'],
+    domain: 'oldelval.com',
+  },
+  'termap-sa': {
+    webPages: ['https://www.termap.com.ar/', 'https://termap.com.ar/'],
+    domain: 'termap.com.ar',
+  },
+};
+
+async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {
+  return fetch(url, {
+    headers: {
+      'User-Agent': UA,
+      Accept: 'image/*,application/json,text/html;q=0.9,*/*;q=0.8',
+    },
+    redirect: 'follow',
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+}
+
+async function resolveWikimediaFileUrl(title: string): Promise<string | null> {
+  try {
+    const api = new URL('https://commons.wikimedia.org/w/api.php');
+    api.searchParams.set('action', 'query');
+    api.searchParams.set('titles', title);
+    api.searchParams.set('prop', 'imageinfo');
+    api.searchParams.set('iiprop', 'url|mime');
+    api.searchParams.set('format', 'json');
+    const res = await fetchWithTimeout(api.toString(), 9000);
+    if (!res.ok) return null;
+    const json = (await res.json()) as {
+      query?: { pages?: Record<string, { imageinfo?: Array<{ url?: string; mime?: string }> }> };
+    };
+    const pages = json.query?.pages;
+    if (!pages) return null;
+    for (const p of Object.values(pages)) {
+      const u = p.imageinfo?.[0]?.url;
+      if (u) return u;
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function extractCandidatesFromHtml(html: string, baseUrl: string): Array<{ kind: 'url' | 'svg'; value: string; score: number }> {
+  const candidates: Array<{ kind: 'url' | 'svg'; value: string; score: number }> = [];
+
+  const toAbs = (raw: string): string | null => {
+    const cleaned = raw.trim().replace(/&amp;/g, '&');
+    if (!cleaned || cleaned.startsWith('data:image/gif')) return null;
+    if (cleaned.startsWith('data:image/')) return cleaned;
+    try {
+      return new URL(cleaned, baseUrl).toString();
+    } catch {
+      return null;
+    }
+  };
+
+  // 1) <img ...> con atributos logo / brand / header
+  const imgMatches = html.matchAll(/<img\b[^>]*>/gi);
+  for (const m of imgMatches) {
+    const tag = m[0];
+    const srcMatch = tag.match(/\b(?:src|data-src|data-lazy-src)\s*=\s*["']([^"']+)["']/i);
+    if (!srcMatch) continue;
+    const abs = toAbs(srcMatch[1]!);
+    if (!abs) continue;
+    const lowerTag = tag.toLowerCase();
+    const lowerSrc = abs.toLowerCase();
+    let score = 0;
+    if (lowerSrc.includes('logo')) score += 45;
+    if (lowerTag.includes('logo')) score += 35;
+    if (lowerTag.includes('brand') || lowerTag.includes('navbar') || lowerTag.includes('header')) score += 15;
+    if (lowerSrc.endsWith('.svg')) score += 20;
+    if (lowerSrc.endsWith('.png') || lowerSrc.endsWith('.webp')) score += 10;
+    if (
+      lowerSrc.includes('iso') ||
+      lowerSrc.includes('certif') ||
+      lowerSrc.includes('banner') ||
+      lowerSrc.includes('hero') ||
+      lowerSrc.includes('qr') ||
+      lowerSrc.includes('datafiscal') ||
+      lowerSrc.includes('afip') ||
+      lowerSrc.includes('facebook') ||
+      lowerSrc.includes('instagram') ||
+      lowerSrc.includes('linkedin') ||
+      lowerSrc.includes('youtube') ||
+      lowerSrc.includes('whatsapp')
+    ) {
+      score -= 80;
+    }
+    if (score >= 25) {
+      candidates.push({ kind: 'url', value: abs, score });
+    }
+  }
+
+  // 2) <link rel="apple-touch-icon" ...> o <link rel="icon" ...>
+  const linkMatches = html.matchAll(/<link\b[^>]*>/gi);
+  for (const m of linkMatches) {
+    const tag = m[0];
+    const rel = (tag.match(/\brel\s*=\s*["']([^"']+)["']/i)?.[1] ?? '').toLowerCase();
+    const href = tag.match(/\bhref\s*=\s*["']([^"']+)["']/i)?.[1];
+    if (!href) continue;
+    const abs = toAbs(href);
+    if (!abs) continue;
+    if (rel.includes('apple-touch-icon')) {
+      candidates.push({ kind: 'url', value: abs, score: 34 });
+    } else if (rel.includes('icon')) {
+      const sizeMatch = tag.match(/sizes\s*=\s*["'](\d+)x\d+["']/i);
+      const sz = sizeMatch ? Number(sizeMatch[1]) : 32;
+      candidates.push({ kind: 'url', value: abs, score: sz >= 96 ? 32 : abs.endsWith('.svg') ? 36 : 18 });
+    }
+  }
+
+  // 3) Inline SVG dentro de contenedores de logo o navbar
+  const svgMatches = html.matchAll(/<(?:a|div|span|header)\b[^>]*(?:logo|brand|navbar-brand)[^>]*>[\s\S]{0,1800}?(<svg\b[\s\S]{30,8000}?<\/svg>)/gi);
+  for (const m of svgMatches) {
+    const svg = m[1]!;
+    if (!svg.includes('<script') && svg.includes('viewBox')) {
+      candidates.push({ kind: 'svg', value: svg, score: 42 });
+    }
+  }
+
+  candidates.sort((a, b) => b.score - a.score);
+  return candidates;
+}
+
+async function normalizeToPng(rawBuffer: Buffer, isSvgHint = false): Promise<{
+  png: Buffer;
+  width: number;
+  height: number;
+  surface: 'light' | 'dark';
+} | null> {
+  try {
+    let working = rawBuffer;
+    const headText = rawBuffer.subarray(0, 300).toString('utf8').trim().toLowerCase();
+    const looksSvg = isSvgHint || headText.includes('<svg') || headText.startsWith('<?xml');
+
+    if (looksSvg) {
+      const cleanSvg = rawBuffer.toString('utf8').replace(/<script[\s\S]*?<\/script>/gi, '');
+      working = await sharp(Buffer.from(cleanSvg, 'utf8'), { density: 320 }).png().toBuffer();
+    } else {
+      working = await sharp(rawBuffer).png().toBuffer();
+    }
+
+    const metaInit = await sharp(working).metadata();
+    if (!metaInit.width || !metaInit.height || metaInit.width < 16 || metaInit.height < 16) {
+      return null;
+    }
+
+    // Recortar bordes uniformes/transparentes con seguridad
+    let trimmed = working;
+    try {
+      const candidateTrim = await sharp(working).trim({ threshold: 8 }).png().toBuffer();
+      const tMeta = await sharp(candidateTrim).metadata();
+      if (tMeta.width && tMeta.height && tMeta.width >= 12 && tMeta.height >= 12) {
+        trimmed = candidateTrim;
+      }
+    } catch {
+      // ignore trim errors on single-color icons
+    }
+
+    const resized = await sharp(trimmed)
+      .resize({
+        width: 160,
+        height: 160,
+        fit: 'inside',
+        withoutEnlargement: true,
+      })
+      .png({ compressionLevel: 9, palette: false })
+      .toBuffer();
+
+    const { data, info } = await sharp(resized)
+      .ensureAlpha()
+      .raw()
+      .toBuffer({ resolveWithObject: true });
+
+    let lumSum = 0;
+    let opaqueCount = 0;
+    for (let i = 0; i < data.length; i += 4) {
+      const a = data[i + 3]!;
+      if (a < 45) continue;
+      const r = data[i]!;
+      const g = data[i + 1]!;
+      const b = data[i + 2]!;
+      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      lumSum += lum;
+      opaqueCount++;
+    }
+
+    const avgLum = opaqueCount > 0 ? lumSum / opaqueCount : 128;
+    const surface: 'light' | 'dark' = avgLum > 218 ? 'dark' : 'light';
+
+    return {
+      png: resized,
+      width: info.width,
+      height: info.height,
+      surface,
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function fetchCandidateBuffer(url: string): Promise<{ buf: Buffer; isSvg: boolean } | null> {
+  try {
+    if (url.startsWith('data:image/svg+xml')) {
+      const [, payload = ''] = url.split(',', 2);
+      const isB64 = url.includes(';base64');
+      const buf = isB64 ? Buffer.from(payload, 'base64') : Buffer.from(decodeURIComponent(payload), 'utf8');
+      return { buf, isSvg: true };
+    }
+    if (url.startsWith('data:image/')) {
+      const [, payload = ''] = url.split(',', 2);
+      return { buf: Buffer.from(payload, 'base64'), isSvg: false };
+    }
+    const res = await fetchWithTimeout(url, 12000);
+    if (!res.ok) return null;
+    const ct = (res.headers.get('content-type') ?? '').toLowerCase();
+    if (ct.includes('text/html') || ct.includes('application/json')) return null;
+    const ab = await res.arrayBuffer();
+    const buf = Buffer.from(ab);
+    if (buf.length < 80) return null;
+    return { buf, isSvg: ct.includes('svg') || url.toLowerCase().includes('.svg') };
+  } catch {
+    return null;
+  }
+}
+
+async function acquireLogoForCompany(spec: LogoSourceSpec): Promise<{
+  png: Buffer;
+  width: number;
+  height: number;
+  surface: 'light' | 'dark';
+  sourceUrl: string;
+  originKind: 'wikimedia' | 'official_site' | 'domain_favicon';
+} | null> {
+  // 1) Wikimedia Commons
+  for (const title of spec.wikimediaFiles ?? []) {
+    const fileUrl = await resolveWikimediaFileUrl(title);
+    if (!fileUrl) continue;
+    const fetched = await fetchCandidateBuffer(fileUrl);
+    if (!fetched) continue;
+    const norm = await normalizeToPng(fetched.buf, fetched.isSvg);
+    if (norm && (norm.width >= 32 || norm.height >= 32)) {
+      return { ...norm, sourceUrl: fileUrl, originKind: 'wikimedia' };
+    }
+  }
+
+  // 2) URLs directas
+  for (const url of spec.directUrls ?? []) {
+    const fetched = await fetchCandidateBuffer(url);
+    if (!fetched) continue;
+    const norm = await normalizeToPng(fetched.buf, fetched.isSvg);
+    if (norm) {
+      return { ...norm, sourceUrl: url, originKind: 'official_site' };
+    }
+  }
+
+  // 3) Páginas web oficiales
+  for (const pageUrl of spec.webPages ?? []) {
+    try {
+      const res = await fetchWithTimeout(pageUrl, 12000);
+      if (!res.ok) continue;
+      const html = await res.text();
+      const cands = extractCandidatesFromHtml(html, res.url || pageUrl);
+      for (const c of cands.slice(0, 8)) {
+        if (c.kind === 'svg') {
+          const norm = await normalizeToPng(Buffer.from(c.value, 'utf8'), true);
+          if (norm && (norm.width >= 24 || norm.height >= 24)) {
+            return { ...norm, sourceUrl: `${res.url || pageUrl}#inline-svg`, originKind: 'official_site' };
+          }
+        } else {
+          const fetched = await fetchCandidateBuffer(c.value);
+          if (!fetched) continue;
+          const norm = await normalizeToPng(fetched.buf, fetched.isSvg);
+          if (norm && norm.width >= 24 && norm.height >= 20) {
+            return { ...norm, sourceUrl: c.value, originKind: 'official_site' };
+          }
+        }
+      }
+    } catch {
+      // try next URL
+    }
+  }
+
+  // 4) Favicon de alta resolución del dominio oficial como respaldo verificado
+  if (spec.domain) {
+    const gUrl = `https://www.google.com/s2/favicons?domain=${encodeURIComponent(spec.domain)}&sz=256`;
+    const fetched = await fetchCandidateBuffer(gUrl);
+    if (fetched) {
+      const norm = await normalizeToPng(fetched.buf, fetched.isSvg);
+      if (norm && norm.width >= 32 && norm.height >= 32) {
+        return { ...norm, sourceUrl: gUrl, originKind: 'domain_favicon' };
+      }
+    }
+  }
+
+  return null;
+}
+
+async function main() {
+  await fs.mkdir(OUT_DIR, { recursive: true });
+
+  const fechaHoy = new Date().toISOString().slice(0, 10);
+  const resolved: Record<
+    string,
+    {
+      empresaId: string;
+      src: string;
+      width: number;
+      height: number;
+      surface: 'light' | 'dark';
+      sha256: string;
+      sourceUrl: string;
+      originKind: 'wikimedia' | 'official_site' | 'domain_favicon' | 'group_alias';
+      aliasTo?: string;
+    }
+  > = {};
+
+  const aliases: Array<{ empresaId: string; aliasTo: string }> = [];
+  const missing: string[] = [];
+
+  for (const emp of empresasData) {
+    const id = emp.empresa_id;
+    const spec: LogoSourceSpec = LOGO_SOURCES[id] ?? {
+      webPages: emp.sitio_web_oficial ? [emp.sitio_web_oficial] : [],
+      domain: emp.sitio_web_oficial ? new URL(emp.sitio_web_oficial).hostname : undefined,
+    };
+
+    if (spec.aliasTo) {
+      aliases.push({ empresaId: id, aliasTo: spec.aliasTo });
+      continue;
+    }
+
+    const outPath = path.join(OUT_DIR, `${id}.png`);
+    console.log(`[logos] Resolviendo ${id}...`);
+    const acquired = await acquireLogoForCompany(spec);
+
+    if (!acquired) {
+      // Conservar archivo existente si ya fue validado previamente en disco
+      try {
+        const existingBuf = await fs.readFile(outPath);
+        const meta = await sharp(existingBuf).metadata();
+        const hash = createHash('sha256').update(existingBuf).digest('hex');
+        resolved[id] = {
+          empresaId: id,
+          src: `/logos/empresas/${id}.png`,
+          width: meta.width ?? 64,
+          height: meta.height ?? 64,
+          surface: 'light',
+          sha256: `sha256:${hash}`,
+          sourceUrl: 'local-existing',
+          originKind: 'official_site',
+        };
+        console.log(`  -> Conservado existente (${meta.width}x${meta.height})`);
+        continue;
+      } catch {
+        missing.push(id);
+        console.warn(`  -> SIN LOGO encontrado para ${id}`);
+        continue;
+      }
+    }
+
+    await fs.writeFile(outPath, acquired.png);
+    const hash = createHash('sha256').update(acquired.png).digest('hex');
+    resolved[id] = {
+      empresaId: id,
+      src: `/logos/empresas/${id}.png`,
+      width: acquired.width,
+      height: acquired.height,
+      surface: acquired.surface,
+      sha256: `sha256:${hash}`,
+      sourceUrl: acquired.sourceUrl,
+      originKind: acquired.originKind,
+    };
+    console.log(
+      `  -> OK [${acquired.originKind}] ${acquired.width}x${acquired.height} (${acquired.surface}) · ${acquired.sourceUrl.slice(0, 75)}`
+    );
+  }
+
+  for (const al of aliases) {
+    const parent = resolved[al.aliasTo];
+    if (parent) {
+      resolved[al.empresaId] = {
+        ...parent,
+        empresaId: al.empresaId,
+        originKind: 'group_alias',
+        aliasTo: al.aliasTo,
+      };
+    } else {
+      missing.push(al.empresaId);
+    }
+  }
+
+  await fs.writeFile(
+    MANIFEST_PATH,
+    JSON.stringify(
+      {
+        version: 1,
+        generated_at: fechaHoy,
+        total_empresas: empresasData.length,
+        resolved_count: Object.keys(resolved).length,
+        missing,
+        logos: resolved,
+      },
+      null,
+      2
+    ) + '\n',
+    'utf8'
+  );
+
+  const lines: string[] = [
+    '// Archivo generado por scripts/sync-company-logos.ts — no editar a mano.',
+    'export interface CompanyLogoEntry {',
+    '  empresaId: string;',
+    '  src: string;',
+    '  width: number;',
+    '  height: number;',
+    "  surface: 'light' | 'dark';",
+    '  sha256: string;',
+    '  sourceUrl: string;',
+    "  originKind: 'wikimedia' | 'official_site' | 'domain_favicon' | 'group_alias';",
+    '  aliasTo?: string;',
+    '}',
+    '',
+    `export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = ${JSON.stringify(resolved, null, 2)};`,
+    '',
+    'export function getCompanyLogo(empresaId: string | null | undefined): CompanyLogoEntry | null {',
+    '  if (!empresaId) return null;',
+    '  return COMPANY_LOGOS[empresaId] ?? null;',
+    '}',
+    '',
+  ];
+
+  await fs.writeFile(TS_OUT_PATH, lines.join('\n'), 'utf8');
+
+  console.log(
+    `\n[data:logos] Listo: ${Object.keys(resolved).length}/${empresasData.length} empresas con logo PNG. Faltantes: ${missing.length}`
+  );
+  if (missing.length > 0) {
+    console.log('Faltantes:', missing.join(', '));
+  }
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

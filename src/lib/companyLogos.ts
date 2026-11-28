@@ -1,0 +1,463 @@
+// Archivo generado por scripts/sync-company-logos.ts — no editar a mano.
+export interface CompanyLogoEntry {
+  empresaId: string;
+  src: string;
+  width: number;
+  height: number;
+  surface: 'light' | 'dark';
+  sha256: string;
+  sourceUrl: string;
+  originKind: 'wikimedia' | 'official_site' | 'domain_favicon' | 'group_alias';
+  aliasTo?: string;
+}
+
+export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
+  "buyatti-saica": {
+    "empresaId": "buyatti-saica",
+    "src": "/logos/empresas/buyatti-saica.png",
+    "width": 160,
+    "height": 53,
+    "surface": "light",
+    "sha256": "sha256:9a0f68bf00cbdea5e85c9b60b62a6b60c5eb23aaedc3ec85d62f20680fa2ad79",
+    "sourceUrl": "https://buyatti.com.ar/wp-content/uploads/2023/09/logoweb.png",
+    "originKind": "official_site"
+  },
+  "renova-sa": {
+    "empresaId": "renova-sa",
+    "src": "/logos/empresas/renova-sa.png",
+    "width": 160,
+    "height": 75,
+    "surface": "light",
+    "sha256": "sha256:f352ea46043ba859f8022e86ec362409fc0e0fc3fbe9379bb723b9c2537ed581",
+    "sourceUrl": "https://renova.com.ar/config/img/favicon/android-icon-192x192.png",
+    "originKind": "official_site"
+  },
+  "molinos-agro-sa": {
+    "empresaId": "molinos-agro-sa",
+    "src": "/logos/empresas/molinos-agro-sa.png",
+    "width": 160,
+    "height": 89,
+    "surface": "light",
+    "sha256": "sha256:838681f03a8938aaba4c271f3cd2cb0ec5ba4e9213cea711d7ea6edfd2b3cce5",
+    "sourceUrl": "https://molinosagro.com.ar/wp-content/uploads/2025/11/logo-navbar-nuevo.svg",
+    "originKind": "official_site"
+  },
+  "dow-pbbpolisur": {
+    "empresaId": "dow-pbbpolisur",
+    "src": "/logos/empresas/dow-pbbpolisur.png",
+    "width": 160,
+    "height": 54,
+    "surface": "light",
+    "sha256": "sha256:7ea8f925a1b118bdde01eab9ca5f455006cc27997335f4b8656c5f7f33324fc8",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Dow_Chemical_Company_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "unipar-indupa": {
+    "empresaId": "unipar-indupa",
+    "src": "/logos/empresas/unipar-indupa.png",
+    "width": 160,
+    "height": 53,
+    "surface": "light",
+    "sha256": "sha256:510a5acb7cd87f12d380393cbf2a749052ea4e7a9c71705978adcc242b74dcea",
+    "sourceUrl": "https://unipar.com/frontend/imgs/icons/logo-unipar.svg",
+    "originKind": "official_site"
+  },
+  "rio-tinto-litio-ar": {
+    "empresaId": "rio-tinto-litio-ar",
+    "src": "/logos/empresas/rio-tinto-litio-ar.png",
+    "width": 160,
+    "height": 34,
+    "surface": "light",
+    "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
+    "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
+    "originKind": "official_site"
+  },
+  "petrocuyo-saic": {
+    "empresaId": "petrocuyo-saic",
+    "src": "/logos/empresas/petrocuyo-saic.png",
+    "width": 160,
+    "height": 47,
+    "surface": "light",
+    "sha256": "sha256:f31bbe8d879b066483505efe1ef284b88465e0e6338e37c92dc02a1d4ce2c379",
+    "sourceUrl": "https://www.petrocuyo.com/images/logo.png",
+    "originKind": "official_site"
+  },
+  "aluar-saic": {
+    "empresaId": "aluar-saic",
+    "src": "/logos/empresas/aluar-saic.png",
+    "width": 160,
+    "height": 157,
+    "surface": "light",
+    "sha256": "sha256:10d07fac91e0dda90b452b8dfd88edf13ff175ce57c0a7fa94b2ee9b87446c48",
+    "sourceUrl": "https://www.aluar.com.ar/footer/aluar-logo.svg",
+    "originKind": "official_site"
+  },
+  "caleras-san-juan-sa": {
+    "empresaId": "caleras-san-juan-sa",
+    "src": "/logos/empresas/caleras-san-juan-sa.png",
+    "width": 160,
+    "height": 68,
+    "surface": "dark",
+    "sha256": "sha256:40e034a3226a056fb67208261fac1deabd93b7ba7429ee08cf63262881ff2531",
+    "sourceUrl": "https://calerassanjuan.com/wp-content/uploads/2025/03/logo-margen.png",
+    "originKind": "official_site"
+  },
+  "polo-citricola-concordia": {
+    "empresaId": "polo-citricola-concordia",
+    "src": "/logos/empresas/polo-citricola-concordia.png",
+    "width": 116,
+    "height": 139,
+    "surface": "light",
+    "sha256": "sha256:6e9ab693bb44e822c3860acafc258239ca97f6596dd7f7097e1352da5a1372df",
+    "sourceUrl": "https://www.fecier.org.ar/img/logo_pie.png",
+    "originKind": "official_site"
+  },
+  "grupo-san-francisco-sa": {
+    "empresaId": "grupo-san-francisco-sa",
+    "src": "/logos/empresas/grupo-san-francisco-sa.png",
+    "width": 160,
+    "height": 42,
+    "surface": "light",
+    "sha256": "sha256:d7db108c76656f19b8ac48b98c9cbaa075a5bba1646271543281eaa49a2868b4",
+    "sourceUrl": "https://gruposanfrancisco.com.ar/wp-content/uploads/2023/02/Asset-8gsf-logo.svg",
+    "originKind": "official_site"
+  },
+  "profertil-sa": {
+    "empresaId": "profertil-sa",
+    "src": "/logos/empresas/profertil-sa.png",
+    "width": 127,
+    "height": 90,
+    "surface": "light",
+    "sha256": "sha256:97182b96d3df14e418a0ad8722de06af0fa1e83ea8df90405e2573250052f5b6",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Profertil.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "ypf-sa": {
+    "empresaId": "ypf-sa",
+    "src": "/logos/empresas/ypf-sa.png",
+    "width": 160,
+    "height": 64,
+    "surface": "light",
+    "sha256": "sha256:861ffd912539c8f2281947cf288e78876a12a592033ba27708f41a0d00aef472",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_de_YPF.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "bio4-argentina": {
+    "empresaId": "bio4-argentina",
+    "src": "/logos/empresas/bio4-argentina.png",
+    "width": 160,
+    "height": 113,
+    "surface": "light",
+    "sha256": "sha256:d23c8dc6d574c0a48010d7b360810856f69fe1d3ac35729c78e2c8e677a7d4fc",
+    "sourceUrl": "https://bio4.com.ar/_next/image?url=%2Fimages%2Flogo-s.png&w=256&q=75",
+    "originKind": "official_site"
+  },
+  "aca-bio": {
+    "empresaId": "aca-bio",
+    "src": "/logos/empresas/aca-bio.png",
+    "width": 160,
+    "height": 57,
+    "surface": "dark",
+    "sha256": "sha256:90734cbd3c140cd11b36139371907605dd2a60e8cb18712f15b5fcdc6e55fc3b",
+    "sourceUrl": "https://www.acacoop.com.ar/images/logo.png",
+    "originKind": "official_site"
+  },
+  "bioenergetica-la-florida": {
+    "empresaId": "bioenergetica-la-florida",
+    "src": "/logos/empresas/bioenergetica-la-florida.png",
+    "width": 139,
+    "height": 160,
+    "surface": "light",
+    "sha256": "sha256:038f67f4d1e799c437cdee0aa838f2c2654045ee3eb0b93d6a8a76ff1e3dde6f",
+    "sourceUrl": "https://balcanes.com.ar/icon.png",
+    "originKind": "official_site"
+  },
+  "alpat-saic": {
+    "empresaId": "alpat-saic",
+    "src": "/logos/empresas/alpat-saic.png",
+    "width": 160,
+    "height": 33,
+    "surface": "light",
+    "sha256": "sha256:a35e9007e0a1362207f32feb3a60379eb34f7b2deddad5a745e7b4e009c13bea",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Grupo_Indalo_%28logo%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "cerro-vanguardia-sa": {
+    "empresaId": "cerro-vanguardia-sa",
+    "src": "/logos/empresas/cerro-vanguardia-sa.png",
+    "width": 160,
+    "height": 40,
+    "surface": "dark",
+    "sha256": "sha256:4a3bc00da84f3e4ca3ee1955c3eb05e0e5189b3c759295d4879114ec4f3bffcd",
+    "sourceUrl": "https://cerrovanguardia.com.ar/wp-content/uploads/2023/12/Logo-217x54.png",
+    "originKind": "official_site"
+  },
+  "newmont-cerro-negro": {
+    "empresaId": "newmont-cerro-negro",
+    "src": "/logos/empresas/newmont-cerro-negro.png",
+    "width": 160,
+    "height": 24,
+    "surface": "light",
+    "sha256": "sha256:10733f78e1b29b36b4eefe9b98af0154ecaa5cc48be3a8ff5ffdc9574ec7354a",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/25/Newmont_Corporation_-_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "arauco-argentina-sa": {
+    "empresaId": "arauco-argentina-sa",
+    "src": "/logos/empresas/arauco-argentina-sa.png",
+    "width": 160,
+    "height": 26,
+    "surface": "dark",
+    "sha256": "sha256:9ecfb990e176d97d4c4370cc8f5ddc2c8a58078feb5355547e0eaabffe4f47a0",
+    "sourceUrl": "https://arauco.com/busca/logo-arauco.png",
+    "originKind": "official_site"
+  },
+  "totalenergies-austral": {
+    "empresaId": "totalenergies-austral",
+    "src": "/logos/empresas/totalenergies-austral.png",
+    "width": 160,
+    "height": 126,
+    "surface": "light",
+    "sha256": "sha256:807a172997b7381f4d36c1e64dcfa012e13e284548d5765e6abfb687122a0d3f",
+    "sourceUrl": "https://totalenergies.com.ar/themes/custom/butterfly_theme/logo.svg",
+    "originKind": "official_site"
+  },
+  "dos-anclas-ciba": {
+    "empresaId": "dos-anclas-ciba",
+    "src": "/logos/empresas/dos-anclas-ciba.png",
+    "width": 160,
+    "height": 34,
+    "surface": "dark",
+    "sha256": "sha256:8a126299d6662386a329e3f01b98d4fd33b28382f3301e5207a70299275dff65",
+    "sourceUrl": "https://www.dosanclas.com.ar/wp-content/uploads/2025/11/Capa_1-2-5.svg",
+    "originKind": "official_site"
+  },
+  "cementos-avellaneda-sa": {
+    "empresaId": "cementos-avellaneda-sa",
+    "src": "/logos/empresas/cementos-avellaneda-sa.png",
+    "width": 160,
+    "height": 158,
+    "surface": "light",
+    "sha256": "sha256:ddf6808cfb3f5e22508e3db6c501fba117ca73708f1a0ef7507e829e0daeb2d1",
+    "sourceUrl": "https://www.cementosavellaneda.com.ar/images/LOGO-CEMENTOS-AVELLANEDA.svg",
+    "originKind": "official_site"
+  },
+  "unitan-saica": {
+    "empresaId": "unitan-saica",
+    "src": "/logos/empresas/unitan-saica.png",
+    "width": 160,
+    "height": 58,
+    "surface": "light",
+    "sha256": "sha256:6244103509fb72fec175eba65a83e48fecb0937aa230d7943be7524ac872a071",
+    "sourceUrl": "https://unitan.net/wp-content/uploads/2025/06/Mesa-de-trabajo-1@2x.png",
+    "originKind": "official_site"
+  },
+  "valle-de-la-puerta-sa": {
+    "empresaId": "valle-de-la-puerta-sa",
+    "src": "/logos/empresas/valle-de-la-puerta-sa.png",
+    "width": 160,
+    "height": 48,
+    "surface": "light",
+    "sha256": "sha256:fc5d56a3e819c577ca589a737108f62d1a75f6a826077afcf270b7c20f1c51f0",
+    "sourceUrl": "https://static.wixstatic.com/media/39f0d0_ffe6ef82882d4f35b7af2424f78a3c18~mv2.png/v1/fill/w_161,h_54,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/VDLP%20logo%202014.png",
+    "originKind": "official_site"
+  },
+  "agro-aceitunera-sa": {
+    "empresaId": "agro-aceitunera-sa",
+    "src": "/logos/empresas/agro-aceitunera-sa.png",
+    "width": 160,
+    "height": 26,
+    "surface": "dark",
+    "sha256": "sha256:57106f24dff84d1e1105d9c0294d21c6db9d315db57f8560e1e738f47bbeb633",
+    "sourceUrl": "https://agroaceitunera.com.ar/wp-content/uploads/2024/12/LOGO-HORIZONTAL-FONDO-BLANCO.png",
+    "originKind": "official_site"
+  },
+  "maprimed-sa": {
+    "empresaId": "maprimed-sa",
+    "src": "/logos/empresas/maprimed-sa.png",
+    "width": 70,
+    "height": 61,
+    "surface": "light",
+    "sha256": "sha256:a38f0b6aeaa306accb35fb56361c718148ffc7470ffbb48c6f625119abb81a4a",
+    "sourceUrl": "https://www.maprimed.com/images/Maprimed-logo-aniversario.png",
+    "originKind": "official_site"
+  },
+  "druetta-hnos-sa": {
+    "empresaId": "druetta-hnos-sa",
+    "src": "/logos/empresas/druetta-hnos-sa.png",
+    "width": 160,
+    "height": 36,
+    "surface": "light",
+    "sha256": "sha256:c1a963581ccc02961e9667895f02e4388cce1b2ab4d673bc6ce7dbc6d6c68376",
+    "sourceUrl": "https://www.druetta.com.ar/images/logo.png",
+    "originKind": "official_site"
+  },
+  "sales-de-jujuy-sa": {
+    "empresaId": "sales-de-jujuy-sa",
+    "src": "/logos/empresas/sales-de-jujuy-sa.png",
+    "width": 160,
+    "height": 34,
+    "surface": "light",
+    "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
+    "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
+    "originKind": "official_site"
+  },
+  "hidroelectrica-futaleufu-sa": {
+    "empresaId": "hidroelectrica-futaleufu-sa",
+    "src": "/logos/empresas/hidroelectrica-futaleufu-sa.png",
+    "width": 160,
+    "height": 159,
+    "surface": "dark",
+    "sha256": "sha256:931455a3e6a077e64149f16ad2e1e65248670189c0ce77d33d03996beafa02b2",
+    "sourceUrl": "https://www.chfutaleufu.com.ar/images/headerHome1.jpg",
+    "originKind": "official_site"
+  },
+  "infa-sau": {
+    "empresaId": "infa-sau",
+    "src": "/logos/empresas/infa-sau.png",
+    "width": 160,
+    "height": 71,
+    "surface": "light",
+    "sha256": "sha256:bd3aa22601dff468ba6e49b258833b70cad2452890ab0b1717531e295cf3d58d",
+    "sourceUrl": "https://www.infa.com.ar/assets/img/infa-logo.svg",
+    "originKind": "official_site"
+  },
+  "compania-mega-sa": {
+    "empresaId": "compania-mega-sa",
+    "src": "/logos/empresas/compania-mega-sa.png",
+    "width": 160,
+    "height": 76,
+    "surface": "light",
+    "sha256": "sha256:30275be3d46e0ae686e687331b8429568bd9c6afdeda656d19324d59f22f4386",
+    "sourceUrl": "https://www.ciamega.com.ar/static/img/logo-azul.png",
+    "originKind": "official_site"
+  },
+  "ypf-energia-electrica-sa": {
+    "empresaId": "ypf-energia-electrica-sa",
+    "src": "/logos/empresas/ypf-energia-electrica-sa.png",
+    "width": 160,
+    "height": 25,
+    "surface": "dark",
+    "sha256": "sha256:008d05aa0e667cf0e9d278412be059121c4c4f2e0babffdf98d1ddb55d665f5e",
+    "sourceUrl": "https://www.ypfluz.com/Content/images/logo/logo-theme-light.png",
+    "originKind": "official_site"
+  },
+  "oldelval-sa": {
+    "empresaId": "oldelval-sa",
+    "src": "/logos/empresas/oldelval-sa.png",
+    "width": 160,
+    "height": 35,
+    "surface": "dark",
+    "sha256": "sha256:390c714aca888cd8a34b7e1f43aa1f34f0644e58a2d488d154288d537aca3d11",
+    "sourceUrl": "https://www.oldelval.com/wp-content/uploads/2020/02/isologo.png",
+    "originKind": "official_site"
+  },
+  "termap-sa": {
+    "empresaId": "termap-sa",
+    "src": "/logos/empresas/termap-sa.png",
+    "width": 160,
+    "height": 42,
+    "surface": "light",
+    "sha256": "sha256:65a48565fe09dcf512b2e8ecd5ce4c6de71804f2080230ffc865af3c2fb56bfa",
+    "sourceUrl": "https://www.termap.com.ar/img/logo.png",
+    "originKind": "official_site"
+  },
+  "pampa-energia-sa": {
+    "empresaId": "pampa-energia-sa",
+    "src": "/logos/empresas/pampa-energia-sa.png",
+    "width": 160,
+    "height": 48,
+    "surface": "dark",
+    "sha256": "sha256:3ed631502ffb3a709e26797147dbe7bc306470606bf6b9d12e993394eaf03fdd",
+    "sourceUrl": "https://pampa.com/wp-content/uploads/2020/04/pampa-logo-blanco.svg",
+    "originKind": "official_site"
+  },
+  "tgs-sa": {
+    "empresaId": "tgs-sa",
+    "src": "/logos/empresas/tgs-sa.png",
+    "width": 100,
+    "height": 37,
+    "surface": "light",
+    "sha256": "sha256:15e619fd3fd3f0513835658bfe6275a99cd5854132afaeeb6967440f6e925ad9",
+    "sourceUrl": "https://www.tgs.com.ar/wp-content/uploads/2024/04/TGS-Logo-Color-e1714061465837.png",
+    "originKind": "official_site"
+  },
+  "transener-sa": {
+    "empresaId": "transener-sa",
+    "src": "/logos/empresas/transener-sa.png",
+    "width": 160,
+    "height": 37,
+    "surface": "light",
+    "sha256": "sha256:66c3b82698298def4e7a5dfce753c19da4effd9c47e5d26dd6b151f91f647d34",
+    "sourceUrl": "https://www.transener.com.ar/wp-content/uploads/2018/06/Transener-logo-1.png",
+    "originKind": "official_site"
+  },
+  "loma-negra-ciasa": {
+    "empresaId": "loma-negra-ciasa",
+    "src": "/logos/empresas/loma-negra-ciasa.png",
+    "width": 160,
+    "height": 58,
+    "surface": "light",
+    "sha256": "sha256:ddf66e6fb3b426cf34197596cff59a7c15a4cf88b203edf222a8546ebbc110b9",
+    "sourceUrl": "https://www.lomanegra.com/wp-content/uploads/2026/04/100anios-loma-negra-logo.svg",
+    "originKind": "official_site"
+  },
+  "ferrosur-roca-sa": {
+    "empresaId": "ferrosur-roca-sa",
+    "src": "/logos/empresas/ferrosur-roca-sa.png",
+    "width": 160,
+    "height": 37,
+    "surface": "light",
+    "sha256": "sha256:9d2895d7b1c778f1d746559c5c3990735af0b39e8e7c87155aa7f6077963d48e",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Logo_de_Ferrosur_Roca.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "ldc-argentina-sa": {
+    "empresaId": "ldc-argentina-sa",
+    "src": "/logos/empresas/ldc-argentina-sa.png",
+    "width": 160,
+    "height": 23,
+    "surface": "light",
+    "sha256": "sha256:6d8b5682500fb4409fc3933ecefbc544250d5c3c753ec50d604231fb4c82a047",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Louis_dreyfus_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "minera-del-altiplano-sa": {
+    "empresaId": "minera-del-altiplano-sa",
+    "src": "/logos/empresas/rio-tinto-litio-ar.png",
+    "width": 160,
+    "height": 34,
+    "surface": "light",
+    "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
+    "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
+    "originKind": "group_alias",
+    "aliasTo": "rio-tinto-litio-ar"
+  },
+  "rincon-mining-rigi": {
+    "empresaId": "rincon-mining-rigi",
+    "src": "/logos/empresas/rio-tinto-litio-ar.png",
+    "width": 160,
+    "height": 34,
+    "surface": "light",
+    "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
+    "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
+    "originKind": "group_alias",
+    "aliasTo": "rio-tinto-litio-ar"
+  },
+  "opessa-ypf": {
+    "empresaId": "opessa-ypf",
+    "src": "/logos/empresas/ypf-sa.png",
+    "width": 160,
+    "height": 64,
+    "surface": "light",
+    "sha256": "sha256:861ffd912539c8f2281947cf288e78876a12a592033ba27708f41a0d00aef472",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_de_YPF.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "group_alias",
+    "aliasTo": "ypf-sa"
+  }
+};
+
+export function getCompanyLogo(empresaId: string | null | undefined): CompanyLogoEntry | null {
+  if (!empresaId) return null;
+  return COMPANY_LOGOS[empresaId] ?? null;
+}
