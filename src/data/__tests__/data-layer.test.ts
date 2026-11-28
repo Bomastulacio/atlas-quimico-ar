@@ -133,11 +133,11 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(36);
-    expect(getDepartamentos()).toHaveLength(36);
+    expect(resumen.departamentosConDatos).toBe(42);
+    expect(getDepartamentos()).toHaveLength(42);
   });
 
-  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 35 plantas', () => {
+  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 45 plantas', () => {
     const continental = getGeoContinental();
     const antartida = getGeoAntartidaIslas();
     const manifestGeo = getGeoManifest();
@@ -154,16 +154,16 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(35);
+    expect(totalPlantas).toBe(45);
   });
 
-  it('alinea 1:1 los 36 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
+  it('alinea 1:1 los 42 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
     const deptGeo = getGeoDepartamentos();
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(36);
-    expect(deptData).toHaveLength(36);
+    expect(deptGeo.features).toHaveLength(42);
+    expect(deptData).toHaveLength(42);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -174,14 +174,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(36);
+    expect(searchDeptItems).toHaveLength(42);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(39);
+    expect(empresas).toHaveLength(44);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(29);
+    expect(operadorasConPlanta).toHaveLength(33);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -192,7 +192,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(39);
+    expect(searchEmpItems).toHaveLength(44);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -200,8 +200,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(39);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(35);
+    expect(cov.totales.empresasVerificadas).toBe(44);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(45);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -212,7 +212,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('valida el snapshot bursátil y las conversiones ARS/USD por tipo de dólar (CCL, MEP, Oficial)', () => {
     const snap = getMercadoSnapshot();
-    expect(snap.empresas).toHaveLength(9);
+    expect(snap.empresas).toHaveLength(11);
     expect(snap.tipos_cambio.map((t) => t.casa)).toEqual(
       expect.arrayContaining(['contadoconliqui', 'bolsa', 'oficial', 'usd_brl'])
     );
@@ -341,12 +341,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 36 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 41 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(36);
+    expect(conCuit).toHaveLength(41);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -414,6 +414,43 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(
       dow.vinculosComoCliente.some(
         (v) => v.vinculo_id === 'b2b-mega-dow-etano' && v.proveedor_empresa_id === 'compania-mega-sa'
+      )
+    ).toBe(true);
+  });
+
+  it('consolida holdings, sedes multiprovinciales y logística ferroviaria multi-CUIT (Etapa 13)', () => {
+    const minera = getFichaEmpresa('minera-del-altiplano-sa')!;
+    const sales = getFichaEmpresa('sales-de-jujuy-sa')!;
+    const rincon = getFichaEmpresa('rincon-mining-rigi')!;
+    expect(minera.plantas.map((p) => p.planta_id)).toEqual(['fenix-hombre-muerto']);
+    expect(sales.plantas.map((p) => p.planta_id)).toEqual(['olaroz-sales-de-jujuy']);
+    expect(rincon.plantas.map((p) => p.planta_id)).toEqual(['rincon-salta']);
+
+    const rioHolding = getFichaEmpresa('rio-tinto-litio-ar')!;
+    expect(rioHolding.plantas).toHaveLength(3);
+    expect(rioHolding.provincias.map((p) => p.provincia_id).sort()).toEqual(['10', '38', '66']);
+
+    expect(getFichaEmpresa('ldc-argentina-sa')!.provincias.map((p) => p.provincia_id).sort()).toEqual(['82', '86']);
+    expect(getFichaEmpresa('petrocuyo-saic')!.provincias.map((p) => p.provincia_id).sort()).toEqual(['06', '50']);
+    expect(getFichaEmpresa('unitan-saica')!.provincias.map((p) => p.provincia_id).sort()).toEqual(['22', '34']);
+
+    const pampa = getFichaEmpresa('pampa-energia-sa')!;
+    expect(pampa.empresa.cuit).toBe('30-52655265-9');
+    expect(pampa.provincias.map((p) => p.provincia_id).sort()).toEqual(['06', '82']);
+    expect(pampa.plantas).toHaveLength(2);
+    expect(pampa.unidadesCount).toBe(7);
+    expect(pampa.mercado?.ticker).toBe('PAMP');
+    expect(pampa.sociedadesVinculadas.map((s) => s.empresa_id).sort()).toEqual(['tgs-sa', 'transener-sa']);
+
+    const loma = getFichaEmpresa('loma-negra-ciasa')!;
+    expect(loma.empresa.cuit).toBe('30-50053085-1');
+    expect(loma.provincias.map((p) => p.provincia_id).sort()).toEqual(['06', '10', '58']);
+    expect(loma.plantas).toHaveLength(4);
+    expect(loma.mercado?.ticker).toBe('LOMA');
+    expect(loma.sociedadesVinculadas.map((s) => s.empresa_id)).toEqual(['ferrosur-roca-sa']);
+    expect(
+      loma.vinculosComoCliente.some(
+        (v) => v.vinculo_id === 'b2b-ferrosur-lomanegra-ferrocarril' && v.volumen.valor === 3100
       )
     ).toBe(true);
   });

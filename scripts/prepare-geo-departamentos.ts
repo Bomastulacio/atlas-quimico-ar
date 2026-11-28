@@ -43,6 +43,8 @@ interface DepartamentoValidado {
 }
 
 const VALIDATED_DEPTOS_PATH = path.join(process.cwd(), 'data', 'validated', 'departamentos.json');
+const VALIDATED_PROVINCIAS_PATH = path.join(process.cwd(), 'data', 'validated', 'provincias.json');
+const SHARDS_DIR = path.join(process.cwd(), 'public', 'geo', 'provincias');
 const GEO_DIR = path.join(process.cwd(), 'data', 'validated', 'geo');
 const MANIFEST_GEO_PATH = path.join(GEO_DIR, 'manifest.geo.json');
 const OUT_GEO_PATH = path.join(GEO_DIR, 'departamentos_activos.geojson');
@@ -128,64 +130,123 @@ async function main() {
       .filter((d) => d.tiene_datos_confiables)
       .map((d) => [d.departamento_id, d])
   );
-
-  console.log(
-    `[geo:prepare:deptos] Descargando en memoria ${OFFICIAL_URL} para filtrar ${targetIds.size} departamentos con datos confiables...`
-  );
-  const res = await fetch(OFFICIAL_URL, {
-    headers: { 'User-Agent': 'atlas-quimico-ar/0.1 (georef-sync)' },
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} al descargar ${OFFICIAL_URL}`);
-  }
-  const rawBuffer = Buffer.from(await res.arrayBuffer());
-  const rawHash = sha256(rawBuffer);
-  const rawGeo = JSON.parse(rawBuffer.toString('utf-8')) as {
-    type: string;
-    features: GeorefDeptFeature[];
+  const provJson = JSON.parse(await fs.readFile(VALIDATED_PROVINCIAS_PATH, 'utf-8')) as Array<{
+    provincia_id: string;
+    nombre: string;
+  }>;
+  const provNameById = new Map(provJson.map((p) => [p.provincia_id, p.nombre]));
+  const manifest = JSON.parse(await fs.readFile(MANIFEST_GEO_PATH, 'utf-8')) as Record<
+    string,
+    unknown
+  >;
+  const prevDeptoMeta = (manifest.departamentos_oficial ?? {}) as {
+    hash_raw?: string;
+    fecha_descarga?: string;
   };
+  const fromShardsFlag = process.argv.includes('--from-shards');
 
-  console.log(
-    `[geo:prepare:deptos] Descargados ${Math.round(rawBuffer.byteLength / 1024 / 1024)} MB (${rawGeo.features.length} departamentos totales en IGN/Georef). Hash: ${rawHash}`
-  );
-
+  let rawHash = prevDeptoMeta.hash_raw ?? '';
+  let fechaDescarga = prevDeptoMeta.fecha_descarga ?? new Date().toISOString().slice(0, 10);
   const outFeatures: OutDeptFeature[] = [];
-  for (const feat of rawGeo.features) {
-    const rawId = String(feat.properties?.id ?? '').padStart(5, '0');
-    const target = targetIds.get(rawId);
-    if (!target || !feat.geometry) continue;
+  let usedRemote = false;
 
-    const rawPolys: MultiPolygonCoords =
-      feat.geometry.type === 'Polygon'
-        ? [feat.geometry.coordinates]
-        : feat.geometry.coordinates;
-
-    // Tolerancia de alta precisión (0.0008°, ~80m) para zoom profundo de hasta 18x sin perder costas ni bordes
-    const sorted = [...rawPolys].sort((a, b) => ringArea(b[0]!) - ringArea(a[0]!));
-    const kept: MultiPolygonCoords = [];
-    sorted.forEach((poly, idx) => {
-      if (idx === 0 || ringArea(poly[0]!) >= 0.0004) {
-        const simp = simplifyPolygon(poly, 0.0008);
-        if (simp) kept.push(simp);
+  if (!fromShardsFlag) {
+    try {
+      console.log(
+        `[geo:prepare:deptos] Descargando en memoria ${OFFICIAL_URL} para filtrar ${targetIds.size} departamentos con datos confiables...`
+      );
+      const res = await fetch(OFFICIAL_URL, {
+        headers: { 'User-Agent': 'atlas-quimico-ar/0.1 (georef-sync)' },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) {
+        throw new Error(`HTTP ${res.status} al descargar ${OFFICIAL_URL}`);
       }
-    });
+      const rawBuffer = Buffer.from(await res.arrayBuffer());
+      rawHash = sha256(rawBuffer);
+      fechaDescarga = new Date().toISOString().slice(0, 10);
+      const rawGeo = JSON.parse(rawBuffer.toString('utf-8')) as {
+        type: string;
+        features: GeorefDeptFeature[];
+      };
 
-    if (kept.length === 0) continue;
+      console.log(
+        `[geo:prepare:deptos] Descargados ${Math.round(rawBuffer.byteLength / 1024 / 1024)} MB (${rawGeo.features.length} departamentos totales en IGN/Georef). Hash: ${rawHash}`
+      );
 
-    outFeatures.push({
-      type: 'Feature',
-      properties: {
-        id: rawId,
-        nombre: target.nombre,
-        provincia_id: target.provincia_id,
-        provincia_nombre:
-          feat.properties?.provincia?.nombre ?? feat.properties?.provincia_nombre ?? '',
-      },
-      geometry:
-        kept.length === 1
-          ? { type: 'Polygon', coordinates: kept[0]! }
-          : { type: 'MultiPolygon', coordinates: kept },
-    });
+      for (const feat of rawGeo.features) {
+        const rawId = String(feat.properties?.id ?? '').padStart(5, '0');
+        const target = targetIds.get(rawId);
+        if (!target || !feat.geometry) continue;
+
+        const rawPolys: MultiPolygonCoords =
+          feat.geometry.type === 'Polygon'
+            ? [feat.geometry.coordinates]
+            : feat.geometry.coordinates;
+
+        // Tolerancia de alta precisión (0.0008°, ~80m) para zoom profundo de hasta 18x sin perder costas ni bordes
+        const sorted = [...rawPolys].sort((a, b) => ringArea(b[0]!) - ringArea(a[0]!));
+        const kept: MultiPolygonCoords = [];
+        sorted.forEach((poly, idx) => {
+          if (idx === 0 || ringArea(poly[0]!) >= 0.0004) {
+            const simp = simplifyPolygon(poly, 0.0008);
+            if (simp) kept.push(simp);
+          }
+        });
+
+        if (kept.length === 0) continue;
+
+        outFeatures.push({
+          type: 'Feature',
+          properties: {
+            id: rawId,
+            nombre: target.nombre,
+            provincia_id: target.provincia_id,
+            provincia_nombre:
+              feat.properties?.provincia?.nombre ??
+              feat.properties?.provincia_nombre ??
+              provNameById.get(target.provincia_id) ??
+              '',
+          },
+          geometry:
+            kept.length === 1
+              ? { type: 'Polygon', coordinates: kept[0]! }
+              : { type: 'MultiPolygon', coordinates: kept },
+        });
+      }
+      usedRemote = true;
+    } catch (err) {
+      console.warn(
+        `[geo:prepare:deptos] Aviso: fallo Georef remoto (${err instanceof Error ? err.message : String(err)}); extrayendo ${targetIds.size} departamentos desde shards locales IGN.`
+      );
+    }
+  }
+
+  if (!usedRemote) {
+    const provsNeeded = Array.from(new Set([...targetIds.values()].map((d) => d.provincia_id))).sort();
+    for (const provId of provsNeeded) {
+      const shardPath = path.join(SHARDS_DIR, `${provId}.json`);
+      const shard = JSON.parse(await fs.readFile(shardPath, 'utf-8')) as {
+        features: Array<{
+          properties: { id: string; nombre: string; provincia_id: string };
+          geometry: OutDeptFeature['geometry'];
+        }>;
+      };
+      for (const feat of shard.features) {
+        const target = targetIds.get(feat.properties.id);
+        if (!target || !feat.geometry) continue;
+        outFeatures.push({
+          type: 'Feature',
+          properties: {
+            id: target.departamento_id,
+            nombre: target.nombre,
+            provincia_id: target.provincia_id,
+            provincia_nombre: provNameById.get(target.provincia_id) ?? '',
+          },
+          geometry: feat.geometry,
+        });
+      }
+    }
   }
 
   outFeatures.sort((a, b) => a.properties.id.localeCompare(b.properties.id));
@@ -205,16 +266,12 @@ async function main() {
   await fs.mkdir(GEO_DIR, { recursive: true });
   await fs.writeFile(OUT_GEO_PATH, outJson, 'utf-8');
 
-  const manifest = JSON.parse(await fs.readFile(MANIFEST_GEO_PATH, 'utf-8')) as Record<
-    string,
-    unknown
-  >;
   const existingValidated = (manifest.archivos_validados ?? {}) as Record<string, unknown>;
   manifest.departamentos_oficial = {
     fuente: 'API Georef — División político-territorial de Departamentos (IGN / datos.gob.ar)',
     organismo: 'IGN / Secretaría de Innovación, Ciencia y Tecnología',
     url: OFFICIAL_URL,
-    fecha_descarga: new Date().toISOString().slice(0, 10),
+    fecha_descarga: fechaDescarga,
     hash_raw: rawHash,
     criterio: 'Solo departamentos con tiene_datos_confiables = true en departamentos.json',
   };

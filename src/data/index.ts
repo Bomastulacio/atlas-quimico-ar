@@ -1014,6 +1014,28 @@ export function getFichaEmpresa(empresaId: string): FichaEmpresa | undefined {
   if (!base) return undefined;
 
   const idx = loadIndexes();
+  const empresaMatriz = base.empresa.empresa_matriz_id
+    ? (idx.empresaById.get(base.empresa.empresa_matriz_id) ?? null)
+    : null;
+  const sociedadesVinculadas = idx.filialesByMatriz.get(empresaId) ?? [];
+
+  // Si es un grupo/holding sin plantas directas asignadas, consolida las plantas de sus filiales en la ficha nacional
+  // manteniendo intacta la atribución jurídica por localidad (plantasByEmpresa) en el mapa 3D.
+  const plantasEfectivas =
+    base.plantas.length === 0 &&
+    base.empresa.rol_societario === 'holding' &&
+    sociedadesVinculadas.length > 0
+      ? getEmpresasConPlantas()
+          .filter((item) => item.empresa.empresa_matriz_id === empresaId)
+          .flatMap((item) => item.plantas)
+      : base.plantas;
+
+  const prodSeen = new Set<string>();
+  const productosEfectivos: Producto[] = [];
+  const provSeen = new Set<string>();
+  const provinciasEfectivas: Provincia[] = [];
+  let unidadesEfectivasCount = 0;
+
   const byProv = new Map<string, FichaEmpresaProvinciaGrupo>();
   const procSeen = new Set<string>();
   const procesosUnicos: Proceso[] = [];
@@ -1023,11 +1045,20 @@ export function getFichaEmpresa(empresaId: string): FichaEmpresa | undefined {
     citedIds.add(bcraCuitFuenteId);
   }
 
-  for (const pl of base.plantas) {
+  for (const pl of plantasEfectivas) {
     citedIds.add(pl.procedencia.fuente_id);
     if (pl.capacidad?.procedencia?.fuente_id) {
       citedIds.add(pl.capacidad.procedencia.fuente_id);
     }
+    if (!prodSeen.has(pl.producto.producto_id)) {
+      prodSeen.add(pl.producto.producto_id);
+      productosEfectivos.push(pl.producto);
+    }
+    if (!provSeen.has(pl.provincia.provincia_id)) {
+      provSeen.add(pl.provincia.provincia_id);
+      provinciasEfectivas.push(pl.provincia);
+    }
+    unidadesEfectivasCount += pl.unidades.length;
 
     let grp = byProv.get(pl.provincia.provincia_id);
     if (!grp) {
@@ -1047,6 +1078,10 @@ export function getFichaEmpresa(empresaId: string): FichaEmpresa | undefined {
 
     for (const u of pl.unidades) {
       citedIds.add(u.procedencia.fuente_id);
+      if (!prodSeen.has(u.producto.producto_id)) {
+        prodSeen.add(u.producto.producto_id);
+        productosEfectivos.push(u.producto);
+      }
       if (!procSeen.has(u.proceso.proceso_id)) {
         procSeen.add(u.proceso.proceso_id);
         procesosUnicos.push(u.proceso);
@@ -1057,14 +1092,15 @@ export function getFichaEmpresa(empresaId: string): FichaEmpresa | undefined {
     }
   }
 
+  for (const filial of sociedadesVinculadas) {
+    citedIds.add(filial.procedencia.fuente_id);
+    const fBcra = `bcra-cuit-${filial.empresa_id}`;
+    if (idx.fuenteById.has(fBcra)) citedIds.add(fBcra);
+  }
+
   const complejosPorProvincia = [...byProv.values()].sort((a, b) =>
     a.provincia.nombre.localeCompare(b.provincia.nombre, 'es')
   );
-
-  const empresaMatriz = base.empresa.empresa_matriz_id
-    ? (idx.empresaById.get(base.empresa.empresa_matriz_id) ?? null)
-    : null;
-  const sociedadesVinculadas = idx.filialesByMatriz.get(empresaId) ?? [];
 
   const vinculosComoProveedor = (idx.vinculosPorProveedor.get(empresaId) ?? [])
     .map((v) => hydrateVinculoB2B(v, idx))
@@ -1082,6 +1118,10 @@ export function getFichaEmpresa(empresaId: string): FichaEmpresa | undefined {
 
   const ficha: FichaEmpresa = {
     ...base,
+    plantas: plantasEfectivas,
+    productos: productosEfectivos,
+    provincias: provinciasEfectivas,
+    unidadesCount: unidadesEfectivasCount,
     complejosPorProvincia,
     procesosUnicos,
     fuentesCitadas,

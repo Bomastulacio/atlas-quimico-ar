@@ -169,27 +169,39 @@ function getZoneHex(tipo: Departamento['tipo_zona']): string {
 function shortEmpresaOrPlanta(pl: PlantaConEmpresa): string {
   if (pl.empresaNombre) {
     return pl.empresaNombre
-      .replace(/\s*S\.A\.I\.C\.A\.?|\s*S\.A\.I\.C\.?|\s*S\.A\.?|\s*S\.R\.L\.?/gi, '')
+      .replace(
+        /\s*S\.A\.I\.C\.A\.?|\s*S\.A\.I\.C\.?|\s*C\.I\.A\.S\.A\.?|\s*S\.A\.U\.?|\s*S\.A\.?|\s*S\.R\.L\.?|\s*Pty\.?\s*Limited\.?/gi,
+        ''
+      )
       .replace(/\s*\([^)]*\)/g, '')
       .trim()
-      .slice(0, 20);
+      .slice(0, 22);
   }
-  return pl.nombre.split('(')[0]!.trim().slice(0, 20);
+  return pl.nombre.split('(')[0]!.trim().slice(0, 22);
 }
 
 function shortPlantSpecialty(pl: PlantaConEmpresa, prod: Producto): string {
   const n = pl.nombre.toLowerCase();
   if (n.includes('unipar')) return 'Cloro-PVC';
   if (n.includes('dow')) return 'Polietileno';
-  if (n.includes('cie') || n.includes('ensenada')) return 'BTX Ensenada';
+  if (n.includes('cie')) return 'BTX Ensenada';
+  if (n.includes('puerto general san mart') || n.includes('pgsm')) return 'Estireno PGSM';
+  if (n.includes('zárate') || n.includes('zarate')) return 'Poliestireno';
+  if (n.includes('ramallo')) return 'Ramallo';
+  if (n.includes('amalí') || n.includes("l'amali") || n.includes('amali')) return "L'Amalí";
+  if (n.includes('el alto')) return 'El Alto';
+  if (n.includes('zapala')) return 'Zapala';
   if (n.includes('fenix') || n.includes('fénix') || n.includes('rincón') || n.includes('rincon')) {
     return 'Litio DLE';
   }
   if (n.includes('olaroz')) return 'Litio Solar';
+  if (prod.producto_id === 'polipropileno') return 'Polipropileno';
+  if (prod.producto_id === 'soja') return 'Soja';
+  if (prod.producto_id === 'biodiesel') return 'Biodiésel';
   if (prod.producto_id === 'galvanizado-caliente') return 'Galvanizado';
   if (prod.producto_id === 'farmoquimica-ifa') return 'IFAs GMP';
   if (prod.producto_id === 'aceite-oliva') return 'Oliva V.E.';
-  if (prod.producto_id === 'tanino-quebracho') return 'Tanino';
+  if (prod.producto_id === 'tanino-quebracho') return 'Quebracho';
   if (prod.producto_id === 'resina-colofonia') return 'Colofonia';
   return prod.nombre.split(' ')[0]!;
 }

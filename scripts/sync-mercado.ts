@@ -77,6 +77,36 @@ const CATALOGO_EMPRESAS: EmpresaCatalogoMercado[] = [
     fuente_precio: 'BYMA vía Yahoo Finance (MOLA.BA)',
   },
   {
+    empresa_id: 'pampa-energia-sa',
+    tipo_cotizacion: 'directa_local',
+    entidad_cotizante: 'Pampa Energía S.A. (BYMA: PAMP / NYSE: PAM)',
+    ticker: 'PAMP',
+    ticker_feed: 'PAMP.BA',
+    bolsa: 'BYMA',
+    moneda_origen: 'ARS',
+    acciones_circulacion: 1_359_606_137,
+    nota_cotizacion:
+      'Cotización directa en BYMA (PAMP) y ADS en NYSE (PAM, 1 ADS = 25 acciones). Capitalización calculada sobre 1.359.606.137 acciones ordinarias en circulación al 31/12/2025.',
+    fuente_acciones:
+      'Pampa Energía S.A. Form 20-F FY2025 ante SEC (1.359.606.137 acciones en circulación al 31/12/2025)',
+    fuente_precio: 'BYMA vía Yahoo Finance (PAMP.BA)',
+  },
+  {
+    empresa_id: 'loma-negra-ciasa',
+    tipo_cotizacion: 'directa_local',
+    entidad_cotizante: 'Loma Negra C.I.A.S.A. (BYMA: LOMA / NYSE: LOMA)',
+    ticker: 'LOMA',
+    ticker_feed: 'LOMA.BA',
+    bolsa: 'BYMA',
+    moneda_origen: 'ARS',
+    acciones_circulacion: 583_483_151,
+    nota_cotizacion:
+      'Cotización directa en BYMA (LOMA) y ADS en NYSE (LOMA, 1 ADS = 5 acciones). Capitalización calculada sobre 583.483.151 acciones ordinarias en circulación al 31/12/2025.',
+    fuente_acciones:
+      'Loma Negra C.I.A.S.A. Form 20-F FY2025 ante SEC (583.483.151 acciones ordinarias al 31/12/2025)',
+    fuente_precio: 'BYMA vía Yahoo Finance (LOMA.BA)',
+  },
+  {
     empresa_id: 'rio-tinto-litio-ar',
     tipo_cotizacion: 'matriz_global',
     entidad_cotizante: 'Rio Tinto Group (DLC)',

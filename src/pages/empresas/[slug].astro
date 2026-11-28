@@ -8,9 +8,9 @@ import {
   getFichaEmpresa,
   getMercadoSnapshot,
   getSearchIndex,
-} from '@/data';
-import { getCategoryAccent } from '@/lib/categoryAccent';
-import type { Empresa, Planta, UnidadPlanta, VinculoB2B } from '@/schemas';
+} from "@/data";
+import { getCategoryAccent } from "@/lib/categoryAccent";
+import type { Empresa, Planta, UnidadPlanta, VinculoB2B } from "@/schemas";
 
 export function getStaticPaths() {
   return getEmpresas().map((emp) => ({
@@ -42,7 +42,9 @@ const {
   vinculosComoProveedor,
   vinculosComoCliente,
 } = ficha;
-const primaryAccent = productos[0] ? getCategoryAccent(productos[0].categoria) : '#111214';
+const primaryAccent = productos[0]
+  ? getCategoryAccent(productos[0].categoria)
+  : "#111214";
 
 const CAPITAL_LABEL: Record<Empresa["tipo_capital"], string> = {
   nacional: "Capital nacional",
@@ -52,30 +54,30 @@ const CAPITAL_LABEL: Record<Empresa["tipo_capital"], string> = {
   sin_datos: "Sin datos de capital",
 };
 
-const ROL_SOCIETARIO_LABEL: Record<Empresa['rol_societario'], string> = {
-  operadora_industrial: 'Operadora industrial',
-  logistica_puerto: 'Logística y puertos',
-  energia_utilidades: 'Energía y utilidades',
-  comercializadora: 'Comercialización y red minorista',
-  ingenieria_servicios: 'Ingeniería y montajes',
-  vpu_rigi: 'Vehículo de Proyecto Único (RIGI)',
-  holding: 'Grupo / holding corporativo',
-  agrupamiento: 'Agrupamiento sectorial',
+const ROL_SOCIETARIO_LABEL: Record<Empresa["rol_societario"], string> = {
+  operadora_industrial: "Operadora industrial",
+  logistica_puerto: "Logística y puertos",
+  energia_utilidades: "Energía y utilidades",
+  comercializadora: "Comercialización y red minorista",
+  ingenieria_servicios: "Ingeniería y montajes",
+  vpu_rigi: "Vehículo de Proyecto Único (RIGI)",
+  holding: "Grupo / holding corporativo",
+  agrupamiento: "Agrupamiento sectorial",
 };
 
 const TIPO_VINCULO_LABEL: Record<VinculoB2B['tipo_vinculo'], string> = {
   suministro_insumo: 'Suministro de insumo',
   energia_electrica: 'Energía eléctrica',
   logistica_ducto: 'Transporte por ducto',
-  logistica_puerto: 'Terminal portuaria',
+  logistica_puerto: 'Logística portuaria / ferroviaria',
   ingenieria_montaje: 'Ingeniería y montaje',
   comercializacion_producto: 'Comercialización',
 };
 
-const RELACION_SOC_LABEL: Record<VinculoB2B['relacion_societaria'], string> = {
-  controlada: 'Controlada',
-  vinculada_jv: 'Vinculada / JV',
-  tercero_independiente: 'Tercero independiente',
+const RELACION_SOC_LABEL: Record<VinculoB2B["relacion_societaria"], string> = {
+  controlada: "Controlada",
+  vinculada_jv: "Vinculada / JV",
+  tercero_independiente: "Tercero independiente",
 };
 
 const ESTADO_META: Record<
@@ -174,8 +176,9 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                 >
                   Vinculada a {empresaMatriz.razon_social}
                   {empresa.participacion_matriz_pct !== null
-                    ? ` (${empresa.participacion_matriz_pct.toLocaleString('es-AR')}%)`
-                    : ''} →
+                    ? ` (${empresa.participacion_matriz_pct.toLocaleString("es-AR")}%)`
+                    : ""}{" "}
+                  →
                 </a>
               )}
             </div>
@@ -281,8 +284,9 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
               Línea de producción nacional por provincia
             </h2>
             <p class="mt-1 text-[14px] text-ink-muted">
-              Cada bloque refleja únicamente el complejo y las unidades operativas radicadas en esa
-              jurisdicción, preservando la independencia territorial en el mapa 3D.
+              Cada bloque refleja únicamente el complejo y las unidades
+              operativas radicadas en esa jurisdicción, preservando la
+              independencia territorial en el mapa 3D.
             </p>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -312,9 +316,14 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                     {grupo.provincia.nombre}
                   </h3>
                   <p class="text-[13px] text-ink-muted tabular-nums">
-                    Región {grupo.provincia.region} · Georef {grupo.provincia.provincia_id} ({grupo.provincia.iso_3166_2}) ·{' '}
-                    {grupo.plantas.length} {grupo.plantas.length === 1 ? 'complejo' : 'complejos'} ·{' '}
-                    {grupo.unidadesCount} {grupo.unidadesCount === 1 ? 'unidad de proceso' : 'unidades de proceso'}
+                    Región {grupo.provincia.region} · Georef{" "}
+                    {grupo.provincia.provincia_id} ({grupo.provincia.iso_3166_2}
+                    ) · {grupo.plantas.length}{" "}
+                    {grupo.plantas.length === 1 ? "complejo" : "complejos"} ·{" "}
+                    {grupo.unidadesCount}{" "}
+                    {grupo.unidadesCount === 1
+                      ? "unidad de proceso"
+                      : "unidades de proceso"}
                   </p>
                 </div>
                 <a
@@ -337,24 +346,30 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                       <div class="flex flex-wrap items-start justify-between gap-4">
                         <div>
                           <div class="flex flex-wrap items-center gap-2">
-                            <span class={`h-2 w-2 rounded-full ${estado.dot}`} />
-                            <span class="text-[12px] font-medium text-ink-muted">{estado.label}</span>
+                            <span
+                              class={`h-2 w-2 rounded-full ${estado.dot}`}
+                            />
+                            <span class="text-[12px] font-medium text-ink-muted">
+                              {estado.label}
+                            </span>
                             <span class="text-rule-strong/30">·</span>
                             <span class="text-[12.5px] text-ink-muted tabular-nums">
                               {pl.localidad}
-                              {pl.departamento ? ` (${pl.departamento.nombre} · Georef ${pl.departamento.departamento_id})` : ''}
+                              {pl.departamento
+                                ? ` (${pl.departamento.nombre} · Georef ${pl.departamento.departamento_id})`
+                                : ""}
                             </span>
                           </div>
                           <h4 class="mt-1 font-display text-[17px] font-medium text-ink">
                             {pl.nombre}
                           </h4>
                           <p class="mt-1 text-[13px] text-ink-muted tabular-nums">
-                            Coordenadas WGS84: {pl.lat.toFixed(3)}, {pl.lon.toFixed(3)} · Capacidad
-                            declarada:{' '}
+                            Coordenadas WGS84: {pl.lat.toFixed(3)},{" "}
+                            {pl.lon.toFixed(3)} · Capacidad declarada:{" "}
                             <strong class="font-medium text-ink">
-                              {pl.capacidad.estado === 'dato'
-                                ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
-                                : 'Sin datos públicos'}
+                              {pl.capacidad.estado === "dato"
+                                ? `${pl.capacidad.valor.toLocaleString("es-AR")} ${pl.capacidad.unidad}`
+                                : "Sin datos públicos"}
                             </strong>
                           </p>
                         </div>
@@ -384,8 +399,12 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                                 <th class="px-4 py-2.5">Unidad operativa</th>
                                 <th class="px-4 py-2.5">Rol</th>
                                 <th class="px-4 py-2.5">Capacidad nominal</th>
-                                <th class="px-4 py-2.5">Proceso químico asociado</th>
-                                <th class="px-4 py-2.5 text-right">Ingeniería</th>
+                                <th class="px-4 py-2.5">
+                                  Proceso químico asociado
+                                </th>
+                                <th class="px-4 py-2.5 text-right">
+                                  Ingeniería
+                                </th>
                               </tr>
                             </thead>
                             <tbody class="divide-y divide-rule bg-stone-surface">
@@ -403,12 +422,14 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                                     </span>
                                   </td>
                                   <td class="px-4 py-3 whitespace-nowrap tabular-nums text-ink">
-                                    {u.capacidad.estado === 'dato'
-                                      ? `${u.capacidad.valor.toLocaleString('es-AR')} ${u.capacidad.unidad}`
-                                      : 'Sin datos públicos'}
+                                    {u.capacidad.estado === "dato"
+                                      ? `${u.capacidad.valor.toLocaleString("es-AR")} ${u.capacidad.unidad}`
+                                      : "Sin datos públicos"}
                                   </td>
                                   <td class="px-4 py-3 text-ink-muted">
-                                    <span class="font-medium text-ink">{u.proceso.nombre}</span>
+                                    <span class="font-medium text-ink">
+                                      {u.proceso.nombre}
+                                    </span>
                                   </td>
                                   <td class="px-4 py-3 text-right whitespace-nowrap">
                                     <a
@@ -439,11 +460,13 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
       <section class="mt-12 space-y-5">
         <div class="border-b border-rule pb-4">
           <h2 class="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
-            Estructura societaria y CUITs vinculados ({sociedadesVinculadas.length})
+            Estructura societaria y CUITs vinculados (
+            {sociedadesVinculadas.length})
           </h2>
           <p class="mt-1 text-[14px] text-ink-muted">
-            Sociedades jurídicas operadoras, energéticas, logísticas, de ingeniería y vehículos RIGI
-            con CUIT independiente verificados en BCRA y memorias auditadas.
+            Sociedades jurídicas operadoras, energéticas, logísticas, de
+            ingeniería y vehículos RIGI con CUIT independiente verificados en
+            BCRA y memorias auditadas.
           </p>
         </div>
 
@@ -468,10 +491,12 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                     >
                       {filial.razon_social}
                     </a>
-                    <p class="mt-0.5 text-[12px] text-ink-muted">{filial.hechos_verificables}</p>
+                    <p class="mt-0.5 text-[12px] text-ink-muted">
+                      {filial.hechos_verificables}
+                    </p>
                   </td>
                   <td class="px-4 py-3 whitespace-nowrap tabular-nums text-ink">
-                    {filial.cuit ? `CUIT ${filial.cuit}` : 'Sin datos públicos'}
+                    {filial.cuit ? `CUIT ${filial.cuit}` : "Sin datos públicos"}
                   </td>
                   <td class="px-4 py-3 whitespace-nowrap">
                     <span class="border border-rule bg-stone-bg px-2 py-0.5 text-[11.5px] text-ink">
@@ -480,8 +505,8 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                   </td>
                   <td class="px-4 py-3 whitespace-nowrap tabular-nums text-ink">
                     {filial.participacion_matriz_pct !== null
-                      ? `${filial.participacion_matriz_pct.toLocaleString('es-AR')}%`
-                      : 'Sin datos'}
+                      ? `${filial.participacion_matriz_pct.toLocaleString("es-AR")}%`
+                      : "Sin datos"}
                   </td>
                   <td class="px-4 py-3 text-right whitespace-nowrap">
                     <a
@@ -507,15 +532,17 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
             Red de suministros y servicios B2B verificados
           </h2>
           <p class="mt-1 text-[14px] text-ink-muted">
-            Vínculos proveedor-cliente registrados únicamente cuando constan explícitamente en
-            estados financieros auditados, presentaciones CNV/SEC o boletines oficiales.
+            Vínculos proveedor-cliente registrados únicamente cuando constan
+            explícitamente en estados financieros auditados, presentaciones
+            CNV/SEC o boletines oficiales.
           </p>
         </div>
 
         {vinculosComoCliente.length > 0 && (
           <div class="space-y-3">
             <h3 class="font-display text-[17px] font-medium text-ink">
-              Proveedores verificados aguas arriba ({vinculosComoCliente.length})
+              Proveedores verificados aguas arriba ({vinculosComoCliente.length}
+              )
             </h3>
             <div class="overflow-x-auto border border-rule bg-stone-surface">
               <table class="w-full min-w-[760px] border-collapse text-left text-[13px]">
@@ -539,7 +566,9 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                           {v.proveedor.razon_social}
                         </a>
                         <p class="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
-                          {v.proveedor.cuit ? `CUIT ${v.proveedor.cuit}` : 'CUIT sin datos'}
+                          {v.proveedor.cuit
+                            ? `CUIT ${v.proveedor.cuit}`
+                            : "CUIT sin datos"}
                         </p>
                       </td>
                       <td class="px-4 py-3 whitespace-nowrap">
@@ -557,9 +586,9 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                         {RELACION_SOC_LABEL[v.relacion_societaria]}
                       </td>
                       <td class="px-4 py-3 whitespace-nowrap tabular-nums font-medium text-ink">
-                        {v.volumen.estado === 'dato'
-                          ? `${v.volumen.valor.toLocaleString('es-AR')} ${v.volumen.unidad}`
-                          : 'Sin datos públicos'}
+                        {v.volumen.estado === "dato"
+                          ? `${v.volumen.valor.toLocaleString("es-AR")} ${v.volumen.unidad}`
+                          : "Sin datos públicos"}
                       </td>
                     </tr>
                   ))}
@@ -572,7 +601,8 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
         {vinculosComoProveedor.length > 0 && (
           <div class="space-y-3">
             <h3 class="font-display text-[17px] font-medium text-ink">
-              Clientes y destinos verificados aguas abajo ({vinculosComoProveedor.length})
+              Clientes y destinos verificados aguas abajo (
+              {vinculosComoProveedor.length})
             </h3>
             <div class="overflow-x-auto border border-rule bg-stone-surface">
               <table class="w-full min-w-[760px] border-collapse text-left text-[13px]">
@@ -596,8 +626,12 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                           {v.cliente.razon_social}
                         </a>
                         <p class="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
-                          {v.cliente.cuit ? `CUIT ${v.cliente.cuit}` : 'CUIT sin datos'}
-                          {v.plantaCliente ? ` · ${v.plantaCliente.nombre}` : ''}
+                          {v.cliente.cuit
+                            ? `CUIT ${v.cliente.cuit}`
+                            : "CUIT sin datos"}
+                          {v.plantaCliente
+                            ? ` · ${v.plantaCliente.nombre}`
+                            : ""}
                         </p>
                       </td>
                       <td class="px-4 py-3 whitespace-nowrap">
@@ -615,9 +649,9 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                         {RELACION_SOC_LABEL[v.relacion_societaria]}
                       </td>
                       <td class="px-4 py-3 whitespace-nowrap tabular-nums font-medium text-ink">
-                        {v.volumen.estado === 'dato'
-                          ? `${v.volumen.valor.toLocaleString('es-AR')} ${v.volumen.unidad}`
-                          : 'Sin datos públicos'}
+                        {v.volumen.estado === "dato"
+                          ? `${v.volumen.valor.toLocaleString("es-AR")} ${v.volumen.unidad}`
+                          : "Sin datos públicos"}
                       </td>
                     </tr>
                   ))}

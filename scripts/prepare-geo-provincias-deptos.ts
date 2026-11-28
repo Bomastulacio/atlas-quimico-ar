@@ -122,67 +122,126 @@ async function main() {
   const activeMap = new Map(
     deptosJson.filter((d) => d.tiene_datos_confiables).map((d) => [d.departamento_id, d])
   );
+  const manifestPath = path.join(OUT_DIR, 'manifest.json');
+  const fromShardsFlag = process.argv.includes('--from-shards');
 
-  console.log(`[geo:provincias] Descargando en memoria ${OFFICIAL_URL}...`);
-  const res = await fetch(OFFICIAL_URL, {
-    headers: { 'User-Agent': 'atlas-quimico-ar/0.1 (georef-provincias-shards)' },
-  });
-  if (!res.ok) throw new Error(`HTTP ${res.status} al descargar ${OFFICIAL_URL}`);
-
-  const rawBuffer = Buffer.from(await res.arrayBuffer());
-  const rawHash = sha256(rawBuffer);
-  const rawGeo = JSON.parse(rawBuffer.toString('utf-8')) as {
-    type: string;
-    features: GeorefDeptFeature[];
-  };
-
+  let rawHash = '';
+  let fechaDescarga = new Date().toISOString().slice(0, 10);
   const byProv = new Map<string, ProvinceDeptShardFeature[]>();
 
-  for (const feat of rawGeo.features) {
-    const rawId = String(feat.properties?.id ?? '').padStart(5, '0');
-    const provId = String(
-      feat.properties?.provincia?.id ?? feat.properties?.provincia_id ?? rawId.slice(0, 2)
-    ).padStart(2, '0');
-    if (!feat.geometry) continue;
-    // Excluir sector antártico e islas australes gigantes del shard 94 continental para encuadre limpio de Río Grande / Ushuaia / Tolhuin
-    if (rawId === '94028' || rawId === '94021') continue;
+  let usedRemote = false;
+  if (!fromShardsFlag) {
+    try {
+      console.log(`[geo:provincias] Descargando en memoria ${OFFICIAL_URL}...`);
+      const res = await fetch(OFFICIAL_URL, {
+        headers: { 'User-Agent': 'atlas-quimico-ar/0.1 (georef-provincias-shards)' },
+        signal: AbortSignal.timeout(30_000),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status} al descargar ${OFFICIAL_URL}`);
 
-    const isActive = activeMap.has(rawId);
-    // CABA y conurbano son polígonos chicos: usar mayor precisión para que no pierdan forma
-    const isCompactUrban = provId === '02' || (provId === '06' && ringArea(
-      feat.geometry.type === 'Polygon' ? feat.geometry.coordinates[0]! : feat.geometry.coordinates[0]![0]!
-    ) < 0.08);
-    const tol = isActive || isCompactUrban ? 0.0008 : 0.0016;
+      const rawBuffer = Buffer.from(await res.arrayBuffer());
+      rawHash = sha256(rawBuffer);
+      const rawGeo = JSON.parse(rawBuffer.toString('utf-8')) as {
+        type: string;
+        features: GeorefDeptFeature[];
+      };
 
-    const rawPolys: MultiPolygonCoords =
-      feat.geometry.type === 'Polygon' ? [feat.geometry.coordinates] : feat.geometry.coordinates;
+      for (const feat of rawGeo.features) {
+        const rawId = String(feat.properties?.id ?? '').padStart(5, '0');
+        const provId = String(
+          feat.properties?.provincia?.id ?? feat.properties?.provincia_id ?? rawId.slice(0, 2)
+        ).padStart(2, '0');
+        if (!feat.geometry) continue;
+        // Excluir sector antártico e islas australes gigantes del shard 94 continental para encuadre limpio de Río Grande / Ushuaia / Tolhuin
+        if (rawId === '94028' || rawId === '94021') continue;
 
-    const sorted = [...rawPolys].sort((a, b) => ringArea(b[0]!) - ringArea(a[0]!));
-    const kept: MultiPolygonCoords = [];
-    sorted.forEach((poly, idx) => {
-      if (idx === 0 || ringArea(poly[0]!) >= 0.0005) {
-        const simp = simplifyPolygon(poly, tol);
-        if (simp) kept.push(simp);
+        const isActive = activeMap.has(rawId);
+        // CABA y conurbano son polígonos chicos: usar mayor precisión para que no pierdan forma
+        const isCompactUrban =
+          provId === '02' ||
+          (provId === '06' &&
+            ringArea(
+              feat.geometry.type === 'Polygon'
+                ? feat.geometry.coordinates[0]!
+                : feat.geometry.coordinates[0]![0]!
+            ) < 0.08);
+        const tol = isActive || isCompactUrban ? 0.0008 : 0.0016;
+
+        const rawPolys: MultiPolygonCoords =
+          feat.geometry.type === 'Polygon' ? [feat.geometry.coordinates] : feat.geometry.coordinates;
+
+        const sorted = [...rawPolys].sort((a, b) => ringArea(b[0]!) - ringArea(a[0]!));
+        const kept: MultiPolygonCoords = [];
+        sorted.forEach((poly, idx) => {
+          if (idx === 0 || ringArea(poly[0]!) >= 0.0005) {
+            const simp = simplifyPolygon(poly, tol);
+            if (simp) kept.push(simp);
+          }
+        });
+        if (kept.length === 0) continue;
+
+        const activeRow = activeMap.get(rawId);
+        const list = byProv.get(provId) ?? [];
+        list.push({
+          type: 'Feature',
+          properties: {
+            id: rawId,
+            nombre: activeRow?.nombre ?? feat.properties?.nombre ?? rawId,
+            provincia_id: provId,
+            activo: isActive,
+          },
+          geometry:
+            kept.length === 1
+              ? { type: 'Polygon', coordinates: kept[0]! }
+              : { type: 'MultiPolygon', coordinates: kept },
+        });
+        byProv.set(provId, list);
       }
-    });
-    if (kept.length === 0) continue;
+      usedRemote = true;
+    } catch (err) {
+      console.warn(
+        `[geo:provincias] Aviso: fallo Georef remoto (${err instanceof Error ? err.message : String(err)}); usando shards oficiales locales cacheados en public/geo/provincias/.`
+      );
+    }
+  }
 
-    const activeRow = activeMap.get(rawId);
-    const list = byProv.get(provId) ?? [];
-    list.push({
-      type: 'Feature',
-      properties: {
-        id: rawId,
-        nombre: activeRow?.nombre ?? feat.properties?.nombre ?? rawId,
-        provincia_id: provId,
-        activo: isActive,
-      },
-      geometry:
-        kept.length === 1
-          ? { type: 'Polygon', coordinates: kept[0]! }
-          : { type: 'MultiPolygon', coordinates: kept },
-    });
-    byProv.set(provId, list);
+  if (!usedRemote) {
+    const prevManifest = JSON.parse(await fs.readFile(manifestPath, 'utf-8')) as {
+      hash_raw?: string;
+      fecha_descarga?: string;
+    };
+    rawHash = prevManifest.hash_raw ?? '';
+    fechaDescarga = prevManifest.fecha_descarga ?? fechaDescarga;
+    const files = (await fs.readdir(OUT_DIR)).filter((f) => /^\d{2}\.json$/.test(f)).sort();
+    for (const file of files) {
+      const shard = JSON.parse(await fs.readFile(path.join(OUT_DIR, file), 'utf-8')) as {
+        provincia_id: string;
+        features: ProvinceDeptShardFeature[];
+      };
+      const updatedFeatures = shard.features.map((feat) => {
+        const activeRow = activeMap.get(feat.properties.id);
+        return {
+          ...feat,
+          properties: {
+            ...feat.properties,
+            nombre: activeRow?.nombre ?? feat.properties.nombre,
+            activo: Boolean(activeRow),
+          },
+        };
+      });
+      byProv.set(shard.provincia_id, updatedFeatures);
+    }
+  }
+
+  const foundActives = new Set<string>();
+  for (const list of byProv.values()) {
+    for (const f of list) {
+      if (f.properties.activo) foundActives.add(f.properties.id);
+    }
+  }
+  const missingActives = [...activeMap.keys()].filter((id) => !foundActives.has(id));
+  if (missingActives.length > 0) {
+    throw new Error(`Faltan polígonos Georef en shards para: ${missingActives.join(', ')}`);
   }
 
   await fs.mkdir(OUT_DIR, { recursive: true });
@@ -215,7 +274,7 @@ async function main() {
     version: 1,
     fuente: OFFICIAL_URL,
     organismo: 'IGN / API Georef v2.0',
-    fecha_descarga: new Date().toISOString().slice(0, 10),
+    fecha_descarga: fechaDescarga,
     hash_raw: rawHash,
     total_provincias: Object.keys(shardsMeta).length,
     total_departamentos: totalDeptos,
