@@ -1395,5 +1395,82 @@
     "hash": "sha256:e186aa3504022f7fb29a7bcad06fb518705404078f6d7c0e96f697f087ab91a3",
     "archivo_raw": null,
     "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"RIGI - RINCON MINING PTY LIMITED\", CUIT 30-71899954-1."
+  },
+  {
+    "fuente_id": "pampa-sec-20f-2025",
+    "nombre": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "Pampa Energía S.A. / U.S. SEC EDGAR",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+    "archivo_raw": null,
+    "notas": "Form 20-F FY2025 presentado el 09/04/2026: 1.359.606.137 acciones en circulación al 31/12/2025, capacidades de PGSM (estireno, SBR, etilbenceno, aromáticos, etileno, reformado), Planta Zárate (poliestireno) y co-control en TGS (26,9%) y Transener (26,3%)."
+  },
+  {
+    "fuente_id": "lomanegra-sec-20f-2025",
+    "nombre": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "Loma Negra C.I.A.S.A. / U.S. SEC EDGAR",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+    "archivo_raw": null,
+    "notas": "Form 20-F FY2025 presentado el 28/04/2026: 583.483.151 acciones ordinarias al 31/12/2025, plantas L'Amalí, El Alto (2,2 Mt), Zapala (0,4 Mt cemento / 0,2 Mt clínker), Ramallo (0,5 Mt) y concesión Ferrosur Roca S.A. (80% vía Cofesur, 3.100 km)."
+  },
+  {
+    "fuente_id": "bcra-cuit-pampa-energia-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: PAMPA ENERGIA S A (CUIT 30-52655265-9)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30526552659",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:20024043a4c8eeb7d15811befb912ac187fefad0a88a9fb7aa28a39e14b6f064",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"PAMPA ENERGIA S A\", CUIT 30-52655265-9."
+  },
+  {
+    "fuente_id": "bcra-cuit-tgs-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: TRANSPORTADORA DE GAS DEL SUR S. A. (CUIT 30-65786206-8)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30657862068",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:291adc03eb72c78feefa449cc9545cceb2352285cfc1ca3809b9e489d4fbbb33",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"TRANSPORTADORA DE GAS DEL SUR S. A.\", CUIT 30-65786206-8."
+  },
+  {
+    "fuente_id": "bcra-cuit-transener-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: COMPAÑIA DE TRANSPORTE DE ENERGIA ELECTRICA EN ALTA TENSION TRANSENER S.A. (CUIT 30-66314877-6)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30663148776",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:c99ce000318dc272bafd990b5ed8f89402baa252dbfacff39463f30fdfac1802",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"COMPA#IA DE TRANSPORTE DE ENERGIA ELECTRICA EN ALTA TEN\", CUIT 30-66314877-6."
+  },
+  {
+    "fuente_id": "bcra-cuit-loma-negra-ciasa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: LOMA NEGRA CIA INDUSTRIAL ARGENTINA S. A. (CUIT 30-50053085-1)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500530851",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:017f9c5f372de1e209a672dae4e438f106433d53d46b65e6ace251882cb51994",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"LOMA NEGRA CIA INDUSTRIAL ARGENTINA S. A.\", CUIT 30-50053085-1."
+  },
+  {
+    "fuente_id": "bcra-cuit-ferrosur-roca-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: FERROSUR ROCA S A (CUIT 30-65511804-3)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30655118043",
+    "fecha_descarga": "2026-11-28",
+    "hash": "sha256:5ecad7be37dd45b001e732ab17cfe4b52eaa907b63520d8352895791454df04d",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"FERROSUR ROCA S A\", CUIT 30-65511804-3."
   }
 ]

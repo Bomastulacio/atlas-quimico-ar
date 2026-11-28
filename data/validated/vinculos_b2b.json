@@ -313,5 +313,75 @@
       "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (130 estaciones operadas por Operadora de Estaciones de Servicios S.A. OPESSA, subsidiaria 100% controlada)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-ferrosur-lomanegra-ferrocarril",
+    "proveedor_empresa_id": "ferrosur-roca-sa",
+    "cliente_empresa_id": "loma-negra-ciasa",
+    "tipo_vinculo": "logistica_puerto",
+    "insumo_o_servicio": "Transporte ferroviario de clínker, cemento y áridos (red concesionada de 3.100 km conectando L'Amalí, Ramallo, Zapala y LomaSer)",
+    "producto_id": "cemento-clinker",
+    "planta_cliente_id": "loma-negra-lamali-olavarria",
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "dato",
+      "valor": 3100,
+      "unidad": "km de red ferroviaria",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (80% vía Cofesur S.A.U., concesión Ferrosur Roca de 3.100 km conectando L'Amalí y LomaSer)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (80% vía Cofesur S.A.U., concesión Ferrosur Roca de 3.100 km conectando L'Amalí y LomaSer)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-tgs-pampa-gas",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "pampa-energia-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte de gas natural (~60% del sistema troncal argentino) y procesamiento de NGLs en Complejo General Cerri",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (26,9% co-controlling interest vía CIESA S.A., sistema troncal TGS y Complejo General Cerri)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (26,9% co-controlling interest vía CIESA S.A., sistema troncal TGS y Complejo General Cerri)",
+      "confianza": "alta"
+    }
   }
 ]

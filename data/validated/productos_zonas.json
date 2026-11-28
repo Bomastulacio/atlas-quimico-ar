@@ -610,5 +610,149 @@
       "cita_ubicacion": "Form 20-F FY2025 Item 4 Chemical unit pág. 34 (Complejo Industrial Ensenada CIE: BTX 526.000 t/año)",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-polipropileno-ba-ensenada",
+    "producto_id": "polipropileno",
+    "provincia_id": "06",
+    "departamento_id": "06245",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "petrocuyo-web-2026",
+      "fuente": "Portal institucional y operaciones de polipropileno (Petrocuyo S.A.I.C.)",
+      "url": "https://www.petrocuyo.com/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5706e3a328532bddf36e6af90c032f40c80e99ce17049403540bb26dec2da3e3",
+      "cita_ubicacion": "Planta Industrial Ensenada (Petrocuyo) en Depto. Ensenada (06245)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-tanino-chaco-libertad",
+    "producto_id": "tanino-quebracho",
+    "provincia_id": "22",
+    "departamento_id": "22077",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "unitan-web-2026",
+      "fuente": "Portal institucional Unitán S.A.I.C.A. (Extracto de quebracho y especialidades naturales en Formosa)",
+      "url": "https://www.unitan.net/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:f518159e3922bf613673d1cb3eb08c56f6e129fdac00d70b3bfa584ef26d7f11",
+      "cita_ubicacion": "Planta Industrial Puerto Tirol (Unitán S.A.I.C.A.) en Depto. Libertad (22077)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-petroquimica-sf-sanlorenzo",
+    "producto_id": "petroquimica",
+    "provincia_id": "82",
+    "departamento_id": "82119",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Complejo Petroquímico Puerto General San Martín (Pampa Energía, Form 20-F FY2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-petroquimica-ba-zarate",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06882",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Planta Petroquímica Zárate de poliestireno (Pampa Energía, Form 20-F FY2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-cemento-ba-olavarria",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "06",
+    "departamento_id": "06595",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Complejo Industrial L'Amalí en Olavarría (Loma Negra, Form 20-F FY2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-cemento-ba-ramallo",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "06",
+    "departamento_id": "06665",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Planta Ramallo de molienda de cemento y escoria (Loma Negra, Form 20-F FY2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-cemento-catamarca-elalto",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "10",
+    "departamento_id": "10056",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Planta El Alto Catamarca 2,2 Mt/año (Loma Negra, Form 20-F FY2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-cemento-neuquen-zapala",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "58",
+    "departamento_id": "58112",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Planta Zapala Neuquén 0,4 Mt/año cemento (Loma Negra, Form 20-F FY2025)",
+      "confianza": "alta"
+    }
   }
 ]

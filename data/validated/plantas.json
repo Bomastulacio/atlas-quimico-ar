@@ -37,117 +37,6 @@
     }
   },
   {
-    "planta_id": "fenix-hombre-muerto",
-    "empresa_id": "rio-tinto-litio-ar",
-    "producto_id": "litio",
-    "provincia_id": "10",
-    "departamento_id": "10028",
-    "nombre": "Planta Fénix (Salar del Hombre Muerto)",
-    "localidad": "Antofagasta de la Sierra",
-    "lat": -25.458,
-    "lon": -67.078,
-    "estado_operativo": "operativa",
-    "capacidad": {
-      "estado": "dato",
-      "valor": 32000,
-      "unidad": "t/año LCE",
-      "procedencia": {
-        "anio": 2026,
-        "fuente_id": "riotinto-fenix-2026",
-        "fuente": "Ficha oficial de operación Fénix (Salar del Hombre Muerto, Catamarca)",
-        "url": "https://www.riotinto.com/en/operations/south-america/fenix",
-        "fecha_descarga": "2026-11-24",
-        "hash": "sha256:424d17d8d2353a97a4848a105ca616c6a483e4d0e4ced5360b1cec7cb9127e2b",
-        "cita_ubicacion": "riotinto.com/en/operations/south-america/fenix (100% Rio Tinto, 32 ktpa LCE, inicio 1997)",
-        "confianza": "alta"
-      }
-    },
-    "procedencia": {
-      "anio": 2026,
-      "fuente_id": "riotinto-fenix-2026",
-      "fuente": "Ficha oficial de operación Fénix (Salar del Hombre Muerto, Catamarca)",
-      "url": "https://www.riotinto.com/en/operations/south-america/fenix",
-      "fecha_descarga": "2026-11-24",
-      "hash": "sha256:424d17d8d2353a97a4848a105ca616c6a483e4d0e4ced5360b1cec7cb9127e2b",
-      "cita_ubicacion": "riotinto.com/en/operations/south-america/fenix (100% Rio Tinto, 32 ktpa LCE, inicio 1997)",
-      "confianza": "alta"
-    }
-  },
-  {
-    "planta_id": "olaroz-sales-de-jujuy",
-    "empresa_id": "rio-tinto-litio-ar",
-    "producto_id": "litio",
-    "provincia_id": "38",
-    "departamento_id": "38084",
-    "nombre": "Planta Olaroz (Salar de Olaroz)",
-    "localidad": "Susques",
-    "lat": -23.437,
-    "lon": -66.716,
-    "estado_operativo": "operativa",
-    "capacidad": {
-      "estado": "sin_datos",
-      "valor": null,
-      "unidad": "t/año LCE",
-      "procedencia": {
-        "anio": 2026,
-        "fuente_id": "riotinto-olaroz-2026",
-        "fuente": "Ficha oficial de operación Olaroz (Jujuy)",
-        "url": "https://www.riotinto.com/en/operations/south-america/olaroz",
-        "fecha_descarga": "2026-11-24",
-        "hash": "sha256:af95dbcdee6cf821222e0bee00681f65512903c7271cb576e0a0c6b5ae7a13a0",
-        "cita_ubicacion": "riotinto.com/en/operations/south-america/olaroz (operativa desde 2014, 66,5% JV)",
-        "confianza": "alta"
-      }
-    },
-    "procedencia": {
-      "anio": 2026,
-      "fuente_id": "riotinto-olaroz-2026",
-      "fuente": "Ficha oficial de operación Olaroz (Jujuy)",
-      "url": "https://www.riotinto.com/en/operations/south-america/olaroz",
-      "fecha_descarga": "2026-11-24",
-      "hash": "sha256:af95dbcdee6cf821222e0bee00681f65512903c7271cb576e0a0c6b5ae7a13a0",
-      "cita_ubicacion": "riotinto.com/en/operations/south-america/olaroz (operativa desde 2014, 66,5% JV)",
-      "confianza": "alta"
-    }
-  },
-  {
-    "planta_id": "rincon-salta",
-    "empresa_id": "rio-tinto-litio-ar",
-    "producto_id": "litio",
-    "provincia_id": "66",
-    "departamento_id": "66105",
-    "nombre": "Planta Rincón 3000 y expansión (Salar del Rincón)",
-    "localidad": "San Antonio de los Cobres",
-    "lat": -24.132,
-    "lon": -67.11,
-    "estado_operativo": "ampliacion",
-    "capacidad": {
-      "estado": "dato",
-      "valor": 3000,
-      "unidad": "t/año LCE (planta inicial)",
-      "procedencia": {
-        "anio": 2026,
-        "fuente_id": "riotinto-rincon-2026",
-        "fuente": "Ficha oficial del proyecto Rincón (Salta)",
-        "url": "https://www.riotinto.com/en/operations/south-america/rincon",
-        "fecha_descarga": "2026-11-24",
-        "hash": "sha256:b3668429bd53a4e754b1459208fe4f7b3cc80273f893a99d272588d30b599f45",
-        "cita_ubicacion": "riotinto.com/en/operations/south-america/rincon (planta inicial 3.000 t/año nov 2024; ampliación 60 ktpa)",
-        "confianza": "alta"
-      }
-    },
-    "procedencia": {
-      "anio": 2026,
-      "fuente_id": "riotinto-rincon-2026",
-      "fuente": "Ficha oficial del proyecto Rincón (Salta)",
-      "url": "https://www.riotinto.com/en/operations/south-america/rincon",
-      "fecha_descarga": "2026-11-24",
-      "hash": "sha256:b3668429bd53a4e754b1459208fe4f7b3cc80273f893a99d272588d30b599f45",
-      "cita_ubicacion": "riotinto.com/en/operations/south-america/rincon (planta inicial 3.000 t/año nov 2024; ampliación 60 ktpa)",
-      "confianza": "alta"
-    }
-  },
-  {
     "planta_id": "profertil-ingeniero-white",
     "empresa_id": "profertil-sa",
     "producto_id": "urea",
@@ -699,6 +588,117 @@
       "fecha_descarga": "2026-11-26",
       "hash": "sha256:c87dcc459011138da2f1e13b6de3f3eae07a46092db753f9b443a94fdc9cad22",
       "cita_ubicacion": "caem.com.ar Complejo Cerro Negro, Depto. Lago Buenos Aires (Santa Cruz)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "fenix-hombre-muerto",
+    "empresa_id": "minera-del-altiplano-sa",
+    "producto_id": "litio",
+    "provincia_id": "10",
+    "departamento_id": "10028",
+    "nombre": "Planta Fénix (Salar del Hombre Muerto)",
+    "localidad": "Antofagasta de la Sierra",
+    "lat": -25.458,
+    "lon": -67.078,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 32000,
+      "unidad": "t/año LCE",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "riotinto-fenix-2026",
+        "fuente": "Ficha oficial de operación Fénix (Salar del Hombre Muerto, Catamarca)",
+        "url": "https://www.riotinto.com/en/operations/south-america/fenix",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:424d17d8d2353a97a4848a105ca616c6a483e4d0e4ced5360b1cec7cb9127e2b",
+        "cita_ubicacion": "riotinto.com/en/operations/south-america/fenix (100% Rio Tinto, 32 ktpa LCE, inicio 1997)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "riotinto-fenix-2026",
+      "fuente": "Ficha oficial de operación Fénix (Salar del Hombre Muerto, Catamarca)",
+      "url": "https://www.riotinto.com/en/operations/south-america/fenix",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:424d17d8d2353a97a4848a105ca616c6a483e4d0e4ced5360b1cec7cb9127e2b",
+      "cita_ubicacion": "riotinto.com/en/operations/south-america/fenix (100% Rio Tinto, 32 ktpa LCE, inicio 1997)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "olaroz-sales-de-jujuy",
+    "empresa_id": "sales-de-jujuy-sa",
+    "producto_id": "litio",
+    "provincia_id": "38",
+    "departamento_id": "38084",
+    "nombre": "Planta Olaroz (Salar de Olaroz)",
+    "localidad": "Susques",
+    "lat": -23.437,
+    "lon": -66.716,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año LCE",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "riotinto-olaroz-2026",
+        "fuente": "Ficha oficial de operación Olaroz (Jujuy)",
+        "url": "https://www.riotinto.com/en/operations/south-america/olaroz",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:af95dbcdee6cf821222e0bee00681f65512903c7271cb576e0a0c6b5ae7a13a0",
+        "cita_ubicacion": "riotinto.com/en/operations/south-america/olaroz (operativa desde 2014, 66,5% JV)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "riotinto-olaroz-2026",
+      "fuente": "Ficha oficial de operación Olaroz (Jujuy)",
+      "url": "https://www.riotinto.com/en/operations/south-america/olaroz",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:af95dbcdee6cf821222e0bee00681f65512903c7271cb576e0a0c6b5ae7a13a0",
+      "cita_ubicacion": "riotinto.com/en/operations/south-america/olaroz (operativa desde 2014, 66,5% JV)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "rincon-salta",
+    "empresa_id": "rincon-mining-rigi",
+    "producto_id": "litio",
+    "provincia_id": "66",
+    "departamento_id": "66105",
+    "nombre": "Planta Rincón 3000 y expansión (Salar del Rincón)",
+    "localidad": "San Antonio de los Cobres",
+    "lat": -24.132,
+    "lon": -67.11,
+    "estado_operativo": "ampliacion",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 3000,
+      "unidad": "t/año LCE (planta inicial)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "riotinto-rincon-2026",
+        "fuente": "Ficha oficial del proyecto Rincón (Salta)",
+        "url": "https://www.riotinto.com/en/operations/south-america/rincon",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:b3668429bd53a4e754b1459208fe4f7b3cc80273f893a99d272588d30b599f45",
+        "cita_ubicacion": "riotinto.com/en/operations/south-america/rincon (planta inicial 3.000 t/año nov 2024; ampliación 60 ktpa)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "riotinto-rincon-2026",
+      "fuente": "Ficha oficial del proyecto Rincón (Salta)",
+      "url": "https://www.riotinto.com/en/operations/south-america/rincon",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:b3668429bd53a4e754b1459208fe4f7b3cc80273f893a99d272588d30b599f45",
+      "cita_ubicacion": "riotinto.com/en/operations/south-america/rincon (planta inicial 3.000 t/año nov 2024; ampliación 60 ktpa)",
       "confianza": "alta"
     }
   },
@@ -1291,6 +1291,376 @@
       "fecha_descarga": "2026-11-27",
       "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
       "cita_ubicacion": "Form 20-F FY2025 Item 4 Chemical unit pág. 34 (Luján de Cuyo Propylene 100.000 t/año; Refinería 113,9 kbbl/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "ldc-general-lagos-soja",
+    "empresa_id": "ldc-argentina-sa",
+    "producto_id": "soja",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "nombre": "Complejo Industrial y Portuario General Lagos (Molienda de Soja)",
+    "localidad": "General Lagos",
+    "lat": -33.128,
+    "lon": -60.562,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año molienda de soja",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "SAGyP + nodo portuario General Lagos (Depto. Rosario 82084; sin capacidad individual verificada libre de bloqueo HTTP 403)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "SAGyP + nodo portuario General Lagos (Depto. Rosario 82084; sin capacidad individual verificada libre de bloqueo HTTP 403)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "ldc-general-lagos-biodiesel",
+    "empresa_id": "ldc-argentina-sa",
+    "producto_id": "biodiesel",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "nombre": "Complejo Industrial General Lagos (Planta de Biodiésel)",
+    "localidad": "General Lagos",
+    "lat": -33.129,
+    "lon": -60.56,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año biodiésel",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "se-biocombustibles-2026",
+        "fuente": "Estadísticas oficiales de Producción, Ventas y Exportaciones de Biodiésel y Bioetanol",
+        "url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/bio/estadisticas_biocombustibles.xls",
+        "fecha_descarga": "2026-11-25",
+        "hash": "sha256:57bdb23af88de8b8cf6eee977e24141725d6f63b15facf196e34f63364e73ffb",
+        "cita_ubicacion": "Secretaría de Energía estadísticas de biocombustibles + Complejo General Lagos (Depto. Rosario 82084)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "se-biocombustibles-2026",
+      "fuente": "Estadísticas oficiales de Producción, Ventas y Exportaciones de Biodiésel y Bioetanol",
+      "url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/bio/estadisticas_biocombustibles.xls",
+      "fecha_descarga": "2026-11-25",
+      "hash": "sha256:57bdb23af88de8b8cf6eee977e24141725d6f63b15facf196e34f63364e73ffb",
+      "cita_ubicacion": "Secretaría de Energía estadísticas de biocombustibles + Complejo General Lagos (Depto. Rosario 82084)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "petrocuyo-ensenada",
+    "empresa_id": "petrocuyo-saic",
+    "producto_id": "polipropileno",
+    "provincia_id": "06",
+    "departamento_id": "06245",
+    "nombre": "Planta Industrial Ensenada (Petrocuyo)",
+    "localidad": "Ensenada",
+    "lat": -34.868,
+    "lon": -57.926,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año polipropileno",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "petrocuyo-web-2026",
+        "fuente": "Portal institucional y operaciones de polipropileno (Petrocuyo S.A.I.C.)",
+        "url": "https://www.petrocuyo.com/",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5706e3a328532bddf36e6af90c032f40c80e99ce17049403540bb26dec2da3e3",
+        "cita_ubicacion": "petrocuyo.com + Boletín Oficial (fusión Petroquímica Cuyo S.A.I.C. / Petroken en Camino Gob. Vergara km 2,5, Ensenada)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "petrocuyo-web-2026",
+      "fuente": "Portal institucional y operaciones de polipropileno (Petrocuyo S.A.I.C.)",
+      "url": "https://www.petrocuyo.com/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5706e3a328532bddf36e6af90c032f40c80e99ce17049403540bb26dec2da3e3",
+      "cita_ubicacion": "petrocuyo.com + Boletín Oficial (fusión Petroquímica Cuyo S.A.I.C. / Petroken en Camino Gob. Vergara km 2,5, Ensenada)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "unitan-puerto-tirol-ch",
+    "empresa_id": "unitan-saica",
+    "producto_id": "tanino-quebracho",
+    "provincia_id": "22",
+    "departamento_id": "22077",
+    "nombre": "Planta Industrial Puerto Tirol (Unitán + CT Biomasa Seismega)",
+    "localidad": "Puerto Tirol",
+    "lat": -27.372,
+    "lon": -59.082,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año extracto de quebracho",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "unitan-web-2026",
+        "fuente": "Portal institucional Unitán S.A.I.C.A. (Extracto de quebracho y especialidades naturales en Formosa)",
+        "url": "https://www.unitan.net/",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:f518159e3922bf613673d1cb3eb08c56f6e129fdac00d70b3bfa584ef26d7f11",
+        "cita_ubicacion": "unitan.net (Planta Puerto Tirol, Depto. Libertad 22077, Chaco; ~40.000 t/año declaradas de forma conjunta con Formosa)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "unitan-web-2026",
+      "fuente": "Portal institucional Unitán S.A.I.C.A. (Extracto de quebracho y especialidades naturales en Formosa)",
+      "url": "https://www.unitan.net/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:f518159e3922bf613673d1cb3eb08c56f6e129fdac00d70b3bfa584ef26d7f11",
+      "cita_ubicacion": "unitan.net (Planta Puerto Tirol, Depto. Libertad 22077, Chaco; ~40.000 t/año declaradas de forma conjunta con Formosa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "pampa-pgsm-petroquimica",
+    "empresa_id": "pampa-energia-sa",
+    "producto_id": "petroquimica",
+    "provincia_id": "82",
+    "departamento_id": "82119",
+    "nombre": "Complejo Petroquímico Puerto General San Martín (Pampa Energía)",
+    "localidad": "Puerto General San Martín",
+    "lat": -32.705,
+    "lon": -60.728,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 160000,
+      "unidad": "t/año estireno monómero",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 Petrochemicals (160 ktpa estireno, 180 ktpa etilbenceno, 155 ktpa aromáticos, 55 ktpa SBR, 290 ktpa reformado, 31 ktpa etileno)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 Petrochemicals (160 ktpa estireno, 180 ktpa etilbenceno, 155 ktpa aromáticos, 55 ktpa SBR, 290 ktpa reformado, 31 ktpa etileno)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "pampa-zarate-poliestireno",
+    "empresa_id": "pampa-energia-sa",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06882",
+    "nombre": "Planta Petroquímica Zárate (Poliestireno)",
+    "localidad": "Zárate",
+    "lat": -34.098,
+    "lon": -59.028,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 65000,
+      "unidad": "t/año poliestireno",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 Petrochemicals (Zárate Plant: 65.000 t/año de poliestireno)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 Petrochemicals (Zárate Plant: 65.000 t/año de poliestireno)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "loma-negra-lamali-olavarria",
+    "empresa_id": "loma-negra-ciasa",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "06",
+    "departamento_id": "06595",
+    "nombre": "Complejo Industrial L'Amalí (Loma Negra)",
+    "localidad": "Olavarría",
+    "lat": -36.932,
+    "lon": -60.278,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año cemento Portland",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (mayor planta de Argentina; expansión Línea 2 de ~3 Mt/año añadidos en 2021)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (mayor planta de Argentina; expansión Línea 2 de ~3 Mt/año añadidos en 2021)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "loma-negra-el-alto-catamarca",
+    "empresa_id": "loma-negra-ciasa",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "10",
+    "departamento_id": "10056",
+    "nombre": "Planta El Alto / Catamarca (Loma Negra)",
+    "localidad": "El Alto",
+    "lat": -28.301,
+    "lon": -65.367,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 2200000,
+      "unidad": "t/año cemento Portland",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Catamarca dry-process kiln: 2,2 million tons annual installed cement capacity)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Catamarca dry-process kiln: 2,2 million tons annual installed cement capacity)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "loma-negra-zapala-neuquen",
+    "empresa_id": "loma-negra-ciasa",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "58",
+    "departamento_id": "58112",
+    "nombre": "Planta Zapala (Loma Negra)",
+    "localidad": "Zapala",
+    "lat": -38.902,
+    "lon": -70.065,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 400000,
+      "unidad": "t/año cemento Portland",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Zapala dry-process kiln: 0,4 million tons cement and 0,2 million tons clinker)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Zapala dry-process kiln: 0,4 million tons cement and 0,2 million tons clinker)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "loma-negra-ramallo-ba",
+    "empresa_id": "loma-negra-ciasa",
+    "producto_id": "cemento-clinker",
+    "provincia_id": "06",
+    "departamento_id": "06665",
+    "nombre": "Planta Ramallo (Molienda de Cemento y Escoria)",
+    "localidad": "Ramallo",
+    "lat": -33.485,
+    "lon": -60.008,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 500000,
+      "unidad": "t/año cemento y escoria",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo plant: 0,5 million tons annual cement grinding capacity using Siderar slag)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo plant: 0,5 million tons annual cement grinding capacity using Siderar slag)",
       "confianza": "alta"
     }
   }

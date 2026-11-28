@@ -105,27 +105,6 @@
     }
   },
   {
-    "empresa_id": "petrocuyo-saic",
-    "razon_social": "Petroquímica Cuyo S.A.I.C. (Petrocuyo)",
-    "cuit": "30-58342640-6",
-    "empresa_matriz_id": null,
-    "rol_societario": "operadora_industrial",
-    "participacion_matriz_pct": null,
-    "tipo_capital": "nacional",
-    "sitio_web_oficial": "https://www.petrocuyo.com/",
-    "hechos_verificables": "Productor líder de polipropileno en Argentina con planta industrial en el Polo Petroquímico de Luján de Cuyo (Mendoza), abastecida por corrientes de propileno de refinería.",
-    "procedencia": {
-      "anio": 2026,
-      "fuente_id": "petrocuyo-web-2026",
-      "fuente": "Portal institucional y operaciones de polipropileno (Petrocuyo S.A.I.C.)",
-      "url": "https://www.petrocuyo.com/",
-      "fecha_descarga": "2026-11-26",
-      "hash": "sha256:5706e3a328532bddf36e6af90c032f40c80e99ce17049403540bb26dec2da3e3",
-      "cita_ubicacion": "petrocuyo.com (operaciones de polipropileno en Luján de Cuyo, Mendoza) · Verificación CUIT 30-58342640-6 vía API oficial BCRA (bcra-cuit-petrocuyo-saic)",
-      "confianza": "alta"
-    }
-  },
-  {
     "empresa_id": "rio-tinto-litio-ar",
     "razon_social": "Rio Tinto Lithium Argentina (operaciones Fénix, Olaroz y Rincón)",
     "cuit": null,
@@ -143,6 +122,27 @@
       "fecha_descarga": "2026-11-24",
       "hash": "sha256:424d17d8d2353a97a4848a105ca616c6a483e4d0e4ced5360b1cec7cb9127e2b",
       "cita_ubicacion": "riotinto.com/en/operations/south-america/fenix (100% Rio Tinto, 32 ktpa LCE, inicio 1997)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "petrocuyo-saic",
+    "razon_social": "Petroquímica Cuyo S.A.I.C. (Petrocuyo)",
+    "cuit": "30-58342640-6",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.petrocuyo.com/",
+    "hechos_verificables": "Productor líder de polipropileno en Argentina con plantas industriales en el Polo Petroquímico de Luján de Cuyo (Mendoza) y en Ensenada (Camino Gob. Vergara km 2,5, Buenos Aires, tras la fusión por absorción de Petroken registrada en Boletín Oficial).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "petrocuyo-web-2026",
+      "fuente": "Portal institucional y operaciones de polipropileno (Petrocuyo S.A.I.C.)",
+      "url": "https://www.petrocuyo.com/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5706e3a328532bddf36e6af90c032f40c80e99ce17049403540bb26dec2da3e3",
+      "cita_ubicacion": "petrocuyo.com (operaciones de polipropileno en Luján de Cuyo, Mendoza) · Verificación CUIT 30-58342640-6 vía API oficial BCRA (bcra-cuit-petrocuyo-saic)",
       "confianza": "alta"
     }
   },
@@ -546,27 +546,6 @@
     }
   },
   {
-    "empresa_id": "ldc-argentina-sa",
-    "razon_social": "LDC Argentina S.A. (Louis Dreyfus Company)",
-    "cuit": "30-52671272-9",
-    "empresa_matriz_id": null,
-    "rol_societario": "operadora_industrial",
-    "participacion_matriz_pct": null,
-    "tipo_capital": "extranjero",
-    "sitio_web_oficial": "https://www.ldc.com/ar/es/",
-    "hechos_verificables": "Opera la planta desmotadora de algodón de Quimilí (Depto. Moreno, Santiago del Estero), ampliada en 2024 a 60.000 toneladas anuales de procesamiento en el corazón de la primera cuenca algodonera argentina según SAGyP.",
-    "procedencia": {
-      "anio": 2025,
-      "fuente_id": "sde-gob-2026",
-      "fuente": "Gobierno de la Provincia de Santiago del Estero: polo productivo algodonero e industrial",
-      "url": "https://sde.gob.ar/",
-      "fecha_descarga": "2026-11-26",
-      "hash": "sha256:67eb4b7e987c6cc654ac20b3855791d371046dbd3972ec57bbf0c8ae4bc1187f",
-      "cita_ubicacion": "sde.gob.ar + SAGyP Estimaciones Agrícolas 2026 (cuenca algodonera Depto. Moreno, Quimilí, Santiago del Estero) · Verificación CUIT 30-52671272-9 vía API oficial BCRA (bcra-cuit-ldc-argentina-sa)",
-      "confianza": "alta"
-    }
-  },
-  {
     "empresa_id": "maprimed-sa",
     "razon_social": "Maprimed S.A. (Insud Pharma)",
     "cuit": "30-59501677-7",
@@ -815,6 +794,132 @@
       "fecha_descarga": "2026-11-27",
       "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
       "cita_ubicacion": "YPF Form 20-F FY2025 tabla de asociadas (Termap 33,15%) · Verificación CUIT 30-66191520-6 vía API oficial BCRA (bcra-cuit-termap-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "pampa-energia-sa",
+    "razon_social": "Pampa Energía S.A.",
+    "cuit": "30-52655265-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.pampa.com/",
+    "hechos_verificables": "Compañía integrada de energía y petroquímica de Argentina (CUIT 30-52655265-9, NYSE: PAM / BYMA: PAMP, 1.359.606.137 acciones en circulación al 31/12/2025). Opera el Complejo Petroquímico Puerto General San Martín en Santa Fe (160.000 t/año estireno, 180.000 t/año etilbenceno, 155.000 t/año aromáticos, 55.000 t/año caucho SBR, 290.000 t/año reformado y 31.000 t/año etileno) y la Planta Zárate en Buenos Aires (65.000 t/año poliestireno). Co-controla TGS (26,9% vía CIESA) y Transener (26,3% vía CITELEC).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Form 20-F FY2025 portada (1.359.606.137 acciones) e Item 4 Petrochemicals Segment · Verificación CUIT 30-52655265-9 vía API oficial BCRA (bcra-cuit-pampa-energia-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "tgs-sa",
+    "razon_social": "Transportadora de Gas del Sur S.A. (TGS)",
+    "cuit": "30-65786206-8",
+    "empresa_matriz_id": "pampa-energia-sa",
+    "rol_societario": "logistica_puerto",
+    "participacion_matriz_pct": 26.9,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://www.tgs.com.ar/",
+    "hechos_verificables": "Principal transportista de gas natural y procesadora de líquidos del país (CUIT 30-65786206-8), co-controlada por Pampa Energía S.A. con 26,9% de participación indirecta vía CIESA S.A. Opera el sistema troncal del sur (~60% del gas transportado en Argentina) y el Complejo General Cerri en Bahía Blanca.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (26,9% co-controlling interest in TGS vía CIESA) · Verificación CUIT 30-65786206-8 vía API oficial BCRA (bcra-cuit-tgs-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "transener-sa",
+    "razon_social": "Transener S.A.",
+    "cuit": "30-66314877-6",
+    "empresa_matriz_id": "pampa-energia-sa",
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": 26.3,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://www.pampa.com/",
+    "hechos_verificables": "Compañía de Transporte de Energía Eléctrica en Alta Tensión (CUIT 30-66314877-6), co-controlada por Pampa Energía S.A. con 26,3% de participación indirecta vía CITELEC S.A.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (26,3% co-controlling interest in Transener vía CITELEC) · Verificación CUIT 30-66314877-6 vía API oficial BCRA (bcra-cuit-transener-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "loma-negra-ciasa",
+    "razon_social": "Loma Negra C.I.A.S.A.",
+    "cuit": "30-50053085-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.lomanegra.com/",
+    "hechos_verificables": "Principal fabricante de cemento y clínker de Argentina (CUIT 30-50053085-1, NYSE: LOMA / BYMA: LOMA, 583.483.151 acciones ordinarias al 31/12/2025). Opera las plantas integradas L'Amalí (Olavarría, Buenos Aires), El Alto (Catamarca, 2,2 Mt/año), Zapala (Neuquén, 0,4 Mt/año cemento y 0,2 Mt/año clínker) y molienda de cemento y escoria en Ramallo (Buenos Aires, 0,5 Mt/año). Controla el 80% de Ferrosur Roca S.A. vía Cofesur S.A.U.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Form 20-F FY2025 portada (583.483.151 acciones) e Item 4 Plants · Verificación CUIT 30-50053085-1 vía API oficial BCRA (bcra-cuit-loma-negra-ciasa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ferrosur-roca-sa",
+    "razon_social": "Ferrosur Roca S.A.",
+    "cuit": "30-65511804-3",
+    "empresa_matriz_id": "loma-negra-ciasa",
+    "rol_societario": "logistica_puerto",
+    "participacion_matriz_pct": 80,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.lomanegra.com/",
+    "hechos_verificables": "Concesionaria ferroviaria de cargas controlada en un 80% indirecto por Loma Negra C.I.A.S.A. a través de Cofesur S.A.U. (CUIT 30-65511804-3). Opera una red de 3.100 km conectando L'Amalí, Olavarría, Ramallo, Zapala, LomaSer y terminales portuarias.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 (Ferrosur Roca S.A., 80% vía Cofesur S.A.U., 3.100 km) · Verificación CUIT 30-65511804-3 vía API oficial BCRA (bcra-cuit-ferrosur-roca-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ldc-argentina-sa",
+    "razon_social": "LDC Argentina S.A. (Louis Dreyfus Company)",
+    "cuit": "30-52671272-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.ldc.com/ar/es/",
+    "hechos_verificables": "Opera la planta desmotadora de algodón de Quimilí (Depto. Moreno, Santiago del Estero, ampliada en 2024 a 60.000 t/año) y los complejos agroindustriales y portuarios de molienda de soja y biodiésel en General Lagos (Depto. Rosario, Santa Fe) y Timbúes.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sde-gob-2026",
+      "fuente": "Gobierno de la Provincia de Santiago del Estero: polo productivo algodonero e industrial",
+      "url": "https://sde.gob.ar/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:67eb4b7e987c6cc654ac20b3855791d371046dbd3972ec57bbf0c8ae4bc1187f",
+      "cita_ubicacion": "sde.gob.ar + SAGyP Estimaciones Agrícolas 2026 (cuenca algodonera Depto. Moreno, Quimilí, Santiago del Estero) · Verificación CUIT 30-52671272-9 vía API oficial BCRA (bcra-cuit-ldc-argentina-sa)",
       "confianza": "alta"
     }
   }
