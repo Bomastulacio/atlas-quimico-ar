@@ -66,7 +66,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
   {/* Portada editorial a sangre desde y = 0 con fotografía industrial y espacio negativo para el titular */}
   <section
     aria-label="Presentación del Atlas Químico Argentino"
-    class="relative flex min-h-[100svh] items-center overflow-hidden bg-[#0D1117] text-white sm:min-h-[620px] lg:min-h-[670px]"
+    class="relative flex min-h-[100dvh] items-center overflow-hidden bg-[#0D1117] text-white sm:min-h-[620px] lg:min-h-[670px]"
   >
     <picture class="pointer-events-none absolute inset-0 h-full w-full">
       <source srcset="/images/hero-atlas-industria.webp" type="image/webp" />
@@ -114,30 +114,6 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
           </a>
         </div>
       </div>
-    </div>
-
-    <div class="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center sm:hidden">
-      <a
-        href="#mapa"
-        class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] font-medium text-white/90 backdrop-blur-xs transition-colors hover:bg-white/18"
-      >
-        <span>Deslizá para explorar el mapa</span>
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width="14"
-          height="14"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
-          <path d="M12 5v14" />
-          <path d="m19 12-7 7-7-7" />
-        </svg>
-      </a>
     </div>
   </section>
 
