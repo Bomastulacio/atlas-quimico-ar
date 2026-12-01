@@ -689,11 +689,34 @@
   }
 }
 
-.atlas-no-scrollbar {
+.atlas-no-scrollbar,
+.scrollbar-none {
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
 
-.atlas-no-scrollbar::-webkit-scrollbar {
+.atlas-no-scrollbar::-webkit-scrollbar,
+.scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+/* Fondo arquitectónico sutil con grilla ortogonal + curvas de nivel para el recorrido de cadenas */
+.atlas-topo-bg {
+  background-color: var(--color-stone-bg);
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(10, 66, 224, 0.045), transparent 46%),
+    radial-gradient(circle at 82% 80%, rgba(11, 122, 83, 0.04), transparent 52%),
+    repeating-linear-gradient(
+      to right,
+      rgba(17, 18, 20, 0.032) 0px,
+      rgba(17, 18, 20, 0.032) 1px,
+      transparent 1px,
+      transparent 72px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(17, 18, 20, 0.025) 0px,
+      rgba(17, 18, 20, 0.025) 1px,
+      transparent 1px,
+      transparent 72px
+    );
 }

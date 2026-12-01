@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { COMPANY_LOGOS, getCompanyLogo } from '@/lib/companyLogos';
+import { CATEGORY_MEDIA } from '@/lib/categoryMedia';
 import {
   getCadenaValorTransversalData,
   getCoberturaDetallada,
@@ -472,5 +473,17 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
     expect(multiPlant).toEqual(['06056', '06245', '50063', '82084', '82119']);
+  });
+
+  it('valida las 6 fotografias industriales editoriales (WebP + JPG) por rubro (Etapa 16)', () => {
+    const categorias = ['metalurgia', 'mineria_quimica', 'fertilizantes', 'agroindustria', 'petroquimica', 'bioenergia'] as const;
+    for (const cat of categorias) {
+      const media = CATEGORY_MEDIA[cat];
+      expect(media).toBeDefined();
+      const webpPath = path.resolve(process.cwd(), 'public', media.webp.replace(/^\//, ''));
+      const jpgPath = path.resolve(process.cwd(), 'public', media.jpg.replace(/^\//, ''));
+      expect(fs.existsSync(webpPath), `Falta WebP ${webpPath}`).toBe(true);
+      expect(fs.existsSync(jpgPath), `Falta JPG ${jpgPath}`).toBe(true);
+    }
   });
 });

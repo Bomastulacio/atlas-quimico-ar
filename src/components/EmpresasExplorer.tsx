@@ -237,11 +237,12 @@ export function EmpresasExplorer({
         {/* Barra editorial de filtros por cadena, capital y búsqueda */}
         <div className="space-y-4 border border-rule bg-stone-surface p-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div
-              role="tablist"
-              aria-label="Filtrar empresas por cadena productiva"
-              className="flex max-w-full items-center overflow-x-auto bg-stone-subtle p-1"
-            >
+            <div className="relative min-w-0 flex-1 overflow-hidden">
+              <div
+                role="tablist"
+                aria-label="Filtrar empresas por cadena productiva"
+                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto bg-stone-subtle p-1 pr-8"
+              >
               <button
                 type="button"
                 role="tab"
@@ -294,6 +295,11 @@ export function EmpresasExplorer({
                   </button>
                 );
               })}
+              </div>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute bottom-0 right-0 top-0 w-10 bg-gradient-to-l from-stone-subtle to-transparent"
+              />
             </div>
 
             <div className="relative w-full sm:w-72">
