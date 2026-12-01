@@ -693,15 +693,14 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
       </section>
     )}
 
-    {/* Trazabilidad documental con SHA-256 */}
+    {/* Fuentes documentales oficiales */}
     <section class="mt-14 border border-rule bg-stone-surface p-6">
       <h2 class="font-display text-[19px] font-medium text-ink">
-        Fuentes primarias auditadas ({fuentesCitadas.length})
+        Fuentes primarias consultadas ({fuentesCitadas.length})
       </h2>
       <p class="mt-1 text-[13.5px] text-ink-muted">
-        Toda cifra publicada en esta ficha proviene de documentos primarios
-        verificados con huella SHA-256. Donde no existe publicación oficial
-        auditada figura explícitamente sin datos.
+        Toda cifra publicada en esta ficha proviene de documentos oficiales
+        verificados. Donde no existe publicación oficial figura explícitamente sin datos.
       </p>
 
       <ul class="mt-5 divide-y divide-rule text-[13px]">
@@ -720,15 +719,6 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                 {f.organismo} · Descarga {f.fecha_descarga}
               </span>
             </div>
-            <p
-              class="mt-1 text-[12px] text-ink-muted tabular-nums"
-              title={f.hash}
-            >
-              Hash:{" "}
-              <code class="bg-stone-subtle px-1.5 py-0.5 text-ink">
-                {f.hash}
-              </code>
-            </p>
           </li>
         ))}
       </ul>

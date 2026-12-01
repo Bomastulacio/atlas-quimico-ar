@@ -354,8 +354,8 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 <li className="flex items-start gap-2.5">
                   <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-react" />
                   <span>
-                    Fuentes primarias descargadas y verificadas con hash criptográfico SHA-256
-                    ({cobertura.totales.fuentesVerificadas} fuentes auditadas actualmente).
+                    Fuentes primarias oficiales verificadas por organismo, año y enlace público
+                    ({cobertura.totales.fuentesVerificadas} fuentes consultadas actualmente).
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">

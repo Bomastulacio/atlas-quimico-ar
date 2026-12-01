@@ -218,9 +218,9 @@ export function EmpresasExplorer({
           <div className="flex flex-wrap items-center gap-3 text-[13px] text-ink-muted">
             <span>
               {mode === 'live_edge'
-                ? 'Bolsa y dólar actualizados (Supabase Edge)'
+                ? 'Bolsa y dólar en vivo'
                 : mode === 'live_dolarapi'
-                  ? 'Dólar en vivo (DolarApi) · último cierre bursátil'
+                  ? 'Dólar en vivo · último cierre bursátil'
                   : 'Último cierre verificado'}
             </span>
             <button
@@ -503,9 +503,6 @@ export function EmpresasExplorer({
                           </a>
                         </p>
                         <p className="mt-1">Cita: {empresa.procedencia.cita_ubicacion}</p>
-                        <p className="mt-1 tabular-nums" title={empresa.procedencia.hash}>
-                          Hash: <code className="bg-stone-subtle px-1 py-0.5 text-ink">{empresa.procedencia.hash.slice(0, 23)}...</code>
-                        </p>
                       </div>
                     </div>
 

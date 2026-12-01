@@ -600,10 +600,7 @@ export default function ProcessBfdReactFlow({
                     Fuente ({selectedStep.procedencia.anio}): {selectedStep.procedencia.fuente}
                   </p>
                   <p className="mt-1">{selectedStep.procedencia.cita_ubicacion}</p>
-                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] tabular-nums">
-                    <span>
-                      Hash: {selectedStep.procedencia.hash.slice(0, 19)}...
-                    </span>
+                  <div className="mt-2 flex flex-wrap items-center justify-end gap-2 text-[12px] tabular-nums">
                     <a
                       href={selectedStep.procedencia.url}
                       target="_blank"

@@ -412,7 +412,7 @@ export function buildProductPageView(ficha: FichaProducto): ProductPageDerivedVi
 
   return {
     seoTitle: `${ficha.producto.nombre} (${provListShort || 'Argentina'}) | Atlas Químico Argentino`,
-    seoDescription: `${ficha.producto.descripcion_corta} Diagrama PFD ISO 10628, plantas georreferenciadas y fuentes verificadas con SHA-256.`,
+    seoDescription: `${ficha.producto.descripcion_corta} Diagrama PFD ISO 10628, plantas georreferenciadas y fuentes oficiales verificadas.`,
     badgeBgClass: style.bg,
     formulaTextClass: style.text,
     jurisdiccionLine,

@@ -294,7 +294,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
         </div>
 
         <div class="inline-flex items-center rounded-full border border-emerald-react/25 bg-[#E7F6F1] px-3 py-1 text-[12.5px] font-medium text-emerald-react">
-          Cadena verificada · Trazabilidad SHA-256
+          Cadena verificada · Fuentes oficiales
         </div>
       </div>
 
@@ -513,7 +513,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
           Producción física y comercio exterior verificados
         </h2>
         <p class="mt-1.5 max-w-[70ch] text-[15px] text-ink-muted">
-          Registros oficiales verificados con hash SHA-256. Donde no existen
+          Registros oficiales verificados por organismo y año. Donde no existen
           series públicas auditadas se declara explícitamente sin datos.
         </p>
       </div>
@@ -822,16 +822,16 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
       </section>
     )}
 
-    {/* Registro auditable de fuentes primarias con SHA-256 */}
+    {/* Registro de fuentes primarias oficiales */}
     <section id="fuentes" class="scroll-mt-24 pt-20">
       <div class="border-b border-rule pb-4">
         <h2 class="font-display text-[23px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
-          Registro de fuentes primarias y verificación SHA-256 (
+          Fuentes oficiales consultadas (
           {ficha.fuentesCitadas.length})
         </h2>
         <p class="mt-1.5 text-[15px] text-ink-muted">
           Cada cifra, equipo y corriente de esta ficha remite a una fuente
-          verificada con huella criptográfica.
+          oficial verificada con enlace público.
         </p>
       </div>
 
@@ -843,7 +843,6 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
               <th class="px-4 py-3 font-medium">Organismo</th>
               <th class="px-4 py-3 font-medium">Tipo</th>
               <th class="px-4 py-3 font-medium">Descarga</th>
-              <th class="px-4 py-3 font-medium">Hash SHA-256</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-rule">
@@ -865,12 +864,6 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
                   {TIPO_FUENTE_LABEL[f.tipo] ?? f.tipo}
                 </td>
                 <td class="px-4 py-3 text-ink-muted">{f.fecha_descarga}</td>
-                <td
-                  class="px-4 py-3 font-mono text-[12px] text-ink-muted"
-                  title={f.hash}
-                >
-                  {f.hash.slice(0, 23)}...
-                </td>
               </tr>
             ))}
           </tbody>

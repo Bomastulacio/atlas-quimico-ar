@@ -362,7 +362,7 @@ export function CompaniesCoverageSplit({
             <p className="mt-3 text-[13px] font-normal text-[#CBE2F7]/75 tabular-nums">
               {cobertura.totales.departamentosConDatos} departamentos confiables ·{' '}
               {cobertura.totales.provinciasSinDatos} provincias sin datos ·{' '}
-              {cobertura.totales.fuentesVerificadas} fuentes con SHA-256.
+              {cobertura.totales.fuentesVerificadas} fuentes oficiales verificadas.
             </p>
           </div>
 

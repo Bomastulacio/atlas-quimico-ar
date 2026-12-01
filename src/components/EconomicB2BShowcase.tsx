@@ -424,10 +424,10 @@ export function EconomicB2BShowcase({
             <div className="flex items-center gap-2.5 text-[12px] text-ink-muted">
               <span className="inline-flex items-center rounded-full bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react">
                 {mode === 'live_edge'
-                  ? 'Edge + Bolsa en vivo'
+                  ? 'Bolsa y dólar en vivo'
                   : mode === 'live_dolarapi'
-                    ? 'DolarApi en vivo'
-                    : 'Snapshot verificado'}
+                    ? 'Dólar en vivo'
+                    : 'Último cierre'}
               </span>
               <button
                 type="button"

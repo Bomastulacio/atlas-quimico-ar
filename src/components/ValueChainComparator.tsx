@@ -352,10 +352,10 @@ export function ValueChainComparator({
           <div className="flex items-center gap-3 text-ink-muted">
             <span>
               {marketMode === 'live_edge'
-                ? 'Bolsa y dólar en vivo (Supabase)'
+                ? 'Bolsa y dólar en vivo'
                 : marketMode === 'live_dolarapi'
-                  ? 'Dólar en vivo (DolarApi)'
-                  : `Snapshot ${(activeTc?.fecha_actualizacion ?? lastUpdatedIso).slice(0, 10)}`}
+                  ? 'Dólar en vivo'
+                  : `Cierre ${(activeTc?.fecha_actualizacion ?? lastUpdatedIso).slice(0, 10)}`}
             </span>
             <button
               type="button"

@@ -53,9 +53,9 @@ const pctNacional = Math.round(
         </div>
 
         <div class="rounded-2xl border border-rule bg-white px-4 py-3 text-[13px] shadow-2xs tabular-nums">
-          <p class="font-medium text-ink">Fuente de verdad: {manifest.origen}</p>
+          <p class="font-medium text-ink">Datos oficiales verificados</p>
           <p class="mt-0.5 text-ink-muted">
-            {cobertura.totales.fuentesVerificadas} fuentes con SHA-256 · Actualizado{' '}
+            {cobertura.totales.fuentesVerificadas} fuentes oficiales · Actualizado{' '}
             {manifest.generado_en.slice(0, 10)}
           </p>
         </div>
@@ -99,7 +99,7 @@ const pctNacional = Math.round(
             {cobertura.totales.fuentesVerificadas}
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            Respaldadas con URL, fecha y hash SHA-256
+            Respaldadas con enlace y fecha oficial
           </p>
         </div>
       </dl>
@@ -113,7 +113,7 @@ const pctNacional = Math.round(
   <footer class="border-t border-rule bg-stone-surface">
     <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[13px] text-ink-muted sm:px-8 lg:px-10">
       <p>
-        Atlas Químico Argentino. Reporte en vivo generado desde el snapshot validado de Supabase.
+        Atlas Químico Argentino. Reporte actualizado con datos oficiales verificados.
       </p>
       <div class="flex items-center gap-5">
         <a href="/empresas" class="hover:text-cobalt">Empresas</a>
