@@ -116,7 +116,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
   );
 
   return (
-    <div ref={popoverRef} className="relative flex min-w-0 flex-1 items-center gap-2">
+    <div ref={popoverRef} className="relative flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
       {/* Selector rápido desplegable con las 24 cadenas por rubro */}
       <div className="relative shrink-0">
         <button
@@ -139,7 +139,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
         </button>
 
         {catalogOpen && (
-          <div className="absolute left-0 top-full z-40 mt-2 w-[min(92vw,680px)] rounded-2xl border border-rule bg-white p-4 shadow-[0_28px_64px_-20px_rgba(12,29,51,0.34)]">
+          <div className="absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2.5rem),680px)] rounded-2xl border border-rule bg-white p-4 shadow-[0_28px_64px_-20px_rgba(12,29,51,0.34)]">
             <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
               <div className="flex items-center gap-2">
                 <span className="text-[13.5px] font-medium text-ink">

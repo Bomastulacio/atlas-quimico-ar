@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, Search, X } from 'lucide-react';
 import type { CoberturaDatos, Departamento, Producto } from '@/schemas';
@@ -20,6 +20,8 @@ interface ProvinceSidePanelProps {
   esEjemplo: boolean;
   geoManifest: GeoManifest;
   categoryAccent: (categoria: Producto['categoria']) => string;
+  compactMobileTabs?: boolean;
+  onCloseDrawer?: () => void;
 }
 
 const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
@@ -97,9 +99,20 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
   esEjemplo,
   geoManifest,
   categoryAccent,
+  compactMobileTabs = false,
+  onCloseDrawer,
 }: ProvinceSidePanelProps) {
   const [query, setQuery] = useState('');
   const [selectedRegion, setSelectedRegion] = useState<string>('Todas');
+  const [mobileTab, setMobileTab] = useState<'plantas' | 'cadenas' | 'resumen'>('plantas');
+
+  useEffect(() => {
+    if (selectedDepartamento) {
+      setMobileTab(selectedDepartamento.plantas.length > 0 ? 'plantas' : 'cadenas');
+    } else if (selected) {
+      setMobileTab(selected.plantas.length > 0 ? 'plantas' : 'cadenas');
+    }
+  }, [selected, selectedDepartamento]);
 
   const { activas, sinDatosCount, totalDeptosConfiables, regionCounts } = useMemo(() => {
     const activeList = allProvincias.filter((p) => p.dominante !== null);
@@ -166,11 +179,11 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
             transition={{ duration: 0.2, ease: PANEL_EASE }}
-            className="flex h-full min-h-0 flex-col max-h-[620px] lg:max-h-none"
+            className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">
               {/* Breadcrumb de retorno a la provincia padre */}
-              <div className="flex items-center justify-between gap-2 border-b border-rule bg-stone-bg px-6 py-2.5 text-[13px]">
+              <div className="flex items-center justify-between gap-2 border-b border-rule bg-stone-bg px-5 py-2.5 text-[13px] sm:px-6">
                 <button
                   type="button"
                   onClick={() => onSelectDepartamento(null)}
@@ -183,12 +196,12 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
               </div>
 
               {/* Cabecera departamental */}
-              <div className="flex items-start justify-between gap-4 border-b border-rule px-6 py-5">
+              <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 sm:px-6 sm:py-5">
                 <div>
                   <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
                     {selectedDepartamento.departamento.nombre}
                   </h2>
-                  <p className="mt-1.5 text-[13px] text-ink-muted tabular-nums">
+                  <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
                     {selectedDepartamento.provincia.nombre} ·{' '}
                     {TIPO_ZONA_META[selectedDepartamento.departamento.tipo_zona]?.label ??
                       selectedDepartamento.departamento.tipo_zona}{' '}
@@ -203,26 +216,60 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       onClick={onZoomToDepartamento}
                       title="Acercar a este departamento"
                       aria-label="Acercar a este departamento"
-                      className="cursor-pointer p-2 text-ink-muted transition-colors duration-150 hover:bg-stone-subtle hover:text-ink"
+                      className="cursor-pointer rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-stone-subtle hover:text-cobalt"
                     >
                       <Crosshair className="h-4 w-4" />
                     </button>
                   )}
                   <button
                     type="button"
-                    onClick={() => onSelectProvincia(null)}
-                    aria-label="Volver al resumen nacional"
-                    className="cursor-pointer p-2 text-ink-muted transition-colors duration-150 hover:bg-ink hover:text-white"
+                    onClick={() => (onCloseDrawer ? onCloseDrawer() : onSelectProvincia(null))}
+                    aria-label={onCloseDrawer ? 'Cerrar ficha' : 'Volver al resumen nacional'}
+                    className="cursor-pointer rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-cobalt hover:text-white"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               </div>
+
+              {compactMobileTabs && (
+                <div
+                  role="tablist"
+                  aria-label="Secciones de la ficha departamental"
+                  className="grid grid-cols-3 gap-1.5 border-b border-rule bg-stone-bg/80 px-4 py-2.5"
+                >
+                  {(
+                    [
+                      { id: 'plantas', label: `Plantas (${selectedDepartamento.plantas.length})` },
+                      { id: 'cadenas', label: `Cadenas (${selectedDepartamento.productos.length})` },
+                      { id: 'resumen', label: 'Resumen' },
+                    ] as const
+                  ).map((tab) => {
+                    const active = mobileTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setMobileTab(tab.id)}
+                        className={`cursor-pointer rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors tabular-nums ${
+                          active
+                            ? 'bg-cobalt text-white shadow-2xs'
+                            : 'bg-white text-ink-muted hover:text-cobalt'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
-              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-6">
+              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6">
                 {/* Cobertura y nota departamental */}
-                {(() => {
+                {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
                   const cov = COBERTURA_META[selectedDepartamento.departamento.cobertura_datos];
                   return (
                     <div className="py-5">
@@ -241,6 +288,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 })()}
 
                 {/* Cadenas presentes en el departamento */}
+                {(!compactMobileTabs || mobileTab === 'cadenas') && (
                 <div className="py-5">
                   <div className="flex items-baseline justify-between text-[13px] font-medium text-ink-muted">
                     <span>Cadenas en este departamento</span>
@@ -255,7 +303,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                         <li key={prod.producto_id} className="py-4 first:pt-0 last:pb-0">
                           <div className="flex items-start gap-3.5">
                             <span
-                              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center text-white"
+                              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
                               style={{ backgroundColor: accent }}
                             >
                               <ProductIcon iconId={prod.icono_id} size={18} />
@@ -275,8 +323,8 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                 {prod.descripcion_corta}
                               </p>
                               {(selectedDepartamento.rutasPorProducto?.[prod.producto_id]?.length ?? 0) > 0 && (
-                                <div className="mt-2.5 border border-rule bg-stone-bg px-3 py-2">
-                                  <p className="text-[11px] font-medium tracking-[0.06em] text-ink-muted uppercase">
+                                <div className="mt-2.5 rounded-xl border border-rule bg-stone-bg px-3 py-2">
+                                  <p className="text-[11px] font-medium text-ink-muted">
                                     Ruta tecnológica en este departamento
                                   </p>
                                   <ul className="mt-1.5 space-y-1.5">
@@ -315,7 +363,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                         <a
                                           key={ruta.procesoId}
                                           href={`/productos/${prod.producto_id}?ruta=${ruta.procesoId}#diagrama`}
-                                          className="bencho-press inline-flex items-center border border-rule bg-stone-surface px-2.5 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                                          className="bencho-press inline-flex items-center rounded-full border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                                         >
                                           {ruta.etiquetaCorta}
                                         </a>
@@ -330,13 +378,14 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     })}
                   </ul>
                 </div>
+                )}
 
                 {/* Plantas georreferenciadas dentro del departamento */}
-                {selectedDepartamento.plantas.length > 0 && (
+                {(!compactMobileTabs || mobileTab === 'plantas') && selectedDepartamento.plantas.length > 0 && (
                   <div className="py-5">
                     <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
                       <span className="inline-flex items-center gap-2">
-                        <Building2 className="h-4 w-4 text-ink" />
+                        <Building2 className="h-4 w-4 text-cobalt" />
                         <span>
                           Fábricas y plantas en {selectedDepartamento.departamento.nombre} (
                           {selectedDepartamento.plantas.length})
@@ -362,9 +411,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   pl.departamento_id
                                 )
                               }
-                              className={`cursor-pointer border p-3 transition-colors duration-150 ${isPlSelected
-                                ? 'border-cobalt bg-stone-bg ring-1 ring-cobalt'
-                                : 'border-rule bg-stone-bg/60 hover:border-ink'
+                              className={`cursor-pointer rounded-xl border p-3 transition-colors duration-150 ${isPlSelected
+                                ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
+                                : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
                                 }`}
                             >
                               <div className="flex items-start justify-between gap-2.5">
@@ -409,10 +458,18 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   </div>
                 )}
 
-                <div className="py-4 text-[13px] text-ink-muted">
-                  Los departamentos con plantas verificadas se elevan en relieve 3D cromático sobre
-                  los partidos vecinos de referencia cartográfica.
-                </div>
+                {compactMobileTabs && mobileTab === 'plantas' && selectedDepartamento.plantas.length === 0 && (
+                  <p className="py-5 text-[13.5px] text-ink-muted">
+                    Este departamento no registra plantas industriales georreferenciadas por separado.
+                  </p>
+                )}
+
+                {(!compactMobileTabs || mobileTab === 'resumen') && (
+                  <div className="py-4 text-[13px] text-ink-muted">
+                    Los departamentos con plantas verificadas se elevan en relieve 3D cromático sobre
+                    los partidos vecinos de referencia cartográfica.
+                  </div>
+                )}
               </div>
 
             <div className="shrink-0 border-t border-rule px-6 py-3 text-[12.5px] text-ink-muted tabular-nums">
@@ -427,16 +484,16 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: -8 }}
             transition={{ duration: 0.2, ease: PANEL_EASE }}
-            className="flex h-full min-h-0 flex-col max-h-[620px] lg:max-h-none"
+            className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">
               {/* Cabecera limpia sin chips decorativos */}
-              <div className="flex items-start justify-between gap-4 border-b border-rule px-6 py-5">
+              <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 sm:px-6 sm:py-5">
                 <div>
                   <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
                     {selected.provincia.nombre}
                   </h2>
-                  <p className="mt-1.5 text-[13px] text-ink-muted tabular-nums">
+                  <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
                     Región {selected.provincia.region} · Código Georef{' '}
                     {selected.provincia.provincia_id} ({selected.provincia.iso_3166_2})
                   </p>
@@ -449,26 +506,66 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       onClick={onZoomToSelected}
                       title="Acercar a esta provincia"
                       aria-label="Acercar a esta provincia"
-                      className="cursor-pointer p-2 text-ink-muted transition-colors duration-150 hover:bg-stone-subtle hover:text-ink"
+                      className="cursor-pointer rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-stone-subtle hover:text-cobalt"
                     >
                       <Crosshair className="h-4 w-4" />
                     </button>
                   )}
                   <button
                     type="button"
-                    onClick={() => onSelectProvincia(null)}
-                    aria-label="Volver al resumen nacional"
-                    className="cursor-pointer p-2 text-ink-muted transition-colors duration-150 hover:bg-ink hover:text-white"
+                    onClick={() => (onCloseDrawer ? onCloseDrawer() : onSelectProvincia(null))}
+                    aria-label={onCloseDrawer ? 'Cerrar ficha' : 'Volver al resumen nacional'}
+                    className="cursor-pointer rounded-lg p-2 text-ink-muted transition-colors duration-150 hover:bg-cobalt hover:text-white"
                   >
                     <X className="h-4 w-4" />
                   </button>
                 </div>
               </div>
+
+              {compactMobileTabs && (
+                <div
+                  role="tablist"
+                  aria-label="Secciones de la ficha provincial"
+                  className="grid grid-cols-3 gap-1.5 border-b border-rule bg-stone-bg/80 px-4 py-2.5"
+                >
+                  {(
+                    [
+                      { id: 'plantas', label: `Plantas (${selected.plantas.length})` },
+                      {
+                        id: 'cadenas',
+                        label: `Cadenas (${selected.dominante ? 1 + selected.secundarios.length : 0})`,
+                      },
+                      {
+                        id: 'resumen',
+                        label: `Resumen (${selected.departamentosConfiables.length})`,
+                      },
+                    ] as const
+                  ).map((tab) => {
+                    const active = mobileTab === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => setMobileTab(tab.id)}
+                        className={`cursor-pointer rounded-full px-2.5 py-1.5 text-[12px] font-medium transition-colors tabular-nums ${
+                          active
+                            ? 'bg-cobalt text-white shadow-2xs'
+                            : 'bg-white text-ink-muted hover:text-cobalt'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
-              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-6">
+              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6">
                 {/* Cobertura de datos con jerarquía tipográfica pura */}
-                {(() => {
+                {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
                   const cov = COBERTURA_META[selected.provincia.cobertura_datos];
                   return (
                     <div className="py-5">
@@ -491,14 +588,14 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 })()}
 
                 {/* Departamentos con datos confiables (interactivos: abren zoom y ficha departamental) */}
-                {selected.departamentosConfiables.length > 0 && (
+                {(!compactMobileTabs || mobileTab === 'resumen') && selected.departamentosConfiables.length > 0 && (
                   <div className="py-5">
                     <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
                       <span className="inline-flex items-center gap-2">
-                        <MapPin className="h-4 w-4 text-ink" />
+                        <MapPin className="h-4 w-4 text-cobalt" />
                         <span>Departamentos con datos ({selected.departamentosConfiables.length})</span>
                       </span>
-                      <span className="text-[13px] text-ink-muted">Click para acercar</span>
+                      <span className="text-[12.5px] text-ink-muted">Click para acercar</span>
                     </div>
                     <ul className="mt-3 space-y-2">
                       {selected.departamentosConfiables.map((d) => {
@@ -508,7 +605,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                             <button
                               type="button"
                               onClick={() => onSelectDepartamento(d.departamento_id)}
-                              className="group flex w-full cursor-pointer items-center justify-between gap-3 border border-rule bg-stone-bg px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-ink hover:bg-stone-surface"
+                              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-rule bg-[#F6FAFE] px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-cobalt/65 hover:bg-white"
                             >
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
@@ -534,6 +631,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 )}
 
                 {/* Cadenas productivas de la jurisdicción */}
+                {(!compactMobileTabs || mobileTab === 'cadenas') && (
                 <div className="py-5">
                   <div className="flex items-baseline justify-between text-[13px] font-medium text-ink-muted">
                     <span>Cadenas y productos</span>
@@ -555,8 +653,8 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           <li key={prod.producto_id} className="py-4 first:pt-0 last:pb-0">
                             <div className="flex items-start gap-3.5">
                               <span
-                                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center text-white"
-                                style={{ backgroundColor: isDom ? accent : '#111214' }}
+                                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
+                                style={{ backgroundColor: isDom ? accent : '#0E6BA8' }}
                               >
                                 <ProductIcon iconId={prod.icono_id} size={18} />
                               </span>
@@ -582,8 +680,8 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   </p>
                                 )}
                                 {(selected.rutasPorProducto?.[prod.producto_id]?.length ?? 0) > 0 && (
-                                  <div className="mt-2.5 border border-rule bg-stone-bg px-3 py-2">
-                                    <p className="text-[11px] font-medium tracking-[0.06em] text-ink-muted uppercase">
+                                  <div className="mt-2.5 rounded-xl border border-rule bg-stone-bg px-3 py-2">
+                                    <p className="text-[11px] font-medium text-ink-muted">
                                       Ruta tecnológica en {selected.provincia.nombre}
                                     </p>
                                     <ul className="mt-1.5 space-y-1.5">
@@ -622,7 +720,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                           <a
                                             key={ruta.procesoId}
                                             href={`/productos/${prod.producto_id}?ruta=${ruta.procesoId}#diagrama`}
-                                            className="bencho-press inline-flex items-center border border-rule bg-stone-surface px-2.5 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                                            className="bencho-press inline-flex items-center rounded-full border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                                           >
                                             {ruta.etiquetaCorta}
                                           </a>
@@ -644,13 +742,14 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     </p>
                   )}
                 </div>
+                )}
 
                 {/* Plantas georreferenciadas */}
-                {selected.plantas.length > 0 && (
+                {(!compactMobileTabs || mobileTab === 'plantas') && selected.plantas.length > 0 && (
                   <div className="py-5">
                     <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
                       <span className="inline-flex items-center gap-2">
-                        <Building2 className="h-4 w-4 text-ink" />
+                        <Building2 className="h-4 w-4 text-cobalt" />
                         <span>Fábricas registradas en la provincia ({selected.plantas.length})</span>
                       </span>
                       <span className="text-[12px] text-ink-muted">Click para enfocar</span>
@@ -669,9 +768,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                               onClick={() =>
                                 onSelectPlantaId?.(pl.planta_id, pl.departamento_id)
                               }
-                              className={`cursor-pointer border p-3 transition-colors duration-150 ${isPlSelected
-                                ? 'border-cobalt bg-stone-bg ring-1 ring-cobalt'
-                                : 'border-rule bg-stone-bg/60 hover:border-ink'
+                              className={`cursor-pointer rounded-xl border p-3 transition-colors duration-150 ${isPlSelected
+                                ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
+                                : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
                                 }`}
                             >
                               <div className="flex items-start gap-2.5">
@@ -713,9 +812,15 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     </ul>
                   </div>
                 )}
+
+                {compactMobileTabs && mobileTab === 'plantas' && selected.plantas.length === 0 && (
+                  <p className="py-5 text-[13.5px] text-ink-muted">
+                    Esta jurisdicción no registra plantas puntuales cargadas todavía.
+                  </p>
+                )}
               </div>
 
-            <div className="shrink-0 border-t border-rule px-6 py-3 text-[12.5px] text-ink-muted tabular-nums">
+            <div className="shrink-0 border-t border-rule px-5 py-3 text-[12.5px] text-ink-muted tabular-nums sm:px-6">
               Límites oficiales IGN / API Georef v2.0 ({geoManifest.fecha_descarga})
             </div>
           </motion.div>
@@ -727,7 +832,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.18, ease: PANEL_EASE }}
-            className="flex h-full max-h-[640px] min-h-0 flex-col lg:max-h-none"
+            className="flex h-full max-h-[420px] min-h-0 flex-col lg:max-h-none"
           >
             {/* Cabecera compacta + cobertura + buscador + filtros de región */}
             <div className="shrink-0 space-y-3 border-b border-rule px-5 py-4">

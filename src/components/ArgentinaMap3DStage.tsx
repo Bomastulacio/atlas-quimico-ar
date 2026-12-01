@@ -45,7 +45,7 @@ export interface ArgentinaMap3DStageProps {
 
 interface OverlayDescriptor {
   key: string;
-  kind: 'prov' | 'caba' | 'dept-active' | 'dept-context' | 'plant';
+  kind: 'prov' | 'caba' | 'dept-active' | 'dept-context' | 'plant' | 'plant-cluster';
   priority: number;
   wx: number;
   wz: number;
@@ -55,6 +55,8 @@ interface OverlayDescriptor {
   title: string;
   specialty?: string;
   badgeCount?: number;
+  clusterCount?: number;
+  compactPin?: boolean;
   accent: string;
   iconoId?: string;
   isSelected: boolean;
@@ -401,6 +403,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   const [wheelHint, setWheelHint] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
+  const [isCompactStage, setIsCompactStage] = useState(false);
+  const [showAllPlantLabels, setShowAllPlantLabels] = useState(false);
   const [touchFreeOrbit, setTouchFreeOrbit] = useState(false);
   const [contextLost, setContextLost] = useState(false);
   const [realMapOverride, setRealMapOverride] = useState<'auto' | 'force-real' | 'force-3d'>('auto');
@@ -410,6 +414,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   useEffect(() => {
     setRealMapOverride('auto');
   }, [selectedDeptId]);
+
+  useEffect(() => {
+    setShowAllPlantLabels(false);
+  }, [selectedId]);
 
   const dataById = useMemo(
     () => new Map(provinciasData.map((p) => [p.provincia.provincia_id, p])),
@@ -534,7 +542,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       return list;
     }
 
-    // 2) Emblemas livianos de fábricas (sin mallas 3D pesadas; agrupan co-ubicaciones en abanico limpio en pantalla)
+    // 2) Emblemas livianos de fábricas y clusters por polo/departamento (evita superposiciones en Buenos Aires / Santa Fe)
     const rawPlants: Array<{
       pl: PlantaConEmpresa;
       prod: Producto;
@@ -554,19 +562,73 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
     }
 
-    // Agrupar plantas muy cercanas geográficamente (ej. Polo Petroquímico Bahía Blanca o San Lorenzo)
+    const useCompactByDefault =
+      isCompactStage || isCoarsePointer || (!showAllPlantLabels && rawPlants.length >= 4);
+
+    // Agrupar por departamento_id cuando está a nivel provincial, o por cercanía geográfica
     const used = new Set<number>();
+    const clusteredDepts = new Set<string>();
+
     for (let i = 0; i < rawPlants.length; i++) {
       if (used.has(i)) continue;
       const cluster = [i];
       used.add(i);
+      const deptKey = rawPlants[i]!.pl.departamento_id;
       for (let j = i + 1; j < rawPlants.length; j++) {
         if (used.has(j)) continue;
-        const distW = Math.hypot(rawPlants[i]!.wx - rawPlants[j]!.wx, rawPlants[i]!.wz - rawPlants[j]!.wz);
-        if (distW < 0.22) {
+        const sameDept =
+          selectedDeptId === null &&
+          Boolean(deptKey) &&
+          rawPlants[j]!.pl.departamento_id === deptKey;
+        const distW = Math.hypot(
+          rawPlants[i]!.wx - rawPlants[j]!.wx,
+          rawPlants[i]!.wz - rawPlants[j]!.wz
+        );
+        if (sameDept || distW < 0.24) {
           cluster.push(j);
           used.add(j);
         }
+      }
+
+      const canClusterPolo =
+        selectedDeptId === null &&
+        cluster.length >= 2 &&
+        Boolean(deptKey) &&
+        !showAllPlantLabels &&
+        !cluster.some((idx) => rawPlants[idx]!.pl.planta_id === selectedPlantaId);
+
+      if (canClusterPolo && deptKey) {
+        clusteredDepts.add(deptKey);
+        const lead = rawPlants[cluster[0]!]!;
+        let sumX = 0;
+        let sumZ = 0;
+        for (const idx of cluster) {
+          sumX += rawPlants[idx]!.wx;
+          sumZ += rawPlants[idx]!.wz;
+        }
+        const avgWx = sumX / cluster.length;
+        const avgWz = sumZ / cluster.length;
+        const deptSummary = deptById.get(deptKey);
+        const clusterLabel = deptSummary?.departamento.nombre ?? lead.pl.localidad;
+
+        list.push({
+          key: `pl-cluster-${deptKey}`,
+          kind: 'plant-cluster',
+          priority: 118 + cluster.length,
+          wx: avgWx,
+          wz: avgWz,
+          provId: lead.pl.provincia_id,
+          deptId: deptKey,
+          planta: lead.pl,
+          title: clusterLabel,
+          clusterCount: cluster.length,
+          accent: getCategoryAccent(lead.prod.categoria),
+          iconoId: lead.prod.icono_id,
+          isSelected: false,
+          estW: isCompactStage || isCoarsePointer ? 68 : Math.max(108, clusterLabel.length * 6.4 + 56),
+          estH: 34,
+        });
+        continue;
       }
 
       cluster.forEach((idx, k) => {
@@ -574,10 +636,12 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const opName = shortEmpresaOrPlanta(pl);
         const spec = shortPlantSpecialty(pl, prod);
         const isSel = selectedPlantaId === pl.planta_id;
+        const compactPin = !isSel && useCompactByDefault;
+
         list.push({
           key: `pl-${pl.planta_id}`,
           kind: 'plant',
-          priority: isSel ? 130 : 108,
+          priority: isSel ? 135 : 108,
           wx,
           wz,
           provId: pl.provincia_id,
@@ -585,11 +649,12 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           planta: pl,
           title: opName,
           specialty: spec,
+          compactPin,
           accent: getCategoryAccent(prod.categoria),
           iconoId: prod.icono_id,
           isSelected: isSel,
-          estW: Math.max(118, (opName.length + spec.length) * 6.1 + 48),
-          estH: 30,
+          estW: compactPin ? 40 : Math.max(118, (opName.length + spec.length) * 6.1 + 48),
+          estH: compactPin ? 40 : 30,
           fanIndex: k,
           fanTotal: cluster.length,
         });
@@ -625,6 +690,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
       if (info) {
         if (activeProductId !== null && !info.productos.some((p) => p.producto_id === activeProductId)) {
+          continue;
+        }
+        // Evita duplicar cartel sobre un polo ya resumido como pin cluster en vista provincial
+        if (clusteredDepts.has(f.id) && selectedDeptId === null) {
           continue;
         }
         const isSelDept = selectedDeptId === f.id;
@@ -677,6 +746,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     selectedPlantaId,
     activeProductId,
     showAllDeptos,
+    isCompactStage,
+    isCoarsePointer,
+    showAllPlantLabels,
     provinceShard,
     provinciasData,
     continentalGeo,
@@ -768,6 +840,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
     let stageW = Math.max(1, container.clientWidth);
     let stageH = Math.max(1, container.clientHeight);
+    setIsCompactStage(stageW < 640);
 
     const camera = new THREE.PerspectiveCamera(34, stageW / stageH, 0.25, 160);
     const initPolar = THREE.MathUtils.degToRad(NATIONAL_POLAR_DEG);
@@ -935,37 +1008,52 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           const idx = desc.fanIndex ?? 0;
           if (total === 1) {
             baseDx = 0;
-            baseDy = -24;
+            baseDy = desc.compactPin ? -18 : -24;
           } else {
-            const fanRadius = Math.min(64, 42 + total * 5);
+            const fanRadius = desc.compactPin ? Math.min(48, 30 + total * 5) : Math.min(64, 42 + total * 5);
             const angle = -Math.PI / 2 + (idx * Math.PI * 2) / total;
-            baseDx = Math.cos(angle) * (fanRadius * 1.18);
-            baseDy = Math.sin(angle) * (fanRadius * 0.85) - 10;
+            baseDx = Math.cos(angle) * (fanRadius * 1.15);
+            baseDy = Math.sin(angle) * (fanRadius * 0.85) - 8;
           }
+        } else if (desc.kind === 'plant-cluster') {
+          baseDx = 0;
+          baseDy = -16;
         } else if (desc.kind === 'dept-active') {
           baseDy = 14;
         }
 
-        const candidatesOffsets: Array<[number, number]> =
-          desc.kind === 'plant'
+        const isPlantNode = desc.kind === 'plant' || desc.kind === 'plant-cluster';
+        const candidatesOffsets: Array<[number, number]> = isPlantNode
+          ? [
+            [baseDx, baseDy],
+            [baseDx - 28, baseDy - 18],
+            [baseDx + 28, baseDy - 18],
+            [baseDx - 44, baseDy + 4],
+            [baseDx + 44, baseDy + 4],
+            [baseDx - 28, baseDy + 24],
+            [baseDx + 28, baseDy + 24],
+            [baseDx, baseDy - 36],
+          ]
+          : desc.kind === 'dept-active'
             ? [
-              [baseDx, baseDy],
-              [baseDx, baseDy - 24],
-              [baseDx, baseDy + 26],
-              [baseDx - 44, baseDy - 10],
-              [baseDx + 44, baseDy - 10],
+              [0, baseDy],
+              [0, -18],
+              [0, 32],
             ]
-            : desc.kind === 'dept-active'
-              ? [
-                [0, baseDy],
-                [0, -18],
-                [0, 32],
-              ]
-              : [[baseDx, baseDy]];
+            : [[baseDx, baseDy]];
 
         let chosenX = ax + baseDx;
         let chosenY = ay + baseDy;
         let accepted = false;
+        let bestFallbackX = chosenX;
+        let bestFallbackY = chosenY;
+        let bestFallbackBox = {
+          x0: chosenX - desc.estW * 0.5,
+          y0: chosenY - desc.estH * 0.5,
+          x1: chosenX + desc.estW * 0.5,
+          y1: chosenY + desc.estH * 0.5,
+        };
+        let minOverlapArea = Infinity;
 
         for (const [ox, oy] of candidatesOffsets) {
           const cx = Math.max(desc.estW * 0.5 + 8, Math.min(stageW - desc.estW * 0.5 - 8, ax + ox));
@@ -976,29 +1064,33 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             x1: cx + desc.estW * 0.5,
             y1: cy + desc.estH * 0.5,
           };
-          const pad = desc.kind === 'plant' ? 4 : 6;
-          const collides = placedBoxes.some(
-            (b) => !(box.x1 + pad < b.x0 || box.x0 - pad > b.x1 || box.y1 + pad < b.y0 || box.y0 - pad > b.y1)
-          );
-          if (!collides) {
+          const pad = isPlantNode ? 4 : 6;
+          let overlapArea = 0;
+          for (const b of placedBoxes) {
+            const oxLap = Math.max(0, Math.min(box.x1 + pad, b.x1) - Math.max(box.x0 - pad, b.x0));
+            const oyLap = Math.max(0, Math.min(box.y1 + pad, b.y1) - Math.max(box.y0 - pad, b.y0));
+            overlapArea += oxLap * oyLap;
+          }
+          if (overlapArea === 0) {
             placedBoxes.push(box);
             chosenX = cx;
             chosenY = cy;
             accepted = true;
             break;
           }
+          if (overlapArea < minOverlapArea) {
+            minOverlapArea = overlapArea;
+            bestFallbackX = cx;
+            bestFallbackY = cy;
+            bestFallbackBox = box;
+          }
         }
 
-        // Las plantas siempre permanecen visibles aunque haya alta densidad
-        if (!accepted && desc.kind === 'plant') {
-          chosenX = Math.max(desc.estW * 0.5 + 8, Math.min(stageW - desc.estW * 0.5 - 8, ax + baseDx));
-          chosenY = Math.max(44, ay + baseDy - 28);
-          placedBoxes.push({
-            x0: chosenX - desc.estW * 0.5,
-            y0: chosenY - desc.estH * 0.5,
-            x1: chosenX + desc.estW * 0.5,
-            y1: chosenY + desc.estH * 0.5,
-          });
+        // En densidad extrema solo forzamos visibilidad usando la posición de menor solapamiento
+        if (!accepted && (desc.isSelected || desc.kind === 'plant-cluster' || desc.kind === 'plant')) {
+          chosenX = bestFallbackX;
+          chosenY = bestFallbackY;
+          placedBoxes.push(bestFallbackBox);
           accepted = true;
         }
 
@@ -1012,7 +1104,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         el.style.visibility = 'visible';
         el.style.transform = `translate3d(${chosenX.toFixed(1)}px, ${chosenY.toFixed(1)}px, 0) translate(-50%, -50%)`;
 
-        const showStem = desc.kind === 'plant' || desc.kind === 'caba';
+        const showStem = desc.kind === 'plant' || desc.kind === 'plant-cluster' || desc.kind === 'caba';
         if (lineEl && dotEl) {
           if (showStem) {
             lineEl.style.display = '';
@@ -1521,6 +1613,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     const resizeObserver = new ResizeObserver(() => {
       stageW = Math.max(1, container.clientWidth);
       stageH = Math.max(1, container.clientHeight);
+      setIsCompactStage((prev) => {
+        const next = stageW < 640;
+        return prev === next ? prev : next;
+      });
       camera.aspect = stageW / stageH;
       camera.updateProjectionMatrix();
       renderer.setSize(stageW, stageH, false);
@@ -1793,8 +1889,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   return (
     <div
       ref={stageRef}
-      className={`relative flex w-full items-center justify-center overflow-hidden bg-sea-basin ${isFullscreen ? 'h-screen' : 'h-[520px] sm:h-[640px] lg:h-[720px]'
-        }`}
+      className={`relative flex w-full items-center justify-center overflow-hidden bg-sea-basin ${
+        isFullscreen ? 'h-screen' : 'h-[370px] sm:h-[600px] lg:h-[720px]'
+      }`}
     >
       <div className={showRealMap ? 'pointer-events-none invisible absolute inset-0' : 'relative h-full w-full'}>
       <canvas
@@ -1812,7 +1909,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
       >
         {overlayDescriptors
-          .filter((d) => d.kind === 'plant' || d.kind === 'caba')
+          .filter((d) => d.kind === 'plant' || d.kind === 'plant-cluster' || d.kind === 'caba')
           .map((d) => (
             <g key={`ldr-${d.key}`}>
               <line
@@ -1820,10 +1917,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   if (el) leaderLineElsRef.current.set(d.key, el);
                   else leaderLineElsRef.current.delete(d.key);
                 }}
-                stroke={d.isSelected ? d.accent : '#111214'}
-                strokeWidth={d.kind === 'plant' ? 1.35 : 1}
+                stroke={d.isSelected ? d.accent : '#0C1D33'}
+                strokeWidth={d.kind === 'plant' || d.kind === 'plant-cluster' ? 1.35 : 1}
                 strokeDasharray={d.kind === 'caba' ? '3 2.5' : undefined}
-                opacity={0.75}
+                opacity={0.7}
                 style={{ display: 'none' }}
               />
               <circle
@@ -1831,7 +1928,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   if (el) leaderDotElsRef.current.set(d.key, el);
                   else leaderDotElsRef.current.delete(d.key);
                 }}
-                r={d.kind === 'plant' ? 3.5 : 2.6}
+                r={d.kind === 'plant' || d.kind === 'plant-cluster' ? 3.5 : 2.6}
                 fill={d.accent}
                 stroke="#FFFFFF"
                 strokeWidth={1.5}
@@ -1863,7 +1960,72 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             );
           }
 
+          if (lbl.kind === 'plant-cluster' && lbl.planta) {
+            return (
+              <button
+                key={lbl.key}
+                ref={bindLabelRef}
+                type="button"
+                title={`${lbl.title} (${lbl.clusterCount} fábricas) · Tocá para acercar`}
+                aria-label={`${lbl.title}, ${lbl.clusterCount} fábricas`}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  if (lbl.deptId) onSelectDepartamento(lbl.deptId);
+                  else onSelectProvincia(lbl.provId);
+                }}
+                style={{ visibility: 'hidden', willChange: 'transform' }}
+                className="group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-white/96 p-1 pr-2 text-left text-ink shadow-[0_8px_18px_rgba(12,29,51,0.18)] backdrop-blur-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
+              >
+                <CompanyLogo
+                  empresaId={lbl.planta.empresa_id}
+                  empresaNombre={lbl.planta.empresaNombre}
+                  size="sm"
+                  accentColor={lbl.accent}
+                  fallbackIconId={lbl.iconoId}
+                />
+                {!isCompactStage && !isCoarsePointer && (
+                  <span className="max-w-[92px] truncate text-[11px] font-medium leading-none">
+                    {lbl.title}
+                  </span>
+                )}
+                <span className="rounded-full bg-cobalt px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white tabular-nums group-hover:bg-white group-hover:text-cobalt">
+                  +{lbl.clusterCount}
+                </span>
+              </button>
+            );
+          }
+
           if (lbl.kind === 'plant' && lbl.planta) {
+            if (lbl.compactPin) {
+              return (
+                <button
+                  key={lbl.key}
+                  ref={bindLabelRef}
+                  type="button"
+                  title={`${lbl.title} · ${lbl.specialty ?? lbl.planta.localidad}`}
+                  aria-label={`${lbl.title}, ${lbl.specialty ?? lbl.planta.localidad}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onSelectPlanta(lbl.planta!);
+                  }}
+                  style={{
+                    visibility: 'hidden',
+                    willChange: 'transform',
+                    borderColor: lbl.accent,
+                  }}
+                  className="bencho-press pointer-events-auto absolute left-0 top-0 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-2 bg-white/98 p-0.5 shadow-[0_6px_16px_rgba(12,29,51,0.18)] transition-transform duration-150 hover:scale-110"
+                >
+                  <CompanyLogo
+                    empresaId={lbl.planta.empresa_id}
+                    empresaNombre={lbl.planta.empresaNombre}
+                    size="sm"
+                    accentColor={lbl.accent}
+                    fallbackIconId={lbl.iconoId}
+                  />
+                </button>
+              );
+            }
+
             return (
               <button
                 key={lbl.key}
@@ -1874,12 +2036,12 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   onSelectPlanta(lbl.planta!);
                 }}
                 style={{ visibility: 'hidden', willChange: 'transform' }}
-                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-2 rounded-lg border p-1 pr-2.5 text-left transition-colors duration-150 ${lbl.isSelected
-                  ? 'border-ink bg-ink text-white shadow-lg ring-2 ring-white'
-                  : 'border-ink/20 bg-white/96 text-ink shadow-[0_3px_10px_rgba(17,18,20,0.12)] hover:border-ink hover:bg-ink hover:text-white'
-                  }`}
+                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-2 rounded-xl border p-1 pr-2.5 text-left transition-colors duration-150 ${
+                  lbl.isSelected
+                    ? 'border-cobalt bg-cobalt text-white shadow-lg ring-2 ring-white'
+                    : 'border-rule bg-white/96 text-ink shadow-[0_6px_16px_rgba(12,29,51,0.14)] hover:border-cobalt hover:bg-cobalt hover:text-white'
+                }`}
               >
-                {/* Emblema corporativo PNG original + punto indicador de rubro */}
                 <CompanyLogo
                   empresaId={lbl.planta.empresa_id}
                   empresaNombre={lbl.planta.empresaNombre}
@@ -1890,13 +2052,14 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                 <span className="flex items-center gap-1.5 whitespace-nowrap leading-none">
                   <span
                     className="h-2 w-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: lbl.accent }}
+                    style={{ backgroundColor: lbl.isSelected ? '#FFFFFF' : lbl.accent }}
                   />
                   <span className="text-[11.5px] font-semibold tracking-[-0.01em]">{lbl.title}</span>
                   {lbl.specialty && (
                     <span
-                      className={`text-[10px] font-medium ${lbl.isSelected ? 'text-white/75' : 'text-ink-muted group-hover:text-white/75'
-                        }`}
+                      className={`text-[10px] font-medium ${
+                        lbl.isSelected ? 'text-white/85' : 'text-ink-muted group-hover:text-white/85'
+                      }`}
                     >
                       · {lbl.specialty}
                     </span>
@@ -1917,10 +2080,11 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   if (lbl.deptId) onSelectDepartamento(selectedDeptId === lbl.deptId ? null : lbl.deptId);
                 }}
                 style={{ visibility: 'hidden', willChange: 'transform' }}
-                className={`pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2 py-0.5 text-[10.5px] font-semibold shadow-xs transition-colors duration-150 ${lbl.isSelected
-                  ? 'border-white bg-ink text-white shadow-md'
-                  : 'border-ink/25 bg-stone-surface/94 text-ink hover:border-ink hover:bg-ink hover:text-white'
-                  }`}
+                className={`pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2 py-0.5 text-[10.5px] font-semibold shadow-xs transition-colors duration-150 ${
+                  lbl.isSelected
+                    ? 'border-white bg-cobalt text-white shadow-md'
+                    : 'border-rule bg-stone-surface/95 text-ink hover:border-cobalt hover:bg-cobalt hover:text-white'
+                }`}
               >
                 <span
                   className="h-2 w-2 shrink-0 rounded-full ring-1 ring-white"
@@ -1949,7 +2113,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                 onSelectProvincia(lbl.provId);
               }}
               style={{ visibility: 'hidden', willChange: 'transform' }}
-              className="pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-ink/25 bg-stone-surface/95 px-2 py-0.5 text-[11px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:bg-ink hover:text-white"
+              className="pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-rule bg-stone-surface/95 px-2 py-0.5 text-[11px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
             >
               <span
                 className="h-2 w-2 shrink-0 rounded-full"
@@ -1957,7 +2121,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
               />
               <span className="whitespace-nowrap">{lbl.title}</span>
               {lbl.badgeCount !== undefined && lbl.badgeCount > 0 && (
-                <span className="rounded-xs bg-ink px-1 text-[9.5px] font-semibold text-white tabular-nums">
+                <span className="rounded-xs bg-cobalt px-1 text-[9.5px] font-semibold text-white tabular-nums">
                   +{lbl.badgeCount}
                 </span>
               )}
@@ -1967,7 +2131,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       </div>
 
       {wheelHint && (
-        <div className="pointer-events-none absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded-md border border-ink bg-ink/94 px-3 py-1.5 text-[12px] font-medium text-white shadow-md">
+        <div className="pointer-events-none absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded-lg border border-cobalt/40 bg-[#0C1D33]/94 px-3 py-1.5 text-[12px] font-medium text-white shadow-md">
           Usá Ctrl + rueda para acercar o activá Rueda libre (Z) a la derecha
         </div>
       )}
@@ -1976,23 +2140,24 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         <button
           type="button"
           onClick={() => setTouchFreeOrbit((v) => !v)}
-          className={`bencho-press absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[12px] font-medium shadow-xs ${touchFreeOrbit
-            ? 'border-cobalt bg-cobalt text-white'
-            : 'border-rule bg-stone-surface/95 text-ink'
-            }`}
+          className={`bencho-press absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium shadow-xs ${
+            touchFreeOrbit
+              ? 'border-cobalt bg-cobalt text-white'
+              : 'border-rule bg-white/95 text-ink'
+          }`}
         >
           <MousePointerClick className="h-3.5 w-3.5" />
           <span>{touchFreeOrbit ? 'Órbita 3D activa' : 'Tocá provincia o usá 2 dedos'}</span>
         </button>
       )}
 
-      <div className="absolute right-3.5 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1.5">
+      <div className="absolute right-3 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1.5">
         <button
           type="button"
           onClick={() => engineRef.current?.zoomSmoothBy(1.42)}
           aria-label="Acercar cámara 3D"
           title="Acercar"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white/95 text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -2001,7 +2166,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           onClick={() => engineRef.current?.zoomSmoothBy(1 / 1.42)}
           aria-label="Alejar cámara 3D"
           title="Alejar"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white/95 text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -2010,7 +2175,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           onClick={() => engineRef.current?.resetNorthTilt()}
           aria-label="Enderezar norte e inclinación 3D"
           title="Enderezar norte e inclinación"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white/95 text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
         >
           <Compass ref={compassIconRef} className="h-4 w-4 transition-transform duration-100" />
         </button>
@@ -2020,10 +2185,11 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             aria-pressed={wheelUnlocked}
             onClick={() => setWheelUnlocked((v) => !v)}
             title={wheelUnlocked ? 'Rueda libre activa (click para liberar scroll)' : 'Activar zoom directo con rueda'}
-            className={`bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border text-[10px] font-semibold shadow-xs transition-colors duration-150 ${wheelUnlocked
-              ? 'border-cobalt bg-cobalt text-white'
-              : 'border-rule bg-stone-surface/95 text-ink hover:bg-ink hover:text-white'
-              }`}
+            className={`bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border text-[10px] font-semibold shadow-xs transition-colors duration-150 ${
+              wheelUnlocked
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-white/95 text-ink hover:border-cobalt hover:bg-cobalt hover:text-white'
+            }`}
           >
             Z
           </button>
@@ -2033,7 +2199,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           onClick={toggleFullscreen}
           aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Ver mapa 3D en pantalla completa'}
           title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white/95 text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
         >
           {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
         </button>
@@ -2043,7 +2209,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             onClick={() => onSelectProvincia(null)}
             aria-label="Volver al mapa completo de Argentina"
             title="Volver al país completo"
-            className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-ink bg-ink text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
+            className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-cobalt bg-cobalt text-white shadow-xs transition-colors duration-150 hover:bg-[#0B5688]"
           >
             <RotateCcw className="h-4 w-4" />
           </button>
@@ -2055,7 +2221,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           <button
             type="button"
             onClick={() => onSelectProvincia(null)}
-            className="bencho-press cursor-pointer border border-ink bg-ink px-2.5 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
+            className="bencho-press cursor-pointer rounded-full border border-cobalt bg-cobalt px-3 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-[#0B5688]"
           >
             ← Volver al país
           </button>
@@ -2063,23 +2229,37 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             <button
               type="button"
               onClick={() => onSelectDepartamento(null)}
-              className="bencho-press cursor-pointer border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+              className="bencho-press cursor-pointer rounded-full border border-rule bg-white/95 px-3 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
             >
               ← {dataById.get(selectedId)!.provincia.nombre}
+            </button>
+          )}
+          {selectedDeptId === null && (dataById.get(selectedId)?.plantas.length ?? 0) >= 2 && (
+            <button
+              type="button"
+              onClick={() => setShowAllPlantLabels((v) => !v)}
+              aria-pressed={showAllPlantLabels}
+              className={`bencho-press hidden cursor-pointer items-center rounded-full border px-2.5 py-1 text-[11.5px] font-medium shadow-xs transition-colors duration-150 sm:inline-flex ${
+                showAllPlantLabels
+                  ? 'border-ochre-metal bg-ochre-metal text-white'
+                  : 'border-rule bg-white/95 text-ink hover:border-cobalt hover:text-cobalt'
+              }`}
+            >
+              {showAllPlantLabels ? 'Agrupar polos' : 'Ver nombres'}
             </button>
           )}
           {selectedDeptInfo && selectedDeptInfo.plantas.length > 0 && (
             <button
               type="button"
               onClick={() => setRealMapOverride('force-real')}
-              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:text-cobalt"
+              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
             >
               <MapIcon className="h-3.5 w-3.5" />
               <span>Mapa real</span>
             </button>
           )}
           {loadingShard && (
-            <span className="pointer-events-none border border-rule bg-stone-surface/95 px-2 py-1 text-[11px] font-medium text-ink-muted shadow-xs">
+            <span className="pointer-events-none rounded-full border border-rule bg-white/95 px-2.5 py-1 text-[11px] font-medium text-ink-muted shadow-xs">
               Cargando partidos...
             </span>
           )}
@@ -2095,7 +2275,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           willChange: 'transform',
           display: hoverCard && !isCoarsePointer ? undefined : 'none',
         }}
-        className="pointer-events-none absolute z-30 hidden w-60 border border-ink bg-ink px-3.5 py-2.5 text-white shadow-lg sm:block"
+        className="pointer-events-none absolute z-30 hidden w-60 rounded-xl border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-2.5 text-white shadow-lg sm:block"
       >
         {hoverCard && (
           <>
@@ -2121,7 +2301,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="bencho-press cursor-pointer bg-ink px-4 py-2 text-[13px] font-medium text-white hover:bg-cobalt"
+            className="bencho-press cursor-pointer rounded-full bg-cobalt px-4 py-2 text-[13px] font-medium text-white hover:bg-[#0B5688]"
           >
             Reactivar escena 3D
           </button>

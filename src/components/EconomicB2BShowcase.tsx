@@ -1,6 +1,5 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   MotionConfig,
   useReducedMotion,
@@ -8,8 +7,6 @@ import {
 import {
   ArrowRight,
   Building2,
-  ChevronLeft,
-  ChevronRight,
   GitBranch,
   Globe,
   RefreshCw,
@@ -34,6 +31,7 @@ import type {
 } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { CompanyLogo } from './CompanyLogo';
+import { InteractiveCardCarousel } from './InteractiveCardCarousel';
 
 interface EconomicB2BShowcaseProps {
   empresas: EmpresaConPlantas[];
@@ -112,7 +110,7 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
   return (
     <a
       href={`/empresas/${entry.empresa.empresa_id}`}
-      className="bencho-press group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)]"
+      className="bencho-press group relative flex h-[248px] flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)]"
     >
       <div>
         <div className="flex items-start justify-between gap-2.5">
@@ -127,21 +125,21 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
               <p className="truncate font-display text-[15.5px] font-medium leading-tight text-ink group-hover:text-cobalt">
                 {entry.empresa.razon_social}
               </p>
-              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11.5px]">
+              <div className="mt-1 flex items-center gap-1.5 overflow-hidden text-[11.5px]">
                 {mercado.bolsa && mercado.ticker && (
-                  <span className="rounded-md bg-stone-bg px-2 py-0.5 font-medium text-ink tabular-nums">
+                  <span className="shrink-0 whitespace-nowrap rounded-md bg-stone-bg px-2 py-0.5 font-medium text-ink tabular-nums">
                     {mercado.bolsa} · {mercado.ticker}
                   </span>
                 )}
                 <span
-                  className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-medium ${
+                  className={`inline-flex items-center gap-1 truncate whitespace-nowrap rounded-full px-2 py-0.5 font-medium ${
                     isGlobal
                       ? 'bg-[#FDF0E9] text-ochre-metal'
                       : 'bg-[#EBF4FC] text-cobalt'
                   }`}
                 >
-                  {isGlobal && <Globe className="h-3 w-3" />}
-                  <span>{isGlobal ? 'Matriz global' : 'Local directa'}</span>
+                  {isGlobal && <Globe className="h-3 w-3 shrink-0" />}
+                  <span className="truncate">{isGlobal ? 'Matriz global' : 'Local directa'}</span>
                 </span>
               </div>
             </div>
@@ -174,15 +172,15 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
 
         {val && (
           <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-rule/75 bg-[#F6FAFE] p-3 tabular-nums">
-            <div>
-              <dt className="text-[11px] text-ink-muted">Market Cap USD</dt>
-              <dd className="mt-0.5 font-display text-[16px] font-medium text-ink">
+            <div className="min-w-0">
+              <dt className="truncate text-[11px] text-ink-muted">Market Cap USD</dt>
+              <dd className="mt-0.5 truncate font-display text-[16px] font-medium text-ink">
                 {formatMarketCap(val.marketCapUsd, 'USD')}
               </dd>
             </div>
-            <div>
-              <dt className="text-[11px] text-ink-muted">Market Cap ARS</dt>
-              <dd className="mt-0.5 font-display text-[16px] font-medium text-cobalt">
+            <div className="min-w-0">
+              <dt className="truncate text-[11px] text-ink-muted">Market Cap ARS</dt>
+              <dd className="mt-0.5 truncate font-display text-[16px] font-medium text-cobalt">
                 {formatMarketCap(val.marketCapArs, 'ARS')}
               </dd>
             </div>
@@ -295,8 +293,6 @@ export function EconomicB2BShowcase({
   redData,
 }: EconomicB2BShowcaseProps) {
   const prefersReduced = useReducedMotion() ?? false;
-  const [marketPage, setMarketPage] = useState(0);
-  const [cardsPerView, setCardsPerView] = useState(3);
   const [b2bFilter, setB2bFilter] = useState<B2BFilter>('todos');
   const [activeGrupoIdx, setActiveGrupoIdx] = useState(0);
 
@@ -309,19 +305,6 @@ export function EconomicB2BShowcase({
     isRefreshing,
     refreshNow,
   } = useLiveMarket(mercadoSnapshot);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const onResize = () => {
-      const w = window.innerWidth;
-      if (w >= 1280) setCardsPerView(3);
-      else if (w >= 768) setCardsPerView(2);
-      else setCardsPerView(1);
-    };
-    onResize();
-    window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
-  }, []);
 
   const liveMercadoById = useMemo(
     () => new Map(empresasMercado.map((m) => [m.empresa_id, m])),
@@ -346,25 +329,6 @@ export function EconomicB2BShowcase({
     });
     return out;
   }, [empresas, liveMercadoById, tiposCambio, dolarCasa]);
-
-  const totalMarketPages = Math.max(1, Math.ceil(listedEntries.length / cardsPerView));
-  const safeMarketPage = Math.min(marketPage, totalMarketPages - 1);
-  const visibleListedSlice = useMemo(() => {
-    const start = safeMarketPage * cardsPerView;
-    return listedEntries.slice(start, start + cardsPerView);
-  }, [listedEntries, safeMarketPage, cardsPerView]);
-
-  const handleStepMarketPage = useCallback(
-    (delta: number) => {
-      setMarketPage((prev) => {
-        const next = prev + delta;
-        if (next < 0) return totalMarketPages - 1;
-        if (next >= totalMarketPages) return 0;
-        return next;
-      });
-    },
-    [totalMarketPages]
-  );
 
   const filteredVinculos = useMemo(
     () => redData.vinculos.filter((v) => matchesB2BFilter(v, b2bFilter)),
@@ -414,7 +378,7 @@ export function EconomicB2BShowcase({
 
         {/* Barra de conversión Dólar vivo + 4 métricas de cruzamiento */}
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-white p-4 shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)] sm:px-5 lg:col-span-7">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-white p-4 shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)] sm:px-5 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
               <div
                 role="tablist"
@@ -506,119 +470,44 @@ export function EconomicB2BShowcase({
           </dl>
         </div>
 
-        {/* Sub-bloque A: Bencho Spring Carousel de Líderes Bursátiles */}
+        {/* Sub-bloque A: Carrusel unificado de Líderes Bursátiles */}
         <div className="atlas-topo-bg overflow-hidden rounded-2xl border border-rule p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6">
-          <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
-              <ShieldCheck className="h-4 w-4 text-cobalt" />
-              <span className="font-medium text-ink">
-                Valuación bursátil auditada (BYMA, NYSE y B3)
-              </span>
-              <span className="hidden text-ink-muted sm:inline">
-                · Separando cotizantes locales de matrices globales consolidadas
-              </span>
-            </div>
-
-            <div className="hidden items-center gap-2 md:flex">
-              <span className="mr-1 text-[12.5px] font-medium text-ink-muted tabular-nums">
-                {safeMarketPage + 1} / {totalMarketPages}
-              </span>
-              <button
-                type="button"
-                onClick={() => handleStepMarketPage(-1)}
-                disabled={totalMarketPages <= 1}
-                aria-label="Empresas cotizantes anteriores"
-                className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-rule bg-white text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-40"
-              >
-                <ChevronLeft className="h-4 w-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleStepMarketPage(1)}
-                disabled={totalMarketPages <= 1}
-                aria-label="Siguientes empresas cotizantes"
-                className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-rule bg-white text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-40"
-              >
-                <ChevronRight className="h-4 w-4" />
-              </button>
-            </div>
-            <span className="text-[12px] font-medium text-ink-muted md:hidden">
-              Deslizá horizontalmente →
-            </span>
-          </div>
-
-          <div className="hidden md:block">
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={`${safeMarketPage}-${cardsPerView}`}
-                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20 }}
-                transition={SPRING_CARD}
-                drag={!prefersReduced && totalMarketPages > 1 ? 'x' : false}
-                dragConstraints={{ left: 0, right: 0 }}
-                dragElastic={0.14}
-                onDragEnd={(_, info) => {
-                  if (info.offset.x < -55) handleStepMarketPage(1);
-                  else if (info.offset.x > 55) handleStepMarketPage(-1);
-                }}
-                className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-              >
-                {visibleListedSlice.map(({ entry, mercado }) => (
-                  <ListedCompanyCard
-                    key={entry.empresa.empresa_id}
-                    entry={entry}
-                    mercado={mercado}
-                    tiposCambio={tiposCambio}
-                    dolarCasa={dolarCasa}
-                  />
-                ))}
-              </motion.div>
-            </AnimatePresence>
-          </div>
-
-          <div className="atlas-no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:hidden">
-            {listedEntries.map(({ entry, mercado }) => (
-              <div
-                key={entry.empresa.empresa_id}
-                className="w-[82vw] max-w-[335px] shrink-0 snap-start"
-              >
-                <ListedCompanyCard
-                  entry={entry}
-                  mercado={mercado}
-                  tiposCambio={tiposCambio}
-                  dolarCasa={dolarCasa}
-                />
+          <InteractiveCardCarousel
+            ariaLabel="Valuación bursátil auditada"
+            desktopCols={3}
+            title={
+              <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
+                <ShieldCheck className="h-4 w-4 text-cobalt" />
+                <span className="font-medium text-ink">
+                  Valuación bursátil auditada (BYMA, NYSE y B3)
+                </span>
+                <span className="hidden text-ink-muted sm:inline">
+                  · Separando cotizantes locales de matrices globales consolidadas
+                </span>
               </div>
+            }
+            slides={listedEntries.map(({ entry, mercado }) => (
+              <ListedCompanyCard
+                key={entry.empresa.empresa_id}
+                entry={entry}
+                mercado={mercado}
+                tiposCambio={tiposCambio}
+                dolarCasa={dolarCasa}
+              />
             ))}
-          </div>
-
-          <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="hidden items-center gap-1.5 md:flex">
-              {Array.from({ length: totalMarketPages }).map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setMarketPage(idx)}
-                  aria-label={`Ir al grupo bursátil ${idx + 1}`}
-                  className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
-                    idx === safeMarketPage
-                      ? 'w-7 bg-cobalt'
-                      : 'w-2 bg-rule-strong/25 hover:bg-cobalt/50'
-                  }`}
-                />
-              ))}
-            </div>
-            <p className="text-[12px] text-ink-muted">
-              Las empresas privadas sin oferta pública declaran estado no cotizante sin estimaciones.
-            </p>
-          </div>
+            slideKeys={listedEntries.map(({ entry }) => entry.empresa.empresa_id)}
+            footerRight={
+              <p className="text-[12px] text-ink-muted">
+                Las empresas privadas sin oferta pública declaran estado no cotizante sin estimaciones.
+              </p>
+            }
+          />
         </div>
 
         {/* Sub-bloque B: Split Red B2B Verificada (7 cols) + Mazo Card Swap Grupos Multi-CUIT (5 cols) */}
         <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
           {/* Izquierda: Cruzamiento de suministros B2B */}
-          <div className="rounded-2xl border border-rule bg-white p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6 lg:col-span-7">
+          <div className="min-w-0 rounded-2xl border border-rule bg-white p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-4">
               <div>
                 <h3 className="font-display text-[19px] font-medium tracking-[-0.015em] text-ink">
@@ -662,7 +551,7 @@ export function EconomicB2BShowcase({
           </div>
 
           {/* Derecha: Bencho Card Swap 3D de Grupos Societarios Multi-CUIT */}
-          <div className="atlas-topo-bg rounded-2xl border border-rule p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6 lg:col-span-5">
+          <div className="atlas-topo-bg min-w-0 rounded-2xl border border-rule p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6 lg:col-span-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h3 className="flex items-center gap-2 font-display text-[19px] font-medium tracking-[-0.015em] text-ink">

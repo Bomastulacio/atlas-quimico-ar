@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { geoGraticule, geoPath, geoStereographic, geoTransverseMercator } from 'd3-geo';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { ArrowDown, ArrowRight, Box, Building2, MapPin, Minus, Move, Plus, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Box, Layers, MapPin, Minus, Move, Plus, RotateCcw, X } from 'lucide-react';
 import type { Departamento, Planta, Producto } from '@/schemas';
 import type {
   DepartamentosFeatureCollection,
@@ -11,8 +11,10 @@ import type {
   ProvinciasFeatureCollection,
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { shortChainLabel } from '@/lib/chainLabels';
 import { prefetchProvinceGeo } from '@/lib/useProvinceDeptGeo';
 import { ChainFilterBar } from './ChainFilterBar';
+import { CompanyLogo } from './CompanyLogo';
 import { MapProductTotem3D } from './MapProductTotem3D';
 import { ProductIcon } from './ProductIcon';
 import { ProvinceSidePanel } from './ProvinceSidePanel';
@@ -167,6 +169,7 @@ export function ArgentinaMapExplorer({
   const [isDragging, setIsDragging] = useState(false);
   const [is3D, setIs3D] = useState(true);
   const [userLocked2D, setUserLocked2D] = useState(false);
+  const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
 
   const dragRef = useRef<{
     active: boolean;
@@ -445,11 +448,27 @@ export function ArgentinaMapExplorer({
     };
   }, [dataById, deptById, userLocked2D, zoomToProvincia, zoomToDepartamento]);
 
+  useEffect(() => {
+    if (selectedId === null) {
+      setMobileSheetOpen(false);
+    }
+  }, [selectedId]);
+
+  useEffect(() => {
+    if (!mobileSheetOpen || typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [mobileSheetOpen]);
+
   const resetView = useCallback(() => {
     setView({ zoom: 1, x: 0, y: 0 });
     setSelectedPlantaId(null);
     setSelectedDeptId(null);
     setSelectedId(null);
+    setMobileSheetOpen(false);
   }, []);
 
   const handleStepZoom = (factor: number) => {
@@ -1010,7 +1029,7 @@ export function ArgentinaMapExplorer({
     <MotionConfig reducedMotion="user">
       <div className="rounded-2xl border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
         {/* Cabecera integrada de la hoja del mapa */}
-        <div className="flex flex-col gap-4 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
+        <div className="flex flex-col gap-3 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-4 py-3.5 sm:gap-4 sm:px-7 sm:py-5">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -1033,11 +1052,10 @@ export function ArgentinaMapExplorer({
                 type="button"
                 aria-pressed={showAllDeptos}
                 onClick={() => setShowAllDeptos((prev) => !prev)}
-                className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                  showAllDeptos
+                className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${showAllDeptos
                     ? 'border-cobalt bg-cobalt text-white shadow-xs'
                     : 'border-rule bg-stone-bg text-ink hover:border-cobalt/50 hover:text-cobalt'
-                }`}
+                  }`}
               >
                 <MapPin className="h-3.5 w-3.5" />
                 <span>Deptos ({departamentosData.length})</span>
@@ -1055,9 +1073,8 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(true);
                   }}
                   aria-pressed={!is3D}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
-                    !is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
-                  }`}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${!is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+                    }`}
                 >
                   2D
                 </button>
@@ -1068,9 +1085,8 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(false);
                   }}
                   aria-pressed={is3D}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
-                    is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
-                  }`}
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
+                    }`}
                 >
                   <Box className="h-3.5 w-3.5" />
                   3D
@@ -1129,9 +1145,8 @@ export function ArgentinaMapExplorer({
             onPointerUp={is3D ? undefined : endDrag}
             onPointerCancel={is3D ? undefined : endDrag}
             onDoubleClick={is3D ? undefined : handleStageDoubleClick}
-            className={`relative flex flex-col overflow-hidden bg-sea-basin select-none lg:col-span-7 lg:border-r lg:border-rule xl:col-span-8 ${
-              is3D ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
-            }`}
+            className={`relative flex flex-col overflow-hidden bg-sea-basin select-none lg:col-span-7 lg:border-r lg:border-rule xl:col-span-8 ${is3D ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
+              }`}
             style={is3D ? undefined : { touchAction: view.zoom > 1.05 ? 'none' : 'pan-y' }}
           >
             {/* Breadcrumb cartográfico vivo arriba a la izquierda */}
@@ -1177,7 +1192,7 @@ export function ArgentinaMapExplorer({
             {is3D ? (
               <Suspense
                 fallback={
-                  <div className="flex h-[520px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[640px] lg:h-[720px]">
+                  <div className="flex h-[370px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[600px] lg:h-[720px]">
                     Iniciando relieve cartográfico 3D...
                   </div>
                 }
@@ -1199,251 +1214,139 @@ export function ArgentinaMapExplorer({
                 />
               </Suspense>
             ) : (
-            <div className="map-stage-3d relative flex h-[540px] items-center justify-center overflow-hidden sm:h-[640px] lg:h-[720px]">
-              <div className={`map-plane h-full w-full ${is3D ? 'map-plane-tilted' : ''}`}>
-                <svg
-                  ref={svgRef}
-                  viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-                  role="img"
-                  aria-label="Mapa interactivo bicontinental de provincias y departamentos argentinos con cadenas productivas"
-                  className="h-full w-full"
-                  onPointerLeave={clearHover}
-                  onClick={(e) => {
-                    if (e.target === e.currentTarget && !dragRef.current.moved && selectedId) {
-                      resetView();
-                    }
-                  }}
-                >
-                  <defs>
-                    <pattern
-                      id="stone-sin-datos"
-                      width="7"
-                      height="7"
-                      patternUnits="userSpaceOnUse"
-                    >
-                      <rect width="7" height="7" fill="#EFEFED" />
-                      <path d="M0 7L7 0" stroke="#D5D7DC" strokeWidth="0.7" />
-                    </pattern>
-
-                    <filter id="land-shadow" x="-8%" y="-8%" width="120%" height="120%">
-                      <feDropShadow
-                        dx="0"
-                        dy="4"
-                        stdDeviation="4"
-                        floodColor="#111214"
-                        floodOpacity="0.1"
-                      />
-                    </filter>
-
-                    <filter id="extrude-shadow" x="-20%" y="-20%" width="150%" height="150%">
-                      <feDropShadow
-                        dx="2"
-                        dy="8"
-                        stdDeviation="4"
-                        floodColor="#090B10"
-                        floodOpacity="0.3"
-                      />
-                    </filter>
-                  </defs>
-
-                  <g
-                    style={{
-                      transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`,
-                      transformOrigin: '0px 0px',
-                      transition: isDragging
-                        ? 'none'
-                        : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+              <div className="map-stage-3d relative flex h-[540px] items-center justify-center overflow-hidden sm:h-[640px] lg:h-[720px]">
+                <div className={`map-plane h-full w-full ${is3D ? 'map-plane-tilted' : ''}`}>
+                  <svg
+                    ref={svgRef}
+                    viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+                    role="img"
+                    aria-label="Mapa interactivo bicontinental de provincias y departamentos argentinos con cadenas productivas"
+                    className="h-full w-full"
+                    onPointerLeave={clearHover}
+                    onClick={(e) => {
+                      if (e.target === e.currentTarget && !dragRef.current.moved && selectedId) {
+                        resetView();
+                      }
                     }}
                   >
-                    <path
-                      d={graticulePath}
-                      fill="none"
-                      stroke="rgba(17, 18, 20, 0.07)"
-                      strokeWidth={0.7 * unitScale}
-                    />
+                    <defs>
+                      <pattern
+                        id="stone-sin-datos"
+                        width="7"
+                        height="7"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <rect width="7" height="7" fill="#EFEFED" />
+                        <path d="M0 7L7 0" stroke="#D5D7DC" strokeWidth="0.7" />
+                      </pattern>
 
-                    {/* 1. Base continental de las 24 jurisdicciones */}
-                    <g filter="url(#land-shadow)">
-                      {continentalGeo.features.map((feat) => {
-                        const id = feat.properties.id;
-                        if (selectedId === id && is3D) {
-                          return (
-                            <path
-                              key={`${id}-socket`}
-                              d={pathContinental(feat) ?? ''}
-                              fill="#C6CCD4"
-                              stroke="#8C939E"
-                              strokeWidth={0.8 * unitScale}
-                            />
-                          );
-                        }
+                      <filter id="land-shadow" x="-8%" y="-8%" width="120%" height="120%">
+                        <feDropShadow
+                          dx="0"
+                          dy="4"
+                          stdDeviation="4"
+                          floodColor="#111214"
+                          floodOpacity="0.1"
+                        />
+                      </filter>
 
-                        const d = pathContinental(feat) ?? '';
-                        const visual = getProvinceVisual(id);
+                      <filter id="extrude-shadow" x="-20%" y="-20%" width="150%" height="150%">
+                        <feDropShadow
+                          dx="2"
+                          dy="8"
+                          stdDeviation="4"
+                          floodColor="#090B10"
+                          floodOpacity="0.3"
+                        />
+                      </filter>
+                    </defs>
 
-                        return (
-                          <path
-                            key={id}
-                            d={d}
-                            fill={visual.fill}
-                            stroke={visual.stroke}
-                            strokeWidth={visual.strokeWidth * unitScale}
-                            strokeLinejoin="round"
-                            className="cursor-pointer transition-colors duration-150 focus:outline-none"
-                            tabIndex={0}
-                            role="button"
-                            aria-label={`${feat.properties.nombre} (código Georef ${id})`}
-                            aria-pressed={visual.isSelected}
-                            onPointerMove={(e) => handleProvincePointerMove(e, id)}
-                            onPointerLeave={clearHover}
-                            onClick={() => handleSelectProvincia(id)}
-                            onKeyDown={(e) => {
-                              if (e.key === 'Enter' || e.key === ' ') {
-                                e.preventDefault();
-                                handleSelectProvincia(id);
-                              }
-                            }}
-                          />
-                        );
-                      })}
-                    </g>
+                    <g
+                      style={{
+                        transform: `translate(${view.x}px, ${view.y}px) scale(${view.zoom})`,
+                        transformOrigin: '0px 0px',
+                        transition: isDragging
+                          ? 'none'
+                          : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      }}
+                    >
+                      <path
+                        d={graticulePath}
+                        fill="none"
+                        stroke="rgba(17, 18, 20, 0.07)"
+                        strokeWidth={0.7 * unitScale}
+                      />
 
-                    {/* 2. Extrusión 3D de la provincia seleccionada */}
-                    {selectedFeature && selectedId && is3D && (() => {
-                      const d = pathContinental(selectedFeature) ?? '';
-                      const visual = getProvinceVisual(selectedId);
-                      const sideColor = getExtrusionSideColor(visual.activeAccent);
-                      const steps = [4, 3, 2, 1];
-
-                      return (
-                        <g
-                          key={`extrude-prov-${selectedId}`}
-                          className="cursor-pointer"
-                          onPointerMove={(e) => handleProvincePointerMove(e, selectedId)}
-                          onPointerLeave={clearHover}
-                          onClick={() => handleSelectProvincia(selectedId)}
-                        >
-                          <path
-                            d={d}
-                            fill={sideColor}
-                            opacity="0.28"
-                            filter="url(#extrude-shadow)"
-                          />
-                          {steps.map((step) => {
-                            const dy = -provLift + (step / steps.length) * provLift;
-                            const dx = (step / steps.length) * 1.8 * unitScale;
+                      {/* 1. Base continental de las 24 jurisdicciones */}
+                      <g filter="url(#land-shadow)">
+                        {continentalGeo.features.map((feat) => {
+                          const id = feat.properties.id;
+                          if (selectedId === id && is3D) {
                             return (
                               <path
-                                key={step}
-                                d={d}
-                                transform={`translate(${dx}, ${dy})`}
-                                fill={sideColor}
-                                stroke={sideColor}
+                                key={`${id}-socket`}
+                                d={pathContinental(feat) ?? ''}
+                                fill="#C6CCD4"
+                                stroke="#8C939E"
                                 strokeWidth={0.8 * unitScale}
-                                strokeLinejoin="round"
                               />
                             );
-                          })}
-                          <path
-                            d={d}
-                            transform={`translate(0, ${-provLift})`}
-                            fill={visual.fill}
-                            stroke={visual.stroke}
-                            strokeWidth={2.0 * unitScale}
-                            strokeLinejoin="round"
-                          />
-                        </g>
-                      );
-                    })()}
-
-                    {/* 3. Polígonos departamentales no seleccionados (claros y nítidos sobre la piedra provincial) */}
-                    {visibleDepartamentoFeatures.length > 0 && (
-                      <g aria-label="Departamentos con datos productivos confiables">
-                        {visibleDepartamentoFeatures.map((feat) => {
-                          const deptId = feat.properties.id;
-                          if (deptId === selectedDeptId) return null;
-
-                          const provId = feat.properties.provincia_id;
-                          const info = deptById.get(deptId);
-                          if (!info) return null;
+                          }
 
                           const d = pathContinental(feat) ?? '';
-                          const isDeptHovered = hoveredDeptId === deptId;
-                          const isParentLifted = selectedId === provId && is3D;
-                          const liftY = isParentLifted ? -provLift : 0;
-                          const zonaColor = getTipoZonaColor(info.departamento.tipo_zona);
+                          const visual = getProvinceVisual(id);
 
                           return (
-                            <g
-                              key={`dept-${deptId}`}
-                              transform={liftY !== 0 ? `translate(0, ${liftY})` : undefined}
-                              className="cursor-pointer"
-                              role="button"
+                            <path
+                              key={id}
+                              d={d}
+                              fill={visual.fill}
+                              stroke={visual.stroke}
+                              strokeWidth={visual.strokeWidth * unitScale}
+                              strokeLinejoin="round"
+                              className="cursor-pointer transition-colors duration-150 focus:outline-none"
                               tabIndex={0}
-                              aria-label={`Departamento ${info.departamento.nombre}, ${info.provincia.nombre} (Georef ${deptId})`}
-                              onPointerMove={(e) => {
-                                e.stopPropagation();
-                                handleDeptPointerMove(e, deptId, provId);
-                              }}
+                              role="button"
+                              aria-label={`${feat.properties.nombre} (código Georef ${id})`}
+                              aria-pressed={visual.isSelected}
+                              onPointerMove={(e) => handleProvincePointerMove(e, id)}
                               onPointerLeave={clearHover}
-                              onClick={(e) => {
-                                e.stopPropagation();
-                                handleSelectDepartamento(deptId);
-                              }}
+                              onClick={() => handleSelectProvincia(id)}
                               onKeyDown={(e) => {
                                 if (e.key === 'Enter' || e.key === ' ') {
                                   e.preventDefault();
-                                  e.stopPropagation();
-                                  handleSelectDepartamento(deptId);
+                                  handleSelectProvincia(id);
                                 }
                               }}
-                            >
-                              <path
-                                d={d}
-                                fill={zonaColor}
-                                fillOpacity={isDeptHovered ? 0.58 : 0.28}
-                                stroke={isDeptHovered ? '#111214' : zonaColor}
-                                strokeWidth={(isDeptHovered ? 1.8 : 1.25) * unitScale}
-                                strokeLinejoin="round"
-                              />
-                            </g>
+                            />
                           );
                         })}
                       </g>
-                    )}
 
-                    {/* 4. Extrusión 3D propia del Departamento Seleccionado (escalón elevado sobre la provincia!) */}
-                    {selectedDeptFeature && selectedDeptData && (() => {
-                      const d = pathContinental(selectedDeptFeature) ?? '';
-                      const zonaColor = getTipoZonaColor(selectedDeptData.departamento.tipo_zona);
-                      const sideColor = getExtrusionSideColor(zonaColor);
-                      const baseLift = selectedId === selectedDeptData.provincia.provincia_id && is3D ? -provLift : 0;
-                      const ownLift = is3D ? deptLift : 0;
-                      const steps = [4, 3, 2, 1];
+                      {/* 2. Extrusión 3D de la provincia seleccionada */}
+                      {selectedFeature && selectedId && is3D && (() => {
+                        const d = pathContinental(selectedFeature) ?? '';
+                        const visual = getProvinceVisual(selectedId);
+                        const sideColor = getExtrusionSideColor(visual.activeAccent);
+                        const steps = [4, 3, 2, 1];
 
-                      return (
-                        <g
-                          key={`extrude-dept-${selectedDeptData.departamento.departamento_id}`}
-                          transform={baseLift !== 0 ? `translate(0, ${baseLift})` : undefined}
-                          className="cursor-pointer"
-                          onPointerMove={(e) => {
-                            e.stopPropagation();
-                            handleDeptPointerMove(
-                              e,
-                              selectedDeptData.departamento.departamento_id,
-                              selectedDeptData.provincia.provincia_id
-                            );
-                          }}
-                          onPointerLeave={clearHover}
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleSelectDepartamento(null);
-                          }}
-                        >
-                          {is3D &&
-                            steps.map((step) => {
-                              const dy = -ownLift + (step / steps.length) * ownLift;
-                              const dx = (step / steps.length) * 1.4 * unitScale;
+                        return (
+                          <g
+                            key={`extrude-prov-${selectedId}`}
+                            className="cursor-pointer"
+                            onPointerMove={(e) => handleProvincePointerMove(e, selectedId)}
+                            onPointerLeave={clearHover}
+                            onClick={() => handleSelectProvincia(selectedId)}
+                          >
+                            <path
+                              d={d}
+                              fill={sideColor}
+                              opacity="0.28"
+                              filter="url(#extrude-shadow)"
+                            />
+                            {steps.map((step) => {
+                              const dy = -provLift + (step / steps.length) * provLift;
+                              const dx = (step / steps.length) * 1.8 * unitScale;
                               return (
                                 <path
                                   key={step}
@@ -1451,396 +1354,508 @@ export function ArgentinaMapExplorer({
                                   transform={`translate(${dx}, ${dy})`}
                                   fill={sideColor}
                                   stroke={sideColor}
-                                  strokeWidth={0.9 * unitScale}
+                                  strokeWidth={0.8 * unitScale}
                                   strokeLinejoin="round"
                                 />
                               );
                             })}
-                          <path
-                            d={d}
-                            transform={ownLift !== 0 ? `translate(0, ${-ownLift})` : undefined}
-                            fill={zonaColor}
-                            fillOpacity={0.82}
-                            stroke="#FFFFFF"
-                            strokeWidth={2.2 * unitScale}
-                            strokeLinejoin="round"
-                          />
-                        </g>
-                      );
-                    })()}
-
-                    {/* 5. Callout de CABA (solo en vista nacional / sin foco en otra provincia) */}
-                    {(selectedId === null || selectedId === '02') && view.zoom < 3.2 && (() => {
-                      const cabaVis = getProvinceVisual('02');
-                      const boxX = cabaPoint[0] + 44 * unitScale;
-                      const boxY = cabaPoint[1] - 11 * unitScale;
-                      return (
-                        <g
-                          className="cursor-pointer"
-                          onPointerMove={(e) => handleProvincePointerMove(e, '02')}
-                          onPointerLeave={clearHover}
-                          onClick={() => handleSelectProvincia('02')}
-                        >
-                          <line
-                            x1={cabaPoint[0]}
-                            y1={cabaPoint[1]}
-                            x2={boxX}
-                            y2={boxY + 11 * unitScale}
-                            stroke="#111214"
-                            strokeWidth={0.9 * unitScale}
-                            strokeDasharray={`${2.5 * unitScale} ${2.5 * unitScale}`}
-                          />
-                          <circle
-                            cx={cabaPoint[0]}
-                            cy={cabaPoint[1]}
-                            r={3 * unitScale}
-                            fill={cabaVis.isSelected ? '#0A42E0' : '#111214'}
-                          />
-                          <g transform={`translate(${boxX}, ${boxY}) scale(${unitScale})`}>
-                            <rect
-                              width={56}
-                              height={21}
-                              fill={cabaVis.isSelected ? '#111214' : '#F7F7F5'}
-                              stroke="#111214"
-                              strokeWidth={1}
+                            <path
+                              d={d}
+                              transform={`translate(0, ${-provLift})`}
+                              fill={visual.fill}
+                              stroke={visual.stroke}
+                              strokeWidth={2.0 * unitScale}
+                              strokeLinejoin="round"
                             />
-                            <text
-                              x={28}
-                              y={14}
-                              textAnchor="middle"
-                              fontSize="10"
-                              fontFamily="Inter, sans-serif"
-                              fontWeight="600"
-                              fill={cabaVis.isSelected ? '#FFFFFF' : '#111214'}
-                            >
-                              CABA
-                            </text>
                           </g>
+                        );
+                      })()}
+
+                      {/* 3. Polígonos departamentales no seleccionados (claros y nítidos sobre la piedra provincial) */}
+                      {visibleDepartamentoFeatures.length > 0 && (
+                        <g aria-label="Departamentos con datos productivos confiables">
+                          {visibleDepartamentoFeatures.map((feat) => {
+                            const deptId = feat.properties.id;
+                            if (deptId === selectedDeptId) return null;
+
+                            const provId = feat.properties.provincia_id;
+                            const info = deptById.get(deptId);
+                            if (!info) return null;
+
+                            const d = pathContinental(feat) ?? '';
+                            const isDeptHovered = hoveredDeptId === deptId;
+                            const isParentLifted = selectedId === provId && is3D;
+                            const liftY = isParentLifted ? -provLift : 0;
+                            const zonaColor = getTipoZonaColor(info.departamento.tipo_zona);
+
+                            return (
+                              <g
+                                key={`dept-${deptId}`}
+                                transform={liftY !== 0 ? `translate(0, ${liftY})` : undefined}
+                                className="cursor-pointer"
+                                role="button"
+                                tabIndex={0}
+                                aria-label={`Departamento ${info.departamento.nombre}, ${info.provincia.nombre} (Georef ${deptId})`}
+                                onPointerMove={(e) => {
+                                  e.stopPropagation();
+                                  handleDeptPointerMove(e, deptId, provId);
+                                }}
+                                onPointerLeave={clearHover}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  handleSelectDepartamento(deptId);
+                                }}
+                                onKeyDown={(e) => {
+                                  if (e.key === 'Enter' || e.key === ' ') {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    handleSelectDepartamento(deptId);
+                                  }
+                                }}
+                              >
+                                <path
+                                  d={d}
+                                  fill={zonaColor}
+                                  fillOpacity={isDeptHovered ? 0.58 : 0.28}
+                                  stroke={isDeptHovered ? '#111214' : zonaColor}
+                                  strokeWidth={(isDeptHovered ? 1.8 : 1.25) * unitScale}
+                                  strokeLinejoin="round"
+                                />
+                              </g>
+                            );
+                          })}
                         </g>
-                      );
-                    })()}
+                      )}
 
-                    {/* 6. Pines provinciales (solo en nivel nacional; se ocultan dentro de la provincia enfocada para no tapar sus departamentos!) */}
-                    {view.zoom < 4.0 &&
-                      selectedDeptId === null &&
-                      provinciasData.map((item) => {
-                        const id = item.provincia.provincia_id;
-                        if (!item.dominante) return null;
-                        // Si la provincia está seleccionada y tiene departamentos, liberar su interior para ver los departamentos limpios
-                        if (selectedId === id && item.departamentosConfiables.length > 0) return null;
-                        // Si hay otra provincia seleccionada, atenuar/ocultar pines lejanos para evitar ruido
-                        if (selectedId !== null && selectedId !== id) return null;
-
-                        const pos = centroids.get(id);
-                        if (!pos) return null;
-
-                        const isSelected = selectedId === id;
-                        const isHovered = hoveredId === id;
-                        const allProds = [item.dominante, ...item.secundarios];
-                        const matchesFilter =
-                          activeProductId !== null &&
-                          allProds.some((p) => p.producto_id === activeProductId);
-
-                        if (activeProductId !== null && !matchesFilter) return null;
-
-                        const displayProduct =
-                          activeProductId !== null
-                            ? allProds.find((p) => p.producto_id === activeProductId) ??
-                              item.dominante
-                            : item.dominante;
-
-                        const accent = getCategoryAccent(displayProduct.categoria);
-                        const liftOffset = isSelected && is3D ? -provLift : 0;
+                      {/* 4. Extrusión 3D propia del Departamento Seleccionado (escalón elevado sobre la provincia!) */}
+                      {selectedDeptFeature && selectedDeptData && (() => {
+                        const d = pathContinental(selectedDeptFeature) ?? '';
+                        const zonaColor = getTipoZonaColor(selectedDeptData.departamento.tipo_zona);
+                        const sideColor = getExtrusionSideColor(zonaColor);
+                        const baseLift = selectedId === selectedDeptData.provincia.provincia_id && is3D ? -provLift : 0;
+                        const ownLift = is3D ? deptLift : 0;
+                        const steps = [4, 3, 2, 1];
 
                         return (
                           <g
-                            key={`pin-${id}`}
-                            transform={`translate(${pos[0]}, ${pos[1] + liftOffset}) scale(${unitScale})`}
+                            key={`extrude-dept-${selectedDeptData.departamento.departamento_id}`}
+                            transform={baseLift !== 0 ? `translate(0, ${baseLift})` : undefined}
                             className="cursor-pointer"
-                            onPointerMove={(e) => handleProvincePointerMove(e, id)}
+                            onPointerMove={(e) => {
+                              e.stopPropagation();
+                              handleDeptPointerMove(
+                                e,
+                                selectedDeptData.departamento.departamento_id,
+                                selectedDeptData.provincia.provincia_id
+                              );
+                            }}
                             onPointerLeave={clearHover}
-                            onClick={() => handleSelectProvincia(id)}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleSelectDepartamento(null);
+                            }}
                           >
-                            <rect
-                              x={-13}
-                              y={-13}
-                              width={26}
-                              height={26}
-                              fill={isSelected || isHovered || matchesFilter ? '#111214' : '#F7F7F5'}
-                              stroke={isSelected ? '#FFFFFF' : '#111214'}
-                              strokeWidth={1.25}
+                            {is3D &&
+                              steps.map((step) => {
+                                const dy = -ownLift + (step / steps.length) * ownLift;
+                                const dx = (step / steps.length) * 1.4 * unitScale;
+                                return (
+                                  <path
+                                    key={step}
+                                    d={d}
+                                    transform={`translate(${dx}, ${dy})`}
+                                    fill={sideColor}
+                                    stroke={sideColor}
+                                    strokeWidth={0.9 * unitScale}
+                                    strokeLinejoin="round"
+                                  />
+                                );
+                              })}
+                            <path
+                              d={d}
+                              transform={ownLift !== 0 ? `translate(0, ${-ownLift})` : undefined}
+                              fill={zonaColor}
+                              fillOpacity={0.82}
+                              stroke="#FFFFFF"
+                              strokeWidth={2.2 * unitScale}
+                              strokeLinejoin="round"
                             />
-                            <rect x={-13} y={-13} width={26} height={3.2} fill={accent} />
-                            <g
-                              transform="translate(-7.5, -5.5)"
-                              color={isSelected || isHovered || matchesFilter ? '#FFFFFF' : '#111214'}
-                            >
-                              <ProductIcon iconId={displayProduct.icono_id} size={15} />
+                          </g>
+                        );
+                      })()}
+
+                      {/* 5. Callout de CABA (solo en vista nacional / sin foco en otra provincia) */}
+                      {(selectedId === null || selectedId === '02') && view.zoom < 3.2 && (() => {
+                        const cabaVis = getProvinceVisual('02');
+                        const boxX = cabaPoint[0] + 44 * unitScale;
+                        const boxY = cabaPoint[1] - 11 * unitScale;
+                        return (
+                          <g
+                            className="cursor-pointer"
+                            onPointerMove={(e) => handleProvincePointerMove(e, '02')}
+                            onPointerLeave={clearHover}
+                            onClick={() => handleSelectProvincia('02')}
+                          >
+                            <line
+                              x1={cabaPoint[0]}
+                              y1={cabaPoint[1]}
+                              x2={boxX}
+                              y2={boxY + 11 * unitScale}
+                              stroke="#111214"
+                              strokeWidth={0.9 * unitScale}
+                              strokeDasharray={`${2.5 * unitScale} ${2.5 * unitScale}`}
+                            />
+                            <circle
+                              cx={cabaPoint[0]}
+                              cy={cabaPoint[1]}
+                              r={3 * unitScale}
+                              fill={cabaVis.isSelected ? '#0A42E0' : '#111214'}
+                            />
+                            <g transform={`translate(${boxX}, ${boxY}) scale(${unitScale})`}>
+                              <rect
+                                width={56}
+                                height={21}
+                                fill={cabaVis.isSelected ? '#111214' : '#F7F7F5'}
+                                stroke="#111214"
+                                strokeWidth={1}
+                              />
+                              <text
+                                x={28}
+                                y={14}
+                                textAnchor="middle"
+                                fontSize="10"
+                                fontFamily="Inter, sans-serif"
+                                fontWeight="600"
+                                fill={cabaVis.isSelected ? '#FFFFFF' : '#111214'}
+                              >
+                                CABA
+                              </text>
                             </g>
-                            {item.secundarios.length > 0 && activeProductId === null && (
-                              <g transform="translate(9, -15)">
-                                <rect width={17} height={13} fill="#111214" />
-                                <text
-                                  x={8.5}
-                                  y={9.8}
-                                  textAnchor="middle"
-                                  fontSize="9"
-                                  fontFamily="Inter, sans-serif"
-                                  fontWeight="600"
-                                  fill="#FFFFFF"
-                                >
-                                  +{item.secundarios.length}
-                                </text>
+                          </g>
+                        );
+                      })()}
+
+                      {/* 6. Pines provinciales (solo en nivel nacional; se ocultan dentro de la provincia enfocada para no tapar sus departamentos!) */}
+                      {view.zoom < 4.0 &&
+                        selectedDeptId === null &&
+                        provinciasData.map((item) => {
+                          const id = item.provincia.provincia_id;
+                          if (!item.dominante) return null;
+                          // Si la provincia está seleccionada y tiene departamentos, liberar su interior para ver los departamentos limpios
+                          if (selectedId === id && item.departamentosConfiables.length > 0) return null;
+                          // Si hay otra provincia seleccionada, atenuar/ocultar pines lejanos para evitar ruido
+                          if (selectedId !== null && selectedId !== id) return null;
+
+                          const pos = centroids.get(id);
+                          if (!pos) return null;
+
+                          const isSelected = selectedId === id;
+                          const isHovered = hoveredId === id;
+                          const allProds = [item.dominante, ...item.secundarios];
+                          const matchesFilter =
+                            activeProductId !== null &&
+                            allProds.some((p) => p.producto_id === activeProductId);
+
+                          if (activeProductId !== null && !matchesFilter) return null;
+
+                          const displayProduct =
+                            activeProductId !== null
+                              ? allProds.find((p) => p.producto_id === activeProductId) ??
+                              item.dominante
+                              : item.dominante;
+
+                          const accent = getCategoryAccent(displayProduct.categoria);
+                          const liftOffset = isSelected && is3D ? -provLift : 0;
+
+                          return (
+                            <g
+                              key={`pin-${id}`}
+                              transform={`translate(${pos[0]}, ${pos[1] + liftOffset}) scale(${unitScale})`}
+                              className="cursor-pointer"
+                              onPointerMove={(e) => handleProvincePointerMove(e, id)}
+                              onPointerLeave={clearHover}
+                              onClick={() => handleSelectProvincia(id)}
+                            >
+                              <rect
+                                x={-13}
+                                y={-13}
+                                width={26}
+                                height={26}
+                                fill={isSelected || isHovered || matchesFilter ? '#111214' : '#F7F7F5'}
+                                stroke={isSelected ? '#FFFFFF' : '#111214'}
+                                strokeWidth={1.25}
+                              />
+                              <rect x={-13} y={-13} width={26} height={3.2} fill={accent} />
+                              <g
+                                transform="translate(-7.5, -5.5)"
+                                color={isSelected || isHovered || matchesFilter ? '#FFFFFF' : '#111214'}
+                              >
+                                <ProductIcon iconId={displayProduct.icono_id} size={15} />
                               </g>
-                            )}
+                              {item.secundarios.length > 0 && activeProductId === null && (
+                                <g transform="translate(9, -15)">
+                                  <rect width={17} height={13} fill="#111214" />
+                                  <text
+                                    x={8.5}
+                                    y={9.8}
+                                    textAnchor="middle"
+                                    fontSize="9"
+                                    fontFamily="Inter, sans-serif"
+                                    fontWeight="600"
+                                    fill="#FFFFFF"
+                                  >
+                                    +{item.secundarios.length}
+                                  </text>
+                                </g>
+                              )}
+                            </g>
+                          );
+                        })}
+
+                      {/* 7. Puntos discretos de plantas cuando NO hay foco local 3D (sin carteles gigantes!) */}
+                      {plantPins.map(({ planta, x, y }) => {
+                        if (activeProductId !== null && activeProductId !== planta.producto_id) {
+                          return null;
+                        }
+                        // Si ya se está renderizando un tótem 3D en esta planta, no duplicar el rombo
+                        if (visibleTotems.some((t) => t.key === `totem-pl-${planta.planta_id}`)) {
+                          return null;
+                        }
+                        // Si hay un departamento enfocado, ocultar plantas fuera de ese departamento
+                        if (selectedDeptId !== null && planta.departamento_id !== selectedDeptId) {
+                          return null;
+                        }
+
+                        const isProvSelected = selectedId === planta.provincia_id;
+                        const liftY = isProvSelected && is3D ? -provLift : 0;
+                        const capDetalle =
+                          planta.capacidad.estado === 'dato'
+                            ? `${planta.localidad} · ${planta.capacidad.valor.toLocaleString('es-AR')} ${planta.capacidad.unidad}`
+                            : planta.localidad;
+
+                        return (
+                          <g
+                            key={`planta-dot-${planta.planta_id}`}
+                            transform={`translate(${x}, ${y + liftY}) scale(${unitScale})`}
+                            className="cursor-pointer"
+                            onPointerMove={(e) => {
+                              e.stopPropagation();
+                              handleProvincePointerMove(e, planta.provincia_id, {
+                                nombre: planta.nombre,
+                                detalle: capDetalle,
+                              });
+                            }}
+                            onPointerLeave={clearHover}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              if (planta.departamento_id) {
+                                handleSelectDepartamento(planta.departamento_id);
+                              } else {
+                                handleSelectProvincia(planta.provincia_id);
+                              }
+                            }}
+                          >
+                            <circle
+                              r={isProvSelected ? 7.5 : 5.5}
+                              fill="#D93025"
+                              fillOpacity={isProvSelected ? 0.24 : 0.14}
+                            />
+                            <rect
+                              x={-3.8}
+                              y={-3.8}
+                              width={7.6}
+                              height={7.6}
+                              transform="rotate(45)"
+                              fill="#D93025"
+                              stroke="#F7F7F5"
+                              strokeWidth={1.3}
+                            />
                           </g>
                         );
                       })}
 
-                    {/* 7. Puntos discretos de plantas cuando NO hay foco local 3D (sin carteles gigantes!) */}
-                    {plantPins.map(({ planta, x, y }) => {
-                      if (activeProductId !== null && activeProductId !== planta.producto_id) {
-                        return null;
-                      }
-                      // Si ya se está renderizando un tótem 3D en esta planta, no duplicar el rombo
-                      if (visibleTotems.some((t) => t.key === `totem-pl-${planta.planta_id}`)) {
-                        return null;
-                      }
-                      // Si hay un departamento enfocado, ocultar plantas fuera de ese departamento
-                      if (selectedDeptId !== null && planta.departamento_id !== selectedDeptId) {
-                        return null;
-                      }
-
-                      const isProvSelected = selectedId === planta.provincia_id;
-                      const liftY = isProvSelected && is3D ? -provLift : 0;
-                      const capDetalle =
-                        planta.capacidad.estado === 'dato'
-                          ? `${planta.localidad} · ${planta.capacidad.valor.toLocaleString('es-AR')} ${planta.capacidad.unidad}`
-                          : planta.localidad;
-
-                      return (
+                      {/* 8. Tótems isométricos 3D por actividad productiva (en zoom departamental / local) */}
+                      {visibleTotems.map((totem) => (
                         <g
-                          key={`planta-dot-${planta.planta_id}`}
-                          transform={`translate(${x}, ${y + liftY}) scale(${unitScale})`}
+                          key={totem.key}
+                          transform={`translate(${totem.x}, ${totem.y + totem.liftY}) scale(${unitScale * (totem.isSelected ? 1.32 : 1)})`}
                           className="cursor-pointer"
                           onPointerMove={(e) => {
                             e.stopPropagation();
-                            handleProvincePointerMove(e, planta.provincia_id, {
-                              nombre: planta.nombre,
-                              detalle: capDetalle,
-                            });
+                            if (totem.deptId) {
+                              handleDeptPointerMove(e, totem.deptId, totem.provinciaId);
+                            } else {
+                              handleProvincePointerMove(e, totem.provinciaId, {
+                                nombre: totem.title,
+                                detalle: totem.subtitle,
+                              });
+                            }
                           }}
                           onPointerLeave={clearHover}
                           onClick={(e) => {
                             e.stopPropagation();
-                            if (planta.departamento_id) {
-                              handleSelectDepartamento(planta.departamento_id);
+                            if (totem.deptId) {
+                              handleSelectDepartamento(totem.deptId);
                             } else {
-                              handleSelectProvincia(planta.provincia_id);
+                              handleSelectProvincia(totem.provinciaId);
                             }
                           }}
                         >
-                          <circle
-                            r={isProvSelected ? 7.5 : 5.5}
-                            fill="#D93025"
-                            fillOpacity={isProvSelected ? 0.24 : 0.14}
-                          />
-                          <rect
-                            x={-3.8}
-                            y={-3.8}
-                            width={7.6}
-                            height={7.6}
-                            transform="rotate(45)"
-                            fill="#D93025"
-                            stroke="#F7F7F5"
-                            strokeWidth={1.3}
+                          <MapProductTotem3D
+                            productoId={totem.productoId}
+                            categoria={totem.categoria}
+                            isSelected={totem.isSelected}
                           />
                         </g>
-                      );
-                    })}
+                      ))}
 
-                    {/* 8. Tótems isométricos 3D por actividad productiva (en zoom departamental / local) */}
-                    {visibleTotems.map((totem) => (
-                      <g
-                        key={totem.key}
-                        transform={`translate(${totem.x}, ${totem.y + totem.liftY}) scale(${unitScale * (totem.isSelected ? 1.32 : 1)})`}
-                        className="cursor-pointer"
-                        onPointerMove={(e) => {
-                          e.stopPropagation();
-                          if (totem.deptId) {
-                            handleDeptPointerMove(e, totem.deptId, totem.provinciaId);
-                          } else {
-                            handleProvincePointerMove(e, totem.provinciaId, {
-                              nombre: totem.title,
-                              detalle: totem.subtitle,
-                            });
-                          }
-                        }}
-                        onPointerLeave={clearHover}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          if (totem.deptId) {
-                            handleSelectDepartamento(totem.deptId);
-                          } else {
-                            handleSelectProvincia(totem.provinciaId);
-                          }
-                        }}
-                      >
-                        <MapProductTotem3D
-                          productoId={totem.productoId}
-                          categoria={totem.categoria}
-                          isSelected={totem.isSelected}
-                        />
-                      </g>
-                    ))}
-
-                    {/* 9. Capa única de etiquetas sin colisiones (tamaño constante en pantalla) */}
-                    {approvedLabels.map((lbl) => {
-                      const isPrimary = lbl.variant === 'selected-dept';
-                      return (
-                        <g
-                          key={lbl.key}
-                          transform={`translate(${lbl.x}, ${lbl.y + lbl.liftY}) scale(${unitScale})`}
-                          className="pointer-events-none"
-                        >
-                          <g transform={`translate(0, ${lbl.offsetYScreen})`}>
-                            <rect
-                              x={-lbl.width / 2}
-                              y={-lbl.height / 2}
-                              width={lbl.width}
-                              height={lbl.height}
-                              fill={isPrimary ? '#111214' : '#F7F7F5'}
-                              fillOpacity={0.96}
-                              stroke={isPrimary ? '#FFFFFF' : '#111214'}
-                              strokeWidth={isPrimary ? 1.2 : 0.9}
-                            />
-                            {isPrimary && (
+                      {/* 9. Capa única de etiquetas sin colisiones (tamaño constante en pantalla) */}
+                      {approvedLabels.map((lbl) => {
+                        const isPrimary = lbl.variant === 'selected-dept';
+                        return (
+                          <g
+                            key={lbl.key}
+                            transform={`translate(${lbl.x}, ${lbl.y + lbl.liftY}) scale(${unitScale})`}
+                            className="pointer-events-none"
+                          >
+                            <g transform={`translate(0, ${lbl.offsetYScreen})`}>
                               <rect
                                 x={-lbl.width / 2}
                                 y={-lbl.height / 2}
                                 width={lbl.width}
-                                height={2.5}
-                                fill="#0A42E0"
+                                height={lbl.height}
+                                fill={isPrimary ? '#111214' : '#F7F7F5'}
+                                fillOpacity={0.96}
+                                stroke={isPrimary ? '#FFFFFF' : '#111214'}
+                                strokeWidth={isPrimary ? 1.2 : 0.9}
                               />
-                            )}
-                            <text
-                              x={0}
-                              y={lbl.subtext ? -1.5 : 3.5}
-                              textAnchor="middle"
-                              fontSize="10.5"
-                              fontFamily="Inter, sans-serif"
-                              fontWeight="600"
-                              fill={isPrimary ? '#FFFFFF' : '#111214'}
-                            >
-                              {lbl.text}
-                            </text>
-                            {lbl.subtext && (
+                              {isPrimary && (
+                                <rect
+                                  x={-lbl.width / 2}
+                                  y={-lbl.height / 2}
+                                  width={lbl.width}
+                                  height={2.5}
+                                  fill="#0A42E0"
+                                />
+                              )}
                               <text
                                 x={0}
-                                y={10}
+                                y={lbl.subtext ? -1.5 : 3.5}
                                 textAnchor="middle"
-                                fontSize="8.8"
+                                fontSize="10.5"
                                 fontFamily="Inter, sans-serif"
-                                fill={isPrimary ? '#D5D8E0' : '#52555E'}
+                                fontWeight="600"
+                                fill={isPrimary ? '#FFFFFF' : '#111214'}
                               >
-                                {lbl.subtext.length > 38
-                                  ? `${lbl.subtext.slice(0, 37)}…`
-                                  : lbl.subtext}
+                                {lbl.text}
                               </text>
-                            )}
+                              {lbl.subtext && (
+                                <text
+                                  x={0}
+                                  y={10}
+                                  textAnchor="middle"
+                                  fontSize="8.8"
+                                  fontFamily="Inter, sans-serif"
+                                  fill={isPrimary ? '#D5D8E0' : '#52555E'}
+                                >
+                                  {lbl.subtext.length > 38
+                                    ? `${lbl.subtext.slice(0, 37)}…`
+                                    : lbl.subtext}
+                                </text>
+                              )}
+                            </g>
                           </g>
+                        );
+                      })}
+                    </g>
+
+                    {/* Recuadro Bicontinental IGN (solo en vista general) */}
+                    {(() => {
+                      const tdfVis = getProvinceVisual('94');
+                      const showFullInset = view.zoom <= 1.3 && !is3D && selectedId === null;
+                      return (
+                        <g
+                          transform={`translate(${INSET_X}, ${INSET_Y})`}
+                          style={{
+                            opacity: showFullInset ? 1 : 0,
+                            pointerEvents: showFullInset ? 'auto' : 'none',
+                            transition: 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+                          }}
+                          className="cursor-pointer"
+                          onPointerMove={(e) => handleProvincePointerMove(e, '94')}
+                          onPointerLeave={clearHover}
+                          onClick={() => handleSelectProvincia('94')}
+                        >
+                          <rect
+                            width={INSET_W}
+                            height={INSET_H}
+                            fill="#E6EBF0"
+                            stroke={tdfVis.isSelected ? '#0A42E0' : '#1C1E22'}
+                            strokeWidth={tdfVis.isSelected ? 1.8 : 1}
+                          />
+                          <rect width={INSET_W} height={22} fill="#111214" />
+                          <text
+                            x={10}
+                            y={14.5}
+                            fontSize="9.5"
+                            fontFamily="Inter, sans-serif"
+                            fontWeight="500"
+                            fill="#F7F7F5"
+                          >
+                            Antártida e Islas del Atl. Sur
+                          </text>
+
+                          {antartidaIslasGeo.features.map((feat, idx) => (
+                            <path
+                              key={`ant-${idx}`}
+                              d={pathAntartida(feat) ?? ''}
+                              fill={tdfVis.fill}
+                              stroke={tdfVis.stroke}
+                              strokeWidth={0.95}
+                              strokeLinejoin="round"
+                            />
+                          ))}
+
+                          <text
+                            x={10}
+                            y={INSET_H - 8}
+                            fontSize="9"
+                            fontFamily="Inter, sans-serif"
+                            fill="#52555E"
+                          >
+                            74°O a 25°O · Ley 26.651 IGN
+                          </text>
                         </g>
                       );
-                    })}
-                  </g>
+                    })()}
+                  </svg>
+                </div>
 
-                  {/* Recuadro Bicontinental IGN (solo en vista general) */}
-                  {(() => {
-                    const tdfVis = getProvinceVisual('94');
-                    const showFullInset = view.zoom <= 1.3 && !is3D && selectedId === null;
-                    return (
-                      <g
-                        transform={`translate(${INSET_X}, ${INSET_Y})`}
-                        style={{
-                          opacity: showFullInset ? 1 : 0,
-                          pointerEvents: showFullInset ? 'auto' : 'none',
-                          transition: 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1)',
-                        }}
-                        className="cursor-pointer"
-                        onPointerMove={(e) => handleProvincePointerMove(e, '94')}
-                        onPointerLeave={clearHover}
-                        onClick={() => handleSelectProvincia('94')}
+                {/* Botones contextuales de retorno por nivel (Departamento -> Provincia -> País) */}
+                {(view.zoom > 1.25 || selectedId !== null) && (
+                  <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-2">
+                    {selectedDeptId && selectedData && (
+                      <button
+                        type="button"
+                        onClick={() => handleSelectDepartamento(null)}
+                        className="cursor-pointer border border-rule bg-stone-surface/95 px-3 py-1.5 text-[13px] font-medium text-ink shadow-xs backdrop-blur-xs transition-colors duration-150 hover:bg-ink hover:text-white"
                       >
-                        <rect
-                          width={INSET_W}
-                          height={INSET_H}
-                          fill="#E6EBF0"
-                          stroke={tdfVis.isSelected ? '#0A42E0' : '#1C1E22'}
-                          strokeWidth={tdfVis.isSelected ? 1.8 : 1}
-                        />
-                        <rect width={INSET_W} height={22} fill="#111214" />
-                        <text
-                          x={10}
-                          y={14.5}
-                          fontSize="9.5"
-                          fontFamily="Inter, sans-serif"
-                          fontWeight="500"
-                          fill="#F7F7F5"
-                        >
-                          Antártida e Islas del Atl. Sur
-                        </text>
-
-                        {antartidaIslasGeo.features.map((feat, idx) => (
-                          <path
-                            key={`ant-${idx}`}
-                            d={pathAntartida(feat) ?? ''}
-                            fill={tdfVis.fill}
-                            stroke={tdfVis.stroke}
-                            strokeWidth={0.95}
-                            strokeLinejoin="round"
-                          />
-                        ))}
-
-                        <text
-                          x={10}
-                          y={INSET_H - 8}
-                          fontSize="9"
-                          fontFamily="Inter, sans-serif"
-                          fill="#52555E"
-                        >
-                          74°O a 25°O · Ley 26.651 IGN
-                        </text>
-                      </g>
-                    );
-                  })()}
-                </svg>
-              </div>
-
-              {/* Botones contextuales de retorno por nivel (Departamento -> Provincia -> País) */}
-              {(view.zoom > 1.25 || selectedId !== null) && (
-                <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-2">
-                  {selectedDeptId && selectedData && (
+                        ← Nivel {selectedData.provincia.nombre}
+                      </button>
+                    )}
                     <button
                       type="button"
-                      onClick={() => handleSelectDepartamento(null)}
-                      className="cursor-pointer border border-rule bg-stone-surface/95 px-3 py-1.5 text-[13px] font-medium text-ink shadow-xs backdrop-blur-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+                      onClick={resetView}
+                      className="cursor-pointer border border-rule bg-ink px-3 py-1.5 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
                     >
-                      ← Nivel {selectedData.provincia.nombre}
+                      País completo
                     </button>
-                  )}
-                  <button
-                    type="button"
-                    onClick={resetView}
-                    className="cursor-pointer border border-rule bg-ink px-3 py-1.5 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
-                  >
-                    País completo
-                  </button>
-                </div>
-              )}
-            </div>
+                  </div>
+                )}
+              </div>
             )}
 
-            {/* Tarjeta flotante inferior para celular (mobile bottom sheet, < lg) */}
+            {/* Barra inferior compacta para celular (< lg) con acceso directo a Bottom Sheet y 3D/PFD */}
             {selectedData && (() => {
               const activePlanta = selectedPlantaId
                 ? selectedData.plantas.find((p) => p.planta_id === selectedPlantaId) ?? null
@@ -1848,11 +1863,16 @@ export function ArgentinaMapExplorer({
               const activeProd = activePlanta
                 ? prodById.get(activePlanta.producto_id) ?? selectedData.dominante
                 : selectedDeptData?.productos[0] ?? selectedData.dominante;
-              const sheetAccent = activeProd ? getCategoryAccent(activeProd.categoria) : '#0A42E0';
+              const sheetAccent = activeProd ? getCategoryAccent(activeProd.categoria) : '#0E6BA8';
               const targetPlantas = selectedDeptData ? selectedDeptData.plantas : selectedData.plantas;
+              const productHref = activePlanta
+                ? `/productos/${activePlanta.producto_id}?empresa=${activePlanta.empresa_id}`
+                : activeProd
+                  ? `/productos/${activeProd.producto_id}`
+                  : null;
 
               return (
-                <div className="border-t-2 border-ink bg-stone-surface px-4 py-3.5 shadow-lg lg:hidden">
+                <div className="border-t border-rule bg-white px-4 py-3.5 shadow-[0_-10px_24px_-16px_rgba(12,29,51,0.18)] lg:hidden">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
@@ -1880,32 +1900,39 @@ export function ArgentinaMapExplorer({
                       type="button"
                       onClick={resetView}
                       aria-label="Cerrar selección móvil"
-                      className="shrink-0 p-1.5 text-ink-muted hover:bg-ink hover:text-white"
+                      className="shrink-0 cursor-pointer rounded-full p-1.5 text-ink-muted transition-colors hover:bg-stone-subtle hover:text-ink"
                     >
                       <X className="h-4 w-4" />
                     </button>
                   </div>
 
-                  {/* Selector horizontal táctil de localidades o fábricas individuales */}
+                  {/* Selector horizontal táctil de fábricas con su logo PNG */}
                   {targetPlantas.length > 0 && (
-                    <div className="atlas-no-scrollbar mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5">
+                    <div className="atlas-no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5">
                       {targetPlantas.map((pl) => {
                         const isSel = selectedPlantaId === pl.planta_id;
                         const pObj = prodById.get(pl.producto_id);
+                        const plAccent = pObj ? getCategoryAccent(pObj.categoria) : '#0E6BA8';
                         return (
                           <button
                             key={pl.planta_id}
                             type="button"
                             onClick={() => handleSelectPlanta3D(pl)}
-                            className={`bencho-press inline-flex shrink-0 items-center gap-1.5 border px-2.5 py-1 text-[12px] font-medium ${
+                            className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${
                               isSel
-                                ? 'border-cobalt bg-cobalt text-white'
-                                : 'border-rule bg-stone-bg text-ink'
-                            }`}
+                                ? 'border-cobalt bg-cobalt text-white shadow-2xs'
+                                : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
+                              }`}
                           >
-                            <Building2 className="h-3 w-3 shrink-0" />
-                            <span>
-                              {pl.localidad}: {pObj ? pObj.nombre.split(' ')[0] : pl.producto_id}
+                            <CompanyLogo
+                              empresaId={pl.empresa_id}
+                              empresaNombre={pl.empresaNombre}
+                              size="sm"
+                              accentColor={plAccent}
+                              fallbackIconId={pObj?.icono_id}
+                            />
+                            <span className="whitespace-nowrap">
+                              {pl.localidad} · {pObj ? shortChainLabel(pObj) : pl.producto_id}
                             </span>
                           </button>
                         );
@@ -1913,29 +1940,24 @@ export function ArgentinaMapExplorer({
                     </div>
                   )}
 
-                  <div className="mt-3 flex flex-wrap items-center gap-2">
-                    {activeProd && (
+                  <div className="mt-3 flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setMobileSheetOpen(true)}
+                      className="bencho-press inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
+                    >
+                      <Layers className="h-3.5 w-3.5" />
+                      <span>Ver ficha completa</span>
+                    </button>
+                    {productHref && (
                       <a
-                        href={`/productos/${activeProd.producto_id}`}
-                        className="bencho-press inline-flex flex-1 items-center justify-center gap-1.5 bg-ink px-3 py-2 text-[12.5px] font-medium text-white hover:bg-cobalt"
+                        href={productHref}
+                        className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-full border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                       >
-                        <span>Ver planta 3D y PFD</span>
+                        <span>3D y PFD</span>
                         <ArrowRight className="h-3.5 w-3.5" />
                       </a>
                     )}
-                    <button
-                      type="button"
-                      onClick={() =>
-                        sidePanelAnchorRef.current?.scrollIntoView({
-                          behavior: 'smooth',
-                          block: 'start',
-                        })
-                      }
-                      className="bencho-press inline-flex items-center gap-1 border border-rule bg-stone-bg px-3 py-2 text-[12.5px] font-medium text-ink"
-                    >
-                      <span>Ficha</span>
-                      <ArrowDown className="h-3.5 w-3.5" />
-                    </button>
                   </div>
                 </div>
               );
@@ -1957,7 +1979,7 @@ export function ArgentinaMapExplorer({
                     ),
                     top: Math.max(tooltip.y - 16, 56),
                   }}
-                  className="pointer-events-none absolute z-30 hidden w-56 border border-ink bg-ink px-3.5 py-3 text-white shadow-lg sm:block"
+                  className="pointer-events-none absolute z-30 hidden w-56 rounded-xl border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-3 text-white shadow-lg sm:block"
                 >
                   <p className="text-[13px] font-medium leading-snug text-white">
                     {tooltip.plantaNombre ??
@@ -2001,19 +2023,19 @@ export function ArgentinaMapExplorer({
               )}
             </AnimatePresence>
 
-            {/* Leyenda en la base del mapa */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-rule bg-stone-surface px-4 py-2.5 text-[13px] text-ink-muted">
+            {/* Leyenda en la base del mapa (desktop completa, mobile ultra-compacta) */}
+            <div className="hidden flex-wrap items-center justify-between gap-3 border-t border-rule bg-stone-surface px-4 py-2.5 text-[13px] text-ink-muted sm:flex">
               <div className="flex flex-wrap items-center gap-5">
                 <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 border border-ink bg-[#F8F8F5]" />
+                  <span className="inline-block h-3 w-3 rounded-xs border border-ink bg-[#F8F8F5]" />
                   Con cadenas activas
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 border border-rule bg-[#EFEFED]" />
+                  <span className="inline-block h-3 w-3 rounded-xs border border-rule bg-[#EFEFED]" />
                   Sin datos cargados
                 </span>
                 <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 border border-cobalt bg-cobalt/35" />
+                  <span className="inline-block h-3 w-3 rounded-xs border border-cobalt bg-cobalt/35" />
                   Depto con datos ({departamentosData.length})
                 </span>
                 <span className="inline-flex items-center gap-2">
@@ -2023,12 +2045,18 @@ export function ArgentinaMapExplorer({
               </div>
               <span className="tabular-nums">Fuente cartográfica: IGN / Georef v2.0</span>
             </div>
+            <div className="flex items-center justify-between border-t border-rule bg-stone-surface px-4 py-2 text-[11.5px] text-ink-muted tabular-nums sm:hidden">
+              <span>{departamentosData.length} deptos con datos · Polos en 3D</span>
+              <span>IGN / Georef v2.0</span>
+            </div>
           </div>
 
           <div
             ref={sidePanelAnchorRef}
             id="panel-territorial"
-            className="scroll-mt-20 border-t border-rule lg:relative lg:border-t-0 lg:col-span-5 xl:col-span-4"
+            className={`scroll-mt-20 border-t border-rule lg:relative lg:border-t-0 lg:col-span-5 xl:col-span-4 ${
+              selectedData ? 'hidden lg:block' : 'block'
+            }`}
           >
             <div className="lg:absolute lg:inset-0">
               <ProvinceSidePanel
@@ -2048,6 +2076,71 @@ export function ArgentinaMapExplorer({
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Bottom Sheet deslizable para celular con pestañas Plantas / Cadenas / Resumen */}
+      <div className="lg:hidden">
+        <AnimatePresence>
+          {mobileSheetOpen && selectedData && (
+            <motion.div
+              key="mobile-sheet-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileSheetOpen(false)}
+              className="fixed inset-0 z-50 bg-[#0C1D33]/45 backdrop-blur-[2px]"
+            />
+          )}
+          {mobileSheetOpen && selectedData && (
+            <motion.div
+              key="mobile-sheet-drawer"
+              role="dialog"
+              aria-modal="true"
+              aria-label={`Ficha de ${selectedDeptData ? selectedDeptData.departamento.nombre : selectedData.provincia.nombre}`}
+              initial={{ y: '100%' }}
+              animate={{ y: 0 }}
+              exit={{ y: '100%' }}
+              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+              className="fixed inset-x-0 bottom-0 z-50 flex h-[82dvh] max-h-[82dvh] flex-col overflow-hidden rounded-t-[26px] border-t border-rule bg-white shadow-[0_-20px_60px_-15px_rgba(12,29,51,0.35)]"
+            >
+              <motion.div
+                drag="y"
+                dragConstraints={{ top: 0, bottom: 0 }}
+                dragElastic={{ top: 0, bottom: 0.6 }}
+                onDragEnd={(_, info) => {
+                  if (info.offset.y > 65 || info.velocity.y > 320) {
+                    setMobileSheetOpen(false);
+                  }
+                }}
+                onClick={() => setMobileSheetOpen(false)}
+                aria-label="Deslizar hacia abajo para cerrar ficha"
+                className="flex shrink-0 cursor-grab items-center justify-center border-b border-rule/60 bg-stone-bg/60 py-2.5 active:cursor-grabbing"
+              >
+                <span className="h-1.5 w-11 rounded-full bg-rule-strong/30" />
+              </motion.div>
+
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                <ProvinceSidePanel
+                  selected={selectedData}
+                  selectedDepartamento={selectedDeptData}
+                  selectedPlantaId={selectedPlantaId}
+                  allProvincias={provinciasData}
+                  onSelectProvincia={handleSelectProvincia}
+                  onSelectDepartamento={handleSelectDepartamento}
+                  onSelectPlantaId={handleSelectPlantaFromPanel}
+                  onZoomToSelected={handleZoomToSelected}
+                  onZoomToDepartamento={handleZoomToDepartamento}
+                  esEjemplo={esEjemplo}
+                  geoManifest={geoManifest}
+                  categoryAccent={getCategoryAccent}
+                  compactMobileTabs
+                  onCloseDrawer={() => setMobileSheetOpen(false)}
+                />
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </MotionConfig>
   );

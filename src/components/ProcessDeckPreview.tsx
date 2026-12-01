@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import {
   AnimatePresence,
   motion,
@@ -19,6 +19,7 @@ import type { ChainCardSummary, ProcesoCompleto } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { getCategoryMedia } from '@/lib/categoryMedia';
 import { CATEGORIA_LABEL, CATEGORIA_ORDER, shortChainLabel } from '@/lib/chainLabels';
+import { InteractiveCardCarousel } from './InteractiveCardCarousel';
 import { ProductIcon } from './ProductIcon';
 
 interface ProcessDeckPreviewProps {
@@ -90,11 +91,11 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
   return (
     <a
       href={`/productos/${producto.producto_id}`}
-      className={`bencho-press group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)] ${className}`}
+      className={`bencho-press group relative flex h-[416px] flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)] ${className}`}
     >
       {/* Cabecera fotográfica editorial sin personas fundida hacia blanco porcelana */}
       <div>
-        <div className="relative h-40 w-full overflow-hidden bg-stone-subtle">
+        <div className="relative h-40 w-full shrink-0 overflow-hidden bg-stone-subtle">
           <picture className="pointer-events-none block h-full w-full">
             <source srcSet={media.webp} type="image/webp" />
             <img
@@ -144,25 +145,25 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
             )}
           </div>
 
-          <h3 className="mt-3.5 font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink group-hover:text-cobalt">
+          <h3 className="mt-3.5 line-clamp-2 min-h-[44px] font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink group-hover:text-cobalt">
             {producto.nombre}
           </h3>
 
-          <p className="mt-2 line-clamp-3 text-[13.5px] font-normal leading-relaxed text-ink-muted">
+          <p className="mt-2 line-clamp-3 min-h-[62px] text-[13.5px] font-normal leading-relaxed text-ink-muted">
             {producto.descripcion_corta}
           </p>
         </div>
       </div>
 
-      <div className="mx-5 mb-5 mt-5 border-t border-rule/80 pt-3.5">
+      <div className="mx-5 mb-5 mt-4 border-t border-rule/80 pt-3.5">
         <div className="flex items-end justify-between gap-3 tabular-nums">
-          <div>
-            <p className="text-[11.5px] text-ink-muted">{item.metricaLabel}</p>
-            <p className="mt-0.5 font-display text-[18px] font-medium leading-tight tracking-[-0.015em] text-ink">
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-[11.5px] text-ink-muted">{item.metricaLabel}</p>
+            <p className="mt-0.5 truncate font-display text-[18px] font-medium leading-tight tracking-[-0.015em] text-ink">
               {item.metricaValor}
             </p>
           </div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt transition-colors duration-150 group-hover:bg-ochre-metal group-hover:text-white">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt transition-colors duration-150 group-hover:bg-ochre-metal group-hover:text-white">
             <span>Ficha y PFD</span>
             <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
           </span>
@@ -181,29 +182,13 @@ export function ProcessDeckPreview({
   const [layoutMode, setLayoutMode] = useState<'carousel' | 'grid'>('carousel');
   const [selectedCategory, setSelectedCategory] = useState<Producto['categoria'] | 'todas'>('todas');
   const [hoveredCategory, setHoveredCategory] = useState<Producto['categoria'] | null>(null);
-  const [carouselPage, setCarouselPage] = useState(0);
-  const [cardsPerView, setCardsPerView] = useState(3);
   const [selectedProcesoId, setSelectedProcesoId] = useState<string>(
     procesosVerificados[0]?.proceso.proceso_id ?? ''
   );
   const [selectedStepByProcess, setSelectedStepByProcess] = useState<Record<string, string>>({});
 
   const prefersReduced = useReducedMotion() ?? false;
-  const mobileTrackRef = useRef<HTMLDivElement | null>(null);
   const processDockRef = useRef<HTMLDivElement | null>(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const updateCardsPerView = () => {
-      const w = window.innerWidth;
-      if (w >= 1280) setCardsPerView(3);
-      else if (w >= 768) setCardsPerView(2);
-      else setCardsPerView(1);
-    };
-    updateCardsPerView();
-    window.addEventListener('resize', updateCardsPerView);
-    return () => window.removeEventListener('resize', updateCardsPerView);
-  }, []);
 
   const chainsByCategory = useMemo(() => {
     const grouped = new Map<Producto['categoria'], string[]>();
@@ -222,33 +207,9 @@ export function ProcessDeckPreview({
   const accordionFocusedCategory: Producto['categoria'] =
     hoveredCategory ?? (selectedCategory !== 'todas' ? selectedCategory : 'metalurgia');
 
-  const totalPages = Math.max(1, Math.ceil(filteredChains.length / cardsPerView));
-  const safePage = Math.min(carouselPage, totalPages - 1);
-
-  const visibleCarouselSlice = useMemo(() => {
-    const start = safePage * cardsPerView;
-    return filteredChains.slice(start, start + cardsPerView);
-  }, [filteredChains, safePage, cardsPerView]);
-
   const handleSelectCategory = useCallback((cat: Producto['categoria'] | 'todas') => {
     setSelectedCategory((prev) => (prev === cat ? 'todas' : cat));
-    setCarouselPage(0);
-    if (mobileTrackRef.current) {
-      mobileTrackRef.current.scrollTo({ left: 0, behavior: 'smooth' });
-    }
   }, []);
-
-  const handleStepPage = useCallback(
-    (delta: number) => {
-      setCarouselPage((prev) => {
-        const next = prev + delta;
-        if (next < 0) return totalPages - 1;
-        if (next >= totalPages) return 0;
-        return next;
-      });
-    },
-    [totalPages]
-  );
 
   // Explorador paso a paso (Bencho Card Swap)
   const activeBundle =
@@ -498,143 +459,69 @@ export function ProcessDeckPreview({
                 </div>
 
                 {/* Mobile strip con nombres reales de rubro */}
-                <div className="atlas-no-scrollbar flex gap-2 overflow-x-auto pb-1 md:hidden">
-                  {CATEGORIA_ORDER.map((cat) => {
-                    const meta = CATEGORIA_META[cat];
-                    const isSelected = selectedCategory === cat;
-                    return (
-                      <button
-                        key={cat}
-                        type="button"
-                        onClick={() => handleSelectCategory(cat)}
-                        className={`inline-flex shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
-                          isSelected
-                            ? 'border-cobalt bg-cobalt text-white'
-                            : 'border-rule bg-stone-bg text-ink'
-                        }`}
-                      >
-                        {meta.label}
-                      </button>
-                    );
-                  })}
+                <div className="space-y-2 md:hidden">
+                  <div className="atlas-no-scrollbar flex gap-2 overflow-x-auto pb-1">
+                    {CATEGORIA_ORDER.map((cat) => {
+                      const meta = CATEGORIA_META[cat];
+                      const isSelected = selectedCategory === cat;
+                      return (
+                        <button
+                          key={cat}
+                          type="button"
+                          onClick={() => handleSelectCategory(cat)}
+                          className={`inline-flex shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
+                            isSelected
+                              ? 'border-cobalt bg-cobalt text-white'
+                              : 'border-rule bg-stone-bg text-ink'
+                          }`}
+                        >
+                          {meta.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {selectedCategory !== 'todas' && (
+                    <p className="text-[12px] text-ink-muted">
+                      {(chainsByCategory.get(selectedCategory) ?? []).join(' · ')}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              {/* Bloque 2: Bencho Spring Carousel o Grilla Completa */}
+              {/* Bloque 2: Carrusel táctil unificado con efecto de profundidad o Grilla Completa */}
               {layoutMode === 'carousel' ? (
                 <div className="atlas-topo-bg overflow-hidden rounded-2xl border border-rule p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6">
-                  {/* Barra superior del carrusel */}
-                  <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2 text-[13px]">
-                      <span className="font-medium text-ink">
-                        {selectedCategory === 'todas'
-                          ? 'Todas las cadenas verificadas'
-                          : CATEGORIA_META[selectedCategory].label}
-                      </span>
-                      <span className="text-ink-muted tabular-nums">
-                        · {filteredChains.length} {filteredChains.length === 1 ? 'cadena' : 'cadenas'}
-                      </span>
-                    </div>
-
-                    <div className="hidden items-center gap-2 md:flex">
-                      <span className="mr-1 text-[12.5px] font-medium text-ink-muted tabular-nums">
-                        Página {safePage + 1} de {totalPages}
-                      </span>
-                      <button
-                        type="button"
-                        onClick={() => handleStepPage(-1)}
-                        disabled={totalPages <= 1}
-                        aria-label="Página anterior de cadenas"
-                        className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rule bg-white text-ink shadow-2xs transition-colors hover:border-cobalt hover:text-cobalt disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => handleStepPage(1)}
-                        disabled={totalPages <= 1}
-                        aria-label="Página siguiente de cadenas"
-                        className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-rule bg-white text-ink shadow-2xs transition-colors hover:border-cobalt hover:text-cobalt disabled:cursor-not-allowed disabled:opacity-40"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                    <span className="text-[12px] font-medium text-ink-muted md:hidden">
-                      Deslizá horizontalmente →
-                    </span>
-                  </div>
-
-                  {/* Desktop/Tablet Spring Carousel paginado + Mobile snap carousel */}
-                  <div className="hidden md:block">
-                    <AnimatePresence mode="wait" initial={false}>
-                      <motion.div
-                        key={`${selectedCategory}-${safePage}-${cardsPerView}`}
-                        initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 24 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -24 }}
-                        transition={SPRING_CARD}
-                        drag={!prefersReduced && totalPages > 1 ? 'x' : false}
-                        dragConstraints={{ left: 0, right: 0 }}
-                        dragElastic={0.14}
-                        onDragEnd={(_, info) => {
-                          if (info.offset.x < -55) handleStepPage(1);
-                          else if (info.offset.x > 55) handleStepPage(-1);
-                        }}
-                        className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
-                      >
-                        {visibleCarouselSlice.map((item) => (
-                          <ChainEditorialCard
-                            key={item.producto.producto_id}
-                            item={item}
-                            className="h-full"
-                          />
-                        ))}
-                      </motion.div>
-                    </AnimatePresence>
-                  </div>
-
-                  <div
-                    ref={mobileTrackRef}
-                    className="atlas-no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:hidden"
-                  >
-                    {filteredChains.map((item) => (
-                      <div
-                        key={item.producto.producto_id}
-                        className="w-[82vw] max-w-[335px] shrink-0 snap-start"
-                      >
-                        <ChainEditorialCard item={item} className="h-full" />
+                  <InteractiveCardCarousel
+                    ariaLabel="Cadenas productivas verificadas"
+                    desktopCols={3}
+                    resetKey={selectedCategory}
+                    title={
+                      <div className="flex items-center gap-2 text-[13px]">
+                        <span className="font-medium text-ink">
+                          {selectedCategory === 'todas'
+                            ? 'Todas las cadenas verificadas'
+                            : CATEGORIA_META[selectedCategory].label}
+                        </span>
+                        <span className="text-ink-muted tabular-nums">
+                          · {filteredChains.length} {filteredChains.length === 1 ? 'cadena' : 'cadenas'}
+                        </span>
                       </div>
+                    }
+                    slides={filteredChains.map((item) => (
+                      <ChainEditorialCard key={item.producto.producto_id} item={item} />
                     ))}
-                  </div>
-
-                  {/* Paginador inferior interactivo (desktop) + link a vista grilla */}
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-rule/80 pt-4">
-                    <div className="hidden flex-wrap items-center gap-1.5 md:flex">
-                      {Array.from({ length: totalPages }).map((_, idx) => {
-                        const active = idx === safePage;
-                        return (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setCarouselPage(idx)}
-                            aria-label={`Ir a página ${idx + 1}`}
-                            className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
-                              active ? 'w-7 bg-cobalt' : 'w-2 bg-rule-strong/25 hover:bg-cobalt/50'
-                            }`}
-                          />
-                        );
-                      })}
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setLayoutMode('grid')}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-cobalt hover:underline"
-                    >
-                      <LayoutGrid className="h-3.5 w-3.5" />
-                      <span>Desplegar las {filteredChains.length} tarjetas juntas</span>
-                    </button>
-                  </div>
+                    slideKeys={filteredChains.map((item) => item.producto.producto_id)}
+                    footerRight={
+                      <button
+                        type="button"
+                        onClick={() => setLayoutMode('grid')}
+                        className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-cobalt hover:underline"
+                      >
+                        <LayoutGrid className="h-3.5 w-3.5" />
+                        <span>Desplegar las {filteredChains.length} tarjetas juntas</span>
+                      </button>
+                    }
+                  />
                 </div>
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">

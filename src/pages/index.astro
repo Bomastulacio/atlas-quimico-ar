@@ -66,7 +66,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
   {/* Portada editorial a sangre desde y = 0 con fotografía industrial y espacio negativo para el titular */}
   <section
     aria-label="Presentación del Atlas Químico Argentino"
-    class="relative flex min-h-[540px] items-center overflow-hidden bg-[#0D1117] text-white sm:min-h-[600px] lg:min-h-[650px]"
+    class="relative flex min-h-[100svh] items-center overflow-hidden bg-[#0D1117] text-white sm:min-h-[620px] lg:min-h-[670px]"
   >
     <picture class="pointer-events-none absolute inset-0 h-full w-full">
       <source srcset="/images/hero-atlas-industria.webp" type="image/webp" />
@@ -92,7 +92,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0D12]/90 via-[#0A0D12]/55 to-transparent"
     />
 
-    <div class="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-24 pt-28 sm:px-8 sm:pb-32 sm:pt-32 lg:px-10 lg:pb-36 lg:pt-36">
+    <div class="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-24 pt-24 sm:px-8 sm:pb-32 sm:pt-32 lg:px-10 lg:pb-36 lg:pt-36">
       <div class="max-w-2xl">
         <h1 class="font-display text-[clamp(2.35rem,4.5vw,4rem)] font-medium leading-[1.04] tracking-[-0.036em] text-white text-balance">
           Mapa productivo
@@ -115,11 +115,39 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
         </div>
       </div>
     </div>
+
+    <div class="pointer-events-none absolute inset-x-0 bottom-6 z-10 flex justify-center sm:hidden">
+      <a
+        href="#mapa"
+        class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[12px] font-medium text-white/90 backdrop-blur-xs transition-colors hover:bg-white/18"
+      >
+        <span>Deslizá para explorar el mapa</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="14"
+          height="14"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M12 5v14" />
+          <path d="m19 12-7 7-7-7" />
+        </svg>
+      </a>
+    </div>
   </section>
 
   {/* Hoja elevada del mapa productivo asomando sobre el cierre del hero */}
-  <main class="relative z-20 mx-auto max-w-[1600px] px-5 pb-24 sm:px-8 lg:px-10">
-    <section id="mapa" class="-mt-14 scroll-mt-24 sm:-mt-20">
+  <main class="relative z-20 mx-auto max-w-[1600px] px-4 pb-16 sm:px-8 sm:pb-24 lg:px-10">
+    <div
+      aria-hidden="true"
+      class="-mx-4 h-7 bg-gradient-to-b from-[#0D1117] via-[#0D1117]/45 to-transparent sm:hidden"
+    />
+    <section id="mapa" class="pt-2 scroll-mt-20 sm:-mt-20 sm:pt-0 sm:scroll-mt-24">
       <ArgentinaMapExplorer
         client:load
         continentalGeo={continentalGeo}
@@ -134,7 +162,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     </section>
 
     {/* Sección interactiva estilo Bencho: Image Accordion + Spring Carousel + 3D Card Swap */}
-    <section id="procesos" class="mt-24 scroll-mt-24">
+    <section id="procesos" class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24">
       <ProcessDeckPreview
         client:idle
         productos={productos}
@@ -145,7 +173,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     </section>
 
     {/* Pulso económico en vivo, valuación bursátil y cruzamiento Multi-CUIT / Red B2B */}
-    <section id="economia" class="mt-24 scroll-mt-24">
+    <section id="economia" class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24">
       <EconomicB2BShowcase
         client:idle
         empresas={todasEmpresas}
@@ -155,7 +183,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     </section>
 
     {/* Split sticky: tarjetas de empresas a la izquierda e indicador de cobertura fijo a la derecha */}
-    <section id="empresas-cobertura" class="mt-24 scroll-mt-24">
+    <section id="empresas-cobertura" class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24">
       <CompaniesCoverageSplit
         client:idle
         empresas={empresasConPlantas}
