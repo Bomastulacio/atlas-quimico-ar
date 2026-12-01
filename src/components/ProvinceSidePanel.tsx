@@ -817,30 +817,30 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 </div>
                 <a
                   href="/cobertura"
-                  className="inline-flex shrink-0 items-center gap-1 border border-rule bg-stone-bg px-2 py-1 text-[11.5px] font-medium text-cobalt transition-colors duration-150 hover:border-ink"
+                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 text-[11.5px] font-medium text-cobalt transition-colors duration-150 hover:border-cobalt"
                 >
                   <span>Cobertura</span>
                   <ArrowRight className="h-3 w-3" />
                 </a>
               </div>
 
-              <div className="h-1 w-full bg-stone-subtle">
+              <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-subtle">
                 <div
-                  className="h-full bg-cobalt transition-all duration-300"
+                  className="h-full rounded-full bg-cobalt transition-all duration-300"
                   style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
                 />
               </div>
 
               {/* Buscador instantáneo en vivo */}
               <div className="relative">
-                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-ink-muted" />
+                <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-cobalt/70" />
                 <input
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Buscar provincia, cadena, planta o empresa..."
                   aria-label="Buscar provincia, cadena, planta o empresa"
-                  className="w-full border border-rule bg-stone-bg py-1.5 pl-8 pr-8 text-[13px] text-ink placeholder:text-ink-muted focus:border-ink focus:bg-white focus:outline-none"
+                  className="w-full rounded-lg border border-rule bg-stone-bg/80 py-1.5 pl-8 pr-8 text-[13px] text-ink placeholder:text-ink-muted focus:border-cobalt focus:bg-white focus:outline-none"
                 />
                 {query !== '' && (
                   <button
@@ -871,10 +871,10 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setSelectedRegion(reg)}
-                      className={`cursor-pointer border px-2 py-0.5 text-[11.5px] font-medium transition-colors duration-150 tabular-nums ${
+                      className={`cursor-pointer rounded-lg border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors duration-150 tabular-nums ${
                         active
-                          ? 'border-ink bg-ink text-white'
-                          : 'border-rule bg-stone-bg text-ink-muted hover:border-ink hover:text-ink'
+                          ? 'border-cobalt bg-cobalt text-white shadow-2xs'
+                          : 'border-rule bg-stone-bg/80 text-ink-muted hover:border-cobalt/50 hover:text-cobalt'
                       }`}
                     >
                       {reg} ({count})
@@ -904,12 +904,12 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           type="button"
                           onClick={() => onSelectProvincia(item.provincia.provincia_id)}
                           title={item.provincia.nombre}
-                          className="group flex w-full cursor-pointer flex-col gap-2 border border-rule bg-stone-bg/65 p-2.5 text-left transition-colors duration-150 hover:border-ink hover:bg-stone-surface"
+                          className="group flex w-full cursor-pointer flex-col gap-2 rounded-xl border border-rule/90 bg-[#F6FAFE] p-2.5 text-left transition-colors duration-150 hover:border-cobalt/55 hover:bg-white hover:shadow-[0_10px_24px_-14px_rgba(14,107,168,0.28)]"
                         >
                           <div className="flex w-full items-center justify-between gap-2">
                             <div className="flex min-w-0 items-center gap-2.5">
                               <span
-                                className="flex h-7 w-7 shrink-0 items-center justify-center bg-stone-subtle text-ink transition-colors duration-150 group-hover:bg-[var(--hover-accent)] group-hover:text-white"
+                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-stone-subtle text-ink transition-colors duration-150 group-hover:bg-[var(--hover-accent)] group-hover:text-white"
                                 style={{ ['--hover-accent' as string]: domAccent }}
                               >
                                 <ProductIcon iconId={dom.icono_id} size={14} />
@@ -934,7 +934,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                             {shownProds.map((p) => (
                               <span
                                 key={p.producto_id}
-                                className="inline-flex items-center gap-1 border border-rule/80 bg-stone-surface px-1.5 py-0.5 text-[11px] font-medium text-ink"
+                                className="inline-flex items-center gap-1 rounded-md border border-rule/80 bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink"
                               >
                                 <span
                                   className="h-1.5 w-1.5 shrink-0 rounded-full"
@@ -944,7 +944,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                               </span>
                             ))}
                             {extraCount > 0 && (
-                              <span className="border border-rule bg-stone-subtle px-1.5 py-0.5 text-[11px] font-medium text-ink-muted tabular-nums">
+                              <span className="rounded-md border border-rule bg-stone-subtle px-1.5 py-0.5 text-[11px] font-medium text-ink-muted tabular-nums">
                                 +{extraCount}
                               </span>
                             )}
@@ -955,7 +955,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   })}
                 </ul>
               ) : (
-                <div className="border border-rule bg-stone-bg p-5 text-center">
+                <div className="rounded-xl border border-rule bg-stone-bg p-5 text-center">
                   <p className="text-[13.5px] font-medium text-ink">
                     No encontramos jurisdicciones para “{query}”
                   </p>
@@ -968,7 +968,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       setQuery('');
                       setSelectedRegion('Todas');
                     }}
-                    className="mt-3 cursor-pointer border border-ink bg-ink px-3 py-1.5 text-[12px] font-medium text-white hover:bg-cobalt"
+                    className="mt-3 cursor-pointer rounded-lg border border-cobalt bg-cobalt px-3 py-1.5 text-[12px] font-medium text-white hover:opacity-95"
                   >
                     Restablecer filtros
                   </button>

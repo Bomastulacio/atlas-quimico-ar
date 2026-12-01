@@ -1,7 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { ArrowRight, Building2, FlaskConical, Layers, MapPin, Menu, Search, X } from 'lucide-react';
+import {
+  ArrowRight,
+  Building2,
+  CornerDownLeft,
+  FlaskConical,
+  Layers,
+  MapPin,
+  Menu,
+  Search,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import type { SearchIndexItem } from '@/data';
+import { getCategoryAccent } from '@/lib/categoryAccent';
+import { CompanyLogo } from './CompanyLogo';
 import { ProductIcon } from './ProductIcon';
 
 interface SiteHeaderProps {
@@ -10,11 +23,20 @@ interface SiteHeaderProps {
   currentPath?: string;
 }
 
+type SearchFilterKind = 'all' | 'cadena' | 'empresa' | 'territorio' | 'planta_proceso';
+
 const SPRING_UI = {
   type: 'spring' as const,
   stiffness: 420,
   damping: 36,
   mass: 0.85,
+};
+
+const SPRING_TAB = {
+  type: 'spring' as const,
+  stiffness: 440,
+  damping: 34,
+  mass: 0.8,
 };
 
 const KIND_LABEL: Record<SearchIndexItem['kind'], string> = {
@@ -26,6 +48,16 @@ const KIND_LABEL: Record<SearchIndexItem['kind'], string> = {
   departamento: 'Departamento',
 };
 
+const SEARCH_TABS: Array<{ id: SearchFilterKind; label: string }> = [
+  { id: 'all', label: 'Todo' },
+  { id: 'cadena', label: 'Cadenas' },
+  { id: 'empresa', label: 'Empresas' },
+  { id: 'territorio', label: 'Territorio' },
+  { id: 'planta_proceso', label: 'Plantas y procesos' },
+];
+
+const SUGGESTED_QUERIES = ['YPF', 'Litio', 'CUIT', 'Bahía Blanca', 'Galvanizado', 'San Lorenzo'];
+
 function normalizeText(value: string): string {
   return value
     .toLowerCase()
@@ -33,22 +65,13 @@ function normalizeText(value: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
-const QUICK_LINKS = [
-  { label: 'Aluminio', href: '/productos/aluminio' },
-  { label: 'Litio', href: '/productos/litio' },
-  { label: 'Urea', href: '/productos/urea' },
-  { label: 'Soja', href: '/productos/soja' },
-];
-
-const ALL_CHAINS = [
-  { label: 'Aluminio primario', href: '/productos/aluminio' },
-  { label: 'Litio y carbonato', href: '/productos/litio' },
-  { label: 'Urea y fertilizantes', href: '/productos/urea' },
-  { label: 'Algodón y celulosa', href: '/productos/algodon' },
-  { label: 'Soja y derivados', href: '/productos/soja' },
-  { label: 'Petroquímica', href: '/productos/petroquimica' },
-  { label: 'Biodiésel FAME', href: '/productos/biodiesel' },
-];
+function matchesFilterKind(item: SearchIndexItem, filter: SearchFilterKind): boolean {
+  if (filter === 'all') return true;
+  if (filter === 'cadena') return item.kind === 'cadena';
+  if (filter === 'empresa') return item.kind === 'empresa';
+  if (filter === 'territorio') return item.kind === 'provincia' || item.kind === 'departamento';
+  return item.kind === 'planta' || item.kind === 'proceso';
+}
 
 export function SiteHeader({
   variant = 'solid',
@@ -59,6 +82,7 @@ export function SiteHeader({
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [filterKind, setFilterKind] = useState<SearchFilterKind>('all');
   const [activeIdx, setActiveIdx] = useState(0);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const searchOpenRef = useRef(searchOpen);
@@ -111,6 +135,7 @@ export function SiteHeader({
       return () => window.clearTimeout(id);
     }
     setQuery('');
+    setFilterKind('all');
   }, [searchOpen]);
 
   const indexedSearchItems = useMemo(
@@ -123,25 +148,29 @@ export function SiteHeader({
   );
 
   const defaultSuggestions = useMemo(() => {
-    const cadenas = searchItems.filter((i) => i.kind === 'cadena');
-    const provs = searchItems.filter(
-      (i) => i.kind === 'provincia' && ['26', '06', '82', '38'].includes(i.provinciaId ?? '')
-    );
-    return [...cadenas, ...provs].slice(0, 10);
-  }, [searchItems]);
+    const scoped = searchItems.filter((item) => matchesFilterKind(item, filterKind));
+    if (filterKind !== 'all') return scoped.slice(0, 10);
+    const cadenas = scoped.filter((i) => i.kind === 'cadena').slice(0, 4);
+    const empresas = scoped.filter((i) => i.kind === 'empresa' && i.metaBadge).slice(0, 3);
+    const provs = scoped
+      .filter((i) => i.kind === 'provincia' && ['26', '06', '82', '38'].includes(i.provinciaId ?? ''))
+      .slice(0, 3);
+    return [...cadenas, ...empresas, ...provs].slice(0, 10);
+  }, [searchItems, filterKind]);
 
   const filteredItems = useMemo(() => {
     const q = normalizeText(query.trim());
     if (!q) return defaultSuggestions;
     const matches: SearchIndexItem[] = [];
     for (const entry of indexedSearchItems) {
+      if (!matchesFilterKind(entry.item, filterKind)) continue;
       if (entry.haystack.includes(q)) {
         matches.push(entry.item);
-        if (matches.length >= 12) break;
+        if (matches.length >= 14) break;
       }
     }
     return matches;
-  }, [query, defaultSuggestions, indexedSearchItems]);
+  }, [query, filterKind, defaultSuggestions, indexedSearchItems]);
 
   const navigateToItem = (item: SearchIndexItem) => {
     setSearchOpen(false);
@@ -185,22 +214,35 @@ export function SiteHeader({
     }
   };
 
-  const renderKindIcon = (item: SearchIndexItem) => {
-    if (item.iconId) {
-      return <ProductIcon iconId={item.iconId} size={15} />;
+  const renderResultLeading = (item: SearchIndexItem, isSelected: boolean) => {
+    if (item.empresaId) {
+      return <CompanyLogo empresaId={item.empresaId} empresaNombre={item.title} size="sm" />;
     }
-    switch (item.kind) {
-      case 'provincia':
-      case 'departamento':
-        return <MapPin className="h-4 w-4" />;
-      case 'empresa':
-      case 'planta':
-        return <Building2 className="h-4 w-4" />;
-      case 'proceso':
-        return <FlaskConical className="h-4 w-4" />;
-      default:
-        return <Layers className="h-4 w-4" />;
-    }
+    const accent = item.categoria ? getCategoryAccent(item.categoria) : '#0E6BA8';
+    const icon = item.iconId ? (
+      <ProductIcon iconId={item.iconId} size={15} />
+    ) : item.kind === 'provincia' || item.kind === 'departamento' ? (
+      <MapPin className="h-4 w-4" />
+    ) : item.kind === 'empresa' || item.kind === 'planta' ? (
+      <Building2 className="h-4 w-4" />
+    ) : item.kind === 'proceso' ? (
+      <FlaskConical className="h-4 w-4" />
+    ) : (
+      <Layers className="h-4 w-4" />
+    );
+
+    return (
+      <span
+        className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border transition-colors duration-150 ${
+          isSelected
+            ? 'border-cobalt/30 bg-cobalt text-white'
+            : 'border-rule/70 bg-stone-bg text-ink'
+        }`}
+        style={!isSelected && item.categoria ? { color: accent } : undefined}
+      >
+        {icon}
+      </span>
+    );
   };
 
   const positionClass = variant === 'hero' ? 'fixed inset-x-0 top-0' : 'sticky top-0';
@@ -208,123 +250,130 @@ export function SiteHeader({
   return (
     <MotionConfig reducedMotion="user">
       <header
-        className={`${positionClass} z-40 transition-colors duration-200 ${isHeroTop
-          ? 'border-b border-transparent bg-transparent text-white'
-          : 'border-b border-rule/90 bg-stone-surface/95 text-ink backdrop-blur-md shadow-[0_1px_12px_rgba(17,18,20,0.06)]'
-          }`}
+        className={`${positionClass} z-40 transition-colors duration-200 ${
+          isHeroTop
+            ? 'border-b border-transparent bg-transparent text-white'
+            : 'border-b border-rule/90 bg-white/92 text-ink backdrop-blur-md shadow-[0_4px_20px_-6px_rgba(12,29,51,0.08)]'
+        }`}
       >
         <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 lg:px-10">
-          {/* Identidad tipográfica sobria sin elementos decorativos */}
+          {/* Identidad tipográfica sobria */}
           <a
             href="/"
-            className="flex min-w-0 shrink-0 items-center font-display text-[16px] font-medium tracking-[-0.022em] sm:text-[18px]"
+            className="flex min-w-0 shrink-0 items-center gap-2.5 font-display text-[16px] font-medium tracking-[-0.022em] sm:text-[18px]"
           >
+            <span
+              className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors duration-200 ${
+                isHeroTop ? 'bg-[#6EC1F5]' : 'bg-cobalt'
+              }`}
+              aria-hidden="true"
+            />
             <span className="truncate">Atlas Químico Argentino</span>
           </a>
 
-          {/* Navegación desktop en una sola línea compacta */}
+          {/* Navegación desktop limpia + Buscador general estilo Command Bar */}
           <nav
             aria-label="Navegación principal"
             className="hidden items-center gap-5 text-[14px] md:flex"
           >
             <a
               href={currentPath === '/' ? '#mapa' : '/#mapa'}
-              className={`transition-colors duration-150 ${isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-ink'
-                }`}
+              className={`transition-colors duration-150 ${
+                isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
+              }`}
             >
               Mapa territorial
             </a>
             <a
               href={currentPath === '/' ? '#procesos' : '/#procesos'}
-              className={`transition-colors duration-150 ${isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-ink'
-                }`}
+              className={`transition-colors duration-150 ${
+                isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
+              }`}
             >
               Procesos
             </a>
             <a
+              href={currentPath === '/' ? '#economia' : '/#economia'}
+              className={`hidden transition-colors duration-150 lg:inline-block ${
+                isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
+              }`}
+            >
+              Economía y red
+            </a>
+            <a
               href="/comparar"
-              className={`transition-colors duration-150 ${currentPath === '/comparar'
-                ? isHeroTop
-                  ? 'font-medium text-white'
-                  : 'font-medium text-cobalt'
-                : isHeroTop
-                  ? 'text-white/85 hover:text-white'
-                  : 'text-ink-muted hover:text-ink'
-                }`}
+              className={`transition-colors duration-150 ${
+                currentPath === '/comparar'
+                  ? isHeroTop
+                    ? 'font-medium text-white'
+                    : 'font-medium text-cobalt'
+                  : isHeroTop
+                    ? 'text-white/85 hover:text-white'
+                    : 'text-ink-muted hover:text-cobalt'
+              }`}
             >
               Comparar
             </a>
             <a
               href="/empresas"
-              className={`transition-colors duration-150 ${currentPath === '/empresas'
-                ? isHeroTop
-                  ? 'font-medium text-white'
-                  : 'font-medium text-cobalt'
-                : isHeroTop
-                  ? 'text-white/85 hover:text-white'
-                  : 'text-ink-muted hover:text-ink'
-                }`}
+              className={`transition-colors duration-150 ${
+                currentPath.startsWith('/empresas')
+                  ? isHeroTop
+                    ? 'font-medium text-white'
+                    : 'font-medium text-cobalt'
+                  : isHeroTop
+                    ? 'text-white/85 hover:text-white'
+                    : 'text-ink-muted hover:text-cobalt'
+              }`}
             >
               Empresas
             </a>
             <a
               href="/cobertura"
-              className={`transition-colors duration-150 ${currentPath === '/cobertura'
-                ? isHeroTop
-                  ? 'font-medium text-white'
-                  : 'font-medium text-cobalt'
-                : isHeroTop
-                  ? 'text-white/85 hover:text-white'
-                  : 'text-ink-muted hover:text-ink'
-                }`}
+              className={`transition-colors duration-150 ${
+                currentPath === '/cobertura'
+                  ? isHeroTop
+                    ? 'font-medium text-white'
+                    : 'font-medium text-cobalt'
+                  : isHeroTop
+                    ? 'text-white/85 hover:text-white'
+                    : 'text-ink-muted hover:text-cobalt'
+              }`}
             >
               Cobertura
             </a>
 
-            <span
-              className={`hidden h-4 w-px lg:inline-block ${isHeroTop ? 'bg-white/25' : 'bg-rule'
-                }`}
-              aria-hidden="true"
-            />
-
-            <div className="hidden items-center gap-4 lg:flex">
-              {QUICK_LINKS.map((link) => {
-                const isCurrent = currentPath === link.href;
-                return (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    className={`transition-colors duration-150 ${isCurrent
-                      ? isHeroTop
-                        ? 'font-medium text-white'
-                        : 'font-medium text-cobalt'
-                      : isHeroTop
-                        ? 'text-white/80 hover:text-white'
-                        : 'text-ink-muted hover:text-ink'
-                      }`}
-                  >
-                    {link.label}
-                  </a>
-                );
-              })}
-            </div>
-
-            {/* Botón Buscar: 1 px menor que los enlaces de navegación (13px vs 14px) */}
+            {/* Disparador general Command Palette alineado al header */}
             <button
               type="button"
               onClick={() => setSearchOpen(true)}
-              aria-label="Buscar cadenas, provincias o plantas (Ctrl+K)"
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${isHeroTop
-                ? 'bg-white text-ink hover:bg-stone-bg'
-                : 'bg-ink text-white hover:bg-cobalt'
-                }`}
+              aria-label="Buscar cadenas, empresas, CUIT, provincias o plantas (Ctrl+K)"
+              className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-150 ${
+                isHeroTop
+                  ? 'border-white/25 bg-white/12 text-white/95 backdrop-blur-md hover:border-white/45 hover:bg-white/20'
+                  : 'border-rule bg-stone-bg/90 text-ink hover:border-cobalt/55 hover:bg-white'
+              }`}
             >
-              <span>Buscar</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <Search
+                className={`h-3.5 w-3.5 shrink-0 ${isHeroTop ? 'text-[#7CC4FA]' : 'text-cobalt'}`}
+              />
+              <span className="hidden font-normal lg:inline">
+                Buscar cadena, empresa o región...
+              </span>
+              <span className="font-medium lg:hidden">Buscar...</span>
+              <kbd
+                className={`hidden rounded-md px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight xl:inline-block ${
+                  isHeroTop
+                    ? 'bg-white/15 text-white/85'
+                    : 'border border-rule bg-white text-ink-muted'
+                }`}
+              >
+                Ctrl K
+              </kbd>
             </button>
           </nav>
 
-          {/* Controles mobile compactos de borde a borde */}
+          {/* Controles mobile compactos */}
           <div className="flex items-center gap-2 md:hidden">
             <button
               type="button"
@@ -333,12 +382,13 @@ export function SiteHeader({
                 setSearchOpen(true);
               }}
               aria-label="Abrir buscador"
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${isHeroTop
-                ? 'bg-white text-ink'
-                : 'bg-ink text-white'
-                }`}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                isHeroTop
+                  ? 'border-white/25 bg-white/15 text-white backdrop-blur-md'
+                  : 'border-rule bg-stone-bg text-ink'
+              }`}
             >
-              <Search className="h-3.5 w-3.5" />
+              <Search className={`h-3.5 w-3.5 ${isHeroTop ? 'text-[#7CC4FA]' : 'text-cobalt'}`} />
               <span>Buscar</span>
             </button>
             <button
@@ -346,10 +396,9 @@ export function SiteHeader({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
-              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center transition-colors duration-150 ${isHeroTop
-                ? 'text-white hover:bg-white/10'
-                : 'text-ink hover:bg-stone-subtle'
-                }`}
+              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 ${
+                isHeroTop ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-stone-subtle'
+              }`}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -364,7 +413,7 @@ export function SiteHeader({
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-rule bg-stone-surface text-ink md:hidden"
+              className="overflow-hidden border-t border-rule bg-white text-ink md:hidden"
             >
               <div className="space-y-4 px-5 py-5">
                 <div className="flex flex-col gap-2 border-b border-rule pb-4 text-[15px] font-medium">
@@ -380,61 +429,71 @@ export function SiteHeader({
                     onClick={() => setMobileMenuOpen(false)}
                     className="py-1 text-ink hover:text-cobalt"
                   >
-                    Procesos químicos
+                    Cadenas y procesos químicos
+                  </a>
+                  <a
+                    href={currentPath === '/' ? '#economia' : '/#economia'}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="py-1 text-ink hover:text-cobalt"
+                  >
+                    Pulso económico y red B2B
                   </a>
                   <a
                     href="/comparar"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-1 ${currentPath === '/comparar' ? 'font-medium text-cobalt' : 'text-ink hover:text-cobalt'
-                      }`}
+                    className={`py-1 ${
+                      currentPath === '/comparar'
+                        ? 'font-medium text-cobalt'
+                        : 'text-ink hover:text-cobalt'
+                    }`}
                   >
                     Cadena de valor y comparador
                   </a>
                   <a
                     href="/empresas"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-1 ${currentPath === '/empresas' ? 'font-medium text-cobalt' : 'text-ink hover:text-cobalt'
-                      }`}
+                    className={`py-1 ${
+                      currentPath.startsWith('/empresas')
+                        ? 'font-medium text-cobalt'
+                        : 'text-ink hover:text-cobalt'
+                    }`}
                   >
-                    Empresas y plantas
+                    Empresas, CUIT y plantas
                   </a>
                   <a
                     href="/cobertura"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-1 ${currentPath === '/cobertura' ? 'font-medium text-cobalt' : 'text-ink hover:text-cobalt'
-                      }`}
+                    className={`py-1 ${
+                      currentPath === '/cobertura'
+                        ? 'font-medium text-cobalt'
+                        : 'text-ink hover:text-cobalt'
+                    }`}
                   >
                     Cobertura de datos
                   </a>
                 </div>
 
-                <div>
-                  <p className="text-[13px] font-medium text-ink-muted">
-                    Las 7 cadenas verificadas
-                  </p>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2 text-[14px]">
-                    {ALL_CHAINS.map((item) => (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className={`border px-3 py-2 font-medium transition-colors duration-150 ${currentPath === item.href
-                          ? 'border-ink bg-ink text-white'
-                          : 'border-rule bg-stone-bg text-ink hover:border-ink'
-                          }`}
-                      >
-                        {item.label}
-                      </a>
-                    ))}
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    setSearchOpen(true);
+                  }}
+                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Search className="h-4 w-4 text-cobalt" />
+                    <span>Buscar en todo el atlas</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-cobalt" />
+                </button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </header>
 
-      {/* Modal de búsqueda instantánea (Ctrl+K / click) */}
+      {/* Command Palette Frosted Glass (Ctrl+K / click) */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
@@ -444,22 +503,25 @@ export function SiteHeader({
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 z-50 flex items-start justify-center bg-[#0D1117]/65 px-4 pt-16 backdrop-blur-xs sm:pt-24"
+            className="fixed inset-0 z-50 flex items-start justify-center bg-[#071626]/55 px-4 pt-14 backdrop-blur-md sm:pt-20"
             role="dialog"
             aria-modal="true"
             aria-label="Buscador del Atlas Químico Argentino"
           >
             <motion.div
               key="search-dialog"
-              initial={{ opacity: 0, scale: 0.97, y: -10 }}
+              initial={{ opacity: 0, scale: 0.97, y: -12 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.97, y: -8 }}
               transition={SPRING_UI}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-xl overflow-hidden border border-rule-strong/20 bg-stone-surface text-ink shadow-2xl"
+              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/80 bg-white/95 text-ink shadow-[0_32px_80px_-20px_rgba(12,29,51,0.42)] backdrop-blur-xl"
             >
-              <div className="flex items-center gap-3 border-b border-rule px-4 py-3.5">
-                <Search className="h-4 w-4 shrink-0 text-ink-muted" />
+              {/* Barra superior de búsqueda */}
+              <div className="flex items-center gap-3 border-b border-rule/80 bg-gradient-to-r from-[#F2F8FD] to-white px-4 py-3.5 sm:px-5">
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-cobalt/10 text-cobalt">
+                  <Search className="h-4 w-4" />
+                </span>
                 <input
                   ref={inputRef}
                   type="search"
@@ -469,20 +531,91 @@ export function SiteHeader({
                     setActiveIdx(0);
                   }}
                   onKeyDown={handleInputKeyDown}
-                  placeholder="Buscar cadena, empresa, provincia, departamento o planta (ej. Aluar, Litio, 9 de Julio)..."
-                  className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-muted focus:outline-none"
+                  placeholder="Buscar cadena, empresa, CUIT, ticker, provincia o planta..."
+                  className="w-full bg-transparent text-[15px] text-ink placeholder:text-ink-muted/80 focus:outline-none"
                 />
+                {query && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setQuery('');
+                      setActiveIdx(0);
+                      inputRef.current?.focus();
+                    }}
+                    className="cursor-pointer rounded-md px-2 py-1 text-[12px] font-medium text-ink-muted hover:bg-stone-subtle hover:text-ink"
+                  >
+                    Limpiar
+                  </button>
+                )}
                 <button
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Cerrar buscador"
-                  className="cursor-pointer p-1 text-ink-muted hover:text-ink"
+                  className="cursor-pointer rounded-lg border border-rule bg-white p-1.5 text-ink-muted transition-colors duration-150 hover:border-cobalt/40 hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="max-h-[60vh] overflow-y-auto divide-y divide-rule">
+              {/* Píldoras de filtro por tipo de entidad */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-rule/70 bg-stone-bg/65 px-4 py-2.5 sm:px-5">
+                <div
+                  role="tablist"
+                  aria-label="Filtrar búsqueda por tipo"
+                  className="atlas-no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto"
+                >
+                  {SEARCH_TABS.map((tab) => {
+                    const active = filterKind === tab.id;
+                    return (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => {
+                          setFilterKind(tab.id);
+                          setActiveIdx(0);
+                        }}
+                        className={`relative shrink-0 cursor-pointer rounded-lg px-2.5 py-1 text-[12.5px] font-medium transition-colors duration-150 ${
+                          active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                        }`}
+                      >
+                        {active && (
+                          <motion.span
+                            layoutId="search-kind-tab"
+                            transition={SPRING_TAB}
+                            className="absolute inset-0 rounded-lg bg-cobalt shadow-xs"
+                          />
+                        )}
+                        <span className="relative z-10">{tab.label}</span>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                {!query.trim() && (
+                  <div className="hidden items-center gap-1.5 sm:flex">
+                    <Sparkles className="h-3.5 w-3.5 text-ochre-metal" />
+                    {SUGGESTED_QUERIES.slice(0, 4).map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => {
+                          setQuery(term);
+                          setActiveIdx(0);
+                          inputRef.current?.focus();
+                        }}
+                        className="cursor-pointer rounded-full border border-rule bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {/* Lista de resultados */}
+              <div className="atlas-no-scrollbar max-h-[56vh] space-y-1 overflow-y-auto p-2.5">
                 {filteredItems.length > 0 ? (
                   filteredItems.map((item, idx) => {
                     const isSelected = idx === activeIdx;
@@ -492,47 +625,86 @@ export function SiteHeader({
                         type="button"
                         onMouseEnter={() => setActiveIdx(idx)}
                         onClick={() => navigateToItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors duration-100 ${isSelected ? 'bg-ink text-white' : 'bg-stone-surface text-ink hover:bg-stone-bg'
-                          }`}
+                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-100 ${
+                          isSelected
+                            ? 'bg-[#E6F1FB] text-ink ring-1 ring-cobalt/35'
+                            : 'bg-transparent text-ink hover:bg-stone-bg/80'
+                        }`}
                       >
                         <div className="flex min-w-0 items-center gap-3">
-                          <span
-                            className={`flex h-8 w-8 shrink-0 items-center justify-center ${isSelected ? 'bg-white/15 text-white' : 'bg-stone-subtle text-ink'
-                              }`}
-                          >
-                            {renderKindIcon(item)}
-                          </span>
+                          {renderResultLeading(item, isSelected)}
                           <div className="min-w-0">
-                            <p className="truncate text-[14px] font-medium">{item.title}</p>
-                            <p
-                              className={`truncate text-[13px] ${isSelected ? 'text-white/75' : 'text-ink-muted'
-                                }`}
-                            >
+                            <div className="flex flex-wrap items-center gap-2">
+                              <p className="truncate text-[14px] font-medium text-ink">
+                                {item.title}
+                              </p>
+                              {item.metaBadge && (
+                                <span className="shrink-0 rounded-md border border-rule bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink-muted tabular-nums">
+                                  {item.metaBadge}
+                                </span>
+                              )}
+                            </div>
+                            <p className="mt-0.5 truncate text-[12.5px] text-ink-muted">
                               {item.subtitle}
                             </p>
                           </div>
                         </div>
 
-                        <span
-                          className={`shrink-0 text-[13px] font-medium ${isSelected ? 'text-white/85' : 'text-ink-muted'
+                        <div className="flex shrink-0 items-center gap-2">
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-[11.5px] font-medium ${
+                              isSelected
+                                ? 'bg-cobalt text-white'
+                                : 'bg-stone-subtle/80 text-ink-muted'
                             }`}
-                        >
-                          {KIND_LABEL[item.kind]}
-                        </span>
+                          >
+                            {KIND_LABEL[item.kind]}
+                          </span>
+                          {isSelected && (
+                            <CornerDownLeft className="hidden h-3.5 w-3.5 text-cobalt sm:inline-block" />
+                          )}
+                        </div>
                       </button>
                     );
                   })
                 ) : (
-                  <p className="px-4 py-8 text-center text-[14px] text-ink-muted">
-                    No encontramos coincidencias para "{query}". Probá con Aluminio, Litio, Urea,
-                    Soja, Chubut o Bahía Blanca.
-                  </p>
+                  <div className="rounded-xl bg-stone-bg/70 px-4 py-8 text-center">
+                    <p className="text-[14px] font-medium text-ink">
+                      No encontramos coincidencias para "{query}".
+                    </p>
+                    <p className="mt-1 text-[12.5px] text-ink-muted">
+                      Probá con otro término o seleccioná una búsqueda rápida:
+                    </p>
+                    <div className="mt-3 flex flex-wrap justify-center gap-1.5">
+                      {SUGGESTED_QUERIES.map((term) => (
+                        <button
+                          key={term}
+                          type="button"
+                          onClick={() => {
+                            setQuery(term);
+                            setFilterKind('all');
+                            setActiveIdx(0);
+                          }}
+                          className="cursor-pointer rounded-full border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt hover:border-cobalt"
+                        >
+                          {term}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-rule bg-stone-bg px-4 py-2.5 text-[13px] text-ink-muted tabular-nums">
-                <span>Usá ↑ ↓ para moverte y Enter para abrir</span>
-                <span>{searchItems.length} registros indexados</span>
+              {/* Pie técnico de Command Palette */}
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/80 bg-[#F3F8FD] px-4 py-2.5 text-[12px] text-ink-muted tabular-nums sm:px-5">
+                <div className="flex items-center gap-3">
+                  <span>Usá ↑ ↓ para navegar</span>
+                  <span>Enter para abrir</span>
+                  <span>Esc para cerrar</span>
+                </div>
+                <span className="font-medium text-ink">
+                  {searchItems.length} registros verificados
+                </span>
               </div>
             </motion.div>
           </motion.div>

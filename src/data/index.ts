@@ -99,6 +99,7 @@ let cachedCoberturaDetallada: CoberturaDetallada | null = null;
 let cachedComparadorProductos: ComparadorProductoItem[] | null = null;
 let cachedComparadorProvincias: ComparadorProvinciaItem[] | null = null;
 let cachedCadenaValor: CadenaValorTransversalData | null = null;
+let cachedRedIndustrialHome: RedIndustrialHomeData | null = null;
 
 function pushToGroup<T>(map: Map<string, T[]>, key: string, item: T): void {
   const list = map.get(key);
@@ -705,6 +706,8 @@ export interface SearchIndexItem {
   keywords: string;
   provinciaId?: string;
   departamentoId?: string;
+  empresaId?: string;
+  metaBadge?: string;
   iconId?: string;
   categoria?: Producto['categoria'];
 }
@@ -713,6 +716,7 @@ export function getSearchIndex(): SearchIndexItem[] {
   if (cachedSearchIndex) return cachedSearchIndex;
   const ds = loadDataset();
   const idx = loadIndexes();
+  const mercadoMap = getMercadoByEmpresaMap();
 
   const items: SearchIndexItem[] = [];
 
@@ -726,6 +730,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       subtitle: `${prod.formula_quimica ? `${prod.formula_quimica} · ` : ''}${provNames.join(', ') || 'Argentina'}`,
       href: `/productos/${prod.producto_id}`,
       keywords: `${prod.nombre} ${prod.producto_id} ${prod.formula_quimica ?? ''} ${prod.descripcion_corta} ${provNames.join(' ')}`,
+      metaBadge: prod.formula_quimica ?? 'Cadena',
       iconId: prod.icono_id,
       categoria: prod.categoria,
     });
@@ -740,6 +745,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       subtitle: `${prod?.nombre ?? proc.producto_id}${proc.reaccion_global ? ` · ${proc.reaccion_global}` : ''}`,
       href: `/productos/${proc.producto_id}#diagrama`,
       keywords: `${proc.nombre} ${proc.ruta_tecnologica} ${proc.reaccion_global ?? ''} ${prod?.nombre ?? ''}`,
+      metaBadge: 'PFD / Proceso',
       iconId: prod?.icono_id,
       categoria: prod?.categoria,
     });
@@ -762,13 +768,22 @@ export function getSearchIndex(): SearchIndexItem[] {
       )
     );
     const matriz = emp.empresa_matriz_id ? idx.empresaById.get(emp.empresa_matriz_id) : undefined;
+    const merc = mercadoMap.get(emp.empresa_id);
+    const metaBadge =
+      merc && merc.tipo_cotizacion !== 'no_cotiza' && merc.ticker && merc.bolsa
+        ? `${merc.bolsa}: ${merc.ticker}`
+        : emp.cuit
+          ? `CUIT ${emp.cuit}`
+          : undefined;
     items.push({
       id: `empresa-${emp.empresa_id}`,
       kind: 'empresa',
       title: emp.razon_social,
       subtitle: `${emp.cuit ? `CUIT ${emp.cuit} · ` : ''}Capital ${emp.tipo_capital} · ${empProvs.join(', ') || (matriz ? `Vinculada a ${matriz.razon_social}` : 'Argentina')}`,
       href: `/empresas/${emp.empresa_id}`,
-      keywords: `${emp.razon_social} ${emp.cuit ?? ''} ${emp.rol_societario} ${matriz?.razon_social ?? ''} ${emp.tipo_capital} ${emp.hechos_verificables} ${empProvs.join(' ')} ${empProds.join(' ')}`,
+      keywords: `${emp.razon_social} ${emp.cuit ?? ''} ${emp.rol_societario} ${matriz?.razon_social ?? ''} ${merc?.ticker ?? ''} ${merc?.bolsa ?? ''} ${emp.tipo_capital} ${emp.hechos_verificables} ${empProvs.join(' ')} ${empProds.join(' ')}`,
+      empresaId: emp.empresa_id,
+      metaBadge,
     });
   }
 
@@ -782,6 +797,8 @@ export function getSearchIndex(): SearchIndexItem[] {
       subtitle: `${pl.localidad}, ${prov?.nombre ?? pl.provincia_id} · ${prod?.nombre ?? pl.producto_id}`,
       href: `/productos/${pl.producto_id}#empresas`,
       keywords: `${pl.nombre} ${pl.localidad} ${prov?.nombre ?? ''} ${prod?.nombre ?? ''}`,
+      empresaId: pl.empresa_id,
+      metaBadge: prov?.nombre,
       iconId: prod?.icono_id,
       categoria: prod?.categoria,
     });
@@ -798,6 +815,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       href: `/?provincia=${prov.provincia_id}#mapa`,
       keywords: `${prov.nombre} ${prov.region} ${prov.iso_3166_2} ${cadenas}`,
       provinciaId: prov.provincia_id,
+      metaBadge: prov.region,
     });
   }
 
@@ -813,6 +831,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       keywords: `${departamento.nombre} ${provincia.nombre} ${departamento.departamento_id} ${departamento.nota_cobertura ?? ''} ${cadenas}`,
       provinciaId: provincia.provincia_id,
       departamentoId: departamento.departamento_id,
+      metaBadge: provincia.nombre,
     });
   }
 
@@ -1652,4 +1671,106 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
 
   cachedCadenaValor = { troncos, productos };
   return cachedCadenaValor;
+}
+
+/* ============================================================================
+   ETAPA 17: RESUMEN DE RED B2B Y GRUPOS SOCIETARIOS MULTI-CUIT EN PORTADA
+   ============================================================================ */
+
+export interface GrupoSocietarioResumen {
+  matriz: Empresa;
+  filiales: Empresa[];
+  entidadesTotales: number;
+  cuitsVerificados: number;
+  plantasTotales: number;
+  provinciasNombres: string[];
+  vinculosGrupoCount: number;
+  mercado: EmpresaMercado | null;
+}
+
+export interface RedIndustrialHomeData {
+  vinculos: VinculoB2BDetalle[];
+  gruposMultiCuit: GrupoSocietarioResumen[];
+  resumen: {
+    totalEmpresas: number;
+    cuitsBcraCount: number;
+    cotizantesCount: number;
+    vinculosB2BCount: number;
+    gruposMultiCuitCount: number;
+  };
+}
+
+export function getRedIndustrialHomeData(): RedIndustrialHomeData {
+  if (cachedRedIndustrialHome) return cachedRedIndustrialHome;
+  const ds = loadDataset();
+  const idx = loadIndexes();
+  const mercadoMap = getMercadoByEmpresaMap();
+
+  const vinculos = ds.vinculos_b2b
+    .map((v) => hydrateVinculoB2B(v, idx))
+    .filter((v): v is VinculoB2BDetalle => Boolean(v));
+
+  const gruposMultiCuit: GrupoSocietarioResumen[] = [];
+  for (const [matrizId, filiales] of idx.filialesByMatriz.entries()) {
+    const matriz = idx.empresaById.get(matrizId);
+    if (!matriz || filiales.length === 0) continue;
+
+    const grupoEmpresas = [matriz, ...filiales];
+    const cuitSet = new Set<string>();
+    const provSet = new Set<string>();
+    const vinculoIds = new Set<string>();
+    let plantasTotales = 0;
+
+    for (const emp of grupoEmpresas) {
+      if (emp.cuit) cuitSet.add(emp.cuit);
+      const empPlantas = idx.plantasByEmpresa.get(emp.empresa_id) ?? [];
+      plantasTotales += empPlantas.length;
+      for (const pl of empPlantas) {
+        const provNombre = idx.provinciaById.get(pl.provincia_id)?.nombre;
+        if (provNombre) provSet.add(provNombre);
+      }
+      for (const v of idx.vinculosPorProveedor.get(emp.empresa_id) ?? []) {
+        vinculoIds.add(v.vinculo_id);
+      }
+      for (const v of idx.vinculosPorCliente.get(emp.empresa_id) ?? []) {
+        vinculoIds.add(v.vinculo_id);
+      }
+    }
+
+    gruposMultiCuit.push({
+      matriz,
+      filiales,
+      entidadesTotales: grupoEmpresas.length,
+      cuitsVerificados: cuitSet.size,
+      plantasTotales,
+      provinciasNombres: [...provSet].sort((a, b) => a.localeCompare(b, 'es')),
+      vinculosGrupoCount: vinculoIds.size,
+      mercado: mercadoMap.get(matriz.empresa_id) ?? null,
+    });
+  }
+
+  gruposMultiCuit.sort(
+    (a, b) =>
+      b.entidadesTotales - a.entidadesTotales ||
+      b.plantasTotales - a.plantasTotales ||
+      a.matriz.razon_social.localeCompare(b.matriz.razon_social, 'es')
+  );
+
+  const cuitsBcraCount = ds.empresas.filter((e) => Boolean(e.cuit)).length;
+  const cotizantesCount = Array.from(mercadoMap.values()).filter(
+    (m) => m.tipo_cotizacion !== 'no_cotiza'
+  ).length;
+
+  cachedRedIndustrialHome = {
+    vinculos,
+    gruposMultiCuit,
+    resumen: {
+      totalEmpresas: ds.empresas.length,
+      cuitsBcraCount,
+      cotizantesCount,
+      vinculosB2BCount: vinculos.length,
+      gruposMultiCuitCount: gruposMultiCuit.length,
+    },
+  };
+  return cachedRedIndustrialHome;
 }

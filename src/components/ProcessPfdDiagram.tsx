@@ -333,9 +333,9 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
   return (
     <div className="space-y-6">
       {/* Barra superior técnica */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border border-rule bg-stone-bg px-4 py-3 text-[12px]">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white px-4 py-3 text-[12px] shadow-2xs">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="bg-ink px-2 py-0.5 font-medium text-white">
+          <span className="rounded-full bg-cobalt px-2.5 py-0.5 font-medium text-white">
             PFD · {pfd.norma_simbologia}
           </span>
           <span className="text-ink-muted">
@@ -348,10 +348,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             aria-pressed={showUtilities}
             onClick={() => setShowUtilities((v) => !v)}
-            className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium ${
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
               showUtilities
-                ? 'border-ink bg-ink text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             Servicios ({pfd.servicios.length})
@@ -361,10 +361,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             aria-pressed={showCritFlags}
             onClick={() => setShowCritFlags((v) => !v)}
-            className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium ${
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
               showCritFlags
-                ? 'border-ink bg-ink text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             Condiciones T/P
@@ -375,10 +375,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             aria-pressed={wheelZoomEnabled}
             onClick={() => setWheelZoomEnabled((v) => !v)}
             title="Si está activo, la rueda del mouse hace zoom directo sobre el plano sin necesidad de apretar Ctrl"
-            className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium ${
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
               wheelZoomEnabled
-                ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-ochre-metal bg-ochre-metal text-white'
+                : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             {wheelZoomEnabled ? 'Rueda: zoom activo' : 'Rueda libre'}
@@ -388,7 +388,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
             aria-label="Acercar PFD"
-            className="bencho-press inline-flex cursor-pointer items-center border border-rule bg-stone-surface px-2 py-1 text-ink hover:border-ink"
+            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -396,7 +396,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
             aria-label="Alejar PFD"
-            className="bencho-press inline-flex cursor-pointer items-center border border-rule bg-stone-surface px-2 py-1 text-ink hover:border-ink"
+            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
@@ -404,7 +404,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={handleResetView}
             aria-label="Restablecer vista PFD"
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-surface px-2 py-1 text-ink hover:border-ink"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -412,7 +412,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-surface px-2.5 py-1 font-medium text-ink hover:border-ink"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink hover:border-cobalt"
           >
             {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             <span>{expanded ? 'Ver con panel lateral' : 'Ampliar plano'}</span>
@@ -421,7 +421,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-surface px-2.5 py-1 font-medium text-ink hover:border-ink"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink hover:border-cobalt"
           >
             <Camera className="h-3.5 w-3.5" />
             <span>PNG</span>
@@ -1100,7 +1100,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
         {/* Panel inspector siempre visible al costado derecho del plano */}
         <aside
           aria-live="polite"
-          className={`flex flex-col border border-rule bg-stone-surface p-5 ${
+          className={`flex flex-col rounded-2xl border border-rule bg-white p-5 shadow-2xs ${
             expanded ? '' : 'lg:col-span-4'
           }`}
         >

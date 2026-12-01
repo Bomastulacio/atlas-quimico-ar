@@ -188,19 +188,18 @@ async function fetchMarketShared(
  * 3) Intenta primero la Supabase Edge Function (`market-quotes`) y hace fallback a DolarApi.com.
  */
 export function useLiveMarket(initialSnapshot: MercadoSnapshot): UseLiveMarketResult {
-  const cachedInit = readSessionCache();
+  // Inicializar siempre con initialSnapshot para garantizar hidratación SSR exacta sin error React #418;
+  // useEffect aplica la caché viva de memoria/sessionStorage inmediatamente tras montar.
   const [dolarCasa, setDolarCasa] = useState<DolarSelector>('contadoconliqui');
   const [tiposCambio, setTiposCambio] = useState<TipoCambioRegistro[]>(
-    cachedInit?.tiposCambio ?? initialSnapshot.tipos_cambio
+    initialSnapshot.tipos_cambio
   );
   const [empresasMercado, setEmpresasMercado] = useState<EmpresaMercado[]>(
-    cachedInit?.empresasMercado ?? initialSnapshot.empresas
+    initialSnapshot.empresas
   );
-  const [mode, setMode] = useState<LiveMarketMode>(cachedInit?.mode ?? 'snapshot');
+  const [mode, setMode] = useState<LiveMarketMode>('snapshot');
   const [isRefreshing, setIsRefreshing] = useState(false);
-  const [lastUpdatedIso, setLastUpdatedIso] = useState<string>(
-    cachedInit?.lastUpdatedIso ?? initialSnapshot.generado_en
-  );
+  const [lastUpdatedIso, setLastUpdatedIso] = useState<string>(initialSnapshot.generado_en);
 
   useEffect(() => {
     let active = true;

@@ -168,7 +168,7 @@ export function EmpresasExplorer({
     <MotionConfig reducedMotion="user">
       <div className="space-y-6">
         {/* Barra de tipo de cambio (CCL por defecto / MEP / Oficial) para valuación en ARS y USD */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border border-rule bg-stone-surface px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-white px-5 py-4 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-[13px] font-medium text-ink">
               Conversión bursátil ARS / USD:
@@ -176,7 +176,7 @@ export function EmpresasExplorer({
             <div
               role="tablist"
               aria-label="Seleccionar tipo de cambio argentino"
-              className="inline-flex flex-wrap bg-stone-subtle p-1 text-[13px]"
+              className="inline-flex flex-wrap rounded-full border border-rule bg-stone-subtle p-1 text-[13px]"
             >
               {dolarOptions.map((opt) => {
                 const fx = tiposCambio.find((t) => t.casa === opt.casa);
@@ -188,7 +188,7 @@ export function EmpresasExplorer({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setDolarCasa(opt.casa)}
-                    className={`relative cursor-pointer px-3 py-1.5 font-medium transition-colors duration-150 tabular-nums ${
+                    className={`relative cursor-pointer rounded-full px-3 py-1.5 font-medium transition-colors duration-150 tabular-nums ${
                       isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -196,7 +196,7 @@ export function EmpresasExplorer({
                       <motion.span
                         layoutId="dolar-casa-tab"
                         transition={SPRING_TAB}
-                        className="absolute inset-0 bg-ink"
+                        className="absolute inset-0 rounded-full bg-cobalt shadow-xs"
                       />
                     )}
                     <span className="relative z-10">
@@ -226,7 +226,7 @@ export function EmpresasExplorer({
               type="button"
               onClick={() => void refreshNow()}
               disabled={isRefreshing}
-              className="inline-flex cursor-pointer items-center gap-1.5 border border-rule bg-stone-bg px-3 py-1.5 font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt disabled:opacity-50"
+              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3.5 py-1.5 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>
@@ -235,20 +235,20 @@ export function EmpresasExplorer({
         </div>
 
         {/* Barra editorial de filtros por cadena, capital y búsqueda */}
-        <div className="space-y-4 border border-rule bg-stone-surface p-5">
+        <div className="space-y-4 rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="relative min-w-0 flex-1 overflow-hidden">
+            <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl border border-rule/80 bg-stone-subtle/80">
               <div
                 role="tablist"
                 aria-label="Filtrar empresas por cadena productiva"
-                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto bg-stone-subtle p-1 pr-8"
+                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto p-1 pr-8"
               >
               <button
                 type="button"
                 role="tab"
                 aria-selected={selectedProductId === null}
                 onClick={() => setSelectedProductId(null)}
-                className={`relative shrink-0 cursor-pointer px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                   selectedProductId === null ? 'text-white' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -256,7 +256,7 @@ export function EmpresasExplorer({
                   <motion.span
                     layoutId="emp-chain-filter"
                     transition={SPRING_TAB}
-                    className="absolute inset-0 bg-ink"
+                    className="absolute inset-0 rounded-lg bg-cobalt shadow-xs"
                   />
                 )}
                 <span className="relative z-10">Todas las cadenas</span>
@@ -276,7 +276,7 @@ export function EmpresasExplorer({
                         curr === prod.producto_id ? null : prod.producto_id
                       )
                     }
-                    className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                    className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                       isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -285,7 +285,7 @@ export function EmpresasExplorer({
                         layoutId="emp-chain-filter"
                         transition={SPRING_TAB}
                         style={{ backgroundColor: accent }}
-                        className="absolute inset-0"
+                        className="absolute inset-0 rounded-lg shadow-xs"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -303,14 +303,14 @@ export function EmpresasExplorer({
             </div>
 
             <div className="relative w-full sm:w-72">
-              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-muted" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cobalt/75" />
               <input
                 type="search"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Buscar empresa, planta o localidad..."
+                placeholder="Buscar empresa, CUIT, planta o localidad..."
                 aria-label="Buscar empresa, planta o localidad"
-                className="w-full border border-rule bg-stone-bg py-2 pl-9 pr-3 text-[14px] text-ink placeholder:text-ink-muted focus:border-ink focus:outline-none"
+                className="w-full rounded-xl border border-rule bg-stone-bg py-2 pl-9 pr-3 text-[14px] text-ink placeholder:text-ink-muted focus:border-cobalt focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -322,10 +322,10 @@ export function EmpresasExplorer({
                 <button
                   type="button"
                   onClick={() => setScopeFilter('operadoras')}
-                  className={`cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 tabular-nums ${
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 tabular-nums ${
                     scopeFilter === 'operadoras'
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                      ? 'border-cobalt bg-cobalt text-white'
+                      : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                   }`}
                 >
                   Operadoras con planta ({operadorasCount})
@@ -333,10 +333,10 @@ export function EmpresasExplorer({
                 <button
                   type="button"
                   onClick={() => setScopeFilter('todas')}
-                  className={`cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 tabular-nums ${
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 tabular-nums ${
                     scopeFilter === 'todas'
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                      ? 'border-cobalt bg-cobalt text-white'
+                      : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                   }`}
                 >
                   Todas + filiales multi-CUIT ({empresas.length})
@@ -348,10 +348,10 @@ export function EmpresasExplorer({
                 <button
                   type="button"
                   onClick={() => setSelectedCapital('todos')}
-                  className={`cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 ${
+                  className={`cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
                     selectedCapital === 'todos'
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                      ? 'border-cobalt bg-cobalt text-white'
+                      : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                   }`}
                 >
                   Todos
@@ -361,10 +361,10 @@ export function EmpresasExplorer({
                     key={cap}
                     type="button"
                     onClick={() => setSelectedCapital((curr) => (curr === cap ? 'todos' : cap))}
-                    className={`cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 ${
+                    className={`cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
                       selectedCapital === cap
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                        ? 'border-cobalt bg-cobalt text-white'
+                        : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                     }`}
                   >
                     {CAPITAL_LABEL[cap].replace('Capital ', '')}
@@ -411,9 +411,9 @@ export function EmpresasExplorer({
                 <article
                   key={empresa.empresa_id}
                   id={empresa.empresa_id}
-                  className="scroll-mt-24 border border-rule bg-stone-surface"
+                  className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)]"
                 >
-                  <div className="h-[3px] w-full" style={{ backgroundColor: primaryAccent }} />
+                  <div className="h-1 w-full" style={{ backgroundColor: primaryAccent }} />
 
                   <div className="grid lg:grid-cols-12">
                     {/* Columna izquierda: identidad, hechos verificables y procedencia */}
@@ -449,7 +449,7 @@ export function EmpresasExplorer({
                           <div className="flex flex-wrap items-center gap-2">
                             <a
                               href={`/empresas/${empresa.empresa_id}`}
-                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 bg-ink px-3 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                             >
                               <span>Ficha nacional</span>
                               <ArrowRight className="h-3.5 w-3.5" />
@@ -459,7 +459,7 @@ export function EmpresasExplorer({
                                 href={empresa.sitio_web_oficial}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex shrink-0 items-center gap-1.5 border border-rule bg-stone-bg px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt"
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                               >
                                 <span>Sitio oficial</span>
                                 <ExternalLink className="h-3.5 w-3.5" />

@@ -144,7 +144,7 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
     </nav>
 
     {/* Cabecera corporativa con identidad fiscal (CUIT) y alcance multiprovincial */}
-    <section class="border border-rule bg-stone-surface">
+    <section class="overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)]">
       <div class="h-1 w-full" style={`background-color: ${primaryAccent}`} />
       <div class="p-6 sm:p-8">
         <div class="flex flex-wrap items-start justify-between gap-5">
@@ -216,7 +216,7 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
             {provincias[0] && (
               <a
                 href={`/?provincia=${provincias[0].provincia_id}#mapa`}
-                class="bencho-press inline-flex items-center gap-1.5 bg-ink px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                class="bencho-press inline-flex items-center gap-1.5 rounded-full bg-cobalt px-4 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
               >
                 <span>Ubicar en mapa 3D →</span>
               </a>

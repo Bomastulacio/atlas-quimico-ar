@@ -63,18 +63,18 @@ export function ProcessFlowDiagram({
       <div className="space-y-4">
         {/* Selector de ruta tecnológica (cuando la cadena opera con múltiples rutas en Argentina) */}
         {routes.length > 1 && (
-          <div className="border border-rule bg-stone-surface px-4 py-3">
+          <div className="rounded-2xl border border-rule bg-white px-5 py-4 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[11px] font-medium tracking-[0.06em] text-ink-muted uppercase">
+                <p className="text-[12px] font-medium text-cobalt">
                   Ruta tecnológica ({routes.length} rutas verificadas)
                 </p>
-                <p className="mt-0.5 text-[12px] text-ink-muted">
+                <p className="mt-0.5 text-[13px] text-ink-muted">
                   {proceso.ruta_tecnologica}
                 </p>
               </div>
               {proceso.reaccion_global && (
-                <span className="border border-rule bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-ink tabular-nums">
+                <span className="rounded-lg border border-cobalt/25 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt tabular-nums">
                   {proceso.reaccion_global}
                 </span>
               )}
@@ -94,10 +94,10 @@ export function ProcessFlowDiagram({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleSelectRoute(r.proceso.proceso_id)}
-                    className={`bencho-press cursor-pointer border px-3.5 py-2 text-left transition-colors duration-150 ${
+                    className={`bencho-press cursor-pointer rounded-xl border px-3.5 py-2 text-left transition-colors duration-150 ${
                       isActive
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
+                        ? 'border-cobalt bg-cobalt text-white shadow-xs'
+                        : 'border-rule bg-stone-bg text-ink hover:border-cobalt/60'
                     }`}
                   >
                     <span className="block text-[13px] font-medium leading-snug">
@@ -106,7 +106,7 @@ export function ProcessFlowDiagram({
                     {meta?.ubicacion && (
                       <span
                         className={`mt-0.5 block text-[11px] ${
-                          isActive ? 'text-white/80' : 'text-ink-muted'
+                          isActive ? 'text-white/85' : 'text-ink-muted'
                         }`}
                       >
                         {meta.ubicacion}
@@ -121,13 +121,13 @@ export function ProcessFlowDiagram({
 
         {/* Switch de modo: PFD técnico ISO 10628 (cuando existe) + Vista resumida en bloques (BFD) */}
         {pfd && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border border-rule bg-stone-surface px-4 py-2.5">
-            <div className="inline-flex border border-rule bg-stone-bg p-0.5 text-[13px]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white px-4 py-2.5 shadow-2xs">
+            <div className="inline-flex rounded-full border border-rule bg-stone-subtle p-1 text-[13px]">
               <button
                 type="button"
                 onClick={() => setViewMode('pfd')}
-                className={`bencho-press cursor-pointer px-3 py-1 font-medium ${
-                  viewMode === 'pfd' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                className={`bencho-press cursor-pointer rounded-full px-3.5 py-1 font-medium transition-colors ${
+                  viewMode === 'pfd' ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 PFD de ingeniería (ISO 10628)
@@ -135,8 +135,8 @@ export function ProcessFlowDiagram({
               <button
                 type="button"
                 onClick={() => setViewMode('bfd')}
-                className={`bencho-press cursor-pointer px-3 py-1 font-medium ${
-                  viewMode === 'bfd' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                className={`bencho-press cursor-pointer rounded-full px-3.5 py-1 font-medium transition-colors ${
+                  viewMode === 'bfd' ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 Vista resumida en bloques (BFD)

@@ -5,21 +5,21 @@
   --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
 
-  /* Paleta moderna-clásica: piedra arquitectónica y tinta carbón (sin blanco clínico) */
-  --color-stone-bg: #ecece9;
-  --color-stone-surface: #f7f7f5;
-  --color-stone-subtle: #e2e2dd;
-  --color-sea-basin: #dfe4ea;
-  --color-ink: #111214;
-  --color-ink-muted: #52555e;
-  --color-rule: #d2d4d8;
-  --color-rule-strong: #1c1e22;
+  /* Paleta Pantone Celeste & Blanco Porcelana con tinta azul marino + 2 acentos de ruptura */
+  --color-stone-bg: #eef5fb;
+  --color-stone-surface: #ffffff;
+  --color-stone-subtle: #dfecf7;
+  --color-sea-basin: #d6e7f5;
+  --color-ink: #0c1d33;
+  --color-ink-muted: #48627f;
+  --color-rule: #cbe0f2;
+  --color-rule-strong: #183b61;
 
-  /* Rupturas cromáticas semánticas (solo en territorio activo, cadenas y procesos) */
-  --color-cobalt: #0a42e0;
-  --color-emerald-react: #0b7a53;
-  --color-ochre-metal: #c86a11;
-  --color-signal-red: #d93025;
+  /* Pantone Cerúleo Argentino + rupturas cromáticas Terracota y Jade mineral */
+  --color-cobalt: #0e6ba8;
+  --color-emerald-react: #0d8a6a;
+  --color-ochre-metal: #d95d24;
+  --color-signal-red: #dc3b32;
 
   /* Escala controlada de 3 tamaños de cuerpo */
   --text-heading: 1.5rem;
@@ -116,11 +116,12 @@
   }
 }
 
-/* Integración sobria de React Flow con la paleta piedra arquitectónica y tinta */
+/* Integración estilizada de React Flow con la paleta Pantone Celeste y blanco */
 .atlas-flow .react-flow__controls {
-  box-shadow: none;
+  box-shadow: 0 10px 26px -14px rgba(12, 29, 51, 0.18);
   border: 1px solid var(--color-rule);
-  border-radius: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
   background: var(--color-stone-surface);
 }
 
@@ -132,7 +133,7 @@
 }
 
 .atlas-flow .react-flow__controls-button:hover {
-  background: var(--color-ink);
+  background: var(--color-cobalt);
   color: #ffffff;
 }
 
@@ -142,12 +143,14 @@
 
 .atlas-flow .react-flow__minimap {
   border: 1px solid var(--color-rule);
-  border-radius: 0;
+  border-radius: 0.75rem;
+  overflow: hidden;
   background: var(--color-stone-surface);
 }
 
 .atlas-flow .react-flow__attribution {
-  background: rgba(247, 247, 245, 0.85);
+  background: rgba(255, 255, 255, 0.88);
+  border-radius: 0.375rem;
   font-size: 11px;
   color: var(--color-ink-muted);
 }
@@ -699,24 +702,24 @@
 .scrollbar-none::-webkit-scrollbar {
   display: none;
 }
-/* Fondo arquitectónico sutil con grilla ortogonal + curvas de nivel para el recorrido de cadenas */
+
+/* Fondo arquitectónico celeste sutil con grilla ortogonal y acento cálido para secciones interactivas */
 .atlas-topo-bg {
   background-color: var(--color-stone-bg);
   background-image:
-    radial-gradient(circle at 18% 20%, rgba(10, 66, 224, 0.045), transparent 46%),
-    radial-gradient(circle at 82% 80%, rgba(11, 122, 83, 0.04), transparent 52%),
-    repeating-linear-gradient(
-      to right,
-      rgba(17, 18, 20, 0.032) 0px,
-      rgba(17, 18, 20, 0.032) 1px,
+    radial-gradient(circle at 16% 18%, rgba(14, 107, 168, 0.085), transparent 48%),
+    radial-gradient(circle at 86% 82%, rgba(217, 93, 36, 0.05), transparent 52%),
+    repeating-linear-gradient(to right,
+      rgba(12, 29, 51, 0.032) 0px,
+      rgba(12, 29, 51, 0.032) 1px,
       transparent 1px,
-      transparent 72px
-    ),
-    repeating-linear-gradient(
-      to bottom,
-      rgba(17, 18, 20, 0.025) 0px,
-      rgba(17, 18, 20, 0.025) 1px,
+      transparent 72px),
+    repeating-linear-gradient(to bottom,
+      rgba(12, 29, 51, 0.025) 0px,
+      rgba(12, 29, 51, 0.025) 1px,
       transparent 1px,
-      transparent 72px
-    );
+      transparent 72px);
+}
+.atlas-card-elevated {
+  box-shadow: 0 16px 40px -22px rgba(12, 29, 51, 0.14);
 }

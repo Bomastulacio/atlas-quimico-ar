@@ -3,6 +3,7 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SiteHeader } from '@/components/SiteHeader';
 import { ArgentinaMapExplorer } from '@/components/ArgentinaMapExplorer';
 import { CompaniesCoverageSplit } from '@/components/CompaniesCoverageSplit';
+import { EconomicB2BShowcase } from '@/components/EconomicB2BShowcase';
 import { ProcessDeckPreview } from '@/components/ProcessDeckPreview';
 import { geoPath, geoTransverseMercator } from 'd3-geo';
 import {
@@ -16,7 +17,9 @@ import {
   getGeoManifest,
   getMapaDepartamentosData,
   getMapaProvinciasData,
+  getMercadoSnapshot,
   getProductos,
+  getRedIndustrialHomeData,
   getSearchIndex,
   isExampleDataset,
 } from '@/data';
@@ -36,7 +39,10 @@ const provinciasData = getMapaProvinciasData();
 const departamentosData = getMapaDepartamentosData();
 const searchItems = getSearchIndex();
 const chainSummaries = getChainCardSummaries();
-const empresasConPlantas = getEmpresasConPlantas().filter((e) => e.plantas.length > 0);
+const todasEmpresas = getEmpresasConPlantas();
+const empresasConPlantas = todasEmpresas.filter((e) => e.plantas.length > 0);
+const mercadoSnapshot = getMercadoSnapshot();
+const redIndustrial = getRedIndustrialHomeData();
 const cobertura = getCoberturaDetallada();
 const silhouetteProj = geoTransverseMercator()
   .rotate([64, 0, 0])
@@ -127,7 +133,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       />
     </section>
 
-    {/* Sección interactiva de cadenas (pinned horizontal scroll) y explorador paso a paso */}
+    {/* Sección interactiva estilo Bencho: Image Accordion + Spring Carousel + 3D Card Swap */}
     <section id="procesos" class="mt-24 scroll-mt-24">
       <ProcessDeckPreview
         client:visible={{ rootMargin: '400px' }}
@@ -135,6 +141,16 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
         procesosVerificados={procesosVerificados}
         chainSummaries={chainSummaries}
         esEjemplo={esEjemplo}
+      />
+    </section>
+
+    {/* Pulso económico en vivo, valuación bursátil y cruzamiento Multi-CUIT / Red B2B */}
+    <section id="economia" class="mt-24 scroll-mt-24">
+      <EconomicB2BShowcase
+        client:visible={{ rootMargin: '300px' }}
+        empresas={todasEmpresas}
+        mercadoSnapshot={mercadoSnapshot}
+        redData={redIndustrial}
       />
     </section>
 

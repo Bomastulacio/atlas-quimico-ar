@@ -1014,9 +1014,9 @@ export function ArgentinaMapExplorer({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="border border-rule bg-stone-surface shadow-[0_24px_64px_-28px_rgba(17,18,20,0.28)]">
+      <div className="overflow-hidden rounded-2xl border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
         {/* Cabecera integrada de la hoja del mapa */}
-        <div className="flex flex-col gap-4 border-b border-rule px-5 py-5 sm:px-7">
+        <div className="flex flex-col gap-4 border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
               <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink sm:text-[24px]">
@@ -1033,10 +1033,10 @@ export function ArgentinaMapExplorer({
                 type="button"
                 aria-pressed={showAllDeptos}
                 onClick={() => setShowAllDeptos((prev) => !prev)}
-                className={`inline-flex cursor-pointer items-center gap-1.5 border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                   showAllDeptos
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                    ? 'border-cobalt bg-cobalt text-white shadow-xs'
+                    : 'border-rule bg-stone-bg text-ink hover:border-cobalt/50 hover:text-cobalt'
                 }`}
               >
                 <MapPin className="h-3.5 w-3.5" />
@@ -1046,7 +1046,7 @@ export function ArgentinaMapExplorer({
               <div
                 role="group"
                 aria-label="Perspectiva cartográfica"
-                className="flex border border-rule bg-stone-bg p-0.5 text-[13px]"
+                className="flex overflow-hidden rounded-lg border border-rule bg-stone-bg p-0.5 text-[13px]"
               >
                 <button
                   type="button"
@@ -1055,8 +1055,8 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(true);
                   }}
                   aria-pressed={!is3D}
-                  className={`cursor-pointer px-2.5 py-1 font-medium transition-colors duration-150 ${
-                    !is3D ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                  className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
+                    !is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   2D
@@ -1068,8 +1068,8 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(false);
                   }}
                   aria-pressed={is3D}
-                  className={`inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 font-medium transition-colors duration-150 ${
-                    is3D ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${
+                    is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
                   <Box className="h-3.5 w-3.5" />
@@ -1078,12 +1078,12 @@ export function ArgentinaMapExplorer({
               </div>
 
               {!is3D && (
-                <div className="flex border border-rule bg-stone-surface">
+                <div className="flex overflow-hidden rounded-lg border border-rule bg-stone-surface">
                   <button
                     type="button"
                     onClick={() => handleStepZoom(1.5)}
                     aria-label="Acercar mapa"
-                    className="cursor-pointer border-r border-rule px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-ink hover:text-white"
+                    className="cursor-pointer border-r border-rule px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-cobalt hover:text-white"
                   >
                     <Plus className="h-4 w-4" />
                   </button>
@@ -1091,7 +1091,7 @@ export function ArgentinaMapExplorer({
                     type="button"
                     onClick={() => handleStepZoom(1 / 1.5)}
                     aria-label="Alejar mapa"
-                    className="cursor-pointer border-r border-rule px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-ink hover:text-white"
+                    className="cursor-pointer border-r border-rule px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-cobalt hover:text-white"
                   >
                     <Minus className="h-4 w-4" />
                   </button>
@@ -1100,7 +1100,7 @@ export function ArgentinaMapExplorer({
                     onClick={resetView}
                     aria-label="Restablecer vista del mapa"
                     title="Centrar mapa"
-                    className="cursor-pointer px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-ink hover:text-white"
+                    className="cursor-pointer px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-cobalt hover:text-white"
                   >
                     <RotateCcw className="h-4 w-4" />
                   </button>
@@ -1110,18 +1110,18 @@ export function ArgentinaMapExplorer({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative min-w-0 flex-1 overflow-hidden">
+            <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl border border-rule/80 bg-stone-subtle/80">
               <div
                 role="tablist"
                 aria-label="Filtrar mapa por cadena productiva"
-                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto bg-stone-subtle p-1 pr-8"
+                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto p-1 pr-8"
               >
               <button
                 type="button"
                 role="tab"
                 aria-selected={activeProductId === null}
                 onClick={() => setActiveProductId(null)}
-                className={`relative shrink-0 cursor-pointer px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                   activeProductId === null ? 'text-white' : 'text-ink-muted hover:text-ink'
                 }`}
               >
@@ -1129,7 +1129,7 @@ export function ArgentinaMapExplorer({
                   <motion.span
                     layoutId="map-chain-filter"
                     transition={SPRING_TAB}
-                    className="absolute inset-0 bg-ink"
+                    className="absolute inset-0 rounded-lg bg-cobalt shadow-xs"
                   />
                 )}
                 <span className="relative z-10">Todas las cadenas</span>
@@ -1149,7 +1149,7 @@ export function ArgentinaMapExplorer({
                         curr === prod.producto_id ? null : prod.producto_id
                       )
                     }
-                    className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                    className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                       isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -1158,7 +1158,7 @@ export function ArgentinaMapExplorer({
                         layoutId="map-chain-filter"
                         transition={SPRING_TAB}
                         style={{ backgroundColor: accent }}
-                        className="absolute inset-0"
+                        className="absolute inset-0 rounded-lg shadow-xs"
                       />
                     )}
                     <span className="relative z-10 inline-flex items-center gap-1.5">
@@ -1176,7 +1176,7 @@ export function ArgentinaMapExplorer({
             </div>
 
             <p className="hidden items-center gap-1.5 text-[13px] text-ink-muted xl:flex">
-              <Move className="h-3.5 w-3.5" />
+              <Move className="h-3.5 w-3.5 text-cobalt" />
               <span>1° click provincia (partidos 3D) · 2° click localidad o fábrica</span>
             </p>
           </div>
@@ -1197,7 +1197,7 @@ export function ArgentinaMapExplorer({
             style={is3D ? undefined : { touchAction: view.zoom > 1.05 ? 'none' : 'pan-y' }}
           >
             {/* Breadcrumb cartográfico vivo arriba a la izquierda */}
-            <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-x-2 border border-rule/80 bg-stone-surface/92 px-3 py-1.5 text-[13px] text-ink-muted backdrop-blur-xs">
+            <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-x-2 rounded-lg border border-rule/80 bg-white/92 px-3 py-1.5 text-[13px] text-ink-muted shadow-xs backdrop-blur-xs">
               <span className="font-medium text-ink">
                 {selectedDeptData
                   ? `${selectedDeptData.provincia.nombre} · ${selectedDeptData.departamento.nombre}`

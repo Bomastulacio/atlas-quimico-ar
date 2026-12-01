@@ -629,10 +629,10 @@ export function ProcessAnatomy3DPlayer({
   );
 
   return (
-    <div className="border border-rule bg-stone-surface">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-stone-bg px-4 py-2.5 text-[12px] sm:px-5">
+    <div className="overflow-hidden rounded-2xl border border-rule bg-stone-surface shadow-[0_18px_44px_-24px_rgba(12,29,51,0.16)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-[#F6FAFE] px-4 py-3 text-[12px] sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="bg-ink px-2 py-0.5 font-medium text-white tabular-nums">
+          <span className="rounded-full bg-cobalt px-2.5 py-0.5 font-medium text-white tabular-nums">
             Paso {activePhase.code} / 0{phases.length}
           </span>
           <span className="text-ink-muted">
@@ -648,10 +648,10 @@ export function ProcessAnatomy3DPlayer({
             onClick={() =>
               cameraView === 'focused' ? aimCameraOverview() : aimCameraAtPhase(activePhaseIdx)
             }
-            className={`bencho-press inline-flex cursor-pointer items-center gap-1 border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               cameraView === 'overview'
                 ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-stone-surface text-ink hover:border-ink'
+                : 'border-rule bg-white text-ink hover:border-cobalt'
             }`}
           >
             {cameraView === 'focused' ? (
@@ -671,10 +671,10 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showCallouts}
             onClick={() => setShowCallouts((v) => !v)}
-            className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               showCallouts
-                ? 'border-ink bg-ink text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             Etiquetas ({phaseParts.length})
@@ -684,10 +684,10 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showCasings}
             onClick={() => setShowCasings((v) => !v)}
-            className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               showCasings
-                ? 'border-ink bg-ink text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             Carcasas
@@ -697,10 +697,10 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showFlows}
             onClick={() => setShowFlows((v) => !v)}
-            className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               showFlows
-                ? 'border-ink bg-ink text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             Flujos
@@ -710,7 +710,7 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             onClick={handleDownloadPng}
             title="Guardar captura PNG"
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-surface px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-white px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
           >
             <Camera className="h-3.5 w-3.5" />
             <span>PNG</span>
@@ -721,10 +721,10 @@ export function ProcessAnatomy3DPlayer({
             onClick={handleRecordVideoClip}
             disabled={isRecording}
             title="Grabar video recorrido de las 5 etapas (18 segundos, WebM 60 fps)"
-            className={`bencho-press inline-flex cursor-pointer items-center gap-1 border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               isRecording
                 ? 'border-signal-red bg-signal-red text-white'
-                : 'border-rule bg-stone-surface text-ink hover:border-ink hover:text-cobalt'
+                : 'border-rule bg-white text-ink hover:border-ochre-metal hover:text-ochre-metal'
             }`}
           >
             <Video className="h-3.5 w-3.5" />

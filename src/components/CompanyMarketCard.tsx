@@ -59,10 +59,10 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
 
   return (
     <div
-      className={`mt-5 border p-4 ${
+      className={`mt-5 rounded-xl border p-4 ${
         isGlobalParent
-          ? 'border-dashed border-rule-strong/35 bg-stone-bg'
-          : 'border-cobalt/30 bg-[#F4F6FC]'
+          ? 'border-dashed border-ochre-metal/40 bg-[#FDF7F3]'
+          : 'border-cobalt/35 bg-[#EBF4FC]'
       }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">

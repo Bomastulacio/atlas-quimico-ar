@@ -36,7 +36,7 @@ Este archivo define las reglas operativas obligatorias para cualquier agente o c
 
 ## 4. Convenciones de código, diseño y Git
 
-- **Diseño frontend:** estética de Atlas Cartográfico en piedra clara (`#ECECE9`, `#F7F7F5`, tinta `#111214`), 2 familias tipográficas (`Space Grotesk` + `Inter` con `tabular-nums`), sin ruido decorativo ni rayas largas (`—`) en textos de interfaz.
+- **Diseño frontend:** estética de Atlas Cartográfico en paleta Pantone Celeste y blanco porcelana (`#EEF5FB`, `#FFFFFF`, tinta marino `#0C1D33`, celeste cerúleo `#0E6BA8`) con dos rupturas cromáticas deliberadas (terracota `#D95D24` y jade `#0D8A6A`), 2 familias tipográficas (`Space Grotesk` + `Inter` con `tabular-nums`), sin ruido decorativo ni rayas largas (`—`) en textos de interfaz.
 - **Diagramas y mapa:** React Flow y D3 dirigidos 100% por datos desde `src/data/` (nunca hardcodear nodos, aristas ni cifras en componentes).
 - **Git:** trabajar en ramas por tarea (`feat/`, `fix/`, `data/`, `docs/`, `chore/`), usar Conventional Commits y separar commits de código de commits de datos (declarando URLs y hashes en los commits de datos).
 
