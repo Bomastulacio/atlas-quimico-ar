@@ -41,7 +41,7 @@ export const CompanyLiveMarketWidget = memo(function CompanyLiveMarketWidget({
         <div
           role="tablist"
           aria-label="Seleccionar tipo de cambio de referencia"
-          className="inline-flex bg-stone-subtle p-1 text-[12px]"
+          className="inline-flex rounded-full bg-stone-subtle p-1 text-[12px]"
         >
           {DOLAR_OPTIONS.map((opt) => {
             const isActive = dolarCasa === opt.casa;
@@ -52,8 +52,8 @@ export const CompanyLiveMarketWidget = memo(function CompanyLiveMarketWidget({
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setDolarCasa(opt.casa)}
-                className={`cursor-pointer px-2.5 py-1 font-medium transition-colors duration-150 ${
-                  isActive ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                className={`cursor-pointer rounded-full px-3 py-1 font-medium transition-colors duration-150 ${
+                  isActive ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
                 }`}
               >
                 {opt.label}
@@ -66,7 +66,7 @@ export const CompanyLiveMarketWidget = memo(function CompanyLiveMarketWidget({
           type="button"
           onClick={() => void refreshNow()}
           disabled={isRefreshing}
-          className="bencho-press inline-flex cursor-pointer items-center gap-1.5 border border-rule bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt disabled:opacity-50"
+          className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3 py-1 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
         >
           <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
           <span>Actualizar</span>

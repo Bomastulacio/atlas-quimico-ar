@@ -12,6 +12,7 @@ import type {
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { prefetchProvinceGeo } from '@/lib/useProvinceDeptGeo';
+import { ChainFilterBar } from './ChainFilterBar';
 import { MapProductTotem3D } from './MapProductTotem3D';
 import { ProductIcon } from './ProductIcon';
 import { ProvinceSidePanel } from './ProvinceSidePanel';
@@ -41,13 +42,6 @@ const INSET_H = 206;
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 18;
-
-const SPRING_TAB = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 34,
-  mass: 0.85,
-};
 
 const PIN_OFFSETS: Record<string, [number, number]> = {
   '06': [12, 16],
@@ -1014,18 +1008,24 @@ export function ArgentinaMapExplorer({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="overflow-hidden rounded-2xl border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
+      <div className="rounded-2xl border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
         {/* Cabecera integrada de la hoja del mapa */}
-        <div className="flex flex-col gap-4 border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
+        <div className="flex flex-col gap-4 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink sm:text-[24px]">
-                Mapa productivo
-              </h2>
-              <span className="text-[13px] text-ink-muted tabular-nums">
-                {productos.length} cadenas · 24 jurisdicciones · {departamentosData.length}{' '}
-                departamentos con datos
-              </span>
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink sm:text-[24px]">
+                  Mapa productivo
+                </h2>
+                <span className="text-[13px] text-ink-muted tabular-nums">
+                  {productos.length} cadenas · 24 jurisdicciones · {departamentosData.length}{' '}
+                  departamentos con datos
+                </span>
+              </div>
+              <p className="hidden items-center gap-1.5 text-[12.5px] text-ink-muted sm:flex">
+                <Move className="h-3.5 w-3.5 text-cobalt" />
+                <span>1° click provincia (partidos 3D) · 2° click localidad o fábrica</span>
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
@@ -1109,81 +1109,19 @@ export function ArgentinaMapExplorer({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl border border-rule/80 bg-stone-subtle/80">
-              <div
-                role="tablist"
-                aria-label="Filtrar mapa por cadena productiva"
-                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto p-1 pr-8"
-              >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={activeProductId === null}
-                onClick={() => setActiveProductId(null)}
-                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                  activeProductId === null ? 'text-white' : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                {activeProductId === null && (
-                  <motion.span
-                    layoutId="map-chain-filter"
-                    transition={SPRING_TAB}
-                    className="absolute inset-0 rounded-lg bg-cobalt shadow-xs"
-                  />
-                )}
-                <span className="relative z-10">Todas las cadenas</span>
-              </button>
-
-              {productos.map((prod) => {
-                const isActive = activeProductId === prod.producto_id;
-                const accent = getCategoryAccent(prod.categoria);
-                return (
-                  <button
-                    key={prod.producto_id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() =>
-                      setActiveProductId((curr) =>
-                        curr === prod.producto_id ? null : prod.producto_id
-                      )
-                    }
-                    className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                      isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="map-chain-filter"
-                        transition={SPRING_TAB}
-                        style={{ backgroundColor: accent }}
-                        className="absolute inset-0 rounded-lg shadow-xs"
-                      />
-                    )}
-                    <span className="relative z-10 inline-flex items-center gap-1.5">
-                      <ProductIcon iconId={prod.icono_id} size={14} />
-                      <span>{prod.nombre.split(' ')[0]}</span>
-                    </span>
-                  </button>
-                );
-              })}
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 top-0 w-10 bg-gradient-to-l from-stone-subtle to-transparent"
-              />
-            </div>
-
-            <p className="hidden items-center gap-1.5 text-[13px] text-ink-muted xl:flex">
-              <Move className="h-3.5 w-3.5 text-cobalt" />
-              <span>1° click provincia (partidos 3D) · 2° click localidad o fábrica</span>
-            </p>
+          <div className="flex items-center">
+            <ChainFilterBar
+              productos={productos}
+              selectedProductId={activeProductId}
+              onSelectProduct={setActiveProductId}
+              layoutId="map-chain-filter"
+              ariaLabel="Filtrar mapa por cadena productiva"
+            />
           </div>
         </div>
 
         {/* Espacio principal widescreen: Mapa + Panel lateral */}
-        <div className="grid lg:grid-cols-12 lg:items-stretch">
+        <div className="grid overflow-hidden rounded-b-2xl lg:grid-cols-12 lg:items-stretch">
           <div
             ref={mapViewportRef}
             onPointerDown={is3D ? undefined : handleStagePointerDown}

@@ -59,11 +59,10 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
 
   return (
     <div
-      className={`mt-5 rounded-xl border p-4 ${
-        isGlobalParent
+      className={`mt-5 rounded-xl border p-4 ${isGlobalParent
           ? 'border-dashed border-ochre-metal/40 bg-[#FDF7F3]'
           : 'border-cobalt/35 bg-[#EBF4FC]'
-      }`}
+        }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
         <div className="flex flex-wrap items-baseline gap-2">
@@ -84,9 +83,8 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
 
         {varPct !== null && (
           <span
-            className={`inline-flex items-center gap-1 text-[13px] font-medium tabular-nums ${
-              isPositive ? 'text-emerald-react' : 'text-signal-red'
-            }`}
+            className={`inline-flex items-center gap-1 text-[13px] font-medium tabular-nums ${isPositive ? 'text-emerald-react' : 'text-signal-red'
+              }`}
           >
             {isPositive ? (
               <TrendingUp className="h-3.5 w-3.5" />
@@ -148,9 +146,9 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
             <dd className="mt-0.5 text-[14px] font-normal text-ink">
               {mercado.acciones_circulacion
                 ? `${(mercado.acciones_circulacion / 1_000_000).toLocaleString('es-AR', {
-                    minimumFractionDigits: 1,
-                    maximumFractionDigits: 1,
-                  })} M`
+                  minimumFractionDigits: 1,
+                  maximumFractionDigits: 1,
+                })} M`
                 : 'Sin datos'}
             </dd>
           </div>
@@ -216,11 +214,11 @@ export function StandaloneCompanyMarket({
                 key={casa}
                 type="button"
                 onClick={() => setDolarCasa(casa)}
-                className={`cursor-pointer border px-2 py-0.5 text-[12px] font-medium transition-colors duration-150 tabular-nums ${
+                className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors duration-150 tabular-nums ${
                   active
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-rule bg-stone-bg text-ink hover:border-ink'
-                }`}
+                    ? 'border-cobalt bg-cobalt text-white'
+                    : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
+                  }`}
               >
                 {DOLAR_LABELS[casa]}{' '}
                 {fx

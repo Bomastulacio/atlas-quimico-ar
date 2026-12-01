@@ -18,6 +18,7 @@ import type { Producto } from '@/schemas';
 import type { ChainCardSummary, ProcesoCompleto } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { getCategoryMedia } from '@/lib/categoryMedia';
+import { CATEGORIA_LABEL, CATEGORIA_ORDER, shortChainLabel } from '@/lib/chainLabels';
 import { ProductIcon } from './ProductIcon';
 
 interface ProcessDeckPreviewProps {
@@ -42,80 +43,55 @@ const SPRING_CARD = {
   damping: 30,
 };
 
-const CATEGORIA_ORDER: Producto['categoria'][] = [
-  'metalurgia',
-  'mineria_quimica',
-  'fertilizantes',
-  'agroindustria',
-  'petroquimica',
-  'bioenergia',
-];
-
 const CATEGORIA_META: Record<
   Producto['categoria'],
-  { label: string; pantone: string; subtitle: string }
+  { label: string; subtitle: string }
 > = {
   metalurgia: {
-    label: 'Metalurgia',
-    pantone: 'Pantone 2194 C · Cerúleo',
+    label: CATEGORIA_LABEL.metalurgia,
     subtitle: 'Electrólisis de aluminio, oro-plata doré y galvanizado industrial',
   },
   mineria_quimica: {
-    label: 'Minería química',
-    pantone: 'Pantone 3285 C · Jade',
+    label: CATEGORIA_LABEL.mineria_quimica,
     subtitle: 'Litio en salares, soda Solvay, cal industrial, cemento y sal refinada',
   },
   fertilizantes: {
-    label: 'Fertilizantes',
-    pantone: 'Pantone 285 C · Cobalto',
+    label: CATEGORIA_LABEL.fertilizantes,
     subtitle: 'Síntesis Haber-Bosch de amoníaco y granulación de urea en Bahía Blanca',
   },
   agroindustria: {
-    label: 'Agroindustria',
-    pantone: 'Pantone 1675 C · Terracota',
+    label: CATEGORIA_LABEL.agroindustria,
     subtitle: 'Up-River oleaginoso, celulosa Kraft, algodón, taninos y bioactivos',
   },
   petroquimica: {
-    label: 'Petroquímica',
-    pantone: 'Pantone 1795 C · Carmín',
+    label: CATEGORIA_LABEL.petroquimica,
     subtitle: 'Steam cracking, etileno, polietilenos, PVC, metanol, polipropileno y GLP',
   },
   bioenergia: {
-    label: 'Bioenergía',
-    pantone: 'Pantone 3395 C · Esmeralda',
+    label: CATEGORIA_LABEL.bioenergia,
     subtitle: 'Biodiésel FAME santafesino y bioetanol anhidro de maíz y caña de azúcar',
   },
 };
 
 interface ChainEditorialCardProps {
   item: ChainCardSummary;
-  index: number;
   className?: string;
 }
 
 const ChainEditorialCard = memo(function ChainEditorialCard({
   item,
-  index,
   className = '',
 }: ChainEditorialCardProps) {
   const { producto } = item;
   const accent = getCategoryAccent(producto.categoria);
   const media = getCategoryMedia(producto.categoria);
   const meta = CATEGORIA_META[producto.categoria];
-  const numLabel = String(index + 1).padStart(2, '0');
 
   return (
     <a
       href={`/productos/${producto.producto_id}`}
       className={`bencho-press group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)] ${className}`}
     >
-      {/* Filete cromático superior Pantone */}
-      <span
-        className="absolute inset-x-0 top-0 z-20 h-1"
-        style={{ backgroundColor: accent }}
-        aria-hidden="true"
-      />
-
       {/* Cabecera fotográfica editorial sin personas fundida hacia blanco porcelana */}
       <div>
         <div className="relative h-40 w-full overflow-hidden bg-stone-subtle">
@@ -135,8 +111,8 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/35 to-[#0C1D33]/20"
           />
-          <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-white/80 bg-white/92 px-2.5 py-0.5 text-[11px] font-medium text-ink tabular-nums shadow-2xs backdrop-blur-xs">
-            {numLabel} · {meta.label}
+          <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-white/80 bg-white/92 px-2.5 py-0.5 text-[11px] font-medium text-ink shadow-2xs backdrop-blur-xs">
+            {meta.label}
           </span>
           {producto.formula_quimica && (
             <span
@@ -214,6 +190,7 @@ export function ProcessDeckPreview({
 
   const prefersReduced = useReducedMotion() ?? false;
   const mobileTrackRef = useRef<HTMLDivElement | null>(null);
+  const processDockRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
@@ -228,13 +205,13 @@ export function ProcessDeckPreview({
     return () => window.removeEventListener('resize', updateCardsPerView);
   }, []);
 
-  const categoryCounts = useMemo(() => {
-    const counts = new Map<Producto['categoria'], number>();
+  const chainsByCategory = useMemo(() => {
+    const grouped = new Map<Producto['categoria'], string[]>();
+    for (const cat of CATEGORIA_ORDER) grouped.set(cat, []);
     for (const item of chainSummaries) {
-      const cat = item.producto.categoria;
-      counts.set(cat, (counts.get(cat) ?? 0) + 1);
+      grouped.get(item.producto.categoria)?.push(shortChainLabel(item.producto));
     }
-    return counts;
+    return grouped;
   }, [chainSummaries]);
 
   const filteredChains = useMemo(() => {
@@ -397,7 +374,7 @@ export function ProcessDeckPreview({
           </div>
         </div>
 
-        <AnimatePresence mode="wait">
+        <AnimatePresence mode="wait" initial={false}>
           {activeView === 'cadenas' && (
             <motion.div
               key="cadenas-view"
@@ -433,16 +410,15 @@ export function ProcessDeckPreview({
                   )}
                 </div>
 
-                {/* Desktop Image Accordion (expandible fluido al hover y click) */}
+                {/* Desktop Image Accordion (expandible fluido al hover y click mostrando nombres reales) */}
                 <div
-                  className="hidden h-[230px] gap-2.5 md:flex"
+                  className="hidden h-[240px] gap-2.5 md:flex"
                   onMouseLeave={() => setHoveredCategory(null)}
                 >
                   {CATEGORIA_ORDER.map((cat) => {
                     const meta = CATEGORIA_META[cat];
                     const media = getCategoryMedia(cat);
-                    const accent = getCategoryAccent(cat);
-                    const count = categoryCounts.get(cat) ?? 0;
+                    const chainNames = chainsByCategory.get(cat) ?? [];
                     const isSelected = selectedCategory === cat;
                     const isExpanded = accordionFocusedCategory === cat;
 
@@ -458,7 +434,7 @@ export function ProcessDeckPreview({
                           flexGrow: isExpanded ? 3.2 : 1,
                           flexBasis: 0,
                         }}
-                        className={`group relative flex min-w-[74px] cursor-pointer flex-col justify-end overflow-hidden rounded-xl border text-left transition-[flex-grow,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`group relative flex min-w-[88px] cursor-pointer flex-col justify-end overflow-hidden rounded-xl border text-left transition-[flex-grow,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isSelected
                             ? 'border-cobalt ring-2 ring-cobalt/35 shadow-[0_18px_36px_-16px_rgba(14,107,168,0.45)]'
                             : 'border-rule/70 hover:border-cobalt/50'
@@ -482,71 +458,62 @@ export function ProcessDeckPreview({
                           aria-hidden="true"
                           className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
                             isExpanded
-                              ? 'bg-gradient-to-t from-[#081A2E]/92 via-[#081A2E]/42 to-transparent'
-                              : 'bg-gradient-to-t from-[#081A2E]/90 via-[#081A2E]/55 to-[#081A2E]/25'
+                              ? 'bg-gradient-to-t from-[#081A2E]/94 via-[#081A2E]/50 to-transparent'
+                              : 'bg-gradient-to-t from-[#081A2E]/92 via-[#081A2E]/60 to-[#081A2E]/25'
                           }`}
                         />
 
-                        {/* Etiqueta Pantone superior */}
                         <div className="relative z-10 flex w-full flex-col p-3.5 text-white">
-                          <div className="flex items-center justify-between gap-2">
-                            <span
-                              className="inline-flex items-center gap-1.5 rounded-full bg-white/92 px-2 py-0.5 text-[11px] font-medium text-ink tabular-nums backdrop-blur-xs"
-                            >
-                              <span
-                                className="h-2 w-2 rounded-full"
-                                style={{ backgroundColor: accent }}
-                              />
-                              <span>{count}</span>
+                          {isSelected && (
+                            <span className="mb-2 w-fit rounded-full bg-ochre-metal px-2.5 py-0.5 text-[10.5px] font-medium text-white">
+                              Rubro seleccionado
                             </span>
-                            {isSelected && (
-                              <span className="rounded-full bg-ochre-metal px-2 py-0.5 text-[10.5px] font-medium text-white">
-                                Activo
-                              </span>
-                            )}
-                          </div>
+                          )}
 
-                          <div className="mt-2.5">
-                            <p className="font-display text-[15px] font-medium leading-tight tracking-[-0.015em] text-white">
-                              {meta.label}
+                          <p className="font-display text-[15.5px] font-medium leading-tight tracking-[-0.015em] text-white">
+                            {meta.label}
+                          </p>
+
+                          {isExpanded ? (
+                            <div className="mt-2 flex flex-wrap gap-1.5">
+                              {chainNames.map((name) => (
+                                <span
+                                  key={name}
+                                  className="rounded-md border border-white/25 bg-white/14 px-2 py-0.5 text-[11px] font-medium text-white backdrop-blur-xs"
+                                >
+                                  {name}
+                                </span>
+                              ))}
+                            </div>
+                          ) : (
+                            <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-white/80">
+                              {chainNames.slice(0, 2).join(', ')}
+                              {chainNames.length > 2 ? '…' : ''}
                             </p>
-                            {isExpanded && (
-                              <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-white/82">
-                                {meta.subtitle}
-                              </p>
-                            )}
-                          </div>
+                          )}
                         </div>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Mobile strip con miniaturas */}
+                {/* Mobile strip con nombres reales de rubro */}
                 <div className="atlas-no-scrollbar flex gap-2 overflow-x-auto pb-1 md:hidden">
                   {CATEGORIA_ORDER.map((cat) => {
                     const meta = CATEGORIA_META[cat];
-                    const accent = getCategoryAccent(cat);
-                    const count = categoryCounts.get(cat) ?? 0;
                     const isSelected = selectedCategory === cat;
                     return (
                       <button
                         key={cat}
                         type="button"
                         onClick={() => handleSelectCategory(cat)}
-                        className={`inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                        className={`inline-flex shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
                           isSelected
                             ? 'border-cobalt bg-cobalt text-white'
                             : 'border-rule bg-stone-bg text-ink'
                         }`}
                       >
-                        <span
-                          className="h-2 w-2 rounded-full"
-                          style={{ backgroundColor: isSelected ? '#FFFFFF' : accent }}
-                        />
-                        <span>
-                          {meta.label} ({count})
-                        </span>
+                        {meta.label}
                       </button>
                     );
                   })}
@@ -558,16 +525,7 @@ export function ProcessDeckPreview({
                 <div className="atlas-topo-bg overflow-hidden rounded-2xl border border-rule p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6">
                   {/* Barra superior del carrusel */}
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 text-[13px]">
-                      <span
-                        className="h-2.5 w-2.5 rounded-full"
-                        style={{
-                          backgroundColor:
-                            selectedCategory === 'todas'
-                              ? '#0E6BA8'
-                              : getCategoryAccent(selectedCategory),
-                        }}
-                      />
+                    <div className="flex items-center gap-2 text-[13px]">
                       <span className="font-medium text-ink">
                         {selectedCategory === 'todas'
                           ? 'Todas las cadenas verificadas'
@@ -608,7 +566,7 @@ export function ProcessDeckPreview({
 
                   {/* Desktop/Tablet Spring Carousel paginado + Mobile snap carousel */}
                   <div className="hidden md:block">
-                    <AnimatePresence mode="wait">
+                    <AnimatePresence mode="wait" initial={false}>
                       <motion.div
                         key={`${selectedCategory}-${safePage}-${cardsPerView}`}
                         initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 24 }}
@@ -624,19 +582,13 @@ export function ProcessDeckPreview({
                         }}
                         className="grid gap-5 md:grid-cols-2 xl:grid-cols-3"
                       >
-                        {visibleCarouselSlice.map((item) => {
-                          const globalIdx = chainSummaries.findIndex(
-                            (c) => c.producto.producto_id === item.producto.producto_id
-                          );
-                          return (
-                            <ChainEditorialCard
-                              key={item.producto.producto_id}
-                              item={item}
-                              index={globalIdx >= 0 ? globalIdx : 0}
-                              className="h-full"
-                            />
-                          );
-                        })}
+                        {visibleCarouselSlice.map((item) => (
+                          <ChainEditorialCard
+                            key={item.producto.producto_id}
+                            item={item}
+                            className="h-full"
+                          />
+                        ))}
                       </motion.div>
                     </AnimatePresence>
                   </div>
@@ -645,23 +597,14 @@ export function ProcessDeckPreview({
                     ref={mobileTrackRef}
                     className="atlas-no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:hidden"
                   >
-                    {filteredChains.map((item) => {
-                      const globalIdx = chainSummaries.findIndex(
-                        (c) => c.producto.producto_id === item.producto.producto_id
-                      );
-                      return (
-                        <div
-                          key={item.producto.producto_id}
-                          className="w-[82vw] max-w-[335px] shrink-0 snap-start"
-                        >
-                          <ChainEditorialCard
-                            item={item}
-                            index={globalIdx >= 0 ? globalIdx : 0}
-                            className="h-full"
-                          />
-                        </div>
-                      );
-                    })}
+                    {filteredChains.map((item) => (
+                      <div
+                        key={item.producto.producto_id}
+                        className="w-[82vw] max-w-[335px] shrink-0 snap-start"
+                      >
+                        <ChainEditorialCard item={item} className="h-full" />
+                      </div>
+                    ))}
                   </div>
 
                   {/* Paginador inferior interactivo (desktop) + link a vista grilla */}
@@ -695,19 +638,13 @@ export function ProcessDeckPreview({
                 </div>
               ) : (
                 <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {filteredChains.map((item) => {
-                    const globalIdx = chainSummaries.findIndex(
-                      (c) => c.producto.producto_id === item.producto.producto_id
-                    );
-                    return (
-                      <ChainEditorialCard
-                        key={item.producto.producto_id}
-                        item={item}
-                        index={globalIdx >= 0 ? globalIdx : 0}
-                        className="h-full"
-                      />
-                    );
-                  })}
+                  {filteredChains.map((item) => (
+                    <ChainEditorialCard
+                      key={item.producto.producto_id}
+                      item={item}
+                      className="h-full"
+                    />
+                  ))}
                 </div>
               )}
             </motion.div>
@@ -723,12 +660,21 @@ export function ProcessDeckPreview({
               transition={{ duration: 0.2, ease: EASE }}
               className="space-y-4"
             >
-              {/* Dock táctil horizontal de procesos verificados */}
-              <div className="relative overflow-hidden rounded-xl border border-rule bg-white shadow-2xs">
+              {/* Dock táctil horizontal de procesos verificados con flechas navegables */}
+              <div className="relative flex items-center gap-1 rounded-xl border border-rule bg-white p-1.5 shadow-2xs">
+                <button
+                  type="button"
+                  onClick={() => processDockRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
+                  aria-label="Desplazar procesos a la izquierda"
+                  className="bencho-press hidden h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt hover:text-cobalt sm:inline-flex"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
                 <div
+                  ref={processDockRef}
                   role="tablist"
                   aria-label="Seleccionar proceso químico verificado"
-                  className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto p-1.5 pr-10 text-[13px]"
+                  className="atlas-no-scrollbar flex max-w-full flex-1 items-center gap-0.5 overflow-x-auto text-[13px]"
                 >
                   {procesosVerificados.map((bundle) => {
                     const prod = productos.find(
@@ -743,7 +689,7 @@ export function ProcessDeckPreview({
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => setSelectedProcesoId(bundle.proceso.proceso_id)}
-                        className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 font-medium transition-colors duration-150 ${
+                        className={`relative inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-lg px-3.5 py-1.5 font-medium whitespace-nowrap transition-colors duration-150 ${
                           isSelected ? 'text-white' : 'text-ink-muted hover:text-ink'
                         }`}
                       >
@@ -757,16 +703,20 @@ export function ProcessDeckPreview({
                         )}
                         <span className="relative z-10 inline-flex items-center gap-1.5">
                           {prod && <ProductIcon iconId={prod.icono_id} size={14} />}
-                          <span>{prod?.nombre.split(' ')[0] ?? bundle.proceso.producto_id}</span>
+                          <span>{prod ? shortChainLabel(prod) : bundle.proceso.producto_id}</span>
                         </span>
                       </button>
                     );
                   })}
                 </div>
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute bottom-0 right-0 top-0 w-10 bg-gradient-to-l from-white to-transparent"
-                />
+                <button
+                  type="button"
+                  onClick={() => processDockRef.current?.scrollBy({ left: 240, behavior: 'smooth' })}
+                  aria-label="Desplazar procesos a la derecha"
+                  className="bencho-press hidden h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt hover:text-cobalt sm:inline-flex"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
               </div>
 
               <div className="grid overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_18px_42px_-24px_rgba(12,29,51,0.16)] lg:grid-cols-12">

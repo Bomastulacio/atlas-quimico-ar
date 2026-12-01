@@ -114,13 +114,6 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
       href={`/empresas/${entry.empresa.empresa_id}`}
       className="bencho-press group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)]"
     >
-      <span
-        aria-hidden="true"
-        className={`absolute inset-x-0 top-0 h-1 ${
-          isGlobal ? 'bg-ochre-metal' : 'bg-cobalt'
-        }`}
-      />
-
       <div>
         <div className="flex items-start justify-between gap-2.5">
           <div className="flex min-w-0 items-center gap-3">
@@ -199,7 +192,14 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
 
       <div className="mt-4 flex items-center justify-between gap-2 border-t border-rule/75 pt-3 text-[12px] text-ink-muted tabular-nums">
         <span className="truncate">
-          {entry.empresa.cuit ? `CUIT ${entry.empresa.cuit}` : 'Operación nacional'}
+          {mercado.moneda_origen && mercado.ultimo_precio
+            ? `${mercado.moneda_origen} ${mercado.ultimo_precio.toLocaleString('es-AR', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2,
+              })} / acción`
+            : entry.empresa.cuit
+              ? `CUIT ${entry.empresa.cuit}`
+              : 'Operación nacional'}
         </span>
         <span className="inline-flex shrink-0 items-center gap-1 font-medium text-cobalt group-hover:text-ochre-metal">
           <span>Ficha</span>
@@ -458,15 +458,12 @@ export function EconomicB2BShowcase({
             </div>
 
             <div className="flex items-center gap-2.5 text-[12px] text-ink-muted">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E7F6F1] px-2.5 py-1 font-medium text-emerald-react">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-react" />
-                <span>
-                  {mode === 'live_edge'
-                    ? 'Edge + Bolsa en vivo'
-                    : mode === 'live_dolarapi'
-                      ? 'DolarApi en vivo'
-                      : 'Snapshot verificado'}
-                </span>
+              <span className="inline-flex items-center rounded-full bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react">
+                {mode === 'live_edge'
+                  ? 'Edge + Bolsa en vivo'
+                  : mode === 'live_dolarapi'
+                    ? 'DolarApi en vivo'
+                    : 'Snapshot verificado'}
               </span>
               <button
                 type="button"
@@ -491,7 +488,7 @@ export function EconomicB2BShowcase({
             <div className="rounded-2xl border border-rule bg-white px-4 py-3 shadow-2xs tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Cotizantes</dt>
               <dd className="mt-0.5 font-display text-[20px] font-medium text-cobalt">
-                {redData.resumen.cotizantesCount} tickers
+                {redData.resumen.cotizantesCount} empresas
               </dd>
             </div>
             <div className="rounded-2xl border border-rule bg-white px-4 py-3 shadow-2xs tabular-nums">
@@ -522,7 +519,7 @@ export function EconomicB2BShowcase({
               </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="hidden items-center gap-2 md:flex">
               <span className="mr-1 text-[12.5px] font-medium text-ink-muted tabular-nums">
                 {safeMarketPage + 1} / {totalMarketPages}
               </span>
@@ -545,31 +542,59 @@ export function EconomicB2BShowcase({
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
+            <span className="text-[12px] font-medium text-ink-muted md:hidden">
+              Deslizá horizontalmente →
+            </span>
           </div>
 
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={`${safeMarketPage}-${cardsPerView}`}
-              initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20 }}
-              transition={SPRING_CARD}
-              className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
-            >
-              {visibleListedSlice.map(({ entry, mercado }) => (
+          <div className="hidden md:block">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={`${safeMarketPage}-${cardsPerView}`}
+                initial={prefersReduced ? { opacity: 1 } : { opacity: 0, x: 20 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={prefersReduced ? { opacity: 0 } : { opacity: 0, x: -20 }}
+                transition={SPRING_CARD}
+                drag={!prefersReduced && totalMarketPages > 1 ? 'x' : false}
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.14}
+                onDragEnd={(_, info) => {
+                  if (info.offset.x < -55) handleStepMarketPage(1);
+                  else if (info.offset.x > 55) handleStepMarketPage(-1);
+                }}
+                className="grid gap-4 md:grid-cols-2 xl:grid-cols-3"
+              >
+                {visibleListedSlice.map(({ entry, mercado }) => (
+                  <ListedCompanyCard
+                    key={entry.empresa.empresa_id}
+                    entry={entry}
+                    mercado={mercado}
+                    tiposCambio={tiposCambio}
+                    dolarCasa={dolarCasa}
+                  />
+                ))}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          <div className="atlas-no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 md:hidden">
+            {listedEntries.map(({ entry, mercado }) => (
+              <div
+                key={entry.empresa.empresa_id}
+                className="w-[82vw] max-w-[335px] shrink-0 snap-start"
+              >
                 <ListedCompanyCard
-                  key={entry.empresa.empresa_id}
                   entry={entry}
                   mercado={mercado}
                   tiposCambio={tiposCambio}
                   dolarCasa={dolarCasa}
                 />
-              ))}
-            </motion.div>
-          </AnimatePresence>
+              </div>
+            ))}
+          </div>
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-1">
-            <div className="flex items-center gap-1.5">
+            <div className="hidden items-center gap-1.5 md:flex">
               {Array.from({ length: totalMarketPages }).map((_, idx) => (
                 <button
                   key={idx}

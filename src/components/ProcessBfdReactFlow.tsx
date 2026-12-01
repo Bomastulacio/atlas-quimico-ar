@@ -136,9 +136,6 @@ const ProcessStepNode = memo(function ProcessStepNode({ data }: NodeProps<StepFl
         className="!h-2 !w-2 !rounded-none !border !border-emerald-react !bg-stone-surface"
       />
 
-      {/* Filete superior de ruptura semántica por tipo de operación */}
-      <div className="h-1 w-full" style={{ backgroundColor: meta.accent }} />
-
       <div className="p-3.5">
         <div className="flex items-baseline justify-between gap-2 text-[12px] text-ink-muted tabular-nums">
           <span className="font-medium text-ink">Paso {paso.orden}</span>
@@ -150,7 +147,7 @@ const ProcessStepNode = memo(function ProcessStepNode({ data }: NodeProps<StepFl
         </h3>
 
         {paso.reaccion_balanceada && (
-          <p className="mt-2 border-l-2 border-cobalt bg-stone-bg px-2 py-1 text-[12px] font-medium text-ink tabular-nums">
+          <p className="mt-2 rounded-lg border border-cobalt/20 bg-[#F2F8FD] px-2.5 py-1.5 text-[12px] font-medium text-ink tabular-nums">
             {paso.reaccion_balanceada}
           </p>
         )}
@@ -485,11 +482,6 @@ export default function ProcessBfdReactFlow({
                 className="flex h-full flex-col justify-between"
               >
                 <div>
-                  <div
-                    className="h-1 w-full"
-                    style={{ backgroundColor: TIPO_PASO_META[selectedStep.tipo_paso].accent }}
-                  />
-
                   <div className="border-b border-rule px-5 py-4">
                     <p className="text-[13px] font-medium text-ink-muted tabular-nums">
                       Paso {selectedStep.orden} de {pasos.length} ·{' '}
@@ -503,7 +495,7 @@ export default function ProcessBfdReactFlow({
 
                   <div className="space-y-5 px-5 py-5">
                     {selectedStep.reaccion_balanceada && (
-                      <div className="border-l-2 border-cobalt bg-stone-bg px-3.5 py-2.5">
+                      <div className="rounded-xl border border-cobalt/20 bg-[#F2F8FD] px-3.5 py-2.5">
                         <p className="text-[12px] font-medium text-ink-muted">
                           Reacción química balanceada
                         </p>

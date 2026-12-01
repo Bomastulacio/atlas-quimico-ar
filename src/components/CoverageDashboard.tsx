@@ -103,10 +103,10 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                     setSelectedRegion((curr) => (curr === reg.region ? 'todas' : reg.region))
                   }
                   aria-pressed={isSelected}
-                  className={`flex cursor-pointer flex-col justify-between border p-5 text-left transition-colors duration-150 ${
+                  className={`flex cursor-pointer flex-col justify-between rounded-2xl border p-5 text-left transition-colors duration-150 ${
                     isSelected
-                      ? 'border-ink bg-ink text-white'
-                      : 'border-rule bg-stone-surface text-ink hover:border-ink'
+                      ? 'border-cobalt bg-cobalt text-white shadow-sm'
+                      : 'border-rule bg-white text-ink hover:border-cobalt/60'
                   }`}
                 >
                   <div>
@@ -177,7 +177,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             <div
               role="tablist"
               aria-label="Filtrar jurisdicciones por nivel de cobertura"
-              className="inline-flex flex-wrap bg-stone-subtle p-1 text-[13px]"
+              className="inline-flex flex-wrap rounded-full bg-stone-subtle p-1 text-[13px]"
             >
               {(
                 [
@@ -196,7 +196,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => setSelectedNivel(tab.id)}
-                    className={`relative cursor-pointer px-3 py-1.5 font-medium transition-colors duration-150 ${
+                    className={`relative cursor-pointer rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
                       isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
@@ -204,7 +204,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                       <motion.span
                         layoutId="cov-level-tab"
                         transition={SPRING_TAB}
-                        className="absolute inset-0 bg-ink"
+                        className="absolute inset-0 rounded-full bg-cobalt"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -214,7 +214,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             </div>
           </div>
 
-          <div className="mt-5 overflow-x-auto border border-rule bg-stone-surface">
+          <div className="mt-5 overflow-x-auto rounded-2xl border border-rule bg-white">
             <table className="w-full border-collapse text-left text-[14px]">
               <thead>
                 <tr className="border-b border-rule bg-stone-subtle text-[13px] text-ink-muted">
@@ -379,7 +379,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-rule pt-4 text-[13px]">
               <a
                 href="/empresas"
-                className="inline-flex items-center gap-2 bg-ink px-4 py-2 font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-4 py-2 font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
               >
                 <span>Ver directorio de empresas</span>
                 <ArrowRight className="h-3.5 w-3.5" />

@@ -36,13 +36,6 @@ const CompanyHighlightCard = memo(function CompanyHighlightCard({
       onBlur={() => onHoverRegions([])}
       className="bencho-press group relative flex h-full flex-col justify-between overflow-hidden rounded-xl border border-rule/90 bg-[#F6FAFE] p-4 transition-colors duration-150 hover:border-cobalt/65 hover:bg-white hover:shadow-[0_12px_26px_-16px_rgba(14,107,168,0.28)]"
     >
-      {/* Filete cromático discreto en borde izquierdo */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-y-0 left-0 w-[3px] opacity-80 transition-opacity duration-150 group-hover:opacity-100"
-        style={{ backgroundColor: accent }}
-      />
-
       {/* Franja fotográfica industrial sutilmente fundida sobre el borde derecho */}
       <div
         aria-hidden="true"
@@ -261,11 +254,6 @@ export function CompaniesCoverageSplit({
                       }`}
                     >
                       <span className="inline-flex items-center gap-2 font-medium">
-                        <span
-                          className={`h-2 w-2 rounded-full transition-colors duration-150 ${
-                            isHighlighted ? 'bg-ochre-metal' : 'bg-[#7CC4FA]'
-                          }`}
-                        />
                         <span>{reg.region}</span>
                       </span>
                       <div className="flex items-center gap-3">

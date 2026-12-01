@@ -300,12 +300,12 @@ export function ValueChainComparator({
           </div>
 
           {/* Selector de modo: Productos vs Provincias */}
-          <div className="inline-flex border border-rule bg-stone-surface p-1 text-[13px]">
+          <div className="inline-flex rounded-full border border-rule bg-white p-1 text-[13px]">
             <button
               type="button"
               onClick={() => setMode('productos')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 font-medium transition-colors duration-150 ${
-                mode === 'productos' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
+                mode === 'productos' ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
               }`}
             >
               <Scale className="h-3.5 w-3.5" />
@@ -314,8 +314,8 @@ export function ValueChainComparator({
             <button
               type="button"
               onClick={() => setMode('provincias')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 font-medium transition-colors duration-150 ${
-                mode === 'provincias' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
+                mode === 'provincias' ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
               }`}
             >
               <MapPin className="h-3.5 w-3.5" />
@@ -325,10 +325,10 @@ export function ValueChainComparator({
         </div>
 
         {/* Barra compacta de selector de dólar para la fila de valuación bursátil */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border border-rule bg-stone-surface px-4 py-3 text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white px-4 py-3 text-[12px]">
           <div className="flex flex-wrap items-center gap-3 tabular-nums">
             <span className="font-medium text-ink">Conversión bursátil ARS / USD:</span>
-            <div className="inline-flex border border-rule bg-stone-bg">
+            <div className="inline-flex overflow-hidden rounded-full border border-rule bg-stone-bg p-0.5">
               {(['contadoconliqui', 'bolsa', 'oficial'] as DolarSelector[]).map((casa) => {
                 const tc = tiposCambio.find((item) => item.casa === casa);
                 const active = dolarCasa === casa;
@@ -337,8 +337,8 @@ export function ValueChainComparator({
                     key={casa}
                     type="button"
                     onClick={() => setDolarCasa(casa)}
-                    className={`cursor-pointer px-2.5 py-1 font-medium transition-colors duration-150 ${
-                      active ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+                    className={`cursor-pointer rounded-full px-2.5 py-1 font-medium transition-colors duration-150 ${
+                      active ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     {DOLAR_LABELS[casa]}
@@ -361,7 +361,7 @@ export function ValueChainComparator({
               type="button"
               onClick={() => void refreshNow()}
               disabled={isRefreshing}
-              className="inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-ink disabled:opacity-50"
+              className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt disabled:opacity-50"
             >
               <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>{isRefreshing ? 'Actualizando' : 'Actualizar'}</span>
@@ -371,7 +371,7 @@ export function ValueChainComparator({
 
         {/* Controles de selección según modo */}
         {mode === 'productos' ? (
-          <div className="space-y-3 border border-rule bg-stone-surface p-4">
+          <div className="space-y-3 rounded-2xl border border-rule bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <span className="font-medium text-ink">
                 Cadenas seleccionadas ({selectedProductIds.length} de 3 máx., mínimo 2)
@@ -382,7 +382,7 @@ export function ValueChainComparator({
                     key={preset.label}
                     type="button"
                     onClick={() => setSelectedProductIds(preset.ids)}
-                    className="cursor-pointer border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-ink hover:text-ink"
+                    className="cursor-pointer rounded-full border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
                   >
                     {preset.label}
                   </button>
@@ -399,10 +399,10 @@ export function ValueChainComparator({
                     type="button"
                     onClick={() => toggleProduct(item.producto.producto_id)}
                     aria-pressed={active}
-                    className={`inline-flex cursor-pointer items-center gap-2 border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                    className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                       active
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                        ? 'border-cobalt bg-cobalt text-white'
+                        : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                     }`}
                   >
                     <ProductIcon iconId={item.producto.icono_id} size={15} />
@@ -413,7 +413,7 @@ export function ValueChainComparator({
             </div>
           </div>
         ) : (
-          <div className="space-y-3 border border-rule bg-stone-surface p-4">
+          <div className="space-y-3 rounded-2xl border border-rule bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <span className="font-medium text-ink">
                 Provincias seleccionadas ({selectedProvinceIds.length} de 3 máx., mínimo 2)
@@ -424,7 +424,7 @@ export function ValueChainComparator({
                     key={preset.label}
                     type="button"
                     onClick={() => setSelectedProvinceIds(preset.ids)}
-                    className="cursor-pointer border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-ink hover:text-ink"
+                    className="cursor-pointer rounded-full border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
                   >
                     {preset.label}
                   </button>
@@ -448,10 +448,10 @@ export function ValueChainComparator({
                           type="button"
                           onClick={() => toggleProvince(item.provincia.provincia_id)}
                           aria-pressed={active}
-                          className={`cursor-pointer border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                          className={`cursor-pointer rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                             active
-                              ? 'border-ink bg-ink text-white'
-                              : 'border-rule bg-stone-bg text-ink hover:border-ink'
+                              ? 'border-cobalt bg-cobalt text-white'
+                              : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                           }`}
                         >
                           {item.provincia.nombre}
@@ -476,10 +476,10 @@ export function ValueChainComparator({
                           type="button"
                           onClick={() => toggleProvince(item.provincia.provincia_id)}
                           aria-pressed={active}
-                          className={`cursor-pointer border px-2.5 py-1 text-[12px] transition-colors duration-150 ${
+                          className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[12px] transition-colors duration-150 ${
                             active
-                              ? 'border-ink bg-ink font-medium text-white'
-                              : 'border-rule bg-stone-bg text-ink-muted hover:border-ink hover:text-ink'
+                              ? 'border-cobalt bg-cobalt font-medium text-white'
+                              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
                           }`}
                         >
                           {item.provincia.nombre}

@@ -822,15 +822,15 @@ export function ProcessAnatomy3DPlayer({
                     type="button"
                     onClick={() => setSelectedPartNum(item.n)}
                     style={{ opacity: 0 }}
-                    className={`absolute inline-flex cursor-pointer items-start gap-1.5 border px-2 py-1.5 text-left text-[11px] leading-snug shadow-2xs transition-colors duration-150 sm:text-[12px] ${
+                    className={`absolute inline-flex cursor-pointer items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[11px] leading-snug shadow-2xs transition-colors duration-150 sm:text-[12px] ${
                       isSelected
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-rule-strong/35 bg-stone-surface/95 text-ink hover:border-ink'
+                        ? 'border-cobalt bg-cobalt text-white'
+                        : 'border-rule-strong/35 bg-white/95 text-ink hover:border-cobalt'
                     }`}
                   >
                     <span
-                      className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center text-[10px] font-medium tabular-nums sm:text-[11px] ${
-                        isSelected ? 'bg-white text-ink' : 'bg-stone-subtle text-ink'
+                      className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[10px] font-medium tabular-nums sm:text-[11px] ${
+                        isSelected ? 'bg-white text-cobalt' : 'bg-stone-subtle text-ink'
                       }`}
                     >
                       {item.n}
@@ -858,13 +858,13 @@ export function ProcessAnatomy3DPlayer({
             </div>
           </div>
 
-          <div className="border-t border-rule bg-stone-bg px-4 py-3.5">
+          <div className="border-t border-rule bg-[#F6FAFE] px-4 py-3.5">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
-                  className="bencho-press inline-flex cursor-pointer items-center gap-1.5 bg-ink px-3 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                  className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                 >
                   {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
                   <span>{playing ? 'Pausar' : 'Reproducir'}</span>
@@ -873,10 +873,10 @@ export function ProcessAnatomy3DPlayer({
                 <button
                   type="button"
                   onClick={handleToggleFullTour}
-                  className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                  className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                     playbackMode === 'full_tour'
-                      ? 'border-cobalt bg-cobalt text-white'
-                      : 'border-rule bg-stone-surface text-ink hover:border-ink'
+                      ? 'border-ochre-metal bg-ochre-metal text-white'
+                      : 'border-rule bg-white text-ink hover:border-cobalt'
                   }`}
                 >
                   <Play className="h-3.5 w-3.5" />
@@ -886,15 +886,15 @@ export function ProcessAnatomy3DPlayer({
 
               <div className="flex items-center gap-2 text-[12px]">
                 <span className="text-ink-muted">Velocidad:</span>
-                <div className="flex border border-rule bg-stone-surface p-0.5">
+                <div className="flex overflow-hidden rounded-lg border border-rule bg-white p-0.5">
                   {SPEED_OPTIONS.map((sp) => (
                     <button
                       key={sp.mult}
                       type="button"
                       onClick={() => setSpeedMult(sp.mult)}
-                      className={`cursor-pointer px-2 py-0.5 font-medium tabular-nums transition-colors duration-150 ${
+                      className={`cursor-pointer rounded-md px-2 py-0.5 font-medium tabular-nums transition-colors duration-150 ${
                         speedMult === sp.mult
-                          ? 'bg-ink text-white'
+                          ? 'bg-cobalt text-white'
                           : 'text-ink-muted hover:text-ink'
                       }`}
                     >
@@ -913,19 +913,15 @@ export function ProcessAnatomy3DPlayer({
                     key={ph.code}
                     type="button"
                     onClick={() => goToPhase(ph.index, 'step_loop')}
-                    className={`bencho-press relative cursor-pointer overflow-hidden border px-2.5 py-2 text-left transition-colors duration-150 ${
+                    className={`bencho-press relative cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${
                       isCurrent
-                        ? 'border-ink bg-ink text-white'
-                        : 'border-rule bg-stone-surface text-ink hover:border-ink'
+                        ? 'border-cobalt bg-cobalt text-white shadow-xs'
+                        : 'border-rule bg-white text-ink hover:border-cobalt/50'
                     }`}
                   >
                     <span
-                      className="absolute inset-x-0 top-0 h-[3px]"
-                      style={{ backgroundColor: ph.color }}
-                    />
-                    <span
                       className={`block text-[11px] tabular-nums ${
-                        isCurrent ? 'text-white/75' : 'text-ink-muted'
+                        isCurrent ? 'text-white/80' : 'text-ink-muted'
                       }`}
                     >
                       Paso {ph.code}
@@ -938,11 +934,11 @@ export function ProcessAnatomy3DPlayer({
               })}
             </div>
 
-            <div className="mt-2.5 h-1 w-full bg-stone-subtle">
+            <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-stone-subtle">
               <div
                 ref={progressBarRef}
                 style={{ width: '10%', backgroundColor: activePhase.color }}
-                className="h-full"
+                className="h-full rounded-full"
               />
             </div>
           </div>
@@ -954,7 +950,7 @@ export function ProcessAnatomy3DPlayer({
               <button
                 type="button"
                 onClick={() => goToPhase((activePhaseIdx - 1 + phases.length) % phases.length)}
-                className="bencho-press inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-bg px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-ink"
+                className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-full border border-rule bg-stone-bg px-3.5 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-cobalt"
               >
                 <ChevronLeft className="h-4 w-4" />
                 <span>Anterior</span>
@@ -967,7 +963,7 @@ export function ProcessAnatomy3DPlayer({
               <button
                 type="button"
                 onClick={() => goToPhase((activePhaseIdx + 1) % phases.length)}
-                className="bencho-press inline-flex cursor-pointer items-center gap-1 bg-ink px-3 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-full bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
               >
                 <span>Siguiente</span>
                 <ChevronRight className="h-4 w-4" />
@@ -1027,16 +1023,16 @@ export function ProcessAnatomy3DPlayer({
                         key={part.n}
                         type="button"
                         onClick={() => setSelectedPartNum(part.n)}
-                        className={`w-full cursor-pointer border px-3 py-2 text-left transition-colors duration-150 ${
+                        className={`w-full cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${
                           isSel
-                            ? 'border-ink bg-stone-bg text-ink'
-                            : 'border-rule bg-stone-surface text-ink-muted hover:border-rule-strong/50 hover:text-ink'
+                            ? 'border-cobalt bg-[#EBF4FC] text-ink'
+                            : 'border-rule bg-white text-ink-muted hover:border-cobalt/50 hover:text-ink'
                         }`}
                       >
                         <div className="flex items-start gap-2">
                           <span
-                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center text-[11px] font-medium tabular-nums ${
-                              isSel ? 'bg-ink text-white' : 'bg-stone-subtle text-ink'
+                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[11px] font-medium tabular-nums ${
+                              isSel ? 'bg-cobalt text-white' : 'bg-stone-subtle text-ink'
                             }`}
                           >
                             {part.n}

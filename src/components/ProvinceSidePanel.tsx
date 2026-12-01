@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, Search, X } from 'lucide-react';
 import type { CoberturaDatos, Departamento, Producto } from '@/schemas';
 import type { GeoManifest, MapaDepartamentoResumen, MapaProvinciaResumen } from '@/data';
+import { shortChainLabel } from '@/lib/chainLabels';
 import { CompanyLogo } from './CompanyLogo';
 import { ProductIcon } from './ProductIcon';
 
@@ -81,61 +82,6 @@ function shortProvinceDisplayName(nombre: string, provinciaId: string): string {
   if (provinciaId === '94') return 'Tierra del Fuego';
   if (provinciaId === '02') return 'CABA';
   return nombre;
-}
-
-function shortChainLabel(prod: Producto): string {
-  switch (prod.producto_id) {
-    case 'petroquimica':
-      return 'Petroquímica';
-    case 'glp-gas-natural':
-      return 'GLP y Gas';
-    case 'galvanizado-caliente':
-      return 'Galvanizado';
-    case 'farmoquimica-ifa':
-      return 'Farma (IFA)';
-    case 'bioetanol-maiz':
-      return 'Bioetanol maíz';
-    case 'bioetanol-cana':
-      return 'Bioetanol caña';
-    case 'citricos-limoneno':
-      return 'Limoneno';
-    case 'resina-colofonia':
-      return 'Colofonia';
-    case 'tanino-quebracho':
-      return 'Tanino';
-    case 'aceite-oliva':
-      return 'Oliva V.E.';
-    case 'celulosa-kraft':
-      return 'Celulosa Kraft';
-    case 'soda-solvay':
-      return 'Soda Solvay';
-    case 'cal-industrial':
-      return 'Cal industrial';
-    case 'sal-industrial':
-      return 'Sal industrial';
-    case 'cemento-clinker':
-      return 'Cemento / Clinker';
-    case 'oro-plata':
-      return 'Oro y plata';
-    case 'urea':
-      return 'Urea';
-    case 'litio':
-      return 'Litio';
-    case 'aluminio':
-      return 'Aluminio';
-    case 'algodon':
-      return 'Algodón';
-    case 'soja':
-      return 'Soja';
-    case 'biodiesel':
-      return 'Biodiésel';
-    case 'polipropileno':
-      return 'Polipropileno';
-    case 'metanol':
-      return 'Metanol';
-    default:
-      return prod.nombre.split('(')[0]!.trim();
-  }
 }
 
 export const ProvinceSidePanel = memo(function ProvinceSidePanel({
@@ -223,15 +169,6 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             className="flex h-full min-h-0 flex-col max-h-[620px] lg:max-h-none"
           >
             <div className="shrink-0">
-              {/* Filete superior según tipo de zona productiva */}
-              <div
-                className="h-1 w-full transition-colors duration-200"
-                style={{
-                  backgroundColor:
-                    TIPO_ZONA_META[selectedDepartamento.departamento.tipo_zona]?.color ?? '#111214',
-                }}
-              />
-
               {/* Breadcrumb de retorno a la provincia padre */}
               <div className="flex items-center justify-between gap-2 border-b border-rule bg-stone-bg px-6 py-2.5 text-[13px]">
                 <button
@@ -364,7 +301,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   <div className="mt-3 flex flex-wrap gap-2">
                                     <a
                                       href={targetHref}
-                                      className="bencho-press inline-flex items-center gap-2 bg-ink px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                                      className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                                     >
                                       <span>
                                         {rutas.length > 1
@@ -456,7 +393,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                     : 'Sin datos públicos'}
                                 </span>
                                 <a
-                                  href={`/productos/${pl.producto_id}`}
+                                  href={`/productos/${pl.producto_id}?empresa=${pl.empresa_id}`}
                                   onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
                                 >
@@ -493,16 +430,6 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             className="flex h-full min-h-0 flex-col max-h-[620px] lg:max-h-none"
           >
             <div className="shrink-0">
-              {/* Filete superior de ruptura cromática según cadena dominante */}
-              <div
-                className="h-1 w-full transition-colors duration-200"
-                style={{
-                  backgroundColor: selected.dominante
-                    ? categoryAccent(selected.dominante.categoria)
-                    : '#111214',
-                }}
-              />
-
               {/* Cabecera limpia sin chips decorativos */}
               <div className="flex items-start justify-between gap-4 border-b border-rule px-6 py-5">
                 <div>
@@ -681,7 +608,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                     <div className="mt-3 flex flex-wrap gap-2">
                                       <a
                                         href={targetHref}
-                                        className="bencho-press inline-flex items-center gap-2 bg-ink px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                                        className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                                       >
                                         <span>
                                           {rutas.length > 1
@@ -771,7 +698,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                     : 'Sin datos públicos'}
                                 </span>
                                 <a
-                                  href={`/productos/${pl.producto_id}`}
+                                  href={`/productos/${pl.producto_id}?empresa=${pl.empresa_id}`}
                                   onClick={(e) => e.stopPropagation()}
                                   className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
                                 >

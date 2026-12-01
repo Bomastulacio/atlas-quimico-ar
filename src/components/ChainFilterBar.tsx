@@ -1,0 +1,307 @@
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { motion } from 'motion/react';
+import { ChevronDown, ChevronLeft, ChevronRight, Grid2X2, X } from 'lucide-react';
+import type { Producto } from '@/schemas';
+import { getCategoryAccent } from '@/lib/categoryAccent';
+import { CATEGORIA_LABEL, CATEGORIA_ORDER, shortChainLabel } from '@/lib/chainLabels';
+import { ProductIcon } from './ProductIcon';
+
+interface ChainFilterBarProps {
+  productos: Producto[];
+  selectedProductId: string | null;
+  onSelectProduct: (productoId: string | null) => void;
+  layoutId: string;
+  ariaLabel: string;
+}
+
+const SPRING_TAB = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 34,
+  mass: 0.85,
+};
+
+export const ChainFilterBar = memo(function ChainFilterBar({
+  productos,
+  selectedProductId,
+  onSelectProduct,
+  layoutId,
+  ariaLabel,
+}: ChainFilterBarProps) {
+  const railRef = useRef<HTMLDivElement | null>(null);
+  const popoverRef = useRef<HTMLDivElement | null>(null);
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(false);
+  const [catalogOpen, setCatalogOpen] = useState(false);
+
+  const selectedProduct = useMemo(
+    () => productos.find((p) => p.producto_id === selectedProductId) ?? null,
+    [productos, selectedProductId]
+  );
+
+  const groupedByCat = useMemo(() => {
+    const map = new Map<Producto['categoria'], Producto[]>();
+    for (const cat of CATEGORIA_ORDER) map.set(cat, []);
+    for (const p of productos) {
+      map.get(p.categoria)?.push(p);
+    }
+    return CATEGORIA_ORDER.map((cat) => ({
+      categoria: cat,
+      label: CATEGORIA_LABEL[cat],
+      accent: getCategoryAccent(cat),
+      items: map.get(cat) ?? [],
+    })).filter((g) => g.items.length > 0);
+  }, [productos]);
+
+  const updateScrollEdges = useCallback(() => {
+    const el = railRef.current;
+    if (!el) return;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    setCanScrollLeft(el.scrollLeft > 4);
+    setCanScrollRight(maxScroll - el.scrollLeft > 4);
+  }, []);
+
+  useEffect(() => {
+    updateScrollEdges();
+    const el = railRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(updateScrollEdges);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [updateScrollEdges, productos.length]);
+
+  useEffect(() => {
+    if (!catalogOpen) return;
+    const onPointerDown = (e: MouseEvent) => {
+      if (popoverRef.current && !popoverRef.current.contains(e.target as Node)) {
+        setCatalogOpen(false);
+      }
+    };
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setCatalogOpen(false);
+    };
+    window.addEventListener('mousedown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('mousedown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [catalogOpen]);
+
+  const scrollRailBy = useCallback((delta: number) => {
+    railRef.current?.scrollBy({ left: delta, behavior: 'smooth' });
+  }, []);
+
+  const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
+    const el = railRef.current;
+    if (!el || el.scrollWidth <= el.clientWidth) return;
+    if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
+    const atLeft = el.scrollLeft <= 1 && e.deltaY < 0;
+    const atRight = el.scrollLeft >= el.scrollWidth - el.clientWidth - 1 && e.deltaY > 0;
+    if (atLeft || atRight) return;
+    e.preventDefault();
+    el.scrollLeft += e.deltaY;
+  }, []);
+
+  const handlePickFromCatalog = useCallback(
+    (id: string | null) => {
+      onSelectProduct(id);
+      setCatalogOpen(false);
+      if (id && railRef.current) {
+        const target = railRef.current.querySelector<HTMLElement>(`[data-chain-id="${id}"]`);
+        target?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      }
+    },
+    [onSelectProduct]
+  );
+
+  return (
+    <div ref={popoverRef} className="relative flex min-w-0 flex-1 items-center gap-2">
+      {/* Selector rápido desplegable con las 24 cadenas por rubro */}
+      <div className="relative shrink-0">
+        <button
+          type="button"
+          onClick={() => setCatalogOpen((prev) => !prev)}
+          aria-expanded={catalogOpen}
+          className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
+            catalogOpen || selectedProduct
+              ? 'border-cobalt/50 bg-[#EBF4FC] text-cobalt'
+              : 'border-rule bg-white text-ink hover:border-cobalt/50 hover:text-cobalt'
+          }`}
+        >
+          <Grid2X2 className="h-3.5 w-3.5 shrink-0" />
+          <span>{selectedProduct ? shortChainLabel(selectedProduct) : `Las ${productos.length} cadenas`}</span>
+          <ChevronDown
+            className={`h-3.5 w-3.5 transition-transform duration-150 ${
+              catalogOpen ? 'rotate-180' : ''
+            }`}
+          />
+        </button>
+
+        {catalogOpen && (
+          <div className="absolute left-0 top-full z-40 mt-2 w-[min(92vw,680px)] rounded-2xl border border-rule bg-white p-4 shadow-[0_28px_64px_-20px_rgba(12,29,51,0.34)]">
+            <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
+              <div className="flex items-center gap-2">
+                <span className="text-[13.5px] font-medium text-ink">
+                  Elegí una cadena por rubro ({productos.length})
+                </span>
+                {selectedProductId && (
+                  <button
+                    type="button"
+                    onClick={() => handlePickFromCatalog(null)}
+                    className="cursor-pointer rounded-full border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[11.5px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
+                  >
+                    Ver todas
+                  </button>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => setCatalogOpen(false)}
+                aria-label="Cerrar selector de cadenas"
+                className="cursor-pointer rounded-lg p-1 text-ink-muted hover:bg-stone-bg hover:text-ink"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="grid max-h-[55vh] gap-4 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+              {groupedByCat.map((grp) => (
+                <div key={grp.categoria} className="space-y-1.5">
+                  <p className="text-[12px] font-medium text-ink-muted">{grp.label}</p>
+                  <div className="flex flex-col gap-1">
+                    {grp.items.map((prod) => {
+                      const active = selectedProductId === prod.producto_id;
+                      return (
+                        <button
+                          key={prod.producto_id}
+                          type="button"
+                          onClick={() =>
+                            handlePickFromCatalog(active ? null : prod.producto_id)
+                          }
+                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[12.5px] transition-colors ${
+                            active
+                              ? 'border-cobalt bg-cobalt font-medium text-white'
+                              : 'border-rule/75 bg-[#F8FBFE] text-ink hover:border-cobalt/50 hover:bg-white'
+                          }`}
+                        >
+                          <span className="inline-flex min-w-0 items-center gap-1.5">
+                            <ProductIcon iconId={prod.icono_id} size={13} />
+                            <span className="truncate">{shortChainLabel(prod)}</span>
+                          </span>
+                          {prod.formula_quimica && (
+                            <span
+                              className={`shrink-0 text-[11px] tabular-nums ${
+                                active ? 'text-white/80' : 'text-ink-muted'
+                              }`}
+                            >
+                              {prod.formula_quimica}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Rail horizontal navegable con flechas y rueda sin bloqueo */}
+      <div className="relative flex min-w-0 flex-1 items-center rounded-xl border border-rule/80 bg-stone-subtle/80 p-1">
+        {canScrollLeft && (
+          <button
+            type="button"
+            onClick={() => scrollRailBy(-260)}
+            aria-label="Desplazar cadenas hacia la izquierda"
+            className="bencho-press z-20 mr-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white text-ink shadow-2xs hover:border-cobalt hover:text-cobalt"
+          >
+            <ChevronLeft className="h-3.5 w-3.5" />
+          </button>
+        )}
+
+        <div className="relative min-w-0 flex-1 overflow-hidden">
+          <div
+            ref={railRef}
+            onScroll={updateScrollEdges}
+            onWheel={handleWheel}
+            role="tablist"
+            aria-label={ariaLabel}
+            className="atlas-no-scrollbar flex max-w-full items-center gap-0.5 overflow-x-auto"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={selectedProductId === null}
+              onClick={() => onSelectProduct(null)}
+              className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                selectedProductId === null ? 'text-white' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              {selectedProductId === null && (
+                <motion.span
+                  layoutId={layoutId}
+                  transition={SPRING_TAB}
+                  className="absolute inset-0 rounded-lg bg-cobalt shadow-xs"
+                />
+              )}
+              <span className="relative z-10">Todas las cadenas</span>
+            </button>
+
+            {productos.map((prod) => {
+              const isActive = selectedProductId === prod.producto_id;
+              const accent = getCategoryAccent(prod.categoria);
+              return (
+                <button
+                  key={prod.producto_id}
+                  data-chain-id={prod.producto_id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() =>
+                    onSelectProduct(isActive ? null : prod.producto_id)
+                  }
+                  className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium whitespace-nowrap transition-colors duration-150 ${
+                    isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId={layoutId}
+                      transition={SPRING_TAB}
+                      style={{ backgroundColor: accent }}
+                      className="absolute inset-0 rounded-lg shadow-xs"
+                    />
+                  )}
+                  <span className="relative z-10 inline-flex items-center gap-1.5">
+                    <ProductIcon iconId={prod.icono_id} size={14} />
+                    <span>{shortChainLabel(prod)}</span>
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          {canScrollRight && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 right-0 top-0 w-8 bg-gradient-to-l from-[#DFECF7] to-transparent"
+            />
+          )}
+        </div>
+
+        {canScrollRight && (
+          <button
+            type="button"
+            onClick={() => scrollRailBy(260)}
+            aria-label="Desplazar cadenas hacia la derecha"
+            className="bencho-press z-20 ml-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white text-ink shadow-2xs hover:border-cobalt hover:text-cobalt"
+          >
+            <ChevronRight className="h-3.5 w-3.5" />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+});

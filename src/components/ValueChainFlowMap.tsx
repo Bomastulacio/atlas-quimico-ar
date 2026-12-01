@@ -10,13 +10,6 @@ interface ValueChainFlowMapProps {
   onToggleProductInComparator: (productoId: string) => void;
 }
 
-const ACCENT_BAR: Record<TroncoCadenaValor['acento'], string> = {
-  cobalt: 'bg-cobalt',
-  emerald: 'bg-emerald-react',
-  ochre: 'bg-ochre',
-  red: 'bg-signal-red',
-};
-
 const ACCENT_TEXT: Record<TroncoCadenaValor['acento'], string> = {
   cobalt: 'text-cobalt',
   emerald: 'text-emerald-react',
@@ -103,10 +96,10 @@ export function ValueChainFlowMap({
           <button
             type="button"
             onClick={() => setActiveTroncoId('todos')}
-            className={`cursor-pointer border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+            className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
               activeTroncoId === 'todos'
-                ? 'border-ink bg-ink text-white'
-                : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
             }`}
           >
             Todos los troncos ({data.troncos.length})
@@ -118,10 +111,10 @@ export function ValueChainFlowMap({
                 key={tronco.troncoId}
                 type="button"
                 onClick={() => setActiveTroncoId(tronco.troncoId)}
-                className={`cursor-pointer border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                className={`cursor-pointer rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                   active
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                    ? 'border-cobalt bg-cobalt text-white'
+                    : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
                 }`}
               >
                 {tronco.titulo.replace('Tronco ', '')}
@@ -146,13 +139,12 @@ export function ValueChainFlowMap({
           return (
             <article
               key={tronco.troncoId}
-              className="border border-rule bg-stone-surface"
+              className="overflow-hidden rounded-2xl border border-rule bg-white shadow-2xs"
             >
               {/* Encabezado del tronco */}
-              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule bg-stone-bg px-5 py-4">
+              <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule bg-[#F6FAFE] px-5 py-4">
                 <div className="max-w-3xl">
                   <div className="flex items-center gap-2.5">
-                    <span className={`h-2.5 w-2.5 shrink-0 ${ACCENT_BAR[tronco.acento]}`} />
                     <h3 className="font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink">
                       {tronco.titulo}
                     </h3>
@@ -167,7 +159,7 @@ export function ValueChainFlowMap({
                     <button
                       type="button"
                       onClick={() => onCompareProducts(tronco.productoIds)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 bg-ink px-3 py-1.5 text-[12px] font-medium text-white transition-colors duration-150 hover:bg-cobalt"
+                      className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       <span>Comparar este tronco ({tronco.productoIds.length})</span>
@@ -231,8 +223,8 @@ export function ValueChainFlowMap({
                           <p className="mt-1 text-[13px] font-medium text-ink">
                             {link.desdeEtiqueta}
                           </p>
-                          <div className="mt-2 flex items-start gap-2 border-l-2 border-rule-strong/30 pl-3 text-[12px] leading-snug text-ink-muted">
-                            <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-ink" />
+                          <div className="mt-2 flex items-start gap-2 rounded-lg border border-rule bg-[#F6FAFE] px-3 py-2 text-[12px] leading-snug text-ink-muted">
+                            <ArrowRight className="mt-0.5 h-3.5 w-3.5 shrink-0 text-cobalt" />
                             <span>{link.flujoQuimico}</span>
                           </div>
                           <p className="mt-1.5 text-[12px] text-ink-muted">

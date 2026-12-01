@@ -1122,7 +1122,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
               </div>
 
               {selectedEquipo.reaccion && (
-                <div className="border-l-2 border-cobalt bg-stone-bg px-3 py-2 text-[12px]">
+                <div className="rounded-xl border border-cobalt/20 bg-[#F2F8FD] px-3 py-2 text-[12px]">
                   <p className="text-ink-muted">Reacción principal</p>
                   <p className="mt-0.5 font-medium text-ink tabular-nums">
                     {selectedEquipo.reaccion}

@@ -136,7 +136,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     {/* Sección interactiva estilo Bencho: Image Accordion + Spring Carousel + 3D Card Swap */}
     <section id="procesos" class="mt-24 scroll-mt-24">
       <ProcessDeckPreview
-        client:visible={{ rootMargin: '400px' }}
+        client:idle
         productos={productos}
         procesosVerificados={procesosVerificados}
         chainSummaries={chainSummaries}
@@ -147,7 +147,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     {/* Pulso económico en vivo, valuación bursátil y cruzamiento Multi-CUIT / Red B2B */}
     <section id="economia" class="mt-24 scroll-mt-24">
       <EconomicB2BShowcase
-        client:visible={{ rootMargin: '300px' }}
+        client:idle
         empresas={todasEmpresas}
         mercadoSnapshot={mercadoSnapshot}
         redData={redIndustrial}
@@ -157,7 +157,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     {/* Split sticky: tarjetas de empresas a la izquierda e indicador de cobertura fijo a la derecha */}
     <section id="empresas-cobertura" class="mt-24 scroll-mt-24">
       <CompaniesCoverageSplit
-        client:visible={{ rootMargin: '250px' }}
+        client:idle
         empresas={empresasConPlantas}
         cobertura={cobertura}
         argentinaSilhouettePath={argentinaSilhouettePath}

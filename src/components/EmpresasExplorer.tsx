@@ -14,6 +14,7 @@ import type { DolarSelector, Empresa, MercadoSnapshot, Planta, Producto } from '
 import type { EmpresaConPlantas } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { ChainFilterBar } from './ChainFilterBar';
 import { CompanyLogo } from './CompanyLogo';
 import { CompanyMarketCard } from './CompanyMarketCard';
 import { ProductIcon } from './ProductIcon';
@@ -237,70 +238,13 @@ export function EmpresasExplorer({
         {/* Barra editorial de filtros por cadena, capital y búsqueda */}
         <div className="space-y-4 rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
           <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="relative min-w-0 flex-1 overflow-hidden rounded-xl border border-rule/80 bg-stone-subtle/80">
-              <div
-                role="tablist"
-                aria-label="Filtrar empresas por cadena productiva"
-                className="atlas-no-scrollbar flex max-w-full items-center overflow-x-auto p-1 pr-8"
-              >
-              <button
-                type="button"
-                role="tab"
-                aria-selected={selectedProductId === null}
-                onClick={() => setSelectedProductId(null)}
-                className={`relative shrink-0 cursor-pointer rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                  selectedProductId === null ? 'text-white' : 'text-ink-muted hover:text-ink'
-                }`}
-              >
-                {selectedProductId === null && (
-                  <motion.span
-                    layoutId="emp-chain-filter"
-                    transition={SPRING_TAB}
-                    className="absolute inset-0 rounded-lg bg-cobalt shadow-xs"
-                  />
-                )}
-                <span className="relative z-10">Todas las cadenas</span>
-              </button>
-
-              {productos.map((prod) => {
-                const isActive = selectedProductId === prod.producto_id;
-                const accent = getCategoryAccent(prod.categoria);
-                return (
-                  <button
-                    key={prod.producto_id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() =>
-                      setSelectedProductId((curr) =>
-                        curr === prod.producto_id ? null : prod.producto_id
-                      )
-                    }
-                    className={`relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                      isActive ? 'text-white' : 'text-ink-muted hover:text-ink'
-                    }`}
-                  >
-                    {isActive && (
-                      <motion.span
-                        layoutId="emp-chain-filter"
-                        transition={SPRING_TAB}
-                        style={{ backgroundColor: accent }}
-                        className="absolute inset-0 rounded-lg shadow-xs"
-                      />
-                    )}
-                    <span className="relative z-10 inline-flex items-center gap-1.5">
-                      <ProductIcon iconId={prod.icono_id} size={14} />
-                      <span>{prod.nombre.split(' ')[0]}</span>
-                    </span>
-                  </button>
-                );
-              })}
-              </div>
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute bottom-0 right-0 top-0 w-10 bg-gradient-to-l from-stone-subtle to-transparent"
-              />
-            </div>
+            <ChainFilterBar
+              productos={productos}
+              selectedProductId={selectedProductId}
+              onSelectProduct={setSelectedProductId}
+              layoutId="emp-chain-filter"
+              ariaLabel="Filtrar empresas por cadena productiva"
+            />
 
             <div className="relative w-full sm:w-72">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-cobalt/75" />
@@ -413,7 +357,6 @@ export function EmpresasExplorer({
                   id={empresa.empresa_id}
                   className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)]"
                 >
-                  <div className="h-1 w-full" style={{ backgroundColor: primaryAccent }} />
 
                   <div className="grid lg:grid-cols-12">
                     {/* Columna izquierda: identidad, hechos verificables y procedencia */}
@@ -501,8 +444,8 @@ export function EmpresasExplorer({
                             return (
                               <a
                                 key={prod.producto_id}
-                                href={`/productos/${prod.producto_id}`}
-                                className="inline-flex items-center gap-2 border border-rule bg-stone-bg px-2.5 py-1 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt"
+                                href={`/productos/${prod.producto_id}?empresa=${empresa.empresa_id}`}
+                                className="inline-flex items-center gap-2 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                               >
                                 <span
                                   className="flex h-5 w-5 items-center justify-center text-white"

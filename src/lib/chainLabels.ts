@@ -1,0 +1,74 @@
+import type { Producto } from '@/schemas';
+
+export const CATEGORIA_ORDER: Producto['categoria'][] = [
+  'metalurgia',
+  'mineria_quimica',
+  'fertilizantes',
+  'agroindustria',
+  'petroquimica',
+  'bioenergia',
+];
+
+export const CATEGORIA_LABEL: Record<Producto['categoria'], string> = {
+  metalurgia: 'Metalurgia',
+  mineria_quimica: 'Minería química',
+  fertilizantes: 'Fertilizantes',
+  agroindustria: 'Agroindustria',
+  petroquimica: 'Petroquímica',
+  bioenergia: 'Bioenergía',
+};
+
+export function shortChainLabel(prod: Producto): string {
+  switch (prod.producto_id) {
+    case 'aluminio':
+      return 'Aluminio';
+    case 'litio':
+      return 'Litio';
+    case 'urea':
+      return 'Urea';
+    case 'soja':
+      return 'Soja';
+    case 'petroquimica':
+      return 'Petroquímica';
+    case 'biodiesel':
+      return 'Biodiésel';
+    case 'metanol':
+      return 'Metanol';
+    case 'polipropileno':
+      return 'Polipropileno';
+    case 'bioetanol-maiz':
+      return 'Bioetanol maíz';
+    case 'bioetanol-cana':
+      return 'Bioetanol caña';
+    case 'soda-solvay':
+      return 'Soda Solvay';
+    case 'cal-industrial':
+      return 'Cal industrial';
+    case 'oro-plata':
+      return 'Oro y plata';
+    case 'celulosa-kraft':
+      return 'Celulosa Kraft';
+    case 'glp-gas-natural':
+      return 'GLP y Gas';
+    case 'sal-industrial':
+      return 'Sal industrial';
+    case 'cemento-clinker':
+      return 'Cemento / Clinker';
+    case 'citricos-limoneno':
+      return 'Limoneno';
+    case 'algodon':
+      return 'Algodón';
+    case 'resina-colofonia':
+      return 'Colofonia';
+    case 'tanino-quebracho':
+      return 'Tanino';
+    case 'aceite-oliva':
+      return 'Oliva V.E.';
+    case 'farmoquimica-ifa':
+      return 'Farma (IFA)';
+    case 'galvanizado-caliente':
+      return 'Galvanizado';
+    default:
+      return prod.nombre.split(' ')[0] ?? prod.producto_id;
+  }
+}

@@ -260,14 +260,8 @@ export function SiteHeader({
           {/* Identidad tipográfica sobria */}
           <a
             href="/"
-            className="flex min-w-0 shrink-0 items-center gap-2.5 font-display text-[16px] font-medium tracking-[-0.022em] sm:text-[18px]"
+            className="flex min-w-0 shrink-0 items-center font-display text-[16px] font-medium tracking-[-0.022em] sm:text-[18px]"
           >
-            <span
-              className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors duration-200 ${
-                isHeroTop ? 'bg-[#6EC1F5]' : 'bg-cobalt'
-              }`}
-              aria-hidden="true"
-            />
             <span className="truncate">Atlas Químico Argentino</span>
           </a>
 
