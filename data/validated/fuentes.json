@@ -1527,5 +1527,115 @@
     "hash": "sha256:2059da04511236381598964112dbd4846dcab34735f2f7a178c04307a9b8ccc7",
     "archivo_raw": null,
     "notas": "Participación accionaria 58% Unipar Indupa / 42% Albanesi S.A., 120 MW instalados (2×60 MW) y suministro dedicado a planta de Unipar Indupa en Bahía Blanca."
+  },
+  {
+    "fuente_id": "vista-sec-20f-2025",
+    "nombre": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "U.S. SEC EDGAR / Vista Energy",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+    "archivo_raw": null,
+    "notas": "Form 20-F FY2025 de Vista Energy: 115,5 Mboe/d producción, 588,1 MMboe reservas P1, 111 kbbl/d Oldelval (incl. 49 kbbl/d Duplicar), 50 kbbl/d VMOS, 33 kbbl/d OTASA y 104.299.703 acciones Serie A."
+  },
+  {
+    "fuente_id": "vmos-web-2026",
+    "nombre": "Portal oficial de VMOS S.A. (Proyecto Vaca Muerta Oil Sur)",
+    "organismo": "VMOS S.A.",
+    "tipo": "empresa",
+    "url": "https://vmos.ar/",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:e1f36ef80cc2724598cd6ab05069fb3a7dc82a5d0bd373f2fabb1ce813c40f37",
+    "archivo_raw": null,
+    "notas": "Especificaciones oficiales de transporte VMOS (fases hasta 550.000 bbl/d y diseño máximo)."
+  },
+  {
+    "fuente_id": "tecpetrol-web-2026",
+    "nombre": "Portal institucional de Tecpetrol S.A.",
+    "organismo": "Tecpetrol S.A. (Grupo Techint)",
+    "tipo": "empresa",
+    "url": "https://www.tecpetrol.com/es/",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:f7f1b0907961c5aed2f53009fb39f6f4f05c0f80f50577b730e3d10b7245f1f1",
+    "archivo_raw": null,
+    "notas": "Presencia operativa en Vaca Muerta (200.000 boe/d y 18% del gas argentino)."
+  },
+  {
+    "fuente_id": "bcra-cuit-vmos-sa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-71871335-4)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30718713354",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:73af08c011f18eeb594a36ae2b35c587bfe4bb4e9d9802d2f7af6fe1bf886174",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social VMOS S. A. en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-vista-energy-ar",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 33-51595089-9)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/33515950899",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:427260269bc91c0598600eafa146088ba2be6e2ad99b971c2891057646985dcc",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social VISTA ENERGY ARGENTINA S. A. U. en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-tecpetrol-sa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-59266547-2)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30592665472",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:b7adeb04eefcbf9e383959489091341a8d5f206049b04d773b10a9394b4421e2",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social TECPETROL S A en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-pae-sl-suc-arg",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-69554247-6)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30695542476",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:cbad60754a694b28071dad2242afa9070aacfc41f726095028e0a85be7ca7191",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social PAN AMERICAN ENERGY, S.L., SUCURSAL ARGENTINA en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-pan-american-sur-sa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-69728196-3)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30697281963",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:9b860c6f64e0947f9fde3298c81d44c62f6c87fc987ed4edd0957ceabc890a63",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social PAN AMERICAN SUR SOCIEDAD ANONIMA en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-pluspetrol-sa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-67822401-0)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30678224010",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:8b76effabf59b30690e75d5c18c9c2f24ee40054cf235ab9d65ef800c2edd72c",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social PLUSPETROL SA en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-otasa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-65839870-5)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30658398705",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:b407edf3ce22abd5d4697a417d1fab2747e40b83bd7fb8ff0e8205a16333ead1",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social OLEODUCTO TRASANDINO ARGENTINA S A en padrón BCRA."
   }
 ]

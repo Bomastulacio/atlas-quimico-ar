@@ -1,29 +1,29 @@
 {
   "version_esquema": "1.0.0",
-  "generado_en": "2026-12-02T04:56:36.665Z",
+  "generado_en": "2026-12-02T14:05:04.085Z",
   "origen": "supabase",
   "es_ejemplo": false,
   "nota": "Dataset oficial sincronizado íntegramente desde Supabase.",
   "tablas": {
     "fuentes": {
-      "registros": 139,
-      "hash": "sha256:a970872fcdb1606d8d53afbf6662eae0e7aa506ab1655552e9f96e49d1b02a0d"
+      "registros": 149,
+      "hash": "sha256:6f5d9763f5d84af8c50854353566f30671919ab7deed9ae9fc094a28e98f022e"
     },
     "provincias": {
       "registros": 24,
       "hash": "sha256:26f75fb6ce3021dfe9bc468189002c8d86cb4783df2e6685e030552050c52fef"
     },
     "departamentos": {
-      "registros": 42,
-      "hash": "sha256:a77b0d34a6bfc8021ccef492791cd42c494a6731e352e119335674dbebbb3cf3"
+      "registros": 43,
+      "hash": "sha256:22b5de30d97f7e34a921f0e942df1dd74caf52bc5d03747b0c86ac431f882012"
     },
     "productos": {
       "registros": 24,
       "hash": "sha256:ae2d1120d53fd1f983a6456571857748aea3582441e0c5088f44a36692e45654"
     },
     "productos_zonas": {
-      "registros": 42,
-      "hash": "sha256:0791651253c1fd20f3da1747d0b009892ea52c2f1f96558860be66ae157ece9e"
+      "registros": 43,
+      "hash": "sha256:c87257d0477277b1a52160c6a694d8b7ce7220b522b4363c02c0f26c82c9d3fd"
     },
     "procesos": {
       "registros": 27,
@@ -38,20 +38,20 @@
       "hash": "sha256:b0edea84b1c150f71c428304338e22ef3d6b730c054891090aa9d1f13939e98a"
     },
     "empresas": {
-      "registros": 46,
-      "hash": "sha256:a533c3816ed37636ecb52c9ee79eca808d1715c870c111f72c65cbd7b0fe722f"
+      "registros": 52,
+      "hash": "sha256:bd2028c8216feec22730d353db192722440da00706a92bc7976c7373fbd0b764"
     },
     "plantas": {
-      "registros": 46,
-      "hash": "sha256:224fe942e196b9d57295ac68b05b088f2e56579b528e8ba6d0b05a447f27e046"
+      "registros": 48,
+      "hash": "sha256:ddd1ed75b88cfe20fd6194f7b9eea9c2bccec8e6c91e9a4af1b69805e54cfded"
     },
     "unidades_planta": {
       "registros": 56,
       "hash": "sha256:ba8308816617ce71bdbdb3941406dbc79587c65c0617b73280ca8ec56c12219f"
     },
     "vinculos_b2b": {
-      "registros": 16,
-      "hash": "sha256:8d46a044deab6b821f8613705f9658c927e47d6135891940452821959ccfdf2f"
+      "registros": 30,
+      "hash": "sha256:8edd69359064e0d9a958e1542acbf54ffbe2854d624b095f5832421030d0fc1b"
     },
     "produccion": {
       "registros": 59,

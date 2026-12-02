@@ -964,5 +964,131 @@
       "cita_ubicacion": "Ficha oficial Central Solalban en albanesi.com.ar (58% Unipar Indupa S.A., 42% Albanesi S.A., 120 MW, línea dedicada al proceso de Unipar Indupa) + padrón BCRA CUIT 30-71050505-1",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "vmos-sa",
+    "razon_social": "VMOS S.A. (Vaca Muerta Oil Sur · VPU RIGI)",
+    "cuit": "30-71871335-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "vpu_rigi",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://vmos.ar/",
+    "hechos_verificables": "Vehículo de Proyecto Único (VPU) adherido al RIGI mediante Resolución MECON 302/2025 para construir y operar el oleoducto exportador de 437 km entre Allen y la terminal portuaria de Punta Colorada (Río Negro), con capacidad base de 550.000 bbl/día ampliable a 700.000 bbl/día. Integrado por YPF (24,49%), Vista Energy Argentina, Pampa Energía (10,2%), Pan American Sur, Pluspetrol, Chevron, Shell Argentina, Tecpetrol y Gas y Petróleo del Neuquén.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (24,49% en VMOS S.A., 437 km Allen–Punta Colorada, 700 kbbl/d máx., 490 kbbl/d comprometidos, Res. 302/2025 RIGI) + Vista Energy Form 20-F FY2025 + BCRA CUIT 30-71871335-4",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "vista-energy-ar",
+    "razon_social": "Vista Energy Argentina S.A.U.",
+    "cuit": "33-51595089-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://vistaenergy.com/",
+    "hechos_verificables": "Principal operadora independiente de shale oil en Vaca Muerta (controlada por Vista Energy, S.A.B. de C.V., NYSE: VIST / BMV: VISTA). Registró una producción promedio de 115.500 boe/día en 2025 (588,1 MMboe de reservas P1, 89% petróleo) en Bajada del Palo Oeste/Este, La Amarga Chica (50%), Aguada Federal y Águila Mora. Posee 111.000 bbl/día de capacidad contratada en Oldelval (49.000 bbl/día en Duplicar), 33.000 bbl/día en VMON/OTASA hacia Chile y 50.000 bbl/día firmes como accionista de VMOS S.A.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 (115,5 Mboe/d producción, 588,1 MMboe reservas, 111 kbbl/d Oldelval, 50 kbbl/d VMOS, 33 kbbl/d VMON/OTASA, 104.299.703 acciones Serie A) + BCRA CUIT 33-51595089-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "tecpetrol-sa",
+    "razon_social": "Tecpetrol S.A.",
+    "cuit": "30-59266547-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.tecpetrol.com/",
+    "hechos_verificables": "Brazo energético del Grupo Techint en Argentina, operador del yacimiento no convencional Fortín de Piedra en Vaca Muerta (aporta ~18% de la producción de gas natural del país y supera los 200.000 boe/día consolidados). Incorporada en junio de 2025 como accionista Clase A de VMOS S.A. y cliente principal de servicios midstream de TGS en Neuquén (ARS 31.734,0 millones facturados en 2025).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (Tecpetrol ARS 31.734.016 mil en 2025) + Pampa Energía Form 20-F FY2025 (incorporación Clase A en VMOS en jun. 2025) + tecpetrol.com + BCRA CUIT 30-59266547-2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "pan-american-energy",
+    "razon_social": "Pan American Energy, S.L. (Sucursal Argentina)",
+    "cuit": "30-69554247-6",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://www.pan-energy.com/",
+    "hechos_verificables": "Productora privada integrada de petróleo y gas natural en Argentina con operaciones no convencionales en Vaca Muerta y participación fundadora en VMOS S.A. (mediante su sociedad vinculada Pan American Sur S.A., CUIT 30-69728196-3).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 (socios fundadores de VMOS S.A. incluyendo Pan American Sur S.A.) + padrón BCRA CUIT 30-69554247-6 y 30-69728196-3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "pluspetrol-sa",
+    "razon_social": "Pluspetrol S.A.",
+    "cuit": "30-67822401-0",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.pluspetrol.net/",
+    "hechos_verificables": "Operadora hidrocarburífera independiente de origen argentino con activos clave de petróleo y gas en la Cuenca Neuquina (incluyendo La Calera). Accionista participante de VMOS S.A. y segundo mayor cliente midstream de TGS en Vaca Muerta durante 2025 (ARS 58.626,6 millones facturados).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (Pluspetrol ARS 58.626.600 mil en 2025) + Vista Energy Form 20-F FY2025 (accionista VMOS) + BCRA CUIT 30-67822401-0",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "otasa-sa",
+    "razon_social": "Oleoducto Trasandino (Argentina) S.A. (OTASA)",
+    "cuit": "30-65839870-5",
+    "empresa_matriz_id": "ypf-sa",
+    "rol_societario": "logistica_puerto",
+    "participacion_matriz_pct": 36,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": null,
+    "hechos_verificables": "Concesionaria del tramo argentino del oleoducto trasandino (Puesto Hernández hacia Refinería Bío Bío, Chile), vinculada societariamente a YPF S.A. (36% de participación) junto a socios del complejo chileno-neuquino. Durante 2025 YPF despachó más de 5.510 m³/día de crudo por este sistema (42,3% del total transportado) y Vista Energy mantuvo capacidad contratada hacia Chile vía VMON y OTASA.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (36% en Oleoducto Trasandino Argentina S.A., > 5.510 m3/d enviados por YPF = 42,3% del total en 2025) + BCRA CUIT 30-65839870-5",
+      "confianza": "alta"
+    }
   }
 ]

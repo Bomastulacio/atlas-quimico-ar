@@ -558,5 +558,495 @@
       "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación indirecta co-controlante de 26,3% vía Citelec S.A.; 15.456 km en Transener y 6.989 km en su controlada Transba al 31/12/2025)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-vmos-ypf-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "ypf-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte, almacenaje y exportación de crudo Vaca Muerta por oleoducto Allen a Punta Colorada (24,49% accionario)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "dato",
+      "valor": 120000,
+      "unidad": "bbl/día (compromiso firme)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (24,49% en VMOS S.A. y compromiso firme de transporte de 120 kbbl/d sobre 490 kbbl/d iniciales comprometidos)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (24,49% en VMOS S.A. y compromiso firme de transporte de 120 kbbl/d sobre 490 kbbl/d iniciales comprometidos)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-pampa-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "pampa-energia-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Capacidad firme take-or-pay de transporte, almacenaje y despacho para crudo de Rincón de Aranda (10,2% accionario)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "dato",
+      "valor": 50000,
+      "unidad": "bbl/día (take-or-pay)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación 10,2% en VMOS y capacidad firme de transporte, almacenaje y despacho de 50.000 bpd)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación 10,2% en VMOS y capacidad firme de transporte, almacenaje y despacho de 50.000 bpd)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-vista-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "vista-energy-ar",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Capacidad firme de transporte, almacenaje y despacho de crudo Vaca Muerta hacia Punta Colorada",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "dato",
+      "valor": 50000,
+      "unidad": "bbl/día (capacidad firme)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 Item 3/4 pág. 21 (Vista Argentina mantiene participación minoritaria en VMOS y capacidad firme contratada de 50.000 bbl/d)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 Item 3/4 pág. 21 (Vista Argentina mantiene participación minoritaria en VMOS y capacidad firme contratada de 50.000 bbl/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-pae-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "pan-american-energy",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación societaria co-fundadora en el sistema oleoducto exportador Allen a Punta Colorada (vía Pan American Sur S.A.)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 9 (VMOS Shareholders incluye a Pan American Sur S.A. como socio del proyecto; cupo individual sin reporte en SEC 20-F)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 9 (VMOS Shareholders incluye a Pan American Sur S.A. como socio del proyecto; cupo individual sin reporte en SEC 20-F)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-pluspetrol-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "pluspetrol-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación societaria Clase A en el oleoducto exportador Allen a Punta Colorada",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 9 (VMOS Shareholders incluye a Pluspetrol como accionista participante; cupo individual sin reporte en SEC 20-F)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 9 (VMOS Shareholders incluye a Pluspetrol como accionista participante; cupo individual sin reporte en SEC 20-F)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-tecpetrol-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "tecpetrol-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación societaria Clase A en VMOS S.A. incorporada en junio de 2025",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (incorporación de Tecpetrol S.A. como accionista Clase A de VMOS S.A. en junio de 2025) y Vista Energy Form 20-F FY2025 pág. 9",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (incorporación de Tecpetrol S.A. como accionista Clase A de VMOS S.A. en junio de 2025) y Vista Energy Form 20-F FY2025 pág. 9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-oldelval-vista-oleoducto",
+    "proveedor_empresa_id": "oldelval-sa",
+    "cliente_empresa_id": "vista-energy-ar",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte troncal de crudo desde Cuenca Neuquina a Puerto Rosales (62 kbbl/d acceso abierto + 49 kbbl/d firmes Duplicar)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 111000,
+      "unidad": "bbl/día (capacidad total)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 85 (capacidad en Oldelval de 111 Mbbl/d: 62 Mbbl/d acceso abierto más 49 Mbbl/d firmes del proyecto Duplicar habilitado en marzo de 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 85 (capacidad en Oldelval de 111 Mbbl/d: 62 Mbbl/d acceso abierto más 49 Mbbl/d firmes del proyecto Duplicar habilitado en marzo de 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-oldelval-pampa-oleoducto",
+    "proveedor_empresa_id": "oldelval-sa",
+    "cliente_empresa_id": "pampa-energia-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación societaria (2,1%) e infraestructura de transporte de crudo neuquino hacia Bahía Blanca",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación accionaria de 2,1% en Oldelval S.A.)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación accionaria de 2,1% en Oldelval S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-tgs-pluspetrol-midstream",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "pluspetrol-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Servicios midstream de captación, tratamiento y compresión de gas natural en Vaca Muerta",
+    "producto_id": "glp-gas-natural",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 58626.6,
+      "unidad": "millones ARS/año (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 58.626.600 miles facturados a Pluspetrol en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 58.626.600 miles facturados a Pluspetrol en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-tgs-tecpetrol-midstream",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "tecpetrol-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Servicios midstream de captación, acondicionamiento en Tratayén y transporte de gas en Vaca Muerta",
+    "producto_id": "glp-gas-natural",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 31734,
+      "unidad": "millones ARS/año (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 31.734.016 miles facturados a Tecpetrol en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 31.734.016 miles facturados a Tecpetrol en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-tgs-ypf-midstream",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "ypf-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Servicios midstream de captación y acondicionamiento de gas natural en Vaca Muerta",
+    "producto_id": "glp-gas-natural",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 30676.7,
+      "unidad": "millones ARS/año (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 30.676.682 miles facturados a YPF en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 30.676.682 miles facturados a YPF en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-tgs-vista-midstream",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "vista-energy-ar",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Servicios midstream de captación y acondicionamiento de gas natural en Vaca Muerta",
+    "producto_id": "glp-gas-natural",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 9863.7,
+      "unidad": "millones ARS/año (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 9.863.658 miles facturados a Vista Energy en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Tabla Midstream Major Customers (ingresos por ARS 9.863.658 miles facturados a Vista Energy en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-otasa-ypf-oleoducto",
+    "proveedor_empresa_id": "otasa-sa",
+    "cliente_empresa_id": "ypf-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte de crudo neuquino por oleoducto trasandino hacia Chile (36% accionario y 42,3% del crudo transportado en 2025)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "dato",
+      "valor": 5510,
+      "unidad": "m³/día (despacho YPF 2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (36% de participación en Oleoducto Trasandino Argentina S.A. y más de 5.510 m3/d enviados en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (36% de participación en Oleoducto Trasandino Argentina S.A. y más de 5.510 m3/d enviados en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-otasa-vista-oleoducto",
+    "proveedor_empresa_id": "otasa-sa",
+    "cliente_empresa_id": "vista-energy-ar",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Capacidad contratada en sistema VMON y Oleoducto Trasandino para exportación de crudo a Chile",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 33000,
+      "unidad": "bbl/día (VMON + OTASA)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 85 (capacidad contratada de 33 Mbbl/d en ductos VMON y Trasandino hacia Chile)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 85 (capacidad contratada de 33 Mbbl/d en ductos VMON y Trasandino hacia Chile)",
+      "confianza": "alta"
+    }
   }
 ]

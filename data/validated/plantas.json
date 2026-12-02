@@ -1700,5 +1700,79 @@
       "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Complejo General Cerri: 47 MMm3/d de procesamiento criogénico y de absorción, 68.882 short tons de almacenamiento con Puerto Galván y 1.076.729 t vendidas de líquidos en 2025, incluyendo 334.596 t de etano a PBBPolisur) + centroide IGN Georef localidad 06056030",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "tgs-tratayen-anelo",
+    "empresa_id": "tgs-sa",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58014",
+    "nombre": "Planta de Acondicionamiento de Gas Tratayén (TGS Midstream)",
+    "localidad": "Tratayén, Añelo",
+    "lat": -38.4341,
+    "lon": -68.5589,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 28,
+      "unidad": "MMm³/día (gas acondicionado)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 pág. 51 (total gas conditioning capacity in Tratayén increased up to 28 MMm3/d since February 2025 with Propak expansions) + punto-en-polígono IGN 58014 Añelo",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 pág. 51 (total gas conditioning capacity in Tratayén increased up to 28 MMm3/d since February 2025 with Propak expansions) + punto-en-polígono IGN 58014 Añelo",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "mega-loma-la-lata",
+    "empresa_id": "compania-mega-sa",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58035",
+    "nombre": "Planta Separadora de Gas Loma La Lata (Compañía Mega)",
+    "localidad": "Loma La Lata, Confluencia",
+    "lat": -38.5447,
+    "lon": -68.607,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (joint venture Compañía Mega S.A.: separación de etano, propano, butano y gasolina natural en Loma La Lata hacia Bahía Blanca; capacidad nominal sin reporte auditado en fuentes primarias descargadas) + cruce OSM/IGN 58035 Confluencia",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (joint venture Compañía Mega S.A.: separación de etano, propano, butano y gasolina natural en Loma La Lata hacia Bahía Blanca; capacidad nominal sin reporte auditado en fuentes primarias descargadas) + cruce OSM/IGN 58035 Confluencia",
+      "confianza": "alta"
+    }
   }
 ]

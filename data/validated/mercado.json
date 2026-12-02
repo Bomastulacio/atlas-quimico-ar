@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-12-02T05:03:42.392Z",
+  "generado_en": "2026-12-02T14:07:48.429Z",
   "fuente_edge_url": "https://rbjymgrimmrbetgbeios.supabase.co/functions/v1/market-quotes",
   "tipos_cambio": [
     {
@@ -7,33 +7,33 @@
       "nombre": "Dólar Oficial",
       "moneda_base": "USD",
       "moneda_destino": "ARS",
-      "compra": 1590,
-      "venta": 1640,
+      "compra": 1595,
+      "venta": 1645,
       "fuente": "DolarApi.com / BCRA (Oficial)",
       "fuente_url": "https://dolarapi.com/v1/dolares",
-      "fecha_actualizacion": "2026-12-01T18:00:00.000Z"
+      "fecha_actualizacion": "2026-12-02T11:00:00.000Z"
     },
     {
       "casa": "bolsa",
       "nombre": "Dólar MEP",
       "moneda_base": "USD",
       "moneda_destino": "ARS",
-      "compra": 1652.3,
-      "venta": 1659.7,
+      "compra": 1653.8,
+      "venta": 1653.8,
       "fuente": "DolarApi.com (referencia MEP)",
       "fuente_url": "https://dolarapi.com/v1/dolares",
-      "fecha_actualizacion": "2026-12-01T20:57:00.000Z"
+      "fecha_actualizacion": "2026-12-02T14:02:00.000Z"
     },
     {
       "casa": "contadoconliqui",
       "nombre": "Dólar CCL",
       "moneda_base": "USD",
       "moneda_destino": "ARS",
-      "compra": 1745.4,
-      "venta": 1747.1,
+      "compra": 1739.7,
+      "venta": 1739.7,
       "fuente": "DolarApi.com (referencia CCL)",
       "fuente_url": "https://dolarapi.com/v1/dolares",
-      "fecha_actualizacion": "2026-12-01T20:57:00.000Z"
+      "fecha_actualizacion": "2026-12-02T14:02:00.000Z"
     },
     {
       "casa": "usd_brl",
@@ -41,10 +41,10 @@
       "moneda_base": "USD",
       "moneda_destino": "BRL",
       "compra": null,
-      "venta": 5.5769,
+      "venta": 5.6013,
       "fuente": "Yahoo Finance (BRL=X)",
       "fuente_url": "https://finance.yahoo.com/quote/BRL=X",
-      "fecha_actualizacion": "2026-12-02T05:03:31.000Z"
+      "fecha_actualizacion": "2026-12-02T14:07:46.000Z"
     }
   ],
   "empresas": [
@@ -76,13 +76,13 @@
       "moneda_origen": "ARS",
       "acciones_circulacion": 2800000000,
       "ultimo_precio": 843,
-      "cierre_previo": 835,
-      "variacion_dia_pct": 0.96,
+      "cierre_previo": 844,
+      "variacion_dia_pct": -0.12,
       "market_cap_origen": 2360400000000,
       "nota_cotizacion": "Cotización directa en BYMA (acciones ordinarias VN $1). Capitalización calculada sobre 2.800.000.000 acciones auditadas ante CNV.",
       "fuente_acciones": "Estados Financieros Aluar 56° Ejercicio (CNV, 2.800.000.000 acciones)",
       "fuente_precio": "BYMA vía Yahoo Finance (ALUA.BA)",
-      "mercado_actualizado_en": "2026-12-01T20:59:43.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:47:39.000Z"
     },
     {
       "empresa_id": "molinos-agro-sa",
@@ -94,13 +94,13 @@
       "moneda_origen": "ARS",
       "acciones_circulacion": 49082024,
       "ultimo_precio": 19450,
-      "cierre_previo": 18700,
-      "variacion_dia_pct": 4.01,
+      "cierre_previo": 18375,
+      "variacion_dia_pct": 5.85,
       "market_cap_origen": 954645366800,
       "nota_cotizacion": "Cotización directa en BYMA (MOLA). Capitalización calculada sobre 49.082.024 acciones ordinarias totales (Clase A + Clase B, CNV/BYMA).",
       "fuente_acciones": "Estados Contables y registro CNV/BYMA de Molinos Agro S.A. (49.082.024 acciones)",
       "fuente_precio": "BYMA vía Yahoo Finance (MOLA.BA)",
-      "mercado_actualizado_en": "2026-12-01T20:31:59.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:36:08.000Z"
     },
     {
       "empresa_id": "pampa-energia-sa",
@@ -112,13 +112,13 @@
       "moneda_origen": "ARS",
       "acciones_circulacion": 1359606137,
       "ultimo_precio": 4467.5,
-      "cierre_previo": 4397.5,
-      "variacion_dia_pct": 1.59,
+      "cierre_previo": 4440,
+      "variacion_dia_pct": 0.62,
       "market_cap_origen": 6074040417047.5,
       "nota_cotizacion": "Cotización directa en BYMA (PAMP) y ADS en NYSE (PAM, 1 ADS = 25 acciones). Capitalización calculada sobre 1.359.606.137 acciones ordinarias en circulación al 31/12/2025.",
       "fuente_acciones": "Pampa Energía S.A. Form 20-F FY2025 ante SEC (1.359.606.137 acciones en circulación al 31/12/2025)",
       "fuente_precio": "BYMA vía Yahoo Finance (PAMP.BA)",
-      "mercado_actualizado_en": "2026-12-01T20:59:02.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:47:47.000Z"
     },
     {
       "empresa_id": "loma-negra-ciasa",
@@ -130,13 +130,13 @@
       "moneda_origen": "ARS",
       "acciones_circulacion": 583483151,
       "ultimo_precio": 3035,
-      "cierre_previo": 2925,
-      "variacion_dia_pct": 3.76,
+      "cierre_previo": 3035,
+      "variacion_dia_pct": 0,
       "market_cap_origen": 1770871363285,
       "nota_cotizacion": "Cotización directa en BYMA (LOMA) y ADS en NYSE (LOMA, 1 ADS = 5 acciones). Capitalización calculada sobre 583.483.151 acciones ordinarias en circulación al 31/12/2025.",
       "fuente_acciones": "Loma Negra C.I.A.S.A. Form 20-F FY2025 ante SEC (583.483.151 acciones ordinarias al 31/12/2025)",
       "fuente_precio": "BYMA vía Yahoo Finance (LOMA.BA)",
-      "mercado_actualizado_en": "2026-12-01T20:59:56.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:47:27.000Z"
     },
     {
       "empresa_id": "rio-tinto-litio-ar",
@@ -183,14 +183,14 @@
       "bolsa": "B3",
       "moneda_origen": "BRL",
       "acciones_circulacion": 113173265,
-      "ultimo_precio": 51.46,
-      "cierre_previo": 48.96,
-      "variacion_dia_pct": 5.11,
-      "market_cap_origen": 5823896216.900001,
+      "ultimo_precio": 51.65,
+      "cierre_previo": 49.29,
+      "variacion_dia_pct": 4.79,
+      "market_cap_origen": 5845399137.25,
       "nota_cotizacion": "Cotización del grupo matriz regional en Brasil (B3: UNIP6). Refleja la valuación consolidada de Unipar y no exclusivamente la planta de Bahía Blanca.",
       "fuente_acciones": "Unipar RI / B3 (113.173.265 acciones totales: ON UNIP3 + PNA UNIP5 + PNB UNIP6)",
       "fuente_precio": "B3 vía Yahoo Finance (UNIP6.SA)",
-      "mercado_actualizado_en": "2026-12-01T21:05:48.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:50:51.000Z"
     },
     {
       "empresa_id": "profertil-sa",
@@ -256,13 +256,13 @@
       "moneda_origen": "ARS",
       "acciones_circulacion": 1513770222,
       "ultimo_precio": 1901,
-      "cierre_previo": 1832,
-      "variacion_dia_pct": 3.77,
+      "cierre_previo": 1848,
+      "variacion_dia_pct": 2.87,
       "market_cap_origen": 2877677192022,
       "nota_cotizacion": "Cotización directa en BYMA (CEPU) y ADS en NYSE (CEPU, 1 ADS = 10 acciones). Capitalización calculada sobre 1.513.770.222 acciones ordinarias en circulación al 31/12/2025.",
       "fuente_acciones": "Central Puerto S.A. Form 20-F FY2025 ante SEC (1.513.770.222 acciones ordinarias al 31/12/2025)",
       "fuente_precio": "BYMA vía Yahoo Finance (CEPU.BA)",
-      "mercado_actualizado_en": "2026-12-01T20:59:44.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:47:21.000Z"
     },
     {
       "empresa_id": "tgs-sa",
@@ -274,13 +274,31 @@
       "moneda_origen": "ARS",
       "acciones_circulacion": 752761058,
       "ultimo_precio": 7360,
-      "cierre_previo": 7060,
-      "variacion_dia_pct": 4.25,
+      "cierre_previo": 7110,
+      "variacion_dia_pct": 3.52,
       "market_cap_origen": 5540321386880,
       "nota_cotizacion": "Cotización directa en BYMA (TGSU2, Clase B) y ADS en NYSE (TGS, 1 ADS = 5 acciones Clase B). Capitalización total calculada sobre 752.761.058 acciones ordinarias totales (405.192.594 Clase A + 347.568.464 Clase B) al 31/12/2025.",
       "fuente_acciones": "TGS S.A. Form 20-F FY2025 ante SEC (752.761.058 acciones ordinarias Clases A+B al 31/12/2025)",
       "fuente_precio": "BYMA vía Yahoo Finance (TGSU2.BA)",
-      "mercado_actualizado_en": "2026-12-01T20:59:02.000Z"
+      "mercado_actualizado_en": "2026-12-02T13:47:11.000Z"
+    },
+    {
+      "empresa_id": "vista-energy-ar",
+      "tipo_cotizacion": "matriz_global",
+      "entidad_cotizante": "Vista Energy, S.A.B. de C.V. (NYSE: VIST / BMV: VISTA)",
+      "ticker": "VIST",
+      "ticker_feed": "VIST",
+      "bolsa": "NYSE",
+      "moneda_origen": "USD",
+      "acciones_circulacion": 104299703,
+      "ultimo_precio": 52.86,
+      "cierre_previo": 50.92,
+      "variacion_dia_pct": 3.81,
+      "market_cap_origen": 5513282300.58,
+      "nota_cotizacion": "Cotización de la matriz cotizante Vista Energy en NYSE (ADS VIST, relación 1 ADS = 1 acción Serie A) y BMV. Capitalización calculada sobre 104.299.703 acciones Serie A en circulación al 31/12/2025.",
+      "fuente_acciones": "Vista Energy Form 20-F FY2025 ante SEC (104.299.703 acciones Serie A en circulación al 31/12/2025)",
+      "fuente_precio": "NYSE vía Yahoo Finance (VIST)",
+      "mercado_actualizado_en": "2026-12-01T21:00:03.000Z"
     }
   ]
 }

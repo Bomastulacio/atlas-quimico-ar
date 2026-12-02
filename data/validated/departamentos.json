@@ -252,6 +252,15 @@
     "nota_cobertura": "Corredor foresto-industrial del Alto Paraná misionero (abastecimiento de madera de pino y pasta Kraft)."
   },
   {
+    "departamento_id": "58014",
+    "provincia_id": "58",
+    "nombre": "Añelo",
+    "tipo_zona": "energetico",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Epicentro de Vaca Muerta (Tratayén, Neuquén): planta de acondicionamiento de gas natural TGS Midstream (28 MMm3/d) y operación de productores de shale oil y shale gas verificados con SEC Form 20-F."
+  },
+  {
     "departamento_id": "58035",
     "provincia_id": "58",
     "nombre": "Confluencia",
