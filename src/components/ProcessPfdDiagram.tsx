@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { Fuente, PfdCorriente, PfdEquipo, PfdLimiteBateria, PfdProceso } from '@/schemas';
 import { showAtlasToast } from '@/lib/atlasToast';
+import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import { PfdEquipmentSymbol } from './pfd/PfdEquipmentSymbol';
 
 interface ProcessPfdDiagramProps {
@@ -96,6 +97,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
   const showWheelHintRef = useRef(false);
   showWheelHintRef.current = showWheelHint;
   const viewportRef = useRef<HTMLDivElement | null>(null);
+  const activePointersRef = useRef(new Set<number>());
   const viewRef = useRef({ zoom: 1, pan: { x: 0, y: 0 } });
   viewRef.current = { zoom, pan };
 
@@ -262,7 +264,131 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
     };
   }, [wheelZoomEnabled, applyWheelZoom]);
 
+  // Gestor multitáctil del plano PFD: 2 dedos hacen pinch-zoom anclado + pan; 1 dedo scrollea si zoom <= 1.05
+  useEffect(() => {
+    const el = viewportRef.current;
+    if (!el) return;
+
+    let pinchPrev: TouchPairMetrics | null = null;
+    let isPinching = false;
+    const scrollCtrl = createScrollPassthroughController();
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        scrollCtrl.cancel();
+        isPinching = true;
+        dragRef.current.active = false;
+        pinchPrev = getTouchPairMetrics(e.touches);
+        return;
+      }
+
+      if (e.touches.length === 1 && viewRef.current.zoom <= 1.05) {
+        scrollCtrl.onTouchStart(e.touches[0]!);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        const cur = getTouchPairMetrics(e.touches);
+        const svg = svgRef.current;
+        if (!cur || !svg) return;
+        if (!isPinching || !pinchPrev) {
+          isPinching = true;
+          pinchPrev = cur;
+          return;
+        }
+
+        const rect = svg.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) {
+          pinchPrev = cur;
+          return;
+        }
+
+        const { zoom: curZoom, pan: curPan } = viewRef.current;
+        const factor = Math.max(0.25, Math.min(4, cur.dist / pinchPrev.dist));
+        const nextZoom = Math.max(0.85, Math.min(3.2, Number((curZoom * factor).toFixed(3))));
+
+        const curVbW = pfd.canvas_width / curZoom;
+        const curVbH = pfd.canvas_height / curZoom;
+        const curVbX = (pfd.canvas_width - curVbW) / 2 - curPan.x;
+        const curVbY = (pfd.canvas_height - curVbH) / 2 - curPan.y;
+
+        const scale = Math.min(rect.width / curVbW, rect.height / curVbH);
+        const renderedW = curVbW * scale;
+        const renderedH = curVbH * scale;
+        const offsetX = (rect.width - renderedW) / 2;
+        const offsetY = (rect.height - renderedH) / 2;
+
+        const prevFracX = (pinchPrev.midX - rect.left - offsetX) / renderedW;
+        const prevFracY = (pinchPrev.midY - rect.top - offsetY) / renderedH;
+        const worldX = curVbX + prevFracX * curVbW;
+        const worldY = curVbY + prevFracY * curVbH;
+
+        const nextVbW = pfd.canvas_width / nextZoom;
+        const nextVbH = pfd.canvas_height / nextZoom;
+        const nextScale = Math.min(rect.width / nextVbW, rect.height / nextVbH);
+        const nextRenderedW = nextVbW * nextScale;
+        const nextRenderedH = nextVbH * nextScale;
+        const nextOffsetX = (rect.width - nextRenderedW) / 2;
+        const nextOffsetY = (rect.height - nextRenderedH) / 2;
+        const curFracX = (cur.midX - rect.left - nextOffsetX) / nextRenderedW;
+        const curFracY = (cur.midY - rect.top - nextOffsetY) / nextRenderedH;
+
+        const rawPanX = (pfd.canvas_width - nextVbW) / 2 - (worldX - curFracX * nextVbW);
+        const rawPanY = (pfd.canvas_height - nextVbH) / 2 - (worldY - curFracY * nextVbH);
+        pinchPrev = cur;
+
+        setZoom(nextZoom);
+        setPan({
+          x: Math.max(-640, Math.min(640, rawPanX)),
+          y: Math.max(-340, Math.min(340, rawPanY)),
+        });
+        return;
+      }
+
+      if (e.touches.length === 1 && viewRef.current.zoom <= 1.05 && !isPinching) {
+        const scrolled = scrollCtrl.onTouchMove(e.touches[0]!);
+        if (scrolled && e.cancelable) e.preventDefault();
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        isPinching = false;
+        pinchPrev = null;
+      }
+      if (e.touches.length === 0) {
+        scrollCtrl.onTouchEnd();
+      }
+    };
+
+    const onTouchCancel = () => {
+      isPinching = false;
+      pinchPrev = null;
+      scrollCtrl.cancel();
+    };
+
+    el.addEventListener('touchstart', onTouchStart, { capture: true, passive: false });
+    el.addEventListener('touchmove', onTouchMove, { capture: true, passive: false });
+    el.addEventListener('touchend', onTouchEnd, { capture: true, passive: true });
+    el.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true });
+    return () => {
+      scrollCtrl.cancel();
+      el.removeEventListener('touchstart', onTouchStart, true);
+      el.removeEventListener('touchmove', onTouchMove, true);
+      el.removeEventListener('touchend', onTouchEnd, true);
+      el.removeEventListener('touchcancel', onTouchCancel, true);
+    };
+  }, [pfd.canvas_width, pfd.canvas_height]);
+
   const handlePointerDown = (e: React.PointerEvent<SVGSVGElement>) => {
+    activePointersRef.current.add(e.pointerId);
+    if (activePointersRef.current.size >= 2) {
+      dragRef.current.active = false;
+      return;
+    }
     if ((e.target as HTMLElement).closest('[data-pfd-interactive="true"]')) return;
     dragRef.current = {
       active: true,
@@ -275,7 +401,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
   };
 
   const handlePointerMove = (e: React.PointerEvent<SVGSVGElement>) => {
-    if (!dragRef.current.active) return;
+    if (activePointersRef.current.size >= 2 || !dragRef.current.active) return;
     const dx = (e.clientX - dragRef.current.startX) / zoom;
     const dy = (e.clientY - dragRef.current.startY) / zoom;
     setPan({
@@ -284,7 +410,8 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
     });
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (e: React.PointerEvent<SVGSVGElement>) => {
+    activePointersRef.current.delete(e.pointerId);
     dragRef.current.active = false;
   };
 
@@ -446,10 +573,12 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
               onPointerLeave={handlePointerUp}
               role="img"
               aria-label={pfd.titulo}
               className="h-full w-full cursor-grab select-none bg-[#F7F7F5] active:cursor-grabbing"
+              style={{ touchAction: 'none' }}
             >
               <defs>
                 <pattern

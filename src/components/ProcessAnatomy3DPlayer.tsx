@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import type { PasoProceso } from '@/schemas';
 import { showAtlasToast } from '@/lib/atlasToast';
+import { getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import {
   D2R,
   INK_HEX,
@@ -105,6 +106,7 @@ export function ProcessAnatomy3DPlayer({
 }: ProcessAnatomy3DPlayerProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const calloutsOverlayRef = useRef<HTMLDivElement | null>(null);
   const calloutItemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const leaderLineRefs = useRef<Array<SVGPolylineElement | null>>([]);
   const leaderDotRefs = useRef<Array<SVGCircleElement | null>>([]);
@@ -350,6 +352,94 @@ export function ProcessAnatomy3DPlayer({
     const ro = new ResizeObserver(() => updateLayout());
     ro.observe(stage);
 
+    // Gestor multitáctil fluido en captura: 2 dedos hacen dolly/pan sin atrapar pines ni cancelar punteros
+    let pinchPrev: TouchPairMetrics | null = null;
+    let isPinching = false;
+    const pinchOffset = new THREE.Vector3();
+    const pinchRight = new THREE.Vector3();
+    const pinchFwd = new THREE.Vector3();
+
+    const setCalloutsInteractive = (enabled: boolean) => {
+      const layer = calloutsOverlayRef.current;
+      if (!layer) return;
+      if (enabled) layer.classList.remove('pointer-events-none-children');
+      else layer.classList.add('pointer-events-none-children');
+    };
+
+    const stopPinch = () => {
+      if (!isPinching) return;
+      isPinching = false;
+      pinchPrev = null;
+      kit.controls.enabled = true;
+      simRef.current.userDraggingOrbit = false;
+      setCalloutsInteractive(true);
+    };
+
+    const onStageTouchStart = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        isPinching = true;
+        simRef.current.userDraggingOrbit = true;
+        simRef.current.hasDesiredCam = false;
+        kit.controls.enabled = false;
+        pinchPrev = getTouchPairMetrics(e.touches);
+        setCalloutsInteractive(false);
+      }
+    };
+
+    const onStageTouchMove = (e: TouchEvent) => {
+      if (e.touches.length < 2) return;
+      if (e.cancelable) e.preventDefault();
+      const cur = getTouchPairMetrics(e.touches);
+      if (!cur) return;
+      if (!isPinching || !pinchPrev) {
+        isPinching = true;
+        pinchPrev = cur;
+        kit.controls.enabled = false;
+        setCalloutsInteractive(false);
+        return;
+      }
+
+      const factor = Math.max(0.25, Math.min(4, cur.dist / pinchPrev.dist));
+      const dx = cur.midX - pinchPrev.midX;
+      const dy = cur.midY - pinchPrev.midY;
+      pinchPrev = cur;
+
+      simRef.current.hasDesiredCam = false;
+      pinchOffset.copy(kit.camera.position).sub(kit.controls.target);
+      const curDist = Math.max(0.1, pinchOffset.length());
+      const nextDist = THREE.MathUtils.clamp(
+        curDist / Math.pow(factor, 1.05),
+        kit.controls.minDistance,
+        kit.controls.maxDistance
+      );
+      pinchOffset.setLength(nextDist);
+
+      if (dx !== 0 || dy !== 0) {
+        pinchFwd.set(-pinchOffset.x, 0, -pinchOffset.z);
+        if (pinchFwd.lengthSq() > 1e-6) {
+          pinchFwd.normalize();
+          pinchRight.set(-pinchFwd.z, 0, pinchFwd.x);
+          const panPerPx =
+            (2 * nextDist * Math.tan(kit.camera.fov * 0.5 * D2R)) / Math.max(1, vh);
+          kit.controls.target.addScaledVector(pinchRight, -dx * panPerPx);
+          kit.controls.target.addScaledVector(pinchFwd, dy * panPerPx);
+        }
+      }
+
+      kit.camera.position.copy(kit.controls.target).add(pinchOffset);
+      kit.camera.lookAt(kit.controls.target);
+    };
+
+    const onStageTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) stopPinch();
+    };
+
+    stage.addEventListener('touchstart', onStageTouchStart, { capture: true, passive: false });
+    stage.addEventListener('touchmove', onStageTouchMove, { capture: true, passive: false });
+    stage.addEventListener('touchend', onStageTouchEnd, { capture: true, passive: true });
+    stage.addEventListener('touchcancel', onStageTouchEnd, { capture: true, passive: true });
+
     let lastTimeMs = performance.now();
     const desiredCamPos = new THREE.Vector3();
     let rafId = 0;
@@ -469,7 +559,12 @@ export function ProcessAnatomy3DPlayer({
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      stopPinch();
       ro.disconnect();
+      stage.removeEventListener('touchstart', onStageTouchStart, true);
+      stage.removeEventListener('touchmove', onStageTouchMove, true);
+      stage.removeEventListener('touchend', onStageTouchEnd, true);
+      stage.removeEventListener('touchcancel', onStageTouchEnd, true);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
       kit.controls.removeEventListener('start', onStartInteract);
@@ -752,6 +847,7 @@ export function ProcessAnatomy3DPlayer({
               ref={canvasRef}
               aria-label={canvasAriaLabel}
               className="block h-full w-full cursor-grab active:cursor-grabbing"
+              style={{ touchAction: 'none' }}
             />
 
             {webglStatus !== 'ready' && (
@@ -808,6 +904,7 @@ export function ProcessAnatomy3DPlayer({
             </svg>
 
             <div
+              ref={calloutsOverlayRef}
               className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-150 ${showCallouts ? 'opacity-100' : 'opacity-0'
                 }`}
             >

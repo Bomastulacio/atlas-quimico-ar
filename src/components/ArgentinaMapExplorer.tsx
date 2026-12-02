@@ -12,6 +12,7 @@ import type {
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { shortChainLabel } from '@/lib/chainLabels';
+import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import { prefetchProvinceGeo } from '@/lib/useProvinceDeptGeo';
 import { ChainFilterBar } from './ChainFilterBar';
 import { CompanyLogo } from './CompanyLogo';
@@ -178,6 +179,10 @@ export function ArgentinaMapExplorer({
   const [userLocked2D, setUserLocked2D] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const drawerDragControls = useDragControls();
+  const activePointers2DRef = useRef(new Set<number>());
+  const suppress2DTapUntilRef = useRef(0);
+  const viewZoomRef = useRef(view.zoom);
+  viewZoomRef.current = view.zoom;
 
   const dragRef = useRef<{
     active: boolean;
@@ -346,6 +351,108 @@ export function ArgentinaMapExplorer({
     return () => el.removeEventListener('wheel', handleWheel);
   }, [clientToSvgCoords, is3D, view.zoom]);
 
+  // Pinch-zoom multitáctil 2D + passthrough de scroll 1 dedo cuando no hay zoom activo
+  useEffect(() => {
+    const el = mapViewportRef.current;
+    if (!el || is3D) return;
+
+    let pinchPrev: TouchPairMetrics | null = null;
+    let isPinching = false;
+    const scrollCtrl = createScrollPassthroughController();
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        scrollCtrl.cancel();
+        isPinching = true;
+        suppress2DTapUntilRef.current = performance.now() + 360;
+        pinchPrev = getTouchPairMetrics(e.touches);
+        dragRef.current.active = false;
+        setIsDragging(false);
+        return;
+      }
+
+      if (
+        e.touches.length === 1 &&
+        viewZoomRef.current <= 1.05 &&
+        !(e.target as HTMLElement | null)?.closest('button')
+      ) {
+        scrollCtrl.onTouchStart(e.touches[0]!);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        const cur = getTouchPairMetrics(e.touches);
+        if (!cur) return;
+        if (!isPinching || !pinchPrev) {
+          isPinching = true;
+          pinchPrev = cur;
+          return;
+        }
+
+        const factor = cur.dist / pinchPrev.dist;
+        const [prevSvgX, prevSvgY] = clientToSvgCoords(pinchPrev.midX, pinchPrev.midY);
+        const [curSvgX, curSvgY] = clientToSvgCoords(cur.midX, cur.midY);
+        pinchPrev = cur;
+
+        setView((prev) => {
+          const nextZoom = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, prev.zoom * factor));
+          if (nextZoom <= 1.01) return { zoom: 1, x: 0, y: 0 };
+          const mapX = (prevSvgX - prev.x) / prev.zoom;
+          const mapY = (prevSvgY - prev.y) / prev.zoom;
+          return clampTransform({
+            zoom: nextZoom,
+            x: curSvgX - mapX * nextZoom,
+            y: curSvgY - mapY * nextZoom,
+          });
+        });
+        return;
+      }
+
+      if (e.touches.length === 1 && viewZoomRef.current <= 1.05 && !isPinching) {
+        const scrolled = scrollCtrl.onTouchMove(e.touches[0]!);
+        if (scrolled && e.cancelable) {
+          e.preventDefault();
+          suppress2DTapUntilRef.current = performance.now() + 260;
+        }
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2 && isPinching) {
+        isPinching = false;
+        pinchPrev = null;
+        suppress2DTapUntilRef.current = performance.now() + 320;
+      }
+      if (e.touches.length === 0) {
+        scrollCtrl.onTouchEnd();
+      }
+    };
+
+    const onTouchCancel = () => {
+      if (isPinching) {
+        isPinching = false;
+        pinchPrev = null;
+        suppress2DTapUntilRef.current = performance.now() + 320;
+      }
+      scrollCtrl.cancel();
+    };
+
+    el.addEventListener('touchstart', onTouchStart, { capture: true, passive: false });
+    el.addEventListener('touchmove', onTouchMove, { capture: true, passive: false });
+    el.addEventListener('touchend', onTouchEnd, { capture: true, passive: true });
+    el.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true });
+    return () => {
+      scrollCtrl.cancel();
+      el.removeEventListener('touchstart', onTouchStart, true);
+      el.removeEventListener('touchmove', onTouchMove, true);
+      el.removeEventListener('touchend', onTouchEnd, true);
+      el.removeEventListener('touchcancel', onTouchCancel, true);
+    };
+  }, [clientToSvgCoords, is3D]);
+
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -496,6 +603,13 @@ export function ArgentinaMapExplorer({
   };
 
   const handleStagePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    activePointers2DRef.current.add(e.pointerId);
+    if (activePointers2DRef.current.size >= 2) {
+      dragRef.current.active = false;
+      setIsDragging(false);
+      suppress2DTapUntilRef.current = performance.now() + 360;
+      return;
+    }
     if (e.button !== 0) return;
     if ((e.target as HTMLElement).closest('button')) return;
 
@@ -511,7 +625,8 @@ export function ArgentinaMapExplorer({
   };
 
   const handleStagePointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active) return;
+    if (activePointers2DRef.current.size >= 2) return;
+    if (!dragRef.current.active || dragRef.current.pointerId !== e.pointerId) return;
 
     const dxScreen = e.clientX - dragRef.current.startClientX;
     const dyScreen = e.clientY - dragRef.current.startClientY;
@@ -541,6 +656,7 @@ export function ArgentinaMapExplorer({
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    activePointers2DRef.current.delete(e.pointerId);
     if (!dragRef.current.active) return;
     if (dragRef.current.moved && e.currentTarget.hasPointerCapture(e.pointerId)) {
       e.currentTarget.releasePointerCapture(e.pointerId);
@@ -553,6 +669,7 @@ export function ArgentinaMapExplorer({
   };
 
   const handleStageDoubleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (performance.now() < suppress2DTapUntilRef.current) return;
     if ((e.target as HTMLElement).closest('button')) return;
 
     if (selectedDeptId !== null && selectedId !== null) {
@@ -582,7 +699,7 @@ export function ArgentinaMapExplorer({
   // Drill-down progresivo por click: 1° click -> Provincia | 2° click -> Departamento (zoom profundo + 3D)
   const handleSelectProvincia = useCallback(
     (provinciaId: string | null) => {
-      if (dragRef.current.moved) return;
+      if (dragRef.current.moved || performance.now() < suppress2DTapUntilRef.current) return;
 
       if (provinciaId === null) {
         resetView();
@@ -614,7 +731,7 @@ export function ArgentinaMapExplorer({
 
   const handleSelectDepartamento = useCallback(
     (deptId: string | null) => {
-      if (dragRef.current.moved) return;
+      if (dragRef.current.moved || performance.now() < suppress2DTapUntilRef.current) return;
       if (deptId === null) {
         setSelectedPlantaId(null);
         setSelectedDeptId(null);
@@ -1155,7 +1272,7 @@ export function ArgentinaMapExplorer({
             onDoubleClick={is3D ? undefined : handleStageDoubleClick}
             className={`relative flex flex-col overflow-hidden bg-sea-basin select-none lg:col-span-7 lg:border-r lg:border-rule xl:col-span-8 ${is3D ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
               }`}
-            style={is3D ? undefined : { touchAction: view.zoom > 1.05 ? 'none' : 'pan-y' }}
+            style={is3D ? undefined : { touchAction: 'none' }}
           >
             {/* Breadcrumb cartográfico vivo arriba a la izquierda */}
             <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-x-2 rounded-lg border border-rule/80 bg-white/92 px-3 py-1.5 text-[13px] text-ink-muted shadow-xs backdrop-blur-xs">

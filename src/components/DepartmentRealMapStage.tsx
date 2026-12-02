@@ -14,6 +14,7 @@ import {
 import type { Planta, Producto } from '@/schemas';
 import type { DepartamentosFeatureCollection, MapaDepartamentoResumen } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import type { ProvinceShardCollection } from '@/lib/useProvinceDeptGeo';
 import { CompanyLogo } from './CompanyLogo';
 
@@ -337,7 +338,13 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
     };
   }, [wheelUnlocked, isFullscreen, tiltDeg]);
 
-  // Arrastre 1:1 respetando perspectiva
+  // Arrastre 1:1 respetando perspectiva + pellizco multitáctil 2 dedos
+  const markersOverlayRef = useRef<HTMLDivElement | null>(null);
+  const activePointersRef = useRef(new Set<number>());
+  const suppressPlantClickUntilRef = useRef(0);
+  const tiltDegRef = useRef(tiltDeg);
+  tiltDegRef.current = tiltDeg;
+
   const dragRef = useRef<{
     active: boolean;
     pointerId: number;
@@ -346,7 +353,106 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   }>({ active: false, pointerId: -1, lastPlaneDx: 0, lastPlaneDy: 0 });
   const [isDragging, setIsDragging] = useState(false);
 
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+
+    let pinchPrev: TouchPairMetrics | null = null;
+    let isPinching = false;
+
+    const setMarkersInteractive = (enabled: boolean) => {
+      const layer = markersOverlayRef.current;
+      if (!layer) return;
+      if (enabled) layer.classList.remove('pointer-events-none-children');
+      else layer.classList.add('pointer-events-none-children');
+    };
+
+    const stopPinch = () => {
+      if (!isPinching) return;
+      isPinching = false;
+      pinchPrev = null;
+      suppressPlantClickUntilRef.current = performance.now() + 340;
+      setMarkersInteractive(true);
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        isPinching = true;
+        dragRef.current.active = false;
+        setIsDragging(false);
+        suppressPlantClickUntilRef.current = performance.now() + 380;
+        pinchPrev = getTouchPairMetrics(e.touches);
+        setMarkersInteractive(false);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length < 2) return;
+      if (e.cancelable) e.preventDefault();
+      const cur = getTouchPairMetrics(e.touches);
+      if (!cur) return;
+      if (!isPinching || !pinchPrev) {
+        isPinching = true;
+        pinchPrev = cur;
+        setMarkersInteractive(false);
+        return;
+      }
+
+      const rect = el.getBoundingClientRect();
+      const prevUx = pinchPrev.midX - rect.left - rect.width * 0.5;
+      const prevUy = pinchPrev.midY - rect.top - rect.height * 0.5;
+      const curUx = cur.midX - rect.left - rect.width * 0.5;
+      const curUy = cur.midY - rect.top - rect.height * 0.5;
+      const tDeg = tiltDegRef.current;
+      const prevPlane = invertPerspective(prevUx, prevUy, tDeg);
+      const curPlane = invertPerspective(curUx, curUy, tDeg);
+      const deltaZ = Math.log2(Math.max(0.25, Math.min(4, cur.dist / pinchPrev.dist)));
+      pinchPrev = cur;
+
+      setCam((prev) => {
+        const nextZoom = clamp(prev.zoom + deltaZ, MIN_ZOOM, MAX_ZOOM);
+        const oldWorld = TILE_SIZE * Math.pow(2, prev.zoom);
+        const newWorld = TILE_SIZE * Math.pow(2, nextZoom);
+        const anchorNx = prev.centerNx + prevPlane.dx / oldWorld;
+        const anchorNy = prev.centerNy + prevPlane.dy / oldWorld;
+        return {
+          zoom: nextZoom,
+          centerNx: clamp(anchorNx - curPlane.dx / newWorld, 0.05, 0.95),
+          centerNy: clamp(anchorNy - curPlane.dy / newWorld, 0.05, 0.95),
+        };
+      });
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) stopPinch();
+    };
+
+    const onTouchCancel = () => {
+      stopPinch();
+    };
+
+    el.addEventListener('touchstart', onTouchStart, { capture: true, passive: false });
+    el.addEventListener('touchmove', onTouchMove, { capture: true, passive: false });
+    el.addEventListener('touchend', onTouchEnd, { capture: true, passive: true });
+    el.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true });
+    return () => {
+      stopPinch();
+      el.removeEventListener('touchstart', onTouchStart, true);
+      el.removeEventListener('touchmove', onTouchMove, true);
+      el.removeEventListener('touchend', onTouchEnd, true);
+      el.removeEventListener('touchcancel', onTouchCancel, true);
+    };
+  }, []);
+
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    activePointersRef.current.add(e.pointerId);
+    if (activePointersRef.current.size >= 2) {
+      dragRef.current.active = false;
+      setIsDragging(false);
+      suppressPlantClickUntilRef.current = performance.now() + 360;
+      return;
+    }
     if (e.button > 0) return;
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -364,6 +470,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   };
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (activePointersRef.current.size >= 2) return;
     if (!dragRef.current.active || dragRef.current.pointerId !== e.pointerId) return;
     const rect = stageRef.current?.getBoundingClientRect();
     if (!rect) return;
@@ -386,6 +493,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   };
 
   const endDrag = (e: React.PointerEvent<HTMLDivElement>) => {
+    activePointersRef.current.delete(e.pointerId);
     if (!dragRef.current.active || dragRef.current.pointerId !== e.pointerId) return;
     dragRef.current.active = false;
     setIsDragging(false);
@@ -723,14 +831,18 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
       </svg>
 
       {/* Emblemas con logo PNG original anclados a cada fábrica */}
-      <div className="pointer-events-none absolute inset-0 z-15 overflow-hidden">
+      <div ref={markersOverlayRef} className="pointer-events-none absolute inset-0 z-15 overflow-hidden">
         {projectedMarkers.map((m) => (
           <button
             key={m.pl.planta_id}
             type="button"
-            onPointerDown={(e) => e.stopPropagation()}
+            onPointerDown={(e) => {
+              if (activePointersRef.current.size > 0) return;
+              e.stopPropagation();
+            }}
             onClick={(e) => {
               e.stopPropagation();
+              if (performance.now() < suppressPlantClickUntilRef.current) return;
               onSelectPlanta(m.pl);
             }}
             style={{

@@ -60,6 +60,7 @@
     font-size: 16px;
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -784,6 +785,12 @@
 .atlas-no-scrollbar::-webkit-scrollbar,
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+/* Desactiva eventos en etiquetas flotantes durante pellizcos multitáctiles sin re-renderizar React */
+.pointer-events-none-children,
+.pointer-events-none-children * {
+  pointer-events: none !important;
 }
 
 /* Fondo arquitectónico celeste sutil con grilla ortogonal y acento cálido para secciones interactivas */

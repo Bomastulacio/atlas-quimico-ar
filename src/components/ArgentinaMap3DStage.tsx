@@ -20,6 +20,7 @@ import type {
   ProvinciasFeatureCollection,
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import { prefetchProvinceGeo, useProvinceDeptGeo } from '@/lib/useProvinceDeptGeo';
 import { CompanyLogo } from './CompanyLogo';
 
@@ -390,8 +391,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 }: ArgentinaMap3DStageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const labelsOverlayRef = useRef<HTMLDivElement | null>(null);
   const compassIconRef = useRef<SVGSVGElement | null>(null);
   const tooltipElRef = useRef<HTMLDivElement | null>(null);
+  const suppressTapUntilRef = useRef<number>(0);
 
   // Mapas imperativos de nodos DOM para proyectar etiquetas a 60 fps SIN disparar renders de React al hacer zoom/pan
   const labelElsRef = useRef(new Map<string, HTMLElement>());
@@ -810,6 +813,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     projectOverlaysNow: () => void;
     flyTo: (target: [number, number, number], distance: number, polarDeg?: number, azimuthDeg?: number) => void;
     zoomSmoothBy: (factor: number) => void;
+    pinchZoomAndPan: (factor: number, panDxPx: number, panDyPx: number) => void;
     resetNorthTilt: () => void;
     provRecords: Map<string, PrismRecord>;
     deptRecords: Map<string, PrismRecord>;
@@ -1234,6 +1238,42 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       requestRender();
     };
 
+    const pinchZoomAndPan = (factor: number, panDxPx: number, panDyPx: number) => {
+      camAnim.active = false;
+      zoomTargetDist = null;
+      zoomDir.copy(camera.position).sub(controls.target);
+      const curDist = Math.max(0.1, zoomDir.length());
+      const safeFactor = Number.isFinite(factor) && factor > 0.2 && factor < 5 ? factor : 1;
+      const nextDist = THREE.MathUtils.clamp(
+        curDist / Math.pow(safeFactor, 1.05),
+        controls.minDistance,
+        controls.maxDistance
+      );
+      zoomDir.setLength(nextDist);
+
+      if (panDxPx !== 0 || panDyPx !== 0) {
+        const fwdLen = Math.hypot(-zoomDir.x, -zoomDir.z);
+        if (fwdLen > 1e-4) {
+          const fx = -zoomDir.x / fwdLen;
+          const fz = -zoomDir.z / fwdLen;
+          const rx = -fz;
+          const rz = fx;
+          const panPerPx =
+            (2 * nextDist * Math.tan(THREE.MathUtils.degToRad(camera.fov) * 0.5)) /
+            Math.max(1, stageH);
+          const moveX = (-rx * panDxPx + fx * panDyPx) * panPerPx;
+          const moveZ = (-rz * panDxPx + fz * panDyPx) * panPerPx;
+          controls.target.x = THREE.MathUtils.clamp(controls.target.x + moveX, -18, 18);
+          controls.target.z = THREE.MathUtils.clamp(controls.target.z + moveZ, -24, 24);
+        }
+      }
+
+      camera.position.copy(controls.target).add(zoomDir);
+      camera.lookAt(controls.target);
+      controls.update();
+      requestRender();
+    };
+
     const resetNorthTilt = () => {
       const dist = camera.position.distanceTo(controls.target);
       flyTo([controls.target.x, controls.target.y, controls.target.z], dist, 42, 0);
@@ -1536,13 +1576,25 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
     };
 
+    const activePointers = new Set<number>();
+
     const onPointerDown = (e: PointerEvent) => {
+      activePointers.add(e.pointerId);
       downX = e.clientX;
       downY = e.clientY;
-      movedDrag = false;
+      if (activePointers.size >= 2) {
+        movedDrag = true;
+        suppressTapUntilRef.current = performance.now() + 360;
+      } else {
+        movedDrag = false;
+      }
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (activePointers.size >= 2) {
+        movedDrag = true;
+        return;
+      }
       if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) {
         movedDrag = true;
       }
@@ -1562,7 +1614,15 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (movedDrag || e.button > 0) return;
+      activePointers.delete(e.pointerId);
+      if (
+        movedDrag ||
+        activePointers.size > 0 ||
+        performance.now() < suppressTapUntilRef.current ||
+        e.button > 0
+      ) {
+        return;
+      }
       const hit = pickSceneFast(e.clientX, e.clientY);
       const st = stateRef.current;
       if (!hit) {
@@ -1586,6 +1646,13 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
     };
 
+    const onPointerCancel = (e: PointerEvent) => {
+      activePointers.delete(e.pointerId);
+      if (activePointers.size === 0) {
+        movedDrag = false;
+      }
+    };
+
     const onPointerLeave = () => {
       stateRef.current.hoveredProvId = null;
       stateRef.current.hoveredDeptId = null;
@@ -1606,6 +1673,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     canvas.addEventListener('pointerdown', onPointerDown);
     canvas.addEventListener('pointermove', onPointerMove);
     canvas.addEventListener('pointerup', onPointerUp);
+    canvas.addEventListener('pointercancel', onPointerCancel);
     canvas.addEventListener('pointerleave', onPointerLeave);
     canvas.addEventListener('webglcontextlost', onContextLost);
     canvas.addEventListener('webglcontextrestored', onContextRestored);
@@ -1737,6 +1805,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       projectOverlaysNow: projectOverlaysImperative,
       flyTo,
       zoomSmoothBy,
+      pinchZoomAndPan,
       resetNorthTilt,
       provRecords,
       deptRecords,
@@ -1757,6 +1826,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       canvas.removeEventListener('pointerdown', onPointerDown);
       canvas.removeEventListener('pointermove', onPointerMove);
       canvas.removeEventListener('pointerup', onPointerUp);
+      canvas.removeEventListener('pointercancel', onPointerCancel);
       canvas.removeEventListener('pointerleave', onPointerLeave);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
@@ -1817,6 +1887,114 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       el.removeEventListener('wheel', onWheel);
     };
   }, [wheelUnlocked, isFullscreen, showRealMap]);
+
+  // Gestor multitáctil en captura para mobile: 2 dedos hacen pinch-zoom + pan aunque pisen etiquetas, sin pointercancel
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || showRealMap) return;
+
+    let pinchPrev: TouchPairMetrics | null = null;
+    let isPinching = false;
+    const scrollCtrl = createScrollPassthroughController();
+
+    const setLabelsInteractive = (enabled: boolean) => {
+      const layer = labelsOverlayRef.current;
+      if (!layer) return;
+      if (enabled) layer.classList.remove('pointer-events-none-children');
+      else layer.classList.add('pointer-events-none-children');
+    };
+
+    const stopPinch = () => {
+      if (!isPinching) return;
+      isPinching = false;
+      pinchPrev = null;
+      suppressTapUntilRef.current = performance.now() + 340;
+      setLabelsInteractive(true);
+      const eng = engineRef.current as unknown as { controls?: OrbitControls } | null;
+      if (eng?.controls) eng.controls.enabled = true;
+    };
+
+    const onTouchStart = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        scrollCtrl.cancel();
+        isPinching = true;
+        suppressTapUntilRef.current = performance.now() + 380;
+        pinchPrev = getTouchPairMetrics(e.touches);
+        setLabelsInteractive(false);
+        const eng = engineRef.current as unknown as { controls?: OrbitControls } | null;
+        if (eng?.controls) eng.controls.enabled = false;
+        return;
+      }
+
+      if (
+        e.touches.length === 1 &&
+        isCoarsePointer &&
+        selectedId === null &&
+        !touchFreeOrbit &&
+        !(e.target as HTMLElement | null)?.closest('button')
+      ) {
+        scrollCtrl.onTouchStart(e.touches[0]!);
+      }
+    };
+
+    const onTouchMove = (e: TouchEvent) => {
+      if (e.touches.length >= 2) {
+        if (e.cancelable) e.preventDefault();
+        const cur = getTouchPairMetrics(e.touches);
+        if (!cur) return;
+        if (!isPinching || !pinchPrev) {
+          isPinching = true;
+          pinchPrev = cur;
+          setLabelsInteractive(false);
+          const eng = engineRef.current as unknown as { controls?: OrbitControls } | null;
+          if (eng?.controls) eng.controls.enabled = false;
+          return;
+        }
+        const factor = cur.dist / pinchPrev.dist;
+        const dx = cur.midX - pinchPrev.midX;
+        const dy = cur.midY - pinchPrev.midY;
+        pinchPrev = cur;
+        engineRef.current?.pinchZoomAndPan(factor, dx, dy);
+        return;
+      }
+
+      if (e.touches.length === 1 && isCoarsePointer && selectedId === null && !touchFreeOrbit && !isPinching) {
+        const scrolled = scrollCtrl.onTouchMove(e.touches[0]!);
+        if (scrolled && e.cancelable) {
+          e.preventDefault();
+          suppressTapUntilRef.current = performance.now() + 260;
+        }
+      }
+    };
+
+    const onTouchEnd = (e: TouchEvent) => {
+      if (e.touches.length < 2) {
+        stopPinch();
+      }
+      if (e.touches.length === 0) {
+        scrollCtrl.onTouchEnd();
+      }
+    };
+
+    const onTouchCancel = () => {
+      stopPinch();
+      scrollCtrl.cancel();
+    };
+
+    el.addEventListener('touchstart', onTouchStart, { capture: true, passive: false });
+    el.addEventListener('touchmove', onTouchMove, { capture: true, passive: false });
+    el.addEventListener('touchend', onTouchEnd, { capture: true, passive: true });
+    el.addEventListener('touchcancel', onTouchCancel, { capture: true, passive: true });
+    return () => {
+      stopPinch();
+      scrollCtrl.cancel();
+      el.removeEventListener('touchstart', onTouchStart, true);
+      el.removeEventListener('touchmove', onTouchMove, true);
+      el.removeEventListener('touchend', onTouchEnd, true);
+      el.removeEventListener('touchcancel', onTouchCancel, true);
+    };
+  }, [showRealMap, isCoarsePointer, selectedId, touchFreeOrbit]);
 
   useEffect(() => {
     const eng = engineRef.current;
@@ -1898,9 +2076,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         ref={canvasRef}
         aria-label="Mapa 3D interactivo de provincias, localidades y plantas industriales de Argentina"
         className="block h-full w-full"
-        style={{
-          touchAction: isCoarsePointer && selectedId === null && !touchFreeOrbit ? 'pan-y' : 'none',
-        }}
+        style={{ touchAction: 'none' }}
       />
 
       {/* Conectores vectoriales ultralivianos actualizados directo en DOM a 60 fps */}
@@ -1939,7 +2115,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       </svg>
 
       {/* Capa de emblemas y etiquetas proyectadas por GPU (translate3d) sin re-renders React */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div
+        ref={labelsOverlayRef}
+        className="pointer-events-none absolute inset-0 overflow-hidden"
+      >
         {overlayDescriptors.map((lbl) => {
           const bindLabelRef = (el: HTMLElement | null) => {
             if (el) labelElsRef.current.set(lbl.key, el);
@@ -2147,7 +2326,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           }`}
         >
           <MousePointerClick className="h-3.5 w-3.5" />
-          <span>{touchFreeOrbit ? 'Órbita 3D activa' : 'Tocá provincia o usá 2 dedos'}</span>
+          <span>{touchFreeOrbit ? 'Órbita 3D libre (1 dedo gira)' : '2 dedos: zoom · activar giro 3D'}</span>
         </button>
       )}
 
