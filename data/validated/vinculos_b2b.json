@@ -383,5 +383,180 @@
       "cita_ubicacion": "Pampa Energía Form 20-F FY2025 (26,9% co-controlling interest vía CIESA S.A., sistema troncal TGS y Complejo General Cerri)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-tgs-dow-etano",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "dow-pbbpolisur",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Etano por ducto dedicado de 8 pulgadas desde Complejo General Cerri (cliente exclusivo bajo contrato 2018 a dic. 2027)",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "dow-polo-bahia-blanca",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 334596,
+      "unidad": "t/año (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 y Tabla Liquids Sales (334.596 t de etano vendidas a PBBPolisur S.R.L. en 2025, frente a 309.894 t en 2024 y 394.370 t en 2023; contrato vigente mayo 2018 a 27/12/2027 por ARS 181.608,9 M)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 y Tabla Liquids Sales (334.596 t de etano vendidas a PBBPolisur S.R.L. en 2025, frente a 309.894 t en 2024 y 394.370 t en 2023; contrato vigente mayo 2018 a 27/12/2027 por ARS 181.608,9 M)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-cepu-ypf-vapor-cilc",
+    "proveedor_empresa_id": "central-puerto-sa",
+    "cliente_empresa_id": "ypf-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Vapor de proceso por cogeneración (Central Luján de Cuyo CHP bajo contrato a 15 años firmado en dic. 2017)",
+    "producto_id": null,
+    "planta_cliente_id": "ypf-cilc-lujan-de-cuyo",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 125,
+      "unidad": "t/h vapor",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 y 5 (planta cogeneradora Luján de Cuyo: hasta 125 t/h de vapor a refinería YPF Luján de Cuyo bajo contrato de 15 años desde 15/12/2017, COD 05/10/2019; 1.246 kt de vapor producidas en Luján de Cuyo en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 y 5 (planta cogeneradora Luján de Cuyo: hasta 125 t/h de vapor a refinería YPF Luján de Cuyo bajo contrato de 15 años desde 15/12/2017, COD 05/10/2019; 1.246 kt de vapor producidas en Luján de Cuyo en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-cepu-dow-eolica",
+    "proveedor_empresa_id": "central-puerto-sa",
+    "cliente_empresa_id": "dow-pbbpolisur",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Energía eléctrica renovable bajo contrato MATER a 6 años (Parque Eólico La Genoveva II / Puerto Energías Renovables S.A.U.)",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "dow-polo-bahia-blanca",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 80000,
+      "unidad": "MWh/año (80 GWh estimados)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (contratos privados MATER de Puerto Energías Renovables S.A.U. ex Vientos La Genoveva II S.A.: PBB Polisur S.R.L. / Dow Chemical, plazo 6 años y volumen estimado de 80 GWh/año)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (contratos privados MATER de Puerto Energías Renovables S.A.U. ex Vientos La Genoveva II S.A.: PBB Polisur S.R.L. / Dow Chemical, plazo 6 años y volumen estimado de 80 GWh/año)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-solalban-unipar-energia",
+    "proveedor_empresa_id": "solalban-energia-sa",
+    "cliente_empresa_id": "unipar-indupa",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Autogeneración térmica a gas (2 unidades Pratt & Whitney SwiftPac 60) con línea eléctrica dedicada sin pasar por el SADI",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "unipar-indupa-bahia-blanca",
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "dato",
+      "valor": 120,
+      "unidad": "MW instalados",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "albanesi-solalban-2026",
+        "fuente": "Ficha técnica institucional Central Solalban Energía S.A. (Bahía Blanca, 120 MW)",
+        "url": "https://www.albanesi.com.ar/en/en_solalban.php",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:2059da04511236381598964112dbd4846dcab34735f2f7a178c04307a9b8ccc7",
+        "cita_ubicacion": "Ficha oficial Central Solalban en albanesi.com.ar (58% Unipar Indupa S.A., 42% Albanesi S.A.; 120 MW a ciclo abierto con línea dedicada al complejo industrial en Bahía Blanca)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "albanesi-solalban-2026",
+      "fuente": "Ficha técnica institucional Central Solalban Energía S.A. (Bahía Blanca, 120 MW)",
+      "url": "https://www.albanesi.com.ar/en/en_solalban.php",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:2059da04511236381598964112dbd4846dcab34735f2f7a178c04307a9b8ccc7",
+      "cita_ubicacion": "Ficha oficial Central Solalban en albanesi.com.ar (58% Unipar Indupa S.A., 42% Albanesi S.A.; 120 MW a ciclo abierto con línea dedicada al complejo industrial en Bahía Blanca)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-transener-pampa-transmision",
+    "proveedor_empresa_id": "transener-sa",
+    "cliente_empresa_id": "pampa-energia-sa",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Concesión, operación y mantenimiento de red de transmisión eléctrica en alta tensión (86% del sistema argentino vía Transener y Transba)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "dato",
+      "valor": 22445,
+      "unidad": "km de líneas AT (15.456 Transener + 6.989 Transba)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación indirecta co-controlante de 26,3% vía Citelec S.A.; 15.456 km en Transener y 6.989 km en su controlada Transba al 31/12/2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (participación indirecta co-controlante de 26,3% vía Citelec S.A.; 15.456 km en Transener y 6.989 km en su controlada Transba al 31/12/2025)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -922,5 +922,47 @@
       "cita_ubicacion": "sde.gob.ar + SAGyP Estimaciones Agrícolas 2026 (cuenca algodonera Depto. Moreno, Quimilí, Santiago del Estero) · Verificación CUIT 30-52671272-9 vía API oficial BCRA (bcra-cuit-ldc-argentina-sa)",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "central-puerto-sa",
+    "razon_social": "Central Puerto S.A.",
+    "cuit": "33-65030549-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.centralpuerto.com/",
+    "hechos_verificables": "Mayor generadora privada de energía eléctrica de Argentina (6.933 MW instalados al 31/12/2025, cotizante NYSE: CEPU y BYMA: CEPU). Suministra hasta 125 t/h de vapor por cogeneración a la refinería de YPF en Luján de Cuyo bajo contrato a 15 años y energía renovable bajo contrato MATER a 6 años (80 GWh/año estimados) a Dow Argentina (PBBPolisur S.R.L.) en Bahía Blanca.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Items 4 y 5 (6.933 MW totales; Luján de Cuyo CHP 125 t/h vapor a YPF; MATER 80 GWh/año a PBBPolisur; 1.513.770.222 acciones ordinarias) + padrón BCRA CUIT 33-65030549-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "solalban-energia-sa",
+    "razon_social": "Solalban Energía S.A.",
+    "cuit": "30-71050505-1",
+    "empresa_matriz_id": "unipar-indupa",
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": 58,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://www.albanesi.com.ar/en/en_solalban.php",
+    "hechos_verificables": "Sociedad autogeneradora constituida en 2008 entre Unipar Indupa S.A.I.C. (58%) y Grupo Albanesi (42%). Opera la central térmica a gas de ciclo abierto de 120 MW (dos turbogrupos Pratt & Whitney SwiftPac 60 de 60 MW cada uno) en el Polo Petroquímico de Bahía Blanca, abasteciendo a la planta de Unipar Indupa mediante una línea eléctrica dedicada sin pasar por la red nacional e inyectando excedentes bajo Energía Plus al SADI.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "albanesi-solalban-2026",
+      "fuente": "Ficha técnica institucional Central Solalban Energía S.A. (Bahía Blanca, 120 MW)",
+      "url": "https://www.albanesi.com.ar/en/en_solalban.php",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:2059da04511236381598964112dbd4846dcab34735f2f7a178c04307a9b8ccc7",
+      "cita_ubicacion": "Ficha oficial Central Solalban en albanesi.com.ar (58% Unipar Indupa S.A., 42% Albanesi S.A., 120 MW, línea dedicada al proceso de Unipar Indupa) + padrón BCRA CUIT 30-71050505-1",
+      "confianza": "alta"
+    }
   }
 ]

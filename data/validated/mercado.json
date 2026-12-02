@@ -1,5 +1,5 @@
 {
-  "generado_en": "2026-11-28T13:53:01.760Z",
+  "generado_en": "2026-12-02T05:03:42.392Z",
   "fuente_edge_url": "https://rbjymgrimmrbetgbeios.supabase.co/functions/v1/market-quotes",
   "tipos_cambio": [
     {
@@ -7,33 +7,33 @@
       "nombre": "Dólar Oficial",
       "moneda_base": "USD",
       "moneda_destino": "ARS",
-      "compra": 1575,
-      "venta": 1625,
+      "compra": 1590,
+      "venta": 1640,
       "fuente": "DolarApi.com / BCRA (Oficial)",
       "fuente_url": "https://dolarapi.com/v1/dolares",
-      "fecha_actualizacion": "2026-11-27T18:55:00.000Z"
+      "fecha_actualizacion": "2026-12-01T18:00:00.000Z"
     },
     {
       "casa": "bolsa",
       "nombre": "Dólar MEP",
       "moneda_base": "USD",
       "moneda_destino": "ARS",
-      "compra": 1647.9,
-      "venta": 1661.9,
+      "compra": 1652.3,
+      "venta": 1659.7,
       "fuente": "DolarApi.com (referencia MEP)",
       "fuente_url": "https://dolarapi.com/v1/dolares",
-      "fecha_actualizacion": "2026-11-28T12:00:00.000Z"
+      "fecha_actualizacion": "2026-12-01T20:57:00.000Z"
     },
     {
       "casa": "contadoconliqui",
       "nombre": "Dólar CCL",
       "moneda_base": "USD",
       "moneda_destino": "ARS",
-      "compra": 1748.3,
-      "venta": 1751.3,
+      "compra": 1745.4,
+      "venta": 1747.1,
       "fuente": "DolarApi.com (referencia CCL)",
       "fuente_url": "https://dolarapi.com/v1/dolares",
-      "fecha_actualizacion": "2026-11-28T12:00:00.000Z"
+      "fecha_actualizacion": "2026-12-01T20:57:00.000Z"
     },
     {
       "casa": "usd_brl",
@@ -41,10 +41,10 @@
       "moneda_base": "USD",
       "moneda_destino": "BRL",
       "compra": null,
-      "venta": 5.5582,
+      "venta": 5.5769,
       "fuente": "Yahoo Finance (BRL=X)",
       "fuente_url": "https://finance.yahoo.com/quote/BRL=X",
-      "fecha_actualizacion": "2026-11-27T22:09:01.000Z"
+      "fecha_actualizacion": "2026-12-02T05:03:31.000Z"
     }
   ],
   "empresas": [
@@ -57,14 +57,14 @@
       "bolsa": "NYSE",
       "moneda_origen": "USD",
       "acciones_circulacion": 393312793,
-      "ultimo_precio": 31.85,
-      "cierre_previo": 33.28,
-      "variacion_dia_pct": -4.3,
-      "market_cap_origen": 12527012457.050001,
+      "ultimo_precio": 34.49,
+      "cierre_previo": 33.18,
+      "variacion_dia_pct": 3.95,
+      "market_cap_origen": 13565358230.570002,
       "nota_cotizacion": "Cotización ADR en NYSE (YPF) y acciones Clase D en BYMA (YPFD). Capitalización calculada sobre 393.312.793 acciones ordinarias totales auditadas al 31/12/2025.",
       "fuente_acciones": "YPF S.A. Form 20-F FY2025 ante SEC (393.312.793 acciones ordinarias Clases A+B+C+D al 31/12/2025)",
       "fuente_precio": "NYSE vía Yahoo Finance (YPF)",
-      "mercado_actualizado_en": "2026-11-27T18:00:23.000Z"
+      "mercado_actualizado_en": "2026-12-01T21:00:03.000Z"
     },
     {
       "empresa_id": "aluar-saic",
@@ -75,14 +75,14 @@
       "bolsa": "BYMA",
       "moneda_origen": "ARS",
       "acciones_circulacion": 2800000000,
-      "ultimo_precio": 852,
-      "cierre_previo": 846.5,
-      "variacion_dia_pct": 0.65,
-      "market_cap_origen": 2385600000000,
+      "ultimo_precio": 843,
+      "cierre_previo": 835,
+      "variacion_dia_pct": 0.96,
+      "market_cap_origen": 2360400000000,
       "nota_cotizacion": "Cotización directa en BYMA (acciones ordinarias VN $1). Capitalización calculada sobre 2.800.000.000 acciones auditadas ante CNV.",
       "fuente_acciones": "Estados Financieros Aluar 56° Ejercicio (CNV, 2.800.000.000 acciones)",
       "fuente_precio": "BYMA vía Yahoo Finance (ALUA.BA)",
-      "mercado_actualizado_en": "2026-11-27T20:59:58.000Z"
+      "mercado_actualizado_en": "2026-12-01T20:59:43.000Z"
     },
     {
       "empresa_id": "molinos-agro-sa",
@@ -93,14 +93,14 @@
       "bolsa": "BYMA",
       "moneda_origen": "ARS",
       "acciones_circulacion": 49082024,
-      "ultimo_precio": 18850,
-      "cierre_previo": 19150,
-      "variacion_dia_pct": -1.57,
-      "market_cap_origen": 925196152400,
+      "ultimo_precio": 19450,
+      "cierre_previo": 18700,
+      "variacion_dia_pct": 4.01,
+      "market_cap_origen": 954645366800,
       "nota_cotizacion": "Cotización directa en BYMA (MOLA). Capitalización calculada sobre 49.082.024 acciones ordinarias totales (Clase A + Clase B, CNV/BYMA).",
       "fuente_acciones": "Estados Contables y registro CNV/BYMA de Molinos Agro S.A. (49.082.024 acciones)",
       "fuente_precio": "BYMA vía Yahoo Finance (MOLA.BA)",
-      "mercado_actualizado_en": "2026-11-27T20:50:59.000Z"
+      "mercado_actualizado_en": "2026-12-01T20:31:59.000Z"
     },
     {
       "empresa_id": "pampa-energia-sa",
@@ -111,14 +111,14 @@
       "bolsa": "BYMA",
       "moneda_origen": "ARS",
       "acciones_circulacion": 1359606137,
-      "ultimo_precio": 4500,
-      "cierre_previo": 4327.5,
-      "variacion_dia_pct": 3.99,
-      "market_cap_origen": 6118227616500,
+      "ultimo_precio": 4467.5,
+      "cierre_previo": 4397.5,
+      "variacion_dia_pct": 1.59,
+      "market_cap_origen": 6074040417047.5,
       "nota_cotizacion": "Cotización directa en BYMA (PAMP) y ADS en NYSE (PAM, 1 ADS = 25 acciones). Capitalización calculada sobre 1.359.606.137 acciones ordinarias en circulación al 31/12/2025.",
       "fuente_acciones": "Pampa Energía S.A. Form 20-F FY2025 ante SEC (1.359.606.137 acciones en circulación al 31/12/2025)",
       "fuente_precio": "BYMA vía Yahoo Finance (PAMP.BA)",
-      "mercado_actualizado_en": "2026-11-27T20:59:48.000Z"
+      "mercado_actualizado_en": "2026-12-01T20:59:02.000Z"
     },
     {
       "empresa_id": "loma-negra-ciasa",
@@ -129,14 +129,14 @@
       "bolsa": "BYMA",
       "moneda_origen": "ARS",
       "acciones_circulacion": 583483151,
-      "ultimo_precio": 3070,
-      "cierre_previo": 2802.5,
-      "variacion_dia_pct": 9.55,
-      "market_cap_origen": 1791293273570,
+      "ultimo_precio": 3035,
+      "cierre_previo": 2925,
+      "variacion_dia_pct": 3.76,
+      "market_cap_origen": 1770871363285,
       "nota_cotizacion": "Cotización directa en BYMA (LOMA) y ADS en NYSE (LOMA, 1 ADS = 5 acciones). Capitalización calculada sobre 583.483.151 acciones ordinarias en circulación al 31/12/2025.",
       "fuente_acciones": "Loma Negra C.I.A.S.A. Form 20-F FY2025 ante SEC (583.483.151 acciones ordinarias al 31/12/2025)",
       "fuente_precio": "BYMA vía Yahoo Finance (LOMA.BA)",
-      "mercado_actualizado_en": "2026-11-27T20:59:56.000Z"
+      "mercado_actualizado_en": "2026-12-01T20:59:56.000Z"
     },
     {
       "empresa_id": "rio-tinto-litio-ar",
@@ -147,14 +147,14 @@
       "bolsa": "NYSE",
       "moneda_origen": "USD",
       "acciones_circulacion": 1627226528,
-      "ultimo_precio": 76.47,
-      "cierre_previo": 74.7,
-      "variacion_dia_pct": 2.37,
-      "market_cap_origen": 124434012596.16,
+      "ultimo_precio": 77.78,
+      "cierre_previo": 75.11,
+      "variacion_dia_pct": 3.55,
+      "market_cap_origen": 126565679347.84,
       "nota_cotizacion": "Cotización del grupo matriz global (NYSE: RIO). Refleja la valuación mundial de Rio Tinto y no exclusivamente sus operaciones de litio en Argentina.",
       "fuente_acciones": "Rio Tinto Form 20-F 2025 ante SEC (1.627.226.528 acciones ordinarias DLC al 31/12/2025)",
       "fuente_precio": "NYSE vía Yahoo Finance (RIO)",
-      "mercado_actualizado_en": "2026-11-27T18:00:02.000Z"
+      "mercado_actualizado_en": "2026-12-01T21:00:02.000Z"
     },
     {
       "empresa_id": "dow-pbbpolisur",
@@ -165,14 +165,14 @@
       "bolsa": "NYSE",
       "moneda_origen": "USD",
       "acciones_circulacion": 717534072,
-      "ultimo_precio": 30.2,
-      "cierre_previo": 30.25,
-      "variacion_dia_pct": -0.17,
-      "market_cap_origen": 21669528974.399998,
+      "ultimo_precio": 29.61,
+      "cierre_previo": 28.6,
+      "variacion_dia_pct": 3.53,
+      "market_cap_origen": 21246183871.92,
       "nota_cotizacion": "Cotización del grupo matriz global (NYSE: DOW). Refleja la valuación mundial de Dow Inc. y no exclusivamente el complejo PBBPolisur de Bahía Blanca.",
       "fuente_acciones": "Dow Inc. Form 10-K 2025 ante SEC (717.534.072 acciones ordinarias al 15/01/2026)",
       "fuente_precio": "NYSE vía Yahoo Finance (DOW)",
-      "mercado_actualizado_en": "2026-11-27T18:00:02.000Z"
+      "mercado_actualizado_en": "2026-12-01T21:00:02.000Z"
     },
     {
       "empresa_id": "unipar-indupa",
@@ -183,14 +183,14 @@
       "bolsa": "B3",
       "moneda_origen": "BRL",
       "acciones_circulacion": 113173265,
-      "ultimo_precio": 51.7,
-      "cierre_previo": 48.4,
-      "variacion_dia_pct": 6.82,
-      "market_cap_origen": 5851057800.5,
+      "ultimo_precio": 51.46,
+      "cierre_previo": 48.96,
+      "variacion_dia_pct": 5.11,
+      "market_cap_origen": 5823896216.900001,
       "nota_cotizacion": "Cotización del grupo matriz regional en Brasil (B3: UNIP6). Refleja la valuación consolidada de Unipar y no exclusivamente la planta de Bahía Blanca.",
       "fuente_acciones": "Unipar RI / B3 (113.173.265 acciones totales: ON UNIP3 + PNA UNIP5 + PNB UNIP6)",
       "fuente_precio": "B3 vía Yahoo Finance (UNIP6.SA)",
-      "mercado_actualizado_en": "2026-11-27T21:05:37.000Z"
+      "mercado_actualizado_en": "2026-12-01T21:05:48.000Z"
     },
     {
       "empresa_id": "profertil-sa",
@@ -245,6 +245,42 @@
       "fuente_acciones": null,
       "fuente_precio": null,
       "mercado_actualizado_en": null
+    },
+    {
+      "empresa_id": "central-puerto-sa",
+      "tipo_cotizacion": "directa_local",
+      "entidad_cotizante": "Central Puerto S.A. (BYMA: CEPU / NYSE: CEPU)",
+      "ticker": "CEPU",
+      "ticker_feed": "CEPU.BA",
+      "bolsa": "BYMA",
+      "moneda_origen": "ARS",
+      "acciones_circulacion": 1513770222,
+      "ultimo_precio": 1901,
+      "cierre_previo": 1832,
+      "variacion_dia_pct": 3.77,
+      "market_cap_origen": 2877677192022,
+      "nota_cotizacion": "Cotización directa en BYMA (CEPU) y ADS en NYSE (CEPU, 1 ADS = 10 acciones). Capitalización calculada sobre 1.513.770.222 acciones ordinarias en circulación al 31/12/2025.",
+      "fuente_acciones": "Central Puerto S.A. Form 20-F FY2025 ante SEC (1.513.770.222 acciones ordinarias al 31/12/2025)",
+      "fuente_precio": "BYMA vía Yahoo Finance (CEPU.BA)",
+      "mercado_actualizado_en": "2026-12-01T20:59:44.000Z"
+    },
+    {
+      "empresa_id": "tgs-sa",
+      "tipo_cotizacion": "directa_local",
+      "entidad_cotizante": "Transportadora de Gas del Sur S.A. (BYMA: TGSU2 / NYSE: TGS)",
+      "ticker": "TGSU2",
+      "ticker_feed": "TGSU2.BA",
+      "bolsa": "BYMA",
+      "moneda_origen": "ARS",
+      "acciones_circulacion": 752761058,
+      "ultimo_precio": 7360,
+      "cierre_previo": 7060,
+      "variacion_dia_pct": 4.25,
+      "market_cap_origen": 5540321386880,
+      "nota_cotizacion": "Cotización directa en BYMA (TGSU2, Clase B) y ADS en NYSE (TGS, 1 ADS = 5 acciones Clase B). Capitalización total calculada sobre 752.761.058 acciones ordinarias totales (405.192.594 Clase A + 347.568.464 Clase B) al 31/12/2025.",
+      "fuente_acciones": "TGS S.A. Form 20-F FY2025 ante SEC (752.761.058 acciones ordinarias Clases A+B al 31/12/2025)",
+      "fuente_precio": "BYMA vía Yahoo Finance (TGSU2.BA)",
+      "mercado_actualizado_en": "2026-12-01T20:59:02.000Z"
     }
   ]
 }

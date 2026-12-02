@@ -1188,6 +1188,17 @@
     "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"ARAUCO ARGENTINA S.A\", CUIT 33-56324011-9."
   },
   {
+    "fuente_id": "bcra-cuit-central-puerto-sa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 33-65030549-9)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/33650305499",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:f50e689e43b8d160e37363cacd449714ef5f943a4a0e3072c3e926b6f546e5f3",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social CENTRAL PUERTO S A en padrón BCRA."
+  },
+  {
     "fuente_id": "bcra-cuit-totalenergies-austral",
     "nombre": "Padrón fiscal BCRA Central de Deudores: TOTAL AUSTRAL SOCIEDAD ANONIMA SUCURSAL ARGENTINA (CUIT 30-56971934-4)",
     "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
@@ -1472,5 +1483,49 @@
     "hash": "sha256:5ecad7be37dd45b001e732ab17cfe4b52eaa907b63520d8352895791454df04d",
     "archivo_raw": null,
     "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"FERROSUR ROCA S A\", CUIT 30-65511804-3."
+  },
+  {
+    "fuente_id": "tgs-sec-20f-2025",
+    "nombre": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "U.S. SEC EDGAR / TGS S.A.",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+    "archivo_raw": null,
+    "notas": "Form 20-F FY2025 de TGS S.A.: contrato de etano a PBBPolisur (334.596 t en 2025), Complejo General Cerri (47 MMm3/d) y 752.761.058 acciones ordinarias al 31/12/2025."
+  },
+  {
+    "fuente_id": "cepu-sec-20f-2025",
+    "nombre": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "U.S. SEC EDGAR / Central Puerto S.A.",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+    "archivo_raw": null,
+    "notas": "Form 20-F FY2025 de Central Puerto S.A.: cogeneración de vapor con YPF Luján de Cuyo (125 t/h), PPA eólico MATER con PBBPolisur S.R.L. (80 GWh/año) y 1.513.770.222 acciones ordinarias al 31/12/2025."
+  },
+  {
+    "fuente_id": "bcra-cuit-solalban-energia-sa",
+    "nombre": "Central de Deudores del Sistema Financiero (CUIT 30-71050505-1)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30710505051",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:afce58e5eaceab125451eb93ac81aaba710baa257478c813ca58cd0ef1d8107e",
+    "archivo_raw": null,
+    "notas": "Validación oficial de CUIT y razón social SOLALBAN ENERGIA S.A. en padrón BCRA."
+  },
+  {
+    "fuente_id": "albanesi-solalban-2026",
+    "nombre": "Ficha técnica institucional Central Solalban Energía S.A. (Bahía Blanca, 120 MW)",
+    "organismo": "Grupo Albanesi / Solalban Energía S.A.",
+    "tipo": "empresa",
+    "url": "https://www.albanesi.com.ar/en/en_solalban.php",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:2059da04511236381598964112dbd4846dcab34735f2f7a178c04307a9b8ccc7",
+    "archivo_raw": null,
+    "notas": "Participación accionaria 58% Unipar Indupa / 42% Albanesi S.A., 120 MW instalados (2×60 MW) y suministro dedicado a planta de Unipar Indupa en Bahía Blanca."
   }
 ]
