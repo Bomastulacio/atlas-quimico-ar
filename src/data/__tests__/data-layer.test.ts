@@ -141,7 +141,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(getDepartamentos()).toHaveLength(43);
   });
 
-  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 45 plantas', () => {
+  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 53 plantas', () => {
     const continental = getGeoContinental();
     const antartida = getGeoAntartidaIslas();
     const manifestGeo = getGeoManifest();
@@ -158,7 +158,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(48);
+    expect(totalPlantas).toBe(53);
   });
 
   it('alinea 1:1 los 43 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
@@ -183,9 +183,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(52);
+    expect(empresas).toHaveLength(55);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(35);
+    expect(operadorasConPlanta).toHaveLength(39);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -196,7 +196,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(52);
+    expect(searchEmpItems).toHaveLength(55);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -204,8 +204,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(52);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(48);
+    expect(cov.totales.empresasVerificadas).toBe(55);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(53);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -338,19 +338,19 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf).toBeDefined();
     expect(ypf.empresa.cuit).toBe('30-54668997-9');
     expect(ypf.provincias.map((p) => p.provincia_id).sort()).toEqual(['06', '50', '58']);
-    expect(ypf.plantas).toHaveLength(3);
+    expect(ypf.plantas).toHaveLength(4);
     expect(ypf.unidadesCount).toBe(8);
     expect(ypf.complejosPorProvincia).toHaveLength(3);
     expect(ypf.mercado?.ticker).toBe('YPF');
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 49 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 52 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(49);
+    expect(conCuit).toHaveLength(52);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -460,20 +460,20 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 52 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
+  it('valida los 55 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(52);
+    expect(empresas).toHaveLength(55);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
       expect(logo, `Falta logo PNG para ${emp.empresa_id}`).not.toBeNull();
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(52);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(55);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
-    expect(multiPlant).toEqual(['06056', '06245', '50063', '58035', '82084', '82119']);
+    expect(multiPlant).toEqual(['06056', '06245', '50063', '58014', '58035', '82084', '82119']);
   });
 
   it('verifica empresas relacionadas y red B2B del Polo Petroquímico (TGS, Central Puerto, Solalban, Transener)', () => {
@@ -511,9 +511,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(vmos.empresa.cuit).toBe('30-71871335-4');
     expect(vmos.empresa.rol_societario).toBe('vpu_rigi');
     expect(vmos.vinculosComoProveedor.map((v) => v.cliente_empresa_id).sort()).toEqual([
+      'chevron-argentina-srl',
+      'gyp-neuquen-sa',
       'pampa-energia-sa',
       'pan-american-energy',
       'pluspetrol-sa',
+      'shell-argentina-sa',
       'tecpetrol-sa',
       'vista-energy-ar',
       'ypf-sa',
@@ -545,6 +548,31 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const loma = mega.plantas.find((p) => p.planta_id === 'mega-loma-la-lata')!;
     expect(loma.departamento_id).toBe('58035');
     expect(loma.capacidad.estado).toBe('sin_datos');
+
+    const shell = getFichaEmpresa('shell-argentina-sa')!;
+    expect(shell.empresa.cuit).toBe('30-69557093-3');
+    expect(shell.plantas.map((p) => p.planta_id)).toEqual(['shell-sierras-blancas-anelo']);
+
+    const chevron = getFichaEmpresa('chevron-argentina-srl')!;
+    expect(chevron.empresa.cuit).toBe('30-52347924-1');
+    expect(chevron.vinculosComoCliente.map((v) => v.vinculo_id)).toEqual(
+      expect.arrayContaining(['b2b-vmos-chevron-oleoducto', 'b2b-oldelval-chevron-oleoducto'])
+    );
+
+    const gyp = getFichaEmpresa('gyp-neuquen-sa')!;
+    expect(gyp.empresa.cuit).toBe('30-71082077-1');
+    expect(gyp.empresa.tipo_capital).toBe('estatal');
+    expect(gyp.vinculosComoCliente.map((v) => v.vinculo_id)).toContain('b2b-vmos-gyp-oleoducto');
+
+    const anelo = getMapaDepartamentosData().find((d) => d.departamento.departamento_id === '58014')!;
+    expect(anelo.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'pluspetrol-la-calera-anelo',
+      'shell-sierras-blancas-anelo',
+      'tecpetrol-fortin-de-piedra-anelo',
+      'tgs-tratayen-anelo',
+      'vista-bajada-del-palo-oeste-anelo',
+      'ypf-loma-campana-anelo',
+    ]);
   });
 
   it('valida las 6 fotografias industriales editoriales (WebP + JPG) por rubro (Etapa 16)', () => {

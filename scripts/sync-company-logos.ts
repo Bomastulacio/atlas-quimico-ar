@@ -278,6 +278,24 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
   'otasa-sa': {
     aliasTo: 'ypf-sa',
   },
+  'shell-argentina-sa': {
+    wikimediaFiles: ['File:Shell logo.svg', 'File:Royal Dutch Shell logo.svg'],
+    webPages: ['https://www.shell.com.ar/'],
+    domain: 'shell.com.ar',
+  },
+  'chevron-argentina-srl': {
+    wikimediaFiles: ['File:Chevron Logo.svg', 'File:Chevron Corporation logo.svg'],
+    webPages: ['https://www.chevron.com/worldwide/argentina'],
+    domain: 'chevron.com',
+  },
+  'gyp-neuquen-sa': {
+    directUrls: [
+      'https://www.gypnqn.com.ar/img/logo2023.png',
+      'https://www.gypnqn.com.ar/images/preloader/GyP_Logo%20Nuevo_Chico.PNG',
+    ],
+    webPages: ['https://www.gypnqn.com.ar/'],
+    domain: 'gypnqn.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

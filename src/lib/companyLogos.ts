@@ -307,9 +307,9 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "src": "/logos/empresas/hidroelectrica-futaleufu-sa.png",
     "width": 160,
     "height": 159,
-    "surface": "dark",
+    "surface": "light",
     "sha256": "sha256:931455a3e6a077e64149f16ad2e1e65248670189c0ce77d33d03996beafa02b2",
-    "sourceUrl": "https://www.chfutaleufu.com.ar/images/headerHome1.jpg",
+    "sourceUrl": "local-existing",
     "originKind": "official_site"
   },
   "infa-sau": {
@@ -480,6 +480,36 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "surface": "dark",
     "sha256": "sha256:2dc84987a6761d2b470d34e06fe53f23941513c9f98d3acd26434c727c17eb24",
     "sourceUrl": "https://www.pluspetrol.net/images/brand.svg",
+    "originKind": "official_site"
+  },
+  "shell-argentina-sa": {
+    "empresaId": "shell-argentina-sa",
+    "src": "/logos/empresas/shell-argentina-sa.png",
+    "width": 71,
+    "height": 67,
+    "surface": "light",
+    "sha256": "sha256:5135f3696f18fc6caf62f33fafc02c33cb06e34e0b1bffabace0da431275cab0",
+    "sourceUrl": "https://www.shell.com.ar/etc.clientlibs/amidala/clientlibs/theme-base/resources/favicon/favicon.svg",
+    "originKind": "official_site"
+  },
+  "chevron-argentina-srl": {
+    "empresaId": "chevron-argentina-srl",
+    "src": "/logos/empresas/chevron-argentina-srl.png",
+    "width": 143,
+    "height": 160,
+    "surface": "light",
+    "sha256": "sha256:3efc500c40a00ccdcbe15c655f224b8e7961fbceccecc8fc9a23f39f8682f0b2",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/86/Chevron_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "gyp-neuquen-sa": {
+    "empresaId": "gyp-neuquen-sa",
+    "src": "/logos/empresas/gyp-neuquen-sa.png",
+    "width": 79,
+    "height": 35,
+    "surface": "light",
+    "sha256": "sha256:d0ab016c6cfdb2218d790c179f0b13e0008789a4888792043afd7d455349af3d",
+    "sourceUrl": "https://www.gypnqn.com.ar/img/logo2023.png",
     "originKind": "official_site"
   },
   "minera-del-altiplano-sa": {
