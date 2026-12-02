@@ -24,7 +24,7 @@ interface ProvinceSidePanelProps {
   onCloseDrawer?: () => void;
 }
 
-const PANEL_EASE = [0.22, 1, 0.36, 1] as const;
+const PANEL_EASE = [0.23, 1, 0.32, 1] as const;
 
 const COBERTURA_META: Record<
   CoberturaDatos,
@@ -175,10 +175,10 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
         {selectedDepartamento ? (
           <motion.div
             key={`dept-${selectedDepartamento.departamento.departamento_id}`}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -8 }}
-            transition={{ duration: 0.2, ease: PANEL_EASE }}
+            initial={{ opacity: 0, y: 4, filter: 'blur(2px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
+            transition={{ duration: 0.17, ease: PANEL_EASE }}
             className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">
@@ -480,10 +480,10 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
         ) : selected ? (
           <motion.div
             key={selected.provincia.provincia_id}
-            initial={{ opacity: 0, x: 10 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -8 }}
-            transition={{ duration: 0.2, ease: PANEL_EASE }}
+            initial={{ opacity: 0, y: 4, filter: 'blur(2px)' }}
+            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
+            transition={{ duration: 0.17, ease: PANEL_EASE }}
             className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">

@@ -59,7 +59,7 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
 
   return (
     <div
-      className={`mt-5 rounded-xl border p-4 ${isGlobalParent
+      className={`mt-5 rounded-[16px] border p-4 shadow-[0_1px_2px_rgba(12,29,51,0.04),0_8px_20px_-14px_rgba(12,29,51,0.08)] ${isGlobalParent
         ? 'border-dashed border-ochre-metal/40 bg-[#FDF7F3]'
         : 'border-cobalt/35 bg-[#EBF4FC]'
         }`}

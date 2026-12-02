@@ -46,6 +46,12 @@
   --text-sm: 0.8125rem;
 }
 
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
 @layer base {
   html {
     background-color: var(--color-stone-bg);
@@ -210,6 +216,7 @@
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.65;
+  text-wrap: pretty;
   color: var(--color-ink-muted);
   margin-bottom: 1rem;
 }
@@ -643,32 +650,84 @@
   }
 }
 
-/* Micro-interacciones táctiles estilo Bencho.dev (física seca, feedback inmediato y cero rebote excesivo) */
-.bencho-press {
-  transition:
-    transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease,
-    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1);
+/* Superficies con borde hairline y sombra multicapa (jerarquía sin ruido de bordes pesados) */
+.atlas-surface {
+  background-color: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px rgba(12, 29, 51, 0.068),
+    0 1px 2px rgba(12, 29, 51, 0.04),
+    0 10px 26px -14px rgba(12, 29, 51, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
 }
 
-.bencho-press:hover:not(:disabled) {
-  transform: translateY(-1px);
+.atlas-surface-interactive {
+  background-color: #ffffff;
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px rgba(12, 29, 51, 0.068),
+    0 1px 2px rgba(12, 29, 51, 0.04),
+    0 10px 26px -14px rgba(12, 29, 51, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition:
+    transform 160ms var(--ease-out),
+    box-shadow 200ms var(--ease-out),
+    background-color 160ms var(--ease-out);
+}
+
+.atlas-surface-panel {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 1px rgba(12, 29, 51, 0.08),
+    0 2px 4px rgba(12, 29, 51, 0.04),
+    0 24px 60px -20px rgba(12, 29, 51, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.atlas-arrow-nudge {
+  transition: transform 180ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .atlas-surface-interactive:hover {
+    box-shadow:
+      0 0 0 1px rgba(14, 107, 168, 0.3),
+      0 2px 6px rgba(12, 29, 51, 0.05),
+      0 18px 38px -16px rgba(14, 107, 168, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  }
+
+  .group:hover .atlas-arrow-nudge {
+    transform: translateX(2px);
+  }
+}
+
+.atlas-surface-interactive:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+/* Micro-interacciones táctiles (curvas ease-out rápidas, hover acotado a puntero fino y escala al presionar) */
+.bencho-press {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 160ms var(--ease-out),
+    border-color 160ms var(--ease-out),
+    color 160ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
 
 .bencho-press:active:not(:disabled) {
-  transform: translateY(0) scale(0.975);
+  transform: scale(0.97);
 }
 
 .bencho-card-enter {
-  animation: bencho-card-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: bencho-card-in 200ms var(--ease-out) both;
 }
 
 @keyframes bencho-card-in {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(5px);
   }
 
   to {
@@ -689,19 +748,23 @@
 }
 
 .pfd-svg-target {
-  transition: opacity 180ms ease, filter 180ms ease;
+  transition: opacity 160ms var(--ease-out), filter 160ms var(--ease-out);
 }
 
-.pfd-svg-target:hover {
-  filter: drop-shadow(0 2px 6px rgba(10, 66, 224, 0.14));
+@media (hover: hover) and (pointer: fine) {
+  .pfd-svg-target:hover {
+    filter: drop-shadow(0 2px 6px rgba(10, 66, 224, 0.14));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
+  .atlas-surface-interactive,
+  .atlas-surface-interactive:active:not(:disabled),
+  .atlas-arrow-nudge,
   .bencho-press,
-  .bencho-press:hover:not(:disabled),
   .bencho-press:active:not(:disabled),
-  .bencho-card-enter {
+  .bencho-card-enter,
+  .pfd-svg-target {
     transform: none;
     animation: none;
     transition: none;

@@ -13,6 +13,7 @@ import {
   ZoomOut,
 } from 'lucide-react';
 import type { Fuente, PfdCorriente, PfdEquipo, PfdLimiteBateria, PfdProceso } from '@/schemas';
+import { showAtlasToast } from '@/lib/atlasToast';
 import { PfdEquipmentSymbol } from './pfd/PfdEquipmentSymbol';
 
 interface ProcessPfdDiagramProps {
@@ -312,6 +313,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
         a.href = canvas.toDataURL('image/png');
         a.download = `pfd-${pfd.producto_id}-iso10628.png`;
         a.click();
+        showAtlasToast('Plano PFD descargado en PNG', 'success');
       }
       URL.revokeObjectURL(url);
     };
@@ -373,7 +375,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             aria-pressed={wheelZoomEnabled}
             onClick={() => setWheelZoomEnabled((v) => !v)}
             title="Si está activo, la rueda del mouse hace zoom directo sobre el plano sin necesidad de apretar Ctrl"
-            className={`bencho-press min-w-[144px] cursor-pointer rounded-lg border px-2.5 py-1 text-center font-medium whitespace-nowrap transition-colors ${wheelZoomEnabled
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${wheelZoomEnabled
               ? 'border-ochre-metal bg-ochre-metal text-white'
               : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
               }`}
@@ -385,7 +387,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
             aria-label="Acercar PFD"
-            className="bencho-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -393,7 +395,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
             aria-label="Alejar PFD"
-            className="bencho-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
@@ -401,7 +403,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={handleResetView}
             aria-label="Restablecer vista PFD"
-            className="bencho-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -409,7 +411,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="bencho-press inline-flex min-w-[162px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium whitespace-nowrap text-ink hover:border-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink hover:border-cobalt"
           >
             {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             <span>{expanded ? 'Ver con panel lateral' : 'Ampliar plano'}</span>
@@ -1095,9 +1097,8 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
         {/* Panel inspector siempre visible al costado derecho del plano */}
         <aside
           aria-live="polite"
-          className={`flex min-h-[420px] flex-col rounded-2xl border border-rule bg-white p-5 shadow-2xs lg:min-h-[540px] ${
-            expanded ? '' : 'lg:col-span-4'
-          }`}
+          className={`flex min-h-[420px] flex-col rounded-2xl border border-rule bg-white p-5 shadow-2xs lg:min-h-[540px] ${expanded ? '' : 'lg:col-span-4'
+            }`}
         >
           {selection.kind === 'equipo' && selectedEquipo ? (
             <div key={`eq-${selectedEquipo.tag}`} className="bencho-card-enter space-y-4">

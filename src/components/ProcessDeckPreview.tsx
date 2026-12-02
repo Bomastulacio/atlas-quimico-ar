@@ -29,7 +29,7 @@ interface ProcessDeckPreviewProps {
   esEjemplo: boolean;
 }
 
-const EASE = [0.22, 1, 0.36, 1] as const;
+const EASE = [0.23, 1, 0.32, 1] as const;
 
 const SPRING_TAB = {
   type: 'spring' as const,
@@ -91,7 +91,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
   return (
     <a
       href={`/productos/${producto.producto_id}`}
-      className={`bencho-press group relative flex h-[416px] flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)] ${className}`}
+      className={`atlas-surface-interactive group relative flex h-[416px] flex-col justify-between overflow-hidden rounded-[20px] ${className}`}
     >
       {/* Cabecera fotográfica editorial sin personas fundida hacia blanco porcelana */}
       <div>
@@ -105,7 +105,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
               height={media.height}
               loading="lazy"
               decoding="async"
-              className="h-full w-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.04]"
+              className="h-full w-full object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:scale-[1.03]"
             />
           </picture>
           <div
@@ -163,9 +163,9 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
               {item.metricaValor}
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt transition-colors duration-150 group-hover:bg-ochre-metal group-hover:text-white">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:bg-ochre-metal group-hover:text-white">
             <span>Ficha y PFD</span>
-            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+            <ArrowRight className="atlas-arrow-nudge h-3.5 w-3.5" />
           </span>
         </div>
       </div>
@@ -339,14 +339,14 @@ export function ProcessDeckPreview({
           {activeView === 'cadenas' && (
             <motion.div
               key="cadenas-view"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EASE }}
+              initial={{ opacity: 0, y: 5, filter: 'blur(2px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
+              transition={{ duration: 0.18, ease: EASE }}
               className="space-y-6"
             >
-              {/* Bloque 1 estilo Bencho Image Accordion: 6 rubros industriales en fotografía */}
-              <div className="rounded-2xl border border-rule bg-white p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-5">
+              {/* Bloque 1 estilo Bencho Image Accordion con radios concéntricos */}
+              <div className="atlas-surface rounded-[20px] p-4 sm:p-5">
                 <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-[13px]">
                     <Layers className="h-4 w-4 text-cobalt" />
@@ -395,7 +395,7 @@ export function ProcessDeckPreview({
                           flexGrow: isExpanded ? 3.2 : 1,
                           flexBasis: 0,
                         }}
-                        className={`group relative flex min-w-[88px] cursor-pointer flex-col justify-end overflow-hidden rounded-xl border text-left transition-[flex-grow,border-color,box-shadow] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`group relative flex min-w-[88px] cursor-pointer flex-col justify-end overflow-hidden rounded-[14px] border text-left transition-[flex-grow,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                           isSelected
                             ? 'border-cobalt ring-2 ring-cobalt/35 shadow-[0_18px_36px_-16px_rgba(14,107,168,0.45)]'
                             : 'border-rule/70 hover:border-cobalt/50'
@@ -410,14 +410,14 @@ export function ProcessDeckPreview({
                             height={media.height}
                             loading="lazy"
                             decoding="async"
-                            className={`h-full w-full object-cover object-center transition-transform duration-700 ${
-                              isExpanded ? 'scale-105' : 'scale-100 opacity-85'
+                            className={`h-full w-full object-cover object-center transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                              isExpanded ? 'scale-[1.03]' : 'scale-100 opacity-85'
                             }`}
                           />
                         </picture>
                         <div
                           aria-hidden="true"
-                          className={`pointer-events-none absolute inset-0 transition-opacity duration-300 ${
+                          className={`pointer-events-none absolute inset-0 transition-opacity duration-200 ${
                             isExpanded
                               ? 'bg-gradient-to-t from-[#081A2E]/94 via-[#081A2E]/50 to-transparent'
                               : 'bg-gradient-to-t from-[#081A2E]/92 via-[#081A2E]/60 to-[#081A2E]/25'
@@ -541,14 +541,14 @@ export function ProcessDeckPreview({
           {activeView === 'proceso' && activeBundle && (
             <motion.div
               key="proceso"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.2, ease: EASE }}
+              initial={{ opacity: 0, y: 5, filter: 'blur(2px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
+              transition={{ duration: 0.18, ease: EASE }}
               className="space-y-4"
             >
               {/* Dock táctil horizontal de procesos verificados con flechas navegables */}
-              <div className="relative flex items-center gap-1 rounded-xl border border-rule bg-white p-1.5 shadow-2xs">
+              <div className="atlas-surface relative flex items-center gap-1 rounded-[16px] p-1.5">
                 <button
                   type="button"
                   onClick={() => processDockRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
@@ -606,7 +606,7 @@ export function ProcessDeckPreview({
                 </button>
               </div>
 
-              <div className="grid overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_18px_42px_-24px_rgba(12,29,51,0.16)] lg:grid-cols-12">
+              <div className="atlas-surface grid overflow-hidden rounded-[20px] lg:grid-cols-12">
                 {/* Izquierda: Secuencia interactiva de etapas */}
                 <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-7 lg:border-r lg:border-rule">
                   <div>

@@ -5,6 +5,7 @@ import type {
   MercadoSnapshot,
   TipoCambioRegistro,
 } from '@/schemas';
+import { showAtlasToast } from './atlasToast';
 
 export type LiveMarketMode = 'snapshot' | 'live_dolarapi' | 'live_edge';
 
@@ -231,7 +232,10 @@ export function useLiveMarket(initialSnapshot: MercadoSnapshot): UseLiveMarketRe
   const refreshNow = useCallback(async () => {
     setIsRefreshing(true);
     try {
-      await fetchMarketShared(initialSnapshot, true);
+      const updated = await fetchMarketShared(initialSnapshot, true);
+      if (updated) {
+        showAtlasToast('Cotizaciones actualizadas', 'success');
+      }
     } finally {
       setIsRefreshing(false);
     }

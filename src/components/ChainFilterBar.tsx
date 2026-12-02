@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ChevronDown, ChevronLeft, ChevronRight, Grid2X2, X } from 'lucide-react';
 import type { Producto } from '@/schemas';
 import { getCategoryAccent } from '@/lib/categoryAccent';
@@ -138,75 +138,83 @@ export const ChainFilterBar = memo(function ChainFilterBar({
           />
         </button>
 
-        {catalogOpen && (
-          <div className="absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2.5rem),680px)] rounded-2xl border border-rule bg-white p-4 shadow-[0_28px_64px_-20px_rgba(12,29,51,0.34)]">
-            <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
-              <div className="flex items-center gap-2">
-                <span className="text-[13.5px] font-medium text-ink">
-                  Elegí una cadena por rubro ({productos.length})
-                </span>
-                {selectedProductId && (
-                  <button
-                    type="button"
-                    onClick={() => handlePickFromCatalog(null)}
-                    className="cursor-pointer rounded-full border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[11.5px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
-                  >
-                    Ver todas
-                  </button>
-                )}
-              </div>
-              <button
-                type="button"
-                onClick={() => setCatalogOpen(false)}
-                aria-label="Cerrar selector de cadenas"
-                className="cursor-pointer rounded-lg p-1 text-ink-muted hover:bg-stone-bg hover:text-ink"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-
-            <div className="grid max-h-[55vh] gap-4 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
-              {groupedByCat.map((grp) => (
-                <div key={grp.categoria} className="space-y-1.5">
-                  <p className="text-[12px] font-medium text-ink-muted">{grp.label}</p>
-                  <div className="flex flex-col gap-1">
-                    {grp.items.map((prod) => {
-                      const active = selectedProductId === prod.producto_id;
-                      return (
-                        <button
-                          key={prod.producto_id}
-                          type="button"
-                          onClick={() =>
-                            handlePickFromCatalog(active ? null : prod.producto_id)
-                          }
-                          className={`flex cursor-pointer items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-[12.5px] transition-colors ${
-                            active
-                              ? 'border-cobalt bg-cobalt font-medium text-white'
-                              : 'border-rule/75 bg-[#F8FBFE] text-ink hover:border-cobalt/50 hover:bg-white'
-                          }`}
-                        >
-                          <span className="inline-flex min-w-0 items-center gap-1.5">
-                            <ProductIcon iconId={prod.icono_id} size={13} />
-                            <span className="truncate">{shortChainLabel(prod)}</span>
-                          </span>
-                          {prod.formula_quimica && (
-                            <span
-                              className={`shrink-0 text-[11px] tabular-nums ${
-                                active ? 'text-white/80' : 'text-ink-muted'
-                              }`}
-                            >
-                              {prod.formula_quimica}
-                            </span>
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
+        <AnimatePresence>
+          {catalogOpen && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: -4 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: -4 }}
+              transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
+              className="atlas-surface-panel absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2.5rem),680px)] origin-top-left rounded-[18px] bg-white p-4"
+            >
+              <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[13.5px] font-medium text-ink">
+                    Elegí una cadena por rubro ({productos.length})
+                  </span>
+                  {selectedProductId && (
+                    <button
+                      type="button"
+                      onClick={() => handlePickFromCatalog(null)}
+                      className="bencho-press cursor-pointer rounded-full border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[11.5px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
+                    >
+                      Ver todas
+                    </button>
+                  )}
                 </div>
-              ))}
-            </div>
-          </div>
-        )}
+                <button
+                  type="button"
+                  onClick={() => setCatalogOpen(false)}
+                  aria-label="Cerrar selector de cadenas"
+                  className="bencho-press cursor-pointer rounded-[10px] p-1 text-ink-muted hover:bg-stone-bg hover:text-ink"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="grid max-h-[55vh] gap-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                {groupedByCat.map((grp) => (
+                  <div key={grp.categoria} className="space-y-1.5">
+                    <p className="text-[12px] font-medium text-ink-muted">{grp.label}</p>
+                    <div className="flex flex-col gap-1">
+                      {grp.items.map((prod) => {
+                        const active = selectedProductId === prod.producto_id;
+                        return (
+                          <button
+                            key={prod.producto_id}
+                            type="button"
+                            onClick={() =>
+                              handlePickFromCatalog(active ? null : prod.producto_id)
+                            }
+                            className={`flex cursor-pointer items-center justify-between gap-2 rounded-[10px] border px-2.5 py-1.5 text-left text-[12.5px] transition-colors duration-150 ${
+                              active
+                                ? 'border-cobalt bg-cobalt font-medium text-white'
+                                : 'border-rule/75 bg-[#F8FBFE] text-ink hover:border-cobalt/50 hover:bg-white'
+                            }`}
+                          >
+                            <span className="inline-flex min-w-0 items-center gap-1.5">
+                              <ProductIcon iconId={prod.icono_id} size={13} />
+                              <span className="truncate">{shortChainLabel(prod)}</span>
+                            </span>
+                            {prod.formula_quimica && (
+                              <span
+                                className={`shrink-0 text-[11px] tabular-nums ${
+                                  active ? 'text-white/80' : 'text-ink-muted'
+                                }`}
+                              >
+                                {prod.formula_quimica}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
 
       {/* Rail horizontal navegable con flechas y rueda sin bloqueo */}
@@ -226,7 +234,17 @@ export const ChainFilterBar = memo(function ChainFilterBar({
           <ChevronLeft className="h-3.5 w-3.5" />
         </button>
 
-        <div className="relative min-w-0 flex-1 overflow-hidden">
+        <div
+          className="relative min-w-0 flex-1 overflow-hidden"
+          style={
+            canScrollLeft || canScrollRight
+              ? {
+                  maskImage: `linear-gradient(to right, ${canScrollLeft ? 'transparent 0%, black 22px' : 'black 0%'}, ${canScrollRight ? 'black calc(100% - 24px), transparent 100%' : 'black 100%'})`,
+                  WebkitMaskImage: `linear-gradient(to right, ${canScrollLeft ? 'transparent 0%, black 22px' : 'black 0%'}, ${canScrollRight ? 'black calc(100% - 24px), transparent 100%' : 'black 100%'})`,
+                }
+              : undefined
+          }
+        >
           <div
             ref={railRef}
             onScroll={updateScrollEdges}
@@ -287,12 +305,6 @@ export const ChainFilterBar = memo(function ChainFilterBar({
               );
             })}
           </div>
-          {canScrollRight && (
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 right-0 top-0 w-8 bg-gradient-to-l from-[#DFECF7] to-transparent"
-            />
-          )}
         </div>
 
         <button

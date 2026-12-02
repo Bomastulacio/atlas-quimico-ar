@@ -1,6 +1,6 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { geoGraticule, geoPath, geoStereographic, geoTransverseMercator } from 'd3-geo';
-import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig, useDragControls } from 'motion/react';
 import { ArrowRight, Box, Layers, MapPin, Minus, Move, Plus, RotateCcw, X } from 'lucide-react';
 import type { Departamento, Planta, Producto } from '@/schemas';
 import type {
@@ -44,6 +44,13 @@ const INSET_H = 206;
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 18;
+
+const SPRING_TAB = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 34,
+  mass: 0.85,
+};
 
 const PIN_OFFSETS: Record<string, [number, number]> = {
   '06': [12, 16],
@@ -170,6 +177,7 @@ export function ArgentinaMapExplorer({
   const [is3D, setIs3D] = useState(true);
   const [userLocked2D, setUserLocked2D] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
+  const drawerDragControls = useDragControls();
 
   const dragRef = useRef<{
     active: boolean;
@@ -1029,7 +1037,7 @@ export function ArgentinaMapExplorer({
     <MotionConfig reducedMotion="user">
       <div className="rounded-2xl border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
         {/* Cabecera integrada de la hoja del mapa */}
-        <div className="flex flex-col gap-3 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-4 py-3.5 sm:gap-4 sm:px-7 sm:py-5">
+        <div className="flex flex-col gap-4 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -1053,8 +1061,8 @@ export function ArgentinaMapExplorer({
                 aria-pressed={showAllDeptos}
                 onClick={() => setShowAllDeptos((prev) => !prev)}
                 className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${showAllDeptos
-                    ? 'border-cobalt bg-cobalt text-white shadow-xs'
-                    : 'border-rule bg-stone-bg text-ink hover:border-cobalt/50 hover:text-cobalt'
+                  ? 'border-cobalt bg-cobalt text-white shadow-xs'
+                  : 'border-rule bg-stone-bg text-ink hover:border-cobalt/50 hover:text-cobalt'
                   }`}
               >
                 <MapPin className="h-3.5 w-3.5" />
@@ -1192,7 +1200,7 @@ export function ArgentinaMapExplorer({
             {is3D ? (
               <Suspense
                 fallback={
-                  <div className="flex h-[370px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[600px] lg:h-[720px]">
+                  <div className="flex h-[430px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[600px] lg:h-[720px]">
                     Iniciando relieve cartográfico 3D...
                   </div>
                 }
@@ -1918,10 +1926,9 @@ export function ArgentinaMapExplorer({
                             key={pl.planta_id}
                             type="button"
                             onClick={() => handleSelectPlanta3D(pl)}
-                            className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${
-                              isSel
-                                ? 'border-cobalt bg-cobalt text-white shadow-2xs'
-                                : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
+                            className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${isSel
+                              ? 'border-cobalt bg-cobalt text-white shadow-2xs'
+                              : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
                               }`}
                           >
                             <CompanyLogo
@@ -2054,9 +2061,8 @@ export function ArgentinaMapExplorer({
           <div
             ref={sidePanelAnchorRef}
             id="panel-territorial"
-            className={`scroll-mt-20 border-t border-rule lg:relative lg:border-t-0 lg:col-span-5 xl:col-span-4 ${
-              selectedData ? 'hidden lg:block' : 'block'
-            }`}
+            className={`scroll-mt-20 border-t border-rule lg:relative lg:border-t-0 lg:col-span-5 xl:col-span-4 ${selectedData ? 'hidden lg:block' : 'block'
+              }`}
           >
             <div className="lg:absolute lg:inset-0">
               <ProvinceSidePanel
@@ -2079,20 +2085,18 @@ export function ArgentinaMapExplorer({
       </div>
 
       {/* Bottom Sheet deslizable para celular con pestañas Plantas / Cadenas / Resumen */}
-      <div className="lg:hidden">
-        <AnimatePresence>
-          {mobileSheetOpen && selectedData && (
+      <AnimatePresence>
+        {mobileSheetOpen && selectedData && (
+          <div className="lg:hidden">
             <motion.div
               key="mobile-sheet-backdrop"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.22, ease: [0.32, 0.72, 0, 1] }}
               onClick={() => setMobileSheetOpen(false)}
               className="fixed inset-0 z-50 bg-[#0C1D33]/45 backdrop-blur-[2px]"
             />
-          )}
-          {mobileSheetOpen && selectedData && (
             <motion.div
               key="mobile-sheet-drawer"
               role="dialog"
@@ -2101,26 +2105,37 @@ export function ArgentinaMapExplorer({
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               exit={{ y: '100%' }}
-              transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-              className="fixed inset-x-0 bottom-0 z-50 flex h-[82dvh] max-h-[82dvh] flex-col overflow-hidden rounded-t-[26px] border-t border-rule bg-white shadow-[0_-20px_60px_-15px_rgba(12,29,51,0.35)]"
+              transition={{ duration: 0.32, ease: [0.32, 0.72, 0, 1] }}
+              drag="y"
+              dragControls={drawerDragControls}
+              dragListener={false}
+              dragConstraints={{ top: 0, bottom: 0 }}
+              dragElastic={{ top: 0.04, bottom: 0.65 }}
+              onDragEnd={(_, info) => {
+                if (info.offset.y > 75 || info.velocity.y > 320) {
+                  setMobileSheetOpen(false);
+                }
+              }}
+              className="atlas-surface-panel fixed inset-x-0 bottom-0 z-50 flex h-[82dvh] max-h-[82dvh] flex-col overflow-hidden rounded-t-[26px] bg-white"
             >
-              <motion.div
-                drag="y"
-                dragConstraints={{ top: 0, bottom: 0 }}
-                dragElastic={{ top: 0, bottom: 0.6 }}
-                onDragEnd={(_, info) => {
-                  if (info.offset.y > 65 || info.velocity.y > 320) {
+              <div
+                role="button"
+                tabIndex={0}
+                onPointerDown={(e) => drawerDragControls.start(e)}
+                onClick={() => setMobileSheetOpen(false)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
                     setMobileSheetOpen(false);
                   }
                 }}
-                onClick={() => setMobileSheetOpen(false)}
                 aria-label="Deslizar hacia abajo para cerrar ficha"
-                className="flex shrink-0 cursor-grab items-center justify-center border-b border-rule/60 bg-stone-bg/60 py-2.5 active:cursor-grabbing"
+                className="flex shrink-0 touch-none select-none cursor-grab items-center justify-center border-b border-rule/60 bg-stone-bg/60 py-2.5 active:cursor-grabbing"
               >
                 <span className="h-1.5 w-11 rounded-full bg-rule-strong/30" />
-              </motion.div>
+              </div>
 
-              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden overscroll-contain">
                 <ProvinceSidePanel
                   selected={selectedData}
                   selectedDepartamento={selectedDeptData}
@@ -2139,9 +2154,9 @@ export function ArgentinaMapExplorer({
                 />
               </div>
             </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+          </div>
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

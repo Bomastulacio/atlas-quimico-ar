@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { SearchIndexItem } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { AtlasToastHost } from './AtlasToastHost';
 import { CompanyLogo } from './CompanyLogo';
 import { ProductIcon } from './ProductIcon';
 
@@ -25,12 +26,7 @@ interface SiteHeaderProps {
 
 type SearchFilterKind = 'all' | 'cadena' | 'empresa' | 'territorio' | 'planta_proceso';
 
-const SPRING_UI = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 36,
-  mass: 0.85,
-};
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 const SPRING_TAB = {
   type: 'spring' as const,
@@ -87,6 +83,7 @@ export function SiteHeader({
   const inputRef = useRef<HTMLInputElement | null>(null);
   const searchOpenRef = useRef(searchOpen);
   searchOpenRef.current = searchOpen;
+  const [instantPalette, setInstantPalette] = useState(false);
 
   const isHeroTop = variant === 'hero' && !scrolled && !mobileMenuOpen;
 
@@ -104,11 +101,12 @@ export function SiteHeader({
     return () => window.removeEventListener('scroll', onScroll);
   }, [variant]);
 
-  // Atajos globales Ctrl+K / Cmd+K / "/" y Escape (listener único sin re-suscripciones)
+  // Atajos globales Ctrl+K / Cmd+K / "/" sin animación para respuesta instantánea de teclado
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
+        setInstantPalette(true);
         setSearchOpen((prev) => !prev);
         setMobileMenuOpen(false);
       } else if (
@@ -118,6 +116,7 @@ export function SiteHeader({
         document.activeElement?.tagName !== 'TEXTAREA'
       ) {
         e.preventDefault();
+        setInstantPalette(true);
         setSearchOpen(true);
       } else if (e.key === 'Escape') {
         setSearchOpen(false);
@@ -340,7 +339,10 @@ export function SiteHeader({
             {/* Disparador general Command Palette alineado al header */}
             <button
               type="button"
-              onClick={() => setSearchOpen(true)}
+              onClick={() => {
+                setInstantPalette(false);
+                setSearchOpen(true);
+              }}
               aria-label="Buscar cadenas, empresas, CUIT, provincias o plantas (Ctrl+K)"
               className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-150 lg:min-w-[264px] lg:justify-between xl:min-w-[318px] ${
                 isHeroTop
@@ -374,6 +376,7 @@ export function SiteHeader({
             <button
               type="button"
               onClick={() => {
+                setInstantPalette(false);
                 setMobileMenuOpen(false);
                 setSearchOpen(true);
               }}
@@ -401,15 +404,15 @@ export function SiteHeader({
           </div>
         </div>
 
-        {/* Menú desplegable mobile con física spring */}
+        {/* Menú desplegable mobile en GPU (transform + opacity, cero reflow de height) */}
         <AnimatePresence>
           {mobileMenuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-rule bg-white text-ink md:hidden"
+              initial={{ opacity: 0, y: -6, scale: 0.985 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -4, scale: 0.985 }}
+              transition={{ duration: 0.17, ease: EASE_OUT }}
+              className="atlas-surface-panel absolute inset-x-0 top-full z-40 origin-top bg-white text-ink md:hidden"
             >
               <div className="space-y-4 px-5 py-5">
                 <div className="flex flex-col gap-2 border-b border-rule pb-4 text-[15px] font-medium">
@@ -472,10 +475,11 @@ export function SiteHeader({
                 <button
                   type="button"
                   onClick={() => {
+                    setInstantPalette(false);
                     setMobileMenuOpen(false);
                     setSearchOpen(true);
                   }}
-                  className="flex w-full cursor-pointer items-center justify-between rounded-xl border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
+                  className="bencho-press flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Search className="h-4 w-4 text-cobalt" />
@@ -489,7 +493,7 @@ export function SiteHeader({
         </AnimatePresence>
       </header>
 
-      {/* Command Palette Frosted Glass (Ctrl+K / click) */}
+      {/* Command Palette Frosted Glass (instantáneo con atajos de teclado; ease-out rápido al hacer click) */}
       <AnimatePresence>
         {searchOpen && (
           <motion.div
@@ -497,7 +501,7 @@ export function SiteHeader({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: instantPalette ? 0 : 0.14, ease: EASE_OUT }}
             onClick={() => setSearchOpen(false)}
             className="fixed inset-0 z-50 flex items-start justify-center bg-[#071626]/55 px-4 pt-14 backdrop-blur-md sm:pt-20"
             role="dialog"
@@ -506,12 +510,20 @@ export function SiteHeader({
           >
             <motion.div
               key="search-dialog"
-              initial={{ opacity: 0, scale: 0.97, y: -12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: -8 }}
-              transition={SPRING_UI}
+              initial={
+                instantPalette
+                  ? { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }
+                  : { opacity: 0, scale: 0.965, y: -8, filter: 'blur(3px)' }
+              }
+              animate={{ opacity: 1, scale: 1, y: 0, filter: 'blur(0px)' }}
+              exit={
+                instantPalette
+                  ? { opacity: 0 }
+                  : { opacity: 0, scale: 0.975, y: -4, filter: 'blur(2px)' }
+              }
+              transition={{ duration: instantPalette ? 0 : 0.16, ease: EASE_OUT }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-white/80 bg-white/95 text-ink shadow-[0_32px_80px_-20px_rgba(12,29,51,0.42)] backdrop-blur-xl"
+              className="atlas-surface-panel w-full max-w-2xl origin-center overflow-hidden rounded-[20px] bg-white/95 text-ink backdrop-blur-xl"
             >
               {/* Barra superior de búsqueda */}
               <div className="flex items-center gap-3 border-b border-rule/80 bg-gradient-to-r from-[#F2F8FD] to-white px-4 py-3.5 sm:px-5">
@@ -706,6 +718,8 @@ export function SiteHeader({
           </motion.div>
         )}
       </AnimatePresence>
+
+      <AtlasToastHost />
     </MotionConfig>
   );
 }

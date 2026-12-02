@@ -110,7 +110,7 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
   return (
     <a
       href={`/empresas/${entry.empresa.empresa_id}`}
-      className="bencho-press group relative flex h-[248px] flex-col justify-between overflow-hidden rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-20px_rgba(12,29,51,0.16)] transition-colors duration-150 hover:border-cobalt/65 hover:shadow-[0_20px_42px_-20px_rgba(14,107,168,0.28)]"
+      className="atlas-surface-interactive group relative flex h-[248px] flex-col justify-between overflow-hidden rounded-[20px] p-5"
     >
       <div>
         <div className="flex items-start justify-between gap-2.5">
@@ -199,9 +199,9 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
               ? `CUIT ${entry.empresa.cuit}`
               : 'Operación nacional'}
         </span>
-        <span className="inline-flex shrink-0 items-center gap-1 font-medium text-cobalt group-hover:text-ochre-metal">
+        <span className="inline-flex shrink-0 items-center gap-1 font-medium text-cobalt transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:text-ochre-metal">
           <span>Ficha</span>
-          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5" />
+          <ArrowRight className="atlas-arrow-nudge h-3.5 w-3.5" />
         </span>
       </div>
     </a>
@@ -215,7 +215,7 @@ const VinculoB2BCard = memo(function VinculoB2BCard({ item }: { item: VinculoB2B
       : null;
 
   return (
-    <div className="rounded-xl border border-rule/90 bg-[#F7FBFF] p-3.5 transition-colors duration-150 hover:border-cobalt/55 hover:bg-white">
+    <div className="atlas-surface rounded-[16px] bg-[#F7FBFF]/80 p-3.5 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF4FC] px-2.5 py-0.5 font-medium text-cobalt">
           <span>{VINCULO_SHORT_LABEL[item.tipo_vinculo]}</span>

@@ -11,6 +11,7 @@ import {
   Video,
 } from 'lucide-react';
 import type { PasoProceso } from '@/schemas';
+import { showAtlasToast } from '@/lib/atlasToast';
 import {
   D2R,
   INK_HEX,
@@ -519,12 +520,14 @@ export function ProcessAnatomy3DPlayer({
     a.href = out.toDataURL('image/png');
     a.download = `${exportPrefix}-paso-${ph.code}-3d.png`;
     a.click();
+    showAtlasToast(`Captura PNG descargada (Paso ${ph.code})`, 'success');
   }, [phases, plantTitle, exportPrefix]);
 
   const handleRecordVideoClip = useCallback(() => {
     const glCanvas = canvasRef.current;
     if (!glCanvas || isRecording || typeof MediaRecorder === 'undefined') return;
 
+    showAtlasToast('Grabando recorrido 3D (18 s)...', 'info');
     setIsRecording(true);
     setPlaybackMode('full_tour');
     simRef.current.playbackMode = 'full_tour';
@@ -606,6 +609,7 @@ export function ProcessAnatomy3DPlayer({
       a.href = url;
       a.download = `${exportPrefix}-proceso-3d.webm`;
       a.click();
+      showAtlasToast('Video WebM 60 fps descargado', 'success');
       window.setTimeout(() => URL.revokeObjectURL(url), 4000);
     };
 
