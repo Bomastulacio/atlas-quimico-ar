@@ -37,6 +37,7 @@ Este archivo define las reglas operativas obligatorias para cualquier agente o c
 ## 4. Convenciones de código, diseño y Git
 
 - **Diseño frontend:** estética de Atlas Cartográfico en paleta Pantone Celeste y blanco porcelana (`#EEF5FB`, `#FFFFFF`, tinta marino `#0C1D33`, celeste cerúleo `#0E6BA8`) con dos rupturas cromáticas deliberadas (terracota `#D95D24` y jade `#0D8A6A`), 2 familias tipográficas (`Space Grotesk` + `Inter` con `tabular-nums`), sin ruido decorativo ni rayas largas (`—`) en textos de interfaz.
+- **Lenguaje claro en interfaz:** prohibido mostrar jerga interna de infraestructura o proveedores técnicos en textos visibles al usuario (`Supabase`, `SHA-256`, `hash verificado`, `DolarApi`). Usar redacción clara y directa (`Fuentes oficiales`, `Último cierre verificado`, `Dólar en vivo`).
 - **Diagramas y mapa:** React Flow y D3 dirigidos 100% por datos desde `src/data/` (nunca hardcodear nodos, aristas ni cifras en componentes).
 - **Git:** trabajar en ramas por tarea (`feat/`, `fix/`, `data/`, `docs/`, `chore/`), usar Conventional Commits y separar commits de código de commits de datos (declarando URLs y hashes en los commits de datos).
 
@@ -106,3 +107,9 @@ Todo código, página, componente, consulta o activo nuevo debe respetar estas r
    - Servir imágenes fotográficas en `<picture>` con `.webp` optimizado + fallback `.jpg` progresivo (`mozjpeg`), siempre con `width` y `height` explícitos (CLS = 0).
    - Declarar `<link rel="preload" as="image" fetchpriority="high">` en `BaseLayout.astro` únicamente para la imagen LCP principal.
    - Cargar Google Fonts de forma no bloqueante (`preload` + `media="print" onload="this.setAttribute('media','all')"` + `<noscript>`) manteniendo `display=swap`.
+6. **Estabilidad visual y cero saltos de diseño (`CLS ~ 0` bajo red lenta):**
+   - **Fuentes calibradas y scrollbar estable:** mantener `scrollbar-gutter: stable` en `html` y reglas `@font-face` de respaldo calibradas (`"Space Grotesk Fallback"`, `"Inter Fallback"` con `size-adjust`, `ascent-override`, `descent-override` y `line-gap-override: 0%`) en `src/styles/global.css`.
+   - **Hero y titulares anclados:** no usar `flex items-center` ni `text-balance` en contenedores hero de altura mínima (`min-h-[100dvh]`); anclar con `padding-top` explícito para evitar saltos verticales durante el streaming HTML o llegada de fuentes.
+   - **Badges hidratados fuera de la línea del `<h1>`:** todo componente dependiente de query params o hidratación (`ProductCompanyHeaderBadge`, chips de empresa) debe ir en su propia fila con altura fija (`h-[38px]`) y `key` diferenciada por estado.
+   - **Anchos y espacios reservados en controles:** botones con texto o ícono variable (`Actualizar`, `Pausar`/`Reproducir`, `Rueda libre`, `Ampliar plano`, `Ver planta completa`, íconos de zoom `h-7 w-7`), buscador del header (`lg:min-w-[264px] xl:min-w-[318px]`), contadores (`tabular-nums` + `min-w`), flechas de carril (`ChainFilterBar`) y botones condicionales (`CoverageDashboard`) deben reservar tamaño fijo o alternar `disabled`/`opacity` sin montar ni desmontar nodos que empujen controles vecinos.
+   - **Esqueletos fieles al contenido final:** todo fallback de `<Suspense>` (`React.lazy` como BFD, 3D o mapas) y panel lateral `<aside>` debe reservar exactamente la altura del módulo cargado (`min-h-[580px] sm:min-h-[640px] lg:min-h-[710px]` en BFD; `lg:h-[684px]` en visor 3D; `min-h-[420px] lg:min-h-[540px]` en PFD).
