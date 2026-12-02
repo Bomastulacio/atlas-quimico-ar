@@ -342,21 +342,23 @@ export function SiteHeader({
               type="button"
               onClick={() => setSearchOpen(true)}
               aria-label="Buscar cadenas, empresas, CUIT, provincias o plantas (Ctrl+K)"
-              className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-150 ${
+              className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-150 lg:min-w-[264px] lg:justify-between xl:min-w-[318px] ${
                 isHeroTop
                   ? 'border-white/25 bg-white/12 text-white/95 backdrop-blur-md hover:border-white/45 hover:bg-white/20'
                   : 'border-rule bg-stone-bg/90 text-ink hover:border-cobalt/55 hover:bg-white'
               }`}
             >
-              <Search
-                className={`h-3.5 w-3.5 shrink-0 ${isHeroTop ? 'text-[#7CC4FA]' : 'text-cobalt'}`}
-              />
-              <span className="hidden font-normal lg:inline">
-                Buscar cadena, empresa o región...
+              <span className="inline-flex items-center gap-2.5">
+                <Search
+                  className={`h-3.5 w-3.5 shrink-0 ${isHeroTop ? 'text-[#7CC4FA]' : 'text-cobalt'}`}
+                />
+                <span className="hidden font-normal whitespace-nowrap lg:inline">
+                  Buscar cadena, empresa o región...
+                </span>
+                <span className="font-medium whitespace-nowrap lg:hidden">Buscar...</span>
               </span>
-              <span className="font-medium lg:hidden">Buscar...</span>
               <kbd
-                className={`hidden rounded-md px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight xl:inline-block ${
+                className={`hidden shrink-0 rounded-md px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight xl:inline-block ${
                   isHeroTop
                     ? 'bg-white/15 text-white/85'
                     : 'border border-rule bg-white text-ink-muted'
@@ -368,7 +370,7 @@ export function SiteHeader({
           </nav>
 
           {/* Controles mobile compactos */}
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="flex min-w-[132px] items-center justify-end gap-2 md:hidden">
             <button
               type="button"
               onClick={() => {
@@ -376,7 +378,7 @@ export function SiteHeader({
                 setSearchOpen(true);
               }}
               aria-label="Abrir buscador"
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+              className={`inline-flex min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                 isHeroTop
                   ? 'border-white/25 bg-white/15 text-white backdrop-blur-md'
                   : 'border-rule bg-stone-bg text-ink'

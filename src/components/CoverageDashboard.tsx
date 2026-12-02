@@ -79,16 +79,20 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 Actualmente el atlas cubre {pctNacional}% de las jurisdicciones ({cobertura.totales.provinciasConDatos} de 24).
               </p>
             </div>
-            {selectedRegion !== 'todas' && (
-              <button
-                type="button"
-                onClick={() => setSelectedRegion('todas')}
-                className="inline-flex cursor-pointer items-center gap-1.5 text-[13px] font-medium text-cobalt hover:underline"
-              >
-                <X className="h-3.5 w-3.5" />
-                <span>Ver todas las regiones</span>
-              </button>
-            )}
+            <button
+              type="button"
+              onClick={() => setSelectedRegion('todas')}
+              disabled={selectedRegion === 'todas'}
+              aria-hidden={selectedRegion === 'todas'}
+              className={`inline-flex items-center gap-1.5 text-[13px] font-medium text-cobalt transition-opacity duration-150 ${
+                selectedRegion !== 'todas'
+                  ? 'cursor-pointer hover:underline opacity-100'
+                  : 'pointer-events-none opacity-0'
+              }`}
+            >
+              <X className="h-3.5 w-3.5" />
+              <span>Ver todas las regiones</span>
+            </button>
           </div>
 
           <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

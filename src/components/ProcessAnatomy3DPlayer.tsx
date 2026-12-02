@@ -635,20 +635,20 @@ export function ProcessAnatomy3DPlayer({
           <span className="rounded-full bg-cobalt px-2.5 py-0.5 font-medium text-white tabular-nums">
             Paso {activePhase.code} / 0{phases.length}
           </span>
-          <span className="text-ink-muted">
+          <span className="min-w-[205px] text-ink-muted">
             {playbackMode === 'step_loop'
               ? 'Viendo esta máquina en bucle'
               : 'Recorrido automático completo'}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex flex-wrap items-center gap-1.5 lg:min-w-[660px] lg:justify-end">
           <button
             type="button"
             onClick={() =>
               cameraView === 'focused' ? aimCameraOverview() : aimCameraAtPhase(activePhaseIdx)
             }
-            className={`bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press inline-flex min-w-[168px] cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               cameraView === 'overview'
                 ? 'border-cobalt bg-cobalt text-white'
                 : 'border-rule bg-white text-ink hover:border-cobalt'
@@ -656,12 +656,12 @@ export function ProcessAnatomy3DPlayer({
           >
             {cameraView === 'focused' ? (
               <>
-                <Eye className="h-3.5 w-3.5" />
+                <Eye className="h-3.5 w-3.5 shrink-0" />
                 <span>Ver planta completa</span>
               </>
             ) : (
               <>
-                <Focus className="h-3.5 w-3.5" />
+                <Focus className="h-3.5 w-3.5 shrink-0" />
                 <span>Acercar al paso {activePhase.code}</span>
               </>
             )}
@@ -671,7 +671,7 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showCallouts}
             onClick={() => setShowCallouts((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press min-w-[106px] cursor-pointer rounded-lg border px-2.5 py-1 text-center font-medium transition-colors duration-150 tabular-nums ${
               showCallouts
                 ? 'border-cobalt bg-cobalt text-white'
                 : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
@@ -684,11 +684,10 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showCasings}
             onClick={() => setShowCasings((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
-              showCasings
-                ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
-            }`}
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${showCasings
+              ? 'border-cobalt bg-cobalt text-white'
+              : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
+              }`}
           >
             Carcasas
           </button>
@@ -697,11 +696,10 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showFlows}
             onClick={() => setShowFlows((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
-              showFlows
-                ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
-            }`}
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${showFlows
+              ? 'border-cobalt bg-cobalt text-white'
+              : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
+              }`}
           >
             Flujos
           </button>
@@ -721,13 +719,13 @@ export function ProcessAnatomy3DPlayer({
             onClick={handleRecordVideoClip}
             disabled={isRecording}
             title="Grabar video recorrido de las 5 etapas (18 segundos, WebM 60 fps)"
-            className={`bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press inline-flex min-w-[116px] cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
               isRecording
                 ? 'border-signal-red bg-signal-red text-white'
                 : 'border-rule bg-white text-ink hover:border-ochre-metal hover:text-ochre-metal'
             }`}
           >
-            <Video className="h-3.5 w-3.5" />
+            <Video className="h-3.5 w-3.5 shrink-0" />
             <span>{isRecording ? 'Grabando...' : 'Grabar video'}</span>
           </button>
         </div>
@@ -779,9 +777,8 @@ export function ProcessAnatomy3DPlayer({
 
             <svg
               aria-hidden="true"
-              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-150 ${
-                showCallouts ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-150 ${showCallouts ? 'opacity-100' : 'opacity-0'
+                }`}
             >
               {calloutsMeta.map((item, idx) => (
                 <g key={item.n}>
@@ -807,9 +804,8 @@ export function ProcessAnatomy3DPlayer({
             </svg>
 
             <div
-              className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-150 ${
-                showCallouts ? 'opacity-100' : 'opacity-0'
-              }`}
+              className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-150 ${showCallouts ? 'opacity-100' : 'opacity-0'
+                }`}
             >
               {calloutsMeta.map((item, idx) => {
                 const isSelected = selectedPartNum === item.n;
@@ -822,16 +818,14 @@ export function ProcessAnatomy3DPlayer({
                     type="button"
                     onClick={() => setSelectedPartNum(item.n)}
                     style={{ opacity: 0 }}
-                    className={`absolute inline-flex cursor-pointer items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[11px] leading-snug shadow-2xs transition-colors duration-150 sm:text-[12px] ${
-                      isSelected
-                        ? 'border-cobalt bg-cobalt text-white'
-                        : 'border-rule-strong/35 bg-white/95 text-ink hover:border-cobalt'
-                    }`}
+                    className={`absolute inline-flex cursor-pointer items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[11px] leading-snug shadow-2xs transition-colors duration-150 sm:text-[12px] ${isSelected
+                      ? 'border-cobalt bg-cobalt text-white'
+                      : 'border-rule-strong/35 bg-white/95 text-ink hover:border-cobalt'
+                      }`}
                   >
                     <span
-                      className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[10px] font-medium tabular-nums sm:text-[11px] ${
-                        isSelected ? 'bg-white text-cobalt' : 'bg-stone-subtle text-ink'
-                      }`}
+                      className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[10px] font-medium tabular-nums sm:text-[11px] ${isSelected ? 'bg-white text-cobalt' : 'bg-stone-subtle text-ink'
+                        }`}
                     >
                       {item.n}
                     </span>
@@ -864,20 +858,19 @@ export function ProcessAnatomy3DPlayer({
                 <button
                   type="button"
                   onClick={() => setPlaying((p) => !p)}
-                  className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                  className="bencho-press inline-flex min-w-[118px] cursor-pointer items-center justify-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                 >
-                  {playing ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  {playing ? <Pause className="h-3.5 w-3.5 shrink-0" /> : <Play className="h-3.5 w-3.5 shrink-0" />}
                   <span>{playing ? 'Pausar' : 'Reproducir'}</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={handleToggleFullTour}
-                  className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                    playbackMode === 'full_tour'
-                      ? 'border-ochre-metal bg-ochre-metal text-white'
-                      : 'border-rule bg-white text-ink hover:border-cobalt'
-                  }`}
+                  className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${playbackMode === 'full_tour'
+                    ? 'border-ochre-metal bg-ochre-metal text-white'
+                    : 'border-rule bg-white text-ink hover:border-cobalt'
+                    }`}
                 >
                   <Play className="h-3.5 w-3.5" />
                   <span>Recorrido completo (32s)</span>
@@ -892,11 +885,10 @@ export function ProcessAnatomy3DPlayer({
                       key={sp.mult}
                       type="button"
                       onClick={() => setSpeedMult(sp.mult)}
-                      className={`cursor-pointer rounded-md px-2 py-0.5 font-medium tabular-nums transition-colors duration-150 ${
-                        speedMult === sp.mult
-                          ? 'bg-cobalt text-white'
-                          : 'text-ink-muted hover:text-ink'
-                      }`}
+                      className={`cursor-pointer rounded-md px-2 py-0.5 font-medium tabular-nums transition-colors duration-150 ${speedMult === sp.mult
+                        ? 'bg-cobalt text-white'
+                        : 'text-ink-muted hover:text-ink'
+                        }`}
                     >
                       {sp.label}
                     </button>
@@ -913,16 +905,14 @@ export function ProcessAnatomy3DPlayer({
                     key={ph.code}
                     type="button"
                     onClick={() => goToPhase(ph.index, 'step_loop')}
-                    className={`bencho-press relative cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${
-                      isCurrent
-                        ? 'border-cobalt bg-cobalt text-white shadow-xs'
-                        : 'border-rule bg-white text-ink hover:border-cobalt/50'
-                    }`}
+                    className={`bencho-press relative cursor-pointer overflow-hidden rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${isCurrent
+                      ? 'border-cobalt bg-cobalt text-white shadow-xs'
+                      : 'border-rule bg-white text-ink hover:border-cobalt/50'
+                      }`}
                   >
                     <span
-                      className={`block text-[11px] tabular-nums ${
-                        isCurrent ? 'text-white/80' : 'text-ink-muted'
-                      }`}
+                      className={`block text-[11px] tabular-nums ${isCurrent ? 'text-white/80' : 'text-ink-muted'
+                        }`}
                     >
                       Paso {ph.code}
                     </span>
@@ -944,7 +934,7 @@ export function ProcessAnatomy3DPlayer({
           </div>
         </div>
 
-        <aside className="flex flex-col justify-between p-5 sm:p-6 lg:col-span-4">
+        <aside className="flex min-h-[540px] flex-col justify-between p-5 sm:p-6 lg:col-span-4 lg:h-[684px] lg:overflow-y-auto">
           <div>
             <div className="flex items-center justify-between gap-2 border-b border-rule pb-4">
               <button
@@ -1023,17 +1013,15 @@ export function ProcessAnatomy3DPlayer({
                         key={part.n}
                         type="button"
                         onClick={() => setSelectedPartNum(part.n)}
-                        className={`w-full cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${
-                          isSel
-                            ? 'border-cobalt bg-[#EBF4FC] text-ink'
-                            : 'border-rule bg-white text-ink-muted hover:border-cobalt/50 hover:text-ink'
-                        }`}
+                        className={`w-full cursor-pointer rounded-xl border px-3 py-2 text-left transition-colors duration-150 ${isSel
+                          ? 'border-cobalt bg-[#EBF4FC] text-ink'
+                          : 'border-rule bg-white text-ink-muted hover:border-cobalt/50 hover:text-ink'
+                          }`}
                       >
                         <div className="flex items-start gap-2">
                           <span
-                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[11px] font-medium tabular-nums ${
-                              isSel ? 'bg-cobalt text-white' : 'bg-stone-subtle text-ink'
-                            }`}
+                            className={`mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-xs text-[11px] font-medium tabular-nums ${isSel ? 'bg-cobalt text-white' : 'bg-stone-subtle text-ink'
+                              }`}
                           >
                             {part.n}
                           </span>

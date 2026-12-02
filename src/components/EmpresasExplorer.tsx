@@ -216,7 +216,7 @@ export function EmpresasExplorer({
           </div>
 
           <div className="flex flex-wrap items-center gap-3 text-[13px] text-ink-muted">
-            <span>
+            <span className="min-w-[235px] tabular-nums sm:text-right">
               {mode === 'live_edge'
                 ? 'Bolsa y dólar en vivo'
                 : mode === 'live_dolarapi'
@@ -227,7 +227,7 @@ export function EmpresasExplorer({
               type="button"
               onClick={() => void refreshNow()}
               disabled={isRefreshing}
-              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3.5 py-1.5 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+              className="bencho-press inline-flex min-w-[116px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3.5 py-1.5 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>

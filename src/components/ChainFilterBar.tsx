@@ -211,16 +211,20 @@ export const ChainFilterBar = memo(function ChainFilterBar({
 
       {/* Rail horizontal navegable con flechas y rueda sin bloqueo */}
       <div className="relative flex min-w-0 flex-1 items-center rounded-xl border border-rule/80 bg-stone-subtle/80 p-1">
-        {canScrollLeft && (
-          <button
-            type="button"
-            onClick={() => scrollRailBy(-260)}
-            aria-label="Desplazar cadenas hacia la izquierda"
-            className="bencho-press z-20 mr-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white text-ink shadow-2xs hover:border-cobalt hover:text-cobalt"
-          >
-            <ChevronLeft className="h-3.5 w-3.5" />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => scrollRailBy(-260)}
+          disabled={!canScrollLeft}
+          aria-hidden={!canScrollLeft}
+          aria-label="Desplazar cadenas hacia la izquierda"
+          className={`bencho-press z-20 mr-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rule bg-white text-ink shadow-2xs transition-opacity duration-150 ${
+            canScrollLeft
+              ? 'cursor-pointer hover:border-cobalt hover:text-cobalt'
+              : 'pointer-events-none opacity-30'
+          }`}
+        >
+          <ChevronLeft className="h-3.5 w-3.5" />
+        </button>
 
         <div className="relative min-w-0 flex-1 overflow-hidden">
           <div
@@ -291,16 +295,20 @@ export const ChainFilterBar = memo(function ChainFilterBar({
           )}
         </div>
 
-        {canScrollRight && (
-          <button
-            type="button"
-            onClick={() => scrollRailBy(260)}
-            aria-label="Desplazar cadenas hacia la derecha"
-            className="bencho-press z-20 ml-1 inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white text-ink shadow-2xs hover:border-cobalt hover:text-cobalt"
-          >
-            <ChevronRight className="h-3.5 w-3.5" />
-          </button>
-        )}
+        <button
+          type="button"
+          onClick={() => scrollRailBy(260)}
+          disabled={!canScrollRight}
+          aria-hidden={!canScrollRight}
+          aria-label="Desplazar cadenas hacia la derecha"
+          className={`bencho-press z-20 ml-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-rule bg-white text-ink shadow-2xs transition-opacity duration-150 ${
+            canScrollRight
+              ? 'cursor-pointer hover:border-cobalt hover:text-cobalt'
+              : 'pointer-events-none opacity-30'
+          }`}
+        >
+          <ChevronRight className="h-3.5 w-3.5" />
+        </button>
       </div>
     </div>
   );

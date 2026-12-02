@@ -282,8 +282,12 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
                   {ficha.producto.formula_quimica}
                 </span>
               )}
-              <ProductCompanyHeaderBadge client:idle operadoras={operadorasUnicas} />
             </div>
+            {operadorasUnicas.length > 0 && (
+              <div class="mt-2.5 h-[38px] flex items-center">
+                <ProductCompanyHeaderBadge client:idle operadoras={operadorasUnicas} />
+              </div>
+            )}
             <p class="mt-2 max-w-[68ch] text-[15px] text-ink-muted">
               {ficha.producto.descripcion_corta}
             </p>

@@ -66,10 +66,10 @@ export function ProcessFlowDiagram({
           <div className="rounded-2xl border border-rule bg-white px-5 py-4 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="text-[12px] font-medium text-cobalt">
+                <p className="text-[12px] font-medium text-cobalt tabular-nums">
                   Ruta tecnológica ({routes.length} rutas verificadas)
                 </p>
-                <p className="mt-0.5 text-[13px] text-ink-muted">
+                <p className="mt-0.5 min-h-[2.6em] text-[13px] text-ink-muted">
                   {proceso.ruta_tecnologica}
                 </p>
               </div>
@@ -155,8 +155,22 @@ export function ProcessFlowDiagram({
         ) : (
           <Suspense
             fallback={
-              <div className="flex h-[480px] items-center justify-center border border-rule bg-stone-surface text-[14px] text-ink-muted">
-                Cargando vista resumida en bloques (BFD)...
+              <div
+                aria-label="Cargando diagrama de bloques del proceso"
+                className="flex min-h-[580px] sm:min-h-[640px] lg:min-h-[710px] flex-col justify-between rounded-2xl border border-rule bg-white p-5 shadow-2xs"
+              >
+                <div className="flex items-center justify-between gap-3 border-b border-rule pb-3">
+                  <div className="h-5 w-48 animate-pulse rounded-md bg-stone-subtle" />
+                  <div className="h-5 w-32 animate-pulse rounded-full bg-stone-subtle" />
+                </div>
+                <div className="flex flex-1 items-center justify-center text-[14px] text-ink-muted">
+                  Cargando diagrama en bloques (BFD)...
+                </div>
+                <div className="flex flex-wrap gap-2 border-t border-rule pt-3">
+                  <div className="h-8 w-28 animate-pulse rounded-lg bg-stone-subtle" />
+                  <div className="h-8 w-28 animate-pulse rounded-lg bg-stone-subtle" />
+                  <div className="h-8 w-28 animate-pulse rounded-lg bg-stone-subtle" />
+                </div>
               </div>
             }
           >

@@ -422,7 +422,7 @@ export function EconomicB2BShowcase({
             </div>
 
             <div className="flex items-center gap-2.5 text-[12px] text-ink-muted">
-              <span className="inline-flex items-center rounded-full bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react">
+              <span className="inline-flex min-w-[148px] items-center justify-center rounded-full bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react tabular-nums">
                 {mode === 'live_edge'
                   ? 'Bolsa y dólar en vivo'
                   : mode === 'live_dolarapi'
@@ -434,7 +434,7 @@ export function EconomicB2BShowcase({
                 onClick={() => void refreshNow()}
                 disabled={isRefreshing}
                 aria-label="Actualizar cotizaciones"
-                className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-full border border-rule bg-stone-bg px-3 py-1 font-medium text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+                className="bencho-press inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border border-rule bg-stone-bg px-3 py-1 font-medium text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-50"
               >
                 <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
                 <span>Actualizar</span>

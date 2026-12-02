@@ -250,7 +250,7 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
         <div className="min-w-0 flex-1">{title}</div>
 
         <div className="flex items-center gap-2">
-          <span className="text-[12.5px] font-medium text-ink-muted tabular-nums">
+          <span className="min-w-[3.75rem] text-right text-[12.5px] font-medium text-ink-muted tabular-nums">
             {activePage + 1} / {totalPages}
           </span>
           <button
@@ -312,7 +312,7 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
       </div>
 
       {/* Indicador inferior: barra continua si hay muchas páginas o puntos clicables */}
-      <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
+      <div className="flex min-h-[34px] flex-wrap items-center justify-between gap-3 pt-1">
         {totalPages <= 10 ? (
           <div className="flex flex-wrap items-center gap-1.5">
             {Array.from({ length: totalPages }).map((_, idx) => {

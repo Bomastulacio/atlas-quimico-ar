@@ -1,9 +1,28 @@
 @import "tailwindcss";
 
+/* Métricas de fallback calibradas para evitar CLS al llegar las fuentes web */
+@font-face {
+  font-family: "Space Grotesk Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  size-adjust: 110%;
+  ascent-override: 89%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Inter Fallback";
+  src: local("Arial"), local("Segoe UI"), local("Helvetica Neue");
+  size-adjust: 107%;
+  ascent-override: 90.5%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+
 @theme {
   /* Disciplina tipográfica estricta: 2 familias (Space Grotesk + Inter con tabular-nums) */
-  --font-display: "Space Grotesk", "Inter", system-ui, -apple-system, sans-serif;
-  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, -apple-system, sans-serif;
 
   /* Paleta Pantone Celeste & Blanco Porcelana con tinta azul marino + 2 acentos de ruptura */
   --color-stone-bg: #eef5fb;
@@ -33,6 +52,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     font-size: 16px;
+    scrollbar-gutter: stable;
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -720,6 +740,7 @@
       transparent 1px,
       transparent 72px);
 }
+
 .atlas-card-elevated {
   box-shadow: 0 16px 40px -22px rgba(12, 29, 51, 0.14);
 }

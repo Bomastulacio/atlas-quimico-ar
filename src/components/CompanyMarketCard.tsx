@@ -60,8 +60,8 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
   return (
     <div
       className={`mt-5 rounded-xl border p-4 ${isGlobalParent
-          ? 'border-dashed border-ochre-metal/40 bg-[#FDF7F3]'
-          : 'border-cobalt/35 bg-[#EBF4FC]'
+        ? 'border-dashed border-ochre-metal/40 bg-[#FDF7F3]'
+        : 'border-cobalt/35 bg-[#EBF4FC]'
         }`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-[13px]">
@@ -214,10 +214,9 @@ export function StandaloneCompanyMarket({
                 key={casa}
                 type="button"
                 onClick={() => setDolarCasa(casa)}
-                className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors duration-150 tabular-nums ${
-                  active
-                    ? 'border-cobalt bg-cobalt text-white'
-                    : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
+                className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[12px] font-medium transition-colors duration-150 tabular-nums ${active
+                  ? 'border-cobalt bg-cobalt text-white'
+                  : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                   }`}
               >
                 {DOLAR_LABELS[casa]}{' '}
@@ -233,14 +232,14 @@ export function StandaloneCompanyMarket({
           type="button"
           onClick={() => void refreshNow()}
           disabled={isRefreshing}
-          className="inline-flex cursor-pointer items-center gap-1.5 text-[12px] font-medium text-cobalt hover:underline disabled:opacity-50"
+          className="inline-flex min-w-[140px] cursor-pointer items-center gap-1.5 text-[12px] font-medium text-cobalt hover:underline disabled:opacity-50 tabular-nums"
         >
-          <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+          <RefreshCw className={`h-3 w-3 shrink-0 ${isRefreshing ? 'animate-spin' : ''}`} />
           <span>
             {mode === 'live_edge'
               ? 'Bolsa y dólar al día'
               : mode === 'live_dolarapi'
-                ? 'Dólar en vivo (DolarApi)'
+                ? 'Dólar en vivo'
                 : 'Actualizar'}
           </span>
         </button>

@@ -348,11 +348,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             aria-pressed={showUtilities}
             onClick={() => setShowUtilities((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
-              showUtilities
-                ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-            }`}
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${showUtilities
+              ? 'border-cobalt bg-cobalt text-white'
+              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
+              }`}
           >
             Servicios ({pfd.servicios.length})
           </button>
@@ -361,11 +360,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             aria-pressed={showCritFlags}
             onClick={() => setShowCritFlags((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
-              showCritFlags
-                ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-            }`}
+            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${showCritFlags
+              ? 'border-cobalt bg-cobalt text-white'
+              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
+              }`}
           >
             Condiciones T/P
           </button>
@@ -375,11 +373,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             aria-pressed={wheelZoomEnabled}
             onClick={() => setWheelZoomEnabled((v) => !v)}
             title="Si está activo, la rueda del mouse hace zoom directo sobre el plano sin necesidad de apretar Ctrl"
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${
-              wheelZoomEnabled
-                ? 'border-ochre-metal bg-ochre-metal text-white'
-                : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-            }`}
+            className={`bencho-press min-w-[144px] cursor-pointer rounded-lg border px-2.5 py-1 text-center font-medium whitespace-nowrap transition-colors ${wheelZoomEnabled
+              ? 'border-ochre-metal bg-ochre-metal text-white'
+              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
+              }`}
           >
             {wheelZoomEnabled ? 'Rueda: zoom activo' : 'Rueda libre'}
           </button>
@@ -388,7 +385,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
             aria-label="Acercar PFD"
-            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
+            className="bencho-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt"
           >
             <ZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -396,7 +393,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
             aria-label="Alejar PFD"
-            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
+            className="bencho-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt"
           >
             <ZoomOut className="h-3.5 w-3.5" />
           </button>
@@ -404,7 +401,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             onClick={handleResetView}
             aria-label="Restablecer vista PFD"
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
+            className="bencho-press inline-flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rule bg-stone-bg text-ink hover:border-cobalt"
           >
             <RotateCcw className="h-3.5 w-3.5" />
           </button>
@@ -412,7 +409,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink hover:border-cobalt"
+            className="bencho-press inline-flex min-w-[162px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium whitespace-nowrap text-ink hover:border-cobalt"
           >
             {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             <span>{expanded ? 'Ver con panel lateral' : 'Ampliar plano'}</span>
@@ -431,676 +428,674 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
 
       {/* Plano PFD a la izquierda (8 cols) + Inspector técnico con descripción siempre visible al costado (4 cols) */}
       <div className={`grid gap-5 ${expanded ? 'lg:grid-cols-1' : 'lg:grid-cols-12 lg:items-stretch'}`}>
-      <div
-        className={`flex flex-col border border-rule bg-stone-surface ${
-          expanded ? '' : 'lg:col-span-8'
-        }`}
-      >
         <div
-          ref={viewportRef}
-          onMouseLeave={() => setShowWheelHint(false)}
-          className={`relative w-full overflow-hidden ${
-            expanded ? 'h-[660px]' : 'h-[430px] sm:h-[500px] lg:h-[540px]'
-          }`}
+          className={`flex flex-col border border-rule bg-stone-surface ${expanded ? '' : 'lg:col-span-8'
+            }`}
         >
-          <svg
-            ref={svgRef}
-            viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
-            onPointerDown={handlePointerDown}
-            onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
-            onPointerLeave={handlePointerUp}
-            role="img"
-            aria-label={pfd.titulo}
-            className="h-full w-full cursor-grab select-none bg-[#F7F7F5] active:cursor-grabbing"
+          <div
+            ref={viewportRef}
+            onMouseLeave={() => setShowWheelHint(false)}
+            className={`relative w-full overflow-hidden ${expanded ? 'h-[660px]' : 'h-[430px] sm:h-[500px] lg:h-[540px]'
+              }`}
           >
-            <defs>
-              <pattern
-                id={`pfd-grid-${pfd.producto_id}`}
-                width="24"
-                height="24"
-                patternUnits="userSpaceOnUse"
-              >
-                <path
-                  d="M 24 0 L 0 0 0 24"
-                  fill="none"
-                  stroke="rgba(17,18,20,0.042)"
-                  strokeWidth="1"
-                />
-              </pattern>
-              <marker
-                id={`arrow-proceso-${pfd.producto_id}`}
-                viewBox="0 0 10 10"
-                refX="8.5"
-                refY="5"
-                markerWidth="6.5"
-                markerHeight="6.5"
-                orient="auto-start-reverse"
-              >
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111214" />
-              </marker>
-              <marker
-                id={`arrow-active-${pfd.producto_id}`}
-                viewBox="0 0 10 10"
-                refX="8.5"
-                refY="5"
-                markerWidth="7"
-                markerHeight="7"
-                orient="auto-start-reverse"
-              >
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0A42E0" />
-              </marker>
-              <marker
-                id={`arrow-reciclo-${pfd.producto_id}`}
-                viewBox="0 0 10 10"
-                refX="8.5"
-                refY="5"
-                markerWidth="6.5"
-                markerHeight="6.5"
-                orient="auto-start-reverse"
-              >
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0B7A53" />
-              </marker>
-              <marker
-                id={`arrow-subproducto-${pfd.producto_id}`}
-                viewBox="0 0 10 10"
-                refX="8.5"
-                refY="5"
-                markerWidth="6.5"
-                markerHeight="6.5"
-                orient="auto-start-reverse"
-              >
-                <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C86A11" />
-              </marker>
-              <marker
-                id={`arrow-util-${pfd.producto_id}`}
-                viewBox="0 0 10 10"
-                refX="8"
-                refY="5"
-                markerWidth="5.5"
-                markerHeight="5.5"
-                orient="auto-start-reverse"
-              >
-                <path d="M 0 2 L 9 5 L 0 8 z" fill="#8B5A18" />
-              </marker>
-            </defs>
+            <svg
+              ref={svgRef}
+              viewBox={`${vbX} ${vbY} ${vbW} ${vbH}`}
+              onPointerDown={handlePointerDown}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerLeave={handlePointerUp}
+              role="img"
+              aria-label={pfd.titulo}
+              className="h-full w-full cursor-grab select-none bg-[#F7F7F5] active:cursor-grabbing"
+            >
+              <defs>
+                <pattern
+                  id={`pfd-grid-${pfd.producto_id}`}
+                  width="24"
+                  height="24"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M 24 0 L 0 0 0 24"
+                    fill="none"
+                    stroke="rgba(17,18,20,0.042)"
+                    strokeWidth="1"
+                  />
+                </pattern>
+                <marker
+                  id={`arrow-proceso-${pfd.producto_id}`}
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="6.5"
+                  markerHeight="6.5"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#111214" />
+                </marker>
+                <marker
+                  id={`arrow-active-${pfd.producto_id}`}
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="7"
+                  markerHeight="7"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0A42E0" />
+                </marker>
+                <marker
+                  id={`arrow-reciclo-${pfd.producto_id}`}
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="6.5"
+                  markerHeight="6.5"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0B7A53" />
+                </marker>
+                <marker
+                  id={`arrow-subproducto-${pfd.producto_id}`}
+                  viewBox="0 0 10 10"
+                  refX="8.5"
+                  refY="5"
+                  markerWidth="6.5"
+                  markerHeight="6.5"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#C86A11" />
+                </marker>
+                <marker
+                  id={`arrow-util-${pfd.producto_id}`}
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="5.5"
+                  markerHeight="5.5"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 2 L 9 5 L 0 8 z" fill="#8B5A18" />
+                </marker>
+              </defs>
 
-            {/* Fondo milimetrado de plano técnico */}
-            <rect
-              x={0}
-              y={0}
-              width={pfd.canvas_width}
-              height={pfd.canvas_height}
-              fill={`url(#pfd-grid-${pfd.producto_id})`}
-            />
-
-            {/* Columna izquierda integrada: ENTRADAS AL PROCESO (Límite de batería) */}
-            <g>
+              {/* Fondo milimetrado de plano técnico */}
               <rect
-                x={14}
-                y={40}
-                width={194}
-                height={665}
-                fill="#ECECE9"
-                fillOpacity={0.7}
-                stroke="#D2D4D8"
-                strokeWidth={1.1}
+                x={0}
+                y={0}
+                width={pfd.canvas_width}
+                height={pfd.canvas_height}
+                fill={`url(#pfd-grid-${pfd.producto_id})`}
               />
-              <rect x={14} y={40} width={194} height={28} fill="#111214" />
-              <text
-                x={26}
-                y={58}
-                fill="#FFFFFF"
-                fontSize={12}
-                fontFamily="Space Grotesk, sans-serif"
-                fontWeight={500}
-              >
-                ENTRADAS (LÍMITE BAT.)
-              </text>
 
-              {entradasBateria.map((lb) => {
-                const accent = LIMITE_ACCENT[lb.categoria];
-                const isLinked =
-                  lb.corriente_num !== null &&
-                  selection.kind === 'corriente' &&
-                  selection.numero === lb.corriente_num;
-                const titleLines = wrapSvgLines(lb.nombre, 22);
-
-                return (
-                  <g
-                    key={lb.id}
-                    transform={`translate(22, ${lb.y})`}
-                    data-pfd-interactive="true"
-                    className={lb.corriente_num ? 'cursor-pointer' : ''}
-                    onClick={() => {
-                      if (lb.corriente_num) {
-                        setSelection({ kind: 'corriente', numero: lb.corriente_num });
-                      }
-                    }}
-                  >
-                    <rect
-                      x={0}
-                      y={0}
-                      width={178}
-                      height={118}
-                      fill={isLinked ? '#EEF3FE' : '#F7F7F5'}
-                      stroke={isLinked ? '#0A42E0' : '#D2D4D8'}
-                      strokeWidth={isLinked ? 1.6 : 1}
-                    />
-                    <rect x={0} y={0} width={4} height={118} fill={accent} />
-
-                    <text
-                      x={12}
-                      y={18}
-                      fill="#111214"
-                      fontSize={11.5}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {titleLines[0]}
-                    </text>
-                    {titleLines[1] && (
-                      <text
-                        x={12}
-                        y={32}
-                        fill="#111214"
-                        fontSize={11.5}
-                        fontFamily="Inter, sans-serif"
-                        fontWeight={500}
-                      >
-                        {titleLines[1]}
-                      </text>
-                    )}
-
-                    <text
-                      x={12}
-                      y={titleLines[1] ? 49 : 36}
-                      fill={accent}
-                      fontSize={11}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {lb.formula}
-                    </text>
-
-                    <line x1={12} y1={58} x2={166} y2={58} stroke="#E2E3E0" strokeWidth={1} />
-
-                    <text
-                      x={12}
-                      y={75}
-                      fill="#111214"
-                      fontSize={11.5}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {lb.cantidad_masa}
-                    </text>
-                    {lb.cantidad_molar && (
-                      <text
-                        x={12}
-                        y={91}
-                        fill="#52555E"
-                        fontSize={10.5}
-                        fontFamily="Inter, sans-serif"
-                      >
-                        {lb.cantidad_molar}
-                      </text>
-                    )}
-                    {lb.fraccion_pureza && (
-                      <text
-                        x={12}
-                        y={107}
-                        fill="#52555E"
-                        fontSize={10}
-                        fontFamily="Inter, sans-serif"
-                      >
-                        {lb.fraccion_pureza}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
-
-            {/* Columna derecha integrada: SALIDAS, PRODUCTOS Y EMISIONES */}
-            <g>
-              <rect
-                x={1672}
-                y={40}
-                width={194}
-                height={665}
-                fill="#ECECE9"
-                fillOpacity={0.7}
-                stroke="#D2D4D8"
-                strokeWidth={1.1}
-              />
-              <rect x={1672} y={40} width={194} height={28} fill="#111214" />
-              <text
-                x={1684}
-                y={58}
-                fill="#FFFFFF"
-                fontSize={12}
-                fontFamily="Space Grotesk, sans-serif"
-                fontWeight={500}
-              >
-                SALIDAS Y PRODUCTOS
-              </text>
-
-              {salidasBateria.map((lb) => {
-                const accent = LIMITE_ACCENT[lb.categoria];
-                const isLinked =
-                  lb.corriente_num !== null &&
-                  selection.kind === 'corriente' &&
-                  selection.numero === lb.corriente_num;
-                const titleLines = wrapSvgLines(lb.nombre, 22);
-
-                return (
-                  <g
-                    key={lb.id}
-                    transform={`translate(1680, ${lb.y})`}
-                    data-pfd-interactive="true"
-                    className={lb.corriente_num ? 'cursor-pointer' : ''}
-                    onClick={() => {
-                      if (lb.corriente_num) {
-                        setSelection({ kind: 'corriente', numero: lb.corriente_num });
-                      }
-                    }}
-                  >
-                    <rect
-                      x={0}
-                      y={0}
-                      width={178}
-                      height={118}
-                      fill={isLinked ? '#EEF3FE' : '#F7F7F5'}
-                      stroke={isLinked ? '#0A42E0' : '#D2D4D8'}
-                      strokeWidth={isLinked ? 1.6 : 1}
-                    />
-                    <rect x={0} y={0} width={4} height={118} fill={accent} />
-
-                    <text
-                      x={12}
-                      y={18}
-                      fill="#111214"
-                      fontSize={11.5}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {titleLines[0]}
-                    </text>
-                    {titleLines[1] && (
-                      <text
-                        x={12}
-                        y={32}
-                        fill="#111214"
-                        fontSize={11.5}
-                        fontFamily="Inter, sans-serif"
-                        fontWeight={500}
-                      >
-                        {titleLines[1]}
-                      </text>
-                    )}
-
-                    <text
-                      x={12}
-                      y={titleLines[1] ? 49 : 36}
-                      fill={accent}
-                      fontSize={11}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {lb.formula}
-                    </text>
-
-                    <line x1={12} y1={58} x2={166} y2={58} stroke="#E2E3E0" strokeWidth={1} />
-
-                    <text
-                      x={12}
-                      y={75}
-                      fill="#111214"
-                      fontSize={11.5}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {lb.cantidad_masa}
-                    </text>
-                    {lb.cantidad_molar && (
-                      <text
-                        x={12}
-                        y={91}
-                        fill="#52555E"
-                        fontSize={10.5}
-                        fontFamily="Inter, sans-serif"
-                      >
-                        {lb.cantidad_molar}
-                      </text>
-                    )}
-                    {lb.fraccion_pureza && (
-                      <text
-                        x={12}
-                        y={107}
-                        fill="#52555E"
-                        fontSize={10}
-                        fontFamily="Inter, sans-serif"
-                      >
-                        {lb.fraccion_pureza}
-                      </text>
-                    )}
-                  </g>
-                );
-              })}
-            </g>
-
-            {/* Áreas de proceso (Áreas 100..400) */}
-            {pfd.secciones.map((sec) => (
-              <g key={sec.area_id}>
+              {/* Columna izquierda integrada: ENTRADAS AL PROCESO (Límite de batería) */}
+              <g>
                 <rect
-                  x={sec.x}
-                  y={sec.y}
-                  width={sec.width}
-                  height={sec.height}
-                  fill="rgba(255,255,255,0.45)"
+                  x={14}
+                  y={40}
+                  width={194}
+                  height={665}
+                  fill="#ECECE9"
+                  fillOpacity={0.7}
                   stroke="#D2D4D8"
                   strokeWidth={1.1}
-                  strokeDasharray="6 4"
                 />
+                <rect x={14} y={40} width={194} height={28} fill="#111214" />
                 <text
-                  x={sec.x + 14}
-                  y={sec.y + 22}
-                  fill="#52555E"
-                  fontSize={12.5}
+                  x={26}
+                  y={58}
+                  fill="#FFFFFF"
+                  fontSize={12}
                   fontFamily="Space Grotesk, sans-serif"
                   fontWeight={500}
                 >
-                  {sec.titulo}
+                  ENTRADAS (LÍMITE BAT.)
                 </text>
-              </g>
-            ))}
 
-            {/* Servicios auxiliares (Utilities) con separación limpia */}
-            {showUtilities &&
-              pfd.servicios.map((srv) => {
-                const x1 = srv.direccion === 'entrada' ? srv.x + srv.dx : srv.x;
-                const y1 = srv.direccion === 'entrada' ? srv.y + srv.dy : srv.y;
-                const x2 = srv.direccion === 'entrada' ? srv.x : srv.x + srv.dx;
-                const y2 = srv.direccion === 'entrada' ? srv.y : srv.y + srv.dy;
-                const labelX = srv.x + srv.dx;
-                const labelY = srv.y + srv.dy + (srv.dy < 0 ? -8 : srv.dy > 0 ? 15 : -8);
-                const anchor = srv.dx > 12 ? 'start' : srv.dx < -12 ? 'end' : 'middle';
+                {entradasBateria.map((lb) => {
+                  const accent = LIMITE_ACCENT[lb.categoria];
+                  const isLinked =
+                    lb.corriente_num !== null &&
+                    selection.kind === 'corriente' &&
+                    selection.numero === lb.corriente_num;
+                  const titleLines = wrapSvgLines(lb.nombre, 22);
+
+                  return (
+                    <g
+                      key={lb.id}
+                      transform={`translate(22, ${lb.y})`}
+                      data-pfd-interactive="true"
+                      className={lb.corriente_num ? 'cursor-pointer' : ''}
+                      onClick={() => {
+                        if (lb.corriente_num) {
+                          setSelection({ kind: 'corriente', numero: lb.corriente_num });
+                        }
+                      }}
+                    >
+                      <rect
+                        x={0}
+                        y={0}
+                        width={178}
+                        height={118}
+                        fill={isLinked ? '#EEF3FE' : '#F7F7F5'}
+                        stroke={isLinked ? '#0A42E0' : '#D2D4D8'}
+                        strokeWidth={isLinked ? 1.6 : 1}
+                      />
+                      <rect x={0} y={0} width={4} height={118} fill={accent} />
+
+                      <text
+                        x={12}
+                        y={18}
+                        fill="#111214"
+                        fontSize={11.5}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {titleLines[0]}
+                      </text>
+                      {titleLines[1] && (
+                        <text
+                          x={12}
+                          y={32}
+                          fill="#111214"
+                          fontSize={11.5}
+                          fontFamily="Inter, sans-serif"
+                          fontWeight={500}
+                        >
+                          {titleLines[1]}
+                        </text>
+                      )}
+
+                      <text
+                        x={12}
+                        y={titleLines[1] ? 49 : 36}
+                        fill={accent}
+                        fontSize={11}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {lb.formula}
+                      </text>
+
+                      <line x1={12} y1={58} x2={166} y2={58} stroke="#E2E3E0" strokeWidth={1} />
+
+                      <text
+                        x={12}
+                        y={75}
+                        fill="#111214"
+                        fontSize={11.5}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {lb.cantidad_masa}
+                      </text>
+                      {lb.cantidad_molar && (
+                        <text
+                          x={12}
+                          y={91}
+                          fill="#52555E"
+                          fontSize={10.5}
+                          fontFamily="Inter, sans-serif"
+                        >
+                          {lb.cantidad_molar}
+                        </text>
+                      )}
+                      {lb.fraccion_pureza && (
+                        <text
+                          x={12}
+                          y={107}
+                          fill="#52555E"
+                          fontSize={10}
+                          fontFamily="Inter, sans-serif"
+                        >
+                          {lb.fraccion_pureza}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+
+              {/* Columna derecha integrada: SALIDAS, PRODUCTOS Y EMISIONES */}
+              <g>
+                <rect
+                  x={1672}
+                  y={40}
+                  width={194}
+                  height={665}
+                  fill="#ECECE9"
+                  fillOpacity={0.7}
+                  stroke="#D2D4D8"
+                  strokeWidth={1.1}
+                />
+                <rect x={1672} y={40} width={194} height={28} fill="#111214" />
+                <text
+                  x={1684}
+                  y={58}
+                  fill="#FFFFFF"
+                  fontSize={12}
+                  fontFamily="Space Grotesk, sans-serif"
+                  fontWeight={500}
+                >
+                  SALIDAS Y PRODUCTOS
+                </text>
+
+                {salidasBateria.map((lb) => {
+                  const accent = LIMITE_ACCENT[lb.categoria];
+                  const isLinked =
+                    lb.corriente_num !== null &&
+                    selection.kind === 'corriente' &&
+                    selection.numero === lb.corriente_num;
+                  const titleLines = wrapSvgLines(lb.nombre, 22);
+
+                  return (
+                    <g
+                      key={lb.id}
+                      transform={`translate(1680, ${lb.y})`}
+                      data-pfd-interactive="true"
+                      className={lb.corriente_num ? 'cursor-pointer' : ''}
+                      onClick={() => {
+                        if (lb.corriente_num) {
+                          setSelection({ kind: 'corriente', numero: lb.corriente_num });
+                        }
+                      }}
+                    >
+                      <rect
+                        x={0}
+                        y={0}
+                        width={178}
+                        height={118}
+                        fill={isLinked ? '#EEF3FE' : '#F7F7F5'}
+                        stroke={isLinked ? '#0A42E0' : '#D2D4D8'}
+                        strokeWidth={isLinked ? 1.6 : 1}
+                      />
+                      <rect x={0} y={0} width={4} height={118} fill={accent} />
+
+                      <text
+                        x={12}
+                        y={18}
+                        fill="#111214"
+                        fontSize={11.5}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {titleLines[0]}
+                      </text>
+                      {titleLines[1] && (
+                        <text
+                          x={12}
+                          y={32}
+                          fill="#111214"
+                          fontSize={11.5}
+                          fontFamily="Inter, sans-serif"
+                          fontWeight={500}
+                        >
+                          {titleLines[1]}
+                        </text>
+                      )}
+
+                      <text
+                        x={12}
+                        y={titleLines[1] ? 49 : 36}
+                        fill={accent}
+                        fontSize={11}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {lb.formula}
+                      </text>
+
+                      <line x1={12} y1={58} x2={166} y2={58} stroke="#E2E3E0" strokeWidth={1} />
+
+                      <text
+                        x={12}
+                        y={75}
+                        fill="#111214"
+                        fontSize={11.5}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {lb.cantidad_masa}
+                      </text>
+                      {lb.cantidad_molar && (
+                        <text
+                          x={12}
+                          y={91}
+                          fill="#52555E"
+                          fontSize={10.5}
+                          fontFamily="Inter, sans-serif"
+                        >
+                          {lb.cantidad_molar}
+                        </text>
+                      )}
+                      {lb.fraccion_pureza && (
+                        <text
+                          x={12}
+                          y={107}
+                          fill="#52555E"
+                          fontSize={10}
+                          fontFamily="Inter, sans-serif"
+                        >
+                          {lb.fraccion_pureza}
+                        </text>
+                      )}
+                    </g>
+                  );
+                })}
+              </g>
+
+              {/* Áreas de proceso (Áreas 100..400) */}
+              {pfd.secciones.map((sec) => (
+                <g key={sec.area_id}>
+                  <rect
+                    x={sec.x}
+                    y={sec.y}
+                    width={sec.width}
+                    height={sec.height}
+                    fill="rgba(255,255,255,0.45)"
+                    stroke="#D2D4D8"
+                    strokeWidth={1.1}
+                    strokeDasharray="6 4"
+                  />
+                  <text
+                    x={sec.x + 14}
+                    y={sec.y + 22}
+                    fill="#52555E"
+                    fontSize={12.5}
+                    fontFamily="Space Grotesk, sans-serif"
+                    fontWeight={500}
+                  >
+                    {sec.titulo}
+                  </text>
+                </g>
+              ))}
+
+              {/* Servicios auxiliares (Utilities) con separación limpia */}
+              {showUtilities &&
+                pfd.servicios.map((srv) => {
+                  const x1 = srv.direccion === 'entrada' ? srv.x + srv.dx : srv.x;
+                  const y1 = srv.direccion === 'entrada' ? srv.y + srv.dy : srv.y;
+                  const x2 = srv.direccion === 'entrada' ? srv.x : srv.x + srv.dx;
+                  const y2 = srv.direccion === 'entrada' ? srv.y : srv.y + srv.dy;
+                  const labelX = srv.x + srv.dx;
+                  const labelY = srv.y + srv.dy + (srv.dy < 0 ? -8 : srv.dy > 0 ? 15 : -8);
+                  const anchor = srv.dx > 12 ? 'start' : srv.dx < -12 ? 'end' : 'middle';
+
+                  return (
+                    <g key={srv.id}>
+                      <line
+                        x1={x1}
+                        y1={y1}
+                        x2={x2}
+                        y2={y2}
+                        stroke="#8B5A18"
+                        strokeWidth={1.3}
+                        strokeDasharray="3 2.5"
+                        markerEnd={`url(#arrow-util-${pfd.producto_id})`}
+                      />
+                      <text
+                        x={labelX}
+                        y={labelY}
+                        textAnchor={anchor}
+                        fill="#7A4D10"
+                        fontSize={11}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {srv.etiqueta}
+                      </text>
+                    </g>
+                  );
+                })}
+
+              {/* Corrientes numeradas ortogonales */}
+              {pfd.corrientes.map((cor) => {
+                const st = STREAM_STYLE[cor.tipo];
+                const isSelected =
+                  selection.kind === 'corriente' && selection.numero === cor.numero;
+                const isHighlighted = connectedStreamNums.has(cor.numero);
+                const strokeColor = isSelected ? '#0A42E0' : st.color;
+                const markerId = isSelected
+                  ? `arrow-active-${pfd.producto_id}`
+                  : cor.tipo === 'reciclo'
+                    ? `arrow-reciclo-${pfd.producto_id}`
+                    : cor.tipo === 'subproducto'
+                      ? `arrow-subproducto-${pfd.producto_id}`
+                      : `arrow-proceso-${pfd.producto_id}`;
+                const [fx, fy] = cor.flag_pos;
 
                 return (
-                  <g key={srv.id}>
-                    <line
-                      x1={x1}
-                      y1={y1}
-                      x2={x2}
-                      y2={y2}
-                      stroke="#8B5A18"
-                      strokeWidth={1.3}
-                      strokeDasharray="3 2.5"
-                      markerEnd={`url(#arrow-util-${pfd.producto_id})`}
+                  <g
+                    key={cor.numero}
+                    data-pfd-interactive="true"
+                    className="cursor-pointer"
+                    onMouseEnter={() => setHoveredStream(cor.numero)}
+                    onMouseLeave={() => setHoveredStream(null)}
+                    onClick={() => setSelection({ kind: 'corriente', numero: cor.numero })}
+                  >
+                    <polyline
+                      points={pointsToPolyline(cor.puntos)}
+                      fill="none"
+                      stroke="transparent"
+                      strokeWidth={16}
                     />
-                    <text
-                      x={labelX}
-                      y={labelY}
-                      textAnchor={anchor}
-                      fill="#7A4D10"
-                      fontSize={11}
-                      fontFamily="Inter, sans-serif"
-                      fontWeight={500}
-                    >
-                      {srv.etiqueta}
-                    </text>
+                    <polyline
+                      points={pointsToPolyline(cor.puntos)}
+                      fill="none"
+                      stroke={strokeColor}
+                      strokeWidth={
+                        isSelected ? st.width + 1.3 : isHighlighted ? st.width + 0.5 : st.width
+                      }
+                      strokeDasharray={st.dashed ? '6 4' : undefined}
+                      className={st.dashed || isSelected ? 'pfd-stream-flow' : ''}
+                      opacity={isHighlighted || isSelected ? 1 : 0.76}
+                      markerEnd={`url(#${markerId})`}
+                    />
+
+                    {/* Rombo numerado estándar PFD (<1>, <2>, ...) */}
+                    <g transform={`translate(${fx}, ${fy})`}>
+                      <polygon
+                        points="0,-13 14,0 0,13 -14,0"
+                        fill={isSelected ? '#0A42E0' : '#F7F7F5'}
+                        stroke={strokeColor}
+                        strokeWidth={isSelected ? 1.8 : 1.35}
+                      />
+                      <text
+                        x={0}
+                        y={4}
+                        textAnchor="middle"
+                        fill={isSelected ? '#FFFFFF' : '#111214'}
+                        fontSize={11}
+                        fontFamily="Inter, sans-serif"
+                        fontWeight={500}
+                      >
+                        {cor.numero}
+                      </text>
+                    </g>
                   </g>
                 );
               })}
 
-            {/* Corrientes numeradas ortogonales */}
-            {pfd.corrientes.map((cor) => {
-              const st = STREAM_STYLE[cor.tipo];
-              const isSelected =
-                selection.kind === 'corriente' && selection.numero === cor.numero;
-              const isHighlighted = connectedStreamNums.has(cor.numero);
-              const strokeColor = isSelected ? '#0A42E0' : st.color;
-              const markerId = isSelected
-                ? `arrow-active-${pfd.producto_id}`
-                : cor.tipo === 'reciclo'
-                  ? `arrow-reciclo-${pfd.producto_id}`
-                  : cor.tipo === 'subproducto'
-                    ? `arrow-subproducto-${pfd.producto_id}`
-                    : `arrow-proceso-${pfd.producto_id}`;
-              const [fx, fy] = cor.flag_pos;
+              {/* Equipos principales ISO 10628 con nombres envueltos en 2 líneas y fondo opaco anti-colisión */}
+              {pfd.equipos.map((eq) => {
+                const isSelected = selection.kind === 'equipo' && selection.tag === eq.tag;
+                const isConnected = connectedEquipmentTags.has(eq.tag);
+                const lines = wrapSvgLines(eq.nombre, 19);
+                const boxHeight = lines.length === 2 ? 32 : 20;
+                const boxWidth = 148;
 
-              return (
-                <g
-                  key={cor.numero}
-                  data-pfd-interactive="true"
-                  className="cursor-pointer"
-                  onMouseEnter={() => setHoveredStream(cor.numero)}
-                  onMouseLeave={() => setHoveredStream(null)}
-                  onClick={() => setSelection({ kind: 'corriente', numero: cor.numero })}
-                >
-                  <polyline
-                    points={pointsToPolyline(cor.puntos)}
-                    fill="none"
-                    stroke="transparent"
-                    strokeWidth={16}
-                  />
-                  <polyline
-                    points={pointsToPolyline(cor.puntos)}
-                    fill="none"
-                    stroke={strokeColor}
-                    strokeWidth={
-                      isSelected ? st.width + 1.3 : isHighlighted ? st.width + 0.5 : st.width
-                    }
-                    strokeDasharray={st.dashed ? '6 4' : undefined}
-                    className={st.dashed || isSelected ? 'pfd-stream-flow' : ''}
-                    opacity={isHighlighted || isSelected ? 1 : 0.76}
-                    markerEnd={`url(#${markerId})`}
-                  />
+                return (
+                  <g
+                    key={eq.tag}
+                    transform={`translate(${eq.x}, ${eq.y})`}
+                    data-pfd-interactive="true"
+                    className="pfd-svg-target cursor-pointer"
+                    onClick={() => setSelection({ kind: 'equipo', tag: eq.tag })}
+                  >
+                    <PfdEquipmentSymbol
+                      simbolo={eq.simbolo}
+                      selected={isSelected}
+                      connected={isConnected}
+                    />
 
-                  {/* Rombo numerado estándar PFD (<1>, <2>, ...) */}
-                  <g transform={`translate(${fx}, ${fy})`}>
-                    <polygon
-                      points="0,-13 14,0 0,13 -14,0"
-                      fill={isSelected ? '#0A42E0' : '#F7F7F5'}
-                      stroke={strokeColor}
-                      strokeWidth={isSelected ? 1.8 : 1.35}
+                    {/* Tag oficial de equipo (F-101, R-201, T-302...) */}
+                    <rect
+                      x={-28}
+                      y={-68}
+                      width={56}
+                      height={19}
+                      fill={isSelected ? '#0A42E0' : '#111214'}
                     />
                     <text
                       x={0}
-                      y={4}
+                      y={-55}
                       textAnchor="middle"
-                      fill={isSelected ? '#FFFFFF' : '#111214'}
+                      fill="#FFFFFF"
                       fontSize={11}
                       fontFamily="Inter, sans-serif"
                       fontWeight={500}
                     >
-                      {cor.numero}
+                      {eq.tag}
                     </text>
-                  </g>
-                </g>
-              );
-            })}
 
-            {/* Equipos principales ISO 10628 con nombres envueltos en 2 líneas y fondo opaco anti-colisión */}
-            {pfd.equipos.map((eq) => {
-              const isSelected = selection.kind === 'equipo' && selection.tag === eq.tag;
-              const isConnected = connectedEquipmentTags.has(eq.tag);
-              const lines = wrapSvgLines(eq.nombre, 19);
-              const boxHeight = lines.length === 2 ? 32 : 20;
-              const boxWidth = 148;
-
-              return (
-                <g
-                  key={eq.tag}
-                  transform={`translate(${eq.x}, ${eq.y})`}
-                  data-pfd-interactive="true"
-                  className="pfd-svg-target cursor-pointer"
-                  onClick={() => setSelection({ kind: 'equipo', tag: eq.tag })}
-                >
-                  <PfdEquipmentSymbol
-                    simbolo={eq.simbolo}
-                    selected={isSelected}
-                    connected={isConnected}
-                  />
-
-                  {/* Tag oficial de equipo (F-101, R-201, T-302...) */}
-                  <rect
-                    x={-28}
-                    y={-68}
-                    width={56}
-                    height={19}
-                    fill={isSelected ? '#0A42E0' : '#111214'}
-                  />
-                  <text
-                    x={0}
-                    y={-55}
-                    textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontSize={11}
-                    fontFamily="Inter, sans-serif"
-                    fontWeight={500}
-                  >
-                    {eq.tag}
-                  </text>
-
-                  {/* Cartucho opaco con el nombre en 1 o 2 líneas (nunca choca con cañerías ni equipos vecinos) */}
-                  <rect
-                    x={-boxWidth / 2}
-                    y={52}
-                    width={boxWidth}
-                    height={boxHeight}
-                    fill="#F7F7F5"
-                    fillOpacity={0.96}
-                    stroke={isSelected ? '#0A42E0' : '#E2E3E0'}
-                    strokeWidth={isSelected ? 1.2 : 0.9}
-                  />
-                  <text
-                    x={0}
-                    y={lines.length === 2 ? 65 : 66}
-                    textAnchor="middle"
-                    fill={isSelected ? '#0A42E0' : '#111214'}
-                    fontSize={11}
-                    fontFamily="Inter, sans-serif"
-                    fontWeight={500}
-                  >
-                    {lines[0]}
-                  </text>
-                  {lines[1] && (
+                    {/* Cartucho opaco con el nombre en 1 o 2 líneas (nunca choca con cañerías ni equipos vecinos) */}
+                    <rect
+                      x={-boxWidth / 2}
+                      y={52}
+                      width={boxWidth}
+                      height={boxHeight}
+                      fill="#F7F7F5"
+                      fillOpacity={0.96}
+                      stroke={isSelected ? '#0A42E0' : '#E2E3E0'}
+                      strokeWidth={isSelected ? 1.2 : 0.9}
+                    />
                     <text
                       x={0}
-                      y={79}
+                      y={lines.length === 2 ? 65 : 66}
                       textAnchor="middle"
                       fill={isSelected ? '#0A42E0' : '#111214'}
                       fontSize={11}
                       fontFamily="Inter, sans-serif"
                       fontWeight={500}
                     >
-                      {lines[1]}
+                      {lines[0]}
                     </text>
-                  )}
-
-                  {/* Bandera de condición crítica T / P */}
-                  {showCritFlags && eq.condicion_critica && (
-                    <g transform={`translate(0, ${52 + boxHeight + 13})`}>
-                      <rect
-                        x={-44}
-                        y={-10}
-                        width={88}
-                        height={17}
-                        fill="#ECECE9"
-                        stroke="#D2D4D8"
-                        strokeWidth={0.9}
-                      />
+                    {lines[1] && (
                       <text
                         x={0}
-                        y={2}
+                        y={79}
                         textAnchor="middle"
-                        fill="#52555E"
-                        fontSize={10}
+                        fill={isSelected ? '#0A42E0' : '#111214'}
+                        fontSize={11}
                         fontFamily="Inter, sans-serif"
                         fontWeight={500}
                       >
-                        {eq.condicion_critica}
+                        {lines[1]}
                       </text>
-                    </g>
-                  )}
-                </g>
-              );
-            })}
+                    )}
 
-            {/* Leyenda inferior del plano */}
-            <g transform={`translate(226, ${pfd.canvas_height - 22})`}>
-              <line x1={0} y1={0} x2={24} y2={0} stroke="#111214" strokeWidth={2.2} />
-              <text x={30} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
-                Corriente de proceso
-              </text>
+                    {/* Bandera de condición crítica T / P */}
+                    {showCritFlags && eq.condicion_critica && (
+                      <g transform={`translate(0, ${52 + boxHeight + 13})`}>
+                        <rect
+                          x={-44}
+                          y={-10}
+                          width={88}
+                          height={17}
+                          fill="#ECECE9"
+                          stroke="#D2D4D8"
+                          strokeWidth={0.9}
+                        />
+                        <text
+                          x={0}
+                          y={2}
+                          textAnchor="middle"
+                          fill="#52555E"
+                          fontSize={10}
+                          fontFamily="Inter, sans-serif"
+                          fontWeight={500}
+                        >
+                          {eq.condicion_critica}
+                        </text>
+                      </g>
+                    )}
+                  </g>
+                );
+              })}
 
-              <line
-                x1={182}
-                y1={0}
-                x2={206}
-                y2={0}
-                stroke="#0B7A53"
-                strokeWidth={2.2}
-                strokeDasharray="6 4"
-              />
-              <text x={212} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
-                Reciclo cerrado
-              </text>
+              {/* Leyenda inferior del plano */}
+              <g transform={`translate(226, ${pfd.canvas_height - 22})`}>
+                <line x1={0} y1={0} x2={24} y2={0} stroke="#111214" strokeWidth={2.2} />
+                <text x={30} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
+                  Corriente de proceso
+                </text>
 
-              <line x1={340} y1={0} x2={364} y2={0} stroke="#C86A11" strokeWidth={1.8} />
-              <text x={370} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
-                Subproducto / condensado
-              </text>
+                <line
+                  x1={182}
+                  y1={0}
+                  x2={206}
+                  y2={0}
+                  stroke="#0B7A53"
+                  strokeWidth={2.2}
+                  strokeDasharray="6 4"
+                />
+                <text x={212} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
+                  Reciclo cerrado
+                </text>
 
-              <line
-                x1={556}
-                y1={0}
-                x2={580}
-                y2={0}
-                stroke="#8B5A18"
-                strokeWidth={1.3}
-                strokeDasharray="3 2.5"
-              />
-              <text x={586} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
-                Servicios auxiliares (utilities)
-              </text>
+                <line x1={340} y1={0} x2={364} y2={0} stroke="#C86A11" strokeWidth={1.8} />
+                <text x={370} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
+                  Subproducto / condensado
+                </text>
 
-              <polygon
-                points="795,-8 805,0 795,8 785,0"
-                fill="#F7F7F5"
-                stroke="#111214"
-                strokeWidth={1.2}
-              />
-              <text x={814} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
-                N° de corriente (tocá para inspeccionar)
-              </text>
-            </g>
-          </svg>
+                <line
+                  x1={556}
+                  y1={0}
+                  x2={580}
+                  y2={0}
+                  stroke="#8B5A18"
+                  strokeWidth={1.3}
+                  strokeDasharray="3 2.5"
+                />
+                <text x={586} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
+                  Servicios auxiliares (utilities)
+                </text>
 
-          {showWheelHint && !wheelZoomEnabled && (
-            <div className="bencho-card-enter pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 border border-rule-strong/30 bg-ink/92 px-3 py-1.5 text-[12px] text-white shadow-xs">
-              Mantené <kbd className="border border-white/30 px-1 py-0.5 font-mono text-[11px]">Ctrl</kbd> + rueda para zoom, o activá <span className="font-medium">Rueda libre</span>
-            </div>
-          )}
+                <polygon
+                  points="795,-8 805,0 795,8 785,0"
+                  fill="#F7F7F5"
+                  stroke="#111214"
+                  strokeWidth={1.2}
+                />
+                <text x={814} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
+                  N° de corriente (tocá para inspeccionar)
+                </text>
+              </g>
+            </svg>
+
+            {showWheelHint && !wheelZoomEnabled && (
+              <div className="bencho-card-enter pointer-events-none absolute bottom-3 left-1/2 z-20 -translate-x-1/2 border border-rule-strong/30 bg-ink/92 px-3 py-1.5 text-[12px] text-white shadow-xs">
+                Mantené <kbd className="border border-white/30 px-1 py-0.5 font-mono text-[11px]">Ctrl</kbd> + rueda para zoom, o activá <span className="font-medium">Rueda libre</span>
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-stone-bg px-4 py-2 text-[12px] text-ink-muted">
+            <span>
+              Arrastrá para mover el plano · {wheelZoomEnabled ? 'Rueda del mouse: zoom directo (Esc para salir)' : 'Ctrl + rueda para zoom al cursor'}
+            </span>
+            <span className="tabular-nums">
+              {pfd.equipos.length} equipos ISO · {pfd.corrientes.length} corrientes · Zoom{' '}
+              {Math.round(zoom * 100)}%
+            </span>
+          </div>
         </div>
-
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-stone-bg px-4 py-2 text-[12px] text-ink-muted">
-          <span>
-            Arrastrá para mover el plano · {wheelZoomEnabled ? 'Rueda del mouse: zoom directo (Esc para salir)' : 'Ctrl + rueda para zoom al cursor'}
-          </span>
-          <span className="tabular-nums">
-            {pfd.equipos.length} equipos ISO · {pfd.corrientes.length} corrientes · Zoom{' '}
-            {Math.round(zoom * 100)}%
-          </span>
-        </div>
-      </div>
 
         {/* Panel inspector siempre visible al costado derecho del plano */}
         <aside
           aria-live="polite"
-          className={`flex flex-col rounded-2xl border border-rule bg-white p-5 shadow-2xs ${
+          className={`flex min-h-[420px] flex-col rounded-2xl border border-rule bg-white p-5 shadow-2xs lg:min-h-[540px] ${
             expanded ? '' : 'lg:col-span-4'
           }`}
         >
@@ -1165,7 +1160,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                         key={c.numero}
                         type="button"
                         onClick={() => setSelection({ kind: 'corriente', numero: c.numero })}
-                        className="cursor-pointer border border-rule bg-stone-bg px-2 py-1 text-left text-[12px] text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt tabular-nums"
+                        className="min-w-[82px] cursor-pointer border border-rule bg-stone-bg px-2 py-1 text-left text-[12px] text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt tabular-nums"
                       >
                         &lt;{c.numero}&gt; {c.destino_tag === selectedEquipo.tag ? 'Entra' : 'Sale'}
                       </button>
@@ -1285,70 +1280,70 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
 
       {/* Balance Global de Materia (Entradas vs Salidas en t/t, kmol/t y %) */}
       <div className="grid gap-6 border border-rule bg-stone-surface p-5 sm:grid-cols-2">
-          <div>
-            <div className="flex items-center gap-2 border-b border-rule pb-2.5">
-              <ArrowDownToLine className="h-4 w-4 text-cobalt" />
-              <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
-                Entradas al proceso
-              </h3>
-            </div>
-            <ul className="mt-3 divide-y divide-rule text-[13px]">
-              {entradasBateria.map((lb) => (
-                <li key={lb.id} className="py-2.5 first:pt-0">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-medium text-ink">{lb.nombre}</span>
-                    <span className="shrink-0 text-[12px] font-medium text-cobalt tabular-nums">
-                      {lb.formula}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
-                    {lb.cantidad_masa}
-                    {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
-                  </p>
-                  {lb.fraccion_pureza && (
-                    <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                      {lb.fraccion_pureza}
-                    </p>
-                  )}
-                  <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
-                </li>
-              ))}
-            </ul>
+        <div>
+          <div className="flex items-center gap-2 border-b border-rule pb-2.5">
+            <ArrowDownToLine className="h-4 w-4 text-cobalt" />
+            <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
+              Entradas al proceso
+            </h3>
           </div>
+          <ul className="mt-3 divide-y divide-rule text-[13px]">
+            {entradasBateria.map((lb) => (
+              <li key={lb.id} className="py-2.5 first:pt-0">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-medium text-ink">{lb.nombre}</span>
+                  <span className="shrink-0 text-[12px] font-medium text-cobalt tabular-nums">
+                    {lb.formula}
+                  </span>
+                </div>
+                <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
+                  {lb.cantidad_masa}
+                  {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
+                </p>
+                {lb.fraccion_pureza && (
+                  <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                    {lb.fraccion_pureza}
+                  </p>
+                )}
+                <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
 
-          <div className="border-t border-rule pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-            <div className="flex items-center gap-2 border-b border-rule pb-2.5">
-              <ArrowUpFromLine className="h-4 w-4 text-emerald-react" />
-              <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
-                Salidas, productos y emisiones
-              </h3>
-            </div>
-            <ul className="mt-3 divide-y divide-rule text-[13px]">
-              {salidasBateria.map((lb) => (
-                <li key={lb.id} className="py-2.5 first:pt-0">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-medium text-ink">{lb.nombre}</span>
-                    <span
-                      className="shrink-0 text-[12px] font-medium tabular-nums"
-                      style={{ color: LIMITE_ACCENT[lb.categoria] }}
-                    >
-                      {lb.formula}
-                    </span>
-                  </div>
-                  <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
-                    {lb.cantidad_masa}
-                    {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
-                  </p>
-                  {lb.fraccion_pureza && (
-                    <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                      {lb.fraccion_pureza}
-                    </p>
-                  )}
-                  <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
-                </li>
-              ))}
-            </ul>
+        <div className="border-t border-rule pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+          <div className="flex items-center gap-2 border-b border-rule pb-2.5">
+            <ArrowUpFromLine className="h-4 w-4 text-emerald-react" />
+            <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
+              Salidas, productos y emisiones
+            </h3>
           </div>
+          <ul className="mt-3 divide-y divide-rule text-[13px]">
+            {salidasBateria.map((lb) => (
+              <li key={lb.id} className="py-2.5 first:pt-0">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-medium text-ink">{lb.nombre}</span>
+                  <span
+                    className="shrink-0 text-[12px] font-medium tabular-nums"
+                    style={{ color: LIMITE_ACCENT[lb.categoria] }}
+                  >
+                    {lb.formula}
+                  </span>
+                </div>
+                <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
+                  {lb.cantidad_masa}
+                  {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
+                </p>
+                {lb.fraccion_pureza && (
+                  <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                    {lb.fraccion_pureza}
+                  </p>
+                )}
+                <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
 
       {/* Tabla de Corrientes (Stream Table) sincronizada bidireccionalmente con el PFD */}
@@ -1374,11 +1369,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                 key={key}
                 type="button"
                 onClick={() => setStreamFilter(key)}
-                className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium ${
-                  streamFilter === key
-                    ? 'border-ink bg-ink text-white'
-                    : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
-                }`}
+                className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium ${streamFilter === key
+                  ? 'border-ink bg-ink text-white'
+                  : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+                  }`}
               >
                 {label}
               </button>
@@ -1413,17 +1407,15 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                     onMouseEnter={() => setHoveredStream(cor.numero)}
                     onMouseLeave={() => setHoveredStream(null)}
                     onClick={() => setSelection({ kind: 'corriente', numero: cor.numero })}
-                    className={`cursor-pointer transition-colors duration-100 ${
-                      isSelected ? 'bg-[#EEF3FE]' : 'hover:bg-stone-bg/70'
-                    }`}
+                    className={`cursor-pointer transition-colors duration-100 ${isSelected ? 'bg-[#EEF3FE]' : 'hover:bg-stone-bg/70'
+                      }`}
                   >
                     <td className="px-4 py-2.5">
                       <span
-                        className={`inline-flex h-6 w-6 items-center justify-center border text-[12px] font-medium ${
-                          isSelected
-                            ? 'border-cobalt bg-cobalt text-white'
-                            : 'border-rule-strong/40 bg-stone-surface text-ink'
-                        }`}
+                        className={`inline-flex h-6 w-6 items-center justify-center border text-[12px] font-medium ${isSelected
+                          ? 'border-cobalt bg-cobalt text-white'
+                          : 'border-rule-strong/40 bg-stone-surface text-ink'
+                          }`}
                       >
                         {cor.numero}
                       </span>

@@ -35,24 +35,24 @@ export const ProductCompanyHeaderBadge = memo(function ProductCompanyHeaderBadge
 
   if (focusedOp) {
     return (
-      <div className="flex flex-wrap items-center gap-2">
+      <div key="focused-badge" className="flex h-[38px] w-full flex-nowrap items-center gap-2 overflow-x-auto atlas-no-scrollbar">
         <a
           href={`/empresas/${focusedOp.empresa_id}`}
           title={`Ver ficha corporativa de ${focusedOp.razon_social}`}
-          className="bencho-press inline-flex items-center gap-2.5 rounded-xl border border-rule bg-white px-3 py-1.5 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
+          className="bencho-press inline-flex h-[34px] shrink-0 items-center gap-2 rounded-xl border border-rule bg-white px-3 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
         >
           <CompanyLogo
             empresaId={focusedOp.empresa_id}
             empresaNombre={focusedOp.razon_social}
-            size="sm"
+            size="xs"
           />
-          <span className="text-[13px] font-medium text-ink">{focusedOp.razon_social}</span>
-          <ArrowUpRight className="h-3.5 w-3.5 text-cobalt" />
+          <span className="text-[13px] font-medium whitespace-nowrap text-ink">{focusedOp.razon_social}</span>
+          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-cobalt" />
         </a>
         {operadoras.length > 1 && (
           <a
             href="#empresas"
-            className="text-[12px] font-medium text-ink-muted transition-colors hover:text-cobalt"
+            className="shrink-0 whitespace-nowrap text-[12px] font-medium text-ink-muted transition-colors hover:text-cobalt tabular-nums"
           >
             +{operadoras.length - 1} {operadoras.length - 1 === 1 ? 'operadora más' : 'operadoras más'}
           </a>
@@ -65,16 +65,16 @@ export const ProductCompanyHeaderBadge = memo(function ProductCompanyHeaderBadge
   const extraCount = operadoras.length - visibleOps.length;
 
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <div key="summary-badges" className="flex h-[38px] w-full flex-nowrap items-center gap-2 overflow-x-auto atlas-no-scrollbar">
       {visibleOps.map((op) => (
         <a
           key={op.empresa_id}
           href={`/empresas/${op.empresa_id}`}
           title={`Ver ficha corporativa de ${op.razon_social}`}
-          className="bencho-press inline-flex items-center gap-2 rounded-xl border border-rule bg-white px-2.5 py-1 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
+          className="bencho-press inline-flex h-[34px] shrink-0 items-center gap-2 rounded-xl border border-rule bg-white px-2.5 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
         >
           <CompanyLogo empresaId={op.empresa_id} empresaNombre={op.razon_social} size="xs" />
-          <span className="max-w-[160px] truncate text-[12.5px] font-medium text-ink">
+          <span className="max-w-[160px] truncate text-[12.5px] font-medium whitespace-nowrap text-ink">
             {op.razon_social}
           </span>
         </a>
@@ -82,7 +82,7 @@ export const ProductCompanyHeaderBadge = memo(function ProductCompanyHeaderBadge
       {extraCount > 0 && (
         <a
           href="#empresas"
-          className="rounded-xl border border-rule bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt hover:border-cobalt tabular-nums"
+          className="inline-flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-xl border border-rule bg-stone-bg px-2.5 text-[12px] font-medium text-cobalt hover:border-cobalt tabular-nums"
         >
           +{extraCount} más
         </a>
