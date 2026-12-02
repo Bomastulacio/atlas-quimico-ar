@@ -1048,5 +1048,145 @@
       "cita_ubicacion": "Vista Energy Form 20-F FY2025 pág. 85 (capacidad contratada de 33 Mbbl/d en ductos VMON y Trasandino hacia Chile)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-vmos-shell-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "shell-argentina-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación accionaria Clase A (8,2%) en oleoducto exportador Vaca Muerta Sur (Allen a Punta Colorada)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "shell-sec-20f-2025",
+        "fuente": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+        "cita_ubicacion": "Shell plc Form 20-F FY2025 (participación de 8,2% en VMOS S.A. para oleoducto de exportación de 437 km desde Vaca Muerta a la costa atlántica) + YPF Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "shell-sec-20f-2025",
+      "fuente": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+      "cita_ubicacion": "Shell plc Form 20-F FY2025 (participación de 8,2% en VMOS S.A. para oleoducto de exportación de 437 km desde Vaca Muerta a la costa atlántica) + YPF Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-chevron-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "chevron-argentina-srl",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación accionaria Clase A en oleoducto exportador Vaca Muerta Sur (Allen a Punta Colorada)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "chevron-sec-10k-2025",
+        "fuente": "Chevron Corporation Form 10-K Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:bb0a60dfd3a558ef76d0fb0a0c7217bd8e1d981035263857e112e9a3508b68d0",
+        "cita_ubicacion": "Chevron Corp. Form 10-K FY2025 (incorporación de Chevron como accionista de VMOS S.A. en 2025 para el oleoducto de 437 km a Punta Colorada) + YPF Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "chevron-sec-10k-2025",
+      "fuente": "Chevron Corporation Form 10-K Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:bb0a60dfd3a558ef76d0fb0a0c7217bd8e1d981035263857e112e9a3508b68d0",
+      "cita_ubicacion": "Chevron Corp. Form 10-K FY2025 (incorporación de Chevron como accionista de VMOS S.A. en 2025 para el oleoducto de 437 km a Punta Colorada) + YPF Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-vmos-gyp-oleoducto",
+    "proveedor_empresa_id": "vmos-sa",
+    "cliente_empresa_id": "gyp-neuquen-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Participación accionaria provincial en oleoducto exportador Vaca Muerta Sur (Allen a Punta Colorada)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (ejercicio de opción accionaria de Gas y Petróleo del Neuquén S.A. en VMOS S.A. durante 2025) + listado oficial vmos.ar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (ejercicio de opción accionaria de Gas y Petróleo del Neuquén S.A. en VMOS S.A. durante 2025) + listado oficial vmos.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-oldelval-chevron-oleoducto",
+    "proveedor_empresa_id": "oldelval-sa",
+    "cliente_empresa_id": "chevron-argentina-srl",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte troncal de crudo de Cuenca Neuquina para exportación vía Oldelval (14% de participación accionaria)",
+    "producto_id": null,
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "chevron-sec-10k-2025",
+        "fuente": "Chevron Corporation Form 10-K Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:bb0a60dfd3a558ef76d0fb0a0c7217bd8e1d981035263857e112e9a3508b68d0",
+        "cita_ubicacion": "Chevron Corp. Form 10-K FY2025 (14% de participación en el sistema de oleoductos Oldelval, por donde se transportó la mayoría del crudo exportado por Chevron en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "chevron-sec-10k-2025",
+      "fuente": "Chevron Corporation Form 10-K Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:bb0a60dfd3a558ef76d0fb0a0c7217bd8e1d981035263857e112e9a3508b68d0",
+      "cita_ubicacion": "Chevron Corp. Form 10-K FY2025 (14% de participación en el sistema de oleoductos Oldelval, por donde se transportó la mayoría del crudo exportado por Chevron en 2025)",
+      "confianza": "alta"
+    }
   }
 ]

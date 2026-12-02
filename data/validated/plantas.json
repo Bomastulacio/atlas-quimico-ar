@@ -1774,5 +1774,190 @@
       "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (joint venture Compañía Mega S.A.: separación de etano, propano, butano y gasolina natural en Loma La Lata hacia Bahía Blanca; capacidad nominal sin reporte auditado en fuentes primarias descargadas) + cruce OSM/IGN 58035 Confluencia",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "ypf-loma-campana-anelo",
+    "empresa_id": "ypf-sa",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58014",
+    "nombre": "Planta de Tratamiento de Crudo Loma Campana (PTC)",
+    "localidad": "Loma Campana, Añelo",
+    "lat": -38.3539,
+    "lon": -68.7113,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Core Hub Loma Campana, operación conjunta YPF 50% y Chevron 50%; capacidad nominal total ampliada de PTC sin reporte único en 20-F) + Boletín Oficial Neuquén id=1116 en polígono IGN 58014",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Core Hub Loma Campana, operación conjunta YPF 50% y Chevron 50%; capacidad nominal total ampliada de PTC sin reporte único en 20-F) + Boletín Oficial Neuquén id=1116 en polígono IGN 58014",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "tecpetrol-fortin-de-piedra-anelo",
+    "empresa_id": "tecpetrol-sa",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58014",
+    "nombre": "Planta Central de Procesamiento Fortín de Piedra (CPF)",
+    "localidad": "Fortín de Piedra, Añelo",
+    "lat": -38.4566,
+    "lon": -69.029,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 20,
+      "unidad": "MMm³/día (gas natural, diseño CPF)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "techint-fortin-de-piedra-cpf",
+        "fuente": "Central Processing Facility (CPF) Fortín de Piedra (Techint E&C)",
+        "url": "https://www.techint.com/en/our-projects/fortin-de-piedra",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:33564d60928f69a62effbee10af042b0db05cfb594fcaa70e01c00b4d3ac2f05",
+        "cita_ubicacion": "Techint E&C ficha técnica Fortín de Piedra (20 MMm3/d de capacidad de procesamiento CPF; Tecpetrol declara picos de producción de 24 MMm3/d en el yacimiento) + punto-en-polígono IGN 58014 Añelo",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "techint-fortin-de-piedra-cpf",
+      "fuente": "Central Processing Facility (CPF) Fortín de Piedra (Techint E&C)",
+      "url": "https://www.techint.com/en/our-projects/fortin-de-piedra",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:33564d60928f69a62effbee10af042b0db05cfb594fcaa70e01c00b4d3ac2f05",
+      "cita_ubicacion": "Techint E&C ficha técnica Fortín de Piedra (20 MMm3/d de capacidad de procesamiento CPF; Tecpetrol declara picos de producción de 24 MMm3/d en el yacimiento) + punto-en-polígono IGN 58014 Añelo",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "vista-bajada-del-palo-oeste-anelo",
+    "empresa_id": "vista-energy-ar",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58014",
+    "nombre": "Planta de Tratamiento de Crudo Bajada del Palo Oeste (OTP)",
+    "localidad": "Bajada del Palo Oeste, Añelo",
+    "lat": -38.2273,
+    "lon": -68.6245,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 28000,
+      "unidad": "bbl/día (crudo)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP puesta en marcha en 2024 con capacidad de 28.000 bbl/d) + EIA Secretaría de Ambiente Neuquén Expte 8920-003929/20 baricentro WGS84 en polígono IGN 58014",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP puesta en marcha en 2024 con capacidad de 28.000 bbl/d) + EIA Secretaría de Ambiente Neuquén Expte 8920-003929/20 baricentro WGS84 en polígono IGN 58014",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "pluspetrol-la-calera-anelo",
+    "empresa_id": "pluspetrol-sa",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58014",
+    "nombre": "Planta Central de Procesamiento La Calera (CPF)",
+    "localidad": "La Calera, Añelo",
+    "lat": -38.3305,
+    "lon": -69.0577,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 14.5,
+      "unidad": "MMm³/día (gas natural)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pluspetrol-la-calera-2025",
+        "fuente": "Operación La Calera en Vaca Muerta (Pluspetrol S.A.)",
+        "url": "https://www.pluspetrol.net/es/operaciones/argentina/la-calera",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:cee51fbc33219370847b6cc2196ff769f1f43d8d5cf3d0f41eec5ca7a0c63d91",
+        "cita_ubicacion": "Pluspetrol ficha oficial La Calera y YPF Form 20-F FY2025 Item 4 (CPF I ampliada en 2025 a 14,5 MMm3/d de gas natural y 4.800 m3/d o 30 Mbbl/d de condensado) + Boletín Oficial Neuquén id=1158 en polígono IGN 58014",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pluspetrol-la-calera-2025",
+      "fuente": "Operación La Calera en Vaca Muerta (Pluspetrol S.A.)",
+      "url": "https://www.pluspetrol.net/es/operaciones/argentina/la-calera",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:cee51fbc33219370847b6cc2196ff769f1f43d8d5cf3d0f41eec5ca7a0c63d91",
+      "cita_ubicacion": "Pluspetrol ficha oficial La Calera y YPF Form 20-F FY2025 Item 4 (CPF I ampliada en 2025 a 14,5 MMm3/d de gas natural y 4.800 m3/d o 30 Mbbl/d de condensado) + Boletín Oficial Neuquén id=1158 en polígono IGN 58014",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "shell-sierras-blancas-anelo",
+    "empresa_id": "shell-argentina-sa",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58014",
+    "nombre": "Planta Central de Procesamiento Sierras Blancas (CPF)",
+    "localidad": "Sierras Blancas, Añelo",
+    "lat": -38.4508,
+    "lon": -68.5012,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "shell-sec-20f-2025",
+        "fuente": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+        "cita_ubicacion": "Shell plc Form 20-F FY2025 (área Sierras Blancas operada por Shell con 90% de participación junto a GyP; capacidad nominal puntual de CPF sin reporte auditado en Form 20-F) + Secretaría de Ambiente Neuquén en polígono IGN 58014",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "shell-sec-20f-2025",
+      "fuente": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+      "cita_ubicacion": "Shell plc Form 20-F FY2025 (área Sierras Blancas operada por Shell con 90% de participación junto a GyP; capacidad nominal puntual de CPF sin reporte auditado en Form 20-F) + Secretaría de Ambiente Neuquén en polígono IGN 58014",
+      "confianza": "alta"
+    }
   }
 ]

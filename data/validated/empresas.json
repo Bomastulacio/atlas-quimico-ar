@@ -1090,5 +1090,68 @@
       "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (36% en Oleoducto Trasandino Argentina S.A., > 5.510 m3/d enviados por YPF = 42,3% del total en 2025) + BCRA CUIT 30-65839870-5",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "shell-argentina-sa",
+    "razon_social": "Shell Argentina S.A.",
+    "cuit": "30-69557093-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.shell.com.ar/",
+    "hechos_verificables": "Operadora upstream de Shell en la Cuenca Neuquina (90% de participación y operación en Sierras Blancas, Cruz de Lorena y Coirón Amargo Sur Oeste en Vaca Muerta; sociedad independiente de Raízen downstream) y accionista Clase A de VMOS S.A. con 8,2% de participación.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-shell-argentina-sa",
+      "fuente": "BCRA Central de Deudores (CUIT 30-69557093-3, SHELL ARGENTINA S.A)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30695570933",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85d0e901e400d6020d0af3b4a339617131bf32d220de33edff9936bd3501d0ca",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-69557093-3 (SHELL ARGENTINA S.A) + Shell plc Form 20-F FY2025 (90% Sierras Blancas/Cruz de Lorena/CASO y 8,2% VMOS S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "chevron-argentina-srl",
+    "razon_social": "Chevron Argentina S.R.L.",
+    "cuit": "30-52347924-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.chevron.com/worldwide/argentina",
+    "hechos_verificables": "Socia con 50% de participación no operada junto a YPF S.A. en el desarrollo no convencional Loma Campana (Añelo) y operadora al 100% de El Trapial en Vaca Muerta; accionista con 14% en Oldelval S.A. y socia Clase A en VMOS S.A.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-chevron-argentina-srl",
+      "fuente": "BCRA Central de Deudores (CUIT 30-52347924-1, CHEVRON ARGENTINA S.R.L.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30523479241",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:09e0a1f6bdeade5b4739b584347606f7a15019dc8028d814dbb6ec619a4193d8",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-52347924-1 (CHEVRON ARGENTINA S.R.L.) + Chevron Corp. Form 10-K FY2025 (50% Loma Campana, 100% El Trapial, 14% Oldelval y accionista VMOS)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "gyp-neuquen-sa",
+    "razon_social": "Gas y Petróleo del Neuquén S.A.",
+    "cuit": "30-71082077-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://www.gypnqn.com.ar/",
+    "hechos_verificables": "Empresa energética estatal de la Provincia del Neuquén (GyP), titular y socia minoritaria en concesiones no convencionales de Añelo (incluyendo Sierras Blancas y Cruz de Lorena junto a Shell Argentina S.A.) y accionista de VMOS S.A.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-gyp-neuquen-sa",
+      "fuente": "BCRA Central de Deudores (CUIT 30-71082077-1, GAS Y PETROLEO DEL NEUQUEN S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30710820771",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:61b20d94ca304ebae1d2cf55e8af54016d591945bc08935c77b6828781df132f",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-71082077-1 (GAS Y PETROLEO DEL NEUQUEN S.A.) + portal gypnqn.com.ar + YPF Form 20-F FY2025 (accionista VMOS S.A.)",
+      "confianza": "alta"
+    }
   }
 ]

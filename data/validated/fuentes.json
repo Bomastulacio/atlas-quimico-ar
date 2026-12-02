@@ -1637,5 +1637,148 @@
     "hash": "sha256:b407edf3ce22abd5d4697a417d1fab2747e40b83bd7fb8ff0e8205a16333ead1",
     "archivo_raw": null,
     "notas": "Validación oficial de CUIT y razón social OLEODUCTO TRASANDINO ARGENTINA S A en padrón BCRA."
+  },
+  {
+    "fuente_id": "bcra-cuit-shell-argentina-sa",
+    "nombre": "BCRA Central de Deudores (CUIT 30-69557093-3, SHELL ARGENTINA S.A)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30695570933",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:85d0e901e400d6020d0af3b4a339617131bf32d220de33edff9936bd3501d0ca",
+    "archivo_raw": null,
+    "notas": "Consulta JSON oficial BCRA Central de Deudores para validar CUIT y razón social upstream SHELL ARGENTINA S.A."
+  },
+  {
+    "fuente_id": "bcra-cuit-chevron-argentina-srl",
+    "nombre": "BCRA Central de Deudores (CUIT 30-52347924-1, CHEVRON ARGENTINA S.R.L.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30523479241",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:09e0a1f6bdeade5b4739b584347606f7a15019dc8028d814dbb6ec619a4193d8",
+    "archivo_raw": null,
+    "notas": "Consulta JSON oficial BCRA Central de Deudores para validar CUIT y denominación legal CHEVRON ARGENTINA S.R.L."
+  },
+  {
+    "fuente_id": "bcra-cuit-gyp-neuquen-sa",
+    "nombre": "BCRA Central de Deudores (CUIT 30-71082077-1, GAS Y PETROLEO DEL NEUQUEN S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30710820771",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:61b20d94ca304ebae1d2cf55e8af54016d591945bc08935c77b6828781df132f",
+    "archivo_raw": null,
+    "notas": "Consulta JSON oficial BCRA Central de Deudores para validar CUIT y denominación legal GAS Y PETROLEO DEL NEUQUEN S.A."
+  },
+  {
+    "fuente_id": "shell-sec-20f-2025",
+    "nombre": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "U.S. Securities and Exchange Commission (EDGAR) / Shell plc",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+    "archivo_raw": null,
+    "notas": "Declaración auditada ante la SEC: participaciones en Vaca Muerta (90% en Sierras Blancas, Cruz de Lorena y Coirón Amargo Sur Oeste; 8,2% en VMOS S.A.)."
+  },
+  {
+    "fuente_id": "chevron-sec-10k-2025",
+    "nombre": "Chevron Corporation Form 10-K Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "U.S. Securities and Exchange Commission (EDGAR) / Chevron Corp.",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/93410/000009341026000078/cvx-20251231.htm",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:bb0a60dfd3a558ef76d0fb0a0c7217bd8e1d981035263857e112e9a3508b68d0",
+    "archivo_raw": null,
+    "notas": "Declaración auditada ante la SEC: 50% en Loma Campana y Narambuena, 100% operador en El Trapial, 14% en Oldelval y accionista de VMOS S.A."
+  },
+  {
+    "fuente_id": "shell-ar-web-2026",
+    "nombre": "Exploración y Producción en Argentina (Shell Argentina S.A.)",
+    "organismo": "Shell Argentina S.A.",
+    "tipo": "empresa",
+    "url": "https://www.shell.com.ar/acerca-de-shell/negocios-en-argentina/exploracion-y-produccion.html",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:4cc7ef49f1a0beaeeff29f6c1131ecd11c6f578b494b02e1911236c1c7252bd0",
+    "archivo_raw": null,
+    "notas": "Portal institucional de upstream de Shell Argentina S.A. en Cuenca Neuquina (independiente de Raízen downstream)."
+  },
+  {
+    "fuente_id": "gyp-nqn-web-2026",
+    "nombre": "Portal Institucional Gas y Petróleo del Neuquén S.A. (GyP)",
+    "organismo": "Gas y Petróleo del Neuquén S.A.",
+    "tipo": "oficial",
+    "url": "https://www.gypnqn.com.ar/",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:a4fb98fa5c3cf73baba529435c380de51618d19c1ba3f1c39d61644151ed8d99",
+    "archivo_raw": null,
+    "notas": "Portal oficial de la empresa energética estatal de la Provincia del Neuquén."
+  },
+  {
+    "fuente_id": "pluspetrol-la-calera-2025",
+    "nombre": "Operación La Calera en Vaca Muerta (Pluspetrol S.A.)",
+    "organismo": "Pluspetrol S.A.",
+    "tipo": "empresa",
+    "url": "https://www.pluspetrol.net/es/operaciones/argentina/la-calera",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:cee51fbc33219370847b6cc2196ff769f1f43d8d5cf3d0f41eec5ca7a0c63d91",
+    "archivo_raw": null,
+    "notas": "Ficha oficial de La Calera: puesta en marcha de CPF con 14,5 MMm3/d de gas natural y 30 Mbbl/d de condensado."
+  },
+  {
+    "fuente_id": "techint-fortin-de-piedra-cpf",
+    "nombre": "Central Processing Facility (CPF) Fortín de Piedra (Techint E&C)",
+    "organismo": "Grupo Techint / Techint Ingeniería y Construcción",
+    "tipo": "empresa",
+    "url": "https://www.techint.com/en/our-projects/fortin-de-piedra",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:33564d60928f69a62effbee10af042b0db05cfb594fcaa70e01c00b4d3ac2f05",
+    "archivo_raw": null,
+    "notas": "Ficha técnica oficial del proyecto CPF Fortín de Piedra con capacidad de procesamiento de 20 MMm3/día de gas natural."
+  },
+  {
+    "fuente_id": "nqn-amb-bpo-btc-eia-2020",
+    "nombre": "Estudio de Impacto Ambiental Batería Tratadora Central Bajada del Palo Oeste (Expte. 8920-003929/20)",
+    "organismo": "Secretaría de Ambiente y Recursos Naturales de la Provincia del Neuquén",
+    "tipo": "oficial",
+    "url": "https://ambiente.neuquen.gov.ar/wp-content/uploads/2020/06/2035-19-EIA-Bater%C3%ADa-Tratadora-Central_VISTA-Martin-kuras.pdf",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:bf3469ef727d61c0b552d48496f5685cfdfea0958d1762313e9d7520ffccb493",
+    "archivo_raw": null,
+    "notas": "EIA oficial de la BTC Bajada del Palo Oeste (Vista) con baricentro georreferenciado WGS84 en Añelo."
+  },
+  {
+    "fuente_id": "nqn-bo-loma-campana-ptc",
+    "nombre": "Boletín Oficial del Neuquén Nro. 1116 (Loma Campana PTC)",
+    "organismo": "Boletín Oficial de la Provincia del Neuquén",
+    "tipo": "oficial",
+    "url": "https://boletinoficial.neuquen.gov.ar/BoletinDetalle?id=1116",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:13cecccca348e932af5e099f76e60155693939b3272df3b2343852207ac758fd",
+    "archivo_raw": null,
+    "notas": "Publicación oficial provincial con referencia geodésica Gauss Krüger POSGAR 94 en Área Loma Campana (Añelo)."
+  },
+  {
+    "fuente_id": "nqn-bo-la-calera-epf",
+    "nombre": "Boletín Oficial del Neuquén Nro. 1158 (Área de Concesión CNQ-26 La Calera)",
+    "organismo": "Boletín Oficial de la Provincia del Neuquén",
+    "tipo": "oficial",
+    "url": "https://boletinoficial.neuquen.gov.ar/BoletinDetalle?id=1158",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:4ae0d661a51dce21532f95daaf1c0331c42f7a72337091456833bfd032b863ff",
+    "archivo_raw": null,
+    "notas": "Publicación oficial provincial con coordenadas Gauss Krüger POSGAR 94 de facilidades en Área La Calera (Añelo)."
+  },
+  {
+    "fuente_id": "nqn-amb-sierras-blancas-eia",
+    "nombre": "Registro de Participación Ciudadana e Informes Ambientales Sierras Blancas",
+    "organismo": "Secretaría de Ambiente y Recursos Naturales de la Provincia del Neuquén",
+    "tipo": "oficial",
+    "url": "https://ambiente.neuquen.gov.ar/participacion-ciudadana-emergencia-covid-19-copia/",
+    "fecha_descarga": "2026-12-02",
+    "hash": "sha256:1901cb315381db3b3cc531089f86b2a2adfb1d19bfab086c051f982677909825",
+    "archivo_raw": null,
+    "notas": "Expedientes ambientales de la Secretaría de Ambiente del Neuquén para infraestructura de evacuación y facilidades en Sierras Blancas (Añelo)."
   }
 ]
