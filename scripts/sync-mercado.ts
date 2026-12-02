@@ -221,6 +221,21 @@ const CATALOGO_EMPRESAS: EmpresaCatalogoMercado[] = [
       'TGS S.A. Form 20-F FY2025 ante SEC (752.761.058 acciones ordinarias Clases A+B al 31/12/2025)',
     fuente_precio: 'BYMA vía Yahoo Finance (TGSU2.BA)',
   },
+  {
+    empresa_id: 'vista-energy-ar',
+    tipo_cotizacion: 'matriz_global',
+    entidad_cotizante: 'Vista Energy, S.A.B. de C.V. (NYSE: VIST / BMV: VISTA)',
+    ticker: 'VIST',
+    ticker_feed: 'VIST',
+    bolsa: 'NYSE',
+    moneda_origen: 'USD',
+    acciones_circulacion: 104_299_703,
+    nota_cotizacion:
+      'Cotización de la matriz cotizante Vista Energy en NYSE (ADS VIST, relación 1 ADS = 1 acción Serie A) y BMV. Capitalización calculada sobre 104.299.703 acciones Serie A en circulación al 31/12/2025.',
+    fuente_acciones:
+      'Vista Energy Form 20-F FY2025 ante SEC (104.299.703 acciones Serie A en circulación al 31/12/2025)',
+    fuente_precio: 'NYSE vía Yahoo Finance (VIST)',
+  },
 ];
 
 async function fetchYahooQuote(symbol: string) {

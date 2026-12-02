@@ -432,6 +432,56 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://www.centralpuerto.com/wp-content/themes/bootscore-main/bootscore-main/img/logo/texto-logo.svg",
     "originKind": "official_site"
   },
+  "vmos-sa": {
+    "empresaId": "vmos-sa",
+    "src": "/logos/empresas/vmos-sa.png",
+    "width": 160,
+    "height": 47,
+    "surface": "dark",
+    "sha256": "sha256:36a89ac3ed38283839a813d23334134b18cc79c362f1d91387b727cc2570e386",
+    "sourceUrl": "https://vmos.ar/assets/svg/logo-footer.svg",
+    "originKind": "official_site"
+  },
+  "vista-energy-ar": {
+    "empresaId": "vista-energy-ar",
+    "src": "/logos/empresas/vista-energy-ar.png",
+    "width": 70,
+    "height": 55,
+    "surface": "light",
+    "sha256": "sha256:942002da938bd15d0454a4635b94babbfaeb57a01b6e4e60e7edef0027b612ee",
+    "sourceUrl": "https://www.vistaenergy.com/favicon.ico",
+    "originKind": "official_site"
+  },
+  "tecpetrol-sa": {
+    "empresaId": "tecpetrol-sa",
+    "src": "/logos/empresas/tecpetrol-sa.png",
+    "width": 160,
+    "height": 90,
+    "surface": "dark",
+    "sha256": "sha256:4d16abae510433dd526b897d7cb07cac7abd62649391345c6ce193f46ec0d7fe",
+    "sourceUrl": "https://www.tecpetrol.com/media/10wjchh2/tp_isologo_white.png",
+    "originKind": "official_site"
+  },
+  "pan-american-energy": {
+    "empresaId": "pan-american-energy",
+    "src": "/logos/empresas/pan-american-energy.png",
+    "width": 160,
+    "height": 64,
+    "surface": "light",
+    "sha256": "sha256:6b9af803514b743e570f33cd3a71499182a3887a2d8f695b9951dfe3699a237f",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Pan_American_Energy_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "pluspetrol-sa": {
+    "empresaId": "pluspetrol-sa",
+    "src": "/logos/empresas/pluspetrol-sa.png",
+    "width": 160,
+    "height": 58,
+    "surface": "dark",
+    "sha256": "sha256:2dc84987a6761d2b470d34e06fe53f23941513c9f98d3acd26434c727c17eb24",
+    "sourceUrl": "https://www.pluspetrol.net/images/brand.svg",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",
@@ -475,6 +525,17 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://unipar.com/frontend/imgs/icons/logo-unipar.svg",
     "originKind": "group_alias",
     "aliasTo": "unipar-indupa"
+  },
+  "otasa-sa": {
+    "empresaId": "otasa-sa",
+    "src": "/logos/empresas/ypf-sa.png",
+    "width": 160,
+    "height": 64,
+    "surface": "light",
+    "sha256": "sha256:861ffd912539c8f2281947cf288e78876a12a592033ba27708f41a0d00aef472",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_de_YPF.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "group_alias",
+    "aliasTo": "ypf-sa"
   }
 };
 

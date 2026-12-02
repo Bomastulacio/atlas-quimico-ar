@@ -248,6 +248,36 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
   'solalban-energia-sa': {
     aliasTo: 'unipar-indupa',
   },
+  'vista-energy-ar': {
+    wikimediaFiles: ['File:Vista Energy logo.svg', 'File:Vista_Oil_%26_Gas_logo.svg'],
+    webPages: ['https://vistaenergy.com/', 'https://www.vistaenergy.com/'],
+    domain: 'vistaenergy.com',
+  },
+  'tecpetrol-sa': {
+    directUrls: [
+      'https://www.tecpetrol.com/media/10wjchh2/tp_isologo_white.png',
+      'https://www.tecpetrol.com/media/oa3pltak/tp_isologo.jpg',
+    ],
+    webPages: ['https://www.tecpetrol.com/en/press-room'],
+    domain: 'tecpetrol.com',
+  },
+  'pan-american-energy': {
+    wikimediaFiles: ['File:Pan American Energy logo.svg', 'File:PAE_logo.svg'],
+    webPages: ['https://www.pan-energy.com/'],
+    domain: 'pan-energy.com',
+  },
+  'pluspetrol-sa': {
+    wikimediaFiles: ['File:Pluspetrol logo.svg', 'File:Logo_Pluspetrol.svg'],
+    webPages: ['https://www.pluspetrol.net/'],
+    domain: 'pluspetrol.net',
+  },
+  'vmos-sa': {
+    webPages: ['https://vmos.ar/'],
+    domain: 'vmos.ar',
+  },
+  'otasa-sa': {
+    aliasTo: 'ypf-sa',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {
