@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { CoberturaDetallada, EmpresaConPlantas } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
@@ -110,15 +110,36 @@ export function CompaniesCoverageSplit({
   const [hoveredRegions, setHoveredRegions] = useState<string[]>([]);
   const [desktopPage, setDesktopPage] = useState(0);
   const [showAllDesktop, setShowAllDesktop] = useState(false);
+  const companiesPanelRef = useRef<HTMLDivElement | null>(null);
 
   const handleHoverRegions = useCallback((regs: string[]) => {
     setHoveredRegions(regs);
   }, []);
 
-  const handleToggleRegion = useCallback((region: string | null) => {
-    setSelectedRegion((curr) => (region === null || curr === region ? null : region));
-    setDesktopPage(0);
+  const scrollToCompaniesOnMobile = useCallback(() => {
+    if (typeof window === 'undefined' || window.innerWidth >= 1024) return;
+    requestAnimationFrame(() => {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      companiesPanelRef.current?.scrollIntoView({
+        behavior: reduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+    });
   }, []);
+
+  const handleToggleRegion = useCallback(
+    (region: string | null, options?: { scrollToCompanies?: boolean }) => {
+      setSelectedRegion((curr) => {
+        const next = region === null || curr === region ? null : region;
+        if (options?.scrollToCompanies) {
+          scrollToCompaniesOnMobile();
+        }
+        return next;
+      });
+      setDesktopPage(0);
+    },
+    [scrollToCompaniesOnMobile]
+  );
 
   const empresaEntries = useMemo(
     () =>
@@ -164,7 +185,10 @@ export function CompaniesCoverageSplit({
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
       {/* Columna izquierda compacta con swipe por tandas en mobile y paginación en desktop */}
-      <div className="flex min-w-0 flex-col justify-between rounded-2xl border border-rule bg-white p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-7 lg:col-span-7">
+      <div
+        ref={companiesPanelRef}
+        className="flex min-w-0 scroll-mt-20 flex-col justify-between rounded-2xl border border-rule bg-white p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-7 lg:col-span-7"
+      >
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
             <div>
@@ -347,9 +371,9 @@ export function CompaniesCoverageSplit({
           </div>
 
           <div className="mt-5">
-            <div className="flex items-baseline justify-between text-[14px] tabular-nums">
+            <div className="flex items-baseline justify-between gap-3 text-[14px] tabular-nums">
               <span className="font-normal text-white/90">Cobertura jurisdiccional verificada</span>
-              <span className="font-display text-[20px] font-medium tracking-[-0.02em] text-[#7CC4FA]">
+              <span className="shrink-0 whitespace-nowrap font-display text-[19px] font-medium tracking-[-0.02em] text-[#7CC4FA] sm:text-[20px]">
                 {cobertura.totales.provinciasConDatos} / {cobertura.totales.totalProvincias} ({pctCobertura}%)
               </span>
             </div>
@@ -369,7 +393,8 @@ export function CompaniesCoverageSplit({
           {/* Desglose interactivo por región (se ilumina al pasar sobre empresas y filtra con click) */}
           <div className="mt-5">
             <p className="mb-2 text-[12px] font-medium text-[#9EC9EE]">
-              Regiones (click para filtrar empresas)
+              <span className="lg:hidden">Regiones (tocá una para subir y ver sus empresas ↑)</span>
+              <span className="hidden lg:inline">Regiones (click para filtrar empresas)</span>
             </p>
             <ul className="divide-y divide-white/10 rounded-xl border border-white/12 bg-white/[0.04] text-[13px] tabular-nums">
               {cobertura.porRegion.map((reg) => {
@@ -380,7 +405,7 @@ export function CompaniesCoverageSplit({
                   <li key={reg.region}>
                     <button
                       type="button"
-                      onClick={() => handleToggleRegion(reg.region)}
+                      onClick={() => handleToggleRegion(reg.region, { scrollToCompanies: true })}
                       className={`flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors duration-150 ${
                         isSelected
                           ? 'bg-white/14 text-white'

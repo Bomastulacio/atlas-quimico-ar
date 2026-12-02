@@ -189,6 +189,7 @@ export function ProcessDeckPreview({
 
   const prefersReduced = useReducedMotion() ?? false;
   const processDockRef = useRef<HTMLDivElement | null>(null);
+  const chainsTopRef = useRef<HTMLDivElement | null>(null);
 
   const chainsByCategory = useMemo(() => {
     const grouped = new Map<Producto['categoria'], string[]>();
@@ -286,12 +287,14 @@ export function ProcessDeckPreview({
                 {layoutMode === 'carousel' ? (
                   <>
                     <LayoutGrid className="h-3.5 w-3.5 text-cobalt" />
-                    <span>Ver las {filteredChains.length} en grilla</span>
+                    <span className="sm:hidden">Ver lista completa ({filteredChains.length})</span>
+                    <span className="hidden sm:inline">Ver las {filteredChains.length} en grilla</span>
                   </>
                 ) : (
                   <>
                     <SlidersHorizontal className="h-3.5 w-3.5 text-cobalt" />
-                    <span>Vista carrusel interactivo</span>
+                    <span className="sm:hidden">Vista carrusel</span>
+                    <span className="hidden sm:inline">Vista carrusel interactivo</span>
                   </>
                 )}
               </button>
@@ -338,12 +341,13 @@ export function ProcessDeckPreview({
         <AnimatePresence mode="wait" initial={false}>
           {activeView === 'cadenas' && (
             <motion.div
+              ref={chainsTopRef}
               key="cadenas-view"
               initial={{ opacity: 0, y: 5, filter: 'blur(2px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
               transition={{ duration: 0.18, ease: EASE }}
-              className="space-y-6"
+              className="scroll-mt-20 space-y-6"
             >
               {/* Bloque 1 estilo Bencho Image Accordion con radios concéntricos */}
               <div className="atlas-surface rounded-[20px] p-4 sm:p-5">
@@ -458,9 +462,20 @@ export function ProcessDeckPreview({
                   })}
                 </div>
 
-                {/* Mobile strip con nombres reales de rubro */}
+                {/* Mobile strip con botón Todas al principio y nombres reales de rubro */}
                 <div className="space-y-2 md:hidden">
                   <div className="atlas-no-scrollbar flex gap-2 overflow-x-auto pb-1">
+                    <button
+                      type="button"
+                      onClick={() => handleSelectCategory('todas')}
+                      className={`bencho-press inline-flex shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium tabular-nums transition-colors ${
+                        selectedCategory === 'todas'
+                          ? 'border-cobalt bg-cobalt text-white'
+                          : 'border-rule bg-stone-bg text-ink'
+                      }`}
+                    >
+                      Todas ({chainSummaries.length})
+                    </button>
                     {CATEGORIA_ORDER.map((cat) => {
                       const meta = CATEGORIA_META[cat];
                       const isSelected = selectedCategory === cat;
@@ -469,7 +484,7 @@ export function ProcessDeckPreview({
                           key={cat}
                           type="button"
                           onClick={() => handleSelectCategory(cat)}
-                          className={`inline-flex shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
+                          className={`bencho-press inline-flex shrink-0 cursor-pointer items-center rounded-full border px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
                             isSelected
                               ? 'border-cobalt bg-cobalt text-white'
                               : 'border-rule bg-stone-bg text-ink'
@@ -518,21 +533,109 @@ export function ProcessDeckPreview({
                         className="inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-cobalt hover:underline"
                       >
                         <LayoutGrid className="h-3.5 w-3.5" />
-                        <span>Desplegar las {filteredChains.length} tarjetas juntas</span>
+                        <span className="sm:hidden">Ver lista compacta ({filteredChains.length})</span>
+                        <span className="hidden sm:inline">Desplegar las {filteredChains.length} tarjetas juntas</span>
                       </button>
                     }
                   />
                 </div>
               ) : (
-                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                  {filteredChains.map((item) => (
-                    <ChainEditorialCard
-                      key={item.producto.producto_id}
-                      item={item}
-                      className="h-full"
-                    />
-                  ))}
-                </div>
+                <>
+                  {/* Directorio compacto en mobile (~5x más corto que apilar 24 cards de 416px) */}
+                  <div className="atlas-surface rounded-[20px] sm:hidden">
+                    <div className="sticky top-16 z-20 flex items-center justify-between gap-2 rounded-t-[20px] border-b border-rule/80 bg-white/95 px-4 py-2.5 backdrop-blur-sm">
+                      <span className="text-[12.5px] font-medium text-ink tabular-nums">
+                        {filteredChains.length} {filteredChains.length === 1 ? 'cadena' : 'cadenas'} ·
+                        Índice compacto
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setLayoutMode('carousel')}
+                        className="bencho-press shrink-0 cursor-pointer rounded-full border border-cobalt/30 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt"
+                      >
+                        Volver a carrusel
+                      </button>
+                    </div>
+                    <ul className="divide-y divide-rule/75">
+                      {filteredChains.map((item) => {
+                        const { producto } = item;
+                        const media = getCategoryMedia(producto.categoria);
+                        return (
+                          <li key={producto.producto_id}>
+                            <a
+                              href={`/productos/${producto.producto_id}`}
+                              className="bencho-press flex items-center gap-3 px-3.5 py-2.5 transition-colors active:bg-stone-bg"
+                            >
+                              <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-black/8 bg-stone-subtle">
+                                <picture className="pointer-events-none block h-full w-full">
+                                  <source srcSet={media.webp} type="image/webp" />
+                                  <img
+                                    src={media.jpg}
+                                    alt=""
+                                    width={media.width}
+                                    height={media.height}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="h-full w-full object-cover object-center"
+                                  />
+                                </picture>
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-1.5">
+                                  <span className="truncate font-display text-[14px] font-medium leading-snug text-ink">
+                                    {producto.nombre}
+                                  </span>
+                                  {producto.formula_quimica && (
+                                    <span className="shrink-0 rounded bg-stone-bg px-1.5 py-0.5 text-[10.5px] font-medium text-ink-muted tabular-nums">
+                                      {producto.formula_quimica}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-ink-muted tabular-nums">
+                                  <span className="truncate">{item.jurisdicciones}</span>
+                                  <span aria-hidden="true">·</span>
+                                  <span className="shrink-0 font-medium text-ink">
+                                    {item.metricaValor}
+                                  </span>
+                                </p>
+                              </div>
+                              <ArrowRight className="h-4 w-4 shrink-0 text-cobalt/80" />
+                            </a>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    <div className="rounded-b-[20px] border-t border-rule/75 bg-stone-bg/50 px-4 py-3 text-center">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLayoutMode('carousel');
+                          requestAnimationFrame(() => {
+                            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                            chainsTopRef.current?.scrollIntoView({
+                              behavior: reduced ? 'auto' : 'smooth',
+                              block: 'start',
+                            });
+                          });
+                        }}
+                        className="bencho-press cursor-pointer text-[12.5px] font-medium text-cobalt hover:underline"
+                      >
+                        Volver a vista carrusel ↑
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Grilla completa en tablet y desktop */}
+                  <div className="hidden gap-4 sm:grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                    {filteredChains.map((item) => (
+                      <ChainEditorialCard
+                        key={item.producto.producto_id}
+                        item={item}
+                        className="h-full"
+                      />
+                    ))}
+                  </div>
+                </>
               )}
             </motion.div>
           )}
