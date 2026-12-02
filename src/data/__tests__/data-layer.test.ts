@@ -158,7 +158,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(45);
+    expect(totalPlantas).toBe(46);
   });
 
   it('alinea 1:1 los 42 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
@@ -183,9 +183,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(44);
+    expect(empresas).toHaveLength(46);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(33);
+    expect(operadorasConPlanta).toHaveLength(34);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -196,7 +196,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(44);
+    expect(searchEmpItems).toHaveLength(46);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -204,8 +204,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(44);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(45);
+    expect(cov.totales.empresasVerificadas).toBe(46);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(46);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -216,7 +216,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('valida el snapshot bursátil y las conversiones ARS/USD por tipo de dólar (CCL, MEP, Oficial)', () => {
     const snap = getMercadoSnapshot();
-    expect(snap.empresas).toHaveLength(11);
+    expect(snap.empresas).toHaveLength(13);
     expect(snap.tipos_cambio.map((t) => t.casa)).toEqual(
       expect.arrayContaining(['contadoconliqui', 'bolsa', 'oficial', 'usd_brl'])
     );
@@ -345,12 +345,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 41 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 43 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(41);
+    expect(conCuit).toHaveLength(43);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -459,20 +459,50 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 44 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
+  it('valida los 46 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(44);
+    expect(empresas).toHaveLength(46);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
       expect(logo, `Falta logo PNG para ${emp.empresa_id}`).not.toBeNull();
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(44);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(46);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
     expect(multiPlant).toEqual(['06056', '06245', '50063', '82084', '82119']);
+  });
+
+  it('verifica empresas relacionadas y red B2B del Polo Petroquímico (TGS, Central Puerto, Solalban, Transener)', () => {
+    const cepu = getFichaEmpresa('central-puerto-sa')!;
+    expect(cepu.empresa.cuit).toBe('33-65030549-9');
+    expect(cepu.mercado?.ticker).toBe('CEPU');
+    expect(cepu.vinculosComoProveedor.map((v) => v.vinculo_id)).toEqual(
+      expect.arrayContaining(['b2b-cepu-ypf-vapor-cilc', 'b2b-cepu-dow-eolica'])
+    );
+
+    const solalban = getFichaEmpresa('solalban-energia-sa')!;
+    expect(solalban.empresa.cuit).toBe('30-71050505-1');
+    expect(solalban.empresa.empresa_matriz_id).toBe('unipar-indupa');
+    expect(solalban.empresa.participacion_matriz_pct).toBe(58);
+    expect(solalban.vinculosComoProveedor.some((v) => v.vinculo_id === 'b2b-solalban-unipar-energia')).toBe(
+      true
+    );
+
+    const tgs = getFichaEmpresa('tgs-sa')!;
+    expect(tgs.plantas.map((p) => p.planta_id)).toContain('tgs-complejo-cerri');
+    expect(tgs.plantas[0]?.departamento_id).toBe('06056');
+    expect(tgs.mercado?.ticker).toBe('TGSU2');
+    const b2bEtano = tgs.vinculosComoProveedor.find((v) => v.vinculo_id === 'b2b-tgs-dow-etano');
+    expect(b2bEtano?.volumen.estado).toBe('dato');
+    expect(b2bEtano?.volumen.valor).toBe(334596);
+
+    const pampa = getFichaEmpresa('pampa-energia-sa')!;
+    expect(
+      pampa.vinculosComoCliente.some((v) => v.vinculo_id === 'b2b-transener-pampa-transmision')
+    ).toBe(true);
   });
 
   it('valida las 6 fotografias industriales editoriales (WebP + JPG) por rubro (Etapa 16)', () => {

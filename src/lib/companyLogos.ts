@@ -422,6 +422,16 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Louis_dreyfus_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "originKind": "wikimedia"
   },
+  "central-puerto-sa": {
+    "empresaId": "central-puerto-sa",
+    "src": "/logos/empresas/central-puerto-sa.png",
+    "width": 160,
+    "height": 73,
+    "surface": "dark",
+    "sha256": "sha256:ce0f152dea45bed3e2b08df00cb8de33b542ce6b31452a8d2e3577413333f942",
+    "sourceUrl": "https://www.centralpuerto.com/wp-content/themes/bootscore-main/bootscore-main/img/logo/texto-logo.svg",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",
@@ -454,6 +464,17 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_de_YPF.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "originKind": "group_alias",
     "aliasTo": "ypf-sa"
+  },
+  "solalban-energia-sa": {
+    "empresaId": "solalban-energia-sa",
+    "src": "/logos/empresas/unipar-indupa.png",
+    "width": 160,
+    "height": 53,
+    "surface": "light",
+    "sha256": "sha256:510a5acb7cd87f12d380393cbf2a749052ea4e7a9c71705978adcc242b74dcea",
+    "sourceUrl": "https://unipar.com/frontend/imgs/icons/logo-unipar.svg",
+    "originKind": "group_alias",
+    "aliasTo": "unipar-indupa"
   }
 };
 

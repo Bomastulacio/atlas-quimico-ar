@@ -240,6 +240,14 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.termap.com.ar/', 'https://termap.com.ar/'],
     domain: 'termap.com.ar',
   },
+  'central-puerto-sa': {
+    wikimediaFiles: ['File:Central Puerto logo.svg', 'File:Central_Puerto_logo.svg'],
+    webPages: ['https://www.centralpuerto.com/'],
+    domain: 'centralpuerto.com',
+  },
+  'solalban-energia-sa': {
+    aliasTo: 'unipar-indupa',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

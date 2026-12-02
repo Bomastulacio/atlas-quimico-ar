@@ -191,6 +191,36 @@ const CATALOGO_EMPRESAS: EmpresaCatalogoMercado[] = [
     fuente_acciones: null,
     fuente_precio: null,
   },
+  {
+    empresa_id: 'central-puerto-sa',
+    tipo_cotizacion: 'directa_local',
+    entidad_cotizante: 'Central Puerto S.A. (BYMA: CEPU / NYSE: CEPU)',
+    ticker: 'CEPU',
+    ticker_feed: 'CEPU.BA',
+    bolsa: 'BYMA',
+    moneda_origen: 'ARS',
+    acciones_circulacion: 1_513_770_222,
+    nota_cotizacion:
+      'Cotización directa en BYMA (CEPU) y ADS en NYSE (CEPU, 1 ADS = 10 acciones). Capitalización calculada sobre 1.513.770.222 acciones ordinarias en circulación al 31/12/2025.',
+    fuente_acciones:
+      'Central Puerto S.A. Form 20-F FY2025 ante SEC (1.513.770.222 acciones ordinarias al 31/12/2025)',
+    fuente_precio: 'BYMA vía Yahoo Finance (CEPU.BA)',
+  },
+  {
+    empresa_id: 'tgs-sa',
+    tipo_cotizacion: 'directa_local',
+    entidad_cotizante: 'Transportadora de Gas del Sur S.A. (BYMA: TGSU2 / NYSE: TGS)',
+    ticker: 'TGSU2',
+    ticker_feed: 'TGSU2.BA',
+    bolsa: 'BYMA',
+    moneda_origen: 'ARS',
+    acciones_circulacion: 752_761_058,
+    nota_cotizacion:
+      'Cotización directa en BYMA (TGSU2, Clase B) y ADS en NYSE (TGS, 1 ADS = 5 acciones Clase B). Capitalización total calculada sobre 752.761.058 acciones ordinarias totales (405.192.594 Clase A + 347.568.464 Clase B) al 31/12/2025.',
+    fuente_acciones:
+      'TGS S.A. Form 20-F FY2025 ante SEC (752.761.058 acciones ordinarias Clases A+B al 31/12/2025)',
+    fuente_precio: 'BYMA vía Yahoo Finance (TGSU2.BA)',
+  },
 ];
 
 async function fetchYahooQuote(symbol: string) {
