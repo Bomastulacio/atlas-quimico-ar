@@ -45,7 +45,7 @@
     "categoria": "petroquimica",
     "formula_quimica": "C2H4",
     "icono_id": "petroquimica-cracker",
-    "descripcion_corta": "Craqueo térmico con vapor de etano (steam cracking) y polimerización a polietileno y PVC en el Polo Petroquímico de Bahía Blanca.",
+    "descripcion_corta": "Craqueo térmico con vapor de etano (polietilenos), cadena cloro-álcali (PVC), aromáticos BTX y estireno/poliestireno en Buenos Aires (Bahía Blanca, Ensenada, Zárate) y Santa Fe (PGSM).",
     "mdx_slug": "petroquimica",
     "estado_mvp": "validado"
   },
@@ -75,7 +75,7 @@
     "categoria": "petroquimica",
     "formula_quimica": "(C3H6)n",
     "icono_id": "polipropileno-pellet",
-    "descripcion_corta": "Polimerización catalítica de propileno proveniente de refinación FCC en el Polo Industrial de Luján de Cuyo (Mendoza).",
+    "descripcion_corta": "Polimerización catalítica de propileno proveniente de refinación FCC en Luján de Cuyo (Mendoza) y Ensenada (Buenos Aires).",
     "mdx_slug": "polipropileno",
     "estado_mvp": "validado"
   },
@@ -141,11 +141,11 @@
   },
   {
     "producto_id": "glp-gas-natural",
-    "nombre": "Gas licuado de petróleo (GLP)",
+    "nombre": "Gas natural, GLP y procesamiento de hidrocarburos",
     "categoria": "petroquimica",
     "formula_quimica": "C3H8 / C4H10",
     "icono_id": "glp-gas-natural",
-    "descripcion_corta": "Propano, butano y gasolina natural recuperados por expansión criogénica desde gas húmedo de la Cuenca Austral en Río Grande (Tierra del Fuego).",
+    "descripcion_corta": "Acondicionamiento y separación criogénica de gas natural, GLP (propano y butano) y tratamiento de hidrocarburos en Cuenca Neuquina (Vaca Muerta), Cuenca Austral (Tierra del Fuego) y Bahía Blanca.",
     "mdx_slug": "glp-gas-natural",
     "estado_mvp": "validado"
   },
@@ -165,7 +165,7 @@
     "categoria": "mineria_quimica",
     "formula_quimica": "Ca3SiO5 / Ca2SiO4",
     "icono_id": "cemento-clinker",
-    "descripcion_corta": "Clínker hidráulico producido por calcinación a 1.450 °C en horno rotativo vía seca con precalcinador en La Calera (San Luis) y molienda final con yeso.",
+    "descripcion_corta": "Clínker hidráulico producido por calcinación a 1.450 °C en hornos rotativos vía seca con precalcinador y molienda con yeso en San Luis, Buenos Aires, Catamarca y Neuquén.",
     "mdx_slug": "cemento-clinker",
     "estado_mvp": "validado"
   },
@@ -205,7 +205,7 @@
     "categoria": "agroindustria",
     "formula_quimica": "(C15H12O6)n",
     "icono_id": "tanino-quebracho",
-    "descripcion_corta": "Extracción sólido-líquido contracorriente, evaporación multiefecto y secado spray de polifenoles de Schinopsis balansae en Formosa.",
+    "descripcion_corta": "Extracción sólido-líquido contracorriente, evaporación multiefecto y secado spray de polifenoles de Schinopsis balansae en Formosa y Chaco.",
     "mdx_slug": null,
     "estado_mvp": "validado"
   },

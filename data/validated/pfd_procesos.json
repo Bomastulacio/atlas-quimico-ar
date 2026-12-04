@@ -1442,31 +1442,19 @@
         "nombre": "Amoníaco líquido anhidro (NH3)",
         "tipo": "proceso",
         "origen_tag": "V-201",
-        "destino_tag": "R-301",
+        "destino_tag": "P-301",
         "puntos": [
           [
             886,
             515
           ],
           [
-            982,
+            976,
             515
-          ],
-          [
-            1004,
-            493
-          ],
-          [
-            1004,
-            240
-          ],
-          [
-            1020,
-            240
           ]
         ],
         "flag_pos": [
-          940,
+          932,
           515
         ],
         "especies": "NH3 (>99,8% masa)",
@@ -1728,6 +1716,43 @@
         "nota_tecnica": "Base de cálculo: 1,00 t (16,65 kmol) de urea granulada apta para fertilización agrícola y exportación.",
         "fuente_id": "profertil-eecc-2025",
         "cita_ubicacion": "Profertil EECC 2025 pág. 88 (producción auditada 2022-2025)"
+      },
+      {
+        "numero": 17,
+        "nombre": "Amoníaco líquido bombeado HP (140-150 bar)",
+        "tipo": "proceso",
+        "origen_tag": "P-301",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            1004,
+            485
+          ],
+          [
+            1004,
+            240
+          ],
+          [
+            1020,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1004,
+          368
+        ],
+        "especies": "NH3 (>99,8% masa)",
+        "fase": "Líquido",
+        "temperatura_c": "20-35",
+        "presion_bar": "140-150",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.578,
+          "unidad": "t/t urea"
+        },
+        "nota_tecnica": "Impulsión de amoníaco líquido anhidro desde bomba centrífuga/alternativa HP P-301 hacia el reactor de síntesis de urea R-301.",
+        "fuente_id": "profertil-eecc-2025",
+        "cita_ubicacion": "Profertil EECC 2025 pág. 88 (770.033 t NH3 / 1.331.495 t urea = 0,578 t/t)"
       }
     ],
     "servicios": [
@@ -2324,16 +2349,20 @@
             668
           ],
           [
-            760,
+            664,
             668
           ],
           [
-            760,
-            276
+            664,
+            240
+          ],
+          [
+            714,
+            240
           ]
         ],
         "flag_pos": [
-          950,
+          920,
           668
         ],
         "especies": "Al2O3 enriquecida con fluoruros (>99% F)",
@@ -2361,13 +2390,21 @@
             515
           ],
           [
-            1672,
+            1248,
             515
+          ],
+          [
+            1248,
+            612
+          ],
+          [
+            1672,
+            612
           ]
         ],
         "flag_pos": [
-          1305,
-          515
+          1460,
+          612
         ],
         "especies": "N2, O2, CO2, HF < 0,5 mg/Nm3",
         "fase": "Gas",
@@ -2423,12 +2460,20 @@
         "destino_tag": "F-401",
         "puntos": [
           [
-            790,
-            502
+            792,
+            515
+          ],
+          [
+            886,
+            515
+          ],
+          [
+            886,
+            384
           ],
           [
             1345,
-            502
+            384
           ],
           [
             1345,
@@ -2440,8 +2485,8 @@
           ]
         ],
         "flag_pos": [
-          1062,
-          502
+          1030,
+          384
         ],
         "especies": "Al líquido (99,7% Al)",
         "fase": "Líquido",
@@ -3165,12 +3210,16 @@
             668
           ],
           [
-            684,
+            628,
             668
           ],
           [
-            684,
-            515
+            628,
+            262
+          ],
+          [
+            650,
+            262
           ]
         ],
         "flag_pos": [
@@ -3292,6 +3341,43 @@
         "nota_tecnica": "HS 2836.91: exportación argentina verificada 47.609 t en 2024.",
         "fuente_id": "uncomtrade-ar-litio-urea-2024",
         "cita_ubicacion": "UN Comtrade HS 283691 (2024)"
+      },
+      {
+        "numero": 14,
+        "nombre": "Halita y sales descartadas a acopio",
+        "tipo": "subproducto",
+        "origen_tag": "S-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            502,
+            555
+          ],
+          [
+            502,
+            608
+          ],
+          [
+            1672,
+            608
+          ]
+        ],
+        "flag_pos": [
+          1080,
+          608
+        ],
+        "especies": "NaCl (halita), KCl, sales Mg + salmuera",
+        "fase": "Bifásico",
+        "temperatura_c": "15-30",
+        "presion_bar": "0,65",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LCE"
+        },
+        "nota_tecnica": "Descarga sólida de halita (NaCl) y sales de K/Mg cosechadas en S-101 hacia acopio controlado del salar.",
+        "fuente_id": "riotinto-olaroz-2026",
+        "cita_ubicacion": "riotinto.com/en/operations/south-america/olaroz"
       }
     ],
     "servicios": [
@@ -3388,7 +3474,7 @@
         "cantidad_masa": ">= 1,58 t NaCl / t",
         "cantidad_molar": ">= 27,06 kmol NaCl / t",
         "fraccion_pureza": "Sales piletas + tortas",
-        "corriente_num": 3,
+        "corriente_num": 14,
         "y": 196,
         "nota": "Incluye sal coproducida en reacción 2 LiCl + Na2CO3 y halita solar.",
         "fuente_id": "riotinto-olaroz-2026"
@@ -3968,13 +4054,29 @@
             515
           ],
           [
+            886,
+            515
+          ],
+          [
+            886,
+            602
+          ],
+          [
+            1468,
+            602
+          ],
+          [
+            1468,
+            515
+          ],
+          [
             1512,
             515
           ]
         ],
         "flag_pos": [
-          1172,
-          515
+          1180,
+          602
         ],
         "especies": "Harina de soja desgrasada (~17-18% H2O)",
         "fase": "Sólido",
@@ -4054,6 +4156,80 @@
         "nota_tecnica": "Principal complejo exportador argentino (HS 2304.00, 20,8 Mt exportadas en 2023).",
         "fuente_id": "uncomtrade-ar-lote2-agro-2024",
         "cita_ubicacion": "UN Comtrade HS 230400 y Molinos Agro San Lorenzo"
+      },
+      {
+        "numero": 14,
+        "nombre": "Pellets de cáscara de soja a despacho",
+        "tipo": "subproducto",
+        "origen_tag": "V-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            502,
+            555
+          ],
+          [
+            502,
+            636
+          ],
+          [
+            1672,
+            636
+          ]
+        ],
+        "flag_pos": [
+          1340,
+          636
+        ],
+        "especies": "Cáscara celulósica (pelletizable)",
+        "fase": "Sólido",
+        "temperatura_c": "35-45",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.03,
+          "unidad": "t/t soja"
+        },
+        "nota_tecnica": "Cáscara pelletizada recuperada en V-101 para alimentación animal o reincorporación controlada.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 9.11.1"
+      },
+      {
+        "numero": 15,
+        "nombre": "Venteo depurado post-absorbedor VOC",
+        "tipo": "emision",
+        "origen_tag": "T-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1228,
+            184
+          ],
+          [
+            1228,
+            108
+          ],
+          [
+            1672,
+            108
+          ]
+        ],
+        "flag_pos": [
+          1455,
+          108
+        ],
+        "especies": "Aire + trazas C6H14 vapor",
+        "fase": "Gas",
+        "temperatura_c": "25-35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t soja"
+        },
+        "nota_tecnica": "Gases incondensables lavados con aceite mineral en T-301 con trazas mínimas de hexano hacia chimenea.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 9.11.1: mineral oil VOC scrubber"
       }
     ],
     "servicios": [
@@ -4164,7 +4340,7 @@
         "cantidad_masa": "0,030 t cáscara + 0,010 t lec.",
         "cantidad_molar": null,
         "fraccion_pureza": "4% masa agregada",
-        "corriente_num": 3,
+        "corriente_num": 14,
         "y": 516,
         "nota": "Subproductos comercializados para nutrición animal y emulsificantes.",
         "fuente_id": "epa-ap42-ch9-oil"
@@ -4645,17 +4821,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            1256,
-            240
+            1228,
+            196
+          ],
+          [
+            1228,
+            134
           ],
           [
             1672,
-            240
+            134
           ]
         ],
         "flag_pos": [
           1488,
-          240
+          134
         ],
         "especies": "C19H36O2 base (>96,5% FAME)",
         "fase": "Líquido",
@@ -4904,7 +5084,7 @@
   {
     "proceso_id": "algodon-desmote-refinacion-celulosa",
     "producto_id": "algodon",
-    "titulo": "PFD: Desmote Industrial, Descrudado Alcalino y Blanqueo con Peróxido de Celulosa (Chaco / NEA)",
+    "titulo": "PFD: Desmote Industrial, Descrudado Alcalino y Blanqueo con Peróxido de Celulosa (Chaco y Santiago del Estero)",
     "norma_simbologia": "ISO 10628 / ASME",
     "base_calculo": "1,00 t de fibra cruda desmotada -> 0,92 t de celulosa blanqueada (5,67 kmol C6H10O5)",
     "resumen_tecnico": "Cadena agroquímica del algodón chaqueño (Las Breñas / Sáenz Peña): secado neumático de algodón en bruto, desmote mecánico por sierras (1 t fibra + 1,7 t semilla oleaginosa), limpieza HVI, descrudado alcalino con soda cáustica (NaOH a 95 °C) para saponificar ceras y pectinas, blanqueo libre de cloro con peróxido de hidrógeno (H2O2), recuperación de soda débil y secado textil.",
@@ -6237,6 +6417,43 @@
         "nota_tecnica": "Despachado desde Catamarca (Fénix) y Salta (Rincón).",
         "fuente_id": "riotinto-rincon-2026",
         "cita_ubicacion": "riotinto.com/en/operations/south-america/rincon"
+      },
+      {
+        "numero": 13,
+        "nombre": "Salmuera agotada a reinyección en salar",
+        "tipo": "subproducto",
+        "origen_tag": "V-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            502,
+            555
+          ],
+          [
+            502,
+            604
+          ],
+          [
+            1672,
+            604
+          ]
+        ],
+        "flag_pos": [
+          1140,
+          604
+        ],
+        "especies": "NaCl, MgCl2, KCl (Li depleted)",
+        "fase": "Líquido",
+        "temperatura_c": "25-40",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t LCE"
+        },
+        "nota_tecnica": "Salmuera agotada en litio acondicionada desde tanque pulmón V-101 para reinyección o retorno controlado al salar.",
+        "fuente_id": "riotinto-rincon-2026",
+        "cita_ubicacion": "riotinto.com/en/operations/south-america/rincon"
       }
     ],
     "servicios": [
@@ -6309,7 +6526,7 @@
         "cantidad_masa": "s/d m3 + >=1,58 t NaCl/t",
         "cantidad_molar": ">= 27,06 kmol NaCl / t",
         "fraccion_pureza": "Sin tortas masivas Mg/Ca",
-        "corriente_num": 3,
+        "corriente_num": 13,
         "y": 196,
         "nota": "Ventaja distintiva del DLE respecto a evaporación solar.",
         "fuente_id": "riotinto-rincon-2026"
@@ -6645,13 +6862,21 @@
             515
           ],
           [
-            1672,
+            760,
             515
+          ],
+          [
+            760,
+            612
+          ],
+          [
+            1672,
+            612
           ]
         ],
         "flag_pos": [
           1232,
-          515
+          612
         ],
         "especies": "NaOH solución 50% en masa",
         "fase": "Líquido",
@@ -8669,6 +8894,39 @@
         "nota_tecnica": "Coproducto proteico clave para feedlots cordobeses.",
         "fuente_id": "bio4-web-2026",
         "cita_ubicacion": "bio4.com.ar"
+      },
+      {
+        "numero": 11,
+        "nombre": "Torta húmeda de burlanda (WDGS)",
+        "tipo": "subproducto",
+        "origen_tag": "S-401",
+        "destino_tag": "V-401",
+        "puntos": [
+          [
+            1445,
+            420
+          ],
+          [
+            1535,
+            420
+          ]
+        ],
+        "flag_pos": [
+          1490,
+          402
+        ],
+        "especies": "WDGS / DDGS",
+        "fase": "Sólido",
+        "temperatura_c": "40",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t etanol"
+        },
+        "nota_tecnica": "Fracción sólida húmeda de grano destilado (WDGS) descargada por centrífuga S-401 hacia secado térmico y silos DDGS en V-401.",
+        "fuente_id": "bio4-web-2026",
+        "cita_ubicacion": "bio4.com.ar"
       }
     ],
     "servicios": [
@@ -9263,6 +9521,43 @@
         "nota_tecnica": "Despacho a refinerías para corte en naftas.",
         "fuente_id": "se-bioetanol-total-csv",
         "cita_ubicacion": "Secretaría de Energía"
+      },
+      {
+        "numero": 11,
+        "nombre": "Vapor de proceso y cogeneración eléctrica",
+        "tipo": "subproducto",
+        "origen_tag": "F-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            475,
+            498
+          ],
+          [
+            475,
+            608
+          ],
+          [
+            1672,
+            608
+          ]
+        ],
+        "flag_pos": [
+          1060,
+          608
+        ],
+        "especies": "H2O (vapor) + Energía eléctrica + Gases combustión",
+        "fase": "Gas",
+        "temperatura_c": "30",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t etanol eq"
+        },
+        "nota_tecnica": "Vapor de alta presión y energía renovable generados por combustión de bagazo en caldera F-101 para abastecer el ingenio y excedente a red.",
+        "fuente_id": "caa-web-2026",
+        "cita_ubicacion": "CAA"
       }
     ],
     "servicios": [
@@ -9728,16 +10023,24 @@
         "puntos": [
           [
             1095,
-            255
+            280
           ],
           [
-            1165,
+            1132,
+            280
+          ],
+          [
+            1132,
+            220
+          ],
+          [
+            1170,
             220
           ]
         ],
         "flag_pos": [
-          1125,
-          215
+          1132,
+          250
         ],
         "especies": "NaHCO3 húmedo",
         "fase": "Sólido",
@@ -9879,11 +10182,7 @@
         "destino_tag": null,
         "puntos": [
           [
-            1255,
-            220
-          ],
-          [
-            1525,
+            1600,
             220
           ],
           [
@@ -9892,7 +10191,7 @@
           ]
         ],
         "flag_pos": [
-          1455,
+          1636,
           202
         ],
         "especies": "Na2CO3 >99,2%",
@@ -9938,6 +10237,39 @@
           "unidad": "t/t Na2CO3"
         },
         "nota_tecnica": "Descarga salina del fondo de destilación.",
+        "fuente_id": "eu-bref-lvic-s",
+        "cita_ubicacion": "EU LVIC-S BREF Soda Ash Solvay Process"
+      },
+      {
+        "numero": 13,
+        "nombre": "Carbonato de sodio calcinado a silos",
+        "tipo": "proceso",
+        "origen_tag": "D-302",
+        "destino_tag": "V-402",
+        "puntos": [
+          [
+            1252,
+            220
+          ],
+          [
+            1520,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1385,
+          202
+        ],
+        "especies": "Na2CO3 >99,2%",
+        "fase": "Sólido",
+        "temperatura_c": "40",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t Na2CO3"
+        },
+        "nota_tecnica": "Soda Solvay anhidra saliente del calcinador rotativo D-302 hacia densificación y almacenamiento en silos V-402.",
         "fuente_id": "eu-bref-lvic-s",
         "cita_ubicacion": "EU LVIC-S BREF Soda Ash Solvay Process"
       }
@@ -10220,13 +10552,21 @@
             310
           ],
           [
+            520,
+            310
+          ],
+          [
+            520,
+            260
+          ],
+          [
             655,
             260
           ]
         ],
         "flag_pos": [
-          515,
-          265
+          520,
+          285
         ],
         "especies": "CaCO3 30-90 mm",
         "fase": "Sólido",
@@ -10286,17 +10626,21 @@
         "destino_tag": "K-201B",
         "puntos": [
           [
-            735,
-            300
+            695,
+            310
+          ],
+          [
+            695,
+            420
           ],
           [
             800,
-            380
+            420
           ]
         ],
         "flag_pos": [
-          770,
-          325
+          735,
+          402
         ],
         "especies": "CO2 + N2",
         "fase": "Gas",
@@ -10346,27 +10690,31 @@
       },
       {
         "numero": 6,
-        "nombre": "Gases de chimenea (CO2)",
+        "nombre": "Gases de escape horno PFRK (con polvo)",
         "tipo": "emision",
         "origen_tag": "K-201B",
-        "destino_tag": null,
+        "destino_tag": "F-302",
         "puntos": [
           [
             880,
-            440
+            420
+          ],
+          [
+            965,
+            420
+          ],
+          [
+            965,
+            470
           ],
           [
             1080,
             470
-          ],
-          [
-            1672,
-            470
           ]
         ],
         "flag_pos": [
-          1370,
-          452
+          965,
+          445
         ],
         "especies": "CO2 + N2 + H2O",
         "fase": "Gas",
@@ -10383,27 +10731,31 @@
       },
       {
         "numero": 7,
-        "nombre": "Cal viva a silos",
+        "nombre": "Cal viva enfriada a silos herméticos",
         "tipo": "proceso",
         "origen_tag": "E-301",
-        "destino_tag": null,
+        "destino_tag": "V-402",
         "puntos": [
           [
             1120,
-            245
+            260
           ],
           [
-            1525,
+            1320,
+            260
+          ],
+          [
+            1320,
             220
           ],
           [
-            1672,
+            1520,
             220
           ]
         ],
         "flag_pos": [
-          1325,
-          210
+          1385,
+          202
         ],
         "especies": "CaO granulada/molida",
         "fase": "Sólido",
@@ -10426,8 +10778,12 @@
         "destino_tag": "R-401",
         "puntos": [
           [
-            1120,
-            275
+            1080,
+            305
+          ],
+          [
+            1080,
+            380
           ],
           [
             1390,
@@ -10436,7 +10792,7 @@
         ],
         "flag_pos": [
           1255,
-          345
+          362
         ],
         "especies": "CaO + H2O",
         "fase": "Sólido",
@@ -10481,6 +10837,72 @@
           "unidad": "t/t CaO"
         },
         "nota_tecnica": "Hidróxido de calcio para litio y potabilización.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2.3 Lime Production + EU CLM BREF"
+      },
+      {
+        "numero": 10,
+        "nombre": "Gases depurados a chimenea (CO2)",
+        "tipo": "emision",
+        "origen_tag": "F-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1160,
+            470
+          ],
+          [
+            1672,
+            470
+          ]
+        ],
+        "flag_pos": [
+          1415,
+          452
+        ],
+        "especies": "CO2 + N2 + H2O",
+        "fase": "Gas",
+        "temperatura_c": "140",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.785,
+          "unidad": "t/t CaO"
+        },
+        "nota_tecnica": "Gases de descarbonatación filtrados en mangas F-302 con abatimiento de material particulado hacia chimenea.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2.3 Lime Production + EU CLM BREF"
+      },
+      {
+        "numero": 11,
+        "nombre": "Cal viva reactiva (CaO) a despacho",
+        "tipo": "proceso",
+        "origen_tag": "V-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1600,
+            220
+          ],
+          [
+            1672,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1636,
+          202
+        ],
+        "especies": "CaO granulada/molida",
+        "fase": "Sólido",
+        "temperatura_c": "65",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t CaO"
+        },
+        "nota_tecnica": "Despacho a granel y big-bags desde silos herméticos V-402 hacia siderurgia, minería y construcción.",
         "fuente_id": "ipcc-2006-mineral-cap2",
         "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2.3 Lime Production + EU CLM BREF"
       }
@@ -10545,7 +10967,7 @@
         "cantidad_masa": "1,00 t/t",
         "cantidad_molar": "17,8 kmol/t",
         "fraccion_pureza": ">92% CaO",
-        "corriente_num": 7,
+        "corriente_num": 11,
         "y": 220,
         "nota": "Exportación récord HS 2522.10 (476 kt en 2024).",
         "fuente_id": "ipcc-2006-mineral-cap2"
@@ -10559,7 +10981,7 @@
         "cantidad_masa": "0,785 t/t CaO",
         "cantidad_molar": "17,8 kmol/t",
         "fraccion_pureza": "IPCC Cap. 2.3",
-        "corriente_num": 6,
+        "corriente_num": 10,
         "y": 470,
         "nota": "Emisión estequiométrica de descarbonatación.",
         "fuente_id": "ipcc-2006-mineral-cap2"
@@ -10753,23 +11175,31 @@
       },
       {
         "numero": 2,
-        "nombre": "Pulpa fina alcalina",
+        "nombre": "Pulpa molida a clasificación",
         "tipo": "proceso",
         "origen_tag": "M-101",
-        "destino_tag": "R-201",
+        "destino_tag": "C-102",
         "puntos": [
           [
             395,
             300
           ],
           [
-            710,
-            290
+            426,
+            300
+          ],
+          [
+            426,
+            230
+          ],
+          [
+            452,
+            230
           ]
         ],
         "flag_pos": [
-          550,
-          276
+          426,
+          265
         ],
         "especies": "Pulpa <75 µm pH >10,5",
         "fase": "Bifásico",
@@ -10833,13 +11263,21 @@
             260
           ],
           [
+            900,
+            260
+          ],
+          [
+            900,
+            220
+          ],
+          [
             1015,
             220
           ]
         ],
         "flag_pos": [
           900,
-          220
+          240
         ],
         "especies": "Na[Au(CN)2] / Na[Ag(CN)2]",
         "fase": "Líquido",
@@ -10970,7 +11408,15 @@
         "puntos": [
           [
             790,
-            325
+            320
+          ],
+          [
+            900,
+            320
+          ],
+          [
+            900,
+            455
           ],
           [
             1385,
@@ -10978,8 +11424,8 @@
           ]
         ],
         "flag_pos": [
-          1085,
-          405
+          1120,
+          437
         ],
         "especies": "Sólidos + CN WAD",
         "fase": "Bifásico",
@@ -11065,6 +11511,47 @@
           "unidad": "reciclo planta"
         },
         "nota_tecnica": "Retorno de agua clarificada a molienda.",
+        "fuente_id": "cerro-vanguardia-web-2026",
+        "cita_ubicacion": "cerrovanguardia.com.ar + USGS MCS 2025 Silver/Gold"
+      },
+      {
+        "numero": 11,
+        "nombre": "Pulpa fina clasificada (overflow P80)",
+        "tipo": "proceso",
+        "origen_tag": "C-102",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            518,
+            230
+          ],
+          [
+            620,
+            230
+          ],
+          [
+            620,
+            290
+          ],
+          [
+            710,
+            290
+          ]
+        ],
+        "flag_pos": [
+          620,
+          260
+        ],
+        "especies": "Pulpa <75 µm pH >10,5",
+        "fase": "Bifásico",
+        "temperatura_c": "20",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Fracción fina de hidrociclón C-102 (P80 < 75 um) hacia tren de tanques agitados de lixiviación cianurada R-201.",
         "fuente_id": "cerro-vanguardia-web-2026",
         "cita_ubicacion": "cerrovanguardia.com.ar + USGS MCS 2025 Silver/Gold"
       }
@@ -11230,7 +11717,7 @@
         "nombre": "Torres deslignificación O2 + ECF",
         "simbolo": "reactor",
         "area_id": "s2",
-        "x": 760,
+        "x": 670,
         "y": 230,
         "temperatura_op": "85 °C",
         "presion_op": "4 bar",
@@ -11290,8 +11777,8 @@
         "nombre": "Lavador rotativo de pulpa blanqueada",
         "simbolo": "filter_baghouse",
         "area_id": "s2",
-        "x": 870,
-        "y": 315,
+        "x": 855,
+        "y": 230,
         "temperatura_op": "65 °C",
         "presion_op": "1 bar",
         "reaccion": null,
@@ -11347,13 +11834,21 @@
             240
           ],
           [
+            412,
+            240
+          ],
+          [
+            412,
+            290
+          ],
+          [
             450,
-            270
+            290
           ]
         ],
         "flag_pos": [
-          410,
-          232
+          412,
+          265
         ],
         "especies": "Celulosa + lignina",
         "fase": "Sólido",
@@ -11377,16 +11872,24 @@
         "puntos": [
           [
             520,
-            260
+            270
           ],
           [
-            720,
+            585,
+            270
+          ],
+          [
+            585,
+            230
+          ],
+          [
+            632,
             230
           ]
         ],
         "flag_pos": [
-          620,
-          226
+          585,
+          250
         ],
         "especies": "Fibra larga cruda",
         "fase": "Bifásico",
@@ -11413,16 +11916,16 @@
             130
           ],
           [
-            760,
+            670,
             130
           ],
           [
-            760,
+            670,
             185
           ]
         ],
         "flag_pos": [
-          495,
+          445,
           114
         ],
         "especies": "O2 + ClO2 + H2O2",
@@ -11440,22 +11943,22 @@
       },
       {
         "numero": 5,
-        "nombre": "Pulpa blanqueada ECF",
+        "nombre": "Pulpa blanqueada ECF a lavado",
         "tipo": "proceso",
         "origen_tag": "R-201",
-        "destino_tag": "D-301",
+        "destino_tag": "W-202",
         "puntos": [
           [
-            800,
+            708,
             230
           ],
           [
-            1075,
+            817,
             230
           ]
         ],
         "flag_pos": [
-          935,
+          762,
           212
         ],
         "especies": "Celulosa >89% ISO",
@@ -11651,6 +12154,39 @@
         "nota_tecnica": "Cogeneración eléctrica a partir de lignina y corteza.",
         "fuente_id": "arauco-web-2026",
         "cita_ubicacion": "arauco.com + AFCP Proceso Kraft de fibra larga en Misiones"
+      },
+      {
+        "numero": 11,
+        "nombre": "Pulpa blanqueada y lavada ECF",
+        "tipo": "proceso",
+        "origen_tag": "W-202",
+        "destino_tag": "D-301",
+        "puntos": [
+          [
+            893,
+            230
+          ],
+          [
+            1075,
+            230
+          ]
+        ],
+        "flag_pos": [
+          984,
+          212
+        ],
+        "especies": "Celulosa >89% ISO",
+        "fase": "Bifásico",
+        "temperatura_c": "60",
+        "presion_bar": "2",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t ADt"
+        },
+        "nota_tecnica": "Pulpa celulósica lavada en contracorriente en W-202 con condensado limpio, lista para formación de hoja y secado ADt en D-301.",
+        "fuente_id": "arauco-web-2026",
+        "cita_ubicacion": "arauco.com + AFCP Proceso Kraft de fibra larga en Misiones"
       }
     ],
     "servicios": [
@@ -11737,11 +12273,11 @@
   {
     "proceso_id": "glp-fraccionamiento-austral",
     "producto_id": "glp-gas-natural",
-    "titulo": "PFD ISO 10628: Procesamiento Criogénico de Gas y Fraccionamiento de GLP (Cuenca Austral, TDF)",
+    "titulo": "PFD ISO 10628: Procesamiento Criogénico de Gas y Fraccionamiento de GLP (Cuenca Austral y Neuquina)",
     "norma_simbologia": "ISO 10628 / ASME",
     "base_calculo": "Gas húmedo de Cuenca Austral (EU REF BREF + ENARGAS)",
     "resumen_tecnico": "Separación multifásica a 75 bar, deshidratación con tamices moleculares, turbo-expansión criogénica a -95 °C y fraccionamiento en columnas para propano (C3), butano (C4) y gasolina natural (C5+).",
-    "nota_metodologica": "Esquema estándar de planta criogénica de recuperación de LGN en cabecera terrestre de Tierra del Fuego (Río Cullen / Cañadón Alfa).",
+    "nota_metodologica": "Esquema criogénico ISO 10628 aplicable al acondicionamiento y fraccionamiento de gas natural y líquidos (LGN/GLP) en Argentina: Cuenca Austral (TotalEnergies CMA-1, Tierra del Fuego), Cuenca Neuquina / Vaca Muerta (TGS Tratayén, Compañía Mega Loma La Lata y complejos de Añelo) y Complejo General Cerri (TGS, Bahía Blanca).",
     "canvas_width": 1880,
     "canvas_height": 760,
     "secciones": [
@@ -11979,13 +12515,21 @@
             270
           ],
           [
+            582,
+            270
+          ],
+          [
+            582,
+            250
+          ],
+          [
             645,
             250
           ]
         ],
         "flag_pos": [
-          580,
-          240
+          582,
+          232
         ],
         "especies": "C1-C5 (<0,1 ppmv H2O)",
         "fase": "Gas",
@@ -12079,7 +12623,15 @@
         "puntos": [
           [
             875,
-            265
+            250
+          ],
+          [
+            935,
+            250
+          ],
+          [
+            935,
+            310
           ],
           [
             995,
@@ -12088,7 +12640,7 @@
         ],
         "flag_pos": [
           935,
-          272
+          280
         ],
         "especies": "C2 + C3 + C4 + C5+",
         "fase": "Líquido",
@@ -12112,7 +12664,15 @@
         "puntos": [
           [
             1065,
-            290
+            295
+          ],
+          [
+            1090,
+            295
+          ],
+          [
+            1090,
+            230
           ],
           [
             1115,
@@ -12120,8 +12680,8 @@
           ]
         ],
         "flag_pos": [
-          1085,
-          240
+          1090,
+          262
         ],
         "especies": "C3H8 + C4H10 + C5+",
         "fase": "Líquido",
@@ -12148,17 +12708,21 @@
             230
           ],
           [
-            1455,
-            270
+            1380,
+            230
           ],
           [
-            1672,
-            270
+            1380,
+            275
+          ],
+          [
+            1458,
+            275
           ]
         ],
         "flag_pos": [
-          1345,
-          236
+          1320,
+          212
         ],
         "especies": "C3H8 >95%",
         "fase": "Líquido",
@@ -12219,20 +12783,24 @@
         "puntos": [
           [
             1285,
-            380
+            410
           ],
           [
-            1455,
-            320
+            1380,
+            410
           ],
           [
-            1672,
-            320
+            1380,
+            305
+          ],
+          [
+            1458,
+            305
           ]
         ],
         "flag_pos": [
           1380,
-          340
+          360
         ],
         "especies": "n-C4 + i-C4",
         "fase": "Líquido",
@@ -12320,6 +12888,39 @@
         "nota_tecnica": "Retorno de gases livianos hacia corriente residual.",
         "fuente_id": "eu-bref-ref",
         "cita_ubicacion": "EU REF BREF"
+      },
+      {
+        "numero": 13,
+        "nombre": "GLP comercial (Propano C3 / Butano C4) a despacho",
+        "tipo": "proceso",
+        "origen_tag": "T-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1532,
+            290
+          ],
+          [
+            1672,
+            290
+          ]
+        ],
+        "flag_pos": [
+          1602,
+          272
+        ],
+        "especies": "C3H8 >95%",
+        "fase": "Líquido",
+        "temperatura_c": "15",
+        "presion_bar": "12",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/d"
+        },
+        "nota_tecnica": "Despacho de propano y butano grado comercial desde esferas presurizadas T-401 por ducto, camión cisterna o terminal marítima.",
+        "fuente_id": "uncomtrade-ar-lote5-2024",
+        "cita_ubicacion": "UN Comtrade 2024 HS 271112"
       }
     ],
     "servicios": [
@@ -12382,7 +12983,7 @@
         "cantidad_masa": "716 kt exp. país (24)",
         "cantidad_molar": null,
         "fraccion_pureza": "Grado comercial",
-        "corriente_num": 8,
+        "corriente_num": 13,
         "y": 270,
         "nota": "Exp. 2024: USD 348,6 M (C3+C4 Comtrade).",
         "fuente_id": "uncomtrade-ar-lote5-2024"
@@ -12900,6 +13501,39 @@
         "nota_tecnica": "Filtrado de polvo salino previo a chimenea.",
         "fuente_id": "dosanclas-web-2026",
         "cita_ubicacion": "dosanclas.com.ar"
+      },
+      {
+        "numero": 11,
+        "nombre": "Aire húmedo filtrado a atmósfera",
+        "tipo": "emision",
+        "origen_tag": "F-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1245,
+            450
+          ],
+          [
+            1672,
+            450
+          ]
+        ],
+        "flag_pos": [
+          1460,
+          432
+        ],
+        "especies": "Aire + vapor H2O",
+        "fase": "Gas",
+        "temperatura_c": "95",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Vahos y aire de secado abatidos de polvos salinos en ciclón y filtro F-302 liberados a chimenea.",
+        "fuente_id": "dosanclas-web-2026",
+        "cita_ubicacion": "dosanclas.com.ar"
       }
     ],
     "servicios": [
@@ -12972,7 +13606,7 @@
   {
     "proceso_id": "cemento-horno-seco-san-luis",
     "producto_id": "cemento-clinker",
-    "titulo": "PFD ISO 10628: Cemento Portland vía Seca con Precalcinador (La Calera, San Luis)",
+    "titulo": "PFD ISO 10628: Cemento Portland vía Seca con Precalcinador (San Luis, Buenos Aires, Catamarca y Neuquén)",
     "norma_simbologia": "ISO 10628 / ASME",
     "base_calculo": "1,00 t de clínker Portland (IPCC 2006 Cap. 2.2 y EU CLM BREF)",
     "resumen_tecnico": "Molienda vertical de crudo (1,55 t/t clínker), precalentamiento y descarbonatación en torre ciclónica de 5 etapas (900 °C), clinkerización en horno rotativo a 1.450 °C, enfriador de parrilla y molienda con yeso.",
@@ -13166,13 +13800,21 @@
             280
           ],
           [
+            515,
+            280
+          ],
+          [
+            515,
+            230
+          ],
+          [
             640,
             230
           ]
         ],
         "flag_pos": [
           515,
-          236
+          255
         ],
         "especies": "Harina cruda <90 µm",
         "fase": "Sólido",
@@ -13196,7 +13838,15 @@
         "puntos": [
           [
             710,
-            270
+            250
+          ],
+          [
+            765,
+            250
+          ],
+          [
+            765,
+            340
           ],
           [
             815,
@@ -13205,7 +13855,7 @@
         ],
         "flag_pos": [
           765,
-          285
+          295
         ],
         "especies": "CaO + SiO2 + Al2O3",
         "fase": "Sólido",
@@ -13229,7 +13879,7 @@
         "puntos": [
           [
             675,
-            165
+            180
           ],
           [
             675,
@@ -13238,14 +13888,10 @@
           [
             1065,
             155
-          ],
-          [
-            1672,
-            155
           ]
         ],
         "flag_pos": [
-          1370,
+          870,
           138
         ],
         "especies": "CO2 + N2 + H2O",
@@ -13407,27 +14053,31 @@
       },
       {
         "numero": 9,
-        "nombre": "Cemento Portland terminado",
+        "nombre": "Cemento molido a silos de acopio",
         "tipo": "proceso",
         "origen_tag": "M-401",
         "destino_tag": "V-402",
         "puntos": [
           [
             1450,
-            320
+            340
+          ],
+          [
+            1488,
+            340
+          ],
+          [
+            1488,
+            240
           ],
           [
             1525,
             240
-          ],
-          [
-            1672,
-            240
           ]
         ],
         "flag_pos": [
-          1595,
-          222
+          1488,
+          290
         ],
         "especies": "Cemento CPC/CPN",
         "fase": "Sólido",
@@ -13439,6 +14089,72 @@
           "unidad": "t/t cemento"
         },
         "nota_tecnica": "Producto final ensilado en La Calera.",
+        "fuente_id": "cementos-avellaneda-web-2026",
+        "cita_ubicacion": "cementosavellaneda.com.ar"
+      },
+      {
+        "numero": 10,
+        "nombre": "Gases filtrados a chimenea (CO2 proceso)",
+        "tipo": "emision",
+        "origen_tag": "F-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1145,
+            155
+          ],
+          [
+            1672,
+            155
+          ]
+        ],
+        "flag_pos": [
+          1410,
+          138
+        ],
+        "especies": "CO2 + N2 + H2O",
+        "fase": "Gas",
+        "temperatura_c": "130",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.52,
+          "unidad": "t/t clínker"
+        },
+        "nota_tecnica": "Gases de torre ciclónica abatidos de polvo de clínker/crudo en filtro de mangas F-302 hacia chimenea.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC Cap. 2.2"
+      },
+      {
+        "numero": 11,
+        "nombre": "Cemento Portland terminado a despacho",
+        "tipo": "proceso",
+        "origen_tag": "V-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1605,
+            240
+          ],
+          [
+            1672,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1638,
+          222
+        ],
+        "especies": "Cemento CPC/CPN",
+        "fase": "Sólido",
+        "temperatura_c": "55",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Despacho de Cemento Portland a granel y bolsas desde silos V-402 (incluyendo logística ferroviaria y carretera).",
         "fuente_id": "cementos-avellaneda-web-2026",
         "cita_ubicacion": "cementosavellaneda.com.ar"
       }
@@ -13503,7 +14219,7 @@
         "cantidad_masa": "1,00 t/t cemento",
         "cantidad_molar": null,
         "fraccion_pureza": "Blaine >3.200",
-        "corriente_num": 9,
+        "corriente_num": 11,
         "y": 240,
         "nota": "Abastecimiento regional y nacional.",
         "fuente_id": "cementos-avellaneda-web-2026"
@@ -13517,7 +14233,7 @@
         "cantidad_masa": "0,52 t/t clínker",
         "cantidad_molar": "11,8 kmol/t",
         "fraccion_pureza": "IPCC Cap. 2.2",
-        "corriente_num": 4,
+        "corriente_num": 10,
         "y": 155,
         "nota": "Emisión estequiométrica de proceso.",
         "fuente_id": "ipcc-2006-mineral-cap2"
@@ -13718,7 +14434,15 @@
         "puntos": [
           [
             395,
-            260
+            270
+          ],
+          [
+            520,
+            270
+          ],
+          [
+            520,
+            185
           ],
           [
             645,
@@ -13727,7 +14451,7 @@
         ],
         "flag_pos": [
           520,
-          204
+          228
         ],
         "especies": "Agua + C10H16",
         "fase": "Líquido",
@@ -13917,7 +14641,7 @@
       },
       {
         "numero": 8,
-        "nombre": "Jugo concentrado 65 °Brix",
+        "nombre": "Jugo concentrado 65 °Brix a cámara fría",
         "tipo": "proceso",
         "origen_tag": "C-302",
         "destino_tag": "T-402",
@@ -13928,10 +14652,6 @@
           ],
           [
             1515,
-            310
-          ],
-          [
-            1672,
             310
           ]
         ],
@@ -14021,6 +14741,39 @@
         "nota_tecnica": "Subproducto comercial de aprovechamiento integral.",
         "fuente_id": "fecier-web-2026",
         "cita_ubicacion": "fecier.org.ar"
+      },
+      {
+        "numero": 11,
+        "nombre": "Jugo concentrado 65 °Brix despachado",
+        "tipo": "proceso",
+        "origen_tag": "T-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1595,
+            310
+          ],
+          [
+            1672,
+            310
+          ]
+        ],
+        "flag_pos": [
+          1634,
+          292
+        ],
+        "especies": "Concentrado 65 °Brix",
+        "fase": "Líquido",
+        "temperatura_c": "-18",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t concentrado"
+        },
+        "nota_tecnica": "Despacho de jugo concentrado aséptico/congelado desde tanques T-402 hacia mercado interno y exportación.",
+        "fuente_id": "uncomtrade-ar-lote5-2024",
+        "cita_ubicacion": "UN Comtrade 2024 HS 200911"
       }
     ],
     "servicios": [
@@ -14083,7 +14836,7 @@
         "cantidad_masa": "1,00 t/t",
         "cantidad_molar": null,
         "fraccion_pureza": "65 °Brix (-18 °C)",
-        "corriente_num": 8,
+        "corriente_num": 11,
         "y": 310,
         "nota": "Exp. 2024: USD 35,2 M (HS 2009.11).",
         "fuente_id": "uncomtrade-ar-lote5-2024"
@@ -14823,7 +15576,7 @@
   {
     "proceso_id": "tanino-extraccion-quebracho",
     "producto_id": "tanino-quebracho",
-    "titulo": "PFD: Extracción Sólido-Líquido y Secado Spray de Extracto de Quebracho (Formosa)",
+    "titulo": "PFD: Extracción Sólido-Líquido y Secado Spray de Extracto de Quebracho (Formosa y Chaco)",
     "norma_simbologia": "ISO 10628 / ASME",
     "base_calculo": "1,00 t extracto de quebracho en polvo (~3,3 t duramen) · Planta Formosa (Unitán)",
     "resumen_tecnico": "Chipeado de duramen de Schinopsis balansae, lixiviación presurizada contracorriente en batería de autoclaves a 110 °C, evaporación multiefecto al vacío con reciclo de condensado, sulfitación opcional y atomización en torre spray.",
@@ -17004,20 +17757,20 @@
           ],
           [
             1095,
-            445
+            435
           ],
           [
             1235,
-            445
+            435
           ],
           [
             1235,
-            445
+            450
           ]
         ],
         "flag_pos": [
           1165,
-          445
+          435
         ],
         "especies": "Humos NH4Cl / ZnO",
         "fase": "Gas",
@@ -17167,6 +17920,39 @@
         "nota_tecnica": "Producto final liberado con trazabilidad ISO 9001/14001.",
         "fuente_id": "druetta-web-2026",
         "cita_ubicacion": "iso.html + instalaciones6.html"
+      },
+      {
+        "numero": 12,
+        "nombre": "Gases lavados y filtrados a chimenea",
+        "tipo": "emision",
+        "origen_tag": "F-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1275,
+            485
+          ],
+          [
+            1672,
+            485
+          ]
+        ],
+        "flag_pos": [
+          1475,
+          468
+        ],
+        "especies": "HCl(g) + NH4Cl + ZnO",
+        "fase": "Gas",
+        "temperatura_c": "65",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/h"
+        },
+        "nota_tecnica": "Aire depurado de vapores ácidos de decapado y humos de zinc en lavador y filtro de mangas F-301 bajo control ambiental ISO 14001.",
+        "fuente_id": "eu-bref-fmp-2022",
+        "cita_ubicacion": "EU FMP BREF 2022 + instalaciones7.html"
       }
     ],
     "servicios": [

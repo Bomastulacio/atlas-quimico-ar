@@ -563,7 +563,7 @@
   {
     "proceso_id": "glp-fraccionamiento-austral",
     "producto_id": "glp-gas-natural",
-    "nombre": "Acondicionamiento criogénico de gas y fraccionamiento de GLP (Cuenca Austral)",
+    "nombre": "Acondicionamiento de gas natural y fraccionamiento criogénico de GLP",
     "ruta_tecnologica": "Separación bifásica + deshidratación TEG/tamices + turbo-expansor (-95 °C) + tren desetanizadora/despropanizadora/desbutanizadora",
     "reaccion_global": "Gas húmedo (C1-C6+) -> CH4 (gasoducto) + C3H8 + C4H10 + C5+ (gasolina natural)",
     "energia_especifica": {
@@ -629,7 +629,7 @@
   {
     "proceso_id": "cemento-horno-seco-san-luis",
     "producto_id": "cemento-clinker",
-    "nombre": "Clinkerización vía seca con torre precalcinadora (La Calera, San Luis)",
+    "nombre": "Clinkerización vía seca con torre precalcinadora y molienda",
     "ruta_tecnologica": "Molienda de crudo caliza/arcilla + torre ciclónica precalcinadora (900 °C) + horno rotativo (1.450 °C) + enfriador de parrilla + molienda con yeso",
     "reaccion_global": "3 CaCO3 + SiO2 -> Ca3SiO5 (alita) + 3 CO2",
     "energia_especifica": {
@@ -728,7 +728,7 @@
   {
     "proceso_id": "tanino-extraccion-quebracho",
     "producto_id": "tanino-quebracho",
-    "nombre": "Extracción sólido-líquido y atomización de extracto de quebracho (Formosa)",
+    "nombre": "Extracción sólido-líquido y atomización de extracto de quebracho",
     "ruta_tecnologica": "Chipeado y aserrado de duramen + batería de autoclaves difusores contracorriente (110 °C) + evaporación multiefecto al vacío + sulfitación opcional + secado spray",
     "reaccion_global": "Duramen de Schinopsis balansae + H2O (110 °C) -> Polifenoles tánicos (C15H12O6)n + Aserrín agotado (biomasa)",
     "energia_especifica": {

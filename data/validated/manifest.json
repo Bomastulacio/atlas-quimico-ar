@@ -19,7 +19,7 @@
     },
     "productos": {
       "registros": 24,
-      "hash": "sha256:ae2d1120d53fd1f983a6456571857748aea3582441e0c5088f44a36692e45654"
+      "hash": "sha256:7e9a4eda00293d44459dccf9d3379c52cfefcd1cb15d60f70b63576e9437dd2f"
     },
     "productos_zonas": {
       "registros": 43,
@@ -27,7 +27,7 @@
     },
     "procesos": {
       "registros": 27,
-      "hash": "sha256:f1437cc9f1d1663a571c6ef3a1ce29297125c1302c9de56eb8e78129d51d4bcd"
+      "hash": "sha256:3b33cfbc3225847fbd63402710584da1b0d168dca994d70bc148b2787332a94e"
     },
     "pasos_proceso": {
       "registros": 136,
