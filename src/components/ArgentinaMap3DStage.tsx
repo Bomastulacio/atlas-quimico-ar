@@ -11,7 +11,7 @@ import {
   MousePointerClick,
   Plus,
   RotateCcw,
-} from 'lucide-react';
+} from './AtlasIcons';
 import type { Departamento, Planta, Producto } from '@/schemas';
 import type {
   DepartamentosFeatureCollection,
@@ -2153,7 +2153,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   else onSelectProvincia(lbl.provId);
                 }}
                 style={{ visibility: 'hidden', willChange: 'transform' }}
-                className="group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-cobalt/35 bg-white/96 p-1 pr-2 text-left text-ink shadow-[0_8px_18px_rgba(12,29,51,0.18)] backdrop-blur-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
+                className="group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-cobalt/35 bg-white/96 p-1 pr-2 text-left text-ink shadow-[0_8px_18px_rgba(12,29,51,0.18)] backdrop-blur-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
               >
                 <CompanyLogo
                   empresaId={lbl.planta.empresa_id}
@@ -2167,7 +2167,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                     {lbl.title}
                   </span>
                 )}
-                <span className="rounded-full bg-cobalt px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white tabular-nums group-hover:bg-white group-hover:text-cobalt">
+                <span className="rounded-sm bg-cobalt px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white tabular-nums group-hover:bg-white group-hover:text-cobalt">
                   +{lbl.clusterCount}
                 </span>
               </button>
@@ -2192,7 +2192,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                     willChange: 'transform',
                     borderColor: lbl.accent,
                   }}
-                  className="bencho-press pointer-events-auto absolute left-0 top-0 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border-2 bg-white/98 p-0.5 shadow-[0_6px_16px_rgba(12,29,51,0.18)] transition-transform duration-150 hover:scale-110"
+                  className="bencho-press pointer-events-auto absolute left-0 top-0 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border-2 bg-white/98 p-0.5 shadow-[0_6px_16px_rgba(12,29,51,0.18)] transition-transform duration-150 hover:scale-110"
                 >
                   <CompanyLogo
                     empresaId={lbl.planta.empresa_id}
@@ -2215,7 +2215,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   onSelectPlanta(lbl.planta!);
                 }}
                 style={{ visibility: 'hidden', willChange: 'transform' }}
-                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-2 rounded-xl border p-1 pr-2.5 text-left transition-colors duration-150 ${
+                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-2 rounded-md border p-1 pr-2.5 text-left transition-colors duration-150 ${
                   lbl.isSelected
                     ? 'border-cobalt bg-cobalt text-white shadow-lg ring-2 ring-white'
                     : 'border-rule bg-white/96 text-ink shadow-[0_6px_16px_rgba(12,29,51,0.14)] hover:border-cobalt hover:bg-cobalt hover:text-white'
@@ -2400,7 +2400,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           <button
             type="button"
             onClick={() => onSelectProvincia(null)}
-            className="bencho-press cursor-pointer rounded-full border border-cobalt bg-cobalt px-3 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-[#0B5688]"
+            className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-3 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-[#0B5688]"
           >
             ← Volver al país
           </button>
@@ -2408,7 +2408,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             <button
               type="button"
               onClick={() => onSelectDepartamento(null)}
-              className="bencho-press cursor-pointer rounded-full border border-rule bg-white/95 px-3 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
+              className="bencho-press cursor-pointer rounded-sm border border-rule bg-white/95 px-3 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
             >
               ← {dataById.get(selectedId)!.provincia.nombre}
             </button>
@@ -2431,14 +2431,14 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             <button
               type="button"
               onClick={() => setRealMapOverride('force-real')}
-              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-white/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
             >
               <MapIcon className="h-3.5 w-3.5" />
               <span>Mapa real</span>
             </button>
           )}
           {loadingShard && (
-            <span className="pointer-events-none rounded-full border border-rule bg-white/95 px-2.5 py-1 text-[11px] font-medium text-ink-muted shadow-xs">
+            <span className="pointer-events-none rounded-sm border border-rule bg-white/95 px-2.5 py-1 text-[11px] font-medium text-ink-muted shadow-xs">
               Cargando partidos...
             </span>
           )}
@@ -2454,7 +2454,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           willChange: 'transform',
           display: hoverCard && !isCoarsePointer ? undefined : 'none',
         }}
-        className="pointer-events-none absolute z-30 hidden w-60 rounded-xl border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-2.5 text-white shadow-lg sm:block"
+        className="pointer-events-none absolute z-30 hidden w-60 rounded-md border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-2.5 text-white shadow-lg sm:block"
       >
         {hoverCard && (
           <>
@@ -2480,7 +2480,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           <button
             type="button"
             onClick={() => window.location.reload()}
-            className="bencho-press cursor-pointer rounded-full bg-cobalt px-4 py-2 text-[13px] font-medium text-white hover:bg-[#0B5688]"
+            className="bencho-press cursor-pointer rounded-sm bg-cobalt px-4 py-2 text-[13px] font-medium text-white hover:bg-[#0B5688]"
           >
             Reactivar escena 3D
           </button>

@@ -63,10 +63,10 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
   {/* Encabezado a ancho completo: transparente sobre el hero y piedra frosted al hacer scroll */}
   <SiteHeader client:idle variant="hero" searchItems={searchItems} currentPath="/" />
 
-  {/* Portada editorial a sangre desde y = 0 con fotografía industrial y espacio negativo para el titular */}
+  {/* Portada editorial a pantalla completa (100dvh) sin solapamiento del mapa */}
   <section
     aria-label="Presentación del Atlas Químico Argentino"
-    class="relative min-h-[100dvh] overflow-hidden bg-[#0D1117] text-white sm:min-h-[620px] lg:min-h-[670px]"
+    class="relative min-h-[100dvh] w-full overflow-hidden bg-hero-dark text-white"
   >
     <picture class="pointer-events-none absolute inset-0 h-full w-full">
       <source srcset="/images/hero-atlas-industria.webp" type="image/webp" />
@@ -82,48 +82,73 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       />
     </picture>
 
-    {/* Scrims suaves para lectura AAA del header y fundido progresivo inferior */}
+    {/* Scrims suaves para lectura AAA del header y cierre limpio hacia la hoja territorial */}
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0D12]/80 via-[#0A0D12]/15 to-[#0D1117]"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0D12]/80 via-[#0A0D12]/20 to-[#0D1117]"
     />
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0D12]/90 via-[#0A0D12]/55 to-transparent"
+      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0D12]/92 via-[#0A0D12]/58 to-transparent"
     />
 
-    <div class="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-24 pt-[22dvh] sm:px-8 sm:pb-32 sm:pt-36 lg:px-10 lg:pb-36 lg:pt-40">
+    <div class="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-32 pt-[22dvh] sm:px-8 sm:pt-[25dvh] lg:px-10 lg:pt-[27dvh]">
       <div class="max-w-2xl">
-        <h1 class="font-display text-[clamp(2.35rem,4.5vw,4rem)] font-medium leading-[1.04] tracking-[-0.036em] text-white">
+        <h1 class="atlas-hero-lead font-display text-[clamp(2.55rem,5vw,4.45rem)] font-normal leading-[1.04] tracking-[-0.025em] text-white [text-wrap:initial]">
           Mapa productivo
           <br />
           e industrial de Argentina
         </h1>
 
-        <p class="mt-5 max-w-[46ch] text-[15px] font-normal leading-relaxed text-white/80 sm:text-[16px]">
+        <p class="atlas-hero-support mt-6 max-w-[46ch] text-[15px] font-normal leading-relaxed text-white/82 sm:text-[16.5px]">
           Qué fabrica el país, qué procesos químicos transforman cada insumo y cuánto comercio
           exterior genera, con fuentes oficiales verificables en cada cifra.
         </p>
 
-        <div class="mt-8">
+        <div class="atlas-hero-cta mt-9 flex flex-wrap items-center gap-4">
           <a
             href="#mapa"
-            class="inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-stone-bg"
+            class="bencho-press inline-flex items-center gap-2 rounded-sm bg-white px-5 py-2.5 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-stone-bg"
           >
             <span>Explorar mapa interactivo</span>
+          </a>
+          <a
+            href="#economia"
+            class="inline-flex items-center gap-1.5 border-b border-white/30 pb-1 text-[13.5px] font-medium text-white/85 transition-colors duration-150 hover:border-white hover:text-white"
+          >
+            <span>Pulso económico y empresas</span>
           </a>
         </div>
       </div>
     </div>
+
+    {/* Pie editorial discreto anclado al borde inferior de la portada */}
+    <div class="atlas-hero-cta absolute inset-x-0 bottom-0 z-10 border-t border-white/12 bg-gradient-to-t from-[#0D1117]/90 to-transparent">
+      <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 text-[12.5px] text-white/75 tabular-nums sm:px-8 lg:px-10">
+        <p class="hidden sm:block">
+          24 jurisdicciones · {productos.length} cadenas verificadas · {todasEmpresas.length} empresas con trazabilidad oficial
+        </p>
+        <p class="sm:hidden">24 jurisdicciones · {productos.length} cadenas verificadas</p>
+        <a
+          href="#mapa"
+          class="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-white/90 transition-colors duration-150 hover:text-white"
+        >
+          <span class="hidden sm:inline">Deslizá para ver el mapa</span>
+          <span class="sm:hidden">Ver mapa</span>
+          <span
+            aria-hidden="true"
+            class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:translate-y-0.5"
+          >
+            ↓
+          </span>
+        </a>
+      </div>
+    </div>
   </section>
 
-  {/* Hoja elevada del mapa productivo asomando sobre el cierre del hero */}
+  {/* Hoja territorial y secciones editoriales debajo del pliegue */}
   <main class="relative z-20 mx-auto max-w-[1600px] px-4 pb-16 sm:px-8 sm:pb-24 lg:px-10">
-    <div
-      aria-hidden="true"
-      class="-mx-4 h-7 bg-gradient-to-b from-[#0D1117] via-[#0D1117]/45 to-transparent sm:hidden"
-    />
-    <section id="mapa" class="pt-2 scroll-mt-20 sm:-mt-20 sm:pt-0 sm:scroll-mt-24">
+    <section id="mapa" data-atlas-reveal="" class="scroll-mt-20 pt-8 sm:scroll-mt-24 sm:pt-12">
       <ArgentinaMapExplorer
         client:load
         continentalGeo={continentalGeo}
@@ -138,7 +163,11 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     </section>
 
     {/* Sección interactiva estilo Bencho: Image Accordion + Spring Carousel + 3D Card Swap */}
-    <section id="procesos" class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24">
+    <section
+      id="procesos"
+      data-atlas-reveal=""
+      class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
+    >
       <ProcessDeckPreview
         client:idle
         productos={productos}
@@ -149,7 +178,11 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     </section>
 
     {/* Pulso económico en vivo, valuación bursátil y cruzamiento Multi-CUIT / Red B2B */}
-    <section id="economia" class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24">
+    <section
+      id="economia"
+      data-atlas-reveal=""
+      class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
+    >
       <EconomicB2BShowcase
         client:idle
         empresas={todasEmpresas}
@@ -159,7 +192,11 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
     </section>
 
     {/* Split sticky: tarjetas de empresas a la izquierda e indicador de cobertura fijo a la derecha */}
-    <section id="empresas-cobertura" class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24">
+    <section
+      id="empresas-cobertura"
+      data-atlas-reveal=""
+      class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
+    >
       <CompaniesCoverageSplit
         client:idle
         empresas={empresasConPlantas}
@@ -168,6 +205,40 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       />
     </section>
   </main>
+
+  <script is:inline>
+    (() => {
+      if (typeof window === 'undefined') return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nodes = Array.from(document.querySelectorAll('[data-atlas-reveal]'));
+      if (reduced || !('IntersectionObserver' in window) || nodes.length === 0) {
+        for (const el of nodes) el.setAttribute('data-atlas-reveal', 'visible');
+        return;
+      }
+      document.documentElement.classList.add('atlas-reveal-ready');
+      const reveal = (el) => el.setAttribute('data-atlas-reveal', 'visible');
+      const vh = window.innerHeight || 800;
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              reveal(entry.target);
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.02, rootMargin: '0px 0px -36px 0px' }
+      );
+      for (const el of nodes) {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96) {
+          reveal(el);
+        } else {
+          io.observe(el);
+        }
+      }
+    })();
+  </script>
 
   <footer class="border-t border-rule bg-stone-surface">
     <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[13px] text-ink-muted sm:px-8 lg:px-10">

@@ -9,7 +9,7 @@ import {
   Search,
   ShieldCheck,
   X,
-} from 'lucide-react';
+} from './AtlasIcons';
 import type { DolarSelector, Empresa, MercadoSnapshot, Planta, Producto } from '@/schemas';
 import type { EmpresaConPlantas } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
@@ -169,7 +169,7 @@ export function EmpresasExplorer({
     <MotionConfig reducedMotion="user">
       <div className="space-y-6">
         {/* Barra de tipo de cambio (CCL por defecto / MEP / Oficial) para valuación en ARS y USD */}
-        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-white px-5 py-4 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-lg border border-rule bg-white px-5 py-4 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
           <div className="flex flex-wrap items-center gap-3">
             <span className="text-[13px] font-medium text-ink">
               Conversión bursátil ARS / USD:
@@ -177,7 +177,7 @@ export function EmpresasExplorer({
             <div
               role="tablist"
               aria-label="Seleccionar tipo de cambio argentino"
-              className="inline-flex flex-wrap rounded-full border border-rule bg-stone-subtle p-1 text-[13px]"
+              className="inline-flex flex-wrap rounded-sm border border-rule bg-stone-subtle p-1 text-[13px]"
             >
               {dolarOptions.map((opt) => {
                 const fx = tiposCambio.find((t) => t.casa === opt.casa);
@@ -197,7 +197,7 @@ export function EmpresasExplorer({
                       <motion.span
                         layoutId="dolar-casa-tab"
                         transition={SPRING_TAB}
-                        className="absolute inset-0 rounded-full bg-cobalt shadow-xs"
+                        className="absolute inset-0 rounded-sm bg-cobalt shadow-xs"
                       />
                     )}
                     <span className="relative z-10">
@@ -227,7 +227,7 @@ export function EmpresasExplorer({
               type="button"
               onClick={() => void refreshNow()}
               disabled={isRefreshing}
-              className="bencho-press inline-flex min-w-[116px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3.5 py-1.5 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+              className="bencho-press inline-flex min-w-[116px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-rule bg-stone-bg px-3.5 py-1.5 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>
@@ -236,7 +236,7 @@ export function EmpresasExplorer({
         </div>
 
         {/* Barra editorial de filtros por cadena, capital y búsqueda */}
-        <div className="space-y-4 rounded-2xl border border-rule bg-white p-5 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
+        <div className="space-y-4 rounded-lg border border-rule bg-white p-5 shadow-[0_12px_30px_-22px_rgba(12,29,51,0.14)]">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <ChainFilterBar
               productos={productos}
@@ -254,7 +254,7 @@ export function EmpresasExplorer({
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar empresa, CUIT, planta o localidad..."
                 aria-label="Buscar empresa, planta o localidad"
-                className="w-full rounded-xl border border-rule bg-stone-bg py-2 pl-9 pr-3 text-[14px] text-ink placeholder:text-ink-muted focus:border-cobalt focus:bg-white focus:outline-none"
+                className="w-full rounded-md border border-rule bg-stone-bg py-2 pl-9 pr-3 text-[14px] text-ink placeholder:text-ink-muted focus:border-cobalt focus:bg-white focus:outline-none"
               />
             </div>
           </div>
@@ -355,7 +355,7 @@ export function EmpresasExplorer({
                 <article
                   key={empresa.empresa_id}
                   id={empresa.empresa_id}
-                  className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-white shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)]"
+                  className="scroll-mt-24 overflow-hidden rounded-lg border border-rule bg-white shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)]"
                 >
 
                   <div className="grid lg:grid-cols-12">
@@ -392,7 +392,7 @@ export function EmpresasExplorer({
                           <div className="flex flex-wrap items-center gap-2">
                             <a
                               href={`/empresas/${empresa.empresa_id}`}
-                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-cobalt px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                             >
                               <span>Ficha nacional</span>
                               <ArrowRight className="h-3.5 w-3.5" />
@@ -402,7 +402,7 @@ export function EmpresasExplorer({
                                 href={empresa.sitio_web_oficial}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                                className="inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-rule bg-stone-bg px-3 py-1.5 text-[13px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                               >
                                 <span>Sitio oficial</span>
                                 <ExternalLink className="h-3.5 w-3.5" />

@@ -63,7 +63,7 @@ export function ProcessFlowDiagram({
       <div className="space-y-4">
         {/* Selector de ruta tecnológica (cuando la cadena opera con múltiples rutas en Argentina) */}
         {routes.length > 1 && (
-          <div className="rounded-2xl border border-rule bg-white px-5 py-4 shadow-2xs">
+          <div className="rounded-lg border border-rule bg-white px-5 py-4 shadow-2xs">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="text-[12px] font-medium text-cobalt tabular-nums">
@@ -94,7 +94,7 @@ export function ProcessFlowDiagram({
                     role="tab"
                     aria-selected={isActive}
                     onClick={() => handleSelectRoute(r.proceso.proceso_id)}
-                    className={`bencho-press cursor-pointer rounded-xl border px-3.5 py-2 text-left transition-colors duration-150 ${
+                    className={`bencho-press cursor-pointer rounded-md border px-3.5 py-2 text-left transition-colors duration-150 ${
                       isActive
                         ? 'border-cobalt bg-cobalt text-white shadow-xs'
                         : 'border-rule bg-stone-bg text-ink hover:border-cobalt/60'
@@ -121,8 +121,8 @@ export function ProcessFlowDiagram({
 
         {/* Switch de modo: PFD técnico ISO 10628 (cuando existe) + Vista resumida en bloques (BFD) */}
         {pfd && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white px-4 py-2.5 shadow-2xs">
-            <div className="inline-flex rounded-full border border-rule bg-stone-subtle p-1 text-[13px]">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-2.5 shadow-2xs">
+            <div className="inline-flex rounded-sm border border-rule bg-stone-subtle p-1 text-[13px]">
               <button
                 type="button"
                 onClick={() => setViewMode('pfd')}
@@ -157,11 +157,11 @@ export function ProcessFlowDiagram({
             fallback={
               <div
                 aria-label="Cargando diagrama de bloques del proceso"
-                className="flex min-h-[580px] sm:min-h-[640px] lg:min-h-[710px] flex-col justify-between rounded-2xl border border-rule bg-white p-5 shadow-2xs"
+                className="flex min-h-[580px] sm:min-h-[640px] lg:min-h-[710px] flex-col justify-between rounded-lg border border-rule bg-white p-5 shadow-2xs"
               >
                 <div className="flex items-center justify-between gap-3 border-b border-rule pb-3">
                   <div className="h-5 w-48 animate-pulse rounded-md bg-stone-subtle" />
-                  <div className="h-5 w-32 animate-pulse rounded-full bg-stone-subtle" />
+                  <div className="h-5 w-32 animate-pulse rounded-sm bg-stone-subtle" />
                 </div>
                 <div className="flex flex-1 items-center justify-center text-[14px] text-ink-muted">
                   Cargando diagrama en bloques (BFD)...

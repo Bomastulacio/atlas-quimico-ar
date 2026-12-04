@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { RefreshCw } from 'lucide-react';
+import { RefreshCw } from './AtlasIcons';
 import type { DolarSelector, EmpresaMercado, MercadoSnapshot } from '@/schemas';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { CompanyMarketCard } from './CompanyMarketCard';
@@ -41,7 +41,7 @@ export const CompanyLiveMarketWidget = memo(function CompanyLiveMarketWidget({
         <div
           role="tablist"
           aria-label="Seleccionar tipo de cambio de referencia"
-          className="inline-flex rounded-full bg-stone-subtle p-1 text-[12px]"
+          className="inline-flex rounded-sm bg-stone-subtle p-1 text-[12px]"
         >
           {DOLAR_OPTIONS.map((opt) => {
             const isActive = dolarCasa === opt.casa;
@@ -66,7 +66,7 @@ export const CompanyLiveMarketWidget = memo(function CompanyLiveMarketWidget({
           type="button"
           onClick={() => void refreshNow()}
           disabled={isRefreshing}
-          className="bencho-press inline-flex min-w-[100px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full border border-rule bg-stone-bg px-3 py-1 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+          className="bencho-press inline-flex min-w-[100px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-sm border border-rule bg-stone-bg px-3 py-1 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
         >
           <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
           <span>Actualizar</span>

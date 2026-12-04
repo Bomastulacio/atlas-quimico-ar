@@ -10,10 +10,11 @@ import {
   Plus,
   RotateCcw,
   Satellite,
-} from 'lucide-react';
+} from './AtlasIcons';
 import type { Planta, Producto } from '@/schemas';
 import type { DepartamentosFeatureCollection, MapaDepartamentoResumen } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { getPlantLocalActivity } from '@/lib/plantActivity';
 import { getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import type { ProvinceShardCollection } from '@/lib/useProvinceDeptGeo';
 import { CompanyLogo } from './CompanyLogo';
@@ -116,21 +117,7 @@ function shortEmpresa(pl: PlantaConEmpresaReal): string {
 }
 
 function shortSpecialty(pl: PlantaConEmpresaReal, prod?: Producto): string {
-  const n = pl.nombre.toLowerCase();
-  if (n.includes('unipar')) return 'Cloro-PVC';
-  if (n.includes('dow')) return 'Polietileno';
-  if (n.includes('cie')) return 'BTX Ensenada';
-  if (n.includes('puerto general san mart') || n.includes('pgsm')) return 'Estireno PGSM';
-  if (n.includes('zárate') || n.includes('zarate')) return 'Poliestireno';
-  if (n.includes('ramallo')) return 'Ramallo';
-  if (n.includes('amalí') || n.includes("l'amali") || n.includes('amali')) return "L'Amalí";
-  if (n.includes('timbúes') || n.includes('timbues')) return 'Crushing Timbúes';
-  if (n.includes('biodi') || prod?.producto_id === 'biodiesel') return 'Biodiésel';
-  if (prod?.producto_id === 'polipropileno') return 'Polipropileno';
-  if (prod?.producto_id === 'soja') return 'Soja / molienda';
-  if (prod?.producto_id === 'urea') return 'Urea granulada';
-  if (prod?.producto_id === 'petroquimica') return 'Petroquímica';
-  return prod?.nombre.split(' ')[0] ?? pl.localidad;
+  return getPlantLocalActivity(pl, prod).badge;
 }
 
 function computeNiceScaleBar(lat: number, zoom: number): { label: string; widthPx: number } {

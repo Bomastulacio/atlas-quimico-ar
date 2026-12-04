@@ -1,11 +1,13 @@
-import { memo, useEffect, useMemo, useState } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, Search, X } from 'lucide-react';
-import type { CoberturaDatos, Departamento, Producto } from '@/schemas';
+import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, Search, X } from './AtlasIcons';
+import type { CoberturaDatos, Departamento, Planta, Producto } from '@/schemas';
 import type { GeoManifest, MapaDepartamentoResumen, MapaProvinciaResumen } from '@/data';
 import { shortChainLabel } from '@/lib/chainLabels';
+import { getPlantLocalActivity, type PlantLocalActivity } from '@/lib/plantActivity';
 import { CompanyLogo } from './CompanyLogo';
-import { ProductIcon } from './ProductIcon';
+import { ProductSpecimen } from './ProductSpecimen';
+import { ProvinceFlag } from './ProvinceFlag';
 
 interface ProvinceSidePanelProps {
   selected: MapaProvinciaResumen | null;
@@ -86,6 +88,121 @@ function shortProvinceDisplayName(nombre: string, provinciaId: string): string {
   return nombre;
 }
 
+type PlantaItem = Planta & { empresaNombre: string | null };
+
+function buildPlantProcessHref(
+  pl: PlantaItem,
+  activity: PlantLocalActivity,
+  fallbackProcesoId?: string
+): string {
+  const ruta = activity.preferredProcesoId ?? fallbackProcesoId;
+  const params = new URLSearchParams();
+  if (ruta) params.set('ruta', ruta);
+  params.set('empresa', pl.empresa_id);
+  const hash = activity.hasExact3D ? '' : '#diagrama';
+  return `/productos/${pl.producto_id}?${params.toString()}${hash}`;
+}
+
+interface SelectedPlantSpotlightProps {
+  planta: PlantaItem;
+  producto?: Producto;
+  accentColor: string;
+  fallbackProcesoId?: string;
+  onClear: () => void;
+}
+
+function SelectedPlantSpotlight({
+  planta,
+  producto,
+  accentColor,
+  fallbackProcesoId,
+  onClear,
+}: SelectedPlantSpotlightProps) {
+  const activity = getPlantLocalActivity(planta, producto);
+  const processHref = buildPlantProcessHref(planta, activity, fallbackProcesoId);
+
+  return (
+    <div className="py-4">
+      <div className="rounded-md border border-cobalt/45 bg-[#F2F8FE] p-3.5 shadow-[0_4px_12px_-6px_rgba(12,29,51,0.14)]">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-1.5">
+            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-cobalt">
+              <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
+              <span>Planta seleccionada</span>
+            </span>
+            <span className="rounded-sm border border-cobalt/25 bg-white px-2 py-0.5 text-[11px] font-medium text-ink">
+              {activity.badge}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={onClear}
+            aria-label="Cerrar detalle de planta seleccionada"
+            className="cursor-pointer rounded-sm p-1 text-ink-muted transition-colors duration-150 hover:bg-white hover:text-ink"
+          >
+            <X className="h-3.5 w-3.5" />
+          </button>
+        </div>
+
+        <div className="mt-2.5 flex items-start gap-3">
+          <CompanyLogo
+            empresaId={planta.empresa_id}
+            empresaNombre={planta.empresaNombre}
+            size="md"
+            accentColor={accentColor}
+            fallbackIconId={producto?.icono_id}
+            className="mt-0.5"
+          />
+          <div className="min-w-0 flex-1">
+            <h3 className="font-display text-[16px] font-medium leading-snug text-ink">
+              {planta.nombre}
+            </h3>
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
+              {planta.empresaNombre ?? 'Operador registrado'} · {planta.localidad}
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-3 rounded-sm border border-rule bg-white px-3 py-2.5">
+          <p className="text-[11px] font-medium text-ink-muted">Qué hace esta planta</p>
+          <p className="mt-1 text-[13px] leading-relaxed text-ink">{activity.summary}</p>
+        </div>
+
+        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-muted tabular-nums">
+          <span>
+            Capacidad:{' '}
+            <strong className="font-medium text-ink">
+              {planta.capacidad.estado === 'dato'
+                ? `${planta.capacidad.valor.toLocaleString('es-AR')} ${planta.capacidad.unidad}`
+                : 'Sin datos públicos'}
+            </strong>
+          </span>
+          <span>
+            WGS84 {planta.lat.toFixed(2)}, {planta.lon.toFixed(2)}
+          </span>
+        </div>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          <a
+            href={`/empresas/${planta.empresa_id}`}
+            className="bencho-press inline-flex items-center gap-1.5 rounded-sm bg-cobalt px-3 py-1.5 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+          >
+            <span>Ficha de empresa</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+          <a
+            href={processHref}
+            className="bencho-press inline-flex items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+          >
+            <span>{activity.hasExact3D ? 'Ver planta 3D y PFD' : 'Proceso y PFD'}</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export const ProvinceSidePanel = memo(function ProvinceSidePanel({
   selected,
   selectedDepartamento,
@@ -105,6 +222,8 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
   const [query, setQuery] = useState('');
   const [selectedRegion, setSelectedRegion] = useState<string>('Todas');
   const [mobileTab, setMobileTab] = useState<'plantas' | 'cadenas' | 'resumen'>('plantas');
+  const deptScrollRef = useRef<HTMLDivElement | null>(null);
+  const provScrollRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (selectedDepartamento) {
@@ -113,6 +232,14 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
       setMobileTab(selected.plantas.length > 0 ? 'plantas' : 'cadenas');
     }
   }, [selected, selectedDepartamento]);
+
+  // Al seleccionar una planta en el mapa, enfocar de inmediato su ficha arriba del panel sin obligar a scrollear
+  useEffect(() => {
+    if (!selectedPlantaId) return;
+    setMobileTab('plantas');
+    deptScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+    provScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+  }, [selectedPlantaId]);
 
   const { activas, sinDatosCount, totalDeptosConfiables, regionCounts } = useMemo(() => {
     const activeList = allProvincias.filter((p) => p.dominante !== null);
@@ -201,11 +328,18 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
                     {selectedDepartamento.departamento.nombre}
                   </h2>
-                  <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
-                    {selectedDepartamento.provincia.nombre} ·{' '}
-                    {TIPO_ZONA_META[selectedDepartamento.departamento.tipo_zona]?.label ??
-                      selectedDepartamento.departamento.tipo_zona}{' '}
-                    · Georef {selectedDepartamento.departamento.departamento_id}
+                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[13px] text-ink-muted tabular-nums">
+                    <ProvinceFlag
+                      provinciaId={selectedDepartamento.provincia.provincia_id}
+                      size="xs"
+                      decorative
+                    />
+                    <span>
+                      {selectedDepartamento.provincia.nombre} ·{' '}
+                      {TIPO_ZONA_META[selectedDepartamento.departamento.tipo_zona]?.label ??
+                        selectedDepartamento.departamento.tipo_zona}{' '}
+                      · Georef {selectedDepartamento.departamento.departamento_id}
+                    </span>
                   </p>
                 </div>
 
@@ -267,25 +401,140 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
               )}
             </div>
 
-              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6">
-                {/* Cobertura y nota departamental */}
-                {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
-                  const cov = COBERTURA_META[selectedDepartamento.departamento.cobertura_datos];
+              <div
+                ref={deptScrollRef}
+                className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6"
+              >
+                {/* Ficha destacada arriba de todo cuando el usuario clickea una planta en el mapa */}
+                {(() => {
+                  if (!selectedPlantaId) return null;
+                  const activePl = selectedDepartamento.plantas.find(
+                    (pl) => pl.planta_id === selectedPlantaId
+                  );
+                  if (!activePl) return null;
+                  const prodPl = selectedDepartamento.productos.find(
+                    (p) => p.producto_id === activePl.producto_id
+                  );
+                  const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
+                  const firstRuta =
+                    selectedDepartamento.rutasPorProducto?.[activePl.producto_id]?.[0]?.procesoId;
                   return (
-                    <div className="py-5">
-                      <div className="flex items-center justify-between gap-2 text-[13px]">
-                        <span className="inline-flex items-center gap-2 font-medium text-ink">
-                          <span className={`h-2 w-2 rounded-full ${cov.dotClass}`} />
-                          {cov.label}
-                        </span>
-                        <span className="font-medium text-emerald-react">Datos confiables</span>
-                      </div>
-                      <p className="mt-2 text-[14px] text-ink-muted">
-                        {selectedDepartamento.departamento.nota_cobertura ?? cov.fallback}
-                      </p>
-                    </div>
+                    <SelectedPlantSpotlight
+                      planta={activePl}
+                      producto={prodPl}
+                      accentColor={plAccent}
+                      fallbackProcesoId={firstRuta}
+                      onClear={() => onSelectPlantaId?.(null, selectedDepartamento.departamento.departamento_id)}
+                    />
                   );
                 })()}
+
+                {/* Plantas georreferenciadas primero: en polos multi-planta es lo que el usuario ve en el mapa */}
+                {(!compactMobileTabs || mobileTab === 'plantas') && selectedDepartamento.plantas.length > 0 && (
+                  <div className="py-5">
+                    <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
+                      <span className="inline-flex items-center gap-2">
+                        <Building2 className="h-4 w-4 text-cobalt" />
+                        <span>
+                          Plantas en {selectedDepartamento.departamento.nombre} (
+                          {selectedDepartamento.plantas.length})
+                        </span>
+                      </span>
+                      {selectedDepartamento.plantas.length > 1 && (
+                        <span className="text-[12px] text-cobalt">Click para enfocar</span>
+                      )}
+                    </div>
+                    <ul className="mt-3 space-y-2.5">
+                      {selectedDepartamento.plantas.map((pl) => {
+                        const isPlSelected = selectedPlantaId === pl.planta_id;
+                        const prodPl = selectedDepartamento.productos.find(
+                          (p) => p.producto_id === pl.producto_id
+                        );
+                        const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
+                        const activity = getPlantLocalActivity(pl, prodPl);
+                        const firstRuta =
+                          selectedDepartamento.rutasPorProducto?.[pl.producto_id]?.[0]?.procesoId;
+                        const processHref = buildPlantProcessHref(pl, activity, firstRuta);
+                        return (
+                          <li key={pl.planta_id}>
+                            <div
+                              onClick={() =>
+                                onSelectPlantaId?.(
+                                  isPlSelected ? null : pl.planta_id,
+                                  pl.departamento_id
+                                )
+                              }
+                              className={`cursor-pointer rounded-md border p-3 transition-colors duration-150 ${isPlSelected
+                                ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
+                                : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
+                                }`}
+                            >
+                              <div className="flex items-start justify-between gap-2.5">
+                                <div className="flex min-w-0 items-start gap-2.5">
+                                  <CompanyLogo
+                                    empresaId={pl.empresa_id}
+                                    empresaNombre={pl.empresaNombre}
+                                    size="sm"
+                                    accentColor={plAccent}
+                                    fallbackIconId={prodPl?.icono_id}
+                                    className="mt-0.5"
+                                  />
+                                  <div className="min-w-0">
+                                    <div className="flex flex-wrap items-center gap-1.5">
+                                      <p className="text-[14px] font-medium leading-snug text-ink">
+                                        {pl.nombre}
+                                      </p>
+                                      <span className="rounded-sm border border-rule bg-white px-1.5 py-0.5 text-[10.5px] font-medium text-ink-muted">
+                                        {activity.badge}
+                                      </span>
+                                    </div>
+                                    <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
+                                      {pl.localidad} · {pl.empresaNombre ?? 'Operador registrado'}
+                                    </p>
+                                    <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-ink-muted">
+                                      {activity.summary}
+                                    </p>
+                                  </div>
+                                </div>
+                              </div>
+                              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-2 text-[12px] text-ink-muted tabular-nums">
+                                <span>
+                                  Capacidad:{' '}
+                                  {pl.capacidad.estado === 'dato'
+                                    ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
+                                    : 'Sin datos públicos'}
+                                </span>
+                                <div className="flex items-center gap-3">
+                                  <a
+                                    href={`/empresas/${pl.empresa_id}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="font-medium text-ink hover:text-cobalt hover:underline"
+                                  >
+                                    Empresa
+                                  </a>
+                                  <a
+                                    href={processHref}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
+                                  >
+                                    <span>{activity.hasExact3D ? 'Planta 3D' : 'Proceso y PFD'}</span>
+                                    <ArrowRight className="h-3 w-3" />
+                                  </a>
+                                </div>
+                              </div>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+
+                {compactMobileTabs && mobileTab === 'plantas' && selectedDepartamento.plantas.length === 0 && (
+                  <p className="py-5 text-[13.5px] text-ink-muted">
+                    Este departamento no registra plantas industriales georreferenciadas por separado.
+                  </p>
+                )}
 
                 {/* Cadenas presentes en el departamento */}
                 {(!compactMobileTabs || mobileTab === 'cadenas') && (
@@ -302,12 +551,13 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       return (
                         <li key={prod.producto_id} className="py-4 first:pt-0 last:pb-0">
                           <div className="flex items-start gap-3.5">
-                            <span
-                              className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
-                              style={{ backgroundColor: accent }}
-                            >
-                              <ProductIcon iconId={prod.icono_id} size={18} />
-                            </span>
+                            <ProductSpecimen
+                              productoId={prod.producto_id}
+                              size="md"
+                              fallbackIconId={prod.icono_id}
+                              accentColor={accent}
+                              className="mt-0.5"
+                            />
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-baseline justify-between gap-2">
                                 <h3 className="text-[15px] font-medium text-ink">
@@ -323,9 +573,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                 {prod.descripcion_corta}
                               </p>
                               {(selectedDepartamento.rutasPorProducto?.[prod.producto_id]?.length ?? 0) > 0 && (
-                                <div className="mt-2.5 rounded-xl border border-rule bg-stone-bg px-3 py-2">
+                                <div className="mt-2.5 rounded-md border border-rule bg-stone-bg px-3 py-2">
                                   <p className="text-[11px] font-medium text-ink-muted">
-                                    Ruta tecnológica en este departamento
+                                    Ruta tecnológica de referencia
                                   </p>
                                   <ul className="mt-1.5 space-y-1.5">
                                     {selectedDepartamento.rutasPorProducto[prod.producto_id].map((ruta) => (
@@ -349,12 +599,12 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   <div className="mt-3 flex flex-wrap gap-2">
                                     <a
                                       href={targetHref}
-                                      className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                                      className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                                     >
                                       <span>
                                         {rutas.length > 1
                                           ? 'Explorar rutas y PFDs'
-                                          : 'Abrir ficha completa y diagrama'}
+                                          : 'Abrir ficha de cadena y PFD'}
                                       </span>
                                       <ArrowRight className="h-3.5 w-3.5" />
                                     </a>
@@ -363,7 +613,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                         <a
                                           key={ruta.procesoId}
                                           href={`/productos/${prod.producto_id}?ruta=${ruta.procesoId}#diagrama`}
-                                          className="bencho-press inline-flex items-center rounded-full border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                                          className="bencho-press inline-flex items-center rounded-sm border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                                         >
                                           {ruta.etiquetaCorta}
                                         </a>
@@ -380,96 +630,24 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 </div>
                 )}
 
-                {/* Plantas georreferenciadas dentro del departamento */}
-                {(!compactMobileTabs || mobileTab === 'plantas') && selectedDepartamento.plantas.length > 0 && (
-                  <div className="py-5">
-                    <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
-                      <span className="inline-flex items-center gap-2">
-                        <Building2 className="h-4 w-4 text-cobalt" />
-                        <span>
-                          Fábricas y plantas en {selectedDepartamento.departamento.nombre} (
-                          {selectedDepartamento.plantas.length})
+                {/* Cobertura y nota departamental */}
+                {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
+                  const cov = COBERTURA_META[selectedDepartamento.departamento.cobertura_datos];
+                  return (
+                    <div className="py-5">
+                      <div className="flex items-center justify-between gap-2 text-[13px]">
+                        <span className="inline-flex items-center gap-2 font-medium text-ink">
+                          <span className={`h-2 w-2 rounded-full ${cov.dotClass}`} />
+                          {cov.label}
                         </span>
-                      </span>
-                      {selectedDepartamento.plantas.length > 1 && (
-                        <span className="text-[12px] text-cobalt">Ubicadas en mapa real</span>
-                      )}
+                        <span className="font-medium text-emerald-react">Datos confiables</span>
+                      </div>
+                      <p className="mt-2 text-[14px] text-ink-muted">
+                        {selectedDepartamento.departamento.nota_cobertura ?? cov.fallback}
+                      </p>
                     </div>
-                    <ul className="mt-3 space-y-2.5">
-                      {selectedDepartamento.plantas.map((pl) => {
-                        const isPlSelected = selectedPlantaId === pl.planta_id;
-                        const prodPl = selectedDepartamento.productos.find(
-                          (p) => p.producto_id === pl.producto_id
-                        );
-                        const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0A42E0';
-                        return (
-                          <li key={pl.planta_id}>
-                            <div
-                              onClick={() =>
-                                onSelectPlantaId?.(
-                                  isPlSelected ? null : pl.planta_id,
-                                  pl.departamento_id
-                                )
-                              }
-                              className={`cursor-pointer rounded-xl border p-3 transition-colors duration-150 ${isPlSelected
-                                ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
-                                : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
-                                }`}
-                            >
-                              <div className="flex items-start justify-between gap-2.5">
-                                <div className="flex items-start gap-2.5">
-                                  <CompanyLogo
-                                    empresaId={pl.empresa_id}
-                                    empresaNombre={pl.empresaNombre}
-                                    size="sm"
-                                    accentColor={plAccent}
-                                    fallbackIconId={prodPl?.icono_id}
-                                    className="mt-0.5"
-                                  />
-                                  <div>
-                                    <p className="text-[14px] font-medium text-ink">{pl.nombre}</p>
-                                    <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
-                                      {pl.localidad} · {pl.empresaNombre ?? 'Operador registrado'}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-2 text-[12px] text-ink-muted tabular-nums">
-                                <span>
-                                  Capacidad:{' '}
-                                  {pl.capacidad.estado === 'dato'
-                                    ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
-                                    : 'Sin datos públicos'}
-                                </span>
-                                <a
-                                  href={`/productos/${pl.producto_id}?empresa=${pl.empresa_id}`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
-                                >
-                                  <span>Ver planta 3D</span>
-                                  <ArrowRight className="h-3 w-3" />
-                                </a>
-                              </div>
-                            </div>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                )}
-
-                {compactMobileTabs && mobileTab === 'plantas' && selectedDepartamento.plantas.length === 0 && (
-                  <p className="py-5 text-[13.5px] text-ink-muted">
-                    Este departamento no registra plantas industriales georreferenciadas por separado.
-                  </p>
-                )}
-
-                {(!compactMobileTabs || mobileTab === 'resumen') && (
-                  <div className="py-4 text-[13px] text-ink-muted">
-                    Los departamentos con plantas verificadas se elevan en relieve 3D cromático sobre
-                    los partidos vecinos de referencia cartográfica.
-                  </div>
-                )}
+                  );
+                })()}
               </div>
 
             <div className="shrink-0 border-t border-rule px-6 py-3 text-[12.5px] text-ink-muted tabular-nums">
@@ -487,16 +665,23 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">
-              {/* Cabecera limpia sin chips decorativos */}
+              {/* Cabecera limpia con bandera oficial de la jurisdicción */}
               <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 sm:px-6 sm:py-5">
-                <div>
-                  <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
-                    {selected.provincia.nombre}
-                  </h2>
-                  <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
-                    Región {selected.provincia.region} · Código Georef{' '}
-                    {selected.provincia.provincia_id} ({selected.provincia.iso_3166_2})
-                  </p>
+                <div className="flex min-w-0 items-start gap-3">
+                  <ProvinceFlag
+                    provinciaId={selected.provincia.provincia_id}
+                    size="lg"
+                    className="mt-0.5"
+                  />
+                  <div className="min-w-0">
+                    <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
+                      {selected.provincia.nombre}
+                    </h2>
+                    <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
+                      Región {selected.provincia.region} · Código Georef{' '}
+                      {selected.provincia.provincia_id} ({selected.provincia.iso_3166_2})
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-1">
@@ -563,7 +748,33 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
               )}
             </div>
 
-              <div className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6">
+              <div
+                ref={provScrollRef}
+                className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6"
+              >
+                {/* Ficha rápida arriba si el usuario enfocó una planta puntual desde la provincia */}
+                {(() => {
+                  if (!selectedPlantaId) return null;
+                  const activePl = selected.plantas.find((pl) => pl.planta_id === selectedPlantaId);
+                  if (!activePl) return null;
+                  const allProdsProv = selected.dominante
+                    ? [selected.dominante, ...selected.secundarios]
+                    : [];
+                  const prodPl = allProdsProv.find((p) => p.producto_id === activePl.producto_id);
+                  const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
+                  const firstRuta =
+                    selected.rutasPorProducto?.[activePl.producto_id]?.[0]?.procesoId;
+                  return (
+                    <SelectedPlantSpotlight
+                      planta={activePl}
+                      producto={prodPl}
+                      accentColor={plAccent}
+                      fallbackProcesoId={firstRuta}
+                      onClear={() => onSelectPlantaId?.(null, null)}
+                    />
+                  );
+                })()}
+
                 {/* Cobertura de datos con jerarquía tipográfica pura */}
                 {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
                   const cov = COBERTURA_META[selected.provincia.cobertura_datos];
@@ -605,7 +816,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                             <button
                               type="button"
                               onClick={() => onSelectDepartamento(d.departamento_id)}
-                              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border border-rule bg-[#F6FAFE] px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-cobalt/65 hover:bg-white"
+                              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border border-rule bg-[#F6FAFE] px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-cobalt/65 hover:bg-white"
                             >
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
@@ -652,12 +863,13 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                         return (
                           <li key={prod.producto_id} className="py-4 first:pt-0 last:pb-0">
                             <div className="flex items-start gap-3.5">
-                              <span
-                                className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-white"
-                                style={{ backgroundColor: isDom ? accent : '#0E6BA8' }}
-                              >
-                                <ProductIcon iconId={prod.icono_id} size={18} />
-                              </span>
+                              <ProductSpecimen
+                                productoId={prod.producto_id}
+                                size="md"
+                                fallbackIconId={prod.icono_id}
+                                accentColor={isDom ? accent : '#0E6BA8'}
+                                className="mt-0.5"
+                              />
                               <div className="min-w-0 flex-1">
                                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                                   <h3 className="text-[15px] font-medium text-ink">
@@ -680,7 +892,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   </p>
                                 )}
                                 {(selected.rutasPorProducto?.[prod.producto_id]?.length ?? 0) > 0 && (
-                                  <div className="mt-2.5 rounded-xl border border-rule bg-stone-bg px-3 py-2">
+                                  <div className="mt-2.5 rounded-md border border-rule bg-stone-bg px-3 py-2">
                                     <p className="text-[11px] font-medium text-ink-muted">
                                       Ruta tecnológica en {selected.provincia.nombre}
                                     </p>
@@ -706,7 +918,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                     <div className="mt-3 flex flex-wrap gap-2">
                                       <a
                                         href={targetHref}
-                                        className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                                        className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                                       >
                                         <span>
                                           {rutas.length > 1
@@ -720,7 +932,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                           <a
                                             key={ruta.procesoId}
                                             href={`/productos/${prod.producto_id}?ruta=${ruta.procesoId}#diagrama`}
-                                            className="bencho-press inline-flex items-center rounded-full border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                                            className="bencho-press inline-flex items-center rounded-sm border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                                           >
                                             {ruta.etiquetaCorta}
                                           </a>
@@ -761,14 +973,18 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           ? [selected.dominante, ...selected.secundarios]
                           : [];
                         const prodPl = allProdsProv.find((p) => p.producto_id === pl.producto_id);
-                        const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0A42E0';
+                        const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
+                        const activity = getPlantLocalActivity(pl, prodPl);
+                        const firstRuta =
+                          selected.rutasPorProducto?.[pl.producto_id]?.[0]?.procesoId;
+                        const processHref = buildPlantProcessHref(pl, activity, firstRuta);
                         return (
                           <li key={pl.planta_id}>
                             <div
                               onClick={() =>
                                 onSelectPlantaId?.(pl.planta_id, pl.departamento_id)
                               }
-                              className={`cursor-pointer rounded-xl border p-3 transition-colors duration-150 ${isPlSelected
+                              className={`cursor-pointer rounded-md border p-3 transition-colors duration-150 ${isPlSelected
                                 ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
                                 : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
                                 }`}
@@ -783,7 +999,14 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                   className="mt-0.5"
                                 />
                                 <div className="min-w-0 flex-1">
-                                  <p className="text-[14px] font-medium text-ink">{pl.nombre}</p>
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <p className="text-[14px] font-medium leading-snug text-ink">
+                                      {pl.nombre}
+                                    </p>
+                                    <span className="rounded-sm border border-rule bg-white px-1.5 py-0.5 text-[10.5px] font-medium text-ink-muted">
+                                      {activity.badge}
+                                    </span>
+                                  </div>
                                   <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
                                     {pl.localidad} · {pl.empresaNombre ?? 'Operador registrado'}
                                   </p>
@@ -796,14 +1019,23 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                     ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
                                     : 'Sin datos públicos'}
                                 </span>
-                                <a
-                                  href={`/productos/${pl.producto_id}?empresa=${pl.empresa_id}`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
-                                >
-                                  <span>Ver planta 3D</span>
-                                  <ArrowRight className="h-3 w-3" />
-                                </a>
+                                <div className="flex items-center gap-3">
+                                  <a
+                                    href={`/empresas/${pl.empresa_id}`}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="font-medium text-ink hover:text-cobalt hover:underline"
+                                  >
+                                    Empresa
+                                  </a>
+                                  <a
+                                    href={processHref}
+                                    onClick={(e) => e.stopPropagation()}
+                                    className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
+                                  >
+                                    <span>{activity.hasExact3D ? 'Planta 3D' : 'Proceso y PFD'}</span>
+                                    <ArrowRight className="h-3 w-3" />
+                                  </a>
+                                </div>
                               </div>
                             </div>
                           </li>
@@ -856,9 +1088,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 </a>
               </div>
 
-              <div className="h-1.5 w-full overflow-hidden rounded-full bg-stone-subtle">
+              <div className="h-1.5 w-full overflow-hidden rounded-sm bg-stone-subtle">
                 <div
-                  className="h-full rounded-full bg-cobalt transition-all duration-300"
+                  className="h-full rounded-sm bg-cobalt transition-all duration-300"
                   style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
                 />
               </div>
@@ -921,8 +1153,6 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
               {filteredActivas.length > 0 ? (
                 <ul className="space-y-2">
                   {filteredActivas.map(({ item, allProds }) => {
-                    const dom = item.dominante!;
-                    const domAccent = categoryAccent(dom.categoria);
                     const displayName = shortProvinceDisplayName(
                       item.provincia.nombre,
                       item.provincia.provincia_id
@@ -936,16 +1166,15 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           type="button"
                           onClick={() => onSelectProvincia(item.provincia.provincia_id)}
                           title={item.provincia.nombre}
-                          className="group flex w-full cursor-pointer flex-col gap-2 rounded-xl border border-rule/90 bg-[#F6FAFE] p-2.5 text-left transition-colors duration-150 hover:border-cobalt/55 hover:bg-white hover:shadow-[0_10px_24px_-14px_rgba(14,107,168,0.28)]"
+                          className="group flex w-full cursor-pointer flex-col gap-2 rounded-md border border-rule/90 bg-stone-tint p-2.5 text-left transition-colors duration-150 hover:border-cobalt/55 hover:bg-white hover:shadow-[0_4px_12px_-6px_rgba(12,29,51,0.14)]"
                         >
                           <div className="flex w-full items-center justify-between gap-2">
                             <div className="flex min-w-0 items-center gap-2.5">
-                              <span
-                                className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-stone-subtle text-ink transition-colors duration-150 group-hover:bg-[var(--hover-accent)] group-hover:text-white"
-                                style={{ ['--hover-accent' as string]: domAccent }}
-                              >
-                                <ProductIcon iconId={dom.icono_id} size={14} />
-                              </span>
+                              <ProvinceFlag
+                                provinciaId={item.provincia.provincia_id}
+                                size="md"
+                                decorative
+                              />
                               <div className="min-w-0">
                                 <p className="truncate text-[14px] font-medium leading-tight text-ink group-hover:text-cobalt">
                                   {displayName}
@@ -962,7 +1191,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           </div>
 
                           {/* Chips legibles de cadenas que produce la jurisdicción */}
-                          <div className="flex flex-wrap items-center gap-1 pl-9.5">
+                          <div className="flex flex-wrap items-center gap-1 pl-[42px]">
                             {shownProds.map((p) => (
                               <span
                                 key={p.producto_id}
@@ -987,7 +1216,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   })}
                 </ul>
               ) : (
-                <div className="rounded-xl border border-rule bg-stone-bg p-5 text-center">
+                <div className="rounded-md border border-rule bg-stone-bg p-5 text-center">
                   <p className="text-[13.5px] font-medium text-ink">
                     No encontramos jurisdicciones para “{query}”
                   </p>

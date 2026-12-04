@@ -103,19 +103,65 @@ async function main() {
   for (const pfd of pfdParsed.data) {
     if (!procIds.has(pfd.proceso_id)) pfdErrors.push(`PFD proceso_id inexistente: ${pfd.proceso_id}`);
     if (!prodIds.has(pfd.producto_id)) pfdErrors.push(`PFD producto_id inexistente: ${pfd.producto_id}`);
+    const eqByTag = new Map(pfd.equipos.map((e) => [e.tag, e]));
+    const inDeg = new Map(pfd.equipos.map((e) => [e.tag, 0]));
+    const outDeg = new Map(pfd.equipos.map((e) => [e.tag, 0]));
+    const corNums = new Set<number>();
+
     for (const eq of pfd.equipos) {
       if (!fuenteIds.has(eq.fuente_id)) {
         pfdErrors.push(`PFD ${pfd.proceso_id} equipo ${eq.tag}: fuente_id inexistente "${eq.fuente_id}"`);
       }
     }
     for (const cor of pfd.corrientes) {
+      if (corNums.has(cor.numero)) {
+        pfdErrors.push(`PFD ${pfd.proceso_id}: corriente duplicada <${cor.numero}>`);
+      }
+      corNums.add(cor.numero);
       if (!fuenteIds.has(cor.fuente_id)) {
         pfdErrors.push(`PFD ${pfd.proceso_id} corriente <${cor.numero}>: fuente_id inexistente "${cor.fuente_id}"`);
+      }
+      if (cor.origen_tag !== null) {
+        const origEq = eqByTag.get(cor.origen_tag);
+        if (!origEq) {
+          pfdErrors.push(`PFD ${pfd.proceso_id} corriente <${cor.numero}>: origen_tag inexistente "${cor.origen_tag}"`);
+        } else {
+          outDeg.set(cor.origen_tag, (outDeg.get(cor.origen_tag) ?? 0) + 1);
+          const dStart = Math.hypot(cor.puntos[0][0] - origEq.x, cor.puntos[0][1] - origEq.y);
+          if (dStart > 105) {
+            pfdErrors.push(`PFD ${pfd.proceso_id} corriente <${cor.numero}>: inicio a ${Math.round(dStart)}px de ${origEq.tag}`);
+          }
+        }
+      }
+      if (cor.destino_tag !== null) {
+        const destEq = eqByTag.get(cor.destino_tag);
+        if (!destEq) {
+          pfdErrors.push(`PFD ${pfd.proceso_id} corriente <${cor.numero}>: destino_tag inexistente "${cor.destino_tag}"`);
+        } else {
+          inDeg.set(cor.destino_tag, (inDeg.get(cor.destino_tag) ?? 0) + 1);
+          const lastPt = cor.puntos[cor.puntos.length - 1];
+          const dEnd = Math.hypot(lastPt[0] - destEq.x, lastPt[1] - destEq.y);
+          if (dEnd > 105) {
+            pfdErrors.push(`PFD ${pfd.proceso_id} corriente <${cor.numero}>: fin a ${Math.round(dEnd)}px de ${destEq.tag}`);
+          }
+        }
+      }
+    }
+    for (const eq of pfd.equipos) {
+      const incoming = inDeg.get(eq.tag) ?? 0;
+      const outgoing = outDeg.get(eq.tag) ?? 0;
+      if (incoming === 0 || outgoing === 0) {
+        pfdErrors.push(
+          `PFD ${pfd.proceso_id} equipo ${eq.tag} ("${eq.nombre}") desconectado: ${incoming} entradas, ${outgoing} salidas`
+        );
       }
     }
     for (const lb of pfd.limites_bateria) {
       if (!fuenteIds.has(lb.fuente_id)) {
         pfdErrors.push(`PFD ${pfd.proceso_id} limite ${lb.id}: fuente_id inexistente "${lb.fuente_id}"`);
+      }
+      if (lb.corriente_num !== null && !corNums.has(lb.corriente_num)) {
+        pfdErrors.push(`PFD ${pfd.proceso_id} limite ${lb.id}: corriente_num inexistente <${lb.corriente_num}>`);
       }
     }
   }

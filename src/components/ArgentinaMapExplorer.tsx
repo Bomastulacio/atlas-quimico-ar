@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { geoGraticule, geoPath, geoStereographic, geoTransverseMercator } from 'd3-geo';
 import { AnimatePresence, motion, MotionConfig, useDragControls } from 'motion/react';
-import { ArrowRight, Box, Layers, MapPin, Minus, Move, Plus, RotateCcw, X } from 'lucide-react';
+import { ArrowRight, Box, Layers, MapPin, Minus, Move, Plus, RotateCcw, X } from './AtlasIcons';
 import type { Departamento, Planta, Producto } from '@/schemas';
 import type {
   DepartamentosFeatureCollection,
@@ -1152,7 +1152,7 @@ export function ArgentinaMapExplorer({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="rounded-2xl border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
+      <div className="rounded-lg border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
         {/* Cabecera integrada de la hoja del mapa */}
         <div className="flex flex-col gap-4 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-4">
@@ -2025,7 +2025,7 @@ export function ArgentinaMapExplorer({
                       type="button"
                       onClick={resetView}
                       aria-label="Cerrar selección móvil"
-                      className="shrink-0 cursor-pointer rounded-full p-1.5 text-ink-muted transition-colors hover:bg-stone-subtle hover:text-ink"
+                      className="shrink-0 cursor-pointer rounded-sm p-1.5 text-ink-muted transition-colors hover:bg-stone-subtle hover:text-ink"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -2068,7 +2068,7 @@ export function ArgentinaMapExplorer({
                     <button
                       type="button"
                       onClick={() => setMobileSheetOpen(true)}
-                      className="bencho-press inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
+                      className="bencho-press inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       <span>Ver ficha completa</span>
@@ -2076,7 +2076,7 @@ export function ArgentinaMapExplorer({
                     {productHref && (
                       <a
                         href={productHref}
-                        className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-full border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+                        className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                       >
                         <span>3D y PFD</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -2103,7 +2103,7 @@ export function ArgentinaMapExplorer({
                     ),
                     top: Math.max(tooltip.y - 16, 56),
                   }}
-                  className="pointer-events-none absolute z-30 hidden w-56 rounded-xl border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-3 text-white shadow-lg sm:block"
+                  className="pointer-events-none absolute z-30 hidden w-56 rounded-md border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-3 text-white shadow-lg sm:block"
                 >
                   <p className="text-[13px] font-medium leading-snug text-white">
                     {tooltip.plantaNombre ??

@@ -4,6 +4,8 @@ import '@/styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  ogImage?: string;
+  ogImageAlt?: string;
   preloadImage?: {
     href: string;
     type?: string;
@@ -13,11 +15,14 @@ interface Props {
 const {
   title,
   description = 'Atlas productivo e industrial de Argentina con foco en procesos químicos, comercio exterior y fuentes oficiales verificables.',
+  ogImage = '/og-atlas-quimico.png',
+  ogImageAlt = 'Atlas Químico Argentino: mapa industrial, cadenas químicas y red B2B verificada',
   preloadImage,
 } = Astro.props;
 
-const GOOGLE_FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@400;500&display=swap';
+const siteBase = Astro.site ?? new URL('https://atlas-quimico-ar.vercel.app');
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL(ogImage, siteBase).toString();
 ---
 
 <!doctype html>
@@ -27,6 +32,34 @@ const GOOGLE_FONTS_URL =
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
     <title>{title}</title>
+    <link rel="canonical" href={canonicalUrl} />
+
+    {/* Open Graph / WhatsApp / LinkedIn */}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Atlas Químico Argentino" />
+    <meta property="og:locale" content="es_AR" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+
+    {/* Twitter / X Card */}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+
+    <link
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      href="/fonts/GeistSerif-Regular.woff2"
+      crossorigin
+    />
     {preloadImage && (
       <link
         rel="preload"
@@ -36,18 +69,6 @@ const GOOGLE_FONTS_URL =
         fetchpriority="high"
       />
     )}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href={GOOGLE_FONTS_URL} />
-    <link
-      href={GOOGLE_FONTS_URL}
-      rel="stylesheet"
-      media="print"
-      onload="this.setAttribute('media','all')"
-    />
-    <noscript>
-      <link href={GOOGLE_FONTS_URL} rel="stylesheet" />
-    </noscript>
   </head>
   <body class="selection:bg-cobalt selection:text-white">
     <slot />

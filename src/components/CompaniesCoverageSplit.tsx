@@ -1,5 +1,5 @@
 import { memo, useCallback, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, X } from './AtlasIcons';
 import type { CoberturaDetallada, EmpresaConPlantas } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { getCategoryMedia } from '@/lib/categoryMedia';
@@ -38,7 +38,7 @@ const CompanyHighlightCard = memo(function CompanyHighlightCard({
       onFocus={() => onHoverRegions(regions)}
       onMouseLeave={() => onHoverRegions([])}
       onBlur={() => onHoverRegions([])}
-      className="bencho-press group relative flex h-[128px] flex-col justify-between overflow-hidden rounded-xl border border-rule/90 bg-[#F6FAFE] p-4 transition-colors duration-150 hover:border-cobalt/65 hover:bg-white hover:shadow-[0_12px_26px_-16px_rgba(14,107,168,0.28)]"
+      className="bencho-press group relative flex h-[128px] flex-col justify-between overflow-hidden rounded-md border border-rule/90 bg-stone-tint p-4 transition-colors duration-150 hover:border-cobalt/65 hover:bg-white hover:shadow-[0_4px_12px_-6px_rgba(12,29,51,0.14)]"
     >
       {/* Franja fotográfica industrial sutilmente fundida sobre el borde derecho */}
       <div
@@ -57,7 +57,7 @@ const CompanyHighlightCard = memo(function CompanyHighlightCard({
             className="h-full w-full object-cover object-center opacity-[0.16] transition-all duration-300 group-hover:scale-105 group-hover:opacity-[0.3]"
           />
         </picture>
-        <div className="absolute inset-0 bg-gradient-to-r from-[#F6FAFE] via-[#F6FAFE]/85 to-[#F6FAFE]/25 group-hover:from-white group-hover:via-white/85" />
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-tint via-stone-tint/85 to-stone-tint/25 group-hover:from-white group-hover:via-white/85" />
       </div>
 
       <div className="relative z-10 flex items-start gap-3">
@@ -187,7 +187,7 @@ export function CompaniesCoverageSplit({
       {/* Columna izquierda compacta con swipe por tandas en mobile y paginación en desktop */}
       <div
         ref={companiesPanelRef}
-        className="flex min-w-0 scroll-mt-20 flex-col justify-between rounded-2xl border border-rule bg-white p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-7 lg:col-span-7"
+        className="flex min-w-0 scroll-mt-20 flex-col justify-between border-t-2 border-ink pt-5 lg:col-span-7"
       >
         <div>
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
@@ -200,7 +200,7 @@ export function CompaniesCoverageSplit({
                   <button
                     type="button"
                     onClick={() => handleToggleRegion(null)}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-full border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[12px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[12px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
                   >
                     <span>Región {selectedRegion}</span>
                     <X className="h-3 w-3" />
@@ -348,13 +348,13 @@ export function CompaniesCoverageSplit({
       </div>
 
       {/* Columna derecha fija (sticky) en marino Pantone profundo + silueta territorial */}
-      <aside className="relative overflow-hidden rounded-2xl border border-[#245A8E]/40 bg-gradient-to-br from-[#0B233B] via-[#103254] to-[#15426E] p-6 text-white shadow-[0_26px_60px_-24px_rgba(11,35,59,0.52)] sm:p-7 lg:sticky lg:top-24 lg:col-span-5">
+      <aside className="relative overflow-hidden rounded-lg border border-navy-surface/60 bg-gradient-to-br from-navy-deep via-navy-mid to-navy-surface p-6 text-white shadow-[0_12px_24px_-12px_rgba(11,35,59,0.32)] sm:p-7 lg:sticky lg:top-24 lg:col-span-5">
         {/* Silueta SVG oficial de Argentina en celeste translúcido */}
         {argentinaSilhouettePath && (
           <svg
             aria-hidden="true"
             viewBox="0 0 260 360"
-            className="pointer-events-none absolute -right-4 top-6 h-[320px] w-[230px] text-[#7CC4FA]/[0.09]"
+            className="pointer-events-none absolute -right-4 top-6 h-[320px] w-[230px] text-sky-light/[0.09]"
           >
             <path d={argentinaSilhouettePath} fill="currentColor" stroke="currentColor" strokeWidth="1" />
           </svg>
@@ -362,10 +362,10 @@ export function CompaniesCoverageSplit({
 
         <div className="relative z-10">
           <div className="border-b border-white/14 pb-4">
-            <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-white">
+            <h2 className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.018em] text-white">
               Indicador de cobertura
             </h2>
-            <p className="mt-1 text-[14px] font-normal text-[#CBE2F7]/80">
+            <p className="mt-1 text-[14px] font-normal text-sky-mist/80">
               Donde faltan datos confiables, el atlas lo declara sin estimaciones.
             </p>
           </div>
@@ -373,17 +373,17 @@ export function CompaniesCoverageSplit({
           <div className="mt-5">
             <div className="flex items-baseline justify-between gap-3 text-[14px] tabular-nums">
               <span className="font-normal text-white/90">Cobertura jurisdiccional verificada</span>
-              <span className="shrink-0 whitespace-nowrap font-display text-[19px] font-medium tracking-[-0.02em] text-[#7CC4FA] sm:text-[20px]">
+              <span className="shrink-0 whitespace-nowrap font-display text-[19px] font-normal tracking-[-0.015em] text-sky-light sm:text-[20px]">
                 {cobertura.totales.provinciasConDatos} / {cobertura.totales.totalProvincias} ({pctCobertura}%)
               </span>
             </div>
-            <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-full bg-white/12">
+            <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-sm bg-white/14">
               <div
-                className="h-full rounded-full bg-gradient-to-r from-[#5AB2F7] to-[#87CEFA] shadow-[0_0_16px_rgba(124,196,250,0.6)]"
+                className="h-full rounded-sm bg-sky-light"
                 style={{ width: `${pctCobertura}%` }}
               />
             </div>
-            <p className="mt-3 text-[13px] font-normal text-[#CBE2F7]/75 tabular-nums">
+            <p className="mt-3 text-[13px] font-normal text-sky-mist/75 tabular-nums">
               {cobertura.totales.departamentosConDatos} departamentos confiables ·{' '}
               {cobertura.totales.provinciasSinDatos} provincias sin datos ·{' '}
               {cobertura.totales.fuentesVerificadas} fuentes oficiales verificadas.
@@ -392,11 +392,11 @@ export function CompaniesCoverageSplit({
 
           {/* Desglose interactivo por región (se ilumina al pasar sobre empresas y filtra con click) */}
           <div className="mt-5">
-            <p className="mb-2 text-[12px] font-medium text-[#9EC9EE]">
+            <p className="mb-2 text-[12px] font-medium text-sky-muted">
               <span className="lg:hidden">Regiones (tocá una para subir y ver sus empresas ↑)</span>
               <span className="hidden lg:inline">Regiones (click para filtrar empresas)</span>
             </p>
-            <ul className="divide-y divide-white/10 rounded-xl border border-white/12 bg-white/[0.04] text-[13px] tabular-nums">
+            <ul className="divide-y divide-white/10 rounded-md border border-white/12 bg-white/[0.04] text-[13px] tabular-nums">
               {cobertura.porRegion.map((reg) => {
                 const isSelected = selectedRegion === reg.region;
                 const isHovered = hoveredSet.has(reg.region);
@@ -418,19 +418,19 @@ export function CompaniesCoverageSplit({
                         <span>{reg.region}</span>
                       </span>
                       <div className="flex items-center gap-3">
-                        <div className="h-1.5 w-24 overflow-hidden rounded-full bg-white/12">
+                        <div className="h-1.5 w-24 overflow-hidden rounded-sm bg-white/14">
                           <div
-                            className={`h-full rounded-full transition-all duration-200 ${
+                            className={`h-full rounded-sm transition-all duration-200 ${
                               isHighlighted
-                                ? 'bg-ochre-metal shadow-[0_0_10px_rgba(217,93,36,0.65)]'
+                                ? 'bg-ochre-metal'
                                 : reg.conDatos > 0
-                                  ? 'bg-[#64B5F6]'
+                                  ? 'bg-sky-accent'
                                   : 'bg-white/25'
                             }`}
                             style={{ width: `${reg.porcentaje}%` }}
                           />
                         </div>
-                        <span className="w-16 text-right text-[#CBE2F7]/85">
+                        <span className="w-16 text-right text-sky-mist/85">
                           {reg.conDatos} de {reg.total}
                         </span>
                       </div>
@@ -444,7 +444,7 @@ export function CompaniesCoverageSplit({
           <div className="mt-6 border-t border-white/14 pt-4">
             <a
               href="/cobertura"
-              className="bencho-press inline-flex w-full items-center justify-center gap-2 rounded-full bg-ochre-metal px-4 py-2.5 text-[13px] font-medium text-white shadow-sm transition-colors duration-150 hover:bg-[#BF4E1B]"
+              className="bencho-press inline-flex w-full items-center justify-center gap-2 rounded-sm bg-ochre-metal px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-ochre-hover"
             >
               <span>Ver tablero de cobertura y faltantes</span>
               <ArrowRight className="h-3.5 w-3.5" />

@@ -14,7 +14,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import { AnimatePresence, motion } from 'motion/react';
-import { ExternalLink, Flame, Gauge, Zap } from 'lucide-react';
+import { ExternalLink, Flame, Gauge, Zap } from './AtlasIcons';
 import type { ConexionProceso, CorrienteEspecie, PasoProceso, Proceso } from '@/schemas';
 
 interface ProcessBfdReactFlowProps {
@@ -495,7 +495,7 @@ export default function ProcessBfdReactFlow({
 
                   <div className="space-y-5 px-5 py-5">
                     {selectedStep.reaccion_balanceada && (
-                      <div className="rounded-xl border border-cobalt/20 bg-[#F2F8FD] px-3.5 py-2.5">
+                      <div className="rounded-md border border-cobalt/20 bg-[#F2F8FD] px-3.5 py-2.5">
                         <p className="text-[12px] font-medium text-ink-muted">
                           Reacción química balanceada
                         </p>

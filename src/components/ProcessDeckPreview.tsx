@@ -13,7 +13,7 @@ import {
   LayoutGrid,
   RefreshCw,
   SlidersHorizontal,
-} from 'lucide-react';
+} from './AtlasIcons';
 import type { Producto } from '@/schemas';
 import type { ChainCardSummary, ProcesoCompleto } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
@@ -21,6 +21,8 @@ import { getCategoryMedia } from '@/lib/categoryMedia';
 import { CATEGORIA_LABEL, CATEGORIA_ORDER, shortChainLabel } from '@/lib/chainLabels';
 import { InteractiveCardCarousel } from './InteractiveCardCarousel';
 import { ProductIcon } from './ProductIcon';
+import { ProductSpecimen } from './ProductSpecimen';
+import { ProvinceFlag, resolveProvinceIdsFromText } from './ProvinceFlag';
 
 interface ProcessDeckPreviewProps {
   productos: Producto[];
@@ -91,7 +93,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
   return (
     <a
       href={`/productos/${producto.producto_id}`}
-      className={`atlas-surface-interactive group relative flex h-[416px] flex-col justify-between overflow-hidden rounded-[20px] ${className}`}
+      className={`atlas-surface-interactive group relative flex h-[416px] flex-col justify-between overflow-hidden rounded-lg ${className}`}
     >
       {/* Cabecera fotográfica editorial sin personas fundida hacia blanco porcelana */}
       <div>
@@ -112,7 +114,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-white via-white/35 to-[#0C1D33]/20"
           />
-          <span className="absolute left-3.5 top-3.5 z-10 rounded-full border border-white/80 bg-white/92 px-2.5 py-0.5 text-[11px] font-medium text-ink shadow-2xs backdrop-blur-xs">
+          <span className="absolute left-3.5 top-3.5 z-10 rounded-sm border border-white/80 bg-white/92 px-2.5 py-0.5 text-[11px] font-medium text-ink shadow-2xs backdrop-blur-xs">
             {meta.label}
           </span>
           {producto.formula_quimica && (
@@ -125,18 +127,31 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
           )}
         </div>
 
-        <div className="px-5 pt-2.5">
+        <div className="px-5 pt-2">
           <div className="flex items-center justify-between gap-3">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-stone-bg text-ink transition-colors duration-150 group-hover:bg-[var(--card-accent)] group-hover:text-white"
-                style={{ ['--card-accent' as string]: accent }}
-              >
-                <ProductIcon iconId={producto.icono_id} size={17} />
-              </span>
-              <span className="truncate text-[12px] font-medium text-ink-muted">
-                {item.jurisdicciones}
-              </span>
+              <ProductSpecimen
+                productoId={producto.producto_id}
+                size="md"
+                fallbackIconId={producto.icono_id}
+                accentColor={accent}
+                decorative
+              />
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+                {resolveProvinceIdsFromText(item.jurisdicciones)
+                  .slice(0, 3)
+                  .map((provId) => (
+                    <ProvinceFlag
+                      key={provId}
+                      provinciaId={provId}
+                      size="xs"
+                      decorative
+                    />
+                  ))}
+                <span className="truncate text-[12px] font-medium text-ink-muted">
+                  {item.jurisdicciones}
+                </span>
+              </div>
             </div>
             {producto.formula_quimica && (
               <span className="shrink-0 rounded-md bg-stone-bg px-2 py-0.5 text-[12px] font-medium text-ink-muted tabular-nums">
@@ -145,7 +160,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
             )}
           </div>
 
-          <h3 className="mt-3.5 line-clamp-2 min-h-[44px] font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink group-hover:text-cobalt">
+          <h3 className="mt-2.5 line-clamp-2 min-h-[44px] font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink group-hover:text-cobalt">
             {producto.nombre}
           </h3>
 
@@ -163,7 +178,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
               {item.metricaValor}
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:bg-ochre-metal group-hover:text-white">
+          <span className="inline-flex shrink-0 items-center gap-1 rounded-sm bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-cobalt transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:bg-ochre-metal group-hover:text-white">
             <span>Ficha y PFD</span>
             <ArrowRight className="atlas-arrow-nudge h-3.5 w-3.5" />
           </span>
@@ -282,7 +297,7 @@ export function ProcessDeckPreview({
                 onClick={() =>
                   setLayoutMode((m) => (m === 'carousel' ? 'grid' : 'carousel'))
                 }
-                className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-2xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-white px-3.5 py-1.5 text-[13px] font-medium text-ink shadow-2xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
               >
                 {layoutMode === 'carousel' ? (
                   <>
@@ -303,7 +318,7 @@ export function ProcessDeckPreview({
             <div
               role="tablist"
               aria-label="Vista de cadenas y procesos"
-              className="inline-flex rounded-full border border-rule bg-stone-subtle p-1 text-[13px]"
+              className="inline-flex rounded-sm border border-rule bg-stone-subtle p-1 text-[13px]"
             >
               {(
                 [
@@ -327,7 +342,7 @@ export function ProcessDeckPreview({
                       <motion.span
                         layoutId="process-section-tab"
                         transition={SPRING_TAB}
-                        className="absolute inset-0 rounded-full bg-cobalt shadow-xs"
+                        className="absolute inset-0 rounded-sm bg-cobalt shadow-xs"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -350,7 +365,7 @@ export function ProcessDeckPreview({
               className="scroll-mt-20 space-y-6"
             >
               {/* Bloque 1 estilo Bencho Image Accordion con radios concéntricos */}
-              <div className="atlas-surface rounded-[20px] p-4 sm:p-5">
+              <div className="atlas-surface rounded-lg p-4 sm:p-5">
                 <div className="mb-3.5 flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2 text-[13px]">
                     <Layers className="h-4 w-4 text-cobalt" />
@@ -368,7 +383,7 @@ export function ProcessDeckPreview({
                     <button
                       type="button"
                       onClick={() => handleSelectCategory('todas')}
-                      className="bencho-press cursor-pointer rounded-full border border-cobalt/35 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
+                      className="bencho-press cursor-pointer rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
                     >
                       Mostrar las {chainSummaries.length} cadenas
                     </button>
@@ -399,9 +414,9 @@ export function ProcessDeckPreview({
                           flexGrow: isExpanded ? 3.2 : 1,
                           flexBasis: 0,
                         }}
-                        className={`group relative flex min-w-[88px] cursor-pointer flex-col justify-end overflow-hidden rounded-[14px] border text-left transition-[flex-grow,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                        className={`group relative flex min-w-[88px] cursor-pointer flex-col justify-end overflow-hidden rounded-md border text-left transition-[flex-grow,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                           isSelected
-                            ? 'border-cobalt ring-2 ring-cobalt/35 shadow-[0_18px_36px_-16px_rgba(14,107,168,0.45)]'
+                            ? 'border-cobalt ring-1 ring-cobalt/30 shadow-[0_4px_12px_-4px_rgba(12,29,51,0.16)]'
                             : 'border-rule/70 hover:border-cobalt/50'
                         }`}
                       >
@@ -430,7 +445,7 @@ export function ProcessDeckPreview({
 
                         <div className="relative z-10 flex w-full flex-col p-3.5 text-white">
                           {isSelected && (
-                            <span className="mb-2 w-fit rounded-full bg-ochre-metal px-2.5 py-0.5 text-[10.5px] font-medium text-white">
+                            <span className="mb-2 w-fit rounded-sm bg-ochre-metal px-2.5 py-0.5 text-[10.5px] font-medium text-white">
                               Rubro seleccionado
                             </span>
                           )}
@@ -505,7 +520,7 @@ export function ProcessDeckPreview({
 
               {/* Bloque 2: Carrusel táctil unificado con efecto de profundidad o Grilla Completa */}
               {layoutMode === 'carousel' ? (
-                <div className="atlas-topo-bg overflow-hidden rounded-2xl border border-rule p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6">
+                <div className="atlas-topo-bg overflow-hidden rounded-lg border border-rule p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6">
                   <InteractiveCardCarousel
                     ariaLabel="Cadenas productivas verificadas"
                     desktopCols={3}
@@ -542,7 +557,7 @@ export function ProcessDeckPreview({
               ) : (
                 <>
                   {/* Directorio compacto en mobile (~5x más corto que apilar 24 cards de 416px) */}
-                  <div className="atlas-surface rounded-[20px] sm:hidden">
+                  <div className="atlas-surface rounded-lg sm:hidden">
                     <div className="sticky top-16 z-20 flex items-center justify-between gap-2 rounded-t-[20px] border-b border-rule/80 bg-white/95 px-4 py-2.5 backdrop-blur-sm">
                       <span className="text-[12.5px] font-medium text-ink tabular-nums">
                         {filteredChains.length} {filteredChains.length === 1 ? 'cadena' : 'cadenas'} ·
@@ -551,7 +566,7 @@ export function ProcessDeckPreview({
                       <button
                         type="button"
                         onClick={() => setLayoutMode('carousel')}
-                        className="bencho-press shrink-0 cursor-pointer rounded-full border border-cobalt/30 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt"
+                        className="bencho-press shrink-0 cursor-pointer rounded-sm border border-cobalt/30 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt"
                       >
                         Volver a carrusel
                       </button>
@@ -559,27 +574,19 @@ export function ProcessDeckPreview({
                     <ul className="divide-y divide-rule/75">
                       {filteredChains.map((item) => {
                         const { producto } = item;
-                        const media = getCategoryMedia(producto.categoria);
                         return (
                           <li key={producto.producto_id}>
                             <a
                               href={`/productos/${producto.producto_id}`}
                               className="bencho-press flex items-center gap-3 px-3.5 py-2.5 transition-colors active:bg-stone-bg"
                             >
-                              <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-black/8 bg-stone-subtle">
-                                <picture className="pointer-events-none block h-full w-full">
-                                  <source srcSet={media.webp} type="image/webp" />
-                                  <img
-                                    src={media.jpg}
-                                    alt=""
-                                    width={media.width}
-                                    height={media.height}
-                                    loading="lazy"
-                                    decoding="async"
-                                    className="h-full w-full object-cover object-center"
-                                  />
-                                </picture>
-                              </div>
+                              <ProductSpecimen
+                                productoId={producto.producto_id}
+                                size="md"
+                                fallbackIconId={producto.icono_id}
+                                accentColor={getCategoryAccent(producto.categoria)}
+                                decorative
+                              />
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5">
                                   <span className="truncate font-display text-[14px] font-medium leading-snug text-ink">
@@ -651,7 +658,7 @@ export function ProcessDeckPreview({
               className="space-y-4"
             >
               {/* Dock táctil horizontal de procesos verificados con flechas navegables */}
-              <div className="atlas-surface relative flex items-center gap-1 rounded-[16px] p-1.5">
+              <div className="atlas-surface relative flex items-center gap-1 rounded-lg p-1.5">
                 <button
                   type="button"
                   onClick={() => processDockRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
@@ -709,7 +716,7 @@ export function ProcessDeckPreview({
                 </button>
               </div>
 
-              <div className="atlas-surface grid overflow-hidden rounded-[20px] lg:grid-cols-12">
+              <div className="atlas-surface grid overflow-hidden rounded-lg lg:grid-cols-12">
                 {/* Izquierda: Secuencia interactiva de etapas */}
                 <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-7 lg:border-r lg:border-rule">
                   <div>
@@ -743,10 +750,10 @@ export function ProcessDeckPreview({
                                 [activeProcessId]: paso.paso_id,
                               }))
                             }
-                            className={`group flex cursor-pointer flex-col justify-between rounded-xl border p-3.5 text-left transition-colors duration-150 ${
+                            className={`group flex cursor-pointer flex-col justify-between rounded-md border p-3.5 text-left transition-colors duration-150 ${
                               isSelected
-                                ? 'border-cobalt bg-cobalt text-white shadow-[0_12px_24px_-14px_rgba(14,107,168,0.65)]'
-                                : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55 hover:bg-white'
+                                ? 'border-cobalt bg-cobalt text-white shadow-[0_2px_8px_-2px_rgba(12,29,51,0.2)]'
+                                : 'border-rule bg-stone-tint text-ink hover:border-cobalt/55 hover:bg-white'
                             }`}
                           >
                             <div className="flex items-center justify-between text-[12.5px]">
@@ -808,7 +815,7 @@ export function ProcessDeckPreview({
                     <div className="mt-5">
                       <a
                         href={`/productos/${activeBundle.proceso.producto_id}`}
-                        className="bencho-press inline-flex items-center gap-2 rounded-full bg-ochre-metal px-4.5 py-2 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-[#B84C1C]"
+                        className="bencho-press inline-flex items-center gap-2 rounded-sm bg-ochre-metal px-4.5 py-2 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-[#B84C1C]"
                       >
                         <span>Abrir diagrama 3D, PFD y ficha completa</span>
                         <ArrowRight className="h-3.5 w-3.5" />
@@ -827,7 +834,7 @@ export function ProcessDeckPreview({
                       type="button"
                       onClick={handleAdvanceStepCard}
                       disabled={pasosActivos.length <= 1}
-                      className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt shadow-2xs hover:border-cobalt disabled:opacity-45"
+                      className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt shadow-2xs hover:border-cobalt disabled:opacity-45"
                     >
                       <RefreshCw className="h-3 w-3" />
                       <span>Siguiente paso</span>
@@ -865,7 +872,7 @@ export function ProcessDeckPreview({
                                     }))
                                 : undefined
                             }
-                            className={`rounded-2xl border p-5 transition-colors ${
+                            className={`rounded-lg border p-5 transition-colors ${
                               isFront
                                 ? 'relative border-cobalt/35 bg-white shadow-[0_24px_48px_-20px_rgba(12,29,51,0.24)]'
                                 : 'absolute inset-x-0 top-12 cursor-pointer border-rule bg-[#E9F2FA] shadow-xs hover:border-cobalt/50'
@@ -875,7 +882,7 @@ export function ProcessDeckPreview({
                               <div className="space-y-4">
                                 <div>
                                   <div className="flex items-center justify-between gap-2">
-                                    <span className="rounded-full bg-[#EBF4FC] px-2.5 py-0.5 text-[12px] font-medium text-cobalt">
+                                    <span className="rounded-sm bg-[#EBF4FC] px-2.5 py-0.5 text-[12px] font-medium text-cobalt">
                                       Paso {paso.orden} · {paso.tipo_paso.replace('_', ' ')}
                                     </span>
                                     <span className="text-[12px] font-medium text-emerald-react capitalize">
@@ -890,7 +897,7 @@ export function ProcessDeckPreview({
                                   </p>
                                 </div>
 
-                                <dl className="grid grid-cols-2 gap-3 rounded-xl border border-rule/80 bg-[#F6FAFE] p-3.5 text-[14px] tabular-nums">
+                                <dl className="grid grid-cols-2 gap-3 rounded-md border border-rule/80 bg-[#F6FAFE] p-3.5 text-[14px] tabular-nums">
                                   <div>
                                     <dt className="text-[12px] text-ink-muted">Temperatura</dt>
                                     <dd className="font-medium text-ink">
@@ -920,7 +927,7 @@ export function ProcessDeckPreview({
                                 </dl>
 
                                 {paso.reaccion_balanceada && (
-                                  <div className="rounded-xl border border-cobalt/20 bg-[#F2F8FD] px-3.5 py-2.5">
+                                  <div className="rounded-md border border-cobalt/20 bg-[#F2F8FD] px-3.5 py-2.5">
                                     <p className="text-[11.5px] text-ink-muted">
                                       Reacción balanceada
                                     </p>

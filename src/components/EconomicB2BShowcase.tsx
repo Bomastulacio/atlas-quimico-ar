@@ -6,14 +6,11 @@ import {
 } from 'motion/react';
 import {
   ArrowRight,
-  Building2,
-  GitBranch,
   Globe,
   RefreshCw,
-  ShieldCheck,
   TrendingDown,
   TrendingUp,
-} from 'lucide-react';
+} from './AtlasIcons';
 import {
   computeValuationArsUsd,
   formatMarketCap,
@@ -31,6 +28,7 @@ import type {
 } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { CompanyLogo } from './CompanyLogo';
+import { CompaniesMarketTicker } from './CompaniesMarketTicker';
 import { InteractiveCardCarousel } from './InteractiveCardCarousel';
 
 interface EconomicB2BShowcaseProps {
@@ -110,7 +108,7 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
   return (
     <a
       href={`/empresas/${entry.empresa.empresa_id}`}
-      className="atlas-surface-interactive group relative flex h-[248px] flex-col justify-between overflow-hidden rounded-[20px] p-5"
+      className="atlas-surface-interactive group relative flex h-[248px] flex-col justify-between overflow-hidden rounded-lg p-5"
     >
       <div>
         <div className="flex items-start justify-between gap-2.5">
@@ -171,7 +169,7 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
         </div>
 
         {val && (
-          <dl className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-rule/75 bg-[#F6FAFE] p-3 tabular-nums">
+          <dl className="mt-4 grid grid-cols-2 gap-3 rounded-md border border-rule/75 bg-[#F6FAFE] p-3 tabular-nums">
             <div className="min-w-0">
               <dt className="truncate text-[11px] text-ink-muted">Market Cap USD</dt>
               <dd className="mt-0.5 truncate font-display text-[16px] font-medium text-ink">
@@ -215,9 +213,9 @@ const VinculoB2BCard = memo(function VinculoB2BCard({ item }: { item: VinculoB2B
       : null;
 
   return (
-    <div className="atlas-surface rounded-[16px] bg-[#F7FBFF]/80 p-3.5 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white">
+    <div className="atlas-surface rounded-lg bg-[#F7FBFF]/80 p-3.5 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white">
       <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EBF4FC] px-2.5 py-0.5 font-medium text-cobalt">
+        <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#EBF4FC] px-2.5 py-0.5 font-medium text-cobalt">
           <span>{VINCULO_SHORT_LABEL[item.tipo_vinculo]}</span>
         </span>
         <span className="text-ink-muted tabular-nums">
@@ -369,7 +367,7 @@ export function EconomicB2BShowcase({
 
           <a
             href="/empresas"
-            className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
+            className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
           >
             <span>Explorar las {redData.resumen.totalEmpresas} empresas y CUITs</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -378,12 +376,12 @@ export function EconomicB2BShowcase({
 
         {/* Barra de conversión Dólar vivo + 4 métricas de cruzamiento */}
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-2xl border border-rule bg-white p-4 shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)] sm:px-5 lg:col-span-7">
+          <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-lg border border-rule bg-white p-4 shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)] sm:px-5 lg:col-span-7">
             <div className="flex flex-wrap items-center gap-2.5">
               <div
                 role="tablist"
                 aria-label="Tipo de cambio para valuación"
-                className="inline-flex flex-wrap rounded-full border border-rule bg-stone-subtle p-1 text-[12.5px]"
+                className="inline-flex flex-wrap rounded-sm border border-rule bg-stone-subtle p-1 text-[12.5px]"
               >
                 {DOLAR_OPTIONS.map((opt) => {
                   const fx = tiposCambio.find((t) => t.casa === opt.casa);
@@ -403,7 +401,7 @@ export function EconomicB2BShowcase({
                         <motion.span
                           layoutId="home-dolar-tab"
                           transition={SPRING_TAB}
-                          className="absolute inset-0 rounded-full bg-cobalt shadow-xs"
+                          className="absolute inset-0 rounded-sm bg-cobalt shadow-xs"
                         />
                       )}
                       <span className="relative z-10">
@@ -422,7 +420,7 @@ export function EconomicB2BShowcase({
             </div>
 
             <div className="flex items-center gap-2.5 text-[12px] text-ink-muted">
-              <span className="inline-flex min-w-[148px] items-center justify-center rounded-full bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react tabular-nums">
+              <span className="inline-flex min-w-[148px] items-center justify-center rounded-sm bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react tabular-nums">
                 {mode === 'live_edge'
                   ? 'Bolsa y dólar en vivo'
                   : mode === 'live_dolarapi'
@@ -434,7 +432,7 @@ export function EconomicB2BShowcase({
                 onClick={() => void refreshNow()}
                 disabled={isRefreshing}
                 aria-label="Actualizar cotizaciones"
-                className="bencho-press inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border border-rule bg-stone-bg px-3 py-1 font-medium text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+                className="bencho-press inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm border border-rule bg-stone-bg px-3 py-1 font-medium text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-50"
               >
                 <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
                 <span>Actualizar</span>
@@ -442,42 +440,49 @@ export function EconomicB2BShowcase({
             </div>
           </div>
 
-          <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-span-5">
-            <div className="rounded-2xl border border-rule bg-white px-4 py-3 shadow-2xs tabular-nums">
+          <dl className="grid grid-cols-2 divide-y divide-rule border-y border-rule sm:grid-cols-4 sm:divide-x sm:divide-y-0 lg:col-span-5">
+            <div className="px-3.5 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">CUITs BCRA</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-medium text-ink">
+              <dd className="mt-0.5 font-display text-[20px] font-normal text-ink">
                 {redData.resumen.cuitsBcraCount} / {redData.resumen.totalEmpresas}
               </dd>
             </div>
-            <div className="rounded-2xl border border-rule bg-white px-4 py-3 shadow-2xs tabular-nums">
+            <div className="px-3.5 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Cotizantes</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-medium text-cobalt">
+              <dd className="mt-0.5 font-display text-[20px] font-normal text-cobalt">
                 {redData.resumen.cotizantesCount} empresas
               </dd>
             </div>
-            <div className="rounded-2xl border border-rule bg-white px-4 py-3 shadow-2xs tabular-nums">
+            <div className="px-3.5 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Cruces B2B</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-medium text-ochre-metal">
+              <dd className="mt-0.5 font-display text-[20px] font-normal text-ochre-metal">
                 {redData.resumen.vinculosB2BCount} redes
               </dd>
             </div>
-            <div className="rounded-2xl border border-rule bg-white px-4 py-3 shadow-2xs tabular-nums">
+            <div className="px-3.5 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Multi-CUIT</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-medium text-emerald-react">
+              <dd className="mt-0.5 font-display text-[20px] font-normal text-emerald-react">
                 {redData.resumen.gruposMultiCuitCount} grupos
               </dd>
             </div>
           </dl>
         </div>
 
+        {/* Cinta panorámica infinita (CSS marquee con pausa en hover, complemento estético no seleccionable) */}
+        <CompaniesMarketTicker
+          empresas={empresas}
+          liveMercadoById={liveMercadoById}
+          tiposCambio={tiposCambio}
+          dolarCasa={dolarCasa}
+        />
+
         {/* Sub-bloque A: Carrusel unificado de Líderes Bursátiles */}
-        <div className="atlas-topo-bg overflow-hidden rounded-2xl border border-rule p-4 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6">
+        <div className="atlas-topo-bg overflow-hidden border-y border-rule py-5 sm:px-6 sm:py-6">
           <InteractiveCardCarousel
             ariaLabel="Valuación bursátil auditada"
             desktopCols={3}
             title={
-              <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
-                <ShieldCheck className="h-4 w-4 text-cobalt" />
+              <div className="flex flex-wrap items-center gap-2 text-[13px]">
                 <span className="font-medium text-ink">
                   Valuación bursátil auditada (BYMA, NYSE y B3)
                 </span>
@@ -505,9 +510,9 @@ export function EconomicB2BShowcase({
         </div>
 
         {/* Sub-bloque B: Split Red B2B Verificada (7 cols) + Mazo Card Swap Grupos Multi-CUIT (5 cols) */}
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
-          {/* Izquierda: Cruzamiento de suministros B2B */}
-          <div className="min-w-0 rounded-2xl border border-rule bg-white p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6 lg:col-span-7">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          {/* Izquierda: Cruzamiento de suministros B2B (sin envoltorio de tarjeta redundante) */}
+          <div className="min-w-0 border-t-2 border-ink pt-5 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-4">
               <div>
                 <h3 className="font-display text-[19px] font-medium tracking-[-0.015em] text-ink">
@@ -518,7 +523,7 @@ export function EconomicB2BShowcase({
                   ductos y ferrocarriles.
                 </p>
               </div>
-              <span className="rounded-full bg-[#FDF0E9] px-3 py-1 text-[12px] font-medium text-ochre-metal tabular-nums">
+              <span className="rounded-sm bg-[#FDF0E9] px-3 py-1 text-[12px] font-medium text-ochre-metal tabular-nums">
                 {filteredVinculos.length} vínculos mostrados
               </span>
             </div>
@@ -551,12 +556,11 @@ export function EconomicB2BShowcase({
           </div>
 
           {/* Derecha: Bencho Card Swap 3D de Grupos Societarios Multi-CUIT */}
-          <div className="atlas-topo-bg min-w-0 rounded-2xl border border-rule p-5 shadow-[0_16px_40px_-24px_rgba(12,29,51,0.14)] sm:p-6 lg:col-span-5">
+          <div className="atlas-topo-bg min-w-0 rounded-lg border border-rule p-5 shadow-[0_6px_16px_-8px_rgba(12,29,51,0.12)] sm:p-6 lg:col-span-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="flex items-center gap-2 font-display text-[19px] font-medium tracking-[-0.015em] text-ink">
-                  <GitBranch className="h-4.5 w-4.5 text-cobalt" />
-                  <span>Arquitectura Multi-CUIT</span>
+                <h3 className="font-display text-[19px] font-normal tracking-[-0.015em] text-ink">
+                  Arquitectura Multi-CUIT
                 </h3>
                 <p className="mt-1 text-[13px] text-ink-muted">
                   Un mismo grupo económico opera distintas razones sociales en logística, energía o
@@ -567,7 +571,7 @@ export function EconomicB2BShowcase({
                 type="button"
                 onClick={handleRotateGrupo}
                 disabled={grupos.length <= 1}
-                className="bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt shadow-2xs hover:border-cobalt"
+                className="bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt shadow-2xs hover:border-cobalt"
               >
                 <RefreshCw className="h-3 w-3" />
                 <span>Rotar</span>
@@ -618,9 +622,9 @@ export function EconomicB2BShowcase({
                       transition={SPRING_CARD}
                       style={{ zIndex: 30 - depth }}
                       onClick={!isFront ? () => setActiveGrupoIdx(index) : undefined}
-                      className={`rounded-2xl border p-5 transition-colors ${
+                      className={`rounded-md border p-5 transition-colors ${
                         isFront
-                          ? 'relative border-cobalt/35 bg-white shadow-[0_24px_48px_-20px_rgba(12,29,51,0.24)]'
+                          ? 'relative border-cobalt/35 bg-white shadow-[0_10px_24px_-10px_rgba(12,29,51,0.18)]'
                           : 'absolute inset-x-0 top-12 cursor-pointer border-rule bg-[#E8F2FC] shadow-xs hover:border-cobalt/50'
                       }`}
                     >
@@ -634,9 +638,8 @@ export function EconomicB2BShowcase({
                                 size="md"
                               />
                               <div className="min-w-0">
-                                <span className="inline-flex items-center gap-1 rounded-full bg-[#EBF4FC] px-2 py-0.5 text-[11px] font-medium text-cobalt">
-                                  <Building2 className="h-3 w-3" />
-                                  <span>{grupo.cuitsVerificados} CUITs verificados</span>
+                                <span className="inline-flex items-center rounded-sm bg-[#EBF4FC] px-2 py-0.5 text-[11px] font-medium text-cobalt">
+                                  {grupo.cuitsVerificados} CUITs verificados
                                 </span>
                                 <h4 className="mt-1 truncate font-display text-[17px] font-medium text-ink">
                                   {grupo.matriz.razon_social}
@@ -645,7 +648,7 @@ export function EconomicB2BShowcase({
                             </div>
                           </div>
 
-                          <dl className="grid grid-cols-3 gap-2 rounded-xl border border-rule/80 bg-[#F6FAFE] p-3 text-center tabular-nums">
+                          <dl className="grid grid-cols-3 gap-2 rounded-md border border-rule/80 bg-[#F6FAFE] p-3 text-center tabular-nums">
                             <div>
                               <dt className="text-[11px] text-ink-muted">Sociedades</dt>
                               <dd className="font-display text-[17px] font-medium text-ink">
@@ -700,7 +703,7 @@ export function EconomicB2BShowcase({
                             </span>
                             <a
                               href={`/empresas/${grupo.matriz.empresa_id}`}
-                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-full bg-ochre-metal px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#B84C1C]"
+                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-ochre-metal px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#B84C1C]"
                             >
                               <span>Abrir ficha</span>
                               <ArrowRight className="h-3.5 w-3.5" />

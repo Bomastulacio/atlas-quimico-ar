@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Globe, Lock, MapPin, RefreshCw, Scale } from 'lucide-react';
+import { ArrowUpRight, Globe, Lock, MapPin, RefreshCw, Scale } from './AtlasIcons';
 import type {
   CadenaValorTransversalData,
   ComparadorEmpresaResumen,
@@ -15,6 +15,8 @@ import {
 } from '@/schemas';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { ProductIcon } from './ProductIcon';
+import { ProductSpecimen } from './ProductSpecimen';
+import { ProvinceFlag } from './ProvinceFlag';
 import { ValueChainFlowMap } from './ValueChainFlowMap';
 
 interface ValueChainComparatorProps {
@@ -300,7 +302,7 @@ export function ValueChainComparator({
           </div>
 
           {/* Selector de modo: Productos vs Provincias */}
-          <div className="inline-flex rounded-full border border-rule bg-white p-1 text-[13px]">
+          <div className="inline-flex rounded-sm border border-rule bg-white p-1 text-[13px]">
             <button
               type="button"
               onClick={() => setMode('productos')}
@@ -325,10 +327,10 @@ export function ValueChainComparator({
         </div>
 
         {/* Barra compacta de selector de dólar para la fila de valuación bursátil */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white px-4 py-3 text-[12px]">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-3 text-[12px]">
           <div className="flex flex-wrap items-center gap-3 tabular-nums">
             <span className="font-medium text-ink">Conversión bursátil ARS / USD:</span>
-            <div className="inline-flex overflow-hidden rounded-full border border-rule bg-stone-bg p-0.5">
+            <div className="inline-flex overflow-hidden rounded-sm border border-rule bg-stone-bg p-0.5">
               {(['contadoconliqui', 'bolsa', 'oficial'] as DolarSelector[]).map((casa) => {
                 const tc = tiposCambio.find((item) => item.casa === casa);
                 const active = dolarCasa === casa;
@@ -361,7 +363,7 @@ export function ValueChainComparator({
               type="button"
               onClick={() => void refreshNow()}
               disabled={isRefreshing}
-              className="inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-full border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt disabled:opacity-50"
+              className="inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt disabled:opacity-50"
             >
               <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
               <span>Actualizar</span>
@@ -371,7 +373,7 @@ export function ValueChainComparator({
 
         {/* Controles de selección según modo */}
         {mode === 'productos' ? (
-          <div className="space-y-3 rounded-2xl border border-rule bg-white p-4">
+          <div className="space-y-3 rounded-lg border border-rule bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <span className="font-medium text-ink">
                 Cadenas seleccionadas ({selectedProductIds.length} de 3 máx., mínimo 2)
@@ -382,7 +384,7 @@ export function ValueChainComparator({
                     key={preset.label}
                     type="button"
                     onClick={() => setSelectedProductIds(preset.ids)}
-                    className="cursor-pointer rounded-full border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
+                    className="cursor-pointer rounded-sm border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
                   >
                     {preset.label}
                   </button>
@@ -413,7 +415,7 @@ export function ValueChainComparator({
             </div>
           </div>
         ) : (
-          <div className="space-y-3 rounded-2xl border border-rule bg-white p-4">
+          <div className="space-y-3 rounded-lg border border-rule bg-white p-4">
             <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <span className="font-medium text-ink">
                 Provincias seleccionadas ({selectedProvinceIds.length} de 3 máx., mínimo 2)
@@ -424,7 +426,7 @@ export function ValueChainComparator({
                     key={preset.label}
                     type="button"
                     onClick={() => setSelectedProvinceIds(preset.ids)}
-                    className="cursor-pointer rounded-full border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
+                    className="cursor-pointer rounded-sm border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
                   >
                     {preset.label}
                   </button>
@@ -448,13 +450,18 @@ export function ValueChainComparator({
                           type="button"
                           onClick={() => toggleProvince(item.provincia.provincia_id)}
                           aria-pressed={active}
-                          className={`cursor-pointer rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                          className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
                             active
                               ? 'border-cobalt bg-cobalt text-white'
                               : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                           }`}
                         >
-                          {item.provincia.nombre}
+                          <ProvinceFlag
+                            provinciaId={item.provincia.provincia_id}
+                            size="xs"
+                            decorative
+                          />
+                          <span>{item.provincia.nombre}</span>
                         </button>
                       );
                     })}
@@ -476,13 +483,18 @@ export function ValueChainComparator({
                           type="button"
                           onClick={() => toggleProvince(item.provincia.provincia_id)}
                           aria-pressed={active}
-                          className={`cursor-pointer rounded-lg border px-2.5 py-1 text-[12px] transition-colors duration-150 ${
+                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[12px] transition-colors duration-150 ${
                             active
                               ? 'border-cobalt bg-cobalt font-medium text-white'
                               : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
                           }`}
                         >
-                          {item.provincia.nombre}
+                          <ProvinceFlag
+                            provinciaId={item.provincia.provincia_id}
+                            size="xs"
+                            decorative
+                          />
+                          <span>{item.provincia.nombre}</span>
                         </button>
                       );
                     })}
@@ -515,10 +527,12 @@ export function ValueChainComparator({
                   {/* Cabecera de la tarjeta */}
                   <div className="border-b border-rule bg-stone-bg p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
-                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center border border-rule bg-stone-surface text-ink">
-                          <ProductIcon iconId={item.producto.icono_id} size={18} />
-                        </span>
+                      <div className="flex items-center gap-3">
+                        <ProductSpecimen
+                          productoId={item.producto.producto_id}
+                          size="md"
+                          fallbackIconId={item.producto.icono_id}
+                        />
                         <div>
                           <h3 className="font-display text-[17px] font-medium leading-tight tracking-[-0.015em] text-ink">
                             {item.producto.nombre}
@@ -647,9 +661,18 @@ export function ValueChainComparator({
                     {/* Territorio y plantas */}
                     <div className="p-4">
                       <p className="text-[12px] text-ink-muted">Territorio y plantas</p>
-                      <p className="mt-1 font-medium text-ink">
-                        {item.provincias.map((p) => p.nombre).join(', ') || 'Sin datos'}
-                      </p>
+                      {item.provincias.length > 0 ? (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-medium text-ink">
+                          {item.provincias.map((p) => (
+                            <span key={p.provincia_id} className="inline-flex items-center gap-1.5">
+                              <ProvinceFlag provinciaId={p.provincia_id} size="xs" decorative />
+                              <span>{p.nombre}</span>
+                            </span>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="mt-1 font-medium text-ink">Sin datos</p>
+                      )}
                       <p className="mt-1 text-[12px] text-ink-muted tabular-nums">
                         {item.plantasCount} {item.plantasCount === 1 ? 'planta' : 'plantas'}{' '}
                         georreferenciadas ({item.plantasConCapacidad} con capacidad pública)
@@ -700,20 +723,27 @@ export function ValueChainComparator({
                   {/* Cabecera provincial */}
                   <div className="border-b border-rule bg-stone-bg p-5">
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="font-display text-[17px] font-medium leading-tight tracking-[-0.015em] text-ink">
-                          {item.provincia.nombre}
-                        </h3>
-                        <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                          {item.provincia.region} · Georef {item.provincia.provincia_id} ·{' '}
-                          <span
-                            className={
-                              hasData ? 'font-medium text-emerald-react' : 'text-ink-muted'
-                            }
-                          >
-                            {COBERTURA_LABEL[item.provincia.cobertura_datos]}
-                          </span>
-                        </p>
+                      <div className="flex items-start gap-3">
+                        <ProvinceFlag
+                          provinciaId={item.provincia.provincia_id}
+                          size="lg"
+                          className="mt-0.5"
+                        />
+                        <div>
+                          <h3 className="font-display text-[17px] font-medium leading-tight tracking-[-0.015em] text-ink">
+                            {item.provincia.nombre}
+                          </h3>
+                          <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                            {item.provincia.region} · Georef {item.provincia.provincia_id} ·{' '}
+                            <span
+                              className={
+                                hasData ? 'font-medium text-emerald-react' : 'text-ink-muted'
+                              }
+                            >
+                              {COBERTURA_LABEL[item.provincia.cobertura_datos]}
+                            </span>
+                          </p>
+                        </div>
                       </div>
                       <a
                         href={`/?provincia=${item.provincia.provincia_id}#mapa`}

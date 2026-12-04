@@ -1,5 +1,5 @@
 import { memo, useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight } from './AtlasIcons';
 import { CompanyLogo } from './CompanyLogo';
 
 export interface ProductOperadoraRef {
@@ -39,7 +39,7 @@ export const ProductCompanyHeaderBadge = memo(function ProductCompanyHeaderBadge
         <a
           href={`/empresas/${focusedOp.empresa_id}`}
           title={`Ver ficha corporativa de ${focusedOp.razon_social}`}
-          className="bencho-press inline-flex h-[34px] shrink-0 items-center gap-2 rounded-xl border border-rule bg-white px-3 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
+          className="bencho-press inline-flex h-[34px] shrink-0 items-center gap-2 rounded-md border border-rule bg-white px-3 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
         >
           <CompanyLogo
             empresaId={focusedOp.empresa_id}
@@ -71,7 +71,7 @@ export const ProductCompanyHeaderBadge = memo(function ProductCompanyHeaderBadge
           key={op.empresa_id}
           href={`/empresas/${op.empresa_id}`}
           title={`Ver ficha corporativa de ${op.razon_social}`}
-          className="bencho-press inline-flex h-[34px] shrink-0 items-center gap-2 rounded-xl border border-rule bg-white px-2.5 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
+          className="bencho-press inline-flex h-[34px] shrink-0 items-center gap-2 rounded-md border border-rule bg-white px-2.5 shadow-2xs transition-colors duration-150 hover:border-cobalt/60 hover:text-cobalt"
         >
           <CompanyLogo empresaId={op.empresa_id} empresaNombre={op.razon_social} size="xs" />
           <span className="max-w-[160px] truncate text-[12.5px] font-medium whitespace-nowrap text-ink">
@@ -82,7 +82,7 @@ export const ProductCompanyHeaderBadge = memo(function ProductCompanyHeaderBadge
       {extraCount > 0 && (
         <a
           href="#empresas"
-          className="inline-flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-xl border border-rule bg-stone-bg px-2.5 text-[12px] font-medium text-cobalt hover:border-cobalt tabular-nums"
+          className="inline-flex h-[34px] shrink-0 items-center whitespace-nowrap rounded-md border border-rule bg-stone-bg px-2.5 text-[12px] font-medium text-cobalt hover:border-cobalt tabular-nums"
         >
           +{extraCount} más
         </a>

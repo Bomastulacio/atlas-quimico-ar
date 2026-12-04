@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ChevronDown, ChevronLeft, ChevronRight, Grid2X2, X } from 'lucide-react';
+import { ChevronDown, ChevronLeft, ChevronRight, Grid2X2, X } from './AtlasIcons';
 import type { Producto } from '@/schemas';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { CATEGORIA_LABEL, CATEGORIA_ORDER, shortChainLabel } from '@/lib/chainLabels';
@@ -123,7 +123,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
           type="button"
           onClick={() => setCatalogOpen((prev) => !prev)}
           aria-expanded={catalogOpen}
-          className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-xl border px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
+          className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
             catalogOpen || selectedProduct
               ? 'border-cobalt/50 bg-[#EBF4FC] text-cobalt'
               : 'border-rule bg-white text-ink hover:border-cobalt/50 hover:text-cobalt'
@@ -145,7 +145,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -4 }}
               transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className="atlas-surface-panel absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2.5rem),680px)] origin-top-left rounded-[18px] bg-white p-4"
+              className="atlas-surface-panel absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2.5rem),680px)] origin-top-left rounded-lg bg-white p-4"
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
                 <div className="flex items-center gap-2">
@@ -156,7 +156,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
                     <button
                       type="button"
                       onClick={() => handlePickFromCatalog(null)}
-                      className="bencho-press cursor-pointer rounded-full border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[11.5px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
+                      className="bencho-press cursor-pointer rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[11.5px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
                     >
                       Ver todas
                     </button>
@@ -166,7 +166,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
                   type="button"
                   onClick={() => setCatalogOpen(false)}
                   aria-label="Cerrar selector de cadenas"
-                  className="bencho-press cursor-pointer rounded-[10px] p-1 text-ink-muted hover:bg-stone-bg hover:text-ink"
+                  className="bencho-press cursor-pointer rounded-md p-1 text-ink-muted hover:bg-stone-bg hover:text-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -186,7 +186,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
                             onClick={() =>
                               handlePickFromCatalog(active ? null : prod.producto_id)
                             }
-                            className={`flex cursor-pointer items-center justify-between gap-2 rounded-[10px] border px-2.5 py-1.5 text-left text-[12.5px] transition-colors duration-150 ${
+                            className={`flex cursor-pointer items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left text-[12.5px] transition-colors duration-150 ${
                               active
                                 ? 'border-cobalt bg-cobalt font-medium text-white'
                                 : 'border-rule/75 bg-[#F8FBFE] text-ink hover:border-cobalt/50 hover:bg-white'
@@ -218,7 +218,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
       </div>
 
       {/* Rail horizontal navegable con flechas y rueda sin bloqueo */}
-      <div className="relative flex min-w-0 flex-1 items-center rounded-xl border border-rule/80 bg-stone-subtle/80 p-1">
+      <div className="relative flex min-w-0 flex-1 items-center rounded-md border border-rule/80 bg-stone-subtle/80 p-1">
         <button
           type="button"
           onClick={() => scrollRailBy(-260)}

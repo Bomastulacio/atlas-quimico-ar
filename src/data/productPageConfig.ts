@@ -62,7 +62,7 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
   polipropileno: {
-    title: 'Circuito 3D en movimiento en Mendoza (Luján de Cuyo)',
+    title: 'Circuito 3D de referencia: Polipropileno FCC (modelo Luján de Cuyo, Mendoza)',
     description:
       'Lámina interactiva en 3D desde el craqueo catalítico fluido FCC de refinería y el splitter C3 hasta la polimerización fase gas Ziegler-Natta, reciclo de monómero y extrusión de pellets de polipropileno.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
@@ -104,9 +104,9 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
   'glp-gas-natural': {
-    title: 'Circuito 3D en movimiento en Tierra del Fuego (Cuenca Austral)',
+    title: 'Circuito 3D de referencia: Procesamiento criogénico de gas y GLP (modelo Cuenca Austral)',
     description:
-      'Lámina interactiva en 3D de la planta criogénica de gas y GLP en Río Grande: slug catcher a 75 bar, tamices moleculares 4A, turbo-expansión a -95 °C, tren de columnas C2/C3/C4 y esferas presurizadas.',
+      'Lámina interactiva en 3D de una planta criogénica de acondicionamiento y fraccionamiento de GLP (modelo Río Grande, Tierra del Fuego): slug catcher a 75 bar, tamices moleculares 4A, turbo-expansión a -95 °C, tren de columnas C2/C3/C4 y esferas presurizadas.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
   'sal-industrial': {
@@ -116,9 +116,9 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
   'cemento-clinker': {
-    title: 'Circuito 3D en movimiento en San Luis (La Calera, Depto. Belgrano)',
+    title: 'Circuito 3D de referencia: Horno cementero vía seca (modelo La Calera, San Luis)',
     description:
-      'Lámina interactiva en 3D de la planta cementera vía seca: molino vertical de crudo, torre de 5 ciclones precalcinadora a 900 °C, horno rotativo a 1.450 °C, enfriador de parrilla con aire terciario y molienda con yeso.',
+      'Lámina interactiva en 3D de una planta cementera vía seca con torre precalcinadora: molino vertical de crudo, torre de 5 ciclones a 900 °C, horno rotativo a 1.450 °C, enfriador de parrilla con aire terciario y molienda con yeso.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
   'citricos-limoneno': {
@@ -134,7 +134,7 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
   'tanino-quebracho': {
-    title: 'Circuito 3D en movimiento en Formosa (Unitán Planta Formosa)',
+    title: 'Circuito 3D de referencia: Extracción de extracto de quebracho (Formosa y Chaco)',
     description:
       'Lámina interactiva en 3D de la extracción de polifenoles de quebracho colorado: chipeado de duramen, batería de autoclaves difusores a 110 °C, caldera de biomasa, evaporación al vacío, sulfitación y torre spray.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
@@ -181,6 +181,10 @@ const PROCESO_META_BY_PRODUCT: Record<
     'petroquimica-cloro-alcali-pvc': {
       etiqueta: 'Cloro-Álcali membrana a EDC / MVC / PVC',
       ubicacion: 'Complejo Unipar Indupa Bahía Blanca (NaOH + PVC)',
+    },
+    'petroquimica-reformado-btx-ensenada': {
+      etiqueta: 'Reformado catalítico y aromáticos BTX',
+      ubicacion: 'Complejo Industrial La Plata / Ensenada (YPF CIE)',
     },
   },
 };
@@ -241,11 +245,11 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
   'celulosa-kraft':
     'No existe serie abierta anual descargable en CSV oficial por planta para pulpa Kraft blanqueada en Misiones. El campo de producción anual queda declarado sin datos y se consignan los flujos aduaneros HS 4703.21.',
   'glp-gas-natural':
-    'No existe serie pública abierta auditada desagregada por planta de fraccionamiento en Tierra del Fuego. Se informan las exportaciones nacionales verificadas de propano y butano licuados (716 kt combinadas en 2024, UN Comtrade HS 2711.12 y 2711.13).',
+    'No existe serie pública abierta auditada desagregada por planta para gas acondicionado y GLP en Cuenca Neuquina, Cuenca Austral y Bahía Blanca. Se informan las capacidades declaradas por complejo y las exportaciones nacionales verificadas de propano y butano licuados (716 kt combinadas en 2024, UN Comtrade HS 2711.12 y 2711.13).',
   'sal-industrial':
     'USGS MCS 2025 Salt no desagrega la producción individual de Argentina en la tabla mundial ni existe serie provincial abierta de La Pampa. El campo queda declarado sin datos y se informan los flujos aduaneros oficiales HS 2501.00.',
   'cemento-clinker':
-    'No existe serie pública abierta descargable desagregada por planta provincial para La Calera (San Luis). El campo de producción física permanece explícitamente sin datos mientras se consigna la trazabilidad del proceso vía seca (IPCC Cap. 2.2) y comercio exterior HS 2523.',
+    'No existe serie pública abierta descargable desagregada por planta cementera (San Luis, Buenos Aires, Catamarca y Neuquén). El campo de producción física permanece explícitamente sin datos mientras se consignan las capacidades nominales auditadas, el proceso vía seca (IPCC Cap. 2.2) y el comercio exterior HS 2523.',
   'citricos-limoneno':
     'No existe balance industrial abierto descargable por planta para jugo concentrado y aceite esencial en Concordia. Se declaran sin datos las toneladas producidas por planta y se exhiben las exportaciones nacionales verificadas de jugo concentrado (HS 2009.11) y aceite esencial (HS 3301.12).',
   'resina-colofonia':

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { CheckCircle2, Info, X } from 'lucide-react';
+import { CheckCircle2, Info, X } from './AtlasIcons';
 import { ATLAS_TOAST_EVENT, type AtlasToastDetail } from '@/lib/atlasToast';
 
 const TOAST_DURATION_MS = 2600;
@@ -106,7 +106,7 @@ export function AtlasToastHost() {
             animate={prefersReduced ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 6, scale: 0.96 }}
             transition={{ duration: 0.2, ease: TOAST_EASE }}
-            className="atlas-surface-panel pointer-events-auto flex items-center gap-2.5 rounded-full bg-white/95 px-3.5 py-2 text-[13px] font-medium text-ink backdrop-blur-md"
+            className="atlas-surface-panel pointer-events-auto flex items-center gap-2.5 rounded-sm bg-white/95 px-3.5 py-2 text-[13px] font-medium text-ink backdrop-blur-md"
           >
             {toast.tone === 'success' ? (
               <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-react" />
@@ -118,7 +118,7 @@ export function AtlasToastHost() {
               type="button"
               onClick={() => dismiss(toast.id)}
               aria-label="Cerrar notificación"
-              className="ml-0.5 inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-stone-bg hover:text-ink"
+              className="ml-0.5 inline-flex h-5 w-5 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors duration-150 hover:bg-stone-bg hover:text-ink"
             >
               <X className="h-3 w-3" />
             </button>

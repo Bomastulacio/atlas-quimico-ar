@@ -1,0 +1,263 @@
+import type { Planta, Producto } from '@/schemas';
+import { shortChainLabel } from './chainLabels';
+
+export interface PlantLocalActivity {
+  /** Etiqueta breve para el pin del mapa real y chips (ej. "Crudo · OTP", "Gas · CPF", "Cloro-PVC") */
+  badge: string;
+  /** Qué opera concretamente esta planta en esta localidad (solo hechos verificados) */
+  summary: string;
+  /** True solo si el boceto 3D interactivo de la cadena modela directamente esta tecnología/planta */
+  hasExact3D: boolean;
+  /** Proceso específico preferido para enlazar al PFD cuando la cadena tiene múltiples rutas */
+  preferredProcesoId?: string;
+}
+
+const PRODUCTS_WITH_3D = new Set<string>([
+  'aluminio',
+  'algodon',
+  'metanol',
+  'polipropileno',
+  'bioetanol-maiz',
+  'bioetanol-cana',
+  'soda-solvay',
+  'cal-industrial',
+  'oro-plata',
+  'celulosa-kraft',
+  'glp-gas-natural',
+  'sal-industrial',
+  'cemento-clinker',
+  'citricos-limoneno',
+  'resina-colofonia',
+  'tanino-quebracho',
+  'aceite-oliva',
+  'farmoquimica-ifa',
+  'galvanizado-caliente',
+]);
+
+export function getPlantLocalActivity(
+  planta: Pick<Planta, 'planta_id' | 'nombre' | 'localidad' | 'producto_id'>,
+  producto?: Producto | null
+): PlantLocalActivity {
+  const id = planta.planta_id;
+  const n = planta.nombre.toLowerCase();
+
+  // Polo energético Vaca Muerta (Añelo / Confluencia), Midstream Cerri y Cuenca Austral
+  if (id === 'vista-bajada-del-palo-oeste-anelo' || n.includes('(otp)')) {
+    return {
+      badge: 'Crudo · OTP',
+      summary:
+        'Planta de tratamiento de crudo no convencional (OTP) en Vaca Muerta: separación, deshidratación y estabilización de crudo antes de despacho por oleoducto.',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'ypf-loma-campana-anelo' || n.includes('(ptc)') || n.includes('tratamiento de crudo')) {
+    return {
+      badge: 'Crudo · PTC',
+      summary:
+        'Planta de tratamiento de crudo no convencional (PTC) en Loma Campana: acondicionamiento y estabilización de shale oil y gas asociado.',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'tgs-tratayen-anelo' || n.includes('tratayén') || n.includes('tratayen')) {
+    return {
+      badge: 'Gas · Acondic.',
+      summary:
+        'Planta midstream de acondicionamiento de gas natural en Vaca Muerta previa a la inyección en gasoductos troncales.',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'tecpetrol-fortin-de-piedra-anelo' || n.includes('fortín de piedra')) {
+    return {
+      badge: 'Gas · CPF',
+      summary:
+        'Planta central de procesamiento de gas no convencional (CPF) en Fortín de Piedra para acondicionamiento a especificación de transporte.',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'pluspetrol-la-calera-anelo') {
+    return {
+      badge: 'Gas · CPF',
+      summary:
+        'Planta central de procesamiento de gas natural y condensados (CPF) en el bloque La Calera (Vaca Muerta).',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'shell-sierras-blancas-anelo' || n.includes('sierras blancas')) {
+    return {
+      badge: 'Crudo/Gas · CPF',
+      summary:
+        'Planta central de procesamiento de hidrocarburos no convencionales (CPF) en Sierras Blancas (Vaca Muerta).',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'mega-loma-la-lata' || n.includes('loma la lata')) {
+    return {
+      badge: 'Gas · Separadora',
+      summary:
+        'Planta separadora de componentes ricos del gas natural neuquino (etano, propano, butano y gasolina natural) enviados por poliducto a Bahía Blanca.',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'tgs-complejo-cerri' || n.includes('cerri')) {
+    return {
+      badge: 'Gas · NGL/GLP',
+      summary:
+        'Complejo procesador criogénico de gas natural y terminal Puerto Galván: recuperación y fraccionamiento de etano, propano, butano y gasolina natural.',
+      hasExact3D: false,
+    };
+  }
+  if (id === 'totalenergies-rio-cullen-tdf' || n.includes('río cullen') || n.includes('rio cullen')) {
+    return {
+      badge: 'Gas y GLP',
+      summary:
+        'Complejo terrestre de tratamiento de gas húmedo y fraccionamiento criogénico de GLP de Cuenca Marina Austral 1.',
+      hasExact3D: true,
+    };
+  }
+
+  // Petroquímica (Bahía Blanca, Ensenada, PGSM, Zárate)
+  if (id === 'unipar-indupa-bahia-blanca' || n.includes('unipar')) {
+    return {
+      badge: 'Cloro-PVC',
+      summary:
+        'Complejo cloro-álcali con celdas de membrana y síntesis integrada de cloro, soda cáustica, EDC, MVC y PVC.',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-cloro-alcali-pvc',
+    };
+  }
+  if (id === 'dow-polo-bahia-blanca' || n.includes('dow')) {
+    return {
+      badge: 'Etileno / PE',
+      summary:
+        'Complejo petroquímico con 2 crackers de etileno a partir de etano y 4 plantas de polietileno (LDPE, LLDPE y HDPE).',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-steam-cracking-polietileno',
+    };
+  }
+  if (id === 'ypf-cie-ensenada' || n.includes('cie')) {
+    return {
+      badge: 'BTX Ensenada',
+      summary:
+        'Complejo Industrial Ensenada: reformado catalítico de nafta y extracción de aromáticos BTX (benceno, tolueno, xilenos) y solventes.',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-reformado-btx-ensenada',
+    };
+  }
+  if (id === 'pampa-pgsm-petroquimica' || n.includes('puerto general san mart') || n.includes('pgsm')) {
+    return {
+      badge: 'Estireno / SBR',
+      summary:
+        'Complejo petroquímico en Puerto General San Martín: producción de estireno monómero, etilbenceno, caucho sintético SBR y aromáticos.',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-reformado-btx-ensenada',
+    };
+  }
+  if (id === 'pampa-zarate-poliestireno' || n.includes('zárate') || n.includes('zarate')) {
+    return {
+      badge: 'Poliestireno',
+      summary:
+        'Planta petroquímica de polimerización de estireno a poliestireno cristal y de alto impacto.',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-steam-cracking-polietileno',
+    };
+  }
+
+  // Polipropileno (Luján de Cuyo y Ensenada)
+  if (id === 'ypf-cilc-lujan-de-cuyo') {
+    return {
+      badge: 'Refinería · FCC',
+      summary:
+        'Complejo Industrial Luján de Cuyo: unidades de craqueo catalítico fluido (FCC) que generan propileno grado polímero para el polo mendocino.',
+      hasExact3D: true,
+    };
+  }
+  if (planta.producto_id === 'polipropileno') {
+    return {
+      badge: 'Polipropileno',
+      summary:
+        'Polimerización catalítica de propileno proveniente de refinación FCC a pellets de polipropileno homopolímero y copolímero.',
+      hasExact3D: true,
+    };
+  }
+
+  // Cemento (clinkerización vs. molienda)
+  if (id === 'loma-negra-ramallo-ba' || n.includes('ramallo')) {
+    return {
+      badge: 'Molienda cemento',
+      summary:
+        'Planta de molienda de cemento Portland y escoria siderúrgica en Ramallo (sin horno propio de clinkerización).',
+      hasExact3D: false,
+    };
+  }
+  if (planta.producto_id === 'cemento-clinker') {
+    return {
+      badge: n.includes('amalí') || n.includes('amali') ? "Cemento · L'Amalí" : 'Cemento / Clínker',
+      summary:
+        'Planta cementera integrada con horno rotativo vía seca, torre precalcinadora y molienda final de cemento Portland.',
+      hasExact3D: true,
+    };
+  }
+
+  // Litio (Evaporación solar vs. DLE)
+  if (id === 'minera-del-altiplano-fenix' || id === 'rincon-mining-salta') {
+    return {
+      badge: 'Litio · DLE',
+      summary:
+        'Extracción directa de litio por adsorción (DLE) desde salmuera de la Puna y refinación a carbonato de litio.',
+      hasExact3D: false,
+      preferredProcesoId: 'litio-dle-adsorcion',
+    };
+  }
+  if (planta.producto_id === 'litio') {
+    return {
+      badge: 'Litio · Solar',
+      summary:
+        'Concentración solar de salmuera en piletas de evaporación y precipitación química a carbonato de litio.',
+      hasExact3D: false,
+      preferredProcesoId: 'litio-salmuera-carbonatacion',
+    };
+  }
+
+  // Agroindustria y bioenergía (Up-River y economías regionales)
+  if (n.includes('biodi') || planta.producto_id === 'biodiesel') {
+    return {
+      badge: 'Biodiésel FAME',
+      summary:
+        'Transesterificación alcalina de aceite de soja con metanol para producción de biodiésel (FAME) y glicerina refinada.',
+      hasExact3D: false,
+    };
+  }
+  if (planta.producto_id === 'soja') {
+    return {
+      badge: n.includes('timbúes') || n.includes('timbues') ? 'Crushing Timbúes' : 'Molienda soja',
+      summary:
+        'Complejo oleaginoso de molienda de poroto de soja, extracción continua por solvente (hexano) y despacho portuario de harina y aceite.',
+      hasExact3D: false,
+    };
+  }
+  if (planta.producto_id === 'urea') {
+    return {
+      badge: 'Urea granulada',
+      summary:
+        'Complejo integrado de reformado de gas natural, síntesis de amoníaco (Haber-Bosch) y granulación de urea fertilizante.',
+      hasExact3D: false,
+    };
+  }
+  if (planta.producto_id === 'tanino-quebracho') {
+    return {
+      badge: 'Tanino quebracho',
+      summary:
+        'Extracción sólido-líquido contracorriente, evaporación al vacío y secado spray de extracto de quebracho colorado.',
+      hasExact3D: true,
+    };
+  }
+
+  const fallbackBadge = producto ? shortChainLabel(producto) : planta.localidad;
+  return {
+    badge: fallbackBadge,
+    summary:
+      producto?.descripcion_corta ??
+      `Complejo industrial operativo en ${planta.localidad}.`,
+    hasExact3D: PRODUCTS_WITH_3D.has(planta.producto_id),
+  };
+}

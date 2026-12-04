@@ -3,6 +3,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { COMPANY_LOGOS, getCompanyLogo } from '@/lib/companyLogos';
 import { CATEGORY_MEDIA } from '@/lib/categoryMedia';
+import { PROVINCE_FLAGS, getProvinceFlag } from '@/lib/provinceFlags';
+import { PRODUCT_SPECIMENS, getProductSpecimen } from '@/lib/productSpecimens';
 import {
   getCadenaValorTransversalData,
   getCoberturaDetallada,
@@ -285,6 +287,18 @@ describe('Capa única de acceso a datos (src/data)', () => {
       expect(pfd.corrientes.length).toBeGreaterThanOrEqual(9);
       expect(pfd.limites_bateria.some((l) => l.lado === 'entrada')).toBe(true);
       expect(pfd.limites_bateria.some((l) => l.lado === 'salida')).toBe(true);
+
+      // Integridad topológica ISO 10628: ningún equipo huérfano ni sin entrada/salida
+      const inDeg = new Map(pfd.equipos.map((e) => [e.tag, 0]));
+      const outDeg = new Map(pfd.equipos.map((e) => [e.tag, 0]));
+      for (const cor of pfd.corrientes) {
+        if (cor.origen_tag) outDeg.set(cor.origen_tag, (outDeg.get(cor.origen_tag) ?? 0) + 1);
+        if (cor.destino_tag) inDeg.set(cor.destino_tag, (inDeg.get(cor.destino_tag) ?? 0) + 1);
+      }
+      for (const eq of pfd.equipos) {
+        expect(inDeg.get(eq.tag), `${pfd.proceso_id}:${eq.tag} sin entrada`).toBeGreaterThanOrEqual(1);
+        expect(outDeg.get(eq.tag), `${pfd.proceso_id}:${eq.tag} sin salida`).toBeGreaterThanOrEqual(1);
+      }
     }
 
     const provincias = getMapaProvinciasData();
@@ -584,6 +598,36 @@ describe('Capa única de acceso a datos (src/data)', () => {
       const jpgPath = path.resolve(process.cwd(), 'public', media.jpg.replace(/^\//, ''));
       expect(fs.existsSync(webpPath), `Falta WebP ${webpPath}`).toBe(true);
       expect(fs.existsSync(jpgPath), `Falta JPG ${jpgPath}`).toBe(true);
+    }
+  });
+
+  it('valida las 24 banderas provinciales oficiales en PNG (96x64) con trazabilidad', () => {
+    const provincias = getProvincias();
+    expect(Object.keys(PROVINCE_FLAGS)).toHaveLength(24);
+    for (const prov of provincias) {
+      const flag = getProvinceFlag(prov.provincia_id);
+      expect(flag, `Falta bandera para ${prov.provincia_id} (${prov.nombre})`).not.toBeNull();
+      expect(flag!.width).toBe(96);
+      expect(flag!.height).toBe(64);
+      expect(flag!.sha256).toMatch(/^sha256:[a-f0-9]{64}$/);
+      const pngPath = path.resolve(process.cwd(), 'public', flag!.src.replace(/^\//, ''));
+      expect(fs.existsSync(pngPath), `Falta PNG ${pngPath}`).toBe(true);
+    }
+  });
+
+  it('valida las 24 muestras visuales de productos en WebP + PNG (320x320)', () => {
+    const productos = getProductos();
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(24);
+    for (const prod of productos) {
+      const spec = getProductSpecimen(prod.producto_id);
+      expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
+      expect(spec!.width).toBe(320);
+      expect(spec!.height).toBe(320);
+      expect(spec!.sha256).toMatch(/^sha256:[a-f0-9]{64}$/);
+      const webpPath = path.resolve(process.cwd(), 'public', spec!.webp.replace(/^\//, ''));
+      const pngPath = path.resolve(process.cwd(), 'public', spec!.png.replace(/^\//, ''));
+      expect(fs.existsSync(webpPath), `Falta WebP ${webpPath}`).toBe(true);
+      expect(fs.existsSync(pngPath), `Falta PNG ${pngPath}`).toBe(true);
     }
   });
 });

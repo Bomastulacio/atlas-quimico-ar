@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowRight, Check, GitBranch, Layers, Plus } from 'lucide-react';
+import { ArrowRight, Check, GitBranch, Layers, Plus } from './AtlasIcons';
 import type { CadenaValorTransversalData, ComparadorProductoItem, TroncoCadenaValor } from '@/data';
 import { ProductIcon } from './ProductIcon';
 
@@ -139,7 +139,7 @@ export function ValueChainFlowMap({
           return (
             <article
               key={tronco.troncoId}
-              className="overflow-hidden rounded-2xl border border-rule bg-white shadow-2xs"
+              className="overflow-hidden rounded-lg border border-rule bg-white shadow-2xs"
             >
               {/* Encabezado del tronco */}
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule bg-[#F6FAFE] px-5 py-4">
@@ -159,7 +159,7 @@ export function ValueChainFlowMap({
                     <button
                       type="button"
                       onClick={() => onCompareProducts(tronco.productoIds)}
-                      className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-full bg-cobalt px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                      className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm bg-cobalt px-3.5 py-1.5 text-[12px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       <span>Comparar este tronco ({tronco.productoIds.length})</span>

@@ -9,9 +9,8 @@ import {
   MapPin,
   Menu,
   Search,
-  Sparkles,
   X,
-} from 'lucide-react';
+} from './AtlasIcons';
 import type { SearchIndexItem } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { AtlasToastHost } from './AtlasToastHost';
@@ -74,7 +73,9 @@ export function SiteHeader({
   searchItems,
   currentPath = '/',
 }: SiteHeaderProps) {
-  const [scrolled, setScrolled] = useState(variant === 'solid');
+  const [headerTone, setHeaderTone] = useState<'top' | 'hero-glass' | 'solid'>(
+    variant === 'solid' ? 'solid' : 'top'
+  );
   const [searchOpen, setSearchOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -85,20 +86,28 @@ export function SiteHeader({
   searchOpenRef.current = searchOpen;
   const [instantPalette, setInstantPalette] = useState(false);
 
-  const isHeroTop = variant === 'hero' && !scrolled && !mobileMenuOpen;
+  const isDarkSurface = variant === 'hero' && headerTone !== 'solid' && !mobileMenuOpen;
+  const isHeroGlass = variant === 'hero' && headerTone === 'hero-glass' && !mobileMenuOpen;
 
   useEffect(() => {
     if (variant !== 'hero') {
-      setScrolled(true);
+      setHeaderTone('solid');
       return;
     }
     const onScroll = () => {
-      const next = window.scrollY > 44;
-      setScrolled((prev) => (prev === next ? prev : next));
+      const y = window.scrollY;
+      const heroThreshold = Math.max(window.innerHeight - 92, 420);
+      const next: 'top' | 'hero-glass' | 'solid' =
+        y >= heroThreshold ? 'solid' : y > 36 ? 'hero-glass' : 'top';
+      setHeaderTone((prev) => (prev === next ? prev : next));
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    window.addEventListener('resize', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [variant]);
 
   // Atajos globales Ctrl+K / Cmd+K / "/" sin animación para respuesta instantánea de teclado
@@ -249,9 +258,11 @@ export function SiteHeader({
   return (
     <MotionConfig reducedMotion="user">
       <header
-        className={`${positionClass} z-40 transition-colors duration-200 ${
-          isHeroTop
-            ? 'border-b border-transparent bg-transparent text-white'
+        className={`${positionClass} z-40 transition-[background-color,border-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+          isDarkSurface
+            ? isHeroGlass
+              ? 'border-b border-white/10 bg-[#0D1117]/65 text-white backdrop-blur-md'
+              : 'border-b border-transparent bg-transparent text-white'
             : 'border-b border-rule/90 bg-white/92 text-ink backdrop-blur-md shadow-[0_4px_20px_-6px_rgba(12,29,51,0.08)]'
         }`}
       >
@@ -272,7 +283,7 @@ export function SiteHeader({
             <a
               href={currentPath === '/' ? '#mapa' : '/#mapa'}
               className={`transition-colors duration-150 ${
-                isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
+                isDarkSurface ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
               }`}
             >
               Mapa territorial
@@ -280,7 +291,7 @@ export function SiteHeader({
             <a
               href={currentPath === '/' ? '#procesos' : '/#procesos'}
               className={`transition-colors duration-150 ${
-                isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
+                isDarkSurface ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
               }`}
             >
               Procesos
@@ -288,7 +299,7 @@ export function SiteHeader({
             <a
               href={currentPath === '/' ? '#economia' : '/#economia'}
               className={`hidden transition-colors duration-150 lg:inline-block ${
-                isHeroTop ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
+                isDarkSurface ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
               }`}
             >
               Economía y red
@@ -297,10 +308,10 @@ export function SiteHeader({
               href="/comparar"
               className={`transition-colors duration-150 ${
                 currentPath === '/comparar'
-                  ? isHeroTop
+                  ? isDarkSurface
                     ? 'font-medium text-white'
                     : 'font-medium text-cobalt'
-                  : isHeroTop
+                  : isDarkSurface
                     ? 'text-white/85 hover:text-white'
                     : 'text-ink-muted hover:text-cobalt'
               }`}
@@ -311,10 +322,10 @@ export function SiteHeader({
               href="/empresas"
               className={`transition-colors duration-150 ${
                 currentPath.startsWith('/empresas')
-                  ? isHeroTop
+                  ? isDarkSurface
                     ? 'font-medium text-white'
                     : 'font-medium text-cobalt'
-                  : isHeroTop
+                  : isDarkSurface
                     ? 'text-white/85 hover:text-white'
                     : 'text-ink-muted hover:text-cobalt'
               }`}
@@ -325,10 +336,10 @@ export function SiteHeader({
               href="/cobertura"
               className={`transition-colors duration-150 ${
                 currentPath === '/cobertura'
-                  ? isHeroTop
+                  ? isDarkSurface
                     ? 'font-medium text-white'
                     : 'font-medium text-cobalt'
-                  : isHeroTop
+                  : isDarkSurface
                     ? 'text-white/85 hover:text-white'
                     : 'text-ink-muted hover:text-cobalt'
               }`}
@@ -344,15 +355,15 @@ export function SiteHeader({
                 setSearchOpen(true);
               }}
               aria-label="Buscar cadenas, empresas, CUIT, provincias o plantas (Ctrl+K)"
-              className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-3.5 py-1.5 text-[13px] transition-colors duration-150 lg:min-w-[264px] lg:justify-between xl:min-w-[318px] ${
-                isHeroTop
+              className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-sm border px-3.5 py-1.5 text-[13px] transition-colors duration-150 lg:min-w-[264px] lg:justify-between xl:min-w-[318px] ${
+                isDarkSurface
                   ? 'border-white/25 bg-white/12 text-white/95 backdrop-blur-md hover:border-white/45 hover:bg-white/20'
                   : 'border-rule bg-stone-bg/90 text-ink hover:border-cobalt/55 hover:bg-white'
               }`}
             >
               <span className="inline-flex items-center gap-2.5">
                 <Search
-                  className={`h-3.5 w-3.5 shrink-0 ${isHeroTop ? 'text-[#7CC4FA]' : 'text-cobalt'}`}
+                  className={`h-3.5 w-3.5 shrink-0 ${isDarkSurface ? 'text-sky-light' : 'text-cobalt'}`}
                 />
                 <span className="hidden font-normal whitespace-nowrap lg:inline">
                   Buscar cadena, empresa o región...
@@ -361,7 +372,7 @@ export function SiteHeader({
               </span>
               <kbd
                 className={`hidden shrink-0 rounded-md px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight xl:inline-block ${
-                  isHeroTop
+                  isDarkSurface
                     ? 'bg-white/15 text-white/85'
                     : 'border border-rule bg-white text-ink-muted'
                 }`}
@@ -381,13 +392,13 @@ export function SiteHeader({
                 setSearchOpen(true);
               }}
               aria-label="Abrir buscador"
-              className={`inline-flex min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-full border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                isHeroTop
+              className={`inline-flex min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+                isDarkSurface
                   ? 'border-white/25 bg-white/15 text-white backdrop-blur-md'
                   : 'border-rule bg-stone-bg text-ink'
               }`}
             >
-              <Search className={`h-3.5 w-3.5 ${isHeroTop ? 'text-[#7CC4FA]' : 'text-cobalt'}`} />
+              <Search className={`h-3.5 w-3.5 ${isDarkSurface ? 'text-sky-light' : 'text-cobalt'}`} />
               <span>Buscar</span>
             </button>
             <button
@@ -396,7 +407,7 @@ export function SiteHeader({
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
               className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 ${
-                isHeroTop ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-stone-subtle'
+                isDarkSurface ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-stone-subtle'
               }`}
             >
               {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -479,7 +490,7 @@ export function SiteHeader({
                     setMobileMenuOpen(false);
                     setSearchOpen(true);
                   }}
-                  className="bencho-press flex w-full cursor-pointer items-center justify-between rounded-[12px] border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
+                  className="bencho-press flex w-full cursor-pointer items-center justify-between rounded-md border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Search className="h-4 w-4 text-cobalt" />
@@ -523,7 +534,7 @@ export function SiteHeader({
               }
               transition={{ duration: instantPalette ? 0 : 0.16, ease: EASE_OUT }}
               onClick={(e) => e.stopPropagation()}
-              className="atlas-surface-panel w-full max-w-2xl origin-center overflow-hidden rounded-[20px] bg-white/95 text-ink backdrop-blur-xl"
+              className="atlas-surface-panel w-full max-w-2xl origin-center overflow-hidden rounded-lg bg-white/95 text-ink backdrop-blur-xl"
             >
               {/* Barra superior de búsqueda */}
               <div className="flex items-center gap-3 border-b border-rule/80 bg-gradient-to-r from-[#F2F8FD] to-white px-4 py-3.5 sm:px-5">
@@ -603,7 +614,7 @@ export function SiteHeader({
 
                 {!query.trim() && (
                   <div className="hidden items-center gap-1.5 sm:flex">
-                    <Sparkles className="h-3.5 w-3.5 text-ochre-metal" />
+                    <span className="text-[11px] font-medium text-ink-muted">Sugerencias:</span>
                     {SUGGESTED_QUERIES.slice(0, 4).map((term) => (
                       <button
                         key={term}
@@ -613,7 +624,7 @@ export function SiteHeader({
                           setActiveIdx(0);
                           inputRef.current?.focus();
                         }}
-                        className="cursor-pointer rounded-full border border-rule bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                        className="cursor-pointer rounded-sm border border-rule bg-white px-2.5 py-0.5 text-[11.5px] font-medium text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                       >
                         {term}
                       </button>
@@ -633,7 +644,7 @@ export function SiteHeader({
                         type="button"
                         onMouseEnter={() => setActiveIdx(idx)}
                         onClick={() => navigateToItem(item)}
-                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl px-3 py-2.5 text-left transition-colors duration-100 ${
+                        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-3 py-2.5 text-left transition-colors duration-100 ${
                           isSelected
                             ? 'bg-[#E6F1FB] text-ink ring-1 ring-cobalt/35'
                             : 'bg-transparent text-ink hover:bg-stone-bg/80'
@@ -676,7 +687,7 @@ export function SiteHeader({
                     );
                   })
                 ) : (
-                  <div className="rounded-xl bg-stone-bg/70 px-4 py-8 text-center">
+                  <div className="rounded-md bg-stone-bg/70 px-4 py-8 text-center">
                     <p className="text-[14px] font-medium text-ink">
                       No encontramos coincidencias para "{query}".
                     </p>
@@ -693,7 +704,7 @@ export function SiteHeader({
                             setFilterKind('all');
                             setActiveIdx(0);
                           }}
-                          className="cursor-pointer rounded-full border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt hover:border-cobalt"
+                          className="cursor-pointer rounded-sm border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt hover:border-cobalt"
                         >
                           {term}
                         </button>

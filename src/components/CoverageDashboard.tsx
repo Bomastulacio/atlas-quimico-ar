@@ -1,8 +1,9 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
-import { AlertCircle, ArrowRight, CheckCircle2, MapPin, ShieldCheck, X } from 'lucide-react';
+import { AlertCircle, ArrowRight, CheckCircle2, MapPin, ShieldCheck, X } from './AtlasIcons';
 import type { CoberturaDatos, Provincia } from '@/schemas';
 import type { CoberturaDetallada } from '@/data';
+import { ProvinceFlag } from './ProvinceFlag';
 
 interface CoverageDashboardProps {
   cobertura: CoberturaDetallada;
@@ -130,7 +131,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                   type="button"
                   onClick={() => handleSelectRegion(reg.region, { scrollOnMobile: true })}
                   aria-pressed={isSelected}
-                  className={`bencho-press flex cursor-pointer flex-col justify-between rounded-2xl border p-3.5 text-left transition-colors duration-150 sm:p-5 ${
+                  className={`bencho-press flex cursor-pointer flex-col justify-between rounded-lg border p-3.5 text-left transition-colors duration-150 sm:p-5 ${
                     isSelected
                       ? 'border-cobalt bg-cobalt text-white shadow-sm'
                       : 'border-rule bg-white text-ink hover:border-cobalt/60'
@@ -219,7 +220,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                   <button
                     type="button"
                     onClick={() => handleSelectRegion('todas')}
-                    className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-full border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[12px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
+                    className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-2.5 py-0.5 text-[12px] font-medium text-cobalt hover:bg-cobalt hover:text-white"
                   >
                     <span>Región {selectedRegion}</span>
                     <X className="h-3 w-3" />
@@ -267,7 +268,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             <div
               role="tablist"
               aria-label="Filtrar jurisdicciones por nivel de cobertura"
-              className="atlas-no-scrollbar inline-flex max-w-full flex-nowrap overflow-x-auto rounded-full bg-stone-subtle p-1 text-[13px] sm:flex-wrap"
+              className="atlas-no-scrollbar inline-flex max-w-full flex-nowrap overflow-x-auto rounded-sm bg-stone-subtle p-1 text-[13px] sm:flex-wrap"
             >
               {(
                 [
@@ -294,7 +295,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                       <motion.span
                         layoutId="cov-level-tab"
                         transition={SPRING_TAB}
-                        className="absolute inset-0 rounded-full bg-cobalt"
+                        className="absolute inset-0 rounded-sm bg-cobalt"
                       />
                     )}
                     <span className="relative z-10">{tab.label}</span>
@@ -312,17 +313,25 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 return (
                   <article
                     key={item.provincia.provincia_id}
-                    className="atlas-surface rounded-2xl p-4"
+                    className="atlas-surface rounded-lg p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <h3 className="font-display text-[15.5px] font-medium leading-snug text-ink">
-                          {item.provincia.nombre}
-                        </h3>
-                        <p className="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
-                          Georef {item.provincia.provincia_id} · {item.provincia.iso_3166_2} ·{' '}
-                          {item.provincia.region}
-                        </p>
+                      <div className="flex min-w-0 items-start gap-2.5">
+                        <ProvinceFlag
+                          provinciaId={item.provincia.provincia_id}
+                          size="sm"
+                          decorative
+                          className="mt-0.5"
+                        />
+                        <div className="min-w-0">
+                          <h3 className="font-display text-[15.5px] font-medium leading-snug text-ink">
+                            {item.provincia.nombre}
+                          </h3>
+                          <p className="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
+                            Georef {item.provincia.provincia_id} · {item.provincia.iso_3166_2} ·{' '}
+                            {item.provincia.region}
+                          </p>
+                        </div>
                       </div>
                       <span
                         className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-stone-bg px-2.5 py-1 text-[12px] font-medium ${meta.badgeClass}`}
@@ -338,7 +347,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                           <a
                             key={c.producto_id}
                             href={`/productos/${c.producto_id}`}
-                            className="bencho-press rounded-full border border-rule bg-stone-bg px-2.5 py-1 text-[11.5px] font-medium text-ink transition-colors hover:border-cobalt/50 hover:text-cobalt"
+                            className="bencho-press rounded-sm border border-rule bg-stone-bg px-2.5 py-1 text-[11.5px] font-medium text-ink transition-colors hover:border-cobalt/50 hover:text-cobalt"
                           >
                             {c.nombre}
                           </a>
@@ -372,14 +381,14 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 );
               })
             ) : (
-              <div className="atlas-surface rounded-2xl px-4 py-8 text-center text-[13.5px] text-ink-muted">
+              <div className="atlas-surface rounded-lg px-4 py-8 text-center text-[13.5px] text-ink-muted">
                 No hay jurisdicciones con este filtro combinado.
               </div>
             )}
           </div>
 
           {/* Vista tablet y desktop en tabla completa */}
-          <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-rule bg-white md:block">
+          <div className="mt-5 hidden overflow-x-auto rounded-lg border border-rule bg-white md:block">
             <table className="w-full border-collapse text-left text-[14px]">
               <thead>
                 <tr className="border-b border-rule bg-stone-subtle text-[13px] text-ink-muted">
@@ -399,10 +408,20 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                     return (
                       <tr key={item.provincia.provincia_id} className="align-top">
                         <td className="px-4 py-3.5">
-                          <p className="font-medium text-ink">{item.provincia.nombre}</p>
-                          <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                            Georef {item.provincia.provincia_id} · {item.provincia.iso_3166_2}
-                          </p>
+                          <div className="flex items-start gap-2.5">
+                            <ProvinceFlag
+                              provinciaId={item.provincia.provincia_id}
+                              size="sm"
+                              decorative
+                              className="mt-0.5"
+                            />
+                            <div>
+                              <p className="font-medium text-ink">{item.provincia.nombre}</p>
+                              <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                                Georef {item.provincia.provincia_id} · {item.provincia.iso_3166_2}
+                              </p>
+                            </div>
+                          </div>
                         </td>
                         <td className="px-4 py-3.5 text-ink-muted">{item.provincia.region}</td>
                         <td className="px-4 py-3.5">
@@ -464,7 +483,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
 
         {/* 3. Transparencia de vacíos y auditoría de datos faltantes */}
         <section className="grid gap-6 lg:grid-cols-2">
-          <div className="atlas-surface rounded-2xl p-5 sm:p-6">
+          <div className="atlas-surface rounded-lg p-5 sm:p-6">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 text-ochre-metal" />
               <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
@@ -507,7 +526,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             </ul>
           </div>
 
-          <div className="atlas-surface flex flex-col justify-between rounded-2xl p-5 sm:p-6">
+          <div className="atlas-surface flex flex-col justify-between rounded-lg p-5 sm:p-6">
             <div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-emerald-react" />
@@ -544,7 +563,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             <div className="mt-6 flex flex-wrap items-center gap-4 border-t border-rule pt-4 text-[13px]">
               <a
                 href="/empresas"
-                className="bencho-press inline-flex items-center gap-2 rounded-full bg-cobalt px-4 py-2 font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-4 py-2 font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
               >
                 <span>Ver directorio de empresas</span>
                 <ArrowRight className="h-3.5 w-3.5" />

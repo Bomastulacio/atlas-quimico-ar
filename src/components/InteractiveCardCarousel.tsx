@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight } from './AtlasIcons';
 
 interface InteractiveCardCarouselProps {
   slides: ReactNode[];
@@ -334,7 +334,7 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
           <div className="flex flex-1 items-center gap-3">
             <div className="h-1.5 max-w-[180px] flex-1 overflow-hidden rounded-full bg-rule-strong/15">
               <div
-                className="h-full rounded-full bg-cobalt transition-all duration-200"
+                className="h-full rounded-sm bg-cobalt transition-all duration-200"
                 style={{ width: `${progressPct}%` }}
               />
             </div>

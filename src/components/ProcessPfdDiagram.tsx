@@ -11,7 +11,7 @@ import {
   RotateCcw,
   ZoomIn,
   ZoomOut,
-} from 'lucide-react';
+} from './AtlasIcons';
 import type { Fuente, PfdCorriente, PfdEquipo, PfdLimiteBateria, PfdProceso } from '@/schemas';
 import { showAtlasToast } from '@/lib/atlasToast';
 import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
@@ -462,9 +462,9 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
   return (
     <div className="space-y-6">
       {/* Barra superior técnica */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rule bg-white px-4 py-3 text-[12px] shadow-2xs">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-3 text-[12px] shadow-2xs">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full bg-cobalt px-2.5 py-0.5 font-medium text-white">
+          <span className="rounded-sm bg-cobalt px-2.5 py-0.5 font-medium text-white">
             PFD · {pfd.norma_simbologia}
           </span>
           <span className="text-ink-muted">
@@ -1226,7 +1226,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
         {/* Panel inspector siempre visible al costado derecho del plano */}
         <aside
           aria-live="polite"
-          className={`flex min-h-[420px] flex-col rounded-2xl border border-rule bg-white p-5 shadow-2xs lg:min-h-[540px] ${expanded ? '' : 'lg:col-span-4'
+          className={`flex min-h-[420px] flex-col rounded-lg border border-rule bg-white p-5 shadow-2xs lg:min-h-[540px] ${expanded ? '' : 'lg:col-span-4'
             }`}
         >
           {selection.kind === 'equipo' && selectedEquipo ? (
@@ -1247,7 +1247,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
               </div>
 
               {selectedEquipo.reaccion && (
-                <div className="rounded-xl border border-cobalt/20 bg-[#F2F8FD] px-3 py-2 text-[12px]">
+                <div className="rounded-md border border-cobalt/20 bg-[#F2F8FD] px-3 py-2 text-[12px]">
                   <p className="text-ink-muted">Reacción principal</p>
                   <p className="mt-0.5 font-medium text-ink tabular-nums">
                     {selectedEquipo.reaccion}
