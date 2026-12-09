@@ -18,6 +18,15 @@
     "nota_cobertura": "Polo petroquímico (Dow, Unipar Indupa) y fertilizantes nitrogenados (Profertil) verificados con fuentes oficiales, IPCC y UN Comtrade."
   },
   {
+    "departamento_id": "06126",
+    "provincia_id": "06",
+    "nombre": "Campana",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Campana (Av. Ing. Emilio Mitre 574, Río Paraná de las Palmas km 96,5): sede de la Refinería Campana de Pan American Energy (marca AXION energy, 95.000 bbl/día de capacidad, Delayed Coker de 235.000 L/h) y abastecimiento contiguo de hidrógeno SMR de Air Liquide Argentina."
+  },
+  {
     "departamento_id": "06245",
     "provincia_id": "06",
     "nombre": "Ensenada",

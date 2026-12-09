@@ -1188,5 +1188,180 @@
       "cita_ubicacion": "Chevron Corp. Form 10-K FY2025 (14% de participación en el sistema de oleoductos Oldelval, por donde se transportó la mayoría del crudo exportado por Chevron en 2025)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-cepu-pae-renovable-campana",
+    "proveedor_empresa_id": "central-puerto-sa",
+    "cliente_empresa_id": "pan-american-energy",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Suministro de energía eléctrica renovable (eólica y solar con certificados I-REC) cubriendo el 25% de la demanda de Refinería Campana (contrato a 5 años firmado el 15/10/2025)",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "pae-axion-refineria-campana",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 60000,
+      "unidad": "MWh/año (60 GWh)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-axion-campana-renovable-2025",
+        "fuente": "Comunicado oficial Central Puerto y AXION energy: Acuerdo de energía renovable e I-REC para Refinería Campana (15/10/2025)",
+        "url": "https://www.centralpuerto.com/noticias/central-puerto-y-axion-energy-firman-un-acuerdo-por-energia-renovable-y-certificados-i-rec/",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:176632c65b011aa63c18c1d3a27728e147650610412e729ce0aa906536652889",
+        "cita_ubicacion": "Comunicado oficial Central Puerto (15/10/2025): contrato a 5 años con AXION energy para Refinería Campana por ~60 GWh/año (25% de su consumo) con certificados I-REC, evitando ~124.700 t CO2",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-axion-campana-renovable-2025",
+      "fuente": "Comunicado oficial Central Puerto y AXION energy: Acuerdo de energía renovable e I-REC para Refinería Campana (15/10/2025)",
+      "url": "https://www.centralpuerto.com/noticias/central-puerto-y-axion-energy-firman-un-acuerdo-por-energia-renovable-y-certificados-i-rec/",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:176632c65b011aa63c18c1d3a27728e147650610412e729ce0aa906536652889",
+      "cita_ubicacion": "Comunicado oficial Central Puerto (15/10/2025): contrato a 5 años con AXION energy para Refinería Campana por ~60 GWh/año (25% de su consumo) con certificados I-REC, evitando ~124.700 t CO2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-airliquide-pae-hidrogeno-campana",
+    "proveedor_empresa_id": "air-liquide-argentina-sa",
+    "cliente_empresa_id": "pan-american-energy",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Hidrógeno de alta pureza y vapor de proceso desde dos plantas SMR dedicadas contiguas a Refinería Campana para hidrotratamiento y desulfuración de combustibles ULSD",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "pae-axion-refineria-campana",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 37400,
+      "unidad": "Nm³/h H2 (cap. SMR)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-air-liquide-argentina-sa",
+        "fuente": "BCRA Central de Deudores (CUIT 30-50085213-1, AIR LIQUIDE ARGENTINA S. A.)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500852131",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:c5017ca1e09dcd5279a7694de79b136132b60fe9ba75e14d21bf8ce6fe67ce58",
+        "cita_ubicacion": "Comunicado corporativo Air Liquide (17/10/2016: segunda unidad SMR Campana EUR 55 M para AXION energy, capacidad total 37.400 Nm3/h H2) + padrón BCRA CUIT 30-50085213-1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-air-liquide-argentina-sa",
+      "fuente": "BCRA Central de Deudores (CUIT 30-50085213-1, AIR LIQUIDE ARGENTINA S. A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500852131",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:c5017ca1e09dcd5279a7694de79b136132b60fe9ba75e14d21bf8ce6fe67ce58",
+      "cita_ubicacion": "Comunicado corporativo Air Liquide (17/10/2016: segunda unidad SMR Campana EUR 55 M para AXION energy, capacidad total 37.400 Nm3/h H2) + padrón BCRA CUIT 30-50085213-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-ypf-pae-oleoducto-rosales-brandsen",
+    "proveedor_empresa_id": "ypf-sa",
+    "cliente_empresa_id": "pan-american-energy",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte troncal de petróleo crudo por oleoducto YPF desde Puerto Rosales hasta Terminal Brandsen (empalme directo con el ducto exclusivo de 166 km de PAE a Refinería Campana) y desde Piedra Clavada/Koluel Kaike a Termap Caleta Olivia",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "pae-axion-refineria-campana",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 17 y 22 (contrato prorrogado con YPF para transporte Puerto Rosales–Brandsen empalmando con oleoducto propio Brandsen–Campana de 166 km; más ducto YPF a Termap Caleta Olivia)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 17 y 22 (contrato prorrogado con YPF para transporte Puerto Rosales–Brandsen empalmando con oleoducto propio Brandsen–Campana de 166 km; más ducto YPF a Termap Caleta Olivia)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-termap-pae-terminal",
+    "proveedor_empresa_id": "termap-sa",
+    "cliente_empresa_id": "pan-american-energy",
+    "tipo_vinculo": "logistica_puerto",
+    "insumo_o_servicio": "Almacenamiento y embarque marítimo de petróleo crudo Escalante (Caleta Córdova, Chubut) y Cañadón Seco (Caleta Olivia, Santa Cruz) hacia Refinería Campana y exportación (31,7% participación indirecta de PAE)",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "pae-axion-refineria-campana",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 17 (participación indirecta del 31,7% en Termap S.A.; 30,0 MMbbl despachados desde yacimientos PAE a Refinería Campana en 2023)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 17 (participación indirecta del 31,7% en Termap S.A.; 30,0 MMbbl despachados desde yacimientos PAE a Refinería Campana en 2023)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-oldelval-pae-oleoducto",
+    "proveedor_empresa_id": "oldelval-sa",
+    "cliente_empresa_id": "pan-american-energy",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte troncal de petróleo crudo Medanito / Vaca Muerta desde la Cuenca Neuquina hasta Puerto Rosales (11,9% participación indirecta de PAE)",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "pae-axion-refineria-campana",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 17 (participación indirecta del 11,9% en Oleoductos del Valle S.A., sistema troncal Cuenca Neuquina a Puerto Rosales)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 17 (participación indirecta del 11,9% en Oleoductos del Valle S.A., sistema troncal Cuenca Neuquina a Puerto Rosales)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -12273,7 +12273,7 @@
   {
     "proceso_id": "glp-fraccionamiento-austral",
     "producto_id": "glp-gas-natural",
-    "titulo": "PFD ISO 10628: Procesamiento Criogénico de Gas y Fraccionamiento de GLP (Cuenca Austral y Neuquina)",
+    "titulo": "PFD ISO 10628: Procesamiento Criogénico de Gas y Fraccionamiento de GLP (Cuenca Austral · Río Grande)",
     "norma_simbologia": "ISO 10628 / ASME",
     "base_calculo": "Gas húmedo de Cuenca Austral (EU REF BREF + ENARGAS)",
     "resumen_tecnico": "Separación multifásica a 75 bar, deshidratación con tamices moleculares, turbo-expansión criogénica a -95 °C y fraccionamiento en columnas para propano (C3), butano (C4) y gasolina natural (C5+).",
@@ -13606,7 +13606,7 @@
   {
     "proceso_id": "cemento-horno-seco-san-luis",
     "producto_id": "cemento-clinker",
-    "titulo": "PFD ISO 10628: Cemento Portland vía Seca con Precalcinador (San Luis, Buenos Aires, Catamarca y Neuquén)",
+    "titulo": "PFD ISO 10628: Clinkerización vía Seca con Torre Precalcinadora (La Calera, Olavarría, El Alto y Zapala)",
     "norma_simbologia": "ISO 10628 / ASME",
     "base_calculo": "1,00 t de clínker Portland (IPCC 2006 Cap. 2.2 y EU CLM BREF)",
     "resumen_tecnico": "Molienda vertical de crudo (1,55 t/t clínker), precalentamiento y descarbonatación en torre ciclónica de 5 etapas (900 °C), clinkerización en horno rotativo a 1.450 °C, enfriador de parrilla y molienda con yeso.",
@@ -18701,6 +18701,4062 @@
         "y": 540,
         "nota": "Aprovechado en hidrotratamiento de refinería e hidrogenación a ciclohexano (95 kt/año).",
         "fuente_id": "ypf-sec-20f-2025"
+      }
+    ]
+  },
+  {
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "titulo": "PFD: Acondicionamiento de Gas No Convencional y Extracción de NGL/GLP (Vaca Muerta y Midstream)",
+    "norma_simbologia": "ISO 10628 / ASME",
+    "base_calculo": "1 MMm3 gas húmedo acondicionado (especificación ENARGAS NAG-602)",
+    "resumen_tecnico": "Esquema representativo de plantas de acondicionamiento y procesamiento de gas no convencional en Vaca Muerta (TGS Tratayén, Tecpetrol Fortín de Piedra, Pluspetrol La Calera, Shell Sierras Blancas, Mega Loma La Lata) y fraccionamiento criogénico en TGS General Cerri: separación primaria de líquidos, endulzamiento con aminas MDEA, deshidratación con glicol/tamices moleculares, ajuste de punto de rocío (JT/turbo-expansión), compresión a gasoductos troncales y estabilización de NGL/GLP.",
+    "nota_metodologica": "Condiciones típicas de operación (T, P) y topología de equipos verificadas desde EU JRC REF BREF y especificaciones técnicas ENARGAS NAG-602. Las composiciones y caudales internos propietarios por yacimiento figuran explícitamente como sin datos.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Separación y endulzamiento",
+        "x": 224,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Deshidratación",
+        "x": 586,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Ajuste punto de rocío",
+        "x": 948,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Compresión y NGL/GLP",
+        "x": 1310,
+        "y": 40,
+        "width": 346,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "V-101",
+        "nombre": "Slug Catcher y separador",
+        "subtitulo": "Condensado y agua libre",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 310,
+        "y": 240,
+        "temperatura_op": "25-45 °C",
+        "presion_op": "65-80 bar",
+        "reaccion": null,
+        "condicion_critica": "65-80 bar",
+        "descripcion": "Recibe gas húmedo desde gasoductos de captación y retiene baches líquidos de condensado y agua de formación.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Gas reception, slug catching & primary separation"
+      },
+      {
+        "tag": "T-102",
+        "nombre": "Contactora de aminas",
+        "subtitulo": "CO2 < 2% mol (ENARGAS)",
+        "simbolo": "column",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 240,
+        "temperatura_op": "35-50 °C",
+        "presion_op": "60-75 bar",
+        "reaccion": "CO2 + MDEA + H2O <-> MDEAH+ + HCO3-",
+        "condicion_critica": "CO2 < 2%",
+        "descripcion": "Absorción química de CO2 y trazas de H2S con solución acuosa de metildietanolamina (MDEA) en contracorriente.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Amine gas treating (MDEA) for CO2/H2S removal"
+      },
+      {
+        "tag": "T-103",
+        "nombre": "Regeneradora de amina",
+        "subtitulo": "Reciclo cerrado MDEA",
+        "simbolo": "column",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 515,
+        "temperatura_op": "115-125 °C",
+        "presion_op": "1,8-2,2 bar",
+        "reaccion": null,
+        "condicion_critica": "120 °C",
+        "descripcion": "Desorción térmica con vapor en rehervidor que libera gas ácido (CO2) por cabeza y devuelve amina pobre a T-102.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Amine solvent regeneration loop"
+      },
+      {
+        "tag": "T-201",
+        "nombre": "Deshidratación TEG / 4A",
+        "subtitulo": "H2O < 65 mg/Sm3",
+        "simbolo": "column",
+        "area_id": "area-200",
+        "x": 672,
+        "y": 240,
+        "temperatura_op": "25-40 °C",
+        "presion_op": "60-75 bar",
+        "reaccion": null,
+        "condicion_critica": "Secado 4A",
+        "descripcion": "Absorción con trietilenglicol (TEG) para acondicionamiento o tamices moleculares 4A (<1 ppmv H2O) previo a expansión criogénica.",
+        "fuente_id": "enargas-web-2026",
+        "cita_ubicacion": "ENARGAS NAG-602: especificación máxima de humedad en gas de transporte"
+      },
+      {
+        "tag": "E-202",
+        "nombre": "Intercambiador gas-gas",
+        "subtitulo": "Integración frigorífica",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-200",
+        "x": 848,
+        "y": 240,
+        "temperatura_op": "35 -> -30 °C",
+        "presion_op": "60-70 bar",
+        "reaccion": null,
+        "condicion_critica": null,
+        "descripcion": "Pre-enfría el gas seco aprovechando el frío del gas residual saliente del separador criogénico.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Gas-to-gas cryogenic heat recovery exchanger"
+      },
+      {
+        "tag": "K-301",
+        "nombre": "Turbo-expansor / JT",
+        "subtitulo": "Expansión criogénica",
+        "simbolo": "compressor",
+        "area_id": "area-300",
+        "x": 1034,
+        "y": 240,
+        "temperatura_op": "-30 -> -85 °C",
+        "presion_op": "65 -> 25 bar",
+        "reaccion": null,
+        "condicion_critica": "T -85 °C",
+        "descripcion": "Expansión isentrópica (turbo-expansor) o isoentálpica (válvula Joule-Thomson) que condensa propano, butano y gasolina natural.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Joule-Thomson / turbo-expander dew point control & NGL recovery"
+      },
+      {
+        "tag": "V-302",
+        "nombre": "Separador frío LTS",
+        "subtitulo": "Gas residual / NGL",
+        "simbolo": "separator",
+        "area_id": "area-300",
+        "x": 1210,
+        "y": 240,
+        "temperatura_op": "-85 a -20 °C",
+        "presion_op": "25-45 bar",
+        "reaccion": null,
+        "condicion_critica": "LTS",
+        "descripcion": "Separador de baja temperatura que entrega metano en especificación por cabeza y líquidos ricos (C2/C3/C4/C5+) por fondo.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Low temperature separator (LTS)"
+      },
+      {
+        "tag": "K-401",
+        "nombre": "Compresión troncal",
+        "subtitulo": "GPNK / Neuba II / Centro",
+        "simbolo": "compressor",
+        "area_id": "area-400",
+        "x": 1482,
+        "y": 240,
+        "temperatura_op": "35-65 °C",
+        "presion_op": "70-95 bar",
+        "reaccion": null,
+        "condicion_critica": "70-95 bar",
+        "descripcion": "Recompresión del gas acondicionado mediante motocompresores o turbocompresores para inyección en gasoductos troncales.",
+        "fuente_id": "tgs-sec-20f-2025",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Tratayén conditioning & trunkline injection)"
+      },
+      {
+        "tag": "T-402",
+        "nombre": "Estabilizadora NGL/GLP",
+        "subtitulo": "Propano, butano y C5+",
+        "simbolo": "column",
+        "area_id": "area-400",
+        "x": 1482,
+        "y": 515,
+        "temperatura_op": "40-145 °C",
+        "presion_op": "12-28 bar",
+        "reaccion": null,
+        "condicion_critica": null,
+        "descripcion": "Estabiliza los líquidos condensados (y en Cerri/Mega fracciona etano, propano, butano y gasolina natural) para poliducto o almacenaje.",
+        "fuente_id": "tgs-sec-20f-2025",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Cerri & Tratayén NGL/LPG processing)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Gas húmedo no convencional",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            208,
+            240
+          ],
+          [
+            278,
+            240
+          ]
+        ],
+        "flag_pos": [
+          243,
+          240
+        ],
+        "especies": "CH4, C2H6, C3H8, C4H10, C5+, CO2, H2O",
+        "fase": "Bifásico",
+        "temperatura_c": "25-45",
+        "presion_bar": "65-80",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Ingreso desde gasoductos de captación de Vaca Muerta (Añelo / Loma La Lata).",
+        "fuente_id": "tgs-sec-20f-2025",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Vaca Muerta gas gathering & Tratayén)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Gas saturado a endulzamiento",
+        "tipo": "proceso",
+        "origen_tag": "V-101",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            342,
+            240
+          ],
+          [
+            456,
+            240
+          ]
+        ],
+        "flag_pos": [
+          399,
+          240
+        ],
+        "especies": "CH4, C2-C5+, CO2, H2O vapor",
+        "fase": "Gas",
+        "temperatura_c": "25-45",
+        "presion_bar": "65-78",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Gas libre de agua y condensados pesados hacia absorción de gases ácidos.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Gas separation to amine contactor"
+      },
+      {
+        "numero": 3,
+        "nombre": "Condensado primario y agua libre",
+        "tipo": "subproducto",
+        "origen_tag": "V-101",
+        "destino_tag": "T-402",
+        "puntos": [
+          [
+            310,
+            294
+          ],
+          [
+            310,
+            668
+          ],
+          [
+            1482,
+            668
+          ],
+          [
+            1482,
+            574
+          ]
+        ],
+        "flag_pos": [
+          896,
+          668
+        ],
+        "especies": "C5+ condensado, agua separada",
+        "fase": "Líquido",
+        "temperatura_c": "25-40",
+        "presion_bar": "10-20",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/MMm3"
+        },
+        "nota_tecnica": "Hidrocarburo líquido retenido en slug catcher enviado a estabilización (agua derivada a tratamiento).",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Primary condensate stabilization routing"
+      },
+      {
+        "numero": 4,
+        "nombre": "Amina rica cargada con CO2",
+        "tipo": "reciclo",
+        "origen_tag": "T-102",
+        "destino_tag": "T-103",
+        "puntos": [
+          [
+            466,
+            296
+          ],
+          [
+            466,
+            462
+          ]
+        ],
+        "flag_pos": [
+          466,
+          384
+        ],
+        "especies": "MDEA acuosa + CO2 absorbido",
+        "fase": "Líquido",
+        "temperatura_c": "45-55",
+        "presion_bar": "60 -> 2",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/MMm3"
+        },
+        "nota_tecnica": "Despresurizada e intercambiada térmicamente antes de ingresar al regenerador.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Rich amine stream to regenerator"
+      },
+      {
+        "numero": 5,
+        "nombre": "Amina pobre regenerada (reciclo)",
+        "tipo": "reciclo",
+        "origen_tag": "T-103",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            506,
+            462
+          ],
+          [
+            506,
+            296
+          ]
+        ],
+        "flag_pos": [
+          506,
+          384
+        ],
+        "especies": "MDEA acuosa regenerada",
+        "fase": "Líquido",
+        "temperatura_c": "40-50",
+        "presion_bar": "65-75",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/MMm3"
+        },
+        "nota_tecnica": "Bombeada en circuito cerrado hacia el tope de la contactora T-102.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Lean amine recycle loop"
+      },
+      {
+        "numero": 6,
+        "nombre": "Gas ácido (CO2) a venteo / tratamiento",
+        "tipo": "emision",
+        "origen_tag": "T-103",
+        "destino_tag": null,
+        "puntos": [
+          [
+            516,
+            515
+          ],
+          [
+            560,
+            515
+          ],
+          [
+            560,
+            622
+          ],
+          [
+            1672,
+            622
+          ]
+        ],
+        "flag_pos": [
+          1084,
+          622
+        ],
+        "especies": "CO2 (>90% mol), vapor H2O",
+        "fase": "Gas",
+        "temperatura_c": "40-55",
+        "presion_bar": "1,5-2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/MMm3"
+        },
+        "nota_tecnica": "Gas ácido liberado en cabeza de regeneración de amina.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Acid gas overhead from amine regeneration"
+      },
+      {
+        "numero": 7,
+        "nombre": "Gas endulzado a deshidratación",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "T-201",
+        "puntos": [
+          [
+            516,
+            240
+          ],
+          [
+            642,
+            240
+          ]
+        ],
+        "flag_pos": [
+          579,
+          240
+        ],
+        "especies": "CH4, C2-C5+, H2O saturada",
+        "fase": "Gas",
+        "temperatura_c": "35-48",
+        "presion_bar": "60-74",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Cumple especificación de CO2 (<2% mol) antes de remover humedad.",
+        "fuente_id": "enargas-web-2026",
+        "cita_ubicacion": "ENARGAS NAG-602: límite máximo de CO2 en transporte"
+      },
+      {
+        "numero": 8,
+        "nombre": "Gas seco a intercambio frío",
+        "tipo": "proceso",
+        "origen_tag": "T-201",
+        "destino_tag": "E-202",
+        "puntos": [
+          [
+            702,
+            240
+          ],
+          [
+            812,
+            240
+          ]
+        ],
+        "flag_pos": [
+          757,
+          240
+        ],
+        "especies": "CH4, C2-C5+ (H2O < 65 mg/Sm3)",
+        "fase": "Gas",
+        "temperatura_c": "25-40",
+        "presion_bar": "60-72",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Libre de agua para evitar formación de hidratos de gas en el tramo frío.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Dehydrated gas to chilling exchanger"
+      },
+      {
+        "numero": 9,
+        "nombre": "Gas pre-enfriado a expansión",
+        "tipo": "proceso",
+        "origen_tag": "E-202",
+        "destino_tag": "K-301",
+        "puntos": [
+          [
+            884,
+            240
+          ],
+          [
+            996,
+            240
+          ]
+        ],
+        "flag_pos": [
+          940,
+          240
+        ],
+        "especies": "CH4, C2-C5+ parcialmente condensados",
+        "fase": "Bifásico",
+        "temperatura_c": "-35 a -15",
+        "presion_bar": "60-70",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Enfriamiento previo contra el gas residual frío proveniente de V-302.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Pre-chilled feed to turbo-expander"
+      },
+      {
+        "numero": 10,
+        "nombre": "Corriente bifásica expandida",
+        "tipo": "proceso",
+        "origen_tag": "K-301",
+        "destino_tag": "V-302",
+        "puntos": [
+          [
+            1072,
+            240
+          ],
+          [
+            1178,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1125,
+          240
+        ],
+        "especies": "CH4 gas + líquidos C2-C5+",
+        "fase": "Bifásico",
+        "temperatura_c": "-85 a -20",
+        "presion_bar": "25-45",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Descenso térmico por expansión que condensa hidrocarburos pesados y GLP.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Cryogenic expansion discharge to LTS"
+      },
+      {
+        "numero": 11,
+        "nombre": "Gas residual frío (recuperación térmica)",
+        "tipo": "proceso",
+        "origen_tag": "V-302",
+        "destino_tag": "K-401",
+        "puntos": [
+          [
+            1210,
+            186
+          ],
+          [
+            1210,
+            118
+          ],
+          [
+            1406,
+            118
+          ],
+          [
+            1406,
+            240
+          ],
+          [
+            1444,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1312,
+          118
+        ],
+        "especies": "CH4 (>92% mol), C2H6",
+        "fase": "Gas",
+        "temperatura_c": "-75 -> 25",
+        "presion_bar": "24-44",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Cede frío en la caja fría E-202 y retorna a recompresión hacia gasoductos troncales.",
+        "fuente_id": "tgs-sec-20f-2025",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Residue gas compression)"
+      },
+      {
+        "numero": 12,
+        "nombre": "Líquidos ricos NGL/GLP a estabilización",
+        "tipo": "subproducto",
+        "origen_tag": "V-302",
+        "destino_tag": "T-402",
+        "puntos": [
+          [
+            1210,
+            294
+          ],
+          [
+            1210,
+            515
+          ],
+          [
+            1452,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1330,
+          515
+        ],
+        "especies": "C2H6, C3H8, C4H10, C5+",
+        "fase": "Líquido",
+        "temperatura_c": "-60 a -15",
+        "presion_bar": "25-40",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/MMm3"
+        },
+        "nota_tecnica": "Corte líquido condensado enviado a columna estabilizadora o tren de fraccionamiento.",
+        "fuente_id": "tgs-sec-20f-2025",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (NGL extraction & stabilization)"
+      },
+      {
+        "numero": 13,
+        "nombre": "Gas natural acondicionado (ENARGAS)",
+        "tipo": "proceso",
+        "origen_tag": "K-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1520,
+            240
+          ],
+          [
+            1672,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1596,
+          240
+        ],
+        "especies": "CH4 (>92% mol), punto rocío <-4 °C",
+        "fase": "Gas",
+        "temperatura_c": "35-50",
+        "presion_bar": "70-95",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Inyectado a Gasoducto Perito Moreno (GPNK), Neuba II y Centro Oeste.",
+        "fuente_id": "enargas-web-2026",
+        "cita_ubicacion": "ENARGAS NAG-602: especificación comercial de gas natural de transporte"
+      },
+      {
+        "numero": 14,
+        "nombre": "NGL / GLP y gasolina natural estabilizada",
+        "tipo": "subproducto",
+        "origen_tag": "T-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1512,
+            515
+          ],
+          [
+            1672,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1592,
+          515
+        ],
+        "especies": "C2H6 / C3H8 / C4H10 / C5+",
+        "fase": "Líquido",
+        "temperatura_c": "25-45",
+        "presion_bar": "10-22",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/MMm3"
+        },
+        "nota_tecnica": "Despacho a poliducto (Mega -> Bahía Blanca), fraccionamiento Cerri o despacho de GLP/gasolina.",
+        "fuente_id": "tgs-sec-20f-2025",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Cerri NGL/LPG & Tratayén gasoline)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-reboiler-mdea",
+        "equipo_tag": "T-103",
+        "etiqueta": "Vapor BP",
+        "direccion": "entrada",
+        "x": 454,
+        "y": 515,
+        "dx": -44,
+        "dy": 0
+      },
+      {
+        "id": "u-comp-power",
+        "equipo_tag": "K-401",
+        "etiqueta": "Turbocompresor gas",
+        "direccion": "entrada",
+        "x": 1482,
+        "y": 186,
+        "dx": 0,
+        "dy": -46
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "in-gas-vm",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Gas húmedo Vaca Muerta",
+        "formula": "CH4 + C2-C6+",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "1 MMm3 (base)",
+        "fraccion_pureza": "65-80 bar captación",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": "Gas no convencional de Cuenca Neuquina (Añelo / Confluencia).",
+        "fuente_id": "tgs-sec-20f-2025"
+      },
+      {
+        "id": "out-gas-enargas",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Gas natural ENARGAS",
+        "formula": "CH4 (>92%)",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "H2O < 65 mg/Sm3",
+        "corriente_num": 13,
+        "y": 240,
+        "nota": "Despachado a gasoductos troncales (GPNK / Neuba II).",
+        "fuente_id": "enargas-web-2026"
+      },
+      {
+        "id": "out-ngl-glp",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "NGL / GLP y gasolina",
+        "formula": "C2-C5+",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Estabilizado / GLP",
+        "corriente_num": 14,
+        "y": 515,
+        "nota": "Líquidos recuperados hacia poliducto o terminal Puerto Galván.",
+        "fuente_id": "tgs-sec-20f-2025"
+      },
+      {
+        "id": "out-co2-acido",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Gas ácido CO2",
+        "formula": "CO2",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Cabeza MDEA",
+        "corriente_num": 6,
+        "y": 622,
+        "nota": "CO2 removido en torre regeneradora de amina.",
+        "fuente_id": "eu-bref-ref"
+      }
+    ]
+  },
+  {
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "titulo": "PFD: Tratamiento, Desalado y Estabilización de Crudo No Convencional (PTC / OTP Vaca Muerta)",
+    "norma_simbologia": "ISO 10628 / ASME",
+    "base_calculo": "1.000 bbl de crudo comercial estabilizado (BSW < 0,5%, TVR < 10 psia)",
+    "resumen_tecnico": "Esquema representativo de Plantas de Tratamiento de Crudo (PTC Loma Campana de YPF y OTP Bajada del Palo Oeste de Vista Energy en Añelo): separación trifásica primaria (FWKO), recuperación térmica, calentamiento indirecto de emulsión, deshidratación y desalado electrostático, torre estabilizadora de tensión de vapor (TVR), compresión de gas asociado y recuperación de vapores (VRU), almacenaje fiscal y bombeo con medición LACT hacia oleoductos troncales.",
+    "nota_metodologica": "Parámetros de operación (BSW, salinidad, TVR, T y P) verificados desde EU JRC REF BREF y reportes Form 20-F de YPF y Vista Energy. Las relaciones gas/petróleo (GOR) y cortes de agua son propios de cada pad y figuran como sin datos.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Separación primaria",
+        "x": 224,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Deshidratación electrostática",
+        "x": 586,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Estabilización y VRU",
+        "x": 948,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Almacenaje y despacho LACT",
+        "x": 1310,
+        "y": 40,
+        "width": 346,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "V-101",
+        "nombre": "Separador trifásico FWKO",
+        "subtitulo": "Gas libre y agua libre",
+        "simbolo": "separator",
+        "area_id": "area-100",
+        "x": 310,
+        "y": 240,
+        "temperatura_op": "35-55 °C",
+        "presion_op": "8-15 bar",
+        "reaccion": null,
+        "condicion_critica": "FWKO",
+        "descripcion": "Separa por gravedad el gas asociado libre y el agua producida del fluido multifásico proveniente de las baterías de pozos.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Free-water knockout (FWKO) three-phase separation"
+      },
+      {
+        "tag": "E-102",
+        "nombre": "Intercambiador crudo-crudo",
+        "subtitulo": "Recuperación térmica",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 240,
+        "temperatura_op": "45 -> 68 °C",
+        "presion_op": "6-12 bar",
+        "reaccion": null,
+        "condicion_critica": null,
+        "descripcion": "Precalienta la emulsión de crudo aprovechando el calor sensible del crudo estabilizado caliente saliente de T-301.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Crude-to-crude thermal integration"
+      },
+      {
+        "tag": "F-201",
+        "nombre": "Calentador indirecto",
+        "subtitulo": "Calentamiento de emulsión",
+        "simbolo": "furnace",
+        "area_id": "area-200",
+        "x": 672,
+        "y": 240,
+        "temperatura_op": "70-85 °C",
+        "presion_op": "5-10 bar",
+        "reaccion": null,
+        "condicion_critica": "75-85 °C",
+        "descripcion": "Reduce la viscosidad de la fase oleosa para acelerar la coalescencia de gotas de agua salina emulsionada.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Indirect crude emulsion heating prior to electrostatic coalescing"
+      },
+      {
+        "tag": "V-202",
+        "nombre": "Tratador electrostático",
+        "subtitulo": "BSW < 0,5% · sales < 100 mg/L",
+        "simbolo": "separator",
+        "area_id": "area-200",
+        "x": 848,
+        "y": 240,
+        "temperatura_op": "70-85 °C",
+        "presion_op": "5-8 bar",
+        "reaccion": null,
+        "condicion_critica": "BSW < 0,5%",
+        "descripcion": "Coalescedor/desalador electrostático con grillas de alto voltaje que rompe la emulsión agua-en-crudo hasta especificación de oleoducto.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Electrostatic dehydration and desalting (BSW & salt spec)"
+      },
+      {
+        "tag": "T-301",
+        "nombre": "Torre estabilizadora",
+        "subtitulo": "Control TVR < 9-10 psia",
+        "simbolo": "column",
+        "area_id": "area-300",
+        "x": 1054,
+        "y": 240,
+        "temperatura_op": "65-115 °C",
+        "presion_op": "2-5 bar",
+        "reaccion": null,
+        "condicion_critica": "TVR < 10 psia",
+        "descripcion": "Despoja hidrocarburos livianos (C1-C4) para cumplir tensión de vapor Reid segura en tanques atmosféricos y oleoductos.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Crude stabilization tower for RVP control"
+      },
+      {
+        "tag": "K-302",
+        "nombre": "Compresión gas y VRU",
+        "subtitulo": "Recuperación de vapores",
+        "simbolo": "compressor",
+        "area_id": "area-300",
+        "x": 1188,
+        "y": 515,
+        "temperatura_op": "35-65 °C",
+        "presion_op": "15-65 bar",
+        "reaccion": null,
+        "condicion_critica": "VRU",
+        "descripcion": "Comprime el gas asociado de V-101, cabeza de estabilizadora y vapores de tanques para evitar venteo y enviarlo a planta de gas.",
+        "fuente_id": "vista-sec-20f-2025",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Vapor recovery & associated gas compression)"
+      },
+      {
+        "tag": "TK-401",
+        "nombre": "Tanques almacenaje fiscal",
+        "subtitulo": "Techo flotante / VRU",
+        "simbolo": "tank",
+        "area_id": "area-400",
+        "x": 1396,
+        "y": 240,
+        "temperatura_op": "25-40 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Stock fiscal",
+        "descripcion": "Almacenamiento pulmón y control de calidad (API, BSW, salinidad y TVR) previo al despacho por oleoducto.",
+        "fuente_id": "vista-sec-20f-2025",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP 28.000 bbl/d)"
+      },
+      {
+        "tag": "P-402",
+        "nombre": "Medición LACT y bombeo",
+        "subtitulo": "Oldelval / VMOS / OTASA",
+        "simbolo": "pump",
+        "area_id": "area-400",
+        "x": 1570,
+        "y": 240,
+        "temperatura_op": "25-40 °C",
+        "presion_op": "40-75 bar",
+        "reaccion": null,
+        "condicion_critica": "LACT",
+        "descripcion": "Unidad de transferencia de custodia automática (LACT) y bombas centrífugas multietapa de inyección a oleoductos troncales.",
+        "fuente_id": "ypf-sec-20f-2025",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Loma Campana evacuation to Oldelval / OTASA / VMOS)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Fluido multifásico shale oil",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            208,
+            240
+          ],
+          [
+            278,
+            240
+          ]
+        ],
+        "flag_pos": [
+          243,
+          240
+        ],
+        "especies": "Crudo 38-42 °API + gas + agua",
+        "fase": "Bifásico",
+        "temperatura_c": "35-55",
+        "presion_bar": "8-15",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "bbl/d"
+        },
+        "nota_tecnica": "Producción recolectada desde pads no convencionales de Vaca Muerta.",
+        "fuente_id": "vista-sec-20f-2025",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Vaca Muerta light shale oil)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Emulsión de crudo desgasificada",
+        "tipo": "proceso",
+        "origen_tag": "V-101",
+        "destino_tag": "E-102",
+        "puntos": [
+          [
+            342,
+            240
+          ],
+          [
+            450,
+            240
+          ]
+        ],
+        "flag_pos": [
+          396,
+          240
+        ],
+        "especies": "Crudo liviano + agua emulsionada",
+        "fase": "Líquido",
+        "temperatura_c": "35-50",
+        "presion_bar": "7-14",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "bbl/d"
+        },
+        "nota_tecnica": "Crudo con agua emulsionada salina que requiere calentamiento y coalescencia.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Wet crude emulsion to preheat"
+      },
+      {
+        "numero": 3,
+        "nombre": "Gas asociado libre de FWKO",
+        "tipo": "subproducto",
+        "origen_tag": "V-101",
+        "destino_tag": "K-302",
+        "puntos": [
+          [
+            310,
+            294
+          ],
+          [
+            310,
+            515
+          ],
+          [
+            1150,
+            515
+          ]
+        ],
+        "flag_pos": [
+          730,
+          515
+        ],
+        "especies": "CH4, C2H6, C3H8, C4H10",
+        "fase": "Gas",
+        "temperatura_c": "35-50",
+        "presion_bar": "8-14",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Gas asociado derivado a compresión para envío a plantas de acondicionamiento.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Associated gas from primary three-phase separator"
+      },
+      {
+        "numero": 4,
+        "nombre": "Agua de formación libre",
+        "tipo": "emision",
+        "origen_tag": "V-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            292,
+            294
+          ],
+          [
+            292,
+            668
+          ],
+          [
+            1672,
+            668
+          ]
+        ],
+        "flag_pos": [
+          850,
+          668
+        ],
+        "especies": "Agua salina producida + trazas HC",
+        "fase": "Líquido",
+        "temperatura_c": "35-50",
+        "presion_bar": "2-5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/1000 bbl"
+        },
+        "nota_tecnica": "Derivada a planta de tratamiento de agua producida para reinyección o reúso en fractura.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Produced water handling & reinjection"
+      },
+      {
+        "numero": 5,
+        "nombre": "Emulsión precalentada",
+        "tipo": "proceso",
+        "origen_tag": "E-102",
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            522,
+            240
+          ],
+          [
+            634,
+            240
+          ]
+        ],
+        "flag_pos": [
+          578,
+          240
+        ],
+        "especies": "Crudo + emulsión H2O/sales",
+        "fase": "Líquido",
+        "temperatura_c": "60-70",
+        "presion_bar": "6-11",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "bbl/d"
+        },
+        "nota_tecnica": "Precalentada por recuperación térmica contra el fondo de la estabilizadora.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Preheated crude to fired heater"
+      },
+      {
+        "numero": 6,
+        "nombre": "Crudo caliente a desalador",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "V-202",
+        "puntos": [
+          [
+            710,
+            240
+          ],
+          [
+            816,
+            240
+          ]
+        ],
+        "flag_pos": [
+          763,
+          240
+        ],
+        "especies": "Crudo baja viscosidad + agua salina",
+        "fase": "Líquido",
+        "temperatura_c": "70-85",
+        "presion_bar": "5-9",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "bbl/d"
+        },
+        "nota_tecnica": "Ingresa con demulsionante y agua de dilución al campo electrostático.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Heated emulsion to electrostatic coalescer"
+      },
+      {
+        "numero": 7,
+        "nombre": "Crudo deshidratado y desalado",
+        "tipo": "proceso",
+        "origen_tag": "V-202",
+        "destino_tag": "T-301",
+        "puntos": [
+          [
+            880,
+            240
+          ],
+          [
+            1024,
+            240
+          ]
+        ],
+        "flag_pos": [
+          952,
+          240
+        ],
+        "especies": "Crudo BSW < 0,5%, sales < 100 mg/L",
+        "fase": "Líquido",
+        "temperatura_c": "70-82",
+        "presion_bar": "4-7",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "bbl/d"
+        },
+        "nota_tecnica": "Cumple especificación de agua y sales; pasa a ajuste de presión de vapor Reid.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Dehydrated crude to stabilization tower"
+      },
+      {
+        "numero": 8,
+        "nombre": "Salmuera de purga electrostática",
+        "tipo": "emision",
+        "origen_tag": "V-202",
+        "destino_tag": null,
+        "puntos": [
+          [
+            848,
+            294
+          ],
+          [
+            848,
+            632
+          ],
+          [
+            1672,
+            632
+          ]
+        ],
+        "flag_pos": [
+          1340,
+          632
+        ],
+        "especies": "Agua salina coalescida",
+        "fase": "Líquido",
+        "temperatura_c": "65-80",
+        "presion_bar": "2-4",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/1000 bbl"
+        },
+        "nota_tecnica": "Purga de salmuera desde fondo del tratador hacia tratamiento de efluentes.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Desalter brine effluent stream"
+      },
+      {
+        "numero": 9,
+        "nombre": "Gas de estabilización (C1-C4)",
+        "tipo": "subproducto",
+        "origen_tag": "T-301",
+        "destino_tag": "K-302",
+        "puntos": [
+          [
+            1054,
+            296
+          ],
+          [
+            1054,
+            480
+          ],
+          [
+            1150,
+            480
+          ],
+          [
+            1150,
+            502
+          ]
+        ],
+        "flag_pos": [
+          1096,
+          480
+        ],
+        "especies": "CH4, C2H6, C3H8, C4H10",
+        "fase": "Gas",
+        "temperatura_c": "45-65",
+        "presion_bar": "2-4",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kSm3/1000 bbl"
+        },
+        "nota_tecnica": "Livianos despojados en torre estabilizadora enviados a compresión VRU.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF: Stabilizer overhead light ends to vapor recovery"
+      },
+      {
+        "numero": 10,
+        "nombre": "Crudo estabilizado a tanques",
+        "tipo": "proceso",
+        "origen_tag": "T-301",
+        "destino_tag": "TK-401",
+        "puntos": [
+          [
+            1084,
+            240
+          ],
+          [
+            1364,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1224,
+          240
+        ],
+        "especies": "Crudo comercial Medanito / Vaca Muerta",
+        "fase": "Líquido",
+        "temperatura_c": "30-45",
+        "presion_bar": "1,5-3,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "bbl/d"
+        },
+        "nota_tecnica": "Enfriado contra la carga fresca en E-102 y aeroenfriador antes de ingresar a tanques.",
+        "fuente_id": "vista-sec-20f-2025",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Stabilized crude to fiscal storage)"
+      },
+      {
+        "numero": 11,
+        "nombre": "Vapores de tanques a VRU",
+        "tipo": "reciclo",
+        "origen_tag": "TK-401",
+        "destino_tag": "K-302",
+        "puntos": [
+          [
+            1396,
+            294
+          ],
+          [
+            1396,
+            442
+          ],
+          [
+            1188,
+            442
+          ],
+          [
+            1188,
+            476
+          ]
+        ],
+        "flag_pos": [
+          1302,
+          442
+        ],
+        "especies": "Vapores livianos C2-C5",
+        "fase": "Gas",
+        "temperatura_c": "25-35",
+        "presion_bar": "1,0-1,1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Sm3/1000 bbl"
+        },
+        "nota_tecnica": "Recuperación cerrada de vapores de tanques para reducir emisiones fugitivas de metano.",
+        "fuente_id": "vista-sec-20f-2025",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Tank vapor recovery unit VRU)"
+      },
+      {
+        "numero": 12,
+        "nombre": "Gas asociado comprimido a planta de gas",
+        "tipo": "subproducto",
+        "origen_tag": "K-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1226,
+            515
+          ],
+          [
+            1672,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1480,
+          515
+        ],
+        "especies": "Gas natural rico asociado (C1-C4)",
+        "fase": "Gas",
+        "temperatura_c": "40-55",
+        "presion_bar": "50-65",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MMm3/d"
+        },
+        "nota_tecnica": "Exportado por gasoducto de captación hacia plantas de acondicionamiento (ej. Tratayén / CPF).",
+        "fuente_id": "ypf-sec-20f-2025",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Associated gas gathering)"
+      },
+      {
+        "numero": 13,
+        "nombre": "Crudo comercial a oleoductos troncales",
+        "tipo": "proceso",
+        "origen_tag": "TK-401",
+        "destino_tag": "P-402",
+        "puntos": [
+          [
+            1428,
+            240
+          ],
+          [
+            1538,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1483,
+          240
+        ],
+        "especies": "Crudo Vaca Muerta (BSW < 0,5%, TVR < 10 psia)",
+        "fase": "Líquido",
+        "temperatura_c": "25-40",
+        "presion_bar": "1,5-3,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "bbl/base"
+        },
+        "nota_tecnica": "Succión desde tanques fiscales hacia bombas y medición automática LACT.",
+        "fuente_id": "vista-sec-20f-2025",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (OTP crude dispatch to trunk pipelines)"
+      },
+      {
+        "numero": 14,
+        "nombre": "Despacho troncal Oldelval / VMOS / OTASA",
+        "tipo": "proceso",
+        "origen_tag": "P-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1602,
+            240
+          ],
+          [
+            1672,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1637,
+          240
+        ],
+        "especies": "Crudo comercial fiscalizado",
+        "fase": "Líquido",
+        "temperatura_c": "25-40",
+        "presion_bar": "45-75",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "bbl/base"
+        },
+        "nota_tecnica": "Evacuación hacia Puerto Rosales (Oldelval), Punta Colorada (VMOS) y Chile (OTASA).",
+        "fuente_id": "ypf-sec-20f-2025",
+        "cita_ubicacion": "YPF & Vista Form 20-F FY2025 (Oldelval, VMOS & OTASA crude evacuation)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-demulsif",
+        "equipo_tag": "V-101",
+        "etiqueta": "Demulsionante",
+        "direccion": "entrada",
+        "x": 310,
+        "y": 186,
+        "dx": 0,
+        "dy": -46
+      },
+      {
+        "id": "u-fuel-gas",
+        "equipo_tag": "F-201",
+        "etiqueta": "Gas combustible",
+        "direccion": "entrada",
+        "x": 672,
+        "y": 186,
+        "dx": 0,
+        "dy": -46
+      },
+      {
+        "id": "u-hv-dc",
+        "equipo_tag": "V-202",
+        "etiqueta": "15-30 kV DC",
+        "direccion": "entrada",
+        "x": 848,
+        "y": 186,
+        "dx": 0,
+        "dy": -46
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "in-shale-oil",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Fluido multifásico pozos",
+        "formula": "Crudo + Gas + H2O",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "38-42 °API",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": "Ingreso desde baterías de shale oil en Añelo (Vaca Muerta).",
+        "fuente_id": "vista-sec-20f-2025"
+      },
+      {
+        "id": "out-crudo-comercial",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Crudo estabilizado LACT",
+        "formula": "Shale Oil",
+        "cantidad_masa": "1.000 bbl (base)",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "BSW < 0,5% · TVR < 10",
+        "corriente_num": 14,
+        "y": 240,
+        "nota": "Despacho a Oldelval, VMOS y OTASA.",
+        "fuente_id": "ypf-sec-20f-2025"
+      },
+      {
+        "id": "out-gas-asoc",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Gas asociado comprimido",
+        "formula": "CH4 + C2-C4",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "50-65 bar",
+        "corriente_num": 12,
+        "y": 515,
+        "nota": "Derivado a plantas de acondicionamiento de gas.",
+        "fuente_id": "vista-sec-20f-2025"
+      },
+      {
+        "id": "out-agua-prod",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Agua producida / salmuera",
+        "formula": "H2O + NaCl",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "A tratamiento",
+        "corriente_num": 4,
+        "y": 668,
+        "nota": "Agua libre FWKO y purga salina hacia planta de tratamiento.",
+        "fuente_id": "eu-bref-ref"
+      }
+    ]
+  },
+  {
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "producto_id": "cemento-clinker",
+    "titulo": "PFD: Molienda de Cemento Portland y Escoria Siderúrgica (Planta Loma Negra Ramallo)",
+    "norma_simbologia": "ISO 10628 / ASME",
+    "base_calculo": "1,00 t de cemento Portland compuesto / con escoria (IRAM 50000)",
+    "resumen_tecnico": "Planta exclusiva de molienda de cemento ubicada en el Parque Industrial COMIRSA (Ramallo, Buenos Aires, 500.000 t/año): opera SIN horno propio de clinkerización. Recibe clínker desde plantas integradas (Olavarría), seca escoria granulada de alto horno del polo siderúrgico vecino, dosifica gravimétricamente con yeso regulador de fraguado, muele en circuito cerrado con separador dinámico y filtra el aire de barrido en filtros de mangas antes del despacho.",
+    "nota_metodologica": "Operación y capacidad (500.000 t/año sin horno de clínker) verificadas en Loma Negra Form 20-F FY2025 Item 4; parámetros de molienda, consumo eléctrico (30-45 kWh/t) y filtración verificados desde EU JRC CLM BREF.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Recepción, secado y dosificación",
+        "x": 224,
+        "y": 40,
+        "width": 464,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Molienda en circuito cerrado",
+        "x": 706,
+        "y": 40,
+        "width": 464,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Silos y despacho",
+        "x": 1188,
+        "y": 40,
+        "width": 468,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "TK-101",
+        "nombre": "Tolvas de clínker y yeso",
+        "subtitulo": "Clínker desde Olavarría",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 330,
+        "y": 220,
+        "temperatura_op": "20-35 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": null,
+        "descripcion": "Acopio cubierto de clínker Portland importado desde plantas con horno (Olavarría) y yeso regulador de fraguado (3-5%).",
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo grinding station, no kiln)"
+      },
+      {
+        "tag": "D-102",
+        "nombre": "Secador de escoria",
+        "subtitulo": "Escoria alto horno < 1% H2O",
+        "simbolo": "dryer_bed",
+        "area_id": "area-100",
+        "x": 330,
+        "y": 510,
+        "temperatura_op": "90-120 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "H2O < 1%",
+        "descripcion": "Seca la escoria granulada de alto horno (GBFS) proveniente del polo siderúrgico San Nicolás-Ramallo (8-12% a <1% humedad).",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Slag drying prior to finish grinding"
+      },
+      {
+        "tag": "V-103",
+        "nombre": "Dosificación gravimétrica",
+        "subtitulo": "Proporción norma IRAM",
+        "simbolo": "separator",
+        "area_id": "area-100",
+        "x": 560,
+        "y": 365,
+        "temperatura_op": "25-45 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "IRAM 50000",
+        "descripcion": "Balanza dosificadora continua que regula la proporción exacta de clínker, escoria seca, adiciones calizas y yeso.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Weigh-feeder proportioning for blended cements"
+      },
+      {
+        "tag": "M-201",
+        "nombre": "Molino de cemento",
+        "subtitulo": "Solo molienda mecánica",
+        "simbolo": "mill_gin",
+        "area_id": "area-200",
+        "x": 820,
+        "y": 365,
+        "temperatura_op": "85-110 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "30-45 kWh/t",
+        "descripcion": "Molino industrial de acabado que pulveriza la mezcla sin proceso térmico de clinkerización (cero CO2 de calcinación en sitio).",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Finish cement grinding power consumption & circuit"
+      },
+      {
+        "tag": "S-202",
+        "nombre": "Separador dinámico",
+        "subtitulo": "Blaine 3.500-4.200 cm2/g",
+        "simbolo": "separator",
+        "area_id": "area-200",
+        "x": 1050,
+        "y": 220,
+        "temperatura_op": "80-100 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Blaine",
+        "descripcion": "Clasificador neumático de alta eficiencia que separa el cemento fino terminado y recircula la fracción gruesa a M-201.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: High-efficiency dynamic air separator in closed circuit"
+      },
+      {
+        "tag": "F-203",
+        "nombre": "Filtro de mangas",
+        "subtitulo": "Polvo < 20 mg/Nm3",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-200",
+        "x": 1050,
+        "y": 510,
+        "temperatura_op": "75-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "< 20 mg/Nm3",
+        "descripcion": "Recupera el cemento fino suspendido en el aire de barrido del molino y separador y libera aire filtrado a chimenea.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Baghouse fabric filter BAT-AEL for finish grinding"
+      },
+      {
+        "tag": "TK-301",
+        "nombre": "Silos de cemento",
+        "subtitulo": "Acopio por tipo IRAM",
+        "simbolo": "tank",
+        "area_id": "area-300",
+        "x": 1320,
+        "y": 365,
+        "temperatura_op": "50-75 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": null,
+        "descripcion": "Silos de almacenamiento neumático segregado para cemento Portland normal, compuesto y con escoria siderúrgica.",
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo storage & dispatch)"
+      },
+      {
+        "tag": "C-302",
+        "nombre": "Despacho granel y bolsas",
+        "subtitulo": "500.000 t/año nominales",
+        "simbolo": "extruder",
+        "area_id": "area-300",
+        "x": 1545,
+        "y": 365,
+        "temperatura_op": "40-65 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "500 kt/año",
+        "descripcion": "Carga de camiones tolva a granel y línea de embolsado paletizado para el corredor industrial Rosario-Buenos Aires.",
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo 0.5 Mt/y cement capacity)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Clínker Portland y yeso",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "TK-101",
+        "puntos": [
+          [
+            208,
+            220
+          ],
+          [
+            298,
+            220
+          ]
+        ],
+        "flag_pos": [
+          253,
+          220
+        ],
+        "especies": "Clínker (C3S/C2S) + CaSO4·2H2O",
+        "fase": "Sólido",
+        "temperatura_c": "20-35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Clínker ferroviario/camión desde Olavarría + 3-5% de yeso regulador.",
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Clinker supply to Ramallo)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Escoria granulada húmeda (GBFS)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "D-102",
+        "puntos": [
+          [
+            208,
+            510
+          ],
+          [
+            296,
+            510
+          ]
+        ],
+        "flag_pos": [
+          252,
+          510
+        ],
+        "especies": "Escoria alto horno (CaO-SiO2-Al2O3) + H2O",
+        "fase": "Sólido",
+        "temperatura_c": "20-30",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Subproducto siderúrgico vítreo con propiedades hidráulicas latentes.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Granulated blast furnace slag feed"
+      },
+      {
+        "numero": 3,
+        "nombre": "Clínker y yeso a balanza",
+        "tipo": "proceso",
+        "origen_tag": "TK-101",
+        "destino_tag": "V-103",
+        "puntos": [
+          [
+            362,
+            220
+          ],
+          [
+            560,
+            220
+          ],
+          [
+            560,
+            312
+          ]
+        ],
+        "flag_pos": [
+          468,
+          220
+        ],
+        "especies": "Clínker + yeso",
+        "fase": "Sólido",
+        "temperatura_c": "20-35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Alimentación gravimétrica continua desde tolvas.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Clinker and gypsum feed to proportioning"
+      },
+      {
+        "numero": 4,
+        "nombre": "Escoria siderúrgica seca",
+        "tipo": "proceso",
+        "origen_tag": "D-102",
+        "destino_tag": "V-103",
+        "puntos": [
+          [
+            364,
+            510
+          ],
+          [
+            560,
+            510
+          ],
+          [
+            560,
+            418
+          ]
+        ],
+        "flag_pos": [
+          468,
+          510
+        ],
+        "especies": "Escoria seca (<1% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "65-85",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Escoria secada lista para co-molienda o molienda separada.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Dried slag to finish grinding"
+      },
+      {
+        "numero": 5,
+        "nombre": "Mezcla dosificada a molino",
+        "tipo": "proceso",
+        "origen_tag": "V-103",
+        "destino_tag": "M-201",
+        "puntos": [
+          [
+            592,
+            365
+          ],
+          [
+            778,
+            365
+          ]
+        ],
+        "flag_pos": [
+          685,
+          365
+        ],
+        "especies": "Clínker + escoria + yeso",
+        "fase": "Sólido",
+        "temperatura_c": "30-50",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Carga total equivalente a 1,00 t de cemento terminado por conservación de masa.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Blended cement mill feed"
+      },
+      {
+        "numero": 6,
+        "nombre": "Material molido a separador",
+        "tipo": "proceso",
+        "origen_tag": "M-201",
+        "destino_tag": "S-202",
+        "puntos": [
+          [
+            862,
+            365
+          ],
+          [
+            932,
+            365
+          ],
+          [
+            932,
+            220
+          ],
+          [
+            1018,
+            220
+          ]
+        ],
+        "flag_pos": [
+          932,
+          290
+        ],
+        "especies": "Polvo de cemento (finos + gruesos)",
+        "fase": "Sólido",
+        "temperatura_c": "85-105",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Descarga del molino elevada hacia el clasificador dinámico.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Mill discharge to dynamic separator"
+      },
+      {
+        "numero": 7,
+        "nombre": "Rechazo grueso en reciclo",
+        "tipo": "reciclo",
+        "origen_tag": "S-202",
+        "destino_tag": "M-201",
+        "puntos": [
+          [
+            1050,
+            166
+          ],
+          [
+            1050,
+            108
+          ],
+          [
+            820,
+            108
+          ],
+          [
+            820,
+            326
+          ]
+        ],
+        "flag_pos": [
+          935,
+          108
+        ],
+        "especies": "Partículas > 45 um",
+        "fase": "Sólido",
+        "temperatura_c": "80-95",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Retorno de fracción gruesa al molino para cerrar el circuito y ahorrar energía.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Coarse reject recycle in closed-circuit grinding"
+      },
+      {
+        "numero": 8,
+        "nombre": "Aire cargado con cemento fino",
+        "tipo": "proceso",
+        "origen_tag": "S-202",
+        "destino_tag": "F-203",
+        "puntos": [
+          [
+            1050,
+            274
+          ],
+          [
+            1050,
+            464
+          ]
+        ],
+        "flag_pos": [
+          1050,
+          372
+        ],
+        "especies": "Aire + cemento Portland fino",
+        "fase": "Bifásico",
+        "temperatura_c": "80-95",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Corriente neumática fina conducida al filtro de mangas recuperador.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Separator fines air stream to baghouse"
+      },
+      {
+        "numero": 9,
+        "nombre": "Cemento fino recuperado a silos",
+        "tipo": "proceso",
+        "origen_tag": "F-203",
+        "destino_tag": "TK-301",
+        "puntos": [
+          [
+            1084,
+            510
+          ],
+          [
+            1222,
+            510
+          ],
+          [
+            1222,
+            365
+          ],
+          [
+            1288,
+            365
+          ]
+        ],
+        "flag_pos": [
+          1222,
+          438
+        ],
+        "especies": "Cemento Portland con escoria",
+        "fase": "Sólido",
+        "temperatura_c": "65-85",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Producto terminado en especificación IRAM 50000 transportado a silos.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Product cement transfer to silos"
+      },
+      {
+        "numero": 10,
+        "nombre": "Aire filtrado a chimenea",
+        "tipo": "emision",
+        "origen_tag": "F-203",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1050,
+            560
+          ],
+          [
+            1050,
+            648
+          ],
+          [
+            1672,
+            648
+          ]
+        ],
+        "flag_pos": [
+          1370,
+          648
+        ],
+        "especies": "Aire limpio + vapor H2O (<20 mg/Nm3 polvo)",
+        "fase": "Gas",
+        "temperatura_c": "70-85",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Emisión abatida por mangas filtrantes sin gases de combustión de horno.",
+        "fuente_id": "eu-bref-clm",
+        "cita_ubicacion": "EU CLM BREF: Baghouse clean exhaust air"
+      },
+      {
+        "numero": 11,
+        "nombre": "Extracción de silos a despacho",
+        "tipo": "proceso",
+        "origen_tag": "TK-301",
+        "destino_tag": "C-302",
+        "puntos": [
+          [
+            1352,
+            365
+          ],
+          [
+            1500,
+            365
+          ]
+        ],
+        "flag_pos": [
+          1426,
+          365
+        ],
+        "especies": "Cemento Portland / escoria",
+        "fase": "Sólido",
+        "temperatura_c": "45-70",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Descarga por aerodeslizadores hacia cargadores a granel y embolsadoras.",
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo dispatch)"
+      },
+      {
+        "numero": 12,
+        "nombre": "Cemento Portland despachado",
+        "tipo": "proceso",
+        "origen_tag": "C-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1590,
+            365
+          ],
+          [
+            1672,
+            365
+          ]
+        ],
+        "flag_pos": [
+          1631,
+          365
+        ],
+        "especies": "Cemento Portland con escoria (IRAM 50000)",
+        "fase": "Sólido",
+        "temperatura_c": "40-65",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t cemento"
+        },
+        "nota_tecnica": "Despacho a granel y en bolsas desde Parque Industrial COMIRSA (Ramallo).",
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo 500.000 t/año)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-gas-secador",
+        "equipo_tag": "D-102",
+        "etiqueta": "Gas natural secado",
+        "direccion": "entrada",
+        "x": 330,
+        "y": 454,
+        "dx": 0,
+        "dy": -46
+      },
+      {
+        "id": "u-elec-molino",
+        "equipo_tag": "M-201",
+        "etiqueta": "Energía eléctrica",
+        "direccion": "entrada",
+        "x": 782,
+        "y": 326,
+        "dx": -48,
+        "dy": -36
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "in-clinker-yeso",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Clínker + yeso",
+        "formula": "C3S/C2S + CaSO4·2H2O",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Desde Olavarría",
+        "corriente_num": 1,
+        "y": 220,
+        "nota": "Clínker fabricado en plantas con horno vía seca.",
+        "fuente_id": "lomanegra-sec-20f-2025"
+      },
+      {
+        "id": "in-escoria-gbfs",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Escoria alto horno",
+        "formula": "GBFS",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "8-12% H2O inicial",
+        "corriente_num": 2,
+        "y": 510,
+        "nota": "Escoria granulada del polo siderúrgico San Nicolás-Ramallo.",
+        "fuente_id": "eu-bref-clm"
+      },
+      {
+        "id": "out-cemento-ramallo",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Cemento con escoria",
+        "formula": "IRAM 50000",
+        "cantidad_masa": "1,00 t (base)",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Blaine 3.500-4.200",
+        "corriente_num": 12,
+        "y": 365,
+        "nota": "Capacidad nominal de molienda: 500.000 t/año.",
+        "fuente_id": "lomanegra-sec-20f-2025"
+      },
+      {
+        "id": "out-aire-filtrado",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Aire filtrado mangas",
+        "formula": "Aire + H2O",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "<20 mg/Nm3 polvo",
+        "corriente_num": 10,
+        "y": 648,
+        "nota": "Sin emisiones de descarbonatación en sitio (sin horno).",
+        "fuente_id": "eu-bref-clm"
+      }
+    ]
+  },
+  {
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "producto_id": "petroquimica",
+    "titulo": "PFD: Síntesis de Etilbenceno, Estireno Monómero, Caucho SBR y Poliestireno (Pampa PGSM y Zárate)",
+    "norma_simbologia": "ISO 10628 / ASME",
+    "base_calculo": "1,00 t de estireno monómero C8H8 (9,60 kmol) -> SBR (PGSM) y Poliestireno (Zárate)",
+    "resumen_tecnico": "Cadena estirénica integrada operada por Pampa Energía S.A. entre Puerto General San Martín (Santa Fe) y Zárate (Buenos Aires): alquilación catalítica de benceno y etileno a etilbenceno (180.000 t/año), deshidrogenación catalítica con vapor sobrecalentado a estireno monómero (160.000 t/año), destilación al vacío con reciclo cerrado de etilbenceno no convertido, copolimerización en emulsión con butadieno a caucho sintético SBR (55.000 t/año en PGSM) y polimerización térmica/en masa a poliestireno (65.000 t/año en Zárate).",
+    "nota_metodologica": "Capacidades nominales por unidad verificadas en Pampa Energía Form 20-F FY2025 Item 4; estequiometría, condiciones de reacción y reciclo de etilbenceno verificados desde EU JRC LVOC BREF (2017) y EU Polymers BREF.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Etilbenceno (PGSM)",
+        "x": 224,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Deshidrogenación",
+        "x": 586,
+        "y": 40,
+        "width": 260,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Purificación al vacío",
+        "x": 864,
+        "y": 40,
+        "width": 360,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Caucho SBR y Poliestireno",
+        "x": 1242,
+        "y": 40,
+        "width": 414,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "R-101",
+        "nombre": "Reactor de alquilación",
+        "subtitulo": "C6H6 + C2H4 -> EB",
+        "simbolo": "reactor",
+        "area_id": "area-100",
+        "x": 310,
+        "y": 240,
+        "temperatura_op": "160-240 °C",
+        "presion_op": "15-25 bar",
+        "reaccion": "C6H6 + C2H4 -> C8H10 (exotérmica)",
+        "condicion_critica": "Zeolita",
+        "descripcion": "Alquila benceno con etileno sobre catalizador zeolítico selectivo para producir etilbenceno (EB) con mínimo polialquilado.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Ethylbenzene synthesis by zeolite alkylation"
+      },
+      {
+        "tag": "T-102",
+        "nombre": "Destilación etilbenceno",
+        "subtitulo": "180.000 t/año EB (PGSM)",
+        "simbolo": "column",
+        "area_id": "area-100",
+        "x": 488,
+        "y": 240,
+        "temperatura_op": "80-165 °C",
+        "presion_op": "1,2-2,5 bar",
+        "reaccion": null,
+        "condicion_critica": "180 kt/año",
+        "descripcion": "Recupera benceno en exceso por cabeza hacia R-101 y entrega etilbenceno purificado hacia la sección de deshidrogenación.",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (PGSM 180.000 t/año ethylbenzene)"
+      },
+      {
+        "tag": "R-202",
+        "nombre": "Reactores deshidrogenación",
+        "subtitulo": "600-640 °C con vapor",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 716,
+        "y": 240,
+        "temperatura_op": "600-640 °C",
+        "presion_op": "0,4-0,8 bar",
+        "reaccion": "C8H10 -> C8H8 + H2 (endotérmica)",
+        "condicion_critica": "620 °C / vacío",
+        "descripcion": "Deshidrogenación catalítica en lecho fijo de óxido de hierro-potasio con vapor sobrecalentado (relación vapor/EB ~1,5-2,0) bajo vacío.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Ethylbenzene adiabatic dehydrogenation to styrene"
+      },
+      {
+        "tag": "V-301",
+        "nombre": "Separador trifásico",
+        "subtitulo": "Gas H2 / agua / crudo SM",
+        "simbolo": "separator",
+        "area_id": "area-300",
+        "x": 954,
+        "y": 240,
+        "temperatura_op": "40-50 °C",
+        "presion_op": "0,6-1,0 bar",
+        "reaccion": null,
+        "condicion_critica": null,
+        "descripcion": "Condensa el efluente de reacción y separa gas rico en hidrógeno (H2), agua de proceso condensada y estireno crudo.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Quench & three-phase off-gas/water/crude styrene separation"
+      },
+      {
+        "tag": "T-302",
+        "nombre": "Columnas al vacío SM",
+        "subtitulo": "160.000 t/año estireno",
+        "simbolo": "column",
+        "area_id": "area-300",
+        "x": 1134,
+        "y": 240,
+        "temperatura_op": "55-115 °C",
+        "presion_op": "0,08-0,25 bar",
+        "reaccion": null,
+        "condicion_critica": "Vacío + inhib.",
+        "descripcion": "Tren de fraccionamiento al vacío con inhibidores térmicos (TBC/DNBP) que recicla etilbenceno no convertido y purifica estireno (>99,8%).",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (PGSM 160.000 t/año styrene monomer)"
+      },
+      {
+        "tag": "R-401",
+        "nombre": "Reactores emulsión SBR",
+        "subtitulo": "Estireno + butadieno PGSM",
+        "simbolo": "reactor",
+        "area_id": "area-400",
+        "x": 1344,
+        "y": 220,
+        "temperatura_op": "5-10 °C",
+        "presion_op": "3-6 bar",
+        "reaccion": "n C8H8 + m C4H6 -> Caucho SBR",
+        "condicion_critica": "5 °C frío",
+        "descripcion": "Copolimerización radicalaria en emulsión fría de estireno (~23,5%) y 1,3-butadieno (~76,5%) en tren de reactores encamisados.",
+        "fuente_id": "eu-bref-polymers",
+        "cita_ubicacion": "EU Polymers BREF: Cold emulsion SBR copolymerization"
+      },
+      {
+        "tag": "D-402",
+        "nombre": "Coagulación y secado SBR",
+        "subtitulo": "55.000 t/año fardos SBR",
+        "simbolo": "dryer_bed",
+        "area_id": "area-400",
+        "x": 1554,
+        "y": 220,
+        "temperatura_op": "70-105 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "55 kt/año",
+        "descripcion": "Stripping de monómeros residuales, coagulación del látex SBR, lavado, secado de miga y prensado en fardos para neumáticos.",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (PGSM 55.000 t/año synthetic rubber SBR)"
+      },
+      {
+        "tag": "R-403",
+        "nombre": "Polimerización masa PS",
+        "subtitulo": "Estireno -> Poliestireno",
+        "simbolo": "reactor",
+        "area_id": "area-400",
+        "x": 1344,
+        "y": 515,
+        "temperatura_op": "110-180 °C",
+        "presion_op": "1-5 bar",
+        "reaccion": "n C8H8 -> -(CH2-CH(C6H5))n-",
+        "condicion_critica": "GPPS / HIPS",
+        "descripcion": "Polimerización continua en masa térmica de estireno (con polibutadieno en grado alto impacto HIPS) en la planta de Zárate.",
+        "fuente_id": "eu-bref-polymers",
+        "cita_ubicacion": "EU Polymers BREF: Continuous mass polymerization of GPPS & HIPS"
+      },
+      {
+        "tag": "EX-404",
+        "nombre": "Extrusión peletizado PS",
+        "subtitulo": "65.000 t/año en Zárate",
+        "simbolo": "extruder",
+        "area_id": "area-400",
+        "x": 1554,
+        "y": 515,
+        "temperatura_op": "190-230 °C",
+        "presion_op": "1-3 bar",
+        "reaccion": null,
+        "condicion_critica": "65 kt/año",
+        "descripcion": "Desvolatilización al vacío de estireno residual, extrusión, corte en pellets y despacho de resinas GPPS/HIPS.",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (Zárate 65.000 t/año polystyrene)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Benceno y etileno frescos",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            208,
+            240
+          ],
+          [
+            274,
+            240
+          ]
+        ],
+        "flag_pos": [
+          241,
+          240
+        ],
+        "especies": "C6H6 (reforming PGSM) + C2H4",
+        "fase": "Bifásico",
+        "temperatura_c": "35-60",
+        "presion_bar": "18-25",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Benceno provisto por la unidad de reformación de PGSM y etileno cautivo/externo.",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (PGSM aromatics & captive ethylene)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Efluente crudo de alquilación",
+        "tipo": "proceso",
+        "origen_tag": "R-101",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            346,
+            240
+          ],
+          [
+            458,
+            240
+          ]
+        ],
+        "flag_pos": [
+          402,
+          240
+        ],
+        "especies": "C8H10 + C6H6 en exceso + polietilbencenos",
+        "fase": "Líquido",
+        "temperatura_c": "170-210",
+        "presion_bar": "8-15",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Enviado a columnas de separación de benceno y etilbenceno.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Alkylation reactor effluent"
+      },
+      {
+        "numero": 3,
+        "nombre": "Benceno no convertido (reciclo)",
+        "tipo": "reciclo",
+        "origen_tag": "T-102",
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            488,
+            184
+          ],
+          [
+            488,
+            118
+          ],
+          [
+            310,
+            118
+          ],
+          [
+            310,
+            186
+          ]
+        ],
+        "flag_pos": [
+          399,
+          118
+        ],
+        "especies": "C6H6 (>99%)",
+        "fase": "Líquido",
+        "temperatura_c": "65-80",
+        "presion_bar": "15-22",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Recirculado a R-101 para sostener relación molar benceno/etileno selectiva.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Excess benzene recycle loop"
+      },
+      {
+        "numero": 4,
+        "nombre": "Etilbenceno purificado a deshidrogenación",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            518,
+            240
+          ],
+          [
+            680,
+            240
+          ]
+        ],
+        "flag_pos": [
+          599,
+          240
+        ],
+        "especies": "C8H10 (>99,5%)",
+        "fase": "Bifásico",
+        "temperatura_c": "140 -> 580",
+        "presion_bar": "0,8-1,5",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.04,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Vaporizado y mezclado con vapor sobrecalentado antes de entrar a R-202.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Ethylbenzene consumption (~1,04 t EB/t SM)"
+      },
+      {
+        "numero": 5,
+        "nombre": "Efluente de deshidrogenación",
+        "tipo": "proceso",
+        "origen_tag": "R-202",
+        "destino_tag": "V-301",
+        "puntos": [
+          [
+            752,
+            240
+          ],
+          [
+            922,
+            240
+          ]
+        ],
+        "flag_pos": [
+          837,
+          240
+        ],
+        "especies": "C8H8 + C8H10 + H2 + H2O vapor",
+        "fase": "Bifásico",
+        "temperatura_c": "580 -> 45",
+        "presion_bar": "0,6-0,9",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Enfriado en recuperadores de calor y condensador antes de separación trifásica.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Dehydrogenation reactor effluent cooling"
+      },
+      {
+        "numero": 6,
+        "nombre": "Gas combustible rico en H2",
+        "tipo": "subproducto",
+        "origen_tag": "V-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            954,
+            186
+          ],
+          [
+            954,
+            96
+          ],
+          [
+            1672,
+            96
+          ]
+        ],
+        "flag_pos": [
+          1260,
+          96
+        ],
+        "especies": "H2 (~85% mol), CH4, CO2",
+        "fase": "Gas",
+        "temperatura_c": "40-50",
+        "presion_bar": "1-5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Aprovechado como combustible de proceso en el sobrecalentador de vapor.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Hydrogen-rich off-gas fuel recovery"
+      },
+      {
+        "numero": 7,
+        "nombre": "Condensado de proceso acuoso",
+        "tipo": "emision",
+        "origen_tag": "V-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            954,
+            294
+          ],
+          [
+            954,
+            658
+          ],
+          [
+            1672,
+            658
+          ]
+        ],
+        "flag_pos": [
+          1260,
+          658
+        ],
+        "especies": "H2O condensada con trazas aromáticas",
+        "fase": "Líquido",
+        "temperatura_c": "40-50",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Enviado a stripping de aromáticos y reaprovechamiento como agua de caldera.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Process condensate steam stripping & reuse"
+      },
+      {
+        "numero": 8,
+        "nombre": "Estireno crudo a destilación al vacío",
+        "tipo": "proceso",
+        "origen_tag": "V-301",
+        "destino_tag": "T-302",
+        "puntos": [
+          [
+            986,
+            240
+          ],
+          [
+            1104,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1045,
+          240
+        ],
+        "especies": "C8H8 (~60%) + C8H10 (~38%) + tolueno/benceno",
+        "fase": "Líquido",
+        "temperatura_c": "40-50",
+        "presion_bar": "0,2-0,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Mezcla orgánica inhibida térmicamente antes de ingresar al tren de vacío.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Crude styrene distillation feed"
+      },
+      {
+        "numero": 9,
+        "nombre": "Etilbenceno no convertido (reciclo)",
+        "tipo": "reciclo",
+        "origen_tag": "T-302",
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            1134,
+            184
+          ],
+          [
+            1134,
+            136
+          ],
+          [
+            716,
+            136
+          ],
+          [
+            716,
+            186
+          ]
+        ],
+        "flag_pos": [
+          924,
+          136
+        ],
+        "especies": "C8H10 reciclado",
+        "fase": "Líquido",
+        "temperatura_c": "65-85",
+        "presion_bar": "0,2-1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Retorna íntegramente a deshidrogenación para elevar la conversión global.",
+        "fuente_id": "eu-bref-lvoc-2017",
+        "cita_ubicacion": "EU LVOC BREF (2017): Unreacted EB recycle from EB/SM splitter"
+      },
+      {
+        "numero": 10,
+        "nombre": "Estireno monómero a unidad SBR (PGSM)",
+        "tipo": "proceso",
+        "origen_tag": "T-302",
+        "destino_tag": "R-401",
+        "puntos": [
+          [
+            1164,
+            220
+          ],
+          [
+            1308,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1236,
+          220
+        ],
+        "especies": "C8H8 (>99,8%)",
+        "fase": "Líquido",
+        "temperatura_c": "20-30",
+        "presion_bar": "2-4",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t SM (base)"
+        },
+        "nota_tecnica": "Transferido internamente en PGSM para copolimerización con 1,3-butadieno.",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (PGSM integrated SM -> SBR)"
+      },
+      {
+        "numero": 11,
+        "nombre": "Estireno monómero a Zárate (PS)",
+        "tipo": "proceso",
+        "origen_tag": "T-302",
+        "destino_tag": "R-403",
+        "puntos": [
+          [
+            1164,
+            260
+          ],
+          [
+            1202,
+            260
+          ],
+          [
+            1202,
+            515
+          ],
+          [
+            1308,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1202,
+          390
+        ],
+        "especies": "C8H8 (>99,8%, inhibido con TBC)",
+        "fase": "Líquido",
+        "temperatura_c": "15-25",
+        "presion_bar": "1-3",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Estireno despachado desde PGSM hacia la planta de poliestireno de Pampa en Zárate.",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (SM supply from PGSM to Zárate PS)"
+      },
+      {
+        "numero": 12,
+        "nombre": "1,3-Butadieno fresco (co-monómero)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-401",
+        "puntos": [
+          [
+            208,
+            608
+          ],
+          [
+            1268,
+            608
+          ],
+          [
+            1268,
+            252
+          ],
+          [
+            1308,
+            252
+          ]
+        ],
+        "flag_pos": [
+          640,
+          608
+        ],
+        "especies": "C4H6 (1,3-Butadieno)",
+        "fase": "Líquido",
+        "temperatura_c": "10-20",
+        "presion_bar": "4-6",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SBR"
+        },
+        "nota_tecnica": "Co-monómero mayoritario (~76,5% en masa del caucho SBR).",
+        "fuente_id": "eu-bref-polymers",
+        "cita_ubicacion": "EU Polymers BREF: 1,3-Butadiene feed to SBR emulsion reactors"
+      },
+      {
+        "numero": 13,
+        "nombre": "Látex SBR a coagulación y secado",
+        "tipo": "proceso",
+        "origen_tag": "R-401",
+        "destino_tag": "D-402",
+        "puntos": [
+          [
+            1380,
+            220
+          ],
+          [
+            1520,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1450,
+          220
+        ],
+        "especies": "Látex copolímero estireno-butadieno",
+        "fase": "Bifásico",
+        "temperatura_c": "10-40",
+        "presion_bar": "1-3",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SBR"
+        },
+        "nota_tecnica": "Pasa a desgasificado de monómeros no reaccionados, coagulación y secado de miga.",
+        "fuente_id": "eu-bref-polymers",
+        "cita_ubicacion": "EU Polymers BREF: SBR latex stripping & crumb drying"
+      },
+      {
+        "numero": 14,
+        "nombre": "Caucho sintético SBR (PGSM)",
+        "tipo": "proceso",
+        "origen_tag": "D-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1588,
+            220
+          ],
+          [
+            1672,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1630,
+          220
+        ],
+        "especies": "Caucho SBR en fardos (PGSM)",
+        "fase": "Sólido",
+        "temperatura_c": "30-45",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Capacidad nominal de 55.000 t/año en Puerto General San Martín (Santa Fe).",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (55.000 t/año SBR)"
+      },
+      {
+        "numero": 15,
+        "nombre": "Poliestireno fundido a desvolatilización",
+        "tipo": "proceso",
+        "origen_tag": "R-403",
+        "destino_tag": "EX-404",
+        "puntos": [
+          [
+            1380,
+            515
+          ],
+          [
+            1508,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1444,
+          515
+        ],
+        "especies": "-(CH2-CH(C6H5))n- fundido",
+        "fase": "Líquido",
+        "temperatura_c": "180-225",
+        "presion_bar": "1-4",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t PS"
+        },
+        "nota_tecnica": "Polímero desvolatilizado al vacío para reciclar trazas de estireno.",
+        "fuente_id": "eu-bref-polymers",
+        "cita_ubicacion": "EU Polymers BREF: Polystyrene devolatilization & extrusion"
+      },
+      {
+        "numero": 16,
+        "nombre": "Pellets de Poliestireno GPPS / HIPS (Zárate)",
+        "tipo": "proceso",
+        "origen_tag": "EX-404",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1600,
+            515
+          ],
+          [
+            1672,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1636,
+          515
+        ],
+        "especies": "Poliestireno cristal y alto impacto",
+        "fase": "Sólido",
+        "temperatura_c": "35-45",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SM"
+        },
+        "nota_tecnica": "Capacidad nominal de 65.000 t/año en Zárate (Buenos Aires).",
+        "fuente_id": "pampa-sec-20f-2025",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 (65.000 t/año polystyrene)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-vapor-desh",
+        "equipo_tag": "R-202",
+        "etiqueta": "Vapor sobrecalentado",
+        "direccion": "entrada",
+        "x": 716,
+        "y": 296,
+        "dx": 0,
+        "dy": 64
+      },
+      {
+        "id": "u-refrig-sbr",
+        "equipo_tag": "R-401",
+        "etiqueta": "Refrigeración -5 °C",
+        "direccion": "entrada",
+        "x": 1344,
+        "y": 164,
+        "dx": 0,
+        "dy": -44
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "in-bz-et",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Benceno + Etileno",
+        "formula": "C6H6 + C2H4",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Grado petroquímico",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": "Benceno de reformación PGSM y etileno.",
+        "fuente_id": "pampa-sec-20f-2025"
+      },
+      {
+        "id": "in-butadieno",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "1,3-Butadieno",
+        "formula": "C4H6",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Co-monómero SBR",
+        "corriente_num": 12,
+        "y": 608,
+        "nota": "Alimentación de co-monómero para la unidad SBR en PGSM.",
+        "fuente_id": "eu-bref-polymers"
+      },
+      {
+        "id": "out-h2-fuel",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Gas combustible H2",
+        "formula": "H2 (~85% mol)",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "A hornos vapor",
+        "corriente_num": 6,
+        "y": 96,
+        "nota": "Hidrógeno coproducido en deshidrogenación de EB.",
+        "fuente_id": "eu-bref-lvoc-2017"
+      },
+      {
+        "id": "out-sbr",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Caucho SBR (PGSM)",
+        "formula": "Estireno-Butadieno",
+        "cantidad_masa": "55.000 t/año cap.",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Fardos SBR",
+        "corriente_num": 14,
+        "y": 220,
+        "nota": "Planta Puerto General San Martín (Santa Fe).",
+        "fuente_id": "pampa-sec-20f-2025"
+      },
+      {
+        "id": "out-ps",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Poliestireno (Zárate)",
+        "formula": "GPPS / HIPS",
+        "cantidad_masa": "65.000 t/año cap.",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Pellets",
+        "corriente_num": 16,
+        "y": 515,
+        "nota": "Planta Zárate (Buenos Aires).",
+        "fuente_id": "pampa-sec-20f-2025"
+      },
+      {
+        "id": "out-cond-proc",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Condensado de proceso",
+        "formula": "H2O + trazas",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "A stripping",
+        "corriente_num": 7,
+        "y": 658,
+        "nota": "Agua condensada enviada a recuperación y tratamiento.",
+        "fuente_id": "eu-bref-lvoc-2017"
+      }
+    ]
+  },
+  {
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "titulo": "PFD: Refinación de Conversión Total — Coqueo Retardado, FCC e Hidrotratamiento ULSD (Refinería Campana)",
+    "norma_simbologia": "ISO 10628 / ASME",
+    "base_calculo": "85,3 kbbl/d crudo procesado en 2023 (cap. nominal 95,0 kbbl/d · 94,8 kbbl/d productos)",
+    "resumen_tecnico": "Diagrama de la Refinería Campana de Pan American Energy (AXION energy, inversión USD 1.500 M): desalado y destilación atmosférica/vacío (ATU/CVU), mayor unidad de Coqueo Retardado de Argentina (235.000 L/h pitch), craqueo catalítico fluido (FCC), tres unidades de hidrotratamiento con hidrógeno SMR de Air Liquide (ULSD y naftas <10 ppm S), reformado catalítico, hidrogenación de hexano/solventes, tratamiento de gases con recuperación de azufre (-99% SO2) y despacho desde Terminal Paraná km 96,5.",
+    "nota_metodologica": "Capacidades nominales, balance 2023 (85,3 kbbl/d crudo -> 38,6 gasoil, 25,0 naftas, 6,8 Jet A-1, 8,4 coque, 6,1 GLP, 5,4 fuel oil, 0,6 hexano/solventes) y listado exacto de unidades verificados en Prospecto CNV PAE EF 2024 (págs. 20–22) y ficha oficial Delayed Coker; condiciones operativas verificadas desde EU JRC REF BREF (2015).",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Desalado y destilación",
+        "x": 224,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Conversión profunda",
+        "x": 586,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Hidrotratamiento y químicos",
+        "x": 948,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Azufre y terminal fluvial",
+        "x": 1310,
+        "y": 40,
+        "width": 346,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "V-101",
+        "nombre": "Desalador electrostático",
+        "subtitulo": "Remoción agua y sales",
+        "simbolo": "separator",
+        "area_id": "area-100",
+        "x": 310,
+        "y": 240,
+        "temperatura_op": "120-140 °C",
+        "presion_op": "8-12 bar",
+        "reaccion": null,
+        "condicion_critica": "Desalado",
+        "descripcion": "Lava y separa sales y agua emulsionada del crudo Escalante (77%) y Medanito (23%) antes del ingreso a hornos y destilación.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF (2015): Crude oil electrostatic desalting"
+      },
+      {
+        "tag": "T-102",
+        "nombre": "Destilación ATU / CVU",
+        "subtitulo": "95.000 bbl/d nominales",
+        "simbolo": "column",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 240,
+        "temperatura_op": "350-400 °C",
+        "presion_op": "0,05-2,5 bar",
+        "reaccion": null,
+        "condicion_critica": "95 kbbl/d",
+        "descripcion": "Unidades de destilación atmosférica y al vacío que fraccionan crudo en naftas, kerosén, gasoil, gasoil de vacío (VGO) y pitch.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (ATU/CVU; 95.000 bbl/d cap., 85,3 kbbl/d en 2023)"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Coqueo Retardado (Coker)",
+        "subtitulo": "235.000 L/h de pitch",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 758,
+        "y": 210,
+        "temperatura_op": "485-505 °C",
+        "presion_op": "1,5-3,5 bar",
+        "reaccion": null,
+        "condicion_critica": "235 m3/h",
+        "descripcion": "Mayor unidad de coqueo retardado de Argentina (inaugurada a fines de 2020): convierte residuo pesado en destilados livianos y 8,4 kbbl/d de coque verde.",
+        "fuente_id": "axion-refineria-coker-2023",
+        "cita_ubicacion": "AXION energy Ficha técnica Delayed Coker (235.000 L/h pitch) + PAE EF 2024 pág. 21"
+      },
+      {
+        "tag": "R-202",
+        "nombre": "Craqueo Catalítico FCC",
+        "subtitulo": "VGO a naftas y GLP",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 758,
+        "y": 505,
+        "temperatura_op": "510-540 °C",
+        "presion_op": "1,8-2,8 bar",
+        "reaccion": null,
+        "condicion_critica": "FCC lecho fluid.",
+        "descripcion": "Convierte catalíticamente gasoil de vacío en nafta de alto octanaje, GLP (6,1 kbbl/d en 2023) y gasoil liviano de ciclo.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (unidad de craqueo catalítico en lecho fluidizado)"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Hidrotratamiento ULSD",
+        "subtitulo": "3 unidades · <10 ppm S",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1034,
+        "y": 210,
+        "temperatura_op": "320-380 °C",
+        "presion_op": "40-65 bar",
+        "reaccion": "R-SH + H2 -> R-H + H2S",
+        "condicion_critica": "< 10 ppm S",
+        "descripcion": "Tres unidades de hidrotratamiento con hidrógeno SMR de Air Liquide para remover azufre, nitrógeno y olefinas en gasoil Grado 3 y naftas.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (3 unidades de hidrotratamiento; 10 ppm S)"
+      },
+      {
+        "tag": "R-302",
+        "nombre": "Reformado catalítico",
+        "subtitulo": "Nafta alto octanaje",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1208,
+        "y": 210,
+        "temperatura_op": "490-515 °C",
+        "presion_op": "10-25 bar",
+        "reaccion": "Naftenos -> Aromáticos + H2",
+        "condicion_critica": "500 °C",
+        "descripcion": "Eleva el octanaje de cortes de nafta virgen sobre catalizador bimetálico para formular naftas Quantium y Súper.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (unidad reformadora catalítica)"
+      },
+      {
+        "tag": "R-303",
+        "nombre": "Hidrogenación solventes",
+        "subtitulo": "Hexano y alifáticos",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1120,
+        "y": 505,
+        "temperatura_op": "180-250 °C",
+        "presion_op": "20-35 bar",
+        "reaccion": null,
+        "condicion_critica": "0,6 kbbl/d",
+        "descripcion": "Procesa cortes de nafta y aguarrás para elaborar hexano (0,4 kbbl/d) y solventes alifáticos desaromatizados (0,2 kbbl/d en 2023).",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (hidrogenación de solventes y hexano)"
+      },
+      {
+        "tag": "T-401",
+        "nombre": "Tratamiento gas y azufre",
+        "subtitulo": "-99% emisiones SO2",
+        "simbolo": "column",
+        "area_id": "area-400",
+        "x": 1482,
+        "y": 210,
+        "temperatura_op": "180-320 °C",
+        "presion_op": "1,2-2,0 bar",
+        "reaccion": "2 H2S + O2 -> 2 S + 2 H2O",
+        "condicion_critica": "-99% SO2",
+        "descripcion": "Remueve H2S del gas combustible de refinería y recupera azufre elemental comercializado principalmente a la industria de fertilizantes.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (recuperación de azufre y reducción del 99% en SO2)"
+      },
+      {
+        "tag": "TK-402",
+        "nombre": "Terminal Paraná km 96,5",
+        "subtitulo": "Despacho 99.000 bbl/d",
+        "simbolo": "tank",
+        "area_id": "area-400",
+        "x": 1482,
+        "y": 505,
+        "temperatura_op": "20-38 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "99 kbbl/d",
+        "descripcion": "Parque de tanques, blending (incl. planta de lubricantes >700 kbbl/año) y muelles sobre Río Paraná de las Palmas km 96,5.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 22–23 (Terminal Campana 99.000 bbl/d; 5,6 MMm3 despachados)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Crudo Escalante (77%) y Medanito (23%)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            208,
+            240
+          ],
+          [
+            278,
+            240
+          ]
+        ],
+        "flag_pos": [
+          243,
+          240
+        ],
+        "especies": "Crudo pesado 24 °API + liviano >40 °API",
+        "fase": "Líquido",
+        "temperatura_c": "25-45",
+        "presion_bar": "6-12",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 85.3,
+          "unidad": "kbbl/d (2023)"
+        },
+        "nota_tecnica": "Recibido por ducto propio Brandsen–Campana (166 km, conectado a oleoducto YPF desde Puerto Rosales) y buques desde Termap.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–22 (85,3 kbbl/d promedio 2023; >90% upstream PAE)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Salmuera de desalado a tratamiento",
+        "tipo": "emision",
+        "origen_tag": "V-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            310,
+            294
+          ],
+          [
+            310,
+            672
+          ],
+          [
+            1672,
+            672
+          ]
+        ],
+        "flag_pos": [
+          860,
+          672
+        ],
+        "especies": "Agua salina + sedimentos de crudo",
+        "fase": "Líquido",
+        "temperatura_c": "110-130",
+        "presion_bar": "2-4",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/h"
+        },
+        "nota_tecnica": "Efluente acuoso derivado a planta de tratamiento de aguas industriales de refinería.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF (2015): Desalter brine effluent"
+      },
+      {
+        "numero": 3,
+        "nombre": "Crudo desalado precalentado",
+        "tipo": "proceso",
+        "origen_tag": "V-101",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            342,
+            240
+          ],
+          [
+            456,
+            240
+          ]
+        ],
+        "flag_pos": [
+          399,
+          240
+        ],
+        "especies": "Crudo desalado <10 lb/1000 bbl sales",
+        "fase": "Bifásico",
+        "temperatura_c": "350-375",
+        "presion_bar": "2-4",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 85.3,
+          "unidad": "kbbl/d (2023)"
+        },
+        "nota_tecnica": "Tren de precalentamiento y horno atmosférico previo a la torre ATU.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF (2015): Crude preheat train to atmospheric distillation"
+      },
+      {
+        "numero": 4,
+        "nombre": "Residuo de vacío (pitch pesado)",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            516,
+            210
+          ],
+          [
+            722,
+            210
+          ]
+        ],
+        "flag_pos": [
+          619,
+          210
+        ],
+        "especies": "Fondo de vacío pesado (>540 °C)",
+        "fase": "Líquido",
+        "temperatura_c": "370-400",
+        "presion_bar": "2-5",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 235,
+          "unidad": "m3/h cap."
+        },
+        "nota_tecnica": "Alimentación a la planta de Coqueo Retardado (235.000 L/h de capacidad).",
+        "fuente_id": "axion-refineria-coker-2023",
+        "cita_ubicacion": "AXION energy Ficha técnica Delayed Coker (235.000 litros/hora de pitch)"
+      },
+      {
+        "numero": 5,
+        "nombre": "Gasoil de vacío (VGO)",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            486,
+            296
+          ],
+          [
+            486,
+            505
+          ],
+          [
+            722,
+            505
+          ]
+        ],
+        "flag_pos": [
+          604,
+          505
+        ],
+        "especies": "Destilados pesados de vacío (360-540 °C)",
+        "fase": "Líquido",
+        "temperatura_c": "260-340",
+        "presion_bar": "2-5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Carga principal a la unidad de Craqueo Catalítico Fluido (FCC).",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (FCC feed)"
+      },
+      {
+        "numero": 6,
+        "nombre": "Nafta virgen a reformado catalítico",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "R-302",
+        "puntos": [
+          [
+            486,
+            184
+          ],
+          [
+            486,
+            110
+          ],
+          [
+            1208,
+            110
+          ],
+          [
+            1208,
+            156
+          ]
+        ],
+        "flag_pos": [
+          850,
+          110
+        ],
+        "especies": "Nafta virgen pesada C6-C10",
+        "fase": "Líquido",
+        "temperatura_c": "90-170",
+        "presion_bar": "10-20",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Corte atmosférico hidrotratado enviado a reformado catalítico para alto octanaje.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (unidad reformadora)"
+      },
+      {
+        "numero": 7,
+        "nombre": "Coque verde de petróleo (Petcoke)",
+        "tipo": "subproducto",
+        "origen_tag": "R-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            758,
+            156
+          ],
+          [
+            758,
+            76
+          ],
+          [
+            1672,
+            76
+          ]
+        ],
+        "flag_pos": [
+          1200,
+          76
+        ],
+        "especies": "Coque de petróleo bajo azufre (Escalante)",
+        "fase": "Sólido",
+        "temperatura_c": "50-80",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 8.4,
+          "unidad": "kbbl/d eq. (2023)"
+        },
+        "nota_tecnica": "Coque utilizado en la industria de calcinación (grado ánodo) y aplicaciones industriales.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 19 y 21 (8,4 kbbl/d coque en 2023)"
+      },
+      {
+        "numero": 8,
+        "nombre": "Destilados de coqueo a hidrotratamiento",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            794,
+            210
+          ],
+          [
+            998,
+            210
+          ]
+        ],
+        "flag_pos": [
+          896,
+          210
+        ],
+        "especies": "Gasoil y nafta de coqueo (con S y olefinas)",
+        "fase": "Líquido",
+        "temperatura_c": "180-320",
+        "presion_bar": "10-20",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Cortes insaturados que requieren hidrotratamiento severo para cumplir <10 ppm S.",
+        "fuente_id": "eu-bref-ref",
+        "cita_ubicacion": "EU REF BREF (2015): Coker distillates hydrotreating"
+      },
+      {
+        "numero": 9,
+        "nombre": "Nafta catalítica y destilados FCC",
+        "tipo": "proceso",
+        "origen_tag": "R-202",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            794,
+            485
+          ],
+          [
+            896,
+            485
+          ],
+          [
+            896,
+            238
+          ],
+          [
+            998,
+            238
+          ]
+        ],
+        "flag_pos": [
+          896,
+          365
+        ],
+        "especies": "Nafta FCC, LCO y cortes C3/C4",
+        "fase": "Bifásico",
+        "temperatura_c": "120-260",
+        "presion_bar": "8-15",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Flujos de conversión catalítica hacia hidrotratamiento y fraccionamiento de GLP.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (FCC to hydrotreating)"
+      },
+      {
+        "numero": 10,
+        "nombre": "Hidrógeno SMR dedicado (Air Liquide)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            208,
+            636
+          ],
+          [
+            966,
+            636
+          ],
+          [
+            966,
+            258
+          ],
+          [
+            998,
+            258
+          ]
+        ],
+        "flag_pos": [
+          590,
+          636
+        ],
+        "especies": "H2 alta pureza (2 plantas SMR contiguas)",
+        "fase": "Gas",
+        "temperatura_c": "35-45",
+        "presion_bar": "25-45",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 37400,
+          "unidad": "Nm3/h cap. SMR"
+        },
+        "nota_tecnica": "Suministro over-the-fence desde Air Liquide Argentina S.A. en Campana para hidrodesulfuración.",
+        "fuente_id": "bcra-cuit-air-liquide-argentina-sa",
+        "cita_ubicacion": "Air Liquide comunicado 17/10/2016 (37.400 Nm3/h H2 en 2 unidades SMR Campana) + BCRA CUIT 30-50085213-1"
+      },
+      {
+        "numero": 11,
+        "nombre": "Gases ácidos H2S a recuperación de azufre",
+        "tipo": "emision",
+        "origen_tag": "R-301",
+        "destino_tag": "T-401",
+        "puntos": [
+          [
+            1034,
+            156
+          ],
+          [
+            1034,
+            136
+          ],
+          [
+            1482,
+            136
+          ],
+          [
+            1482,
+            156
+          ]
+        ],
+        "flag_pos": [
+          1346,
+          136
+        ],
+        "especies": "H2S, gas ácido de aminas",
+        "fase": "Gas",
+        "temperatura_c": "40-55",
+        "presion_bar": "1,5-2,2",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/d"
+        },
+        "nota_tecnica": "Gas ácido removido en las 3 unidades de hidrotratamiento y coqueo hacia tratamiento de gases.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 21 (tratamiento de gases y reducción del 99% en SO2)"
+      },
+      {
+        "numero": 12,
+        "nombre": "Cortes de nafta/aguarrás a solventes",
+        "tipo": "proceso",
+        "origen_tag": "R-302",
+        "destino_tag": "R-303",
+        "puntos": [
+          [
+            1208,
+            266
+          ],
+          [
+            1208,
+            386
+          ],
+          [
+            1120,
+            386
+          ],
+          [
+            1120,
+            452
+          ]
+        ],
+        "flag_pos": [
+          1164,
+          386
+        ],
+        "especies": "Fracciones C6-C12 alifáticas/aromáticas",
+        "fase": "Líquido",
+        "temperatura_c": "80-160",
+        "presion_bar": "15-25",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Alimentación a la unidad de hidrogenación de solventes desaromatizados.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (unidad de hidrogenación de solventes)"
+      },
+      {
+        "numero": 13,
+        "nombre": "Gasoil ULSD (<10 ppm), Jet A-1 y naftas",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "TK-402",
+        "puntos": [
+          [
+            1034,
+            266
+          ],
+          [
+            1034,
+            340
+          ],
+          [
+            1396,
+            340
+          ],
+          [
+            1396,
+            485
+          ],
+          [
+            1450,
+            485
+          ]
+        ],
+        "flag_pos": [
+          1295,
+          340
+        ],
+        "especies": "Gasoil Grado 3 (<10 ppm S), Jet A-1, GLP",
+        "fase": "Líquido",
+        "temperatura_c": "30-45",
+        "presion_bar": "3-8",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Cumple especificaciones vigentes de azufre (Resoluciones SE 5/16, 558/19 y 576/19).",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 21 (gasoil 38,6 kbbl/d, Jet A-1 6,8 kbbl/d en 2023)"
+      },
+      {
+        "numero": 14,
+        "nombre": "Nafta reformada de alto octanaje",
+        "tipo": "proceso",
+        "origen_tag": "R-302",
+        "destino_tag": "TK-402",
+        "puntos": [
+          [
+            1244,
+            210
+          ],
+          [
+            1346,
+            210
+          ],
+          [
+            1346,
+            515
+          ],
+          [
+            1450,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1346,
+          415
+        ],
+        "especies": "Reformado RON >98 para naftas Quantium/Súper",
+        "fase": "Líquido",
+        "temperatura_c": "30-45",
+        "presion_bar": "3-6",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kbbl/d"
+        },
+        "nota_tecnica": "Base octánica para blending de naftas automotrices (25,0 kbbl/d totales en 2023).",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 21 (19,8 kbbl/d nafta auto + 5,2 otras naftas en 2023)"
+      },
+      {
+        "numero": 15,
+        "nombre": "Hexano y solventes alifáticos",
+        "tipo": "subproducto",
+        "origen_tag": "R-303",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1156,
+            505
+          ],
+          [
+            1246,
+            505
+          ],
+          [
+            1246,
+            616
+          ],
+          [
+            1624,
+            616
+          ],
+          [
+            1624,
+            525
+          ],
+          [
+            1672,
+            525
+          ]
+        ],
+        "flag_pos": [
+          1458,
+          616
+        ],
+        "especies": "Hexano (0,4 kbbl/d) + solventes (0,2 kbbl/d)",
+        "fase": "Líquido",
+        "temperatura_c": "25-35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.6,
+          "unidad": "kbbl/d (2023)"
+        },
+        "nota_tecnica": "Productos químicos alifáticos desaromatizados (38.300 m3 vendidos en 2023).",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 21 y 23 (0,4 kbbl/d hexano + 0,2 solventes; 38,3 mil m3)"
+      },
+      {
+        "numero": 16,
+        "nombre": "Azufre elemental recuperado",
+        "tipo": "subproducto",
+        "origen_tag": "T-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1512,
+            210
+          ],
+          [
+            1672,
+            210
+          ]
+        ],
+        "flag_pos": [
+          1592,
+          210
+        ],
+        "especies": "Azufre elemental (S8)",
+        "fase": "Líquido",
+        "temperatura_c": "130-145",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/d"
+        },
+        "nota_tecnica": "Comercializado principalmente hacia la industria de fertilizantes; abate 99% del SO2.",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (recuperación de azufre a fertilizantes)"
+      },
+      {
+        "numero": 17,
+        "nombre": "Combustibles refinados, Jet A-1 y GLP",
+        "tipo": "proceso",
+        "origen_tag": "TK-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1514,
+            505
+          ],
+          [
+            1592,
+            505
+          ],
+          [
+            1592,
+            380
+          ],
+          [
+            1672,
+            380
+          ]
+        ],
+        "flag_pos": [
+          1592,
+          442
+        ],
+        "especies": "Gasoil 38,6 · Naftas 25,0 · Jet A-1 6,8 · GLP 6,1 kbbl/d",
+        "fase": "Líquido",
+        "temperatura_c": "20-35",
+        "presion_bar": "1-6",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 94.8,
+          "unidad": "kbbl/d total (2023)"
+        },
+        "nota_tecnica": "Despacho por buques y camiones desde Terminal Campana (5,6 MMm3 totales en 2023).",
+        "fuente_id": "pae-prospecto-ef-2024",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 21–23 (94,8 kbbl/d totales; Terminal Campana 99 kbbl/d)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-fuel-atu",
+        "equipo_tag": "T-102",
+        "etiqueta": "Gas combustible",
+        "direccion": "entrada",
+        "x": 456,
+        "y": 184,
+        "dx": -44,
+        "dy": -38
+      },
+      {
+        "id": "u-cat-fcc",
+        "equipo_tag": "R-202",
+        "etiqueta": "Catalizador FCC",
+        "direccion": "entrada",
+        "x": 722,
+        "y": 538,
+        "dx": -52,
+        "dy": 0
+      },
+      {
+        "id": "u-ren-cepu",
+        "equipo_tag": "TK-402",
+        "etiqueta": "Renovable 60 GWh",
+        "direccion": "entrada",
+        "x": 1482,
+        "y": 448,
+        "dx": 0,
+        "dy": -44
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "in-crudo-campana",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Crudo Escalante + Medanito",
+        "formula": "77% pesado / 23% liviano",
+        "cantidad_masa": "85,3 kbbl/d (2023)",
+        "cantidad_molar": "95,0 kbbl/d cap.",
+        "fraccion_pureza": "Ducto Brandsen / Buques",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": ">90% provisto por PAE Upstream (Cerro Dragón vía Termap + Neuquén vía Oldelval/YPF).",
+        "fuente_id": "pae-prospecto-ef-2024"
+      },
+      {
+        "id": "in-h2-airliquide",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Hidrógeno SMR Air Liquide",
+        "formula": "H2 alta pureza",
+        "cantidad_masa": "37.400 Nm³/h cap.",
+        "cantidad_molar": "2 plantas SMR",
+        "fraccion_pureza": "Over-the-fence Campana",
+        "corriente_num": 10,
+        "y": 636,
+        "nota": "Suministro continuo contiguo para hidrodesulfuración ULSD.",
+        "fuente_id": "bcra-cuit-air-liquide-argentina-sa"
+      },
+      {
+        "id": "out-coque-campana",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Coque verde petróleo",
+        "formula": "C (Petcoke)",
+        "cantidad_masa": "8,4 kbbl/d eq.",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "Calcinación / industria",
+        "corriente_num": 7,
+        "y": 76,
+        "nota": "Bajo azufre (0,2% S crudo Escalante), apto calcinación ánodos.",
+        "fuente_id": "pae-prospecto-ef-2024"
+      },
+      {
+        "id": "out-azufre-campana",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Azufre elemental",
+        "formula": "S8 (-99% SO2)",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "A fertilizantes",
+        "corriente_num": 16,
+        "y": 210,
+        "nota": "Recuperado del gas ácido de hidrotratamiento.",
+        "fuente_id": "pae-prospecto-ef-2024"
+      },
+      {
+        "id": "out-combustibles-campana",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Gasoil, Naftas, Jet A-1, GLP",
+        "formula": "ULSD <10 ppm S",
+        "cantidad_masa": "94,8 kbbl/d (2023)",
+        "cantidad_molar": "5,6 MMm3/año desp.",
+        "fraccion_pureza": "Terminal Paraná km 96,5",
+        "corriente_num": 17,
+        "y": 380,
+        "nota": "Gasoil 38,6; Naftas 25,0; Jet A-1 6,8; GLP 6,1; Fuel oil 5,4 kbbl/d.",
+        "fuente_id": "pae-prospecto-ef-2024"
+      },
+      {
+        "id": "out-solventes-campana",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Hexano y solventes",
+        "formula": "C6H14 + alifáticos",
+        "cantidad_masa": "0,6 kbbl/d (2023)",
+        "cantidad_molar": "38,3 mil m3 ventas",
+        "fraccion_pureza": "Desaromatizados",
+        "corriente_num": 15,
+        "y": 525,
+        "nota": "Hexano (0,4 kbbl/d) y solventes químicos (0,2 kbbl/d).",
+        "fuente_id": "pae-prospecto-ef-2024"
+      },
+      {
+        "id": "out-salmuera-campana",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Salmuera desalador",
+        "formula": "H2O + sales",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": "s/d",
+        "fraccion_pureza": "A tratamiento",
+        "corriente_num": 2,
+        "y": 672,
+        "nota": "Derivada a planta de tratamiento de efluentes.",
+        "fuente_id": "eu-bref-ref"
       }
     ]
   }

@@ -1780,5 +1780,49 @@
     "hash": "sha256:1901cb315381db3b3cc531089f86b2a2adfb1d19bfab086c051f982677909825",
     "archivo_raw": null,
     "notas": "Expedientes ambientales de la Secretaría de Ambiente del Neuquén para infraestructura de evacuación y facilidades en Sierras Blancas (Añelo)."
+  },
+  {
+    "fuente_id": "pae-prospecto-ef-2024",
+    "nombre": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+    "organismo": "Pan American Energy, S.L. (Sucursal Argentina) / CNV",
+    "tipo": "empresa",
+    "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+    "fecha_descarga": "2026-12-04",
+    "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+    "archivo_raw": null,
+    "notas": "Prospecto CNV oficial de PAE (167 págs.): Refinería Campana 95.000 bbl/día (85,3 kbbl/d en 2023), unidades ATU/CVU/Coker/FCC/3 HDS/Reformado/Solventes/Lubricantes, 31,7% TERMAP, 11,9% Oldelval, ducto propio Brandsen–Campana 166 km y contrato YPF Puerto Rosales–Brandsen."
+  },
+  {
+    "fuente_id": "cepu-axion-campana-renovable-2025",
+    "nombre": "Comunicado oficial Central Puerto y AXION energy: Acuerdo de energía renovable e I-REC para Refinería Campana (15/10/2025)",
+    "organismo": "Central Puerto S.A.",
+    "tipo": "empresa",
+    "url": "https://www.centralpuerto.com/noticias/central-puerto-y-axion-energy-firman-un-acuerdo-por-energia-renovable-y-certificados-i-rec/",
+    "fecha_descarga": "2026-12-04",
+    "hash": "sha256:176632c65b011aa63c18c1d3a27728e147650610412e729ce0aa906536652889",
+    "archivo_raw": null,
+    "notas": "Acuerdo estratégico a 5 años firmado el 15/10/2025 entre Central Puerto y AXION energy para suministrar 25% de la demanda eléctrica de Refinería Campana (~60 GWh/año eólico y solar con certificados I-REC, evitando ~124.700 t CO2)."
+  },
+  {
+    "fuente_id": "axion-refineria-coker-2023",
+    "nombre": "Ficha técnica Refinería Campana: Planta de Coqueo Retardado (AXION energy / PAE)",
+    "organismo": "AXION energy (Pan American Energy)",
+    "tipo": "empresa",
+    "url": "https://www.axionenergy.com/refineria/inversion-axion-energy-la-planta-de-coqueo-retardado-mas-grande-de-la-argentina-es-de-axion-energy/",
+    "fecha_descarga": "2026-12-04",
+    "hash": "sha256:ea1931a786d5b1098a4c24fb686f819a2577cbf1460b232e38d3f2db80d53517",
+    "archivo_raw": null,
+    "notas": "Publicación institucional oficial de AXION energy sobre la unidad de Coqueo Retardado (Delayed Coker) inaugurada a fines de 2020 en Campana: 235.000 litros/hora de pitch y conversión total."
+  },
+  {
+    "fuente_id": "bcra-cuit-air-liquide-argentina-sa",
+    "nombre": "BCRA Central de Deudores (CUIT 30-50085213-1, AIR LIQUIDE ARGENTINA S. A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500852131",
+    "fecha_descarga": "2026-12-04",
+    "hash": "sha256:c5017ca1e09dcd5279a7694de79b136132b60fe9ba75e14d21bf8ce6fe67ce58",
+    "archivo_raw": null,
+    "notas": "Consulta JSON oficial BCRA Central de Deudores para validar CUIT y razón social de AIR LIQUIDE ARGENTINA S. A."
   }
 ]

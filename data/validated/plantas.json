@@ -1959,5 +1959,42 @@
       "cita_ubicacion": "Shell plc Form 20-F FY2025 (área Sierras Blancas operada por Shell con 90% de participación junto a GyP; capacidad nominal puntual de CPF sin reporte auditado en Form 20-F) + Secretaría de Ambiente Neuquén en polígono IGN 58014",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "pae-axion-refineria-campana",
+    "empresa_id": "pan-american-energy",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06126",
+    "nombre": "Refinería Campana (AXION energy / PAE)",
+    "localidad": "Campana",
+    "lat": -34.154167,
+    "lon": -58.951833,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 95000,
+      "unidad": "bbl/día crudo",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad nominal 95.000 bbl/día, 16,5% del país; procesamiento efectivo 85,3 kbbl/d en 2023; Av. Ing. Emilio Mitre 574, Río Paraná de las Palmas km 96,5)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad nominal 95.000 bbl/día, 16,5% del país; procesamiento efectivo 85,3 kbbl/d en 2023; Av. Ing. Emilio Mitre 574, Río Paraná de las Palmas km 96,5)",
+      "confianza": "alta"
+    }
   }
 ]

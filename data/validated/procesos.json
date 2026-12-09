@@ -563,7 +563,7 @@
   {
     "proceso_id": "glp-fraccionamiento-austral",
     "producto_id": "glp-gas-natural",
-    "nombre": "Acondicionamiento de gas natural y fraccionamiento criogénico de GLP",
+    "nombre": "Acondicionamiento criogénico de gas y fraccionamiento de GLP (Cuenca Austral)",
     "ruta_tecnologica": "Separación bifásica + deshidratación TEG/tamices + turbo-expansor (-95 °C) + tren desetanizadora/despropanizadora/desbutanizadora",
     "reaccion_global": "Gas húmedo (C1-C6+) -> CH4 (gasoducto) + C3H8 + C4H10 + C5+ (gasolina natural)",
     "energia_especifica": {
@@ -629,7 +629,7 @@
   {
     "proceso_id": "cemento-horno-seco-san-luis",
     "producto_id": "cemento-clinker",
-    "nombre": "Clinkerización vía seca con torre precalcinadora y molienda",
+    "nombre": "Clinkerización vía seca con torre precalcinadora",
     "ruta_tecnologica": "Molienda de crudo caliza/arcilla + torre ciclónica precalcinadora (900 °C) + horno rotativo (1.450 °C) + enfriador de parrilla + molienda con yeso",
     "reaccion_global": "3 CaCO3 + SiO2 -> Ca3SiO5 (alita) + 3 CO2",
     "energia_especifica": {
@@ -860,7 +860,7 @@
   {
     "proceso_id": "petroquimica-reformado-btx-ensenada",
     "producto_id": "petroquimica",
-    "nombre": "Reformado catalítico de nafta y extracción de aromáticos BTX (CIE Ensenada)",
+    "nombre": "Reformado catalítico de nafta y extracción de aromáticos BTX",
     "ruta_tecnologica": "Nafta virgen de refinería -> hidrotratamiento (HDS/HDN) -> reformado catalítico continuo (500 °C) -> extracción con sulfolano -> fraccionamiento de benceno, tolueno y xilenos (BTX)",
     "reaccion_global": "C6H12 -> C6H6 + 3 H2",
     "energia_especifica": {
@@ -887,6 +887,171 @@
       "fecha_descarga": "2026-11-27",
       "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
       "cita_ubicacion": "Form 20-F FY2025 Item 4 Chemical unit pág. 34 + EU BREF REF (2015) Catalytic Reforming + EU BREF LVOC (2017) Aromatics BTX",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre": "Acondicionamiento de gas no convencional y extracción de NGL/GLP (Cuenca Neuquina y Midstream)",
+    "ruta_tecnologica": "Gas húmedo Vaca Muerta -> separación primaria y endulzamiento (aminas) -> deshidratación TEG / tamices moleculares -> ajuste de punto de rocío (JT / turbo-expansor) -> gas en especificación ENARGAS + líquidos NGL/GLP",
+    "reaccion_global": null,
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/Mm3 gas",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Tratayén 28 MMm3/d y Cerri 47 MMm3/d) + EU BREF REF (2015) Natural Gas Processing + ENARGAS Resolución calidad gas",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Procesamiento upstream (CPF Fortín de Piedra, La Calera, Sierras Blancas) y midstream (TGS Tratayén, Compañía Mega Loma La Lata y Complejo General Cerri) de gas natural neuquino para inyección a gasoductos troncales y fraccionamiento de etano, propano, butano y gasolina natural.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Tratayén 28 MMm3/d y Cerri 47 MMm3/d) + EU BREF REF (2015) Natural Gas Processing + ENARGAS Resolución calidad gas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre": "Tratamiento y estabilización de crudo no convencional (PTC / OTP Vaca Muerta)",
+    "ruta_tecnologica": "Fluido multifásico shale oil -> separación trifásica gas/crudo/agua -> calentamiento y deshidratación electrostática (desalado) -> torre estabilizadora (control TVR) -> crudo comercial a oleoductos (Oldelval / VMOS / OTASA) + gas asociado",
+    "reaccion_global": null,
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/bbl crudo",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP 28.000 bbl/d) + Boletín Oficial Neuquén Nro. 1116 (Loma Campana PTC) + EU BREF REF (2015) Crude Desalting/Stabilization",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Plantas de tratamiento de crudo no convencional en Añelo (YPF PTC Loma Campana y Vista OTP Bajada del Palo Oeste): separan agua de formación, sales y gas asociado para entregar crudo estabilizado en especificación de oleoducto.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP 28.000 bbl/d) + Boletín Oficial Neuquén Nro. 1116 (Loma Campana PTC) + EU BREF REF (2015) Crude Desalting/Stabilization",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "producto_id": "cemento-clinker",
+    "nombre": "Molienda de cemento Portland y escoria siderúrgica (Planta Ramallo)",
+    "ruta_tecnologica": "Recepción de clínker (Olavarría), escoria granulada de alto horno y yeso -> dosificación gravimétrica -> molienda fina en circuito cerrado con separador dinámico -> filtración de mangas -> silos y despacho",
+    "reaccion_global": null,
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t cemento",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo grinding plant 0.5 Mt/año) + EU BREF CLM (2013) Section 1.2.5 Cement Grinding",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Unidad de molienda dedicada de Loma Negra en Ramallo (Buenos Aires, 500.000 t/año) sin horno propio de clinkerización: valoriza escoria siderúrgica local mezclada con clínker y yeso para producir cementos con adición mineral.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (Ramallo grinding plant 0.5 Mt/año) + EU BREF CLM (2013) Section 1.2.5 Cement Grinding",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "producto_id": "petroquimica",
+    "nombre": "Síntesis de etilbenceno, estireno monómero, caucho SBR y poliestireno (PGSM y Zárate)",
+    "ruta_tecnologica": "Benceno + etileno -> alquilación catalítica a etilbenceno -> deshidrogenación catalítica con vapor (600-640 °C) a estireno monómero -> destilación al vacío -> polimerización a poliestireno (Zárate) y copolimerización con butadieno a caucho SBR (PGSM)",
+    "reaccion_global": "C6H6 + C2H4 -> C8H10; C8H10 -> C8H8 + H2",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t estireno",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 Petrochemicals + EU BREF LVOC (2017) Ethylbenzene/Styrene + EU BREF Polymers (2007) Polystyrene & SBR",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cadena estirénica integrada de Pampa Energía en Puerto General San Martín (Santa Fe: 180 kt/año etilbenceno, 160 kt/año estireno, 55 kt/año caucho SBR) y Zárate (Buenos Aires: 65 kt/año poliestireno).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Energía Form 20-F FY2025 Item 4 Petrochemicals + EU BREF LVOC (2017) Ethylbenzene/Styrene + EU BREF Polymers (2007) Polystyrene & SBR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "nombre": "Refinación de crudo de conversión total (Coqueo Retardado, FCC e Hidrotratamiento ULSD · Campana)",
+    "ruta_tecnologica": "Crudo Escalante/Medanito (95.000 bbl/d) -> desalado y destilación atmosférica/vacío (ATU/CVU) -> coqueo retardado (235.000 L/h) + craqueo catalítico FCC -> hidrotratamiento con H2 (3 unidades ULSD <10 ppm) + reformado catalítico + hidrogenación de hexano/solventes -> gasoil Grado 3, naftas, Jet A-1, GLP, coque y químicos",
+    "reaccion_global": null,
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t crudo",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (unidades principales y tabla de producción 2021–2023) + AXION Ficha Delayed Coker (235.000 L/h) + EU BREF REF (2015)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Esquema de conversión total de la Refinería Campana de Pan American Energy (AXION energy, 95.000 bbl/día nominales; 77% crudo pesado Escalante y 23% crudo liviano en 2023): combina destilación atmosférica y al vacío, la mayor unidad de Coqueo Retardado del país (235.000 L/h de pitch), craqueo catalítico fluido (FCC), tres unidades de hidrotratamiento abastecidas con hidrógeno SMR de Air Liquide, reformado catalítico, hidrogenación de hexano/solventes y recuperación de azufre (-99% SO2).",
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (unidades principales y tabla de producción 2021–2023) + AXION Ficha Delayed Coker (235.000 L/h) + EU BREF REF (2015)",
       "confianza": "alta"
     }
   }

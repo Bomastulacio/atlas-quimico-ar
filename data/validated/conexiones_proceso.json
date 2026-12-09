@@ -4618,5 +4618,797 @@
       "cita_ubicacion": "Form 20-F FY2025 pág. 34 (BTX 526.000 t/año)",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "vm-gas-c1",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "origen_paso_id": "vm-gas-p1-separacion",
+    "destino_paso_id": "vm-gas-p2-endulzamiento",
+    "corriente_nombre": "Gas húmedo sin líquidos libres",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm3/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-gas-c2",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "origen_paso_id": "vm-gas-p2-endulzamiento",
+    "destino_paso_id": "vm-gas-p3-deshidratacion",
+    "corriente_nombre": "Gas dulce saturado en agua",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm3/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "enargas-web-2026",
+        "fuente": "Ente Nacional Regulador del Gas (ENARGAS): especificaciones de gas natural y GLP",
+        "url": "https://www.enargas.gob.ar/",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:348c0397955f862040024be7428db528ba23952b4dec6c360c53f8ae6b9411e4",
+        "cita_ubicacion": "ENARGAS especificación gas",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "enargas-web-2026",
+      "fuente": "Ente Nacional Regulador del Gas (ENARGAS): especificaciones de gas natural y GLP",
+      "url": "https://www.enargas.gob.ar/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:348c0397955f862040024be7428db528ba23952b4dec6c360c53f8ae6b9411e4",
+      "cita_ubicacion": "ENARGAS especificación gas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-gas-c3",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "origen_paso_id": "vm-gas-p3-deshidratacion",
+    "destino_paso_id": "vm-gas-p4-ajuste-rocio",
+    "corriente_nombre": "Gas seco a enfriamiento / expansión",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm3/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-gas-c4",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "origen_paso_id": "vm-gas-p4-ajuste-rocio",
+    "destino_paso_id": "vm-gas-p5-despacho-fracc",
+    "corriente_nombre": "Gas residual + NGL/GLP condensados",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm3/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-crudo-c1",
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "origen_paso_id": "vm-crudo-p1-manifold",
+    "destino_paso_id": "vm-crudo-p2-calentamiento",
+    "corriente_nombre": "Crudo emulsionado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-crudo-c2",
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "origen_paso_id": "vm-crudo-p2-calentamiento",
+    "destino_paso_id": "vm-crudo-p3-deshidratacion",
+    "corriente_nombre": "Crudo precalentado (70-85 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-ref",
+        "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+        "cita_ubicacion": "EU BREF REF Crude Desalting",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-ref",
+      "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+      "cita_ubicacion": "EU BREF REF Crude Desalting",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-crudo-c3",
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "origen_paso_id": "vm-crudo-p3-deshidratacion",
+    "destino_paso_id": "vm-crudo-p4-estabilizacion",
+    "corriente_nombre": "Crudo deshidratado y desalado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-ref",
+        "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+        "cita_ubicacion": "EU BREF REF Stabilization",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-ref",
+      "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+      "cita_ubicacion": "EU BREF REF Stabilization",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vm-crudo-c4",
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "origen_paso_id": "vm-crudo-p4-estabilizacion",
+    "destino_paso_id": "vm-crudo-p5-almacenaje-despacho",
+    "corriente_nombre": "Crudo estabilizado (TVR en spec)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ram-c1",
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "origen_paso_id": "ram-p1-recepcion",
+    "destino_paso_id": "ram-p2-secado-escoria",
+    "corriente_nombre": "Clínker + escoria húmeda + yeso",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ram-c2",
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "origen_paso_id": "ram-p2-secado-escoria",
+    "destino_paso_id": "ram-p3-molienda-fina",
+    "corriente_nombre": "Carga dosificada seca",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-clm",
+        "fuente": "Reference Document on Best Available Techniques in the Production of Cement, Lime and Magnesium Oxide (CLM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fed8ff63a571396d268f29915414c344745065ecfda832ca9c5a53650ca1f2d6",
+        "cita_ubicacion": "EU BREF CLM Grinding",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-clm",
+      "fuente": "Reference Document on Best Available Techniques in the Production of Cement, Lime and Magnesium Oxide (CLM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fed8ff63a571396d268f29915414c344745065ecfda832ca9c5a53650ca1f2d6",
+      "cita_ubicacion": "EU BREF CLM Grinding",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ram-c3",
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "origen_paso_id": "ram-p3-molienda-fina",
+    "destino_paso_id": "ram-p4-clasificacion-filtros",
+    "corriente_nombre": "Producto de molino a separador",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-clm",
+        "fuente": "Reference Document on Best Available Techniques in the Production of Cement, Lime and Magnesium Oxide (CLM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fed8ff63a571396d268f29915414c344745065ecfda832ca9c5a53650ca1f2d6",
+        "cita_ubicacion": "EU BREF CLM Closed-Circuit Grinding",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-clm",
+      "fuente": "Reference Document on Best Available Techniques in the Production of Cement, Lime and Magnesium Oxide (CLM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fed8ff63a571396d268f29915414c344745065ecfda832ca9c5a53650ca1f2d6",
+      "cita_ubicacion": "EU BREF CLM Closed-Circuit Grinding",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ram-c4",
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "origen_paso_id": "ram-p4-clasificacion-filtros",
+    "destino_paso_id": "ram-p3-molienda-fina",
+    "corriente_nombre": "Rechazo grueso (circuito cerrado)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-clm",
+        "fuente": "Reference Document on Best Available Techniques in the Production of Cement, Lime and Magnesium Oxide (CLM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fed8ff63a571396d268f29915414c344745065ecfda832ca9c5a53650ca1f2d6",
+        "cita_ubicacion": "EU BREF CLM Dynamic Separator Recirculation",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-clm",
+      "fuente": "Reference Document on Best Available Techniques in the Production of Cement, Lime and Magnesium Oxide (CLM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-cement-lime-and-magnesium-oxide",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fed8ff63a571396d268f29915414c344745065ecfda832ca9c5a53650ca1f2d6",
+      "cita_ubicacion": "EU BREF CLM Dynamic Separator Recirculation",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ram-c5",
+    "proceso_id": "cemento-molienda-escoria-ramallo",
+    "origen_paso_id": "ram-p4-clasificacion-filtros",
+    "destino_paso_id": "ram-p5-silos-despacho",
+    "corriente_nombre": "Cemento fino especificado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "est-c1",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "origen_paso_id": "est-p1-alquilacion",
+    "destino_paso_id": "est-p2-deshidrogenacion",
+    "corriente_nombre": "Etilbenceno purificado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "est-c2",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "origen_paso_id": "est-p2-deshidrogenacion",
+    "destino_paso_id": "est-p3-destilacion-vacio",
+    "corriente_nombre": "Estireno crudo + etilbenceno",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU BREF LVOC Styrene",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU BREF LVOC Styrene",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "est-c3",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "origen_paso_id": "est-p3-destilacion-vacio",
+    "destino_paso_id": "est-p2-deshidrogenacion",
+    "corriente_nombre": "Etilbenceno no convertido (reciclo)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU BREF LVOC Styrene Recycle",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU BREF LVOC Styrene Recycle",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "est-c4",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "origen_paso_id": "est-p3-destilacion-vacio",
+    "destino_paso_id": "est-p4-polimerizacion-sbr",
+    "corriente_nombre": "Estireno monómero a planta SBR",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Form 20-F FY2025 (PGSM SBR)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Form 20-F FY2025 (PGSM SBR)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "est-c5",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
+    "origen_paso_id": "est-p3-destilacion-vacio",
+    "destino_paso_id": "est-p5-polimerizacion-ps",
+    "corriente_nombre": "Estireno monómero a planta Zárate",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pampa-sec-20f-2025",
+        "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+        "cita_ubicacion": "Pampa Form 20-F FY2025 (Zárate PS)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pampa-sec-20f-2025",
+      "fuente": "Pampa Energía S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1469395/000129281426002185/pamform20f_2025.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:01624e05b22f0a258d37d4776ef9e05f3dbeaeec5253944ffe86405bc809b254",
+      "cita_ubicacion": "Pampa Form 20-F FY2025 (Zárate PS)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "camp-c1",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "origen_paso_id": "camp-p1-destilacion",
+    "destino_paso_id": "camp-p2-coker",
+    "corriente_nombre": "Residuo de vacío (pitch pesado)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 235000,
+      "unidad": "L/h cap.",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "axion-refineria-coker-2023",
+        "fuente": "Ficha técnica Refinería Campana: Planta de Coqueo Retardado (AXION energy / PAE)",
+        "url": "https://www.axionenergy.com/refineria/inversion-axion-energy-la-planta-de-coqueo-retardado-mas-grande-de-la-argentina-es-de-axion-energy/",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:ea1931a786d5b1098a4c24fb686f819a2577cbf1460b232e38d3f2db80d53517",
+        "cita_ubicacion": "AXION Ficha Delayed Coker (235.000 L/h pitch)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "axion-refineria-coker-2023",
+      "fuente": "Ficha técnica Refinería Campana: Planta de Coqueo Retardado (AXION energy / PAE)",
+      "url": "https://www.axionenergy.com/refineria/inversion-axion-energy-la-planta-de-coqueo-retardado-mas-grande-de-la-argentina-es-de-axion-energy/",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:ea1931a786d5b1098a4c24fb686f819a2577cbf1460b232e38d3f2db80d53517",
+      "cita_ubicacion": "AXION Ficha Delayed Coker (235.000 L/h pitch)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "camp-c2",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "origen_paso_id": "camp-p1-destilacion",
+    "destino_paso_id": "camp-p3-fcc",
+    "corriente_nombre": "Gasoil de vacío (VGO)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (FCC)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (FCC)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "camp-c3",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "origen_paso_id": "camp-p2-coker",
+    "destino_paso_id": "camp-p4-hidrotratamiento",
+    "corriente_nombre": "Destilados de coqueo a hidrotratamiento",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "camp-c4",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "origen_paso_id": "camp-p3-fcc",
+    "destino_paso_id": "camp-p4-hidrotratamiento",
+    "corriente_nombre": "Nafta catalítica y destilados FCC",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "camp-c5",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "origen_paso_id": "camp-p4-hidrotratamiento",
+    "destino_paso_id": "camp-p5-solventes-azufre",
+    "corriente_nombre": "Gases ácidos H2S y cortes para solventes",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/d",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "camp-c6",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "origen_paso_id": "camp-p4-hidrotratamiento",
+    "destino_paso_id": "camp-p6-despacho",
+    "corriente_nombre": "Combustibles ULSD <10 ppm, naftas y Jet A-1",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 94.8,
+      "unidad": "kbbl/d total (2023)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 21 (94,8 kbbl/d refinados y químicos en 2023)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 21 (94,8 kbbl/d refinados y químicos en 2023)",
+      "confianza": "alta"
+    }
   }
 ]

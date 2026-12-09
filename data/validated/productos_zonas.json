@@ -772,5 +772,113 @@
       "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 pág. 51 (Planta de Acondicionamiento Tratayén 28 MMm3/d) + punto-en-polígono IGN Georef 58014 Añelo",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-petroquimica-ba-campana",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06126",
+    "es_dominante": false,
+    "rol_en_cadena": "refinacion",
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 19–22 (Refinería Campana, Buenos Aires: 95.000 bbl/día, conversión total, combustibles ULSD, GLP, coque, hexano y solventes)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-bioetanol-maiz-cba-gsm",
+    "producto_id": "bioetanol-maiz",
+    "provincia_id": "14",
+    "departamento_id": "14042",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "acabio-web-2026",
+      "fuente": "Portal oficial ACA BIO Cooperativa Limitada (Villa María, Córdoba)",
+      "url": "https://www.acabio.com.ar/",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:23b80444827f78618e30e7d0f0615a69fc7b785a05e649c1e4b4df8fcaa1cf29",
+      "cita_ubicacion": "acabio.com.ar (Biorrefinería Villa María, Depto. General San Martín 14042, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-soja-sf-rosario",
+    "producto_id": "soja",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "SAGyP + nodo portuario General Lagos (Depto. Rosario 82084)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-biodiesel-sf-rosario",
+    "producto_id": "biodiesel",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "es_dominante": false,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "se-biocombustibles-2026",
+      "fuente": "Estadísticas oficiales de Producción, Ventas y Exportaciones de Biodiésel y Bioetanol",
+      "url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/bio/estadisticas_biocombustibles.xls",
+      "fecha_descarga": "2026-11-25",
+      "hash": "sha256:57bdb23af88de8b8cf6eee977e24141725d6f63b15facf196e34f63364e73ffb",
+      "cita_ubicacion": "Secretaría de Energía estadísticas de biocombustibles + Complejo General Lagos (Depto. Rosario 82084)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-glp-ba-bahiablanca",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "06",
+    "departamento_id": "06056",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Complejo General Cerri 47 MMm3/d, Bahía Blanca 06056)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-glp-nqn-confluencia",
+    "producto_id": "glp-gas-natural",
+    "provincia_id": "58",
+    "departamento_id": "58035",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Planta Separadora Loma La Lata, Compañía Mega S.A., Depto. Confluencia 58035)",
+      "confianza": "alta"
+    }
   }
 ]

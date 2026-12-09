@@ -41,11 +41,11 @@
   },
   {
     "producto_id": "petroquimica",
-    "nombre": "Petroquímica básica y polietilenos",
+    "nombre": "Refinación y petroquímica básica",
     "categoria": "petroquimica",
-    "formula_quimica": "C2H4",
+    "formula_quimica": null,
     "icono_id": "petroquimica-cracker",
-    "descripcion_corta": "Craqueo térmico con vapor de etano (polietilenos), cadena cloro-álcali (PVC), aromáticos BTX y estireno/poliestireno en Buenos Aires (Bahía Blanca, Ensenada, Zárate) y Santa Fe (PGSM).",
+    "descripcion_corta": "Refinación de conversión total en Campana, craqueo de etano (polietilenos) y cloro-álcali (PVC) en Bahía Blanca, aromáticos BTX en Ensenada y cadena estirénica en PGSM y Zárate.",
     "mdx_slug": "petroquimica",
     "estado_mvp": "validado"
   },

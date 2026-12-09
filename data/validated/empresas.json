@@ -1037,15 +1037,15 @@
     "participacion_matriz_pct": null,
     "tipo_capital": "mixto",
     "sitio_web_oficial": "https://www.pan-energy.com/",
-    "hechos_verificables": "Productora privada integrada de petróleo y gas natural en Argentina con operaciones no convencionales en Vaca Muerta y participación fundadora en VMOS S.A. (mediante su sociedad vinculada Pan American Sur S.A., CUIT 30-69728196-3).",
+    "hechos_verificables": "Productora privada integrada de petróleo, gas y refinación en Argentina (operadora comercial de la marca AXION energy desde la transferencia de activos del 01/04/2018). Opera la Refinería Campana (95.000 bbl/día nominales, 85,3 kbbl/d procesados en 2023 tras ampliación de USD 1.500 M, unidad Delayed Coker de 235.000 L/h y red de 568 estaciones AXION energy), posee participaciones indirectas del 31,7% en TERMAP y 11,9% en Oldelval, es socio co-fundador de VMOS S.A. (vía Pan American Sur S.A., CUIT 30-69728196-3), opera el ducto propio Brandsen–Campana (166 km) conectado al oleoducto YPF desde Puerto Rosales y cuenta con contratos dedicados de energía renovable con Central Puerto (60 GWh/año) e hidrógeno SMR con Air Liquide en Campana.",
     "procedencia": {
       "anio": 2025,
-      "fuente_id": "vista-sec-20f-2025",
-      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
-      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
-      "fecha_descarga": "2026-12-02",
-      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
-      "cita_ubicacion": "Vista Energy Form 20-F FY2025 (socios fundadores de VMOS S.A. incluyendo Pan American Sur S.A.) + padrón BCRA CUIT 30-69554247-6 y 30-69728196-3",
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 17–23 (Refinería Campana 95 kbbl/d, 31,7% TERMAP, 11,9% Oldelval, oleoducto Brandsen–Campana y YPF) + Comunicado Central Puerto (15/10/2025) + BCRA CUIT 30-69554247-6",
       "confianza": "alta"
     }
   },
@@ -1151,6 +1151,27 @@
       "fecha_descarga": "2026-12-02",
       "hash": "sha256:61b20d94ca304ebae1d2cf55e8af54016d591945bc08935c77b6828781df132f",
       "cita_ubicacion": "BCRA Central de Deudores CUIT 30-71082077-1 (GAS Y PETROLEO DEL NEUQUEN S.A.) + portal gypnqn.com.ar + YPF Form 20-F FY2025 (accionista VMOS S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "air-liquide-argentina-sa",
+    "razon_social": "Air Liquide Argentina S.A.",
+    "cuit": "30-50085213-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://ar.airliquide.com/",
+    "hechos_verificables": "Filial argentina del grupo francés Air Liquide especializada en gases industriales, medicinales y servicios de ingeniería. En Campana (Buenos Aires) opera dos plantas dedicadas de reformado de metano con vapor (SMR) contiguas a la Refinería Campana de AXION energy / Pan American Energy (inversión de ~EUR 55 M en su segunda unidad, elevando la capacidad total a 37.400 Nm³/h de hidrógeno y vapor de proceso para hidrotratamiento y desulfuración de combustibles, más recuperación y licuación de CO2).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-air-liquide-argentina-sa",
+      "fuente": "BCRA Central de Deudores (CUIT 30-50085213-1, AIR LIQUIDE ARGENTINA S. A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500852131",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:c5017ca1e09dcd5279a7694de79b136132b60fe9ba75e14d21bf8ce6fe67ce58",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-50085213-1 (AIR LIQUIDE ARGENTINA S. A.) + Comunicado corporativo Air Liquide (17/10/2016: segunda unidad SMR Campana para AXION energy, capacidad total 37.400 Nm3/h H2)",
       "confianza": "alta"
     }
   }

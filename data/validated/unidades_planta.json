@@ -1454,7 +1454,7 @@
   {
     "unidad_id": "up-pampa-pgsm-estireno",
     "planta_id": "pampa-pgsm-petroquimica",
-    "proceso_id": "petroquimica-steam-cracking-polietileno",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
     "producto_id": "petroquimica",
     "nombre_unidad": "Unidad de Estireno monómero (PGSM)",
     "rol_unidad": "principal",
@@ -1487,7 +1487,7 @@
   {
     "unidad_id": "up-pampa-pgsm-etilbenceno",
     "planta_id": "pampa-pgsm-petroquimica",
-    "proceso_id": "petroquimica-steam-cracking-polietileno",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
     "producto_id": "petroquimica",
     "nombre_unidad": "Unidad de Etilbenceno (PGSM)",
     "rol_unidad": "integrada",
@@ -1520,7 +1520,7 @@
   {
     "unidad_id": "up-pampa-pgsm-sbr",
     "planta_id": "pampa-pgsm-petroquimica",
-    "proceso_id": "petroquimica-steam-cracking-polietileno",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
     "producto_id": "petroquimica",
     "nombre_unidad": "Unidad de Caucho Sintético SBR (PGSM)",
     "rol_unidad": "integrada",
@@ -1553,7 +1553,7 @@
   {
     "unidad_id": "up-pampa-pgsm-etileno",
     "planta_id": "pampa-pgsm-petroquimica",
-    "proceso_id": "petroquimica-steam-cracking-polietileno",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
     "producto_id": "petroquimica",
     "nombre_unidad": "Unidad de Etileno cautivo (PGSM)",
     "rol_unidad": "integrada",
@@ -1652,7 +1652,7 @@
   {
     "unidad_id": "up-pampa-zarate-ps",
     "planta_id": "pampa-zarate-poliestireno",
-    "proceso_id": "petroquimica-steam-cracking-polietileno",
+    "proceso_id": "petroquimica-estireno-poliestireno-sbr",
     "producto_id": "petroquimica",
     "nombre_unidad": "Planta de Poliestireno (Zárate)",
     "rol_unidad": "principal",
@@ -1817,7 +1817,7 @@
   {
     "unidad_id": "up-loma-ramallo-molienda",
     "planta_id": "loma-negra-ramallo-ba",
-    "proceso_id": "cemento-horno-seco-san-luis",
+    "proceso_id": "cemento-molienda-escoria-ramallo",
     "producto_id": "cemento-clinker",
     "nombre_unidad": "Molienda de cemento y escoria siderúrgica (Ramallo)",
     "rol_unidad": "principal",
@@ -1844,6 +1844,435 @@
       "fecha_descarga": "2026-11-28",
       "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
       "cita_ubicacion": "Loma Negra Form 20-F FY2025 Item 4 (0.5 million tons annual cement capacity)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-tgs-cerri-procesamiento",
+    "planta_id": "tgs-complejo-cerri",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "Procesamiento criogénico de gas y fraccionamiento NGL/GLP (Cerri)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 47,
+      "unidad": "MMm³/día (gas procesado)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Complejo General Cerri: 47 MMm3/d)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 (Complejo General Cerri: 47 MMm3/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-tgs-tratayen-acondic",
+    "planta_id": "tgs-tratayen-anelo",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "Planta de acondicionamiento de gas Vaca Muerta (Tratayén)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 28,
+      "unidad": "MMm³/día (gas acondicionado)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tgs-sec-20f-2025",
+        "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+        "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 pág. 51 (Tratayén 28 MMm3/d)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tgs-sec-20f-2025",
+      "fuente": "Transportadora de Gas del Sur S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/931427/000114036126016167/ef20060824_20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e1c8777b85616fc124b54f812d80d2dd0d49ecf29404aad87322789c017b70e6",
+      "cita_ubicacion": "TGS Form 20-F FY2025 Item 4 pág. 51 (Tratayén 28 MMm3/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-mega-loma-la-lata-sep",
+    "planta_id": "mega-loma-la-lata",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "Planta separadora de gas y NGL (Loma La Lata)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm³/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Compañía Mega S.A. Loma La Lata)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Compañía Mega S.A. Loma La Lata)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-tecpetrol-fortin-cpf",
+    "planta_id": "tecpetrol-fortin-de-piedra-anelo",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "CPF de procesamiento de gas no convencional (Fortín de Piedra)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 20,
+      "unidad": "MMm³/día (gas natural)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tecpetrol-web-2026",
+        "fuente": "Portal institucional de Tecpetrol S.A.",
+        "url": "https://www.tecpetrol.com/es/",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:f7f1b0907961c5aed2f53009fb39f6f4f05c0f80f50577b730e3d10b7245f1f1",
+        "cita_ubicacion": "Techint E&C / Tecpetrol ficha técnica Fortín de Piedra (20 MMm3/d CPF)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tecpetrol-web-2026",
+      "fuente": "Portal institucional de Tecpetrol S.A.",
+      "url": "https://www.tecpetrol.com/es/",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:f7f1b0907961c5aed2f53009fb39f6f4f05c0f80f50577b730e3d10b7245f1f1",
+      "cita_ubicacion": "Techint E&C / Tecpetrol ficha técnica Fortín de Piedra (20 MMm3/d CPF)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-pluspetrol-calera-cpf",
+    "planta_id": "pluspetrol-la-calera-anelo",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "CPF de gas natural y condensados (La Calera)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 14.5,
+      "unidad": "MMm³/día (gas natural)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "pluspetrol-la-calera-2025",
+        "fuente": "Operación La Calera en Vaca Muerta (Pluspetrol S.A.)",
+        "url": "https://www.pluspetrol.net/es/operaciones/argentina/la-calera",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:cee51fbc33219370847b6cc2196ff769f1f43d8d5cf3d0f41eec5ca7a0c63d91",
+        "cita_ubicacion": "Pluspetrol ficha oficial La Calera (CPF ampliada a 14,5 MMm3/d)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "pluspetrol-la-calera-2025",
+      "fuente": "Operación La Calera en Vaca Muerta (Pluspetrol S.A.)",
+      "url": "https://www.pluspetrol.net/es/operaciones/argentina/la-calera",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:cee51fbc33219370847b6cc2196ff769f1f43d8d5cf3d0f41eec5ca7a0c63d91",
+      "cita_ubicacion": "Pluspetrol ficha oficial La Calera (CPF ampliada a 14,5 MMm3/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-shell-sierras-blancas-cpf",
+    "planta_id": "shell-sierras-blancas-anelo",
+    "proceso_id": "glp-acondicionamiento-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "CPF de hidrocarburos no convencionales (Sierras Blancas)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/día eq.",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "shell-sec-20f-2025",
+        "fuente": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+        "cita_ubicacion": "Shell plc Form 20-F FY2025 (Sierras Blancas CPF operada por Shell)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "shell-sec-20f-2025",
+      "fuente": "Shell plc Annual Report Form 20-F (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1306965/000162828026017024/shel-20251231.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:fd75c0a02666ef4f7c752f4ba6dcde02518f7a0d925f15b3db022a474fcedc92",
+      "cita_ubicacion": "Shell plc Form 20-F FY2025 (Sierras Blancas CPF operada por Shell)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-ypf-loma-campana-ptc",
+    "planta_id": "ypf-loma-campana-anelo",
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "Planta de tratamiento y estabilización de crudo (PTC Loma Campana)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/día (crudo)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "nqn-bo-loma-campana-ptc",
+        "fuente": "Boletín Oficial del Neuquén Nro. 1116 (Loma Campana PTC)",
+        "url": "https://boletinoficial.neuquen.gov.ar/BoletinDetalle?id=1116",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:13cecccca348e932af5e099f76e60155693939b3272df3b2343852207ac758fd",
+        "cita_ubicacion": "Boletín Oficial Neuquén Nro. 1116 + YPF Form 20-F FY2025 (Loma Campana PTC)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "nqn-bo-loma-campana-ptc",
+      "fuente": "Boletín Oficial del Neuquén Nro. 1116 (Loma Campana PTC)",
+      "url": "https://boletinoficial.neuquen.gov.ar/BoletinDetalle?id=1116",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:13cecccca348e932af5e099f76e60155693939b3272df3b2343852207ac758fd",
+      "cita_ubicacion": "Boletín Oficial Neuquén Nro. 1116 + YPF Form 20-F FY2025 (Loma Campana PTC)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-vista-bpo-otp",
+    "planta_id": "vista-bajada-del-palo-oeste-anelo",
+    "proceso_id": "glp-tratamiento-crudo-vaca-muerta",
+    "producto_id": "glp-gas-natural",
+    "nombre_unidad": "Planta de tratamiento y estabilización de crudo (OTP Bajada del Palo Oeste)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 28000,
+      "unidad": "bbl/día (crudo)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "vista-sec-20f-2025",
+        "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+        "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP 28.000 bbl/d)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "vista-sec-20f-2025",
+      "fuente": "Vista Energy, S.A.B. de C.V. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1762506/000119312526187099/d936340d20f.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:e55f88b6fefe8aa859e4876dc3f05ed1999e82b2f7110a7dc2d6046e8e789aca",
+      "cita_ubicacion": "Vista Energy Form 20-F FY2025 (Bajada del Palo Oeste OTP 28.000 bbl/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-pae-campana-refineria",
+    "planta_id": "pae-axion-refineria-campana",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Refinería de Conversión Total (ATU / CVU / FCC / Reformado)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 95000,
+      "unidad": "bbl/día crudo",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad nominal 95.000 bbl/día; procesamiento promedio 85,3 kbbl/d en 2023)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad nominal 95.000 bbl/día; procesamiento promedio 85,3 kbbl/d en 2023)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-pae-campana-coker",
+    "planta_id": "pae-axion-refineria-campana",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Unidad de Coqueo Retardado (Delayed Coker)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 235000,
+      "unidad": "L/h pitch",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "axion-refineria-coker-2023",
+        "fuente": "Ficha técnica Refinería Campana: Planta de Coqueo Retardado (AXION energy / PAE)",
+        "url": "https://www.axionenergy.com/refineria/inversion-axion-energy-la-planta-de-coqueo-retardado-mas-grande-de-la-argentina-es-de-axion-energy/",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:ea1931a786d5b1098a4c24fb686f819a2577cbf1460b232e38d3f2db80d53517",
+        "cita_ubicacion": "AXION energy Ficha técnica (235.000 litros/hora de pitch; mayor planta de coqueo retardado de Argentina) + Prospecto PAE EF 2024 pág. 21 (8,4 kbbl/d coque)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "axion-refineria-coker-2023",
+      "fuente": "Ficha técnica Refinería Campana: Planta de Coqueo Retardado (AXION energy / PAE)",
+      "url": "https://www.axionenergy.com/refineria/inversion-axion-energy-la-planta-de-coqueo-retardado-mas-grande-de-la-argentina-es-de-axion-energy/",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:ea1931a786d5b1098a4c24fb686f819a2577cbf1460b232e38d3f2db80d53517",
+      "cita_ubicacion": "AXION energy Ficha técnica (235.000 litros/hora de pitch; mayor planta de coqueo retardado de Argentina) + Prospecto PAE EF 2024 pág. 21 (8,4 kbbl/d coque)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-pae-campana-hidrotratamiento",
+    "planta_id": "pae-axion-refineria-campana",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Tres Unidades de Hidrotratamiento ULSD (<10 ppm S) y Recuperación de Azufre",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "bbl/día",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (tres unidades de hidrotratamiento y tratamiento de gases con reducción del 99% en SO2)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (tres unidades de hidrotratamiento y tratamiento de gases con reducción del 99% en SO2)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-pae-campana-solventes",
+    "planta_id": "pae-axion-refineria-campana",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Unidad de Hidrogenación de Solventes y Hexano",
+    "rol_unidad": "subproducto",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 600,
+      "unidad": "bbl/día (prod. 2023)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (unidad de hidrogenación de solventes alifáticos: 0,4 kbbl/d hexano + 0,2 kbbl/d solventes en 2023)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (unidad de hidrogenación de solventes alifáticos: 0,4 kbbl/d hexano + 0,2 kbbl/d solventes en 2023)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "up-pae-campana-lubricantes",
+    "planta_id": "pae-axion-refineria-campana",
+    "proceso_id": "petroquimica-refinacion-conversion-campana",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Planta de Mezcla y Acondicionamiento de Lubricantes (Campana)",
+    "rol_unidad": "subproducto",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 700000,
+      "unidad": "bbl/año",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "pae-prospecto-ef-2024",
+        "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+        "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+        "fecha_descarga": "2026-12-04",
+        "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+        "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad instalada superior a 700.000 barriles/año de aceites lubricantes)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "pae-prospecto-ef-2024",
+      "fuente": "Pan American Energy, S.L. (Sucursal Argentina) — Prospecto de Obligaciones Negociables y Estados Financieros 2024",
+      "url": "https://www.pan-energy.com/Obligaciones%20Negociables/PAE%20-%20Prospecto%20EF%202024.pdf",
+      "fecha_descarga": "2026-12-04",
+      "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
+      "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad instalada superior a 700.000 barriles/año de aceites lubricantes)",
       "confianza": "alta"
     }
   }

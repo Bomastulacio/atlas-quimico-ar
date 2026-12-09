@@ -32,6 +32,7 @@
     "url": "https://apis.datos.gob.ar/georef/api/v2.0/departamentos.geojson",
     "fecha_descarga": "2026-11-27",
     "hash_raw": "sha256:31afdfe5983b6d7648eba1eafc7a5a8fe3c591abdca4b17c311c08c75d361e92",
-    "criterio": "Solo departamentos con tiene_datos_confiables = true en departamentos.json"
+    "criterio": "Solo departamentos con tiene_datos_confiables = true en departamentos.json",
+    "departamentos_incluidos": 44
   }
 }
