@@ -9,6 +9,15 @@
     "nota_cobertura": "Barrio de Mataderos (Av. Directorio 6155): sede de la planta química de síntesis de Ingredientes Farmacéuticos Activos (IFAs) y centro de I+D de Maprimed S.A. (Insud Pharma)."
   },
   {
+    "departamento_id": "06035",
+    "provincia_id": "06",
+    "nombre": "Avellaneda",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo Petroquímico Dock Sud (Sargento Ponce 2318, Avellaneda): sede de la Refinería Buenos Aires operada por Signar Energy S.A.U. (ex Raízen Argentina, licencia Shell), la mayor refinería privada del país (+100.000 bbl/día y +440.000 m³ de almacenamiento)."
+  },
+  {
     "departamento_id": "06056",
     "provincia_id": "06",
     "nombre": "Bahía Blanca",
@@ -33,7 +42,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Sede del Complejo Industrial La Plata / Ensenada (YPF CIE): mayor refinería del país (198,9 kbbl/d) e industria petroquímica de aromáticos BTX (526.000 t/año), reformado catalítico, propileno, ciclohexano y LAB."
+    "nota_cobertura": "Polo industrial Ensenada / La Plata: reúne 3 plantas georreferenciadas (YPF Refinería La Plata 198,9 kbbl/d, YPF CIE aromáticos BTX 526.000 t/año y Petrocuyo polipropileno) con cogeneración dedicada de YPF Luz (218 MW y 400 t/h de vapor)."
   },
   {
     "departamento_id": "06364",
@@ -60,7 +69,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Parque Industrial COMIRSA (Ramallo, Buenos Aires): planta de molienda de cemento y escoria siderúrgica de Loma Negra C.I.A.S.A. (500.000 t/año)."
+    "nota_cobertura": "Polo siderúrgico y cementero de Ramallo: reúne la Planta General Savio (San Nicolás) de Ternium Argentina S.A. (siderurgia integrada BF-BOF, 3,0 Mt/año terminados) y la planta de molienda de cemento y escoria siderúrgica de Loma Negra C.I.A.S.A. (500.000 t/año)."
   },
   {
     "departamento_id": "06882",

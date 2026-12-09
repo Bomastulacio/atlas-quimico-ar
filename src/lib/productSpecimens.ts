@@ -71,7 +71,7 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
   },
   "petroquimica": {
     "productoId": "petroquimica",
-    "nombre": "Petroquímica básica y polietilenos",
+    "nombre": "Refinación y petroquímica básica",
     "webp": "/images/productos/petroquimica.webp",
     "png": "/images/productos/petroquimica.png",
     "width": 320,
@@ -201,7 +201,7 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
   },
   "glp-gas-natural": {
     "productoId": "glp-gas-natural",
-    "nombre": "Gas licuado de petróleo (GLP)",
+    "nombre": "Gas natural, GLP y procesamiento de hidrocarburos",
     "webp": "/images/productos/glp-gas-natural.webp",
     "png": "/images/productos/glp-gas-natural.png",
     "width": 320,
@@ -328,6 +328,19 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "sha256": "sha256:e28a3aa5f526396fb132cd2e7169e4986076853020151c671c2774128c24dfaf",
     "sourceLabel": "Wikimedia Commons",
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Galvanized_surface.jpg"
+  },
+  "siderurgia-acero": {
+    "productoId": "siderurgia-acero",
+    "nombre": "Siderurgia y acero integrado",
+    "webp": "/images/productos/siderurgia-acero.webp",
+    "png": "/images/productos/siderurgia-acero.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Bobina de chapa de acero laminado en caliente y planchón siderúrgico",
+    "sha256": "sha256:b06492c7a5b7740607492f4d10ec066b42ece5bc1bd58dc904f53be26b771c21",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/siderurgia-acero"
   }
 };
 

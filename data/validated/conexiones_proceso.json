@@ -5410,5 +5410,269 @@
       "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 21 (94,8 kbbl/d refinados y químicos en 2023)",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "con-sid-01-02",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "origen_paso_id": "sid-ramallo-01-coque-sinter",
+    "destino_paso_id": "sid-ramallo-02-alto-horno",
+    "corriente_nombre": "Coque metalúrgico y sínter de hierro",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-sid-02-03",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "origen_paso_id": "sid-ramallo-02-alto-horno",
+    "destino_paso_id": "sid-ramallo-03-aceria-bof",
+    "corriente_nombre": "Arrabio líquido (2,21 Mt/a cap. BF)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-sid-03-04",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "origen_paso_id": "sid-ramallo-03-aceria-bof",
+    "destino_paso_id": "sid-ramallo-04-colada-continua",
+    "corriente_nombre": "Acero líquido refinado al vacío",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-sid-04-05",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "origen_paso_id": "sid-ramallo-04-colada-continua",
+    "destino_paso_id": "sid-ramallo-05-laminacion",
+    "corriente_nombre": "Planchones de colada continua (slabs)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-cilp-01-02",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "origen_paso_id": "cilp-01-topping-vacio",
+    "destino_paso_id": "cilp-02-coqueo-fcc",
+    "corriente_nombre": "VGO y residuo de vacío a conversión",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-cilp-02-03",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "origen_paso_id": "cilp-02-coqueo-fcc",
+    "destino_paso_id": "cilp-03-hdt-platforming",
+    "corriente_nombre": "Destilados de coqueo/FCC y naftas",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-cilp-01-03",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "origen_paso_id": "cilp-01-topping-vacio",
+    "destino_paso_id": "cilp-03-hdt-platforming",
+    "corriente_nombre": "Nafta pesada y gasoil atmosférico directo",
+    "tipo_corriente": "insumo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-cilp-03-04",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "origen_paso_id": "cilp-03-hdt-platforming",
+    "destino_paso_id": "cilp-04-blending-despacho",
+    "corriente_nombre": "Combustibles ULSD y reformado a CIE",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -45,7 +45,7 @@
     "categoria": "petroquimica",
     "formula_quimica": null,
     "icono_id": "petroquimica-cracker",
-    "descripcion_corta": "Refinación de conversión total en Campana, craqueo de etano (polietilenos) y cloro-álcali (PVC) en Bahía Blanca, aromáticos BTX en Ensenada y cadena estirénica en PGSM y Zárate.",
+    "descripcion_corta": "Refinación de conversión profunda en Ensenada (YPF CILP), Dock Sud (Signar Energy) y Campana (AXION), craqueo de etano y cloro-álcali en Bahía Blanca, aromáticos BTX en Ensenada y cadena estirénica en PGSM y Zárate.",
     "mdx_slug": "petroquimica",
     "estado_mvp": "validado"
   },
@@ -237,6 +237,16 @@
     "icono_id": "galvanizado-caliente",
     "descripcion_corta": "Recubrimiento anticorrosivo metalúrgico del acero por inmersión en baño de zinc fundido a 450 °C tras desengrase alcalino, decapado en HCl y fluxado en General Rodríguez (Buenos Aires).",
     "mdx_slug": null,
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "siderurgia-acero",
+    "nombre": "Siderurgia y acero integrado",
+    "categoria": "metalurgia",
+    "formula_quimica": "Fe / C",
+    "icono_id": "siderurgia-acero",
+    "descripcion_corta": "Acero plano laminado obtenido en Ramallo (Planta General Savio) por ruta integrada coquería, sinterización, alto horno (BF), acería al oxígeno (BOF) y colada continua.",
+    "mdx_slug": "siderurgia-acero",
     "estado_mvp": "validado"
   }
 ]

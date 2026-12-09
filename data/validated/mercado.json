@@ -299,6 +299,42 @@
       "fuente_acciones": "Vista Energy Form 20-F FY2025 ante SEC (104.299.703 acciones Serie A en circulación al 31/12/2025)",
       "fuente_precio": "NYSE vía Yahoo Finance (VIST)",
       "mercado_actualizado_en": "2026-12-01T21:00:03.000Z"
+    },
+    {
+      "empresa_id": "ternium-argentina-sa",
+      "tipo_cotizacion": "directa_local",
+      "entidad_cotizante": "Ternium Argentina S.A. (BYMA: TXAR)",
+      "ticker": "TXAR",
+      "ticker_feed": "TXAR.BA",
+      "bolsa": "BYMA",
+      "moneda_origen": "ARS",
+      "acciones_circulacion": 4517100000,
+      "ultimo_precio": 694,
+      "cierre_previo": 699,
+      "variacion_dia_pct": -0.72,
+      "market_cap_origen": 3134867400000,
+      "nota_cotizacion": "Cotización directa en BYMA (TXAR). Capitalización calculada sobre 4.517,1 millones de acciones ordinarias emitidas y en circulación al 27/02/2026 (Ternium 62,6%, ANSeS 26,0%, público 11,4%).",
+      "fuente_acciones": "Ternium S.A. Form 20-F FY2025 ante SEC pág. 85 (4.517,1 M acciones ordinarias Ternium Argentina S.A.)",
+      "fuente_precio": "BYMA vía Yahoo Finance (TXAR.BA)",
+      "mercado_actualizado_en": "2026-12-09T16:36:32.000Z"
+    },
+    {
+      "empresa_id": "signar-energy-sau",
+      "tipo_cotizacion": "no_cotiza",
+      "entidad_cotizante": null,
+      "ticker": null,
+      "ticker_feed": null,
+      "bolsa": null,
+      "moneda_origen": null,
+      "acciones_circulacion": null,
+      "ultimo_precio": null,
+      "cierre_previo": null,
+      "variacion_dia_pct": null,
+      "market_cap_origen": null,
+      "nota_cotizacion": "Sociedad cerrada integrante de Mercuria Energy Group (ex Raízen Argentina S.A.U., licencia Shell). Sin oferta pública de acciones.",
+      "fuente_acciones": null,
+      "fuente_precio": null,
+      "mercado_actualizado_en": null
     }
   ]
 }

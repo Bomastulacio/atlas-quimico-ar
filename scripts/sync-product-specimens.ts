@@ -192,6 +192,13 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Wikimedia Commons',
     sourceUrl: 'https://commons.wikimedia.org/wiki/File:Galvanized_surface.jpg',
   },
+  'siderurgia-acero': {
+    framing: 'cutout',
+    alt: 'Bobina de chapa de acero laminado en caliente y planchón siderúrgico',
+    localPath: `${ARTIFACTS_DIR}/siderurgia_acero_1796835486195.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/siderurgia-acero',
+  },
 };
 
 interface SpecimenEntry {

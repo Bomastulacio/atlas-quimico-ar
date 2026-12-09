@@ -1054,5 +1054,71 @@
       "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 20–21 (unidades principales y tabla de producción 2021–2023) + AXION Ficha Delayed Coker (235.000 L/h) + EU BREF REF (2015)",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "producto_id": "siderurgia-acero",
+    "nombre": "Siderurgia integrada Alto Horno (BF) y Acería al Oxígeno (BOF)",
+    "ruta_tecnologica": "Carbón metalúrgico y mineral de hierro -> Coquería (1,04 Mt/a) + Sínter (1,48 Mt/a) -> Alto Horno BF (2,21 Mt/a arrabio + escoria granulada) -> Convertidor BOF (3,50 Mt/a) y desgasificado -> Colada continua (2,30 Mt/a) y laminación en caliente/frío",
+    "reaccion_global": "Fe2O3 + 3 CO -> 2 Fe + 3 CO2 (reducción BF) · C(arrabio) + 1/2 O2 -> CO (afino BOF)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t acero líquido",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-is-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed",
+        "cita_ubicacion": "EU JRC Iron and Steel Production BREF (integrated BF-BOF works; energía específica exacta de planta Ramallo no publicada como dato único)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta siderúrgica integrada de Planta General Savio (Ternium Argentina, Ramallo): coquización de carbón metalúrgico y aglomeración de finos de hierro en sínter, reducción a arrabio líquido en alto horno a 1.500 °C con granulación de escoria para industria cementera, conversión a acero líquido en hornos básicos al oxígeno (BOF) con metalurgia secundaria al vacío, colada continua de planchones y laminación de bobinas en caliente, en frío y hojalata, con aprovechamiento energético de gases COG/BFG en central térmica propia de 108 MW.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38 y EU JRC Iron and Steel Production BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "producto_id": "petroquimica",
+    "nombre": "Refinación de conversión profunda (Topping A/C/D, Coqueo I/II, FCC A/B y Platforming)",
+    "ruta_tecnologica": "Crudo Cuenca Neuquina vía Puerto Rosales (198,9 kbbl/d nominal / 190,2 kbbl/d 2025) -> Desalado + 3 Topping y 2 Vacío -> 2 Coqueo retardado + 2 FCC -> Hidrotratamiento ULSD + 2 Platforming -> Naftas, gasoil, GLP, coque (855 kt) y carga petroquímica CIE",
+    "reaccion_global": "CnH2n+2 -> fracciones C3-C18 + coque (craqueo térmico/catalítico) · R-S + H2 -> R-H + H2S (HDT)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t crudo procesado",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 Refining Units (CILP La Plata: 198,9 kbbl/d nominal, 95,6% utilización 2025) y EU BREF Refining",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Mayor refinería de la Argentina (Complejo Industrial La Plata, Ensenada, 198,9 kbbl/d nominales; 190,2 kbbl/d procesados en 2025). Opera tres unidades de destilación atmosférica (incluyendo revamp Topping D +6 kbbl/d), dos de vacío, dos unidades de coqueo retardado, dos FCC, hidrotratadores de nafta de coque, gasoil y naftas, y dos unidades de Platforming integradas con el complejo petroquímico CIE (BTX) y la cogeneración de YPF Luz (218 MW y 400 t/h de vapor).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery nominal 198,9 kbbl/d, throughput 190,2 kbbl/d, 3 Topping, 2 Vacuum, 2 FCC, 2 Coking, 2 Platforming, HDT)",
+      "confianza": "alta"
+    }
   }
 ]

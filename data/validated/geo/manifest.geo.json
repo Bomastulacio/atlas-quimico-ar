@@ -21,9 +21,9 @@
       "hash": "sha256:fc8120130c0a3468a6a573c4c16ed11dd28c6f22292c9993627b25ba068d0860"
     },
     "departamentos_activos.geojson": {
-      "departamentos": 43,
-      "bytes": 45452,
-      "hash": "sha256:2a72bbfe9ddb27dfa6753747b660cd67c984f90bc775b388465d279a7b30a7fd"
+      "departamentos": 45,
+      "bytes": 46367,
+      "hash": "sha256:48054741d77fda4b67daa1e27786550517fdccfa31f4f167650acbd1f192cd3a"
     }
   },
   "departamentos_oficial": {
@@ -32,7 +32,6 @@
     "url": "https://apis.datos.gob.ar/georef/api/v2.0/departamentos.geojson",
     "fecha_descarga": "2026-11-27",
     "hash_raw": "sha256:31afdfe5983b6d7648eba1eafc7a5a8fe3c591abdca4b17c311c08c75d361e92",
-    "criterio": "Solo departamentos con tiene_datos_confiables = true en departamentos.json",
-    "departamentos_incluidos": 44
+    "criterio": "Solo departamentos con tiene_datos_confiables = true en departamentos.json"
   }
 }

@@ -99,39 +99,6 @@
     }
   },
   {
-    "unidad_id": "u-ypf-cie-refineria",
-    "planta_id": "ypf-cie-ensenada",
-    "proceso_id": "petroquimica-reformado-btx-ensenada",
-    "producto_id": "petroquimica",
-    "nombre_unidad": "Refinería La Plata (Destilación, Coqueo y FCC)",
-    "rol_unidad": "integrada",
-    "capacidad": {
-      "estado": "dato",
-      "valor": 198.9,
-      "unidad": "kbbl/d crudo",
-      "procedencia": {
-        "anio": 2025,
-        "fuente_id": "ypf-sec-20f-2025",
-        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
-        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
-        "fecha_descarga": "2026-11-27",
-        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
-        "cita_ubicacion": "Form 20-F FY2025 Item 4 Refining Units (La Plata nominal capacity 198,9 kbbl/d; 2025 throughput 190,2 kbbl/d)",
-        "confianza": "alta"
-      }
-    },
-    "procedencia": {
-      "anio": 2025,
-      "fuente_id": "ypf-sec-20f-2025",
-      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
-      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
-      "fecha_descarga": "2026-11-27",
-      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
-      "cita_ubicacion": "Form 20-F FY2025 Item 4 Refining Units (La Plata nominal capacity 198,9 kbbl/d; 2025 throughput 190,2 kbbl/d)",
-      "confianza": "alta"
-    }
-  },
-  {
     "unidad_id": "u-ypf-cilc-propileno",
     "planta_id": "ypf-cilc-lujan-de-cuyo",
     "proceso_id": "polipropileno-fcc-polimerizacion",
@@ -2273,6 +2240,303 @@
       "fecha_descarga": "2026-12-04",
       "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
       "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad instalada superior a 700.000 barriles/año de aceites lubricantes)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ypf-lp-conversion",
+    "planta_id": "ypf-refineria-la-plata",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Conversión Profunda (2 Coqueo Retardado + 2 FCC)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 190.2,
+      "unidad": "kbbl/d procesado 2025",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ypf-lp-hdt-platforming",
+    "planta_id": "ypf-refineria-la-plata",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Hidrotratamiento Diésel/Naftas ULSD y 2 Platforming",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kbbl/d",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ternium-ramallo-bf-bof",
+    "planta_id": "ternium-general-savio-ramallo",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "producto_id": "siderurgia-acero",
+    "nombre_unidad": "Alto Horno (2,21 Mt/a arrabio) y Acería BOF (3,50 Mt/a)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 3500000,
+      "unidad": "t/año acero BOF",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ternium-ramallo-coque-sinter",
+    "planta_id": "ternium-general-savio-ramallo",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "producto_id": "siderurgia-acero",
+    "nombre_unidad": "Baterías de Coquería (1,04 Mt/a) y Planta de Sínter (1,48 Mt/a)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1480000,
+      "unidad": "t/año sínter",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ternium-ramallo-laminacion-caliente",
+    "planta_id": "ternium-general-savio-ramallo",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "producto_id": "siderurgia-acero",
+    "nombre_unidad": "Colada Continua Planchones (2,30 Mt/a) y Laminación en Caliente",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 2890000,
+      "unidad": "t/año bobinas HRC",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ternium-ramallo-frio-hojalata",
+    "planta_id": "ternium-general-savio-ramallo",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "producto_id": "siderurgia-acero",
+    "nombre_unidad": "Laminación en Frío (1,84 Mt/a), Hojalata (160 kt/a) y Central 108 MW",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1840000,
+      "unidad": "t/año acero frío",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-signar-docksud-refinacion",
+    "planta_id": "signar-refineria-dock-sud",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Refinería Buenos Aires (Destilación y Conversión · licencia Shell)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 100000,
+      "unidad": "bbl/día crudo",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "signar-energy-refinacion-2026",
+        "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+        "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+        "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (+100.000 bbl/día)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "signar-energy-refinacion-2026",
+      "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+      "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+      "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-signar-docksud-almacenamiento",
+    "planta_id": "signar-refineria-dock-sud",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Parque de Tanques y Terminal Logística Dock Sud",
+    "rol_unidad": "servicios",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 440000,
+      "unidad": "m³ almacenamiento",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "signar-energy-refinacion-2026",
+        "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+        "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+        "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (+440.000 m³)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "signar-energy-refinacion-2026",
+      "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+      "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+      "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ypf-cie-refineria",
+    "planta_id": "ypf-refineria-la-plata",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "producto_id": "petroquimica",
+    "nombre_unidad": "Destilación Atmosférica (3 Topping A/C/D) y Vacío (2)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 198.9,
+      "unidad": "kbbl/d crudo",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
       "confianza": "alta"
     }
   }

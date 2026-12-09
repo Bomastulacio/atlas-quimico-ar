@@ -301,6 +301,19 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.airliquide.com/'],
     domain: 'airliquide.com',
   },
+  'ternium-argentina-sa': {
+    wikimediaFiles: ['File:Ternium_Logo.svg'],
+    webPages: ['https://ar.ternium.com/'],
+    domain: 'ternium.com',
+  },
+  'signar-energy-sau': {
+    directUrls: [
+      'https://www.signarenergy.com/brand/signar-logo-positivo.svg',
+      'https://www.signarenergy.com/brand/signar-logo-negativo.svg',
+    ],
+    webPages: ['https://www.signarenergy.com/'],
+    domain: 'signarenergy.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

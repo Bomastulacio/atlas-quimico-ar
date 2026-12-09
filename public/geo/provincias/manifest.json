@@ -6,7 +6,7 @@
   "hash_raw": "sha256:31afdfe5983b6d7648eba1eafc7a5a8fe3c591abdca4b17c311c08c75d361e92",
   "total_provincias": 24,
   "total_departamentos": 527,
-  "total_bytes": 524891,
+  "total_bytes": 524890,
   "provincias": {
     "10": {
       "departamentos": 16,
@@ -148,9 +148,9 @@
     },
     "06": {
       "departamentos": 135,
-      "activos": 7,
-      "bytes": 91939,
-      "hash": "sha256:875d5e5379683dea92b134899cca7d4c82626e399c9a58d67a108eb28b0c13ca"
+      "activos": 8,
+      "bytes": 91938,
+      "hash": "sha256:69eb9018301dbe0ce098997c528c1c3eb7ca2546dd218d2f6d60c17c0a06891e"
     }
   }
 }

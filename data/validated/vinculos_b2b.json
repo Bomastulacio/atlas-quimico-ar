@@ -181,7 +181,7 @@
     "tipo_vinculo": "logistica_ducto",
     "insumo_o_servicio": "Transporte de crudo por oleoducto troncal (Cuenca Neuquina a Puerto Rosales / La Plata)",
     "producto_id": "petroquimica",
-    "planta_cliente_id": "ypf-cie-ensenada",
+    "planta_cliente_id": "ypf-refineria-la-plata",
     "relacion_societaria": "vinculada_jv",
     "volumen": {
       "estado": "sin_datos",
@@ -1361,6 +1361,76 @@
       "fecha_descarga": "2026-12-04",
       "hash": "sha256:9bc6a90203abf9dc36181e2c83cae1ea5bbd6b75565f3fce9cabf0a37a43aaf4",
       "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 17 (participación indirecta del 11,9% en Oleoductos del Valle S.A., sistema troncal Cuenca Neuquina a Puerto Rosales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-ternium-lomanegra-escoria-ramallo",
+    "proveedor_empresa_id": "ternium-argentina-sa",
+    "cliente_empresa_id": "loma-negra-ciasa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Escoria granulada de alto horno (Planta General Savio -> molienda Loma Negra Ramallo)",
+    "producto_id": "cemento-clinker",
+    "planta_cliente_id": "loma-negra-ramallo-ba",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año escoria",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "lomanegra-sec-20f-2025",
+        "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+        "fecha_descarga": "2026-11-28",
+        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+        "cita_ubicacion": "Loma Negra C.I.A.S.A. Form 20-F FY2025 Item 4 (Ramallo grinding facility, 500 kt/year, located next to Ternium steel complex to grind granulated blast-furnace slag)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "lomanegra-sec-20f-2025",
+      "fuente": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
+      "fecha_descarga": "2026-11-28",
+      "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d",
+      "cita_ubicacion": "Loma Negra C.I.A.S.A. Form 20-F FY2025 Item 4 (Ramallo grinding facility, 500 kt/year, located next to Ternium steel complex to grind granulated blast-furnace slag)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-ypfluz-ypf-cogeneracion-laplata",
+    "proveedor_empresa_id": "ypf-energia-electrica-sa",
+    "cliente_empresa_id": "ypf-sa",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Cogeneración eléctrica (218 MW) y vapor de proceso (400 t/h) para Complejo Industrial La Plata",
+    "producto_id": "petroquimica",
+    "planta_cliente_id": "ypf-refineria-la-plata",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "dato",
+      "valor": 1454,
+      "unidad": "GWh/año (2024) + 400 t/h vapor",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ypfluz-activos-2026",
+        "fuente": "YPF Luz — Sitios en Operación (Complejo La Plata Cogeneración)",
+        "url": "https://www.ypfluz.com/NuestrosActivos/Home",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:8ccbf83409ec601dbaf1bec9567c48a82e0f13ea5039c93ef97f6b419a77e0c7",
+        "cita_ubicacion": "ypfluz.com/NuestrosActivos/Home (Complejo La Plata Cogeneración, Ensenada: 218 MW, 1.454 GWh en 2024 y 400 t/h de vapor para Refinería YPF CILP)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ypfluz-activos-2026",
+      "fuente": "YPF Luz — Sitios en Operación (Complejo La Plata Cogeneración)",
+      "url": "https://www.ypfluz.com/NuestrosActivos/Home",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:8ccbf83409ec601dbaf1bec9567c48a82e0f13ea5039c93ef97f6b419a77e0c7",
+      "cita_ubicacion": "ypfluz.com/NuestrosActivos/Home (Complejo La Plata Cogeneración, Ensenada: 218 MW, 1.454 GWh en 2024 y 400 t/h de vapor para Refinería YPF CILP)",
       "confianza": "alta"
     }
   }

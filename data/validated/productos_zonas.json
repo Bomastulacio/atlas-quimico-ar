@@ -880,5 +880,41 @@
       "cita_ubicacion": "YPF Form 20-F FY2025 Item 4 (Planta Separadora Loma La Lata, Compañía Mega S.A., Depto. Confluencia 58035)",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-siderurgia-ramallo-06665",
+    "producto_id": "siderurgia-acero",
+    "provincia_id": "06",
+    "departamento_id": "06665",
+    "es_dominante": true,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 (San Nicolás unit, Ramallo, Buenos Aires: integrated BF-BOF steelmaking, ~3.0 Mt/year finished capacity)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-petroquimica-avellaneda-06035",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06035",
+    "es_dominante": false,
+    "rol_en_cadena": "refinacion",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "signar-energy-refinacion-2026",
+      "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+      "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+      "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (Refinería Buenos Aires, Dock Sud, Avellaneda: +100.000 bbl/día y +440.000 m³)",
+      "confianza": "alta"
+    }
   }
 ]

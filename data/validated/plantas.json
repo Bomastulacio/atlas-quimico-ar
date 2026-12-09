@@ -1996,5 +1996,116 @@
       "cita_ubicacion": "Prospecto CNV PAE EF 2024 pág. 20 (capacidad nominal 95.000 bbl/día, 16,5% del país; procesamiento efectivo 85,3 kbbl/d en 2023; Av. Ing. Emilio Mitre 574, Río Paraná de las Palmas km 96,5)",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "ternium-general-savio-ramallo",
+    "empresa_id": "ternium-argentina-sa",
+    "producto_id": "siderurgia-acero",
+    "provincia_id": "06",
+    "departamento_id": "06665",
+    "nombre": "Planta General Savio (Unidad San Nicolás)",
+    "localidad": "Ramallo",
+    "lat": -33.3685,
+    "lon": -60.1424,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 3000000,
+      "unidad": "t/año acero terminado",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38 y pág. 85 (San Nicolás unit, Ramallo, Buenos Aires: ~3.0 Mt/year finished steel capacity; BF 2,210 kt/y; BOF 3,500 kt/y)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38 y pág. 85 (San Nicolás unit located in Ramallo, Buenos Aires; Puerto Ing. Buitrago)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "ypf-refineria-la-plata",
+    "empresa_id": "ypf-sa",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06245",
+    "nombre": "Complejo Industrial La Plata (Refinería La Plata)",
+    "localidad": "Ensenada",
+    "lat": -34.878,
+    "lon": -57.922,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 198900,
+      "unidad": "bbl/día crudo",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 Refining Units (La Plata Refinery nominal capacity 198.9 kbbl/d; 2025 throughput 190.2 kbbl/d, 95.6% utilization; Topping D +6.0 kbbl/d)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 Refining Units (largest refinery in Argentina, port of La Plata / Ensenada, 198.9 kbbl/d)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "signar-refineria-dock-sud",
+    "empresa_id": "signar-energy-sau",
+    "producto_id": "petroquimica",
+    "provincia_id": "06",
+    "departamento_id": "06035",
+    "nombre": "Refinería Buenos Aires (Dock Sud)",
+    "localidad": "Dock Sud, Avellaneda",
+    "lat": -34.6456,
+    "lon": -58.3472,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 100000,
+      "unidad": "bbl/día crudo",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "signar-energy-refinacion-2026",
+        "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+        "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+        "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (Dock Sud, Sargento Ponce 2318, Avellaneda: +100.000 bbl/día y +440.000 m³ almacenamiento)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "signar-energy-refinacion-2026",
+      "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+      "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+      "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (Refinería Buenos Aires, Dock Sud, Avellaneda, Buenos Aires)",
+      "confianza": "alta"
+    }
   }
 ]

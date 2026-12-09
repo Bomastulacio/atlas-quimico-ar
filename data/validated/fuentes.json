@@ -1824,5 +1824,82 @@
     "hash": "sha256:c5017ca1e09dcd5279a7694de79b136132b60fe9ba75e14d21bf8ce6fe67ce58",
     "archivo_raw": null,
     "notas": "Consulta JSON oficial BCRA Central de Deudores para validar CUIT y razón social de AIR LIQUIDE ARGENTINA S. A."
+  },
+  {
+    "fuente_id": "ternium-sec-20f-2025",
+    "nombre": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+    "organismo": "Ternium S.A. / U.S. SEC EDGAR (NYSE: TX)",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+    "archivo_raw": null,
+    "notas": "Capacidades nominales de Planta San Nicolás (General Savio, Ramallo, Buenos Aires): Coquería 1.040 kt/a, Sínter 1.480 kt/a, Altos Hornos 2.210 kt/a, Acería BOF 3.500 kt/a, Colada continua 2.300 kt/a, Laminación caliente 2.890 kt/a, Laminación frío 1.840 kt/a, Hojalata 160 kt/a, Central térmica 108 MW, capacidad terminada Argentina ~3,0 Mt/a y capital social Ternium Argentina S.A. (4.517,1 M acciones)."
+  },
+  {
+    "fuente_id": "bcra-cuit-ternium-argentina-sa",
+    "nombre": "Central de Deudores BCRA — Verificación CUIT Ternium Argentina S.A.",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30516888241",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:4941450426b447d8779c090dca58727a83593179608fc76cb2aac584d4cdcefa",
+    "archivo_raw": null,
+    "notas": "Denominación oficial BCRA: TERNIUM ARGENTINA S.A. (CUIT 30-51688824-1)."
+  },
+  {
+    "fuente_id": "eu-bref-is-2013",
+    "nombre": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
+    "organismo": "European Commission Joint Research Centre (JRC / EU-BRITE)",
+    "tipo": "tecnica",
+    "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed",
+    "archivo_raw": null,
+    "notas": "Referencia técnica internacional de rutas siderúrgicas integradas (coquería, sinterización, alto horno, granulación de escoria, acería BOF y recuperación de gases COG/BFG)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-acero-2024",
+    "nombre": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+    "archivo_raw": null,
+    "notas": "Importaciones argentinas 2024: HS 7207 (128.113 t / USD 76,02 M CIF), HS 7208 (80.113 t / USD 99,21 M CIF) y HS 7209 (20.536 t / USD 25,95 M CIF)."
+  },
+  {
+    "fuente_id": "signar-energy-refinacion-2026",
+    "nombre": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+    "organismo": "Signar Energy S.A.U. (licenciatario Shell Argentina / Mercuria Energy Group)",
+    "tipo": "empresa",
+    "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+    "archivo_raw": null,
+    "notas": "Refinería privada más grande de Argentina ubicada en Dock Sud (Avellaneda, Buenos Aires): +100.000 barriles por día de capacidad de procesamiento y +440.000 m³ de almacenamiento."
+  },
+  {
+    "fuente_id": "bcra-cuit-signar-energy-sau",
+    "nombre": "Central de Deudores BCRA — Verificación CUIT Signar Energy S.A.U. (ex Raízen Argentina S.A.U.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30506726804",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:7b037aeaa25097007287ee49e37a637b244aa2d86cc842060c7dae37babb840f",
+    "archivo_raw": null,
+    "notas": "Denominación oficial BCRA: SIGNAR ENERGY S. A. U. (CUIT 30-50672680-4, continuadora legal de Raízen Argentina S.A.U. y licenciataria de la marca Shell en Argentina)."
+  },
+  {
+    "fuente_id": "ypfluz-activos-2026",
+    "nombre": "YPF Luz — Sitios en Operación (Complejo La Plata Cogeneración)",
+    "organismo": "YPF Energía Eléctrica S.A. (YPF Luz)",
+    "tipo": "empresa",
+    "url": "https://www.ypfluz.com/NuestrosActivos/Home",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:8ccbf83409ec601dbaf1bec9567c48a82e0f13ea5039c93ef97f6b419a77e0c7",
+    "archivo_raw": null,
+    "notas": "Complejo La Plata Cogeneración (Ensenada, Buenos Aires): 2 centrales de cogeneración con 218 MW instalados, 1.454 GWh generados en 2024 y 400 ton/hora de vapor para Refinería YPF (CILP)."
   }
 ]

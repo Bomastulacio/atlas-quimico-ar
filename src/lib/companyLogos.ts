@@ -522,6 +522,26 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Air_Liquide_-_logo_%28France%2C_1991%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "originKind": "wikimedia"
   },
+  "ternium-argentina-sa": {
+    "empresaId": "ternium-argentina-sa",
+    "src": "/logos/empresas/ternium-argentina-sa.png",
+    "width": 160,
+    "height": 51,
+    "surface": "light",
+    "sha256": "sha256:4506363cf156dd376656e797aac1999478b1baa8570731d2d4b54d8cedd5e9dc",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/8/83/Ternium_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "signar-energy-sau": {
+    "empresaId": "signar-energy-sau",
+    "src": "/logos/empresas/signar-energy-sau.png",
+    "width": 160,
+    "height": 55,
+    "surface": "light",
+    "sha256": "sha256:0e2c0bf0c7f60f5f51571166331179c6ca8867acb1487c428a9856e3c1299fe8",
+    "sourceUrl": "https://www.signarenergy.com/brand/signar-logo-positivo.svg",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",

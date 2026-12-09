@@ -10608,5 +10608,641 @@
       "cita_ubicacion": "Prospecto CNV PAE EF 2024 págs. 21–23 (producción 94,8 kbbl/d, despacho total 5,6 MMm3/año, Terminal Campana 99.000 bbl/d)",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "sid-ramallo-01-coque-sinter",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "orden": 1,
+    "nombre": "Coquería (1,04 Mt/a) y Planta de Sínter (1,48 Mt/a)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Carbón metalúrgico -> Coque (C) + Gas COG (H2/CH4) · Finos Fe2O3 + CaCO3 -> Sínter",
+    "temperatura_c": "1.050-1.300",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Mineral de hierro (lumps, pellets y sinter feed)",
+        "cantidad": null,
+        "unidad": "t/t acero"
+      },
+      {
+        "especie": "Carbón metalúrgico importado",
+        "cantidad": null,
+        "unidad": "t/t acero"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Coque metalúrgico (1.040 kt/a cap.)",
+        "cantidad": null,
+        "unidad": "t/año"
+      },
+      {
+        "especie": "Sínter aglomerado (1.480 kt/a cap.)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Caliza / fundentes",
+        "cantidad": null,
+        "unidad": "t/t sínter"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gas de coquería (COG) hacia central térmica 108 MW",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-is-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed",
+        "cita_ubicacion": "EU JRC Iron and Steel Production BREF (BF-BOF integrated route)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Destilación seca de carbón metalúrgico en baterías de coque y aglomeración térmica de finos de mineral de hierro importados (principalmente desde Brasil) en la planta de sínter de Ramallo.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sid-ramallo-02-alto-horno",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "orden": 2,
+    "nombre": "Reducción en Alto Horno (BF · 2,21 Mt/a)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "Fe2O3 + 3 CO -> 2 Fe(l) + 3 CO2 · C + CO2 -> 2 CO",
+    "temperatura_c": "1.450-1.550",
+    "presion_bar": "2,5-3,5",
+    "reactivos": [
+      {
+        "especie": "Sínter, pellets y mineral grueso (Fe2O3)",
+        "cantidad": null,
+        "unidad": "t/t arrabio"
+      },
+      {
+        "especie": "Coque metalúrgico + aire caliente / PCI",
+        "cantidad": null,
+        "unidad": "t/t arrabio"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Arrabio líquido (Fe ~94%, C ~4,2%)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire precalentado + oxígeno enriquecido",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Escoria granulada de alto horno (suministro a Loma Negra Ramallo)",
+        "cantidad": null,
+        "unidad": "t/t arrabio"
+      },
+      {
+        "especie": "Gas de alto horno (BFG) a central térmica 108 MW",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t arrabio",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-is-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed",
+        "cita_ubicacion": "EU JRC Iron and Steel Production BREF (BF-BOF integrated route)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Reducción en contracorriente de óxidos de hierro en el alto horno de Planta General Savio (capacidad nominal 2.210 kt/año). El arrabio líquido pasa a vagones termo hacia la acería y la escoria se granula con agua a presión para industria cementera.",
+    "pos_x": 340,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sid-ramallo-03-aceria-bof",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "orden": 3,
+    "nombre": "Acería Convertidor BOF (3,50 Mt/a) y Metalurgia Secundaria",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "C(arrabio) + 1/2 O2 -> CO(g) · Si + O2 -> SiO2(escoria)",
+    "temperatura_c": "1.600-1.680",
+    "presion_bar": "1,0 (soplado O2 10-12 bar)",
+    "reactivos": [
+      {
+        "especie": "Arrabio líquido + chatarra ferrosa",
+        "cantidad": null,
+        "unidad": "t/t acero"
+      },
+      {
+        "especie": "Oxígeno de alta pureza (O2 >99,5%)",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Acero líquido refinado (<0,1% C)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Cal viva (CaO) como escorificante y ferroaleaciones",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gas de acería (LDG) y escoria BOF",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t acero",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-is-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed",
+        "cita_ubicacion": "EU JRC Iron and Steel Production BREF (BF-BOF integrated route)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Inyección supersónica de oxígeno en convertidores básicos al oxígeno (3.500 kt/año nominal) para descarburar el arrabio, seguida de ajuste químico y desgasificado al vacío (1.200 kt/año) para aceros automotrices y de hojalata.",
+    "pos_x": 680,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sid-ramallo-04-colada-continua",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "orden": 4,
+    "nombre": "Colada Continua de Planchones (2,30 Mt/a)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "1.520 -> 900",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Acero líquido en cuchara y distribuidor (tundish)",
+        "cantidad": null,
+        "unidad": "t/t planchón"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Planchones de acero (slabs · 2.300 kt/a cap.)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de enfriamiento secundario y polvo colador",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-is-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed",
+        "cita_ubicacion": "EU JRC Iron and Steel Production BREF (BF-BOF integrated route)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Solidificación continua controlada en moldes de cobre refrigerados para obtener planchones (slabs) de sección rectangular listos para recalentamiento y laminación.",
+    "pos_x": 1020,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sid-ramallo-05-laminacion",
+    "proceso_id": "siderurgia-alto-horno-bof-ramallo",
+    "orden": 5,
+    "nombre": "Laminación en Caliente (2,89 Mt/a), Frío y Hojalata",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "1.200 (caliente) / 40-700 (frío y recocido)",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Planchones de acero (slabs)",
+        "cantidad": null,
+        "unidad": "t/t bobina"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Bobinas laminadas en caliente HRC (2.890 kt/a cap.)",
+        "cantidad": null,
+        "unidad": "t/año"
+      },
+      {
+        "especie": "Bobinas laminadas en frío CRC (1.840 kt/a) y hojalata (160 kt/a)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "HCl (decapado), gas natural y electricidad (108 MW + 99 MW eólico)",
+        "cantidad": null,
+        "unidad": "MWh/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Reducción de espesor en tren continuo en caliente (2.890 kt/año), decapado ácido, laminación en frío (1.840 kt/año), recocido, temple y línea electrolítica de hojalata (160 kt/año) con destino a construcción, automotriz, envases y plantas downstream.",
+    "pos_x": 1360,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 4 pág. 38",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cilp-01-topping-vacio",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "orden": 1,
+    "nombre": "Desalado, Destilación Atmosférica (3 Topping) y Vacío (2)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "350-400",
+    "presion_bar": "1,5-2,2 (Topping) / 0,04-0,08 (Vacío)",
+    "reactivos": [
+      {
+        "especie": "Crudo Cuenca Neuquina (66,5% propio YPF vía oleoducto Pto. Rosales)",
+        "cantidad": 190.2,
+        "unidad": "kbbl/d (2025)"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Naftas liviana/pesada, kerosene, gasoil atmosférico",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      },
+      {
+        "especie": "Gasoil de vacío (VGO) y residuo de vacío",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor de proceso (400 t/h desde YPF Luz La Plata Cogeneración)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t crudo",
+      "procedencia": {
+        "anio": 2015,
+        "fuente_id": "eu-bref-ref",
+        "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+        "cita_ubicacion": "EU JRC BREF for the Refining of Mineral Oil and Gas",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Recepción de crudo por oleoducto Puerto Rosales-La Plata (585 km) y fraccionamiento primario en 3 unidades Topping (revamp Topping D +6 kbbl/d en 2025, 198,9 kbbl/d nominales) y 2 torres de vacío.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cilp-02-coqueo-fcc",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "orden": 2,
+    "nombre": "Conversión Profunda: Coqueo Retardado (2) y FCC (2)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "Residuo vacío -> Nafta coque + Gasoil + Coque (C) · VGO -> Nafta FCC + GLP/C3H6 + LCO",
+    "temperatura_c": "490-535",
+    "presion_bar": "1,5-3,5",
+    "reactivos": [
+      {
+        "especie": "Residuo de vacío (a Coqueo I/II)",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      },
+      {
+        "especie": "Gasoil de vacío VGO (a FCC A/B)",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Nafta FCC, gasoil liviano, GLP y corriente C3/propileno",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      },
+      {
+        "especie": "Coque de petróleo (855,4 kt en 2025 sistema refinerías)",
+        "cantidad": null,
+        "unidad": "kt/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Catalizador zeolítico FCC y vapor de despojamiento",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gas combustible de refinería",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t carga",
+      "procedencia": {
+        "anio": 2015,
+        "fuente_id": "eu-bref-ref",
+        "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+        "cita_ubicacion": "EU JRC BREF for the Refining of Mineral Oil and Gas",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Dos unidades de coqueo retardado valorizan el fondo de barril a destilados y coque de petróleo, mientras dos unidades FCC craquean gasoil de vacío para maximizar nafta de alto octano y olefinas livianas (propileno/GLP).",
+    "pos_x": 360,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cilp-03-hdt-platforming",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "orden": 3,
+    "nombre": "Hidrotratamiento (Diésel/Naftas ULSD) y Platforming (2)",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "R-S + H2 -> R-H + H2S · Naftenos (C6-C8) -> Aromáticos BTX + 3 H2",
+    "temperatura_c": "320-520",
+    "presion_bar": "15-65",
+    "reactivos": [
+      {
+        "especie": "Gasoil, nafta de coque y nafta pesada virgen",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      },
+      {
+        "especie": "Hidrógeno de reformado catalítico",
+        "cantidad": null,
+        "unidad": "Nm3/m3"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Gasoil de ultra bajo azufre (ULSD) y naftas grado 2/3",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      },
+      {
+        "especie": "Reformado aromático hacia YPF CIE (BTX)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Catalizadores CoMo/NiMo (HDT) y Pt/Re (Platforming)",
+        "cantidad": null,
+        "unidad": "kg"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "H2S hacia recuperación de azufre",
+        "cantidad": null,
+        "unidad": "t/d"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t",
+      "procedencia": {
+        "anio": 2015,
+        "fuente_id": "eu-bref-ref",
+        "fuente": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7",
+        "cita_ubicacion": "EU JRC BREF for the Refining of Mineral Oil and Gas",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Dos hidroacabadores de gasoil, hidrotratador de nafta de coque e hidrodesulfurador de naftas remueven azufre y nitrógeno, mientras dos unidades de Platforming elevan octanaje y generan hidrógeno más carga aromática para el CIE.",
+    "pos_x": 720,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cilp-04-blending-despacho",
+    "proceso_id": "petroquimica-refinacion-la-plata",
+    "orden": 4,
+    "nombre": "Blending, Poliducto a Dock Sud (52 km) e Integración CIE",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-45",
+    "presion_bar": "1-40 (poliducto)",
+    "reactivos": [
+      {
+        "especie": "Corrientes hidrotratadas, reformado, GLP y propileno",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Naftas, gasoil, jet fuel, GLP y asfalto (190,2 kbbl/d procesado 2025)",
+        "cantidad": 190.2,
+        "unidad": "kbbl/d"
+      },
+      {
+        "especie": "Carga petroquímica directa a YPF CIE (BTX) y poliducto a Dock Sud",
+        "cantidad": null,
+        "unidad": "kbbl/d"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Electricidad y vapor de Complejo La Plata Cogeneración (218 MW)",
+        "cantidad": null,
+        "unidad": "MW"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Coque de petróleo y fuel oil",
+        "cantidad": null,
+        "unidad": "kt/año"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/bbl",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ypf-sec-20f-2025",
+        "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+        "fecha_descarga": "2026-11-27",
+        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+        "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Formulación final de combustibles despachados por red de poliductos (incluyendo tramo de 52 km La Plata-Dock Sud, 141 kbbl/d), abastecimiento de insumos petroquímicos al CIE Ensenada y logística portuaria.",
+    "pos_x": 1080,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ypf-sec-20f-2025",
+      "fuente": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
+      "fecha_descarga": "2026-11-27",
+      "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac",
+      "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
+      "confianza": "alta"
+    }
   }
 ]

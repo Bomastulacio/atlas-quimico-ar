@@ -7500,5 +7500,253 @@
       "cita_ubicacion": "UN Comtrade AR 2023 HS 730890 Estructuras de hierro y acero volumen (X=1.482,64 t, M=21.950,70 t)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-siderurgia-7208-2024-usd",
+    "producto_id": "siderurgia-acero",
+    "anio": 2024,
+    "ncm_codigo": "7208",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 99.21,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-acero-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+      "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-siderurgia-7208-2024-vol",
+    "producto_id": "siderurgia-acero",
+    "anio": 2024,
+    "ncm_codigo": "7208",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 80113,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-acero-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+      "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7208 (laminados planos en caliente, flow M: 80.112.768 kg / USD 99.206.189 CIF)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-siderurgia-7207-2024-usd",
+    "producto_id": "siderurgia-acero",
+    "anio": 2024,
+    "ncm_codigo": "7207",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 76.02,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-acero-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+      "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-siderurgia-7207-2024-vol",
+    "producto_id": "siderurgia-acero",
+    "anio": 2024,
+    "ncm_codigo": "7207",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 128113,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-acero-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+        "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-acero-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 7207, 7208 y 7209 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=7207,7208,7209",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:2cd1d92214b32319004d04b5dcb2945c58b389b8ea52447f73161bb6714c9da0",
+      "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
+      "confianza": "alta"
+    }
   }
 ]

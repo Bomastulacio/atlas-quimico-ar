@@ -1174,5 +1174,47 @@
       "cita_ubicacion": "BCRA Central de Deudores CUIT 30-50085213-1 (AIR LIQUIDE ARGENTINA S. A.) + Comunicado corporativo Air Liquide (17/10/2016: segunda unidad SMR Campana para AXION energy, capacidad total 37.400 Nm3/h H2)",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "ternium-argentina-sa",
+    "razon_social": "Ternium Argentina S.A.",
+    "cuit": "30-51688824-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://ar.ternium.com/",
+    "hechos_verificables": "Principal fabricante integrado de aceros planos de Argentina (BYMA: TXAR; controlada 62,6% por Ternium S.A. / Grupo Techint, 26,0% ANSeS). Opera la Planta General Savio (unidad San Nicolás) en Ramallo, Buenos Aires, con capacidad nominal de 3,0 millones t/año de acero terminado, coquería (1,04 Mt/a), sinter (1,48 Mt/a), altos hornos (2,21 Mt/a), acería BOF (3,50 Mt/a), colada continua (2,30 Mt/a), laminación en caliente (2,89 Mt/a) y central termoeléctrica integrada de 108 MW.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 págs. 38 y 85 (San Nicolás unit, Ramallo; capital accionario Ternium Argentina S.A.) · Verificación CUIT 30-51688824-1 vía API oficial BCRA (bcra-cuit-ternium-argentina-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "signar-energy-sau",
+    "razon_social": "Signar Energy S.A.U. (licencia Shell)",
+    "cuit": "30-50672680-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.signarenergy.com/",
+    "hechos_verificables": "Continuadora legal de Raízen Argentina S.A.U. (CUIT 30-50672680-4), integrante de Mercuria Energy Group y licenciataria de la marca Shell en Argentina. Opera la Refinería Buenos Aires en Dock Sud (Avellaneda), mayor refinería privada del país con más de 100.000 barriles/día de capacidad nominal y más de 440.000 m³ de almacenamiento.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "signar-energy-refinacion-2026",
+      "fuente": "Signar Energy S.A.U. — Operaciones de Refinación (Refinería Buenos Aires, Dock Sud)",
+      "url": "https://www.signarenergy.com/nuestras-operaciones/refinacion",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:b59e81cea04bcb472ba8bc1fd11c509f693e9b0196dbfe87b25fa625e796f373",
+      "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion y /nosotros/quienes-somos (+100.000 bbl/d, +440.000 m³, Mercuria Energy Group, licencia Shell) · Verificación CUIT 30-50672680-4 vía API oficial BCRA (bcra-cuit-signar-energy-sau)",
+      "confianza": "alta"
+    }
   }
 ]

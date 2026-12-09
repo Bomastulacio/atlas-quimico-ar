@@ -1827,5 +1827,67 @@
       "cita_ubicacion": "Sin serie pública anual abierta de toneladas galvanizadas por lote en datos.gob.ar ni balance publicado",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-siderurgia-ternium-sur-2025",
+    "producto_id": "siderurgia-acero",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 2180000,
+      "unidad": "t despachos acero (Ternium Región Sur)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 5 Operating Results (Southern Region steel shipments: 2,180 kt in 2025; Argentina accounts for majority of Southern Region)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 5 Operating Results (Southern Region steel shipments: 2,180 kt in 2025; Argentina accounts for majority of Southern Region)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-siderurgia-ternium-sur-2024",
+    "producto_id": "siderurgia-acero",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1806000,
+      "unidad": "t despachos acero (Ternium Región Sur)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "ternium-sec-20f-2025",
+        "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+        "fecha_descarga": "2026-12-09",
+        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+        "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 5 Operating Results (Southern Region steel shipments: 1,806 kt in 2024)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "ternium-sec-20f-2025",
+      "fuente": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484",
+      "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 5 Operating Results (Southern Region steel shipments: 1,806 kt in 2024)",
+      "confianza": "alta"
+    }
   }
 ]
