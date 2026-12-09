@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   AtlasDatasetSchema,
   PfdDatasetSchema,
@@ -61,56 +62,45 @@ function upsertBlock(
   ].join('\n');
 }
 
-async function main() {
-  const dataset: AtlasDataset = AtlasDatasetSchema.parse({
-    manifest: await readValidated('manifest.json'),
-    fuentes: await readValidated('fuentes.json'),
-    provincias: await readValidated('provincias.json'),
-    departamentos: await readValidated('departamentos.json'),
-    productos: await readValidated('productos.json'),
-    productos_zonas: await readValidated('productos_zonas.json'),
-    procesos: await readValidated('procesos.json'),
-    pasos_proceso: await readValidated('pasos_proceso.json'),
-    conexiones_proceso: await readValidated('conexiones_proceso.json'),
-    empresas: await readValidated('empresas.json'),
-    plantas: await readValidated('plantas.json'),
-    unidades_planta: await readValidated('unidades_planta.json'),
-    vinculos_b2b: await readValidated('vinculos_b2b.json'),
-    produccion: await readValidated('produccion.json'),
-    comercio_exterior: await readValidated('comercio_exterior.json'),
-  });
+export interface SeedSqlOptions {
+  headerNote?: string;
+  includeManifest?: boolean;
+}
 
-  const integrity = validateDatasetIntegrity(dataset);
-  if (!integrity.ok) {
-    console.error('[supabase:seed] Falló integridad referencial:', integrity.errors);
-    process.exit(1);
-  }
-
-  // Valida también pfd_procesos.json (almacenado en snapshot validado, fuera de public SQL)
-  PfdDatasetSchema.parse(await readValidated('pfd_procesos.json'));
+export function buildSupabaseSeedSql(
+  dataset: AtlasDataset,
+  options: SeedSqlOptions = {}
+): string {
+  const includeManifest = options.includeManifest ?? true;
+  const headerNote =
+    options.headerNote ?? 'Atlas Químico Argentino — Seed idempotente generado desde data/validated/';
 
   const sections: string[] = [
     '-- =============================================================================',
-    '-- Atlas Químico Argentino — Seed idempotente generado desde data/validated/',
+    `-- ${headerNote}`,
     `-- Generado: ${new Date().toISOString()}`,
     '-- =============================================================================',
     'BEGIN;',
     '',
-    upsertBlock(
-      'atlas_manifest',
-      'id',
-      ['id', 'version_esquema', 'generado_en', 'origen', 'es_ejemplo', 'nota'],
-      [
-        [
-          '1',
-          sqlVal(dataset.manifest.version_esquema),
-          sqlVal(dataset.manifest.generado_en),
-          sqlVal(dataset.manifest.origen),
-          sqlVal(dataset.manifest.es_ejemplo),
-          sqlVal(dataset.manifest.nota),
-        ],
-      ]
-    ),
+    ...(includeManifest
+      ? [
+          upsertBlock(
+            'atlas_manifest',
+            'id',
+            ['id', 'version_esquema', 'generado_en', 'origen', 'es_ejemplo', 'nota'],
+            [
+              [
+                '1',
+                sqlVal(dataset.manifest.version_esquema),
+                sqlVal(dataset.manifest.generado_en),
+                sqlVal(dataset.manifest.origen),
+                sqlVal(dataset.manifest.es_ejemplo),
+                sqlVal(dataset.manifest.nota),
+              ],
+            ]
+          ),
+        ]
+      : []),
     upsertBlock(
       'fuentes',
       'fuente_id',
@@ -513,12 +503,46 @@ async function main() {
     '',
   ];
 
+  return sections.join('\n');
+}
+
+async function main() {
+  const dataset: AtlasDataset = AtlasDatasetSchema.parse({
+    manifest: await readValidated('manifest.json'),
+    fuentes: await readValidated('fuentes.json'),
+    provincias: await readValidated('provincias.json'),
+    departamentos: await readValidated('departamentos.json'),
+    productos: await readValidated('productos.json'),
+    productos_zonas: await readValidated('productos_zonas.json'),
+    procesos: await readValidated('procesos.json'),
+    pasos_proceso: await readValidated('pasos_proceso.json'),
+    conexiones_proceso: await readValidated('conexiones_proceso.json'),
+    empresas: await readValidated('empresas.json'),
+    plantas: await readValidated('plantas.json'),
+    unidades_planta: await readValidated('unidades_planta.json'),
+    vinculos_b2b: await readValidated('vinculos_b2b.json'),
+    produccion: await readValidated('produccion.json'),
+    comercio_exterior: await readValidated('comercio_exterior.json'),
+  });
+
+  const integrity = validateDatasetIntegrity(dataset);
+  if (!integrity.ok) {
+    console.error('[supabase:seed] Falló integridad referencial:', integrity.errors);
+    process.exit(1);
+  }
+
+  // Valida también pfd_procesos.json (almacenado en snapshot validado, fuera de public SQL)
+  PfdDatasetSchema.parse(await readValidated('pfd_procesos.json'));
+
+  const sql = buildSupabaseSeedSql(dataset);
   await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
-  await fs.writeFile(OUT_PATH, sections.join('\n'), 'utf-8');
+  await fs.writeFile(OUT_PATH, sql, 'utf-8');
   console.log('[supabase:seed] OK — supabase/seed.sql generado desde data/validated/.');
 }
 
-main().catch((err) => {
-  console.error('[supabase:seed] ERROR:', err);
-  process.exit(1);
-});
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
+  main().catch((err) => {
+    console.error('[supabase:seed] ERROR:', err);
+    process.exit(1);
+  });
+}

@@ -169,9 +169,24 @@ export const ConexionProcesoSchema = z
   });
 export type ConexionProceso = z.infer<typeof ConexionProcesoSchema>;
 
+const CUIT_WEIGHTS = [5, 4, 3, 2, 7, 6, 5, 4, 3, 2] as const;
+
+export function isValidArgentineCuit(cuit: string): boolean {
+  const digits = cuit.replace(/-/g, '');
+  if (!/^\d{11}$/.test(digits)) return false;
+  let sum = 0;
+  for (let i = 0; i < 10; i++) {
+    sum += Number(digits[i]) * CUIT_WEIGHTS[i];
+  }
+  const mod = 11 - (sum % 11);
+  const expected = mod === 11 ? 0 : mod === 10 ? 9 : mod;
+  return expected === Number(digits[10]);
+}
+
 export const CuitSchema = z
   .string()
-  .regex(/^\d{2}-\d{8}-\d$/, 'El CUIT debe tener formato argentino XX-XXXXXXXX-X');
+  .regex(/^\d{2}-\d{8}-\d$/, 'El CUIT debe tener formato argentino XX-XXXXXXXX-X')
+  .refine(isValidArgentineCuit, 'Dígito verificador de CUIT inválido (módulo 11 AFIP/BCRA)');
 
 export const RolSocietarioSchema = z.enum([
   'operadora_industrial',
