@@ -145,7 +145,7 @@ export function ValueChainFlowMap({
               <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule bg-[#F6FAFE] px-5 py-4">
                 <div className="max-w-3xl">
                   <div className="flex items-center gap-2.5">
-                    <h3 className="font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink">
+                    <h3 className="font-display text-[17px] font-normal leading-snug tracking-[-0.015em] text-ink">
                       {tronco.titulo}
                     </h3>
                   </div>
@@ -242,7 +242,7 @@ export function ValueChainFlowMap({
                               <div>
                                 <a
                                   href={`/productos/${item.producto.producto_id}`}
-                                  className="font-display text-[15px] font-medium leading-tight tracking-[-0.015em] text-ink hover:text-cobalt"
+                                  className="font-display text-[15px] font-normal leading-tight tracking-[-0.015em] text-ink hover:text-cobalt"
                                 >
                                   {item.producto.nombre}
                                 </a>

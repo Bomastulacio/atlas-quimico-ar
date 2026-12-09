@@ -67,7 +67,7 @@ const TIPO_ZONA_META: Record<
   Departamento['tipo_zona'],
   { label: string; color: string }
 > = {
-  polo_industrial: { label: 'Polo industrial', color: '#0A42E0' },
+  polo_industrial: { label: 'Polo industrial', color: '#0E6BA8' },
   minero: { label: 'Zona minera', color: '#0B7A53' },
   agro: { label: 'Núcleo agroindustrial', color: '#C86A11' },
   energetico: { label: 'Zona energética', color: '#D93025' },
@@ -890,7 +890,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
 
               <div className="h-1.5 w-full overflow-hidden rounded-sm bg-stone-subtle">
                 <div
-                  className="h-full rounded-sm bg-cobalt transition-all duration-300"
+                  className="h-full rounded-sm bg-cobalt transition-[transform,opacity,background-color,border-color,color,width] duration-300"
                   style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
                 />
               </div>

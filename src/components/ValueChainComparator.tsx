@@ -292,7 +292,7 @@ export function ValueChainComparator({
       <section ref={comparatorSectionRef} id="comparador" className="scroll-mt-24 space-y-6">
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
           <div className="max-w-2xl">
-            <h2 className="font-display text-[22px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
+            <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
               Comparador lado a lado
             </h2>
             <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
@@ -534,7 +534,7 @@ export function ValueChainComparator({
                           fallbackIconId={item.producto.icono_id}
                         />
                         <div>
-                          <h3 className="font-display text-[17px] font-medium leading-tight tracking-[-0.015em] text-ink">
+                          <h3 className="font-display text-[17px] font-normal leading-tight tracking-[-0.015em] text-ink">
                             {item.producto.nombre}
                           </h3>
                           <p className="mt-0.5 text-[12px] text-ink-muted">
@@ -560,7 +560,7 @@ export function ValueChainComparator({
                     {/* Producción */}
                     <div className="p-4 tabular-nums">
                       <p className="text-[12px] text-ink-muted">Producción registrada</p>
-                      <p className="mt-1 font-display text-[19px] font-medium leading-tight tracking-[-0.02em] text-ink">
+                      <p className="mt-1 font-display text-[19px] font-normal leading-tight tracking-[-0.02em] text-ink">
                         {prod.principal}
                       </p>
                       <p className="mt-1 text-[12px] text-ink-muted">{prod.detalle}</p>
@@ -730,7 +730,7 @@ export function ValueChainComparator({
                           className="mt-0.5"
                         />
                         <div>
-                          <h3 className="font-display text-[17px] font-medium leading-tight tracking-[-0.015em] text-ink">
+                          <h3 className="font-display text-[17px] font-normal leading-tight tracking-[-0.015em] text-ink">
                             {item.provincia.nombre}
                           </h3>
                           <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
@@ -860,7 +860,7 @@ export function ValueChainComparator({
       {/* BLOQUE 2: Mapa de cadena de valor transversal */}
       <section id="cadena-de-valor" className="scroll-mt-24 border-t border-rule pt-14">
         <div className="mb-6 max-w-3xl">
-          <h2 className="font-display text-[22px] font-medium leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
+          <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
             Mapa transversal de cadenas de valor
           </h2>
           <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">

@@ -38,9 +38,9 @@ const TIPO_PASO_META: Record<
 > = {
   materia_prima: { label: 'Materia prima', accent: '#C86A11' },
   preparacion: { label: 'Preparación', accent: '#52555E' },
-  reaccion: { label: 'Reacción principal', accent: '#0A42E0' },
+  reaccion: { label: 'Reacción principal', accent: '#0E6BA8' },
   separacion: { label: 'Separación', accent: '#0B7A53' },
-  refinacion: { label: 'Refinación', accent: '#0A42E0' },
+  refinacion: { label: 'Refinación', accent: '#0E6BA8' },
   producto: { label: 'Producto final', accent: '#0B7A53' },
   subproducto: { label: 'Subproducto', accent: '#C86A11' },
   emision: { label: 'Tratamiento y emisiones', accent: '#D93025' },
@@ -52,7 +52,7 @@ const TIPO_CORRIENTE_STYLE: Record<
 > = {
   principal: {
     label: 'Corriente principal',
-    color: '#0A42E0',
+    color: '#0E6BA8',
     dashed: false,
     animated: false,
     width: 2.2,
@@ -142,7 +142,7 @@ const ProcessStepNode = memo(function ProcessStepNode({ data }: NodeProps<StepFl
           <span>{meta.label}</span>
         </div>
 
-        <h3 className="mt-1.5 font-display text-[15px] font-medium leading-snug text-ink">
+        <h3 className="mt-1.5 font-display text-[15px] font-normal leading-snug text-ink">
           {paso.nombre}
         </h3>
 
@@ -487,7 +487,7 @@ export default function ProcessBfdReactFlow({
                       Paso {selectedStep.orden} de {pasos.length} ·{' '}
                       {TIPO_PASO_META[selectedStep.tipo_paso].label}
                     </p>
-                    <h3 className="mt-1 font-display text-[22px] font-medium leading-snug tracking-tight text-ink">
+                    <h3 className="mt-1 font-display text-[22px] font-normal leading-snug tracking-tight text-ink">
                       {selectedStep.nombre}
                     </h3>
                     <p className="mt-2 text-[15px] text-ink-muted">{selectedStep.descripcion}</p>
@@ -499,7 +499,7 @@ export default function ProcessBfdReactFlow({
                         <p className="text-[12px] font-medium text-ink-muted">
                           Reacción química balanceada
                         </p>
-                        <p className="mt-1 font-display text-[16px] font-medium text-ink tabular-nums">
+                        <p className="mt-1 font-display text-[16px] font-normal text-ink tabular-nums">
                           {selectedStep.reaccion_balanceada}
                         </p>
                       </div>

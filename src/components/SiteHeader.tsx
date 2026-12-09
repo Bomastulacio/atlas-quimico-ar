@@ -270,7 +270,7 @@ export function SiteHeader({
           {/* Identidad tipográfica sobria */}
           <a
             href="/"
-            className="flex min-w-0 shrink-0 items-center font-display text-[16px] font-medium tracking-[-0.022em] sm:text-[18px]"
+            className="flex min-w-0 shrink-0 items-center font-display text-[16px] font-normal tracking-[-0.022em] sm:text-[18px]"
           >
             <span className="truncate">Atlas Químico Argentino</span>
           </a>

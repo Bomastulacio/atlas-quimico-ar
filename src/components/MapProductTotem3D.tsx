@@ -16,7 +16,7 @@ export function MapProductTotem3D({
   categoria,
   isSelected = false,
 }: MapProductTotem3DProps) {
-  const ringStroke = isSelected ? '#0A42E0' : '#111214';
+  const ringStroke = isSelected ? '#0E6BA8' : '#111214';
 
   return (
     <g aria-hidden="true">
@@ -155,7 +155,7 @@ export function MapProductTotem3D({
           {/* Nave Hall-Héroult con viga azul cobalto */}
           <polygon points="-13,0 -1,6 -1,-4 -13,-10" fill="#DCE2EC" stroke="#111214" strokeWidth="0.85" />
           <polygon points="-1,6 9,1 9,-9 -1,-4" fill="#B5C0D0" stroke="#111214" strokeWidth="0.85" />
-          <polygon points="-13,-10 -1,-4 9,-9 -3,-15" fill="#0A42E0" stroke="#111214" strokeWidth="0.85" />
+          <polygon points="-13,-10 -1,-4 9,-9 -3,-15" fill="#0E6BA8" stroke="#111214" strokeWidth="0.85" />
           {/* Silo de alúmina y chimenea */}
           <path d="M6,-17 L6,-1 A3.8,1.9 0 0,0 13.6,-1 L13.6,-17 Z" fill="#F5F6F8" stroke="#111214" strokeWidth="0.8" />
           <ellipse cx="9.8" cy="-17" rx="3.8" ry="1.9" fill="#FFFFFF" stroke="#111214" strokeWidth="0.8" />
@@ -172,7 +172,7 @@ export function MapProductTotem3D({
           {/* Torre alta de destilación / prilling */}
           <path
             d="M-9,-21 L-9,1 A4.2,2.1 0 0,0 -0.6,1 L-0.6,-21 Z"
-            fill={productoId === 'petroquimica' ? '#D93025' : '#0A42E0'}
+            fill={productoId === 'petroquimica' ? '#D93025' : '#0E6BA8'}
             stroke="#111214"
             strokeWidth="0.85"
           />

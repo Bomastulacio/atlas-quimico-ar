@@ -126,7 +126,7 @@ const deptBuiltGeoCache = new Map<string, BuiltGeoEntry>();
 
 function darkerSideHex(hex: string): string {
   switch (hex.toUpperCase()) {
-    case '#0A42E0':
+    case '#0E6BA8':
     case '#3B6AE6':
       return '#082E9E';
     case '#0B7A53':
@@ -147,7 +147,7 @@ function softRestSurfaceHex(hex: string, strength: 'prov' | 'dept'): string {
   // En vista nacional usamos un tinte arquitectónico suave; en vista provincial un tono pleno calmo
   if (strength === 'dept') {
     switch (hex.toUpperCase()) {
-      case '#0A42E0':
+      case '#0E6BA8':
         return '#3B6AE6';
       case '#0B7A53':
         return '#238B65';
@@ -160,7 +160,7 @@ function softRestSurfaceHex(hex: string, strength: 'prov' | 'dept'): string {
     }
   }
   switch (hex.toUpperCase()) {
-    case '#0A42E0':
+    case '#0E6BA8':
       return '#DCE5FA';
     case '#0B7A53':
       return '#D9EDE5';
@@ -176,7 +176,7 @@ function softRestSurfaceHex(hex: string, strength: 'prov' | 'dept'): string {
 function getZoneHex(tipo: Departamento['tipo_zona']): string {
   switch (tipo) {
     case 'polo_industrial':
-      return '#0A42E0';
+      return '#0E6BA8';
     case 'minero':
       return '#0B7A53';
     case 'agro':
@@ -184,7 +184,7 @@ function getZoneHex(tipo: Departamento['tipo_zona']): string {
     case 'energetico':
       return '#D93025';
     default:
-      return '#0A42E0';
+      return '#0E6BA8';
   }
 }
 
@@ -2527,7 +2527,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
       {contextLost && (
         <div className="absolute inset-0 z-40 flex flex-col items-center justify-center gap-3 bg-stone-surface/95 p-6 text-center">
-          <p className="font-display text-[17px] font-medium text-ink">
+          <p className="font-display text-[17px] font-normal text-ink">
             El navegador pausó la aceleración 3D del mapa
           </p>
           <button

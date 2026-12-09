@@ -852,7 +852,7 @@ export function ProcessAnatomy3DPlayer({
 
             {webglStatus !== 'ready' && (
               <div className="absolute inset-0 z-30 flex flex-col items-center justify-center bg-stone-surface/92 p-6 text-center">
-                <p className="font-display text-[17px] font-medium text-ink">
+                <p className="font-display text-[17px] font-normal text-ink">
                   {webglStatus === 'lost'
                     ? 'El navegador pausó el contexto gráfico WebGL'
                     : 'No se pudo iniciar la vista 3D WebGL en esta pestaña'}
@@ -1070,7 +1070,7 @@ export function ProcessAnatomy3DPlayer({
                 <span>Temperatura en esta etapa: {activePhase.tempDisplay}</span>
               </div>
 
-              <h3 className="mt-1.5 font-display text-[20px] font-medium leading-[1.2] tracking-[-0.018em] text-ink">
+              <h3 className="mt-1.5 font-display text-[20px] font-normal leading-[1.2] tracking-[-0.018em] text-ink">
                 {activePhase.code} · {activePhase.name}
               </h3>
 

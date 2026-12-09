@@ -96,7 +96,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             <div>
               <h2
                 id="cobertura-regional-heading"
-                className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink"
+                className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink"
               >
                 Cobertura por región argentina
               </h2>
@@ -139,7 +139,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 >
                   <div>
                     <div className="flex items-baseline justify-between gap-2 tabular-nums">
-                      <span className="font-display text-[14.5px] font-medium tracking-[-0.015em] sm:text-[16px]">
+                      <span className="font-display text-[14.5px] font-normal tracking-[-0.015em] sm:text-[16px]">
                         {reg.region}
                       </span>
                       <span
@@ -212,7 +212,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
               <div className="flex flex-wrap items-center gap-2.5">
                 <h2
                   id="tabla-jurisdicciones-heading"
-                  className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink"
+                  className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink"
                 >
                   Estado por jurisdicción (24 códigos Georef)
                 </h2>
@@ -324,7 +324,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                           className="mt-0.5"
                         />
                         <div className="min-w-0">
-                          <h3 className="font-display text-[15.5px] font-medium leading-snug text-ink">
+                          <h3 className="font-display text-[15.5px] font-normal leading-snug text-ink">
                             {item.provincia.nombre}
                           </h3>
                           <p className="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
@@ -486,7 +486,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
           <div className="atlas-surface rounded-lg p-5 sm:p-6">
             <div className="flex items-center gap-2">
               <AlertCircle className="h-4 w-4 shrink-0 text-ochre-metal" />
-              <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
+              <h3 className="font-display text-[16px] font-normal tracking-[-0.015em] text-ink">
                 Faltantes declarados explícitamente como sin datos
               </h3>
             </div>
@@ -530,7 +530,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
             <div>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="h-4 w-4 text-emerald-react" />
-                <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
+                <h3 className="font-display text-[16px] font-normal tracking-[-0.015em] text-ink">
                   Criterio para pasar una zona a cobertura verificada
                 </h3>
               </div>

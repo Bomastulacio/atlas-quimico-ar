@@ -120,7 +120,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
           {producto.formula_quimica && (
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-1 right-4 z-10 select-none font-display text-[34px] font-medium leading-none tracking-[-0.04em] text-ink/[0.13] tabular-nums"
+              className="pointer-events-none absolute bottom-1 right-4 z-10 select-none font-display text-[34px] font-normal leading-none tracking-[-0.04em] text-ink/[0.13] tabular-nums"
             >
               {producto.formula_quimica}
             </span>
@@ -160,7 +160,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
             )}
           </div>
 
-          <h3 className="mt-2.5 line-clamp-2 min-h-[44px] font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink group-hover:text-cobalt">
+          <h3 className="mt-2.5 line-clamp-2 min-h-[44px] font-display text-[17px] font-normal leading-snug tracking-[-0.015em] text-ink group-hover:text-cobalt">
             {producto.nombre}
           </h3>
 
@@ -174,7 +174,7 @@ const ChainEditorialCard = memo(function ChainEditorialCard({
         <div className="flex items-end justify-between gap-3 tabular-nums">
           <div className="min-w-0 flex-1">
             <p className="truncate text-[11.5px] text-ink-muted">{item.metricaLabel}</p>
-            <p className="mt-0.5 truncate font-display text-[18px] font-medium leading-tight tracking-[-0.015em] text-ink">
+            <p className="mt-0.5 truncate font-display text-[18px] font-normal leading-tight tracking-[-0.015em] text-ink">
               {item.metricaValor}
             </p>
           </div>
@@ -281,7 +281,7 @@ export function ProcessDeckPreview({
         {/* Cabecera Pantone celeste + switcher segmentado */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
           <div className="max-w-2xl">
-            <h2 className="font-display text-[24px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
+            <h2 className="font-display text-[24px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
               Cadenas industriales y procesos químicos
             </h2>
             <p className="mt-2 text-[15px] font-normal text-ink-muted">
@@ -450,7 +450,7 @@ export function ProcessDeckPreview({
                             </span>
                           )}
 
-                          <p className="font-display text-[15.5px] font-medium leading-tight tracking-[-0.015em] text-white">
+                          <p className="font-display text-[15.5px] font-normal leading-tight tracking-[-0.015em] text-white">
                             {meta.label}
                           </p>
 
@@ -589,7 +589,7 @@ export function ProcessDeckPreview({
                               />
                               <div className="min-w-0 flex-1">
                                 <div className="flex items-center gap-1.5">
-                                  <span className="truncate font-display text-[14px] font-medium leading-snug text-ink">
+                                  <span className="truncate font-display text-[14px] font-normal leading-snug text-ink">
                                     {producto.nombre}
                                   </span>
                                   {producto.formula_quimica && (
@@ -721,7 +721,7 @@ export function ProcessDeckPreview({
                 <div className="flex flex-col justify-between p-6 sm:p-7 lg:col-span-7 lg:border-r lg:border-rule">
                   <div>
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <h3 className="font-display text-[20px] font-medium tracking-[-0.018em] text-ink">
+                      <h3 className="font-display text-[20px] font-normal tracking-[-0.018em] text-ink">
                         {activeBundle.proceso.nombre}
                       </h3>
                       {activeBundle.proceso.reaccion_global && (
@@ -794,19 +794,19 @@ export function ProcessDeckPreview({
                     <dl className="grid grid-cols-3 gap-4 tabular-nums">
                       <div>
                         <dt className="text-[12px] text-ink-muted">Etapas modeladas</dt>
-                        <dd className="mt-1 font-display text-[20px] font-medium tracking-[-0.015em] text-ink">
+                        <dd className="mt-1 font-display text-[20px] font-normal tracking-[-0.015em] text-ink">
                           {pasosActivos.length} pasos
                         </dd>
                       </div>
                       <div>
                         <dt className="text-[12px] text-ink-muted">Energía específica</dt>
-                        <dd className="mt-1 font-display text-[20px] font-medium tracking-[-0.015em] text-cobalt">
+                        <dd className="mt-1 font-display text-[20px] font-normal tracking-[-0.015em] text-cobalt">
                           {energiaText}
                         </dd>
                       </div>
                       <div>
                         <dt className="text-[12px] text-ink-muted">Corrientes y reciclos</dt>
-                        <dd className="mt-1 font-display text-[20px] font-medium tracking-[-0.015em] text-emerald-react">
+                        <dd className="mt-1 font-display text-[20px] font-normal tracking-[-0.015em] text-emerald-react">
                           {activeBundle.conexiones.length} ({recicloCount} rec.)
                         </dd>
                       </div>
@@ -889,7 +889,7 @@ export function ProcessDeckPreview({
                                       Confianza {paso.procedencia.confianza}
                                     </span>
                                   </div>
-                                  <h4 className="mt-2.5 font-display text-[19px] font-medium leading-snug tracking-[-0.015em] text-ink">
+                                  <h4 className="mt-2.5 font-display text-[19px] font-normal leading-snug tracking-[-0.015em] text-ink">
                                     {paso.nombre}
                                   </h4>
                                   <p className="mt-1.5 text-[13.5px] font-normal leading-relaxed text-ink-muted">

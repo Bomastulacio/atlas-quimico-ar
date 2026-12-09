@@ -374,7 +374,7 @@ export function EmpresasExplorer({
                               className="mt-0.5"
                             />
                             <div>
-                              <h2 className="font-display text-[19px] font-medium leading-[1.2] tracking-[-0.018em] text-ink">
+                              <h2 className="font-display text-[19px] font-normal leading-[1.2] tracking-[-0.018em] text-ink">
                                 <a
                                   href={`/empresas/${empresa.empresa_id}`}
                                   className="transition-colors duration-150 hover:text-cobalt"
@@ -532,7 +532,7 @@ export function EmpresasExplorer({
                                 <div key={pl.planta_id} className="py-4 first:pt-0 last:pb-0">
                                   <div className="flex flex-wrap items-start justify-between gap-3">
                                     <div>
-                                      <h3 className="font-display text-[15px] font-medium leading-snug tracking-[-0.01em] text-ink">{pl.nombre}</h3>
+                                      <h3 className="font-display text-[15px] font-normal leading-snug tracking-[-0.01em] text-ink">{pl.nombre}</h3>
                                       <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
                                         {pl.localidad}
                                         {pl.departamento ? `, Depto. ${pl.departamento.nombre}` : ''},{' '}
@@ -613,7 +613,7 @@ export function EmpresasExplorer({
                             <p className="text-[12.5px] font-medium text-ink-muted">
                               Sociedad vinculada / multi-CUIT sin planta química asignada en mapa
                             </p>
-                            <h3 className="mt-1 font-display text-[16px] font-medium text-ink">
+                            <h3 className="mt-1 font-display text-[16px] font-normal text-ink">
                               {ROL_SOCIETARIO_LABEL[empresa.rol_societario]}
                             </h3>
                             <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">

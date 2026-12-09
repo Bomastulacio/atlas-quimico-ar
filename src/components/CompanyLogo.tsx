@@ -56,7 +56,7 @@ export const CompanyLogo = memo(function CompanyLogo({
         {fallbackIconId ? (
           <ProductIcon iconId={fallbackIconId} size={cfg.icon} strokeWidth={1.9} />
         ) : (
-          <span className="font-display text-[10px] font-semibold tracking-tight">
+          <span className="font-display text-[10px] font-normal tracking-tight">
             {companyMonogram(empresaNombre)}
           </span>
         )}

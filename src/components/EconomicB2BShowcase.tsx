@@ -120,7 +120,7 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
               fallbackIconId={entry.productos[0]?.icono_id}
             />
             <div className="min-w-0">
-              <p className="truncate font-display text-[15.5px] font-medium leading-tight text-ink group-hover:text-cobalt">
+              <p className="truncate font-display text-[15.5px] font-normal leading-tight text-ink group-hover:text-cobalt">
                 {entry.empresa.razon_social}
               </p>
               <div className="mt-1 flex items-center gap-1.5 overflow-hidden text-[11.5px]">
@@ -172,13 +172,13 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
           <dl className="mt-4 grid grid-cols-2 gap-3 rounded-md border border-rule/75 bg-[#F6FAFE] p-3 tabular-nums">
             <div className="min-w-0">
               <dt className="truncate text-[11px] text-ink-muted">Market Cap USD</dt>
-              <dd className="mt-0.5 truncate font-display text-[16px] font-medium text-ink">
+              <dd className="mt-0.5 truncate font-display text-[16px] font-normal text-ink">
                 {formatMarketCap(val.marketCapUsd, 'USD')}
               </dd>
             </div>
             <div className="min-w-0">
               <dt className="truncate text-[11px] text-ink-muted">Market Cap ARS</dt>
-              <dd className="mt-0.5 truncate font-display text-[16px] font-medium text-cobalt">
+              <dd className="mt-0.5 truncate font-display text-[16px] font-normal text-cobalt">
                 {formatMarketCap(val.marketCapArs, 'ARS')}
               </dd>
             </div>
@@ -356,7 +356,7 @@ export function EconomicB2BShowcase({
         {/* Cabecera + Selector de Dólar en vivo */}
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
           <div className="max-w-2xl">
-            <h2 className="font-display text-[24px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
+            <h2 className="font-display text-[24px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
               Pulso económico, valuación bursátil y red societaria
             </h2>
             <p className="mt-2 text-[15px] font-normal text-ink-muted">
@@ -515,7 +515,7 @@ export function EconomicB2BShowcase({
           <div className="min-w-0 border-t-2 border-ink pt-5 lg:col-span-7">
             <div className="flex flex-wrap items-start justify-between gap-3 border-b border-rule pb-4">
               <div>
-                <h3 className="font-display text-[19px] font-medium tracking-[-0.015em] text-ink">
+                <h3 className="font-display text-[19px] font-normal tracking-[-0.015em] text-ink">
                   Cruzamiento de suministros y logística B2B
                 </h3>
                 <p className="mt-1 text-[13.5px] text-ink-muted">
@@ -641,7 +641,7 @@ export function EconomicB2BShowcase({
                                 <span className="inline-flex items-center rounded-sm bg-[#EBF4FC] px-2 py-0.5 text-[11px] font-medium text-cobalt">
                                   {grupo.cuitsVerificados} CUITs verificados
                                 </span>
-                                <h4 className="mt-1 truncate font-display text-[17px] font-medium text-ink">
+                                <h4 className="mt-1 truncate font-display text-[17px] font-normal text-ink">
                                   {grupo.matriz.razon_social}
                                 </h4>
                               </div>
@@ -651,19 +651,19 @@ export function EconomicB2BShowcase({
                           <dl className="grid grid-cols-3 gap-2 rounded-md border border-rule/80 bg-[#F6FAFE] p-3 text-center tabular-nums">
                             <div>
                               <dt className="text-[11px] text-ink-muted">Sociedades</dt>
-                              <dd className="font-display text-[17px] font-medium text-ink">
+                              <dd className="font-display text-[17px] font-normal text-ink">
                                 {grupo.entidadesTotales}
                               </dd>
                             </div>
                             <div>
                               <dt className="text-[11px] text-ink-muted">Plantas</dt>
-                              <dd className="font-display text-[17px] font-medium text-cobalt">
+                              <dd className="font-display text-[17px] font-normal text-cobalt">
                                 {grupo.plantasTotales}
                               </dd>
                             </div>
                             <div>
                               <dt className="text-[11px] text-ink-muted">Cruces B2B</dt>
-                              <dd className="font-display text-[17px] font-medium text-ochre-metal">
+                              <dd className="font-display text-[17px] font-normal text-ochre-metal">
                                 {grupo.vinculosGrupoCount}
                               </dd>
                             </div>

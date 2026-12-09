@@ -116,7 +116,7 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
             <dt className="text-[12px] text-ink-muted">
               Valor de mercado en dólares ({DOLAR_LABELS[dolarCasa]})
             </dt>
-            <dd className="mt-0.5 font-display text-[19px] font-medium leading-tight tracking-[-0.02em] text-ink">
+            <dd className="mt-0.5 font-display text-[19px] font-normal leading-tight tracking-[-0.02em] text-ink">
               {formatMarketCap(val.marketCapUsd, 'USD')}
             </dd>
           </div>
@@ -125,7 +125,7 @@ export const CompanyMarketCard = memo(function CompanyMarketCard({
             <dt className="text-[12px] text-ink-muted">
               Valor de mercado en pesos ({DOLAR_LABELS[dolarCasa]})
             </dt>
-            <dd className="mt-0.5 font-display text-[19px] font-medium leading-tight tracking-[-0.02em] text-ink">
+            <dd className="mt-0.5 font-display text-[19px] font-normal leading-tight tracking-[-0.02em] text-ink">
               {formatMarketCap(val.marketCapArs, 'ARS')}
             </dd>
           </div>

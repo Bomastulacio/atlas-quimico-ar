@@ -47,13 +47,6 @@ const INSET_H = 206;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 18;
 
-const SPRING_TAB = {
-  type: 'spring' as const,
-  stiffness: 420,
-  damping: 34,
-  mass: 0.85,
-};
-
 const PIN_OFFSETS: Record<string, [number, number]> = {
   '06': [12, 16],
   '26': [-6, 0],
@@ -67,7 +60,7 @@ const PIN_OFFSETS: Record<string, [number, number]> = {
 
 function getExtrusionSideColor(hex: string): string {
   switch (hex) {
-    case '#0A42E0':
+    case '#0E6BA8':
       return '#062685';
     case '#0B7A53':
       return '#064932';
@@ -83,7 +76,7 @@ function getExtrusionSideColor(hex: string): string {
 function getTipoZonaColor(tipo: Departamento['tipo_zona']): string {
   switch (tipo) {
     case 'polo_industrial':
-      return '#0A42E0';
+      return '#0E6BA8';
     case 'minero':
       return '#0B7A53';
     case 'agro':
@@ -1158,7 +1151,7 @@ export function ArgentinaMapExplorer({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink sm:text-[24px]">
+                <h2 className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink sm:text-[24px]">
                   Mapa productivo
                 </h2>
                 <span className="text-[13px] text-ink-muted tabular-nums">
@@ -1634,7 +1627,7 @@ export function ArgentinaMapExplorer({
                               cx={cabaPoint[0]}
                               cy={cabaPoint[1]}
                               r={3 * unitScale}
-                              fill={cabaVis.isSelected ? '#0A42E0' : '#111214'}
+                              fill={cabaVis.isSelected ? '#0E6BA8' : '#111214'}
                             />
                             <g transform={`translate(${boxX}, ${boxY}) scale(${unitScale})`}>
                               <rect
@@ -1860,7 +1853,7 @@ export function ArgentinaMapExplorer({
                                   y={-lbl.height / 2}
                                   width={lbl.width}
                                   height={2.5}
-                                  fill="#0A42E0"
+                                  fill="#0E6BA8"
                                 />
                               )}
                               <text
@@ -1915,7 +1908,7 @@ export function ArgentinaMapExplorer({
                             width={INSET_W}
                             height={INSET_H}
                             fill="#E6EBF0"
-                            stroke={tdfVis.isSelected ? '#0A42E0' : '#1C1E22'}
+                            stroke={tdfVis.isSelected ? '#0E6BA8' : '#1C1E22'}
                             strokeWidth={tdfVis.isSelected ? 1.8 : 1}
                           />
                           <rect width={INSET_W} height={22} fill="#111214" />
@@ -2005,7 +1998,7 @@ export function ArgentinaMapExplorer({
                           className="h-2.5 w-2.5 shrink-0 rounded-full"
                           style={{ backgroundColor: sheetAccent }}
                         />
-                        <p className="truncate font-display text-[16px] font-medium text-ink">
+                        <p className="truncate font-display text-[16px] font-normal text-ink">
                           {activePlanta
                             ? activePlanta.nombre
                             : selectedDeptData
@@ -2167,11 +2160,11 @@ export function ArgentinaMapExplorer({
                   Emblema de fábrica al acercar
                 </span>
               </div>
-              <span className="tabular-nums">Fuente cartográfica: IGN / Georef v2.0</span>
+              <span className="tabular-nums">Fuente cartográfica: Instituto Geográfico Nacional (IGN)</span>
             </div>
             <div className="flex items-center justify-between border-t border-rule bg-stone-surface px-4 py-2 text-[11.5px] text-ink-muted tabular-nums sm:hidden">
               <span>{departamentosData.length} deptos con datos · Polos en 3D</span>
-              <span>IGN / Georef v2.0</span>
+              <span>IGN oficial</span>
             </div>
           </div>
 

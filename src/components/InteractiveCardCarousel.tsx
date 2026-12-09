@@ -323,7 +323,7 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
                   type="button"
                   onClick={() => scrollToSlide(idx * cols)}
                   aria-label={`Ir a grupo ${idx + 1} de ${ariaLabel}`}
-                  className={`h-2 cursor-pointer rounded-full transition-all duration-200 ${
+                  className={`h-2 cursor-pointer rounded-full transition-[transform,opacity,background-color,border-color,color,width] duration-200 ${
                     active ? 'w-7 bg-cobalt' : 'w-2 bg-rule-strong/25 hover:bg-cobalt/50'
                   }`}
                 />
@@ -334,7 +334,7 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
           <div className="flex flex-1 items-center gap-3">
             <div className="h-1.5 max-w-[180px] flex-1 overflow-hidden rounded-full bg-rule-strong/15">
               <div
-                className="h-full rounded-sm bg-cobalt transition-all duration-200"
+                className="h-full rounded-sm bg-cobalt transition-[transform,opacity,background-color,border-color,color,width] duration-200"
                 style={{ width: `${progressPct}%` }}
               />
             </div>

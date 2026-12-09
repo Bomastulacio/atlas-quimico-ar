@@ -598,7 +598,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   const projectedMarkers = useMemo(() => {
     const raw = activeList.map((pl) => {
       const prod = prodById.get(pl.producto_id);
-      const accent = prod ? getCategoryAccent(prod.categoria) : '#0A42E0';
+      const accent = prod ? getCategoryAccent(prod.categoria) : '#0E6BA8';
       const [nx, ny] = lonLatToNorm(pl.lon, pl.lat);
       const dx = (nx - cam.centerNx) * worldSize;
       const dy = (ny - cam.centerNy) * worldSize;
@@ -763,7 +763,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
             <path
               d={deptBoundaryPath}
               fill={layer === 'satelite' ? 'rgba(59,130,246,0.06)' : 'rgba(10,66,224,0.06)'}
-              stroke={layer === 'satelite' ? '#93C5FD' : '#0A42E0'}
+              stroke={layer === 'satelite' ? '#93C5FD' : '#0E6BA8'}
               strokeWidth={1.8}
               strokeDasharray="6 4"
             />

@@ -54,7 +54,7 @@ const CompanyHighlightCard = memo(function CompanyHighlightCard({
             height={media.height}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-center opacity-[0.16] transition-all duration-300 group-hover:scale-105 group-hover:opacity-[0.3]"
+            className="h-full w-full object-cover object-center opacity-[0.16] transition-[transform,opacity,background-color,border-color,color,width] duration-300 group-hover:scale-105 group-hover:opacity-[0.3]"
           />
         </picture>
         <div className="absolute inset-0 bg-gradient-to-r from-stone-tint via-stone-tint/85 to-stone-tint/25 group-hover:from-white group-hover:via-white/85" />
@@ -70,7 +70,7 @@ const CompanyHighlightCard = memo(function CompanyHighlightCard({
           className="mt-0.5"
         />
         <div className="min-w-0 flex-1">
-          <h3 className="truncate font-display text-[15px] font-medium leading-snug tracking-[-0.01em] text-ink group-hover:text-cobalt">
+          <h3 className="truncate font-display text-[15px] font-normal leading-snug tracking-[-0.01em] text-ink group-hover:text-cobalt">
             {item.empresa.razon_social}
           </h3>
           <p className="mt-1 truncate text-[13px] font-normal text-ink-muted">
@@ -193,7 +193,7 @@ export function CompaniesCoverageSplit({
           <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule pb-4">
             <div>
               <div className="flex flex-wrap items-center gap-2.5">
-                <h2 className="font-display text-[22px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
+                <h2 className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
                   Empresas predominantes y plantas
                 </h2>
                 {selectedRegion && (
@@ -420,7 +420,7 @@ export function CompaniesCoverageSplit({
                       <div className="flex items-center gap-3">
                         <div className="h-1.5 w-24 overflow-hidden rounded-sm bg-white/14">
                           <div
-                            className={`h-full rounded-sm transition-all duration-200 ${
+                            className={`h-full rounded-sm transition-[transform,opacity,background-color,border-color,color,width] duration-200 ${
                               isHighlighted
                                 ? 'bg-ochre-metal'
                                 : reg.conDatos > 0

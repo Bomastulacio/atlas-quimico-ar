@@ -101,7 +101,12 @@ export function ProductFocusDetails({
   essayProcesoIds,
   totalFuentesCount,
 }: ProductFocusDetailsProps) {
-  const [focus, setFocus] = useState(readFocusFromLocation);
+  // Estado inicial idéntico al SSR para evitar React hydration mismatch (#418); sincroniza en useEffect
+  const [focus, setFocus] = useState<{
+    plantaId: string | null;
+    rutaId: string | null;
+    empresaId: string | null;
+  }>({ plantaId: null, rutaId: null, empresaId: null });
   const [showAllComex, setShowAllComex] = useState(false);
   const [showAllFuentes, setShowAllFuentes] = useState(false);
 

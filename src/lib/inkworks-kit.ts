@@ -22,7 +22,7 @@ export const INK_HEX = '#14171f';
 export const PAPER_HEX = '#f7f7f5';
 
 export const ATLAS_PHASE_HUES = {
-  cobalt: '#0a42e0',
+  cobalt: '#0E6BA8',
   ochre: '#c86a11',
   emerald: '#0b7a53',
   red: '#d93025',

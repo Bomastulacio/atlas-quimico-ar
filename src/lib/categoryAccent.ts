@@ -3,11 +3,11 @@ import type { Producto } from '@/schemas';
 export function getCategoryAccent(categoria: Producto['categoria']): string {
   switch (categoria) {
     case 'metalurgia':
-      return '#0A42E0';
+      return '#0E6BA8';
     case 'mineria_quimica':
       return '#0B7A53';
     case 'fertilizantes':
-      return '#0A42E0';
+      return '#0E6BA8';
     case 'agroindustria':
       return '#C86A11';
     case 'petroquimica':
