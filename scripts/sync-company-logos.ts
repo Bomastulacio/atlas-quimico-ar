@@ -296,6 +296,11 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.gypnqn.com.ar/'],
     domain: 'gypnqn.com.ar',
   },
+  'air-liquide-argentina-sa': {
+    wikimediaFiles: ['File:Air Liquide logo.svg', 'File:Air_Liquide_logo.svg', 'File:Air Liquide.svg'],
+    webPages: ['https://www.airliquide.com/'],
+    domain: 'airliquide.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

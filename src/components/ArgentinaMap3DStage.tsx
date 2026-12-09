@@ -20,6 +20,7 @@ import type {
   ProvinciasFeatureCollection,
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { getPlantLocalActivity } from '@/lib/plantActivity';
 import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import { prefetchProvinceGeo, useProvinceDeptGeo } from '@/lib/useProvinceDeptGeo';
 import { CompanyLogo } from './CompanyLogo';
@@ -53,6 +54,8 @@ interface OverlayDescriptor {
   provId: string;
   deptId?: string;
   planta?: PlantaConEmpresa;
+  secondaryPlanta?: PlantaConEmpresa;
+  isNeighbor?: boolean;
   title: string;
   specialty?: string;
   badgeCount?: number;
@@ -200,29 +203,7 @@ function shortEmpresaOrPlanta(pl: PlantaConEmpresa): string {
 }
 
 function shortPlantSpecialty(pl: PlantaConEmpresa, prod: Producto): string {
-  const n = pl.nombre.toLowerCase();
-  if (n.includes('unipar')) return 'Cloro-PVC';
-  if (n.includes('dow')) return 'Polietileno';
-  if (n.includes('cie')) return 'BTX Ensenada';
-  if (n.includes('puerto general san mart') || n.includes('pgsm')) return 'Estireno PGSM';
-  if (n.includes('zárate') || n.includes('zarate')) return 'Poliestireno';
-  if (n.includes('ramallo')) return 'Ramallo';
-  if (n.includes('amalí') || n.includes("l'amali") || n.includes('amali')) return "L'Amalí";
-  if (n.includes('el alto')) return 'El Alto';
-  if (n.includes('zapala')) return 'Zapala';
-  if (n.includes('fenix') || n.includes('fénix') || n.includes('rincón') || n.includes('rincon')) {
-    return 'Litio DLE';
-  }
-  if (n.includes('olaroz')) return 'Litio Solar';
-  if (prod.producto_id === 'polipropileno') return 'Polipropileno';
-  if (prod.producto_id === 'soja') return 'Soja';
-  if (prod.producto_id === 'biodiesel') return 'Biodiésel';
-  if (prod.producto_id === 'galvanizado-caliente') return 'Galvanizado';
-  if (prod.producto_id === 'farmoquimica-ifa') return 'IFAs GMP';
-  if (prod.producto_id === 'aceite-oliva') return 'Oliva V.E.';
-  if (prod.producto_id === 'tanino-quebracho') return 'Quebracho';
-  if (prod.producto_id === 'resina-colofonia') return 'Colofonia';
-  return prod.nombre.split(' ')[0]!;
+  return getPlantLocalActivity(pl, prod).badge;
 }
 
 function signedRingArea(pts: Array<[number, number]>): number {
@@ -545,7 +526,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       return list;
     }
 
-    // 2) Emblemas livianos de fábricas y clusters por polo/departamento (evita superposiciones en Buenos Aires / Santa Fe)
+    // 2) Emblemas por departamento: 1 píldora unificada por partido (nunca fusiona partidos distintos)
+    //    y al estar dentro de un departamento, los partidos vecinos conservan su logo clickeable.
     const rawPlants: Array<{
       pl: PlantaConEmpresa;
       prod: Producto;
@@ -557,7 +539,6 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       if (selectedId !== null && provItem.provincia.provincia_id !== selectedId) continue;
       for (const pl of provItem.plantas) {
         if (activeProductId !== null && pl.producto_id !== activeProductId) continue;
-        if (selectedDeptId !== null && pl.departamento_id !== selectedDeptId) continue;
         const w = projectWorld(pl.lon, pl.lat);
         const prod = prodById.get(pl.producto_id);
         if (!w || !prod) continue;
@@ -566,85 +547,99 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     }
 
     const useCompactByDefault =
-      isCompactStage || isCoarsePointer || (!showAllPlantLabels && rawPlants.length >= 4);
+      isCompactStage || isCoarsePointer || (!showAllPlantLabels && rawPlants.length >= 6);
 
-    // Agrupar por departamento_id cuando está a nivel provincial, o por cercanía geográfica
-    const used = new Set<number>();
+    // Agrupar ESTRICTAMENTE por departamento_id (cero fusión entre partidos vecinos como Zárate/Campana o Añelo/Confluencia)
+    const plantsByDept = new Map<string, typeof rawPlants>();
+    for (const entry of rawPlants) {
+      const key = entry.pl.departamento_id ?? `no-dept-${entry.pl.planta_id}`;
+      const arr = plantsByDept.get(key) ?? [];
+      arr.push(entry);
+      plantsByDept.set(key, arr);
+    }
+
     const clusteredDepts = new Set<string>();
 
-    for (let i = 0; i < rawPlants.length; i++) {
-      if (used.has(i)) continue;
-      const cluster = [i];
-      used.add(i);
-      const deptKey = rawPlants[i]!.pl.departamento_id;
-      for (let j = i + 1; j < rawPlants.length; j++) {
-        if (used.has(j)) continue;
-        const sameDept =
-          selectedDeptId === null &&
-          Boolean(deptKey) &&
-          rawPlants[j]!.pl.departamento_id === deptKey;
-        const distW = Math.hypot(
-          rawPlants[i]!.wx - rawPlants[j]!.wx,
-          rawPlants[i]!.wz - rawPlants[j]!.wz
-        );
-        if (sameDept || distW < 0.24) {
-          cluster.push(j);
-          used.add(j);
-        }
-      }
+    for (const [deptKey, group] of plantsByDept.entries()) {
+      const isFocusedDept = selectedDeptId !== null && deptKey === selectedDeptId;
+      const isNeighborDept = selectedDeptId !== null && deptKey !== selectedDeptId;
+      const hasDeptId = Boolean(group[0]?.pl.departamento_id);
 
-      const canClusterPolo =
-        selectedDeptId === null &&
-        cluster.length >= 2 &&
-        Boolean(deptKey) &&
-        !showAllPlantLabels &&
-        !cluster.some((idx) => rawPlants[idx]!.pl.planta_id === selectedPlantaId);
+      // En vista provincial (o para partidos vecinos cuando ya hay un partido seleccionado):
+      // renderizar 1 sola píldora limpia por partido con logo(s) y nombre, salvo que el usuario pida "Ver nombres"
+      const renderAsUnifiedDeptPill =
+        hasDeptId &&
+        (isNeighborDept ||
+          (selectedDeptId === null &&
+            !showAllPlantLabels &&
+            !group.some((item) => item.pl.planta_id === selectedPlantaId)));
 
-      if (canClusterPolo && deptKey) {
+      if (renderAsUnifiedDeptPill) {
         clusteredDepts.add(deptKey);
-        const lead = rawPlants[cluster[0]!]!;
+        const lead = group[0]!;
+        const distinctSecondary = group.find(
+          (item) => item.pl.empresa_id !== lead.pl.empresa_id
+        )?.pl;
         let sumX = 0;
         let sumZ = 0;
-        for (const idx of cluster) {
-          sumX += rawPlants[idx]!.wx;
-          sumZ += rawPlants[idx]!.wz;
+        for (const item of group) {
+          sumX += item.wx;
+          sumZ += item.wz;
         }
-        const avgWx = sumX / cluster.length;
-        const avgWz = sumZ / cluster.length;
+        const avgWx = sumX / group.length;
+        const avgWz = sumZ / group.length;
         const deptSummary = deptById.get(deptKey);
         const clusterLabel = deptSummary?.departamento.nombre ?? lead.pl.localidad;
+        const showSecondLogo = !isNeighborDept && Boolean(distinctSecondary);
+        const showCountBadge = group.length >= 2;
 
         list.push({
           key: `pl-cluster-${deptKey}`,
           kind: 'plant-cluster',
-          priority: 118 + cluster.length,
+          priority: isNeighborDept ? 92 : 114 + group.length,
           wx: avgWx,
           wz: avgWz,
           provId: lead.pl.provincia_id,
           deptId: deptKey,
           planta: lead.pl,
+          secondaryPlanta: showSecondLogo ? distinctSecondary : undefined,
+          isNeighbor: isNeighborDept,
           title: clusterLabel,
-          clusterCount: cluster.length,
+          clusterCount: group.length,
           accent: getCategoryAccent(lead.prod.categoria),
           iconoId: lead.prod.icono_id,
           isSelected: false,
-          estW: isCompactStage || isCoarsePointer ? 68 : Math.max(108, clusterLabel.length * 6.4 + 56),
-          estH: 34,
+          estW:
+            isCompactStage || isCoarsePointer
+              ? showCountBadge
+                ? 68
+                : 48
+              : Math.max(
+                  114,
+                  clusterLabel.length * 6.8 +
+                    (showSecondLogo ? 74 : 48) +
+                    (showCountBadge ? 26 : 0)
+                ),
+          estH: 38,
         });
         continue;
       }
 
-      cluster.forEach((idx, k) => {
-        const { pl, prod, wx, wz } = rawPlants[idx]!;
+      if (hasDeptId) {
+        clusteredDepts.add(deptKey);
+      }
+
+      group.forEach((entry, k) => {
+        const { pl, prod, wx, wz } = entry;
         const opName = shortEmpresaOrPlanta(pl);
         const spec = shortPlantSpecialty(pl, prod);
-        const isSel = selectedPlantaId === pl.planta_id;
-        const compactPin = !isSel && useCompactByDefault;
+        const isSel = selectedPlantaId === pl.planta_id || (isFocusedDept && group.length === 1);
+        const compactPin = !isSel && !isFocusedDept && useCompactByDefault;
 
         list.push({
           key: `pl-${pl.planta_id}`,
           kind: 'plant',
-          priority: isSel ? 135 : 108,
+          priority: isSel ? 135 : isFocusedDept ? 122 : 108,
           wx,
           wz,
           provId: pl.provincia_id,
@@ -659,7 +654,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           estW: compactPin ? 40 : Math.max(118, (opName.length + spec.length) * 6.1 + 48),
           estH: compactPin ? 40 : 30,
           fanIndex: k,
-          fanTotal: cluster.length,
+          fanTotal: group.length,
         });
       });
     }
@@ -695,8 +690,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         if (activeProductId !== null && !info.productos.some((p) => p.producto_id === activeProductId)) {
           continue;
         }
-        // Evita duplicar cartel sobre un polo ya resumido como pin cluster en vista provincial
-        if (clusteredDepts.has(f.id) && selectedDeptId === null) {
+        // Evita duplicar cartel sobre un departamento que ya tiene pin o píldora unificada con logo
+        if (clusteredDepts.has(f.id)) {
           continue;
         }
         const isSelDept = selectedDeptId === f.id;
@@ -1030,13 +1025,22 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const candidatesOffsets: Array<[number, number]> = isPlantNode
           ? [
             [baseDx, baseDy],
-            [baseDx - 28, baseDy - 18],
-            [baseDx + 28, baseDy - 18],
-            [baseDx - 44, baseDy + 4],
-            [baseDx + 44, baseDy + 4],
-            [baseDx - 28, baseDy + 24],
-            [baseDx + 28, baseDy + 24],
-            [baseDx, baseDy - 36],
+            [baseDx - 32, baseDy - 20],
+            [baseDx + 32, baseDy - 20],
+            [baseDx - 56, baseDy + 6],
+            [baseDx + 56, baseDy + 6],
+            [baseDx - 34, baseDy + 28],
+            [baseDx + 34, baseDy + 28],
+            [baseDx, baseDy - 42],
+            [baseDx - 78, baseDy - 24],
+            [baseDx + 78, baseDy - 24],
+            [baseDx + 108, baseDy + 10],
+            [baseDx - 108, baseDy + 10],
+            [baseDx - 76, baseDy + 44],
+            [baseDx + 76, baseDy + 44],
+            [baseDx, baseDy + 52],
+            [baseDx + 126, baseDy - 26],
+            [baseDx - 126, baseDy + 36],
           ]
           : desc.kind === 'dept-active'
             ? [
@@ -1548,7 +1552,11 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             idKey: hoverKey,
             title: hit.nombre,
             subtitle: info
-              ? `${info.plantas.length} ${info.plantas.length === 1 ? 'fábrica registrada · Click para elevar relieve' : 'fábricas registradas · Click para abrir mapa real'}`
+              ? info.plantas.length === 0
+                ? 'Zona productiva registrada · Sin plantas georreferenciadas'
+                : info.plantas.length === 1
+                  ? '1 fábrica registrada · Click para enfocar'
+                  : `${info.plantas.length} fábricas registradas · Click para mapa real`
               : 'Partido de referencia territorial · Sin plantas relevadas',
             accent: info ? getZoneHex(info.departamento.tipo_zona) : '#6B7280',
           });
@@ -1633,7 +1641,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
 
       if (hit.kind === 'depto') {
-        if (hit.activo) {
+        const isDeptActive = deptById.has(hit.id);
+        if (isDeptActive) {
           st.onSelectDepartamento(st.selectedDeptId === hit.id ? null : hit.id);
         } else if (st.selectedDeptId !== null) {
           st.onSelectDepartamento(null);
@@ -1712,7 +1721,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             id: f.properties.id,
             nombre: f.properties.nombre,
             provinciaId: f.properties.provincia_id,
-            activo: f.properties.activo,
+            activo: deptById.has(f.properties.id),
             geometry: f.geometry,
           });
         }
@@ -2001,7 +2010,13 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     if (!eng) return;
     eng.syncDeptLayer();
     eng.syncStylesAndTargets();
-  }, [selectedId, selectedDeptId, selectedPlantaId, activeProductId, showAllDeptos, provinceShard]);
+  }, [selectedId, showAllDeptos, provinceShard]);
+
+  useEffect(() => {
+    const eng = engineRef.current;
+    if (!eng) return;
+    eng.syncStylesAndTargets();
+  }, [selectedDeptId, selectedPlantaId, activeProductId]);
 
   useEffect(() => {
     const eng = engineRef.current;
@@ -2052,7 +2067,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     }
 
     eng.flyTo(NATIONAL_TARGET, NATIONAL_DIST, NATIONAL_POLAR_DEG, NATIONAL_AZIM_DEG);
-  }, [selectedId, selectedDeptId, departamentosGeo, projectCoord, projectWorld]);
+  }, [selectedId, selectedDeptId, provinceShard, departamentosGeo, projectCoord, projectWorld]);
 
   const toggleFullscreen = useCallback(() => {
     const el = stageRef.current;
@@ -2140,36 +2155,72 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           }
 
           if (lbl.kind === 'plant-cluster' && lbl.planta) {
+            const count = lbl.clusterCount ?? 1;
+            const isMulti = count >= 2;
             return (
               <button
                 key={lbl.key}
                 ref={bindLabelRef}
                 type="button"
-                title={`${lbl.title} (${lbl.clusterCount} fábricas) · Tocá para acercar`}
-                aria-label={`${lbl.title}, ${lbl.clusterCount} fábricas`}
+                title={
+                  isMulti
+                    ? `${lbl.title} (${count} fábricas)`
+                    : `${lbl.title} · ${shortEmpresaOrPlanta(lbl.planta)}`
+                }
+                aria-label={
+                  isMulti
+                    ? `${lbl.title}, ${count} fábricas`
+                    : `${lbl.title}, ${shortEmpresaOrPlanta(lbl.planta)}`
+                }
                 onClick={(e) => {
                   e.stopPropagation();
-                  if (lbl.deptId) onSelectDepartamento(lbl.deptId);
-                  else onSelectProvincia(lbl.provId);
+                  if (!isMulti && !lbl.isNeighbor) {
+                    onSelectPlanta(lbl.planta!);
+                  } else if (lbl.deptId) {
+                    onSelectDepartamento(lbl.deptId);
+                  } else {
+                    onSelectProvincia(lbl.provId);
+                  }
                 }}
                 style={{ visibility: 'hidden', willChange: 'transform' }}
-                className="group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-cobalt/35 bg-white/96 p-1 pr-2 text-left text-ink shadow-[0_8px_18px_rgba(12,29,51,0.18)] backdrop-blur-xs transition-colors duration-150 hover:border-cobalt hover:bg-cobalt hover:text-white"
+                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border p-1 pr-2 text-left backdrop-blur-xs transition-colors duration-150 ${
+                  lbl.isNeighbor
+                    ? 'border-rule/90 bg-white/88 text-ink/85 shadow-[0_4px_12px_rgba(12,29,51,0.12)] hover:border-cobalt hover:bg-cobalt hover:text-white'
+                    : 'border-cobalt/35 bg-white/96 text-ink shadow-[0_8px_18px_rgba(12,29,51,0.18)] hover:border-cobalt hover:bg-cobalt hover:text-white'
+                }`}
               >
-                <CompanyLogo
-                  empresaId={lbl.planta.empresa_id}
-                  empresaNombre={lbl.planta.empresaNombre}
-                  size="sm"
-                  accentColor={lbl.accent}
-                  fallbackIconId={lbl.iconoId}
-                />
+                <span className="flex items-center -space-x-1">
+                  <CompanyLogo
+                    empresaId={lbl.planta.empresa_id}
+                    empresaNombre={lbl.planta.empresaNombre}
+                    size="sm"
+                    accentColor={lbl.accent}
+                    fallbackIconId={lbl.iconoId}
+                    eager
+                  />
+                  {lbl.secondaryPlanta && (
+                    <span className="rounded-sm ring-1 ring-white">
+                      <CompanyLogo
+                        empresaId={lbl.secondaryPlanta.empresa_id}
+                        empresaNombre={lbl.secondaryPlanta.empresaNombre}
+                        size="sm"
+                        accentColor={lbl.accent}
+                        fallbackIconId={lbl.iconoId}
+                        eager
+                      />
+                    </span>
+                  )}
+                </span>
                 {!isCompactStage && !isCoarsePointer && (
-                  <span className="max-w-[92px] truncate text-[11px] font-medium leading-none">
+                  <span className="max-w-[104px] truncate text-[11px] font-medium leading-none">
                     {lbl.title}
                   </span>
                 )}
-                <span className="rounded-sm bg-cobalt px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white tabular-nums group-hover:bg-white group-hover:text-cobalt">
-                  +{lbl.clusterCount}
-                </span>
+                {isMulti && (
+                  <span className="rounded-sm bg-cobalt px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white tabular-nums group-hover:bg-white group-hover:text-cobalt">
+                    {count}
+                  </span>
+                )}
               </button>
             );
           }
@@ -2200,6 +2251,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                     size="sm"
                     accentColor={lbl.accent}
                     fallbackIconId={lbl.iconoId}
+                    eager
                   />
                 </button>
               );
@@ -2227,6 +2279,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   size="sm"
                   accentColor={lbl.accent}
                   fallbackIconId={lbl.iconoId}
+                  eager
                 />
                 <span className="flex items-center gap-1.5 whitespace-nowrap leading-none">
                   <span

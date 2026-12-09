@@ -48,6 +48,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta de tratamiento de crudo no convencional (OTP) en Vaca Muerta: separación, deshidratación y estabilización de crudo antes de despacho por oleoducto.',
       hasExact3D: false,
+      preferredProcesoId: 'glp-tratamiento-crudo-vaca-muerta',
     };
   }
   if (id === 'ypf-loma-campana-anelo' || n.includes('(ptc)') || n.includes('tratamiento de crudo')) {
@@ -56,6 +57,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta de tratamiento de crudo no convencional (PTC) en Loma Campana: acondicionamiento y estabilización de shale oil y gas asociado.',
       hasExact3D: false,
+      preferredProcesoId: 'glp-tratamiento-crudo-vaca-muerta',
     };
   }
   if (id === 'tgs-tratayen-anelo' || n.includes('tratayén') || n.includes('tratayen')) {
@@ -64,6 +66,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta midstream de acondicionamiento de gas natural en Vaca Muerta previa a la inyección en gasoductos troncales.',
       hasExact3D: false,
+      preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
   if (id === 'tecpetrol-fortin-de-piedra-anelo' || n.includes('fortín de piedra')) {
@@ -72,6 +75,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta central de procesamiento de gas no convencional (CPF) en Fortín de Piedra para acondicionamiento a especificación de transporte.',
       hasExact3D: false,
+      preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
   if (id === 'pluspetrol-la-calera-anelo') {
@@ -80,6 +84,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta central de procesamiento de gas natural y condensados (CPF) en el bloque La Calera (Vaca Muerta).',
       hasExact3D: false,
+      preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
   if (id === 'shell-sierras-blancas-anelo' || n.includes('sierras blancas')) {
@@ -88,6 +93,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta central de procesamiento de hidrocarburos no convencionales (CPF) en Sierras Blancas (Vaca Muerta).',
       hasExact3D: false,
+      preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
   if (id === 'mega-loma-la-lata' || n.includes('loma la lata')) {
@@ -96,6 +102,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta separadora de componentes ricos del gas natural neuquino (etano, propano, butano y gasolina natural) enviados por poliducto a Bahía Blanca.',
       hasExact3D: false,
+      preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
   if (id === 'tgs-complejo-cerri' || n.includes('cerri')) {
@@ -104,6 +111,7 @@ export function getPlantLocalActivity(
       summary:
         'Complejo procesador criogénico de gas natural y terminal Puerto Galván: recuperación y fraccionamiento de etano, propano, butano y gasolina natural.',
       hasExact3D: false,
+      preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
   if (id === 'totalenergies-rio-cullen-tdf' || n.includes('río cullen') || n.includes('rio cullen')) {
@@ -112,6 +120,7 @@ export function getPlantLocalActivity(
       summary:
         'Complejo terrestre de tratamiento de gas húmedo y fraccionamiento criogénico de GLP de Cuenca Marina Austral 1.',
       hasExact3D: true,
+      preferredProcesoId: 'glp-fraccionamiento-austral',
     };
   }
 
@@ -149,7 +158,7 @@ export function getPlantLocalActivity(
       summary:
         'Complejo petroquímico en Puerto General San Martín: producción de estireno monómero, etilbenceno, caucho sintético SBR y aromáticos.',
       hasExact3D: false,
-      preferredProcesoId: 'petroquimica-reformado-btx-ensenada',
+      preferredProcesoId: 'petroquimica-estireno-poliestireno-sbr',
     };
   }
   if (id === 'pampa-zarate-poliestireno' || n.includes('zárate') || n.includes('zarate')) {
@@ -158,7 +167,16 @@ export function getPlantLocalActivity(
       summary:
         'Planta petroquímica de polimerización de estireno a poliestireno cristal y de alto impacto.',
       hasExact3D: false,
-      preferredProcesoId: 'petroquimica-steam-cracking-polietileno',
+      preferredProcesoId: 'petroquimica-estireno-poliestireno-sbr',
+    };
+  }
+  if (id === 'pae-axion-refineria-campana' || n.includes('refinería campana') || n.includes('refineria campana')) {
+    return {
+      badge: 'Refinación · AXION',
+      summary:
+        'Refinería de conversión total de Pan American Energy (AXION energy, 95.000 bbl/día): destilación ATU/CVU, Delayed Coker de 235.000 L/h, FCC, 3 hidrotratadores ULSD (<10 ppm S), reformado, hexano/solventes y terminal fluvial Paraná km 96,5.',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-refinacion-conversion-campana',
     };
   }
 
@@ -187,6 +205,7 @@ export function getPlantLocalActivity(
       summary:
         'Planta de molienda de cemento Portland y escoria siderúrgica en Ramallo (sin horno propio de clinkerización).',
       hasExact3D: false,
+      preferredProcesoId: 'cemento-molienda-escoria-ramallo',
     };
   }
   if (planta.producto_id === 'cemento-clinker') {
@@ -195,11 +214,12 @@ export function getPlantLocalActivity(
       summary:
         'Planta cementera integrada con horno rotativo vía seca, torre precalcinadora y molienda final de cemento Portland.',
       hasExact3D: true,
+      preferredProcesoId: 'cemento-horno-seco-san-luis',
     };
   }
 
   // Litio (Evaporación solar vs. DLE)
-  if (id === 'minera-del-altiplano-fenix' || id === 'rincon-mining-salta') {
+  if (id === 'fenix-hombre-muerto' || id === 'rincon-salta') {
     return {
       badge: 'Litio · DLE',
       summary:

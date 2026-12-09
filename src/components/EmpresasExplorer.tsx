@@ -16,6 +16,7 @@ import { useLiveMarket } from '@/lib/useLiveMarket';
 import { getCategoryAccent } from '@/lib/categoryAccent';
 import { ChainFilterBar } from './ChainFilterBar';
 import { CompanyLogo } from './CompanyLogo';
+import { buildProductPlantUrl } from '@/lib/productLinks';
 import { CompanyMarketCard } from './CompanyMarketCard';
 import { ProductIcon } from './ProductIcon';
 
@@ -587,7 +588,13 @@ export function EmpresasExplorer({
                                         <span>Ver en mapa</span>
                                       </a>
                                       <a
-                                        href={`/productos/${pl.producto.producto_id}#diagrama`}
+                                        href={buildProductPlantUrl({
+                                          planta_id: pl.planta_id,
+                                          producto_id: pl.producto.producto_id,
+                                          empresa_id: empresa.empresa_id,
+                                          nombre: pl.nombre,
+                                          localidad: pl.localidad,
+                                        })}
                                         className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
                                       >
                                         <span>Proceso</span>

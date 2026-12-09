@@ -6,12 +6,22 @@ export interface ProductKpiCard {
   value: string;
   sublabel: string;
   valueClass?: string;
+  scope?: 'nacional' | 'proceso' | 'planta';
 }
 
 export interface ProductAnatomyHeader {
   title: string;
   description: string;
   hint: string;
+}
+
+export interface ProcesoRouteMeta {
+  etiqueta: string;
+  etiquetaCorta: string;
+  ubicacion: string;
+  ubicacionCorta: string;
+  categoriaKicker: string;
+  formulaTag?: string;
 }
 
 export interface ProductPageDerivedView {
@@ -25,7 +35,7 @@ export interface ProductPageDerivedView {
   diagramTitle: string;
   diagramDescription: string;
   diagramBadge?: { label: string; strong: string };
-  procesoMetaById?: Record<string, { etiqueta: string; ubicacion: string }>;
+  procesoMetaById?: Record<string, ProcesoRouteMeta>;
   ncmLabels: Record<string, string>;
   sinDatosProduccionExplicacion?: string;
 }
@@ -161,30 +171,110 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
 
 const PROCESO_META_BY_PRODUCT: Record<
   string,
-  Record<string, { etiqueta: string; ubicacion: string }>
+  Record<string, ProcesoRouteMeta>
 > = {
   litio: {
     'litio-salmuera-carbonatacion': {
-      etiqueta: 'Evaporación solar + carbonatación (Olaroz)',
+      etiqueta: 'Evaporación solar y carbonatación',
+      etiquetaCorta: 'Evaporación solar',
       ubicacion: 'Salar de Olaroz, Susques (Jujuy)',
+      ubicacionCorta: 'Olaroz · Jujuy',
+      categoriaKicker: 'Evaporación solar',
+      formulaTag: 'Li2CO3',
     },
     'litio-dle-adsorcion': {
       etiqueta: 'Extracción Directa de Litio por adsorción (DLE)',
+      etiquetaCorta: 'Extracción directa (DLE)',
       ubicacion: 'Fénix (Catamarca) y Rincón (Salta)',
+      ubicacionCorta: 'Fénix y Rincón',
+      categoriaKicker: 'Extracción directa (DLE)',
+      formulaTag: 'Li2CO3 · DLE',
     },
   },
   petroquimica: {
     'petroquimica-steam-cracking-polietileno': {
       etiqueta: 'Steam Cracking de etano a Polietileno',
+      etiquetaCorta: 'Etileno y Polietileno',
       ubicacion: 'Complejo Dow Bahía Blanca (LDPE / LLDPE / HDPE)',
+      ubicacionCorta: 'Dow · Bahía Blanca',
+      categoriaKicker: 'Petroquímica · Olefinas',
+      formulaTag: 'C2H4 / PE',
     },
     'petroquimica-cloro-alcali-pvc': {
-      etiqueta: 'Cloro-Álcali membrana a EDC / MVC / PVC',
+      etiqueta: 'Cloro-Álcali de membrana y cadena PVC',
+      etiquetaCorta: 'Cloro-Álcali y PVC',
       ubicacion: 'Complejo Unipar Indupa Bahía Blanca (NaOH + PVC)',
+      ubicacionCorta: 'Unipar · Bahía Blanca',
+      categoriaKicker: 'Petroquímica · Cloro-vinílica',
+      formulaTag: 'Cl2 / NaOH / PVC',
     },
     'petroquimica-reformado-btx-ensenada': {
       etiqueta: 'Reformado catalítico y aromáticos BTX',
-      ubicacion: 'Complejo Industrial La Plata / Ensenada (YPF CIE)',
+      etiquetaCorta: 'Aromáticos BTX',
+      ubicacion: 'Complejo Industrial Ensenada (YPF CIE)',
+      ubicacionCorta: 'YPF CIE · Ensenada',
+      categoriaKicker: 'Petroquímica · Aromáticos',
+      formulaTag: 'BTX',
+    },
+    'petroquimica-estireno-poliestireno-sbr': {
+      etiqueta: 'Etilbenceno, estireno monómero, SBR y poliestireno',
+      etiquetaCorta: 'Estireno, SBR y PS',
+      ubicacion: 'Pampa Energía · PGSM (Santa Fe) y Zárate (Buenos Aires)',
+      ubicacionCorta: 'Pampa · PGSM y Zárate',
+      categoriaKicker: 'Petroquímica · Estirénicos',
+      formulaTag: 'C8H8 / PS / SBR',
+    },
+    'petroquimica-refinacion-conversion-campana': {
+      etiqueta: 'Refinación de conversión total (Coker, FCC y ULSD)',
+      etiquetaCorta: 'Refinación de crudo',
+      ubicacion: 'Refinería Campana · AXION energy / PAE (Buenos Aires)',
+      ubicacionCorta: 'AXION · Campana',
+      categoriaKicker: 'Refinación',
+      formulaTag: 'ULSD / Naftas / Coque',
+    },
+  },
+  'glp-gas-natural': {
+    'glp-fraccionamiento-austral': {
+      etiqueta: 'Procesamiento criogénico de gas y GLP (Cuenca Austral)',
+      etiquetaCorta: 'Criogénico Cuenca Austral',
+      ubicacion: 'Río Cullen, Río Grande (Tierra del Fuego)',
+      ubicacionCorta: 'TotalEnergies · T. del Fuego',
+      categoriaKicker: 'Gas y GLP criogénico',
+      formulaTag: 'C3H8 / C4H10',
+    },
+    'glp-acondicionamiento-vaca-muerta': {
+      etiqueta: 'Acondicionamiento de gas y extracción NGL/GLP',
+      etiquetaCorta: 'Acondicionamiento de gas',
+      ubicacion: 'Vaca Muerta (Añelo y Loma La Lata) + TGS Cerri (Bahía Blanca)',
+      ubicacionCorta: 'Vaca Muerta y Cerri',
+      categoriaKicker: 'Acondicionamiento de gas',
+      formulaTag: 'CH4 / NGL',
+    },
+    'glp-tratamiento-crudo-vaca-muerta': {
+      etiqueta: 'Tratamiento y estabilización de crudo (PTC / OTP)',
+      etiquetaCorta: 'Tratamiento de crudo',
+      ubicacion: 'Loma Campana (YPF) y Bajada del Palo Oeste (Vista), Añelo',
+      ubicacionCorta: 'Añelo · Vaca Muerta',
+      categoriaKicker: 'Tratamiento de crudo',
+      formulaTag: 'Shale Oil',
+    },
+  },
+  'cemento-clinker': {
+    'cemento-horno-seco-san-luis': {
+      etiqueta: 'Clinkerización vía seca con torre precalcinadora',
+      etiquetaCorta: 'Clinkerización vía seca',
+      ubicacion: 'Olavarría, San Luis, Catamarca y Zapala',
+      ubicacionCorta: 'Plantas integradas',
+      categoriaKicker: 'Clinkerización',
+      formulaTag: 'Ca3SiO5 / Ca2SiO4',
+    },
+    'cemento-molienda-escoria-ramallo': {
+      etiqueta: 'Molienda de cemento Portland y escoria',
+      etiquetaCorta: 'Molienda de cemento',
+      ubicacion: 'Planta Loma Negra Ramallo (Buenos Aires)',
+      ubicacionCorta: 'Loma Negra · Ramallo',
+      categoriaKicker: 'Molienda de cemento',
+      formulaTag: 'Cemento + Escoria',
     },
   },
 };
@@ -272,10 +362,37 @@ function fmtNum(v: number, decimals = 0): string {
 }
 
 function fmtCompactMass(valor: number, unidad: string): string {
-  if ((unidad === 't' || unidad.startsWith('t ')) && valor >= 1_000_000) {
-    return `${fmtNum(valor / 1_000_000, 2)} Mt`;
+  const cleanUnit = unidad.replace(/\s*\([^)]*\)/g, '').trim();
+  if ((cleanUnit === 't' || cleanUnit.startsWith('t ')) && valor >= 1_000_000) {
+    const rest = cleanUnit
+      .slice(1)
+      .replace(/\btotal pa[ií]s\b/gi, '')
+      .trim();
+    return rest ? `${fmtNum(valor / 1_000_000, 2)} Mt ${rest}` : `${fmtNum(valor / 1_000_000, 2)} Mt`;
   }
-  return `${fmtNum(Math.round(valor))} ${unidad}`;
+  if (valor > 0 && valor < 1) {
+    return `${fmtNum(valor, 1)} ${cleanUnit}`;
+  }
+  return `${fmtNum(Math.round(valor))} ${cleanUnit}`;
+}
+
+function shortSourceLabel(fuente: string): string {
+  const f = fuente.trim();
+  if (f.toLowerCase().includes('un comtrade')) return 'UN Comtrade';
+  if (f.toLowerCase().includes('indec')) return 'INDEC';
+  if (f.toLowerCase().includes('estimaciones agrícolas') || f.toLowerCase().includes('sagyp')) {
+    return 'SAGyP · Estimaciones Agrícolas';
+  }
+  if (f.toLowerCase().includes('biocombustibles') || f.toLowerCase().includes('bioetanol')) {
+    return 'Secretaría de Energía';
+  }
+  if (f.toLowerCase().includes('usgs')) return 'USGS Mineral Commodity Summaries';
+  if (f.toLowerCase().includes('ipcc')) return 'IPCC Guidelines Vol. 3';
+  if (f.toLowerCase().includes('bref')) return 'EU BAT Reference (BREF)';
+  if (f.toLowerCase().includes('aluar')) return 'Memoria y EEFF Aluar';
+  if (f.toLowerCase().includes('profertil')) return 'Memoria y EEFF Profertil';
+  const beforeColon = f.split(':')[0]!.split('(')[0]!.trim();
+  return beforeColon.length <= 44 ? beforeColon : `${beforeColon.slice(0, 41).trimEnd()}...`;
 }
 
 export function buildProductPageView(ficha: FichaProducto): ProductPageDerivedView {
@@ -310,9 +427,13 @@ export function buildProductPageView(ficha: FichaProducto): ProductPageDerivedVi
     .map((p) => p.nombre)
     .join(', ');
 
-  // Derivación limpia de 4 KPIs desde datos reales validados
-  const prodDato = ficha.produccion.filter((r) => r.medicion.estado === 'dato');
-  const latestProd = prodDato[0];
+  // Derivación limpia de KPIs reales (sin tarjetas vacías de "Sin datos" ni mezclar cultivos provinciales como producto final)
+  const prodDato = ficha.produccion
+    .filter((r) => r.medicion.estado === 'dato')
+    .sort((a, b) => b.anio - a.anio);
+  const nationalProd = prodDato.find((r) => r.provincia_id === null);
+  const latestProd = nationalProd ?? prodDato[0];
+
   const comexUsd = ficha.comercioExterior
     .filter((r) => r.metrica === 'valor_usd')
     .sort((a, b) => b.anio - a.anio);
@@ -322,96 +443,116 @@ export function buildProductPageView(ficha: FichaProducto): ProductPageDerivedVi
 
   const latestUsd = comexUsd[0];
   const latestVol = comexVol[0];
-  const plantaCap = ficha.plantas.find((p) => p.capacidad.estado === 'dato');
-  const energiaProc = procPrincipal.proceso.energia_especifica;
+  const energiaProc =
+    ficha.procesos.find((p) => p.proceso.energia_especifica.estado === 'dato')?.proceso ??
+    procPrincipal.proceso;
+  const plantasConCap = ficha.plantas.filter((p) => p.capacidad.estado === 'dato');
+  const uniquePlantaCap = plantasConCap.length === 1 ? plantasConCap[0] : null;
 
-  const kpi1: ProductKpiCard =
-    latestProd && latestProd.medicion.estado === 'dato'
-      ? {
-          label: `Producción registrada (${latestProd.anio})`,
-          value: fmtCompactMass(latestProd.medicion.valor, latestProd.medicion.unidad),
-          sublabel: `${latestProd.procedencia.fuente.slice(0, 48)}`,
-          valueClass: 'text-ink',
-        }
-      : {
-          label: 'Producción física anual',
-          value: 'Sin datos',
-          sublabel: 'Sin serie abierta auditada (nunca estimamos)',
-          valueClass: 'text-ink-muted',
-        };
+  const kpis: ProductKpiCard[] = [];
 
-  const kpi2: ProductKpiCard =
-    latestVol && latestVol.exportacion.estado === 'dato'
-      ? {
-          label: `Exportación física ${latestVol.ncm_codigo ? `HS ${latestVol.ncm_codigo}` : ''} (${latestVol.anio})`,
-          value: fmtCompactMass(latestVol.exportacion.valor, latestVol.exportacion.unidad),
-          sublabel: latestVol.procedencia.fuente.slice(0, 48),
-          valueClass: 'text-emerald-react',
-        }
-      : latestVol && latestVol.importacion.estado === 'dato'
-        ? {
-            label: `Importación física ${latestVol.ncm_codigo ? `HS ${latestVol.ncm_codigo}` : ''} (${latestVol.anio})`,
-            value: fmtCompactMass(latestVol.importacion.valor, latestVol.importacion.unidad),
-            sublabel: latestVol.procedencia.fuente.slice(0, 48),
-            valueClass: 'text-ochre-metal',
-          }
-        : {
-            label: 'Volumen aduanero físico',
-            value: 'Sin datos',
-            sublabel: 'Declarado en valor monetario USD',
-            valueClass: 'text-ink-muted',
-          };
+  if (latestProd && latestProd.medicion.estado === 'dato') {
+    const scopeTag = latestProd.provincia_id === null ? 'Argentina' : (byProv.get(latestProd.provincia_id)?.nombre ?? 'Provincial');
+    kpis.push({
+      label: `Producción · ${scopeTag} (${latestProd.anio})`,
+      value: fmtCompactMass(latestProd.medicion.valor, latestProd.medicion.unidad),
+      sublabel: shortSourceLabel(latestProd.procedencia.fuente),
+      valueClass: 'text-ink',
+      scope: 'nacional',
+    });
+  }
 
-  const kpi3: ProductKpiCard =
-    latestUsd && latestUsd.saldo_comercial.estado === 'dato'
-      ? {
-          label: `Saldo comercial ${latestUsd.ncm_codigo ? `HS ${latestUsd.ncm_codigo}` : ''} (${latestUsd.anio})`,
-          value: `${latestUsd.saldo_comercial.valor >= 0 ? '+' : ''}USD ${fmtNum(latestUsd.saldo_comercial.valor, 2)} M`,
-          sublabel:
-            latestUsd.exportacion.estado === 'dato' && latestUsd.importacion.estado === 'dato'
-              ? `Exp. ${fmtNum(latestUsd.exportacion.valor, 2)} / Imp. ${fmtNum(latestUsd.importacion.valor, 2)} M`
-              : 'Comercio exterior verificado',
-          valueClass: latestUsd.saldo_comercial.valor >= 0 ? 'text-cobalt' : 'text-signal-red',
-        }
-      : {
-          label: 'Saldo comercial externo',
-          value: 'Sin datos',
-          sublabel: 'UN Comtrade / INDEC',
-          valueClass: 'text-ink-muted',
-        };
+  if (latestVol && latestVol.exportacion.estado === 'dato') {
+    kpis.push({
+      label: `Exportación · Argentina ${latestVol.ncm_codigo ? `HS ${latestVol.ncm_codigo}` : ''} (${latestVol.anio})`,
+      value: fmtCompactMass(latestVol.exportacion.valor, latestVol.exportacion.unidad),
+      sublabel: shortSourceLabel(latestVol.procedencia.fuente),
+      valueClass: 'text-emerald-react',
+      scope: 'nacional',
+    });
+  } else if (latestVol && latestVol.importacion.estado === 'dato') {
+    kpis.push({
+      label: `Importación · Argentina ${latestVol.ncm_codigo ? `HS ${latestVol.ncm_codigo}` : ''} (${latestVol.anio})`,
+      value: fmtCompactMass(latestVol.importacion.valor, latestVol.importacion.unidad),
+      sublabel: shortSourceLabel(latestVol.procedencia.fuente),
+      valueClass: 'text-ochre-metal',
+      scope: 'nacional',
+    });
+  }
 
-  const kpi4: ProductKpiCard =
-    energiaProc.estado === 'dato'
-      ? {
-          label: 'Energía específica de proceso',
-          value: `${fmtNum(energiaProc.valor, 2)} ${energiaProc.unidad}`,
-          sublabel: `${procPrincipal.proceso.procedencia.fuente.slice(0, 46)}`,
-          valueClass: 'text-cobalt',
-        }
-      : plantaCap && plantaCap.capacidad.estado === 'dato'
-        ? {
-            label: 'Capacidad instalada relevada',
-            value: `${fmtNum(plantaCap.capacidad.valor)} ${plantaCap.capacidad.unidad}`,
-            sublabel: plantaCap.nombre,
-            valueClass: 'text-ochre-metal',
-          }
-        : {
-            label: 'Energía / capacidad nominal',
-            value: `${ficha.plantas.length} ${ficha.plantas.length === 1 ? 'complejo' : 'complejos'}`,
-            sublabel: `${ficha.procesos.length} ${ficha.procesos.length === 1 ? 'ruta validada' : 'rutas validadas'}`,
-            valueClass: 'text-ink',
-          };
+  if (latestUsd && latestUsd.saldo_comercial.estado === 'dato') {
+    kpis.push({
+      label: `Saldo comercial · Argentina ${latestUsd.ncm_codigo ? `HS ${latestUsd.ncm_codigo}` : ''} (${latestUsd.anio})`,
+      value: `${latestUsd.saldo_comercial.valor >= 0 ? '+' : ''}USD ${fmtNum(latestUsd.saldo_comercial.valor, 2)} M`,
+      sublabel:
+        latestUsd.exportacion.estado === 'dato' && latestUsd.importacion.estado === 'dato'
+          ? `Exp. ${fmtNum(latestUsd.exportacion.valor, 2)} / Imp. ${fmtNum(latestUsd.importacion.valor, 2)} M`
+          : shortSourceLabel(latestUsd.procedencia.fuente),
+      valueClass: latestUsd.saldo_comercial.valor >= 0 ? 'text-cobalt' : 'text-signal-red',
+      scope: 'nacional',
+    });
+  } else if (latestUsd && latestUsd.importacion.estado === 'dato') {
+    kpis.push({
+      label: `Importación · Argentina ${latestUsd.ncm_codigo ? `HS ${latestUsd.ncm_codigo}` : ''} (${latestUsd.anio})`,
+      value: `USD ${fmtNum(latestUsd.importacion.valor, 2)} M`,
+      sublabel: shortSourceLabel(latestUsd.procedencia.fuente),
+      valueClass: 'text-ochre-metal',
+      scope: 'nacional',
+    });
+  } else if (latestUsd && latestUsd.exportacion.estado === 'dato') {
+    kpis.push({
+      label: `Exportación · Argentina ${latestUsd.ncm_codigo ? `HS ${latestUsd.ncm_codigo}` : ''} (${latestUsd.anio})`,
+      value: `USD ${fmtNum(latestUsd.exportacion.valor, 2)} M`,
+      sublabel: shortSourceLabel(latestUsd.procedencia.fuente),
+      valueClass: 'text-emerald-react',
+      scope: 'nacional',
+    });
+  }
+
+  if (energiaProc.energia_especifica.estado === 'dato') {
+    kpis.push({
+      label: 'Energía específica de proceso',
+      value: `${fmtNum(energiaProc.energia_especifica.valor, 2)} ${energiaProc.energia_especifica.unidad}`,
+      sublabel:
+        ficha.procesos.length > 1
+          ? `${PROCESO_META_BY_PRODUCT[pid]?.[energiaProc.proceso_id]?.etiquetaCorta ?? energiaProc.nombre}`
+          : shortSourceLabel(energiaProc.procedencia.fuente),
+      valueClass: 'text-cobalt',
+      scope: 'proceso',
+    });
+  } else if (uniquePlantaCap && uniquePlantaCap.capacidad.estado === 'dato') {
+    kpis.push({
+      label: `Capacidad · ${uniquePlantaCap.localidad}`,
+      value: `${fmtNum(uniquePlantaCap.capacidad.valor)} ${uniquePlantaCap.capacidad.unidad}`,
+      sublabel: uniquePlantaCap.nombre,
+      valueClass: 'text-ochre-metal',
+      scope: 'planta',
+    });
+  } else {
+    kpis.push({
+      label: 'Infraestructura relevada',
+      value: `${ficha.plantas.length} ${ficha.plantas.length === 1 ? 'planta' : 'plantas'}`,
+      sublabel:
+        ficha.procesos.length > 1
+          ? `${ficha.procesos.length} rutas tecnológicas en ${byProv.size} ${byProv.size === 1 ? 'provincia' : 'provincias'}`
+          : `${byProv.size} ${byProv.size === 1 ? 'provincia' : 'provincias'} con plantas verificadas`,
+      valueClass: 'text-ink',
+      scope: 'nacional',
+    });
+  }
 
   const diagramTitle =
     ficha.procesos.length > 1
-      ? `Diagramas de ingeniería ISO 10628 (${ficha.procesos.length} rutas tecnológicas)`
-      : `Diagrama de ingeniería ISO 10628 · ${procPrincipal.proceso.nombre}`;
+      ? 'Diagramas de proceso'
+      : `Diagrama de proceso · ${procPrincipal.proceso.nombre}`;
 
-  const diagramDescription = procPrincipal.proceso.descripcion;
-  const diagramBadge = procPrincipal.proceso.reaccion_global
-    ? { label: 'Reacción global', strong: procPrincipal.proceso.reaccion_global }
-    : ficha.procesos.length > 1
-      ? { label: 'Rutas activas en Argentina', strong: `${ficha.procesos.length} procesos` }
+  const diagramDescription =
+    ficha.procesos.length > 1
+      ? 'Seleccioná una ruta operativa para inspeccionar equipos, corrientes y límites de batería.'
+      : procPrincipal.proceso.descripcion;
+  const diagramBadge =
+    ficha.procesos.length === 1 && procPrincipal.proceso.reaccion_global
+      ? { label: 'Reacción global', strong: procPrincipal.proceso.reaccion_global }
       : undefined;
 
   return {
@@ -420,7 +561,7 @@ export function buildProductPageView(ficha: FichaProducto): ProductPageDerivedVi
     badgeBgClass: style.bg,
     formulaTextClass: style.text,
     jurisdiccionLine,
-    kpis: [kpi1, kpi2, kpi3, kpi4],
+    kpis,
     anatomy: ANATOMY_BY_PRODUCT[pid],
     diagramTitle,
     diagramDescription,

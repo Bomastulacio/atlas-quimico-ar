@@ -12,6 +12,7 @@ import {
   getSearchIndex,
 } from "@/data";
 import { getCategoryAccent } from "@/lib/categoryAccent";
+import { buildProductPlantUrl, buildProductRouteUrl } from "@/lib/productLinks";
 import type { Empresa, Planta, UnidadPlanta, VinculoB2B } from "@/schemas";
 
 export function getStaticPaths() {
@@ -408,10 +409,16 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                             <span>Acercar en mapa 3D</span>
                           </a>
                           <a
-                            href={`/productos/${pl.producto.producto_id}?empresa=${empresa.empresa_id}`}
+                            href={buildProductPlantUrl({
+                              planta_id: pl.planta_id,
+                              producto_id: pl.producto.producto_id,
+                              empresa_id: empresa.empresa_id,
+                              nombre: pl.nombre,
+                              localidad: pl.localidad,
+                            })}
                             class="bencho-press inline-flex items-center gap-1 rounded-sm bg-cobalt px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                           >
-                            <span>Ficha de cadena →</span>
+                            <span>Abrir ficha y PFD →</span>
                           </a>
                         </div>
                       </div>
@@ -459,10 +466,15 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                                   </td>
                                   <td class="px-4 py-3 text-right whitespace-nowrap">
                                     <a
-                                      href={`/productos/${u.producto.producto_id}?empresa=${empresa.empresa_id}&ruta=${u.proceso.proceso_id}#diagrama`}
+                                      href={buildProductRouteUrl(u.producto.producto_id, {
+                                        plantaId: pl.planta_id,
+                                        procesoId: u.proceso.proceso_id,
+                                        empresaId: empresa.empresa_id,
+                                        anchor: "diagrama",
+                                      })}
                                       class="font-medium text-cobalt hover:underline"
                                     >
-                                      Ver PFD y 3D →
+                                      Ver PFD →
                                     </a>
                                   </td>
                                 </tr>

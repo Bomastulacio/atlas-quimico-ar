@@ -307,9 +307,9 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "src": "/logos/empresas/hidroelectrica-futaleufu-sa.png",
     "width": 160,
     "height": 159,
-    "surface": "light",
+    "surface": "dark",
     "sha256": "sha256:931455a3e6a077e64149f16ad2e1e65248670189c0ce77d33d03996beafa02b2",
-    "sourceUrl": "local-existing",
+    "sourceUrl": "https://www.chfutaleufu.com.ar/images/headerHome1.jpg",
     "originKind": "official_site"
   },
   "infa-sau": {
@@ -511,6 +511,16 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sha256": "sha256:d0ab016c6cfdb2218d790c179f0b13e0008789a4888792043afd7d455349af3d",
     "sourceUrl": "https://www.gypnqn.com.ar/img/logo2023.png",
     "originKind": "official_site"
+  },
+  "air-liquide-argentina-sa": {
+    "empresaId": "air-liquide-argentina-sa",
+    "src": "/logos/empresas/air-liquide-argentina-sa.png",
+    "width": 160,
+    "height": 51,
+    "surface": "light",
+    "sha256": "sha256:b0e555184009c62e23dac17b1a079717e8afd1dc6f6895933c9a15d93d15cf39",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Air_Liquide_-_logo_%28France%2C_1991%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
   },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",

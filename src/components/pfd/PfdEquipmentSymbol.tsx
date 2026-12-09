@@ -16,9 +16,9 @@ export const PfdEquipmentSymbol = memo(function PfdEquipmentSymbol({
   selected,
   connected,
 }: PfdEquipmentSymbolProps) {
-  const stroke = selected ? '#0A42E0' : connected ? '#111214' : '#1F232A';
+  const stroke = selected ? '#0E6BA8' : connected ? '#111214' : '#1F232A';
   const fill = selected ? '#EEF3FE' : '#F7F7F5';
-  const detailStroke = selected ? '#0A42E0' : '#52555E';
+  const detailStroke = selected ? '#0E6BA8' : '#52555E';
   const sw = selected ? 2.1 : 1.5;
 
   switch (simbolo) {
@@ -37,7 +37,7 @@ export const PfdEquipmentSymbol = memo(function PfdEquipmentSymbol({
           <path
             d="M -46 0 L -24 0 L -24 -16 L -8 -16 L -8 18 L 8 18 L 8 -16 L 24 -16 L 24 0 L 46 0"
             fill="none"
-            stroke={selected ? '#0A42E0' : '#C86A11'}
+            stroke={selected ? '#0E6BA8' : '#C86A11'}
             strokeWidth={1.7}
           />
           {/* Quemadores en base */}
@@ -151,7 +151,7 @@ export const PfdEquipmentSymbol = memo(function PfdEquipmentSymbol({
           <path
             d="M -26 14 Q -13 10 0 14 T 26 14"
             fill="none"
-            stroke={selected ? '#0A42E0' : '#0B7A53'}
+            stroke={selected ? '#0E6BA8' : '#0B7A53'}
             strokeWidth={1.4}
           />
         </g>
@@ -246,7 +246,7 @@ export const PfdEquipmentSymbol = memo(function PfdEquipmentSymbol({
       return (
         <g>
           <rect x={-44} y={-8} width={88} height={42} fill={fill} stroke={stroke} strokeWidth={sw} />
-          <line x1={-40} y1={16} x2={40} y2={16} stroke={selected ? '#0A42E0' : '#C86A11'} strokeWidth={1.6} />
+          <line x1={-40} y1={16} x2={40} y2={16} stroke={selected ? '#0E6BA8' : '#C86A11'} strokeWidth={1.6} />
           <line x1={-36} y1={-32} x2={36} y2={-32} stroke={stroke} strokeWidth={2.2} />
           {[-22, 0, 22].map((ax) => (
             <g key={ax}>
@@ -274,7 +274,7 @@ export const PfdEquipmentSymbol = memo(function PfdEquipmentSymbol({
       return (
         <g>
           <polygon points="-44,24 -34,-12 34,-12 44,24" fill={fill} stroke={stroke} strokeWidth={sw} />
-          <line x1={-36} y1={4} x2={36} y2={4} stroke={selected ? '#0A42E0' : '#0B7A53'} strokeWidth={1.5} />
+          <line x1={-36} y1={4} x2={36} y2={4} stroke={selected ? '#0E6BA8' : '#0B7A53'} strokeWidth={1.5} />
           <path d="M -22 -24 L -16 -32 L -10 -24 M -4 -24 L 2 -32 L 8 -24 M 14 -24 L 20 -32 L 26 -24" fill="none" stroke={detailStroke} strokeWidth={1.2} />
         </g>
       );

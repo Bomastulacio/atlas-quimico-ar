@@ -22,8 +22,8 @@ export interface ProvinceShardCollection {
 // Caché L1 en memoria + deduplicación de promesas in-flight + Cache API persistente (AGENTS.md §7.3)
 const memoryCache = new Map<string, ProvinceShardCollection>();
 const inFlight = new Map<string, Promise<ProvinceShardCollection | null>>();
-const CACHE_BUCKET = 'atlas-geo-provincias-v1';
-const CACHE_VERSION = '20261127';
+const CACHE_BUCKET = 'atlas-geo-provincias-v2';
+const CACHE_VERSION = '20261209';
 
 function buildShardUrl(provinciaId: string): string {
   return `/geo/provincias/${provinciaId}.json?v=${CACHE_VERSION}`;

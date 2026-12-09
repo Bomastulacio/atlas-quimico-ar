@@ -11,6 +11,7 @@ interface CompanyLogoProps {
   accentColor?: string;
   fallbackIconId?: string;
   className?: string;
+  eager?: boolean;
 }
 
 const SIZE_CLASSES: Record<LogoSize, { box: string; icon: number }> = {
@@ -39,6 +40,7 @@ export const CompanyLogo = memo(function CompanyLogo({
   accentColor = '#111214',
   fallbackIconId,
   className = '',
+  eager = false,
 }: CompanyLogoProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const logo = getCompanyLogo(empresaId);
@@ -77,7 +79,7 @@ export const CompanyLogo = memo(function CompanyLogo({
         alt={`Logo de ${empresaNombre ?? logo.empresaId}`}
         width={logo.width}
         height={logo.height}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
         onError={() => setImgFailed(true)}

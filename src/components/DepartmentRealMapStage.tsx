@@ -204,7 +204,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
       const usableH = Math.max(220, h * 0.42);
       const zx = Math.log2(usableW / (TILE_SIZE * spanNx));
       const zy = Math.log2(usableH / (TILE_SIZE * spanNy));
-      const fitZoom = clamp(Math.min(zx, zy), 11.0, list.length === 1 ? 15.2 : 16.0);
+      const fitZoom = clamp(Math.min(zx, zy), 9.2, list.length === 1 ? 15.2 : 16.0);
       return { centerNx, centerNy, zoom: fitZoom };
     },
     []

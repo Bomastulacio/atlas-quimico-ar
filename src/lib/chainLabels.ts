@@ -29,7 +29,7 @@ export function shortChainLabel(prod: Producto): string {
     case 'soja':
       return 'Soja';
     case 'petroquimica':
-      return 'Petroquímica';
+      return 'Refinación / Petroq.';
     case 'biodiesel':
       return 'Biodiésel';
     case 'metanol':

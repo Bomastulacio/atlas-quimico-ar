@@ -11,6 +11,7 @@ import type {
   ProvinciasFeatureCollection,
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { buildProductPlantUrl, buildProductRouteUrl } from '@/lib/productLinks';
 import { shortChainLabel } from '@/lib/chainLabels';
 import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
 import { prefetchProvinceGeo } from '@/lib/useProvinceDeptGeo';
@@ -957,11 +958,10 @@ export function ArgentinaMapExplorer({
     }> = [];
 
     if (isLocalFocus) {
-      // 1) Tótems 3D en plantas georreferenciadas del ámbito enfocado
+      // 1) Tótems 3D en plantas georreferenciadas del ámbito enfocado (manteniendo vecinos de la misma provincia clickeables)
       for (const { planta, x, y } of plantPins) {
         if (activeProductId !== null && planta.producto_id !== activeProductId) continue;
-        if (selectedDeptId !== null && planta.departamento_id !== selectedDeptId) continue;
-        if (selectedDeptId === null && selectedId !== null && planta.provincia_id !== selectedId) continue;
+        if (selectedId !== null && planta.provincia_id !== selectedId) continue;
 
         const [sx, sy] = toScreen(x, y);
         if (sx < -40 || sx > VIEW_WIDTH + 40 || sy < -40 || sy > VIEW_HEIGHT + 40) continue;
@@ -1746,8 +1746,8 @@ export function ArgentinaMapExplorer({
                         if (visibleTotems.some((t) => t.key === `totem-pl-${planta.planta_id}`)) {
                           return null;
                         }
-                        // Si hay un departamento enfocado, ocultar plantas fuera de ese departamento
-                        if (selectedDeptId !== null && planta.departamento_id !== selectedDeptId) {
+                        // En foco departamental, mantener visibles las plantas de partidos vecinos de la misma provincia
+                        if (selectedId !== null && planta.provincia_id !== selectedId) {
                           return null;
                         }
 
@@ -1991,9 +1991,9 @@ export function ArgentinaMapExplorer({
               const sheetAccent = activeProd ? getCategoryAccent(activeProd.categoria) : '#0E6BA8';
               const targetPlantas = selectedDeptData ? selectedDeptData.plantas : selectedData.plantas;
               const productHref = activePlanta
-                ? `/productos/${activePlanta.producto_id}?empresa=${activePlanta.empresa_id}`
+                ? buildProductPlantUrl(activePlanta)
                 : activeProd
-                  ? `/productos/${activeProd.producto_id}`
+                  ? buildProductRouteUrl(activeProd.producto_id)
                   : null;
 
               return (

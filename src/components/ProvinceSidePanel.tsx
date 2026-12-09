@@ -4,7 +4,8 @@ import { ArrowLeft, ArrowRight, Building2, Crosshair, MapPin, Search, X } from '
 import type { CoberturaDatos, Departamento, Planta, Producto } from '@/schemas';
 import type { GeoManifest, MapaDepartamentoResumen, MapaProvinciaResumen } from '@/data';
 import { shortChainLabel } from '@/lib/chainLabels';
-import { getPlantLocalActivity, type PlantLocalActivity } from '@/lib/plantActivity';
+import { getPlantLocalActivity } from '@/lib/plantActivity';
+import { buildProductPlantUrl, buildProductRouteUrl } from '@/lib/productLinks';
 import { CompanyLogo } from './CompanyLogo';
 import { ProductSpecimen } from './ProductSpecimen';
 import { ProvinceFlag } from './ProvinceFlag';
@@ -90,113 +91,105 @@ function shortProvinceDisplayName(nombre: string, provinciaId: string): string {
 
 type PlantaItem = Planta & { empresaNombre: string | null };
 
-function buildPlantProcessHref(
-  pl: PlantaItem,
-  activity: PlantLocalActivity,
-  fallbackProcesoId?: string
-): string {
-  const ruta = activity.preferredProcesoId ?? fallbackProcesoId;
-  const params = new URLSearchParams();
-  if (ruta) params.set('ruta', ruta);
-  params.set('empresa', pl.empresa_id);
-  const hash = activity.hasExact3D ? '' : '#diagrama';
-  return `/productos/${pl.producto_id}?${params.toString()}${hash}`;
-}
-
-interface SelectedPlantSpotlightProps {
-  planta: PlantaItem;
+interface InlinePlantRowProps {
+  pl: PlantaItem;
   producto?: Producto;
   accentColor: string;
+  isExpanded: boolean;
+  canToggle: boolean;
   fallbackProcesoId?: string;
-  onClear: () => void;
+  onToggle: () => void;
 }
 
-function SelectedPlantSpotlight({
-  planta,
+function InlinePlantRow({
+  pl,
   producto,
   accentColor,
+  isExpanded,
+  canToggle,
   fallbackProcesoId,
-  onClear,
-}: SelectedPlantSpotlightProps) {
-  const activity = getPlantLocalActivity(planta, producto);
-  const processHref = buildPlantProcessHref(planta, activity, fallbackProcesoId);
+  onToggle,
+}: InlinePlantRowProps) {
+  const activity = getPlantLocalActivity(pl, producto);
+  const processHref = buildProductPlantUrl(pl, {
+    procesoId: activity.preferredProcesoId ?? fallbackProcesoId,
+  });
 
   return (
-    <div className="py-4">
-      <div className="rounded-md border border-cobalt/45 bg-[#F2F8FE] p-3.5 shadow-[0_4px_12px_-6px_rgba(12,29,51,0.14)]">
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-cobalt">
-              <span className="h-1.5 w-1.5 rounded-full bg-cobalt" />
-              <span>Planta seleccionada</span>
-            </span>
-            <span className="rounded-sm border border-cobalt/25 bg-white px-2 py-0.5 text-[11px] font-medium text-ink">
-              {activity.badge}
-            </span>
+    <div
+      onClick={canToggle ? onToggle : undefined}
+      className={`rounded-md border transition-colors duration-150 ${canToggle ? 'cursor-pointer' : ''} ${
+        isExpanded
+          ? 'border-cobalt/40 border-l-2 border-l-cobalt bg-[#F4F9FE] p-3.5'
+          : 'border-rule/80 bg-white px-3 py-2.5 hover:border-cobalt/50'
+      }`}
+    >
+      <div className="flex items-start gap-2.5">
+        <CompanyLogo
+          empresaId={pl.empresa_id}
+          empresaNombre={pl.empresaNombre}
+          size="sm"
+          accentColor={accentColor}
+          fallbackIconId={producto?.icono_id}
+          className="mt-0.5 shrink-0"
+        />
+        <div className="min-w-0 flex-1">
+          <div className="flex items-baseline justify-between gap-2">
+            <p className="text-[14px] font-medium leading-snug text-ink">{pl.nombre}</p>
           </div>
-          <button
-            type="button"
-            onClick={onClear}
-            aria-label="Cerrar detalle de planta seleccionada"
-            className="cursor-pointer rounded-sm p-1 text-ink-muted transition-colors duration-150 hover:bg-white hover:text-ink"
-          >
-            <X className="h-3.5 w-3.5" />
-          </button>
-        </div>
+          <p className="mt-0.5 text-[12.5px] text-ink-muted">
+            {pl.empresaNombre ?? 'Operador registrado'} · {pl.localidad} ·{' '}
+            <span className="font-medium text-ink">{activity.badge}</span>
+          </p>
 
-        <div className="mt-2.5 flex items-start gap-3">
-          <CompanyLogo
-            empresaId={planta.empresa_id}
-            empresaNombre={planta.empresaNombre}
-            size="md"
-            accentColor={accentColor}
-            fallbackIconId={producto?.icono_id}
-            className="mt-0.5"
-          />
-          <div className="min-w-0 flex-1">
-            <h3 className="font-display text-[16px] font-medium leading-snug text-ink">
-              {planta.nombre}
-            </h3>
-            <p className="mt-0.5 text-[12.5px] text-ink-muted">
-              {planta.empresaNombre ?? 'Operador registrado'} · {planta.localidad}
-            </p>
-          </div>
-        </div>
+          {isExpanded && (
+            <>
+              <p className="mt-2 text-[13px] leading-relaxed text-ink/90">{activity.summary}</p>
+              {pl.capacidad.estado === 'dato' && (
+                <p className="mt-2 text-[12.5px] text-ink-muted tabular-nums">
+                  Capacidad:{' '}
+                  <span className="font-medium text-ink">
+                    {pl.capacidad.valor.toLocaleString('es-AR')} {pl.capacidad.unidad}
+                  </span>
+                </p>
+              )}
+              <div className="mt-3 flex flex-wrap items-center gap-3">
+                <a
+                  href={processHref}
+                  onClick={(e) => e.stopPropagation()}
+                  className="bencho-press inline-flex items-center gap-1.5 rounded-sm bg-cobalt px-3 py-1.5 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                >
+                  <span>{activity.hasExact3D ? 'Abrir ficha, 3D y PFD' : 'Abrir ficha y PFD'}</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </a>
+                <a
+                  href={`/empresas/${pl.empresa_id}`}
+                  onClick={(e) => e.stopPropagation()}
+                  className="text-[12.5px] font-medium text-ink-muted hover:text-cobalt hover:underline"
+                >
+                  Ficha de empresa
+                </a>
+              </div>
+            </>
+          )}
 
-        <div className="mt-3 rounded-sm border border-rule bg-white px-3 py-2.5">
-          <p className="text-[11px] font-medium text-ink-muted">Qué hace esta planta</p>
-          <p className="mt-1 text-[13px] leading-relaxed text-ink">{activity.summary}</p>
-        </div>
-
-        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-muted tabular-nums">
-          <span>
-            Capacidad:{' '}
-            <strong className="font-medium text-ink">
-              {planta.capacidad.estado === 'dato'
-                ? `${planta.capacidad.valor.toLocaleString('es-AR')} ${planta.capacidad.unidad}`
-                : 'Sin datos públicos'}
-            </strong>
-          </span>
-          <span>
-            WGS84 {planta.lat.toFixed(2)}, {planta.lon.toFixed(2)}
-          </span>
-        </div>
-
-        <div className="mt-3 flex flex-wrap gap-2">
-          <a
-            href={`/empresas/${planta.empresa_id}`}
-            className="bencho-press inline-flex items-center gap-1.5 rounded-sm bg-cobalt px-3 py-1.5 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
-          >
-            <span>Ficha de empresa</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
-          <a
-            href={processHref}
-            className="bencho-press inline-flex items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-1.5 text-[12.5px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
-          >
-            <span>{activity.hasExact3D ? 'Ver planta 3D y PFD' : 'Proceso y PFD'}</span>
-            <ArrowRight className="h-3.5 w-3.5" />
-          </a>
+          {!isExpanded && (
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[12px] text-ink-muted tabular-nums">
+              <span>
+                {pl.capacidad.estado === 'dato'
+                  ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
+                  : pl.localidad}
+              </span>
+              <a
+                href={processHref}
+                onClick={(e) => e.stopPropagation()}
+                className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
+              >
+                <span>Abrir ficha</span>
+                <ArrowRight className="h-3 w-3" />
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </div>
@@ -317,18 +310,17 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-ink transition-colors duration-150 hover:text-cobalt"
                 >
                   <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>Volver a {selectedDepartamento.provincia.nombre}</span>
+                  <span>{selectedDepartamento.provincia.nombre}</span>
                 </button>
-                <span className="text-ink-muted">Departamento</span>
               </div>
 
               {/* Cabecera departamental */}
               <div className="flex items-start justify-between gap-4 border-b border-rule px-5 py-4 sm:px-6 sm:py-5">
                 <div>
-                  <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
+                  <h2 className="font-display text-[21px] font-normal leading-[1.18] tracking-[-0.02em] text-ink">
                     {selectedDepartamento.departamento.nombre}
                   </h2>
-                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[13px] text-ink-muted tabular-nums">
+                  <p className="mt-1 flex flex-wrap items-center gap-1.5 text-[13px] text-ink-muted">
                     <ProvinceFlag
                       provinciaId={selectedDepartamento.provincia.provincia_id}
                       size="xs"
@@ -337,8 +329,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     <span>
                       {selectedDepartamento.provincia.nombre} ·{' '}
                       {TIPO_ZONA_META[selectedDepartamento.departamento.tipo_zona]?.label ??
-                        selectedDepartamento.departamento.tipo_zona}{' '}
-                      · Georef {selectedDepartamento.departamento.departamento_id}
+                        selectedDepartamento.departamento.tipo_zona}
                     </span>
                   </p>
                 </div>
@@ -405,31 +396,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 ref={deptScrollRef}
                 className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6"
               >
-                {/* Ficha destacada arriba de todo cuando el usuario clickea una planta en el mapa */}
-                {(() => {
-                  if (!selectedPlantaId) return null;
-                  const activePl = selectedDepartamento.plantas.find(
-                    (pl) => pl.planta_id === selectedPlantaId
-                  );
-                  if (!activePl) return null;
-                  const prodPl = selectedDepartamento.productos.find(
-                    (p) => p.producto_id === activePl.producto_id
-                  );
-                  const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
-                  const firstRuta =
-                    selectedDepartamento.rutasPorProducto?.[activePl.producto_id]?.[0]?.procesoId;
-                  return (
-                    <SelectedPlantSpotlight
-                      planta={activePl}
-                      producto={prodPl}
-                      accentColor={plAccent}
-                      fallbackProcesoId={firstRuta}
-                      onClear={() => onSelectPlantaId?.(null, selectedDepartamento.departamento.departamento_id)}
-                    />
-                  );
-                })()}
-
-                {/* Plantas georreferenciadas primero: en polos multi-planta es lo que el usuario ve en el mapa */}
+                {/* Plantas georreferenciadas: expansión inline sin caja duplicada arriba */}
                 {(!compactMobileTabs || mobileTab === 'plantas') && selectedDepartamento.plantas.length > 0 && (
                   <div className="py-5">
                     <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
@@ -440,89 +407,34 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           {selectedDepartamento.plantas.length})
                         </span>
                       </span>
-                      {selectedDepartamento.plantas.length > 1 && (
-                        <span className="text-[12px] text-cobalt">Click para enfocar</span>
-                      )}
                     </div>
                     <ul className="mt-3 space-y-2.5">
                       {selectedDepartamento.plantas.map((pl) => {
-                        const isPlSelected = selectedPlantaId === pl.planta_id;
+                        const isPlSelected =
+                          selectedDepartamento.plantas.length === 1 ||
+                          selectedPlantaId === pl.planta_id;
                         const prodPl = selectedDepartamento.productos.find(
                           (p) => p.producto_id === pl.producto_id
                         );
                         const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
-                        const activity = getPlantLocalActivity(pl, prodPl);
                         const firstRuta =
                           selectedDepartamento.rutasPorProducto?.[pl.producto_id]?.[0]?.procesoId;
-                        const processHref = buildPlantProcessHref(pl, activity, firstRuta);
                         return (
                           <li key={pl.planta_id}>
-                            <div
-                              onClick={() =>
+                            <InlinePlantRow
+                              pl={pl}
+                              producto={prodPl}
+                              accentColor={plAccent}
+                              isExpanded={isPlSelected}
+                              canToggle={selectedDepartamento.plantas.length > 1}
+                              fallbackProcesoId={firstRuta}
+                              onToggle={() =>
                                 onSelectPlantaId?.(
-                                  isPlSelected ? null : pl.planta_id,
+                                  selectedPlantaId === pl.planta_id ? null : pl.planta_id,
                                   pl.departamento_id
                                 )
                               }
-                              className={`cursor-pointer rounded-md border p-3 transition-colors duration-150 ${isPlSelected
-                                ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
-                                : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
-                                }`}
-                            >
-                              <div className="flex items-start justify-between gap-2.5">
-                                <div className="flex min-w-0 items-start gap-2.5">
-                                  <CompanyLogo
-                                    empresaId={pl.empresa_id}
-                                    empresaNombre={pl.empresaNombre}
-                                    size="sm"
-                                    accentColor={plAccent}
-                                    fallbackIconId={prodPl?.icono_id}
-                                    className="mt-0.5"
-                                  />
-                                  <div className="min-w-0">
-                                    <div className="flex flex-wrap items-center gap-1.5">
-                                      <p className="text-[14px] font-medium leading-snug text-ink">
-                                        {pl.nombre}
-                                      </p>
-                                      <span className="rounded-sm border border-rule bg-white px-1.5 py-0.5 text-[10.5px] font-medium text-ink-muted">
-                                        {activity.badge}
-                                      </span>
-                                    </div>
-                                    <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
-                                      {pl.localidad} · {pl.empresaNombre ?? 'Operador registrado'}
-                                    </p>
-                                    <p className="mt-1 line-clamp-2 text-[12px] leading-snug text-ink-muted">
-                                      {activity.summary}
-                                    </p>
-                                  </div>
-                                </div>
-                              </div>
-                              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-2 text-[12px] text-ink-muted tabular-nums">
-                                <span>
-                                  Capacidad:{' '}
-                                  {pl.capacidad.estado === 'dato'
-                                    ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
-                                    : 'Sin datos públicos'}
-                                </span>
-                                <div className="flex items-center gap-3">
-                                  <a
-                                    href={`/empresas/${pl.empresa_id}`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="font-medium text-ink hover:text-cobalt hover:underline"
-                                  >
-                                    Empresa
-                                  </a>
-                                  <a
-                                    href={processHref}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
-                                  >
-                                    <span>{activity.hasExact3D ? 'Planta 3D' : 'Proceso y PFD'}</span>
-                                    <ArrowRight className="h-3 w-3" />
-                                  </a>
-                                </div>
-                              </div>
-                            </div>
+                            />
                           </li>
                         );
                       })}
@@ -548,9 +460,20 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   <ul className="mt-4 divide-y divide-rule">
                     {selectedDepartamento.productos.map((prod) => {
                       const accent = categoryAccent(prod.categoria);
+                      const deptPlantasForProd = selectedDepartamento.plantas.filter(
+                        (pl) => pl.producto_id === prod.producto_id
+                      );
+                      const singleDeptPlanta =
+                        deptPlantasForProd.length === 1 ? deptPlantasForProd[0] : null;
+                      const rutas = selectedDepartamento.rutasPorProducto?.[prod.producto_id] ?? [];
+                      const firstRuta = rutas[0]?.procesoId;
+                      const targetHref = singleDeptPlanta
+                        ? buildProductPlantUrl(singleDeptPlanta, { procesoId: firstRuta })
+                        : buildProductRouteUrl(prod.producto_id, { procesoId: firstRuta });
+
                       return (
                         <li key={prod.producto_id} className="py-4 first:pt-0 last:pb-0">
-                          <div className="flex items-start gap-3.5">
+                          <div className="flex items-start gap-3">
                             <ProductSpecimen
                               productoId={prod.producto_id}
                               size="md"
@@ -559,68 +482,40 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                               className="mt-0.5"
                             />
                             <div className="min-w-0 flex-1">
-                              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                <h3 className="text-[15px] font-medium text-ink">
-                                  {prod.nombre}
-                                </h3>
-                                {prod.formula_quimica && (
-                                  <span className="text-[13px] font-medium text-ink-muted tabular-nums">
-                                    {prod.formula_quimica}
-                                  </span>
-                                )}
-                              </div>
-                              <p className="mt-1 text-[14px] text-ink-muted">
-                                {prod.descripcion_corta}
-                              </p>
-                              {(selectedDepartamento.rutasPorProducto?.[prod.producto_id]?.length ?? 0) > 0 && (
-                                <div className="mt-2.5 rounded-md border border-rule bg-stone-bg px-3 py-2">
-                                  <p className="text-[11px] font-medium text-ink-muted">
-                                    Ruta tecnológica de referencia
-                                  </p>
-                                  <ul className="mt-1.5 space-y-1.5">
-                                    {selectedDepartamento.rutasPorProducto[prod.producto_id].map((ruta) => (
-                                      <li key={ruta.procesoId} className="text-[12px] text-ink">
-                                        <span className="font-medium">{ruta.etiquetaCorta}</span>
-                                        <span className="block text-[11px] text-ink-muted">
-                                          {ruta.detalle}
-                                        </span>
-                                      </li>
+                              <h3 className="text-[14.5px] font-medium text-ink">{prod.nombre}</h3>
+                              {rutas.length > 0 && (
+                                <p className="mt-1 text-[12.5px] leading-snug text-ink-muted">
+                                  {rutas.map((r) => r.etiquetaCorta).join(' · ')}
+                                </p>
+                              )}
+                              {prod.estado_mvp === 'validado' && (
+                                <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                                  <a
+                                    href={targetHref}
+                                    className="inline-flex items-center gap-1.5 text-[13px] font-medium text-cobalt hover:underline"
+                                  >
+                                    <span>
+                                      {rutas.length > 1
+                                        ? `Explorar ${rutas.length} rutas y PFDs`
+                                        : 'Abrir ficha y PFD'}
+                                    </span>
+                                    <ArrowRight className="h-3.5 w-3.5" />
+                                  </a>
+                                  {rutas.length > 1 &&
+                                    rutas.map((ruta) => (
+                                      <a
+                                        key={ruta.procesoId}
+                                        href={buildProductRouteUrl(prod.producto_id, {
+                                          procesoId: ruta.procesoId,
+                                          plantaId: singleDeptPlanta?.planta_id,
+                                        })}
+                                        className="text-[12px] text-ink-muted hover:text-cobalt hover:underline"
+                                      >
+                                        {ruta.etiquetaCorta}
+                                      </a>
                                     ))}
-                                  </ul>
                                 </div>
                               )}
-                              {prod.estado_mvp === 'validado' && (() => {
-                                const rutas = selectedDepartamento.rutasPorProducto?.[prod.producto_id] ?? [];
-                                const firstRuta = rutas[0]?.procesoId;
-                                const targetHref = firstRuta
-                                  ? `/productos/${prod.producto_id}?ruta=${firstRuta}#diagrama`
-                                  : `/productos/${prod.producto_id}`;
-                                return (
-                                  <div className="mt-3 flex flex-wrap gap-2">
-                                    <a
-                                      href={targetHref}
-                                      className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
-                                    >
-                                      <span>
-                                        {rutas.length > 1
-                                          ? 'Explorar rutas y PFDs'
-                                          : 'Abrir ficha de cadena y PFD'}
-                                      </span>
-                                      <ArrowRight className="h-3.5 w-3.5" />
-                                    </a>
-                                    {rutas.length > 1 &&
-                                      rutas.map((ruta) => (
-                                        <a
-                                          key={ruta.procesoId}
-                                          href={`/productos/${prod.producto_id}?ruta=${ruta.procesoId}#diagrama`}
-                                          className="bencho-press inline-flex items-center rounded-sm border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
-                                        >
-                                          {ruta.etiquetaCorta}
-                                        </a>
-                                      ))}
-                                  </div>
-                                );
-                              })()}
                             </div>
                           </div>
                         </li>
@@ -630,19 +525,16 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 </div>
                 )}
 
-                {/* Cobertura y nota departamental */}
+                {/* Nota territorial */}
                 {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
                   const cov = COBERTURA_META[selectedDepartamento.departamento.cobertura_datos];
                   return (
                     <div className="py-5">
-                      <div className="flex items-center justify-between gap-2 text-[13px]">
-                        <span className="inline-flex items-center gap-2 font-medium text-ink">
-                          <span className={`h-2 w-2 rounded-full ${cov.dotClass}`} />
-                          {cov.label}
-                        </span>
-                        <span className="font-medium text-emerald-react">Datos confiables</span>
-                      </div>
-                      <p className="mt-2 text-[14px] text-ink-muted">
+                      <span className="inline-flex items-center gap-2 text-[13px] font-medium text-ink">
+                        <span className={`h-2 w-2 rounded-full ${cov.dotClass}`} />
+                        {cov.label}
+                      </span>
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">
                         {selectedDepartamento.departamento.nota_cobertura ?? cov.fallback}
                       </p>
                     </div>
@@ -674,12 +566,11 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     className="mt-0.5"
                   />
                   <div className="min-w-0">
-                    <h2 className="font-display text-[20px] font-medium leading-[1.18] tracking-[-0.02em] text-ink">
+                    <h2 className="font-display text-[21px] font-normal leading-[1.18] tracking-[-0.02em] text-ink">
                       {selected.provincia.nombre}
                     </h2>
-                    <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
-                      Región {selected.provincia.region} · Código Georef{' '}
-                      {selected.provincia.provincia_id} ({selected.provincia.iso_3166_2})
+                    <p className="mt-1 text-[13px] text-ink-muted">
+                      Región {selected.provincia.region} · {selected.provincia.iso_3166_2}
                     </p>
                   </div>
                 </div>
@@ -752,30 +643,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                 ref={provScrollRef}
                 className="min-h-0 flex-1 divide-y divide-rule overflow-y-auto overscroll-contain px-5 sm:px-6"
               >
-                {/* Ficha rápida arriba si el usuario enfocó una planta puntual desde la provincia */}
-                {(() => {
-                  if (!selectedPlantaId) return null;
-                  const activePl = selected.plantas.find((pl) => pl.planta_id === selectedPlantaId);
-                  if (!activePl) return null;
-                  const allProdsProv = selected.dominante
-                    ? [selected.dominante, ...selected.secundarios]
-                    : [];
-                  const prodPl = allProdsProv.find((p) => p.producto_id === activePl.producto_id);
-                  const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
-                  const firstRuta =
-                    selected.rutasPorProducto?.[activePl.producto_id]?.[0]?.procesoId;
-                  return (
-                    <SelectedPlantSpotlight
-                      planta={activePl}
-                      producto={prodPl}
-                      accentColor={plAccent}
-                      fallbackProcesoId={firstRuta}
-                      onClear={() => onSelectPlantaId?.(null, null)}
-                    />
-                  );
-                })()}
-
-                {/* Cobertura de datos con jerarquía tipográfica pura */}
+                {/* Nota de cobertura provincial */}
                 {(!compactMobileTabs || mobileTab === 'resumen') && (() => {
                   const cov = COBERTURA_META[selected.provincia.cobertura_datos];
                   return (
@@ -785,38 +653,38 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                           <span className={`h-2 w-2 rounded-full ${cov.dotClass}`} />
                           {cov.label}
                         </span>
-                        {selected.provincia.cobertura_datos === 'completa' ? (
-                          <span className="font-medium text-emerald-react">Fuentes oficiales</span>
-                        ) : (
-                          esEjemplo && <span className="text-ink-muted">Pendiente Etapa 6</span>
+                        {selected.provincia.cobertura_datos !== 'completa' && esEjemplo && (
+                          <span className="text-ink-muted">En relevamiento</span>
                         )}
                       </div>
-                      <p className="mt-2 text-[14px] text-ink-muted">
+                      <p className="mt-2 text-[13.5px] leading-relaxed text-ink-muted">
                         {selected.provincia.nota_cobertura ?? cov.fallback}
                       </p>
                     </div>
                   );
                 })()}
 
-                {/* Departamentos con datos confiables (interactivos: abren zoom y ficha departamental) */}
+                {/* Departamentos con datos (interactivos: abren zoom y ficha departamental) */}
                 {(!compactMobileTabs || mobileTab === 'resumen') && selected.departamentosConfiables.length > 0 && (
                   <div className="py-5">
                     <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
                       <span className="inline-flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-cobalt" />
-                        <span>Departamentos con datos ({selected.departamentosConfiables.length})</span>
+                        <span>Partidos y departamentos ({selected.departamentosConfiables.length})</span>
                       </span>
-                      <span className="text-[12.5px] text-ink-muted">Click para acercar</span>
                     </div>
                     <ul className="mt-3 space-y-2">
                       {selected.departamentosConfiables.map((d) => {
                         const zm = TIPO_ZONA_META[d.tipo_zona];
+                        const deptPlantsCount = selected.plantas.filter(
+                          (pl) => pl.departamento_id === d.departamento_id
+                        ).length;
                         return (
                           <li key={d.departamento_id}>
                             <button
                               type="button"
                               onClick={() => onSelectDepartamento(d.departamento_id)}
-                              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border border-rule bg-[#F6FAFE] px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-cobalt/65 hover:bg-white"
+                              className="group flex w-full cursor-pointer items-center justify-between gap-3 rounded-md border border-rule bg-white px-3.5 py-2.5 text-left transition-colors duration-150 hover:border-cobalt/65 hover:bg-[#F6FAFE]"
                             >
                               <div className="min-w-0">
                                 <div className="flex items-center gap-2">
@@ -828,8 +696,11 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                     {d.nombre}
                                   </span>
                                 </div>
-                                <p className="mt-0.5 text-[13px] text-ink-muted tabular-nums">
-                                  {zm?.label ?? d.tipo_zona} · Georef {d.departamento_id}
+                                <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
+                                  {zm?.label ?? d.tipo_zona}
+                                  {deptPlantsCount > 0
+                                    ? ` · ${deptPlantsCount} ${deptPlantsCount === 1 ? 'planta' : 'plantas'}`
+                                    : ''}
                                 </p>
                               </div>
                               <ArrowRight className="h-4 w-4 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-cobalt" />
@@ -859,10 +730,20 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                         );
                         const accent = categoryAccent(prod.categoria);
                         const isDom = index === 0;
+                        const provPlantasForProd = selected.plantas.filter(
+                          (pl) => pl.producto_id === prod.producto_id
+                        );
+                        const singleProvPlanta =
+                          provPlantasForProd.length === 1 ? provPlantasForProd[0] : null;
+                        const rutas = selected.rutasPorProducto?.[prod.producto_id] ?? [];
+                        const firstRuta = rutas[0]?.procesoId;
+                        const targetHref = singleProvPlanta
+                          ? buildProductPlantUrl(singleProvPlanta, { procesoId: firstRuta })
+                          : buildProductRouteUrl(prod.producto_id, { procesoId: firstRuta });
 
                         return (
                           <li key={prod.producto_id} className="py-4 first:pt-0 last:pb-0">
-                            <div className="flex items-start gap-3.5">
+                            <div className="flex items-start gap-3">
                               <ProductSpecimen
                                 productoId={prod.producto_id}
                                 size="md"
@@ -871,75 +752,45 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                                 className="mt-0.5"
                               />
                               <div className="min-w-0 flex-1">
-                                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                                  <h3 className="text-[15px] font-medium text-ink">
-                                    {prod.nombre}
-                                  </h3>
-                                  {prod.formula_quimica && (
-                                    <span className="text-[13px] font-medium text-ink-muted tabular-nums">
-                                      {prod.formula_quimica}
-                                    </span>
-                                  )}
-                                </div>
-                                <p className="mt-1 text-[14px] text-ink-muted">
-                                  {prod.descripcion_corta}
-                                </p>
+                                <h3 className="text-[14.5px] font-medium text-ink">
+                                  {prod.nombre}
+                                </h3>
                                 {rel && (
-                                  <p className="mt-2 text-[13px] text-ink-muted tabular-nums">
-                                    {isDom ? 'Producto dominante' : 'Cadena secundaria'} ·{' '}
-                                    {ROL_LABEL[rel.rol_en_cadena] ?? rel.rol_en_cadena} · Año{' '}
-                                    {rel.procedencia.anio}
+                                  <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
+                                    {ROL_LABEL[rel.rol_en_cadena] ?? rel.rol_en_cadena}
+                                    {rutas.length > 0
+                                      ? ` · ${rutas.map((r) => r.etiquetaCorta).join(', ')}`
+                                      : ''}
                                   </p>
                                 )}
-                                {(selected.rutasPorProducto?.[prod.producto_id]?.length ?? 0) > 0 && (
-                                  <div className="mt-2.5 rounded-md border border-rule bg-stone-bg px-3 py-2">
-                                    <p className="text-[11px] font-medium text-ink-muted">
-                                      Ruta tecnológica en {selected.provincia.nombre}
-                                    </p>
-                                    <ul className="mt-1.5 space-y-1.5">
-                                      {selected.rutasPorProducto[prod.producto_id].map((ruta) => (
-                                        <li key={ruta.procesoId} className="text-[12px] text-ink">
-                                          <span className="font-medium">{ruta.etiquetaCorta}</span>
-                                          <span className="block text-[11px] text-ink-muted">
-                                            {ruta.detalle}
-                                          </span>
-                                        </li>
+                                {prod.estado_mvp === 'validado' && (
+                                  <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1.5">
+                                    <a
+                                      href={targetHref}
+                                      className="inline-flex items-center gap-1.5 text-[13px] font-medium text-cobalt hover:underline"
+                                    >
+                                      <span>
+                                        {rutas.length > 1
+                                          ? `Explorar ${rutas.length} rutas y PFDs`
+                                          : 'Abrir ficha y PFD'}
+                                      </span>
+                                      <ArrowRight className="h-3.5 w-3.5" />
+                                    </a>
+                                    {rutas.length > 1 &&
+                                      rutas.map((ruta) => (
+                                        <a
+                                          key={ruta.procesoId}
+                                          href={buildProductRouteUrl(prod.producto_id, {
+                                            procesoId: ruta.procesoId,
+                                            plantaId: singleProvPlanta?.planta_id,
+                                          })}
+                                          className="text-[12px] text-ink-muted hover:text-cobalt hover:underline"
+                                        >
+                                          {ruta.etiquetaCorta}
+                                        </a>
                                       ))}
-                                    </ul>
                                   </div>
                                 )}
-                                {prod.estado_mvp === 'validado' && (() => {
-                                  const rutas = selected.rutasPorProducto?.[prod.producto_id] ?? [];
-                                  const firstRuta = rutas[0]?.procesoId;
-                                  const targetHref = firstRuta
-                                    ? `/productos/${prod.producto_id}?ruta=${firstRuta}#diagrama`
-                                    : `/productos/${prod.producto_id}`;
-                                  return (
-                                    <div className="mt-3 flex flex-wrap gap-2">
-                                      <a
-                                        href={targetHref}
-                                        className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-3.5 py-2 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
-                                      >
-                                        <span>
-                                          {rutas.length > 1
-                                            ? 'Explorar rutas y PFDs'
-                                            : 'Abrir ficha completa y diagrama'}
-                                        </span>
-                                        <ArrowRight className="h-3.5 w-3.5" />
-                                      </a>
-                                      {rutas.length > 1 &&
-                                        rutas.map((ruta) => (
-                                          <a
-                                            key={ruta.procesoId}
-                                            href={`/productos/${prod.producto_id}?ruta=${ruta.procesoId}#diagrama`}
-                                            className="bencho-press inline-flex items-center rounded-sm border border-rule bg-stone-surface px-3 py-2 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
-                                          >
-                                            {ruta.etiquetaCorta}
-                                          </a>
-                                        ))}
-                                    </div>
-                                  );
-                                })()}
                               </div>
                             </div>
                           </li>
@@ -947,10 +798,8 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       })}
                     </ul>
                   ) : (
-                    <p className="mt-3 text-[15px] text-ink-muted">
-                      Esta provincia no tiene cadenas productivas cargadas todavía. Nunca estimamos
-                      cifras faltantes: cuando se incorporen fuentes oficiales aparecerán en este
-                      panel.
+                    <p className="mt-3 text-[14px] text-ink-muted">
+                      Esta provincia todavía no tiene cadenas industriales cargadas.
                     </p>
                   )}
                 </div>
@@ -962,82 +811,33 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     <div className="flex items-center justify-between gap-2 text-[13px] font-medium text-ink-muted">
                       <span className="inline-flex items-center gap-2">
                         <Building2 className="h-4 w-4 text-cobalt" />
-                        <span>Fábricas registradas en la provincia ({selected.plantas.length})</span>
+                        <span>Fábricas registradas ({selected.plantas.length})</span>
                       </span>
-                      <span className="text-[12px] text-ink-muted">Click para enfocar</span>
                     </div>
                     <ul className="mt-3 space-y-2.5">
                       {selected.plantas.map((pl) => {
-                        const isPlSelected = selectedPlantaId === pl.planta_id;
+                        const isPlSelected =
+                          selected.plantas.length === 1 || selectedPlantaId === pl.planta_id;
                         const allProdsProv = selected.dominante
                           ? [selected.dominante, ...selected.secundarios]
                           : [];
                         const prodPl = allProdsProv.find((p) => p.producto_id === pl.producto_id);
                         const plAccent = prodPl ? categoryAccent(prodPl.categoria) : '#0E6BA8';
-                        const activity = getPlantLocalActivity(pl, prodPl);
                         const firstRuta =
                           selected.rutasPorProducto?.[pl.producto_id]?.[0]?.procesoId;
-                        const processHref = buildPlantProcessHref(pl, activity, firstRuta);
                         return (
                           <li key={pl.planta_id}>
-                            <div
-                              onClick={() =>
+                            <InlinePlantRow
+                              pl={pl}
+                              producto={prodPl}
+                              accentColor={plAccent}
+                              isExpanded={isPlSelected}
+                              canToggle={true}
+                              fallbackProcesoId={firstRuta}
+                              onToggle={() =>
                                 onSelectPlantaId?.(pl.planta_id, pl.departamento_id)
                               }
-                              className={`cursor-pointer rounded-md border p-3 transition-colors duration-150 ${isPlSelected
-                                ? 'border-cobalt bg-[#EBF4FC]/60 ring-1 ring-cobalt'
-                                : 'border-rule bg-[#F6FAFE] hover:border-cobalt/60 hover:bg-white'
-                                }`}
-                            >
-                              <div className="flex items-start gap-2.5">
-                                <CompanyLogo
-                                  empresaId={pl.empresa_id}
-                                  empresaNombre={pl.empresaNombre}
-                                  size="sm"
-                                  accentColor={plAccent}
-                                  fallbackIconId={prodPl?.icono_id}
-                                  className="mt-0.5"
-                                />
-                                <div className="min-w-0 flex-1">
-                                  <div className="flex flex-wrap items-center gap-1.5">
-                                    <p className="text-[14px] font-medium leading-snug text-ink">
-                                      {pl.nombre}
-                                    </p>
-                                    <span className="rounded-sm border border-rule bg-white px-1.5 py-0.5 text-[10.5px] font-medium text-ink-muted">
-                                      {activity.badge}
-                                    </span>
-                                  </div>
-                                  <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
-                                    {pl.localidad} · {pl.empresaNombre ?? 'Operador registrado'}
-                                  </p>
-                                </div>
-                              </div>
-                              <div className="mt-2 flex flex-wrap items-center justify-between gap-2 border-t border-rule/70 pt-2 text-[12px] text-ink-muted tabular-nums">
-                                <span>
-                                  Capacidad:{' '}
-                                  {pl.capacidad.estado === 'dato'
-                                    ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
-                                    : 'Sin datos públicos'}
-                                </span>
-                                <div className="flex items-center gap-3">
-                                  <a
-                                    href={`/empresas/${pl.empresa_id}`}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="font-medium text-ink hover:text-cobalt hover:underline"
-                                  >
-                                    Empresa
-                                  </a>
-                                  <a
-                                    href={processHref}
-                                    onClick={(e) => e.stopPropagation()}
-                                    className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
-                                  >
-                                    <span>{activity.hasExact3D ? 'Planta 3D' : 'Proceso y PFD'}</span>
-                                    <ArrowRight className="h-3 w-3" />
-                                  </a>
-                                </div>
-                              </div>
-                            </div>
+                            />
                           </li>
                         );
                       })}
@@ -1070,7 +870,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
             <div className="shrink-0 space-y-3 border-b border-rule px-5 py-4">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h2 className="font-display text-[19px] font-medium leading-[1.15] tracking-[-0.02em] text-ink">
+                  <h2 className="font-display text-[19px] font-normal leading-[1.15] tracking-[-0.02em] text-ink">
                     Explorá el territorio
                   </h2>
                   <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
@@ -1190,26 +990,11 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                             <ArrowRight className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-cobalt" />
                           </div>
 
-                          {/* Chips legibles de cadenas que produce la jurisdicción */}
-                          <div className="flex flex-wrap items-center gap-1 pl-[42px]">
-                            {shownProds.map((p) => (
-                              <span
-                                key={p.producto_id}
-                                className="inline-flex items-center gap-1 rounded-md border border-rule/80 bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink"
-                              >
-                                <span
-                                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                                  style={{ backgroundColor: categoryAccent(p.categoria) }}
-                                />
-                                <span>{shortChainLabel(p)}</span>
-                              </span>
-                            ))}
-                            {extraCount > 0 && (
-                              <span className="rounded-md border border-rule bg-stone-subtle px-1.5 py-0.5 text-[11px] font-medium text-ink-muted tabular-nums">
-                                +{extraCount}
-                              </span>
-                            )}
-                          </div>
+                          {/* Resumen editorial limpio de cadenas (sin sopa de chips con borde) */}
+                          <p className="truncate pl-[42px] text-[12px] text-ink-muted">
+                            {shownProds.map((p) => shortChainLabel(p)).join(' · ')}
+                            {extraCount > 0 ? ` · +${extraCount}` : ''}
+                          </p>
                         </button>
                       </li>
                     );

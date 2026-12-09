@@ -20,6 +20,7 @@ import { PfdEquipmentSymbol } from './pfd/PfdEquipmentSymbol';
 interface ProcessPfdDiagramProps {
   pfd: PfdProceso;
   fuentesMap: Record<string, Fuente>;
+  attachedToTabs?: boolean;
 }
 
 type SelectionState =
@@ -39,10 +40,10 @@ const STREAM_STYLE: Record<
 };
 
 const LIMITE_ACCENT: Record<PfdLimiteBateria['categoria'], string> = {
-  materia_prima: '#0A42E0',
+  materia_prima: '#0E6BA8',
   servicio: '#52555E',
-  producto: '#0B7A53',
-  subproducto: '#C86A11',
+  producto: '#0D8A6A',
+  subproducto: '#D95D24',
   emision: '#D93025',
 };
 
@@ -77,7 +78,11 @@ function wrapSvgLines(text: string, maxChars = 19): string[] {
   return [lines[0]!, lines.slice(1).join(' ')];
 }
 
-export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
+export function ProcessPfdDiagram({
+  pfd,
+  fuentesMap,
+  attachedToTabs = false,
+}: ProcessPfdDiagramProps) {
   const defaultEquipmentTag = pfd.equipos[0]?.tag ?? '';
   const [selection, setSelection] = useState<SelectionState>({
     kind: 'equipo',
@@ -87,6 +92,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
   const [showUtilities, setShowUtilities] = useState(true);
   const [showCritFlags, setShowCritFlags] = useState(true);
   const [streamFilter, setStreamFilter] = useState<StreamFilter>('todas');
+  const [bottomTab, setBottomTab] = useState<'corrientes' | 'limites'>('corrientes');
   const [expanded, setExpanded] = useState(false);
 
   const [zoom, setZoom] = useState(1);
@@ -460,15 +466,18 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
         : null;
 
   return (
-    <div className="space-y-6">
-      {/* Barra superior técnica */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-3 text-[12px] shadow-2xs">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-sm bg-cobalt px-2.5 py-0.5 font-medium text-white">
-            PFD · {pfd.norma_simbologia}
-          </span>
-          <span className="text-ink-muted">
-            Base de cálculo: <strong className="font-medium text-ink">{pfd.base_calculo}</strong>
+    <div className="space-y-5">
+      {/* Barra interna neutra (sin botones azul sólido que compitan con la pestaña de ruta activa) */}
+      <div
+        className={`flex flex-wrap items-center justify-between gap-2.5 border border-rule bg-white px-4 py-2 text-[12px] shadow-2xs ${
+          attachedToTabs ? 'rounded-b-lg rounded-tr-lg' : 'rounded-lg'
+        }`}
+      >
+        <div className="flex flex-wrap items-center gap-2.5 text-ink-muted">
+          <span className="font-medium text-ink">{pfd.norma_simbologia}</span>
+          <span aria-hidden="true">·</span>
+          <span>
+            Base: <strong className="font-medium text-ink">{pfd.base_calculo}</strong>
           </span>
         </div>
 
@@ -477,77 +486,90 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             type="button"
             aria-pressed={showUtilities}
             onClick={() => setShowUtilities((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${showUtilities
-              ? 'border-cobalt bg-cobalt text-white'
-              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-              }`}
+            className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-medium transition-colors ${
+              showUtilities
+                ? 'border-ink/30 bg-stone-subtle text-ink'
+                : 'border-rule bg-white text-ink-muted hover:border-ink/40 hover:text-ink'
+            }`}
           >
-            Servicios ({pfd.servicios.length})
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${showUtilities ? 'bg-cobalt' : 'bg-rule-strong/50'}`}
+              aria-hidden="true"
+            />
+            <span>Servicios ({pfd.servicios.length})</span>
           </button>
 
           <button
             type="button"
             aria-pressed={showCritFlags}
             onClick={() => setShowCritFlags((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${showCritFlags
-              ? 'border-cobalt bg-cobalt text-white'
-              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-              }`}
+            className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-2.5 py-1 font-medium transition-colors ${
+              showCritFlags
+                ? 'border-ink/30 bg-stone-subtle text-ink'
+                : 'border-rule bg-white text-ink-muted hover:border-ink/40 hover:text-ink'
+            }`}
           >
-            Condiciones T/P
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${showCritFlags ? 'bg-cobalt' : 'bg-rule-strong/50'}`}
+              aria-hidden="true"
+            />
+            <span>T/P</span>
           </button>
 
           <button
             type="button"
             aria-pressed={wheelZoomEnabled}
             onClick={() => setWheelZoomEnabled((v) => !v)}
-            title="Si está activo, la rueda del mouse hace zoom directo sobre el plano sin necesidad de apretar Ctrl"
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors ${wheelZoomEnabled
-              ? 'border-ochre-metal bg-ochre-metal text-white'
-              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-              }`}
+            title="Si está activo, la rueda del mouse hace zoom directo sobre el plano sin apretar Ctrl"
+            className={`bencho-press cursor-pointer rounded-md border px-2.5 py-1 font-medium transition-colors ${
+              wheelZoomEnabled
+                ? 'border-ochre-metal bg-ochre-metal/10 text-ochre-metal'
+                : 'border-rule bg-white text-ink-muted hover:border-ink/40 hover:text-ink'
+            }`}
           >
-            {wheelZoomEnabled ? 'Rueda: zoom activo' : 'Rueda libre'}
+            {wheelZoomEnabled ? 'Rueda: zoom' : 'Rueda libre'}
           </button>
 
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
-            aria-label="Acercar PFD"
-            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
-          >
-            <ZoomIn className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
-            aria-label="Alejar PFD"
-            className="bencho-press inline-flex cursor-pointer items-center rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
-          >
-            <ZoomOut className="h-3.5 w-3.5" />
-          </button>
-          <button
-            type="button"
-            onClick={handleResetView}
-            aria-label="Restablecer vista PFD"
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2 py-1 text-ink hover:border-cobalt"
-          >
-            <RotateCcw className="h-3.5 w-3.5" />
-          </button>
+          <div className="inline-flex items-center overflow-hidden rounded-md border border-rule bg-white">
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
+              aria-label="Acercar PFD"
+              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center text-ink hover:bg-stone-subtle"
+            >
+              <ZoomIn className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
+              aria-label="Alejar PFD"
+              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center border-x border-rule text-ink hover:bg-stone-subtle"
+            >
+              <ZoomOut className="h-3.5 w-3.5" />
+            </button>
+            <button
+              type="button"
+              onClick={handleResetView}
+              aria-label="Restablecer vista PFD"
+              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center text-ink hover:bg-stone-subtle"
+            >
+              <RotateCcw className="h-3.5 w-3.5" />
+            </button>
+          </div>
 
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink hover:border-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-rule bg-white px-2.5 py-1 font-medium text-ink hover:border-ink/40"
           >
             {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
-            <span>{expanded ? 'Ver con panel lateral' : 'Ampliar plano'}</span>
+            <span>{expanded ? 'Panel lateral' : 'Ampliar'}</span>
           </button>
 
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink hover:border-cobalt"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-rule bg-white px-2.5 py-1 font-medium text-ink hover:border-ink/40"
           >
             <Camera className="h-3.5 w-3.5" />
             <span>PNG</span>
@@ -614,7 +636,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                   markerHeight="7"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0A42E0" />
+                  <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0E6BA8" />
                 </marker>
                 <marker
                   id={`arrow-reciclo-${pfd.producto_id}`}
@@ -678,7 +700,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                   y={58}
                   fill="#FFFFFF"
                   fontSize={12}
-                  fontFamily="Space Grotesk, sans-serif"
+                  fontFamily="IBM Plex Sans, Inter, sans-serif"
                   fontWeight={500}
                 >
                   ENTRADAS (LÍMITE BAT.)
@@ -710,7 +732,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                         width={178}
                         height={118}
                         fill={isLinked ? '#EEF3FE' : '#F7F7F5'}
-                        stroke={isLinked ? '#0A42E0' : '#D2D4D8'}
+                        stroke={isLinked ? '#0E6BA8' : '#D2D4D8'}
                         strokeWidth={isLinked ? 1.6 : 1}
                       />
                       <rect x={0} y={0} width={4} height={118} fill={accent} />
@@ -806,7 +828,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                   y={58}
                   fill="#FFFFFF"
                   fontSize={12}
-                  fontFamily="Space Grotesk, sans-serif"
+                  fontFamily="IBM Plex Sans, Inter, sans-serif"
                   fontWeight={500}
                 >
                   SALIDAS Y PRODUCTOS
@@ -838,7 +860,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                         width={178}
                         height={118}
                         fill={isLinked ? '#EEF3FE' : '#F7F7F5'}
-                        stroke={isLinked ? '#0A42E0' : '#D2D4D8'}
+                        stroke={isLinked ? '#0E6BA8' : '#D2D4D8'}
                         strokeWidth={isLinked ? 1.6 : 1}
                       />
                       <rect x={0} y={0} width={4} height={118} fill={accent} />
@@ -934,7 +956,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                     y={sec.y + 22}
                     fill="#52555E"
                     fontSize={12.5}
-                    fontFamily="Space Grotesk, sans-serif"
+                    fontFamily="IBM Plex Sans, Inter, sans-serif"
                     fontWeight={500}
                   >
                     {sec.titulo}
@@ -986,7 +1008,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                 const isSelected =
                   selection.kind === 'corriente' && selection.numero === cor.numero;
                 const isHighlighted = connectedStreamNums.has(cor.numero);
-                const strokeColor = isSelected ? '#0A42E0' : st.color;
+                const strokeColor = isSelected ? '#0E6BA8' : st.color;
                 const markerId = isSelected
                   ? `arrow-active-${pfd.producto_id}`
                   : cor.tipo === 'reciclo'
@@ -1028,7 +1050,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                     <g transform={`translate(${fx}, ${fy})`}>
                       <polygon
                         points="0,-13 14,0 0,13 -14,0"
-                        fill={isSelected ? '#0A42E0' : '#F7F7F5'}
+                        fill={isSelected ? '#0E6BA8' : '#F7F7F5'}
                         stroke={strokeColor}
                         strokeWidth={isSelected ? 1.8 : 1.35}
                       />
@@ -1076,7 +1098,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                       y={-68}
                       width={56}
                       height={19}
-                      fill={isSelected ? '#0A42E0' : '#111214'}
+                      fill={isSelected ? '#0E6BA8' : '#111214'}
                     />
                     <text
                       x={0}
@@ -1098,14 +1120,14 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                       height={boxHeight}
                       fill="#F7F7F5"
                       fillOpacity={0.96}
-                      stroke={isSelected ? '#0A42E0' : '#E2E3E0'}
+                      stroke={isSelected ? '#0E6BA8' : '#E2E3E0'}
                       strokeWidth={isSelected ? 1.2 : 0.9}
                     />
                     <text
                       x={0}
                       y={lines.length === 2 ? 65 : 66}
                       textAnchor="middle"
-                      fill={isSelected ? '#0A42E0' : '#111214'}
+                      fill={isSelected ? '#0E6BA8' : '#111214'}
                       fontSize={11}
                       fontFamily="Inter, sans-serif"
                       fontWeight={500}
@@ -1117,7 +1139,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                         x={0}
                         y={79}
                         textAnchor="middle"
-                        fill={isSelected ? '#0A42E0' : '#111214'}
+                        fill={isSelected ? '#0E6BA8' : '#111214'}
                         fontSize={11}
                         fontFamily="Inter, sans-serif"
                         fontWeight={500}
@@ -1200,7 +1222,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                   strokeWidth={1.2}
                 />
                 <text x={814} y={4} fill="#52555E" fontSize={12} fontFamily="Inter, sans-serif">
-                  N° de corriente (tocá para inspeccionar)
+                  N° de corriente
                 </text>
               </g>
             </svg>
@@ -1232,13 +1254,10 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
           {selection.kind === 'equipo' && selectedEquipo ? (
             <div key={`eq-${selectedEquipo.tag}`} className="bencho-card-enter space-y-4">
               <div className="border-b border-rule pb-3">
-                <div className="flex items-center justify-between gap-2 text-[12px]">
-                  <span className="bg-cobalt px-2 py-0.5 font-medium text-white tabular-nums">
-                    {selectedEquipo.tag}
-                  </span>
-                  <span className="text-ink-muted">Equipo mayor</span>
-                </div>
-                <h3 className="mt-2 font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink">
+                <span className="inline-block rounded-sm bg-cobalt px-2 py-0.5 text-[12px] font-medium text-white tabular-nums">
+                  {selectedEquipo.tag}
+                </span>
+                <h3 className="mt-2 font-display text-[18px] font-normal leading-snug tracking-[-0.015em] text-ink">
                   {selectedEquipo.nombre}
                 </h3>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-ink-muted">
@@ -1258,7 +1277,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
               <dl className="grid grid-cols-2 gap-2.5 text-[12px] tabular-nums">
                 <div className="border border-rule bg-stone-bg p-2.5">
                   <dt className="flex items-center gap-1 text-ink-muted">
-                    <Flame className="h-3.5 w-3.5 text-ochre" />
+                    <Flame className="h-3.5 w-3.5 text-ochre-metal" />
                     <span>Temperatura</span>
                   </dt>
                   <dd className="mt-1 font-medium text-ink">
@@ -1325,7 +1344,7 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
                     {STREAM_STYLE[selectedCorriente.tipo].label}
                   </span>
                 </div>
-                <h3 className="mt-2 font-display text-[17px] font-medium leading-snug tracking-[-0.015em] text-ink">
+                <h3 className="mt-2 font-display text-[18px] font-normal leading-snug tracking-[-0.015em] text-ink">
                   {selectedCorriente.nombre}
                 </h3>
                 <p className="mt-1 text-[13px] font-medium text-cobalt tabular-nums">
@@ -1408,109 +1427,140 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
 
       </div>
 
-      {/* Balance Global de Materia (Entradas vs Salidas en t/t, kmol/t y %) */}
-      <div className="grid gap-6 border border-rule bg-stone-surface p-5 sm:grid-cols-2">
-        <div>
-          <div className="flex items-center gap-2 border-b border-rule pb-2.5">
-            <ArrowDownToLine className="h-4 w-4 text-cobalt" />
-            <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
-              Entradas al proceso
-            </h3>
-          </div>
-          <ul className="mt-3 divide-y divide-rule text-[13px]">
-            {entradasBateria.map((lb) => (
-              <li key={lb.id} className="py-2.5 first:pt-0">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-medium text-ink">{lb.nombre}</span>
-                  <span className="shrink-0 text-[12px] font-medium text-cobalt tabular-nums">
-                    {lb.formula}
-                  </span>
-                </div>
-                <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
-                  {lb.cantidad_masa}
-                  {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
-                </p>
-                {lb.fraccion_pureza && (
-                  <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                    {lb.fraccion_pureza}
-                  </p>
-                )}
-                <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="border-t border-rule pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-          <div className="flex items-center gap-2 border-b border-rule pb-2.5">
-            <ArrowUpFromLine className="h-4 w-4 text-emerald-react" />
-            <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
-              Salidas, productos y emisiones
-            </h3>
-          </div>
-          <ul className="mt-3 divide-y divide-rule text-[13px]">
-            {salidasBateria.map((lb) => (
-              <li key={lb.id} className="py-2.5 first:pt-0">
-                <div className="flex items-baseline justify-between gap-2">
-                  <span className="font-medium text-ink">{lb.nombre}</span>
-                  <span
-                    className="shrink-0 text-[12px] font-medium tabular-nums"
-                    style={{ color: LIMITE_ACCENT[lb.categoria] }}
-                  >
-                    {lb.formula}
-                  </span>
-                </div>
-                <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
-                  {lb.cantidad_masa}
-                  {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
-                </p>
-                {lb.fraccion_pureza && (
-                  <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                    {lb.fraccion_pureza}
-                  </p>
-                )}
-                <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      {/* Tabla de Corrientes (Stream Table) sincronizada bidireccionalmente con el PFD */}
-      <div className="border border-rule bg-stone-surface">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-stone-bg px-4 py-3">
-          <div>
-            <h3 className="font-display text-[16px] font-medium tracking-[-0.015em] text-ink">
-              Tabla de corrientes (Stream Table)
-            </h3>
-            <p className="mt-0.5 text-[12px] text-ink-muted">{pfd.nota_metodologica}</p>
+      {/* Bloque inferior unificado en pestañas: Tabla de corrientes y Límites de batería */}
+      <div className="rounded-lg border border-rule bg-white shadow-2xs">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-stone-bg px-4 py-2.5">
+          <div role="tablist" aria-label="Detalle del balance PFD" className="inline-flex items-center gap-1">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={bottomTab === 'corrientes'}
+              onClick={() => setBottomTab('corrientes')}
+              className={`bencho-press cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors tabular-nums ${
+                bottomTab === 'corrientes'
+                  ? 'bg-white text-ink shadow-2xs'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              Tabla de corrientes ({pfd.corrientes.length})
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={bottomTab === 'limites'}
+              onClick={() => setBottomTab('limites')}
+              className={`bencho-press cursor-pointer rounded-md px-3 py-1.5 text-[13px] font-medium transition-colors tabular-nums ${
+                bottomTab === 'limites'
+                  ? 'bg-white text-ink shadow-2xs'
+                  : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              Límites de batería ({entradasBateria.length} / {salidasBateria.length})
+            </button>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1 text-[12px]">
-            {(
-              [
-                ['todas', `Todas (${pfd.corrientes.length})`],
-                ['proceso', 'Proceso'],
-                ['reciclo', 'Reciclos'],
-                ['subproducto', 'Subproductos'],
-              ] as Array<[StreamFilter, string]>
-            ).map(([key, label]) => (
-              <button
-                key={key}
-                type="button"
-                onClick={() => setStreamFilter(key)}
-                className={`bencho-press cursor-pointer border px-2.5 py-1 font-medium ${streamFilter === key
-                  ? 'border-ink bg-ink text-white'
-                  : 'border-rule bg-stone-surface text-ink-muted hover:border-ink hover:text-ink'
+          {bottomTab === 'corrientes' && (
+            <div className="flex flex-wrap items-center gap-1 text-[12px]">
+              {(
+                [
+                  ['todas', `Todas (${pfd.corrientes.length})`],
+                  ['proceso', 'Proceso'],
+                  ['reciclo', 'Reciclos'],
+                  ['subproducto', 'Subproductos'],
+                ] as Array<[StreamFilter, string]>
+              ).map(([key, label]) => (
+                <button
+                  key={key}
+                  type="button"
+                  onClick={() => setStreamFilter(key)}
+                  className={`bencho-press cursor-pointer rounded-sm border px-2.5 py-1 font-medium ${
+                    streamFilter === key
+                      ? 'border-ink bg-ink text-white'
+                      : 'border-rule bg-white text-ink-muted hover:border-ink hover:text-ink'
                   }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
 
-        <div className="overflow-x-auto">
+        {bottomTab === 'limites' ? (
+          <div className="grid gap-6 p-5 sm:grid-cols-2">
+            <div>
+              <div className="flex items-center gap-2 border-b border-rule pb-2.5">
+                <ArrowDownToLine className="h-4 w-4 text-cobalt" />
+                <h3 className="font-display text-[16px] font-normal tracking-[-0.015em] text-ink">
+                  Entradas al proceso
+                </h3>
+              </div>
+              <ul className="mt-3 divide-y divide-rule text-[13px]">
+                {entradasBateria.map((lb) => (
+                  <li key={lb.id} className="py-2.5 first:pt-0">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-medium text-ink">{lb.nombre}</span>
+                      <span className="shrink-0 text-[12px] font-medium text-cobalt tabular-nums">
+                        {lb.formula}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
+                      {lb.cantidad_masa}
+                      {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
+                    </p>
+                    {lb.fraccion_pureza && (
+                      <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                        {lb.fraccion_pureza}
+                      </p>
+                    )}
+                    <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border-t border-rule pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+              <div className="flex items-center gap-2 border-b border-rule pb-2.5">
+                <ArrowUpFromLine className="h-4 w-4 text-emerald-react" />
+                <h3 className="font-display text-[16px] font-normal tracking-[-0.015em] text-ink">
+                  Salidas, productos y emisiones
+                </h3>
+              </div>
+              <ul className="mt-3 divide-y divide-rule text-[13px]">
+                {salidasBateria.map((lb) => (
+                  <li key={lb.id} className="py-2.5 first:pt-0">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-medium text-ink">{lb.nombre}</span>
+                      <span
+                        className="shrink-0 text-[12px] font-medium tabular-nums"
+                        style={{ color: LIMITE_ACCENT[lb.categoria] }}
+                      >
+                        {lb.formula}
+                      </span>
+                    </div>
+                    <p className="mt-1 text-[12px] font-medium text-ink tabular-nums">
+                      {lb.cantidad_masa}
+                      {lb.cantidad_molar ? ` · ${lb.cantidad_molar}` : ''}
+                    </p>
+                    {lb.fraccion_pureza && (
+                      <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                        {lb.fraccion_pureza}
+                      </p>
+                    )}
+                    <p className="mt-0.5 text-[12px] text-ink-muted">{lb.nota}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ) : (
+          <div>
+            {pfd.nota_metodologica && (
+              <p className="border-b border-rule px-4 py-2 text-[12px] text-ink-muted">
+                {pfd.nota_metodologica}
+              </p>
+            )}
+            <div className="overflow-x-auto">
           <table className="w-full min-w-[780px] border-collapse text-left text-[13px] tabular-nums">
             <thead>
               <tr className="border-b border-rule bg-stone-bg/60 text-[12px] font-medium text-ink-muted">
@@ -1590,6 +1640,8 @@ export function ProcessPfdDiagram({ pfd, fuentesMap }: ProcessPfdDiagramProps) {
             </tbody>
           </table>
         </div>
+          </div>
+        )}
       </div>
     </div>
   );

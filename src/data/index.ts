@@ -24,6 +24,7 @@ import produccionRaw from '@data/produccion.json';
 import comercioExteriorRaw from '@data/comercio_exterior.json';
 import mercadoRaw from '@data/mercado.json';
 import pfdProcesosRaw from '@data/pfd_procesos.json';
+import { buildProductPlantUrl, buildProductRouteUrl } from '@/lib/productLinks';
 
 import {
   AtlasDatasetSchema,
@@ -743,7 +744,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       kind: 'proceso',
       title: proc.nombre,
       subtitle: `${prod?.nombre ?? proc.producto_id}${proc.reaccion_global ? ` · ${proc.reaccion_global}` : ''}`,
-      href: `/productos/${proc.producto_id}#diagrama`,
+      href: buildProductRouteUrl(proc.producto_id, { procesoId: proc.proceso_id, anchor: 'diagrama' }),
       keywords: `${proc.nombre} ${proc.ruta_tecnologica} ${proc.reaccion_global ?? ''} ${prod?.nombre ?? ''}`,
       metaBadge: 'PFD / Proceso',
       iconId: prod?.icono_id,
@@ -795,7 +796,7 @@ export function getSearchIndex(): SearchIndexItem[] {
       kind: 'planta',
       title: pl.nombre,
       subtitle: `${pl.localidad}, ${prov?.nombre ?? pl.provincia_id} · ${prod?.nombre ?? pl.producto_id}`,
-      href: `/productos/${pl.producto_id}#empresas`,
+      href: buildProductPlantUrl(pl),
       keywords: `${pl.nombre} ${pl.localidad} ${prov?.nombre ?? ''} ${prod?.nombre ?? ''}`,
       empresaId: pl.empresa_id,
       metaBadge: prov?.nombre,
@@ -1042,11 +1043,11 @@ export function getFichaEmpresa(empresaId: string): FichaEmpresa | undefined {
   // manteniendo intacta la atribución jurídica por localidad (plantasByEmpresa) en el mapa 3D.
   const plantasEfectivas =
     base.plantas.length === 0 &&
-    base.empresa.rol_societario === 'holding' &&
-    sociedadesVinculadas.length > 0
+      base.empresa.rol_societario === 'holding' &&
+      sociedadesVinculadas.length > 0
       ? getEmpresasConPlantas()
-          .filter((item) => item.empresa.empresa_matriz_id === empresaId)
-          .flatMap((item) => item.plantas)
+        .filter((item) => item.empresa.empresa_matriz_id === empresaId)
+        .flatMap((item) => item.plantas)
       : base.plantas;
 
   const prodSeen = new Set<string>();

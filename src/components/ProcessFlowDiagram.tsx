@@ -1,25 +1,31 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import type { ProcesoCompleto } from '@/data';
+import type { ProcesoRouteMeta } from '@/data/productPageConfig';
 import { ProcessPfdDiagram } from './ProcessPfdDiagram';
 
 const ProcessBfdReactFlow = lazy(() => import('./ProcessBfdReactFlow'));
 
-export interface ProcessRouteMeta {
-  etiqueta: string;
-  ubicacion?: string;
-}
+export type ProcessRouteMeta = Pick<ProcesoRouteMeta, 'etiqueta' | 'ubicacion'> & {
+  etiquetaCorta?: string;
+  ubicacionCorta?: string;
+  formulaTag?: string;
+};
 
 interface ProcessFlowDiagramProps {
   procesoCompleto?: ProcesoCompleto;
   procesos?: ProcesoCompleto[];
   procesoMetaById?: Record<string, ProcessRouteMeta>;
+  sectionTitle?: string;
+  reaccionGlobal?: string | null;
 }
 
 export function ProcessFlowDiagram({
   procesoCompleto,
   procesos,
   procesoMetaById,
+  sectionTitle,
+  reaccionGlobal,
 }: ProcessFlowDiagramProps) {
   const routes = useMemo(
     () => (procesos && procesos.length > 0 ? procesos : procesoCompleto ? [procesoCompleto] : []),
@@ -40,12 +46,31 @@ export function ProcessFlowDiagram({
 
   useEffect(() => {
     if (typeof window === 'undefined' || routes.length <= 1) return;
-    const requested = new URLSearchParams(window.location.search).get('ruta');
-    if (requested && routes.some((r) => r.proceso.proceso_id === requested)) {
-      const target = routes.find((r) => r.proceso.proceso_id === requested)!;
-      setActiveProcesoId(requested);
-      setViewMode(target.pfd ? 'pfd' : 'bfd');
-    }
+    const syncFromUrl = () => {
+      const requested = new URLSearchParams(window.location.search).get('ruta');
+      if (requested && routes.some((r) => r.proceso.proceso_id === requested)) {
+        const target = routes.find((r) => r.proceso.proceso_id === requested)!;
+        setActiveProcesoId(requested);
+        setViewMode(target.pfd ? 'pfd' : 'bfd');
+      }
+    };
+    syncFromUrl();
+
+    const onRouteChange = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ procesoId?: string | null }>).detail;
+      if (detail?.procesoId && routes.some((r) => r.proceso.proceso_id === detail.procesoId)) {
+        const target = routes.find((r) => r.proceso.proceso_id === detail.procesoId)!;
+        setActiveProcesoId(detail.procesoId);
+        setViewMode(target.pfd ? 'pfd' : 'bfd');
+      }
+    };
+
+    window.addEventListener('popstate', syncFromUrl);
+    window.addEventListener('atlas:route-change', onRouteChange);
+    return () => {
+      window.removeEventListener('popstate', syncFromUrl);
+      window.removeEventListener('atlas:route-change', onRouteChange);
+    };
   }, [routes]);
 
   const handleSelectRoute = useCallback(
@@ -54,104 +79,132 @@ export function ProcessFlowDiagram({
       if (!target) return;
       setActiveProcesoId(routeId);
       setViewMode(target.pfd ? 'pfd' : 'bfd');
+
+      if (typeof window !== 'undefined') {
+        const url = new URL(window.location.href);
+        url.searchParams.set('ruta', routeId);
+        url.searchParams.delete('planta');
+        url.searchParams.delete('empresa');
+        window.history.replaceState({}, '', `${url.pathname}?${url.searchParams.toString()}${url.hash}`);
+        window.dispatchEvent(
+          new CustomEvent('atlas:route-change', {
+            detail: { procesoId: routeId, plantaId: null },
+          })
+        );
+      }
     },
     [routes]
   );
 
+  const hasMultipleRoutes = routes.length > 1;
+  const activeReaction = proceso.reaccion_global ?? reaccionGlobal ?? null;
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="space-y-4">
-        {/* Selector de ruta tecnológica (cuando la cadena opera con múltiples rutas en Argentina) */}
-        {routes.length > 1 && (
-          <div className="rounded-lg border border-rule bg-white px-5 py-4 shadow-2xs">
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <p className="text-[12px] font-medium text-cobalt tabular-nums">
-                  Ruta tecnológica ({routes.length} rutas verificadas)
-                </p>
-                <p className="mt-0.5 min-h-[2.6em] text-[13px] text-ink-muted">
-                  {proceso.ruta_tecnologica}
-                </p>
-              </div>
-              {proceso.reaccion_global && (
-                <span className="rounded-lg border border-cobalt/25 bg-[#EBF4FC] px-3 py-1 text-[12px] font-medium text-cobalt tabular-nums">
-                  {proceso.reaccion_global}
-                </span>
-              )}
-            </div>
-            <div
-              role="tablist"
-              aria-label="Seleccionar ruta tecnológica"
-              className="mt-3 flex flex-wrap gap-2"
-            >
-              {routes.map((r) => {
-                const isActive = r.proceso.proceso_id === activeProceso.proceso.proceso_id;
-                const meta = procesoMetaById?.[r.proceso.proceso_id];
-                return (
-                  <button
-                    key={r.proceso.proceso_id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    onClick={() => handleSelectRoute(r.proceso.proceso_id)}
-                    className={`bencho-press cursor-pointer rounded-md border px-3.5 py-2 text-left transition-colors duration-150 ${
-                      isActive
-                        ? 'border-cobalt bg-cobalt text-white shadow-xs'
-                        : 'border-rule bg-stone-bg text-ink hover:border-cobalt/60'
-                    }`}
-                  >
-                    <span className="block text-[13px] font-medium leading-snug">
-                      {meta?.etiqueta ?? r.proceso.nombre}
-                    </span>
-                    {meta?.ubicacion && (
-                      <span
-                        className={`mt-0.5 block text-[11px] ${
-                          isActive ? 'text-white/85' : 'text-ink-muted'
-                        }`}
-                      >
-                        {meta.ubicacion}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
+      <div>
+        {/* Línea superior plana: título + reacción opcional + switch neutro PFD / Bloques */}
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h2 className="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
+              {sectionTitle ?? 'Diagrama de proceso'}
+            </h2>
+            {activeReaction && (
+              <span className="text-[12.5px] text-ink-muted tabular-nums">
+                {activeReaction}
+              </span>
+            )}
           </div>
-        )}
 
-        {/* Switch de modo: PFD técnico ISO 10628 (cuando existe) + Vista resumida en bloques (BFD) */}
-        {pfd && (
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-2.5 shadow-2xs">
-            <div className="inline-flex rounded-sm border border-rule bg-stone-subtle p-1 text-[13px]">
+          {pfd && (
+            <div
+              role="group"
+              aria-label="Modo de visualización del diagrama"
+              className="inline-flex rounded-md border border-rule bg-stone-subtle p-0.5 text-[12.5px]"
+            >
               <button
                 type="button"
+                aria-pressed={viewMode === 'pfd'}
                 onClick={() => setViewMode('pfd')}
-                className={`bencho-press cursor-pointer rounded-full px-3.5 py-1 font-medium transition-colors ${
-                  viewMode === 'pfd' ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
+                className={`bencho-press cursor-pointer rounded-sm px-3 py-1 font-medium transition-colors ${
+                  viewMode === 'pfd'
+                    ? 'bg-white text-ink shadow-2xs'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                PFD de ingeniería (ISO 10628)
+                PFD técnico
               </button>
               <button
                 type="button"
+                aria-pressed={viewMode === 'bfd'}
                 onClick={() => setViewMode('bfd')}
-                className={`bencho-press cursor-pointer rounded-full px-3.5 py-1 font-medium transition-colors ${
-                  viewMode === 'bfd' ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
+                className={`bencho-press cursor-pointer rounded-sm px-3 py-1 font-medium transition-colors ${
+                  viewMode === 'bfd'
+                    ? 'bg-white text-ink shadow-2xs'
+                    : 'text-ink-muted hover:text-ink'
                 }`}
               >
-                Vista resumida en bloques (BFD)
+                Bloques (BFD)
               </button>
             </div>
-            <p className="text-[12px] text-ink-muted">
-              {viewMode === 'pfd'
-                ? 'Equipos normalizados, corrientes numeradas, servicios auxiliares y Tabla de Corrientes'
-                : 'Resumen por etapas con entradas, reacciones y salidas agregadas'}
-            </p>
+          )}
+        </div>
+
+        {/* Pestañas tipo carpeta en una sola fila: SOLO la ruta activa recibe acento azul cobalto */}
+        {hasMultipleRoutes && (
+          <div
+            role="tablist"
+            aria-label="Seleccionar ruta tecnológica"
+            className="atlas-no-scrollbar relative z-10 flex items-end gap-1 overflow-x-auto pt-1"
+          >
+            {routes.map((r) => {
+              const isActive = r.proceso.proceso_id === activeProceso.proceso.proceso_id;
+              const meta = procesoMetaById?.[r.proceso.proceso_id];
+              const tabTitle = meta?.etiquetaCorta ?? meta?.etiqueta ?? r.proceso.nombre;
+              const tabSub = meta?.ubicacionCorta ?? meta?.ubicacion;
+              return (
+                <button
+                  key={r.proceso.proceso_id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  onClick={() => handleSelectRoute(r.proceso.proceso_id)}
+                  className={`group shrink-0 cursor-pointer rounded-t-md border-x border-t px-4 py-2.5 text-left transition-colors duration-150 ${
+                    isActive
+                      ? 'relative -mb-px border-x-rule border-t-2 border-t-cobalt bg-white pb-[11px] text-cobalt'
+                      : 'border-transparent bg-transparent text-ink-muted hover:bg-white/60 hover:text-ink'
+                  }`}
+                >
+                  <span className="flex items-center gap-1.5 whitespace-nowrap text-[13px] font-medium leading-tight">
+                    {isActive && (
+                      <span
+                        className="h-1.5 w-1.5 shrink-0 rounded-full bg-cobalt"
+                        aria-hidden="true"
+                      />
+                    )}
+                    <span>{tabTitle}</span>
+                  </span>
+                  {tabSub && (
+                    <span
+                      className={`mt-0.5 block whitespace-nowrap text-[11px] leading-tight ${
+                        isActive ? 'text-ink-muted' : 'text-ink-muted/80 group-hover:text-ink-muted'
+                      }`}
+                    >
+                      {tabSub}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
         )}
 
         {pfd && viewMode === 'pfd' ? (
-          <ProcessPfdDiagram key={activeProceso.proceso.proceso_id} pfd={pfd} fuentesMap={pfdFuentes} />
+          <ProcessPfdDiagram
+            key={activeProceso.proceso.proceso_id}
+            pfd={pfd}
+            fuentesMap={pfdFuentes}
+            attachedToTabs={hasMultipleRoutes}
+          />
         ) : (
           <Suspense
             fallback={

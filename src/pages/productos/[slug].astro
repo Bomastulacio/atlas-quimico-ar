@@ -24,9 +24,7 @@ import { GalvanizadoCalienteProcessAnatomy } from "@/components/GalvanizadoCalie
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
-import { ProductCompanyHeaderBadge } from "@/components/ProductCompanyHeaderBadge";
-import { ProductSpecimen } from "@/components/ProductSpecimen";
-import { ProvinceFlag } from "@/components/ProvinceFlag";
+import { ProductHeroContext } from "@/components/ProductHeroContext";
 import {
   getFichaProducto,
   getMercadoSnapshot,
@@ -34,6 +32,8 @@ import {
   getSearchIndex,
 } from "@/data";
 import { buildProductPageView } from "@/data/productPageConfig";
+import { getPlantLocalActivity } from "@/lib/plantActivity";
+import { buildProductPlantUrl } from "@/lib/productLinks";
 
 export async function getStaticPaths() {
   const entries = await getCollection("productos");
@@ -72,6 +72,58 @@ for (const pl of ficha.plantas) {
   }
 }
 const operadorasUnicas = Array.from(operadorasMap.values());
+
+const provinciasUnicasMap = new Map<string, { provincia_id: string; nombre: string }>();
+for (const z of ficha.zonas) {
+  if (!provinciasUnicasMap.has(z.provincia_id)) {
+    provinciasUnicasMap.set(z.provincia_id, {
+      provincia_id: z.provincia_id,
+      nombre: z.provincia.nombre,
+    });
+  }
+}
+const provinciasUnicas = Array.from(provinciasUnicasMap.values());
+
+const deptNameById = new Map<string, string>();
+for (const z of ficha.zonas) {
+  if (z.departamento) {
+    deptNameById.set(z.departamento.departamento_id, z.departamento.nombre);
+  }
+}
+
+const heroPlantas = ficha.plantas.map((pl) => {
+  const activity = getPlantLocalActivity(pl, ficha.producto);
+  return {
+    planta_id: pl.planta_id,
+    nombre: pl.nombre,
+    localidad: pl.localidad,
+    provincia_id: pl.provincia_id,
+    provinciaNombre: pl.provincia?.nombre ?? pl.provincia_id,
+    departamento_id: pl.departamento_id ?? null,
+    departamentoNombre: pl.departamento_id ? (deptNameById.get(pl.departamento_id) ?? null) : null,
+    empresa_id: pl.empresa_id,
+    empresaNombre: pl.empresa?.razon_social ?? pl.nombre,
+    capacidadTexto:
+      pl.capacidad.estado === "dato"
+        ? `${pl.capacidad.valor.toLocaleString("es-AR")} ${pl.capacidad.unidad}`
+        : null,
+    badge: activity.badge,
+    summary: activity.summary,
+    preferredProcesoId: activity.preferredProcesoId ?? (ficha.procesos.length === 1 ? ficha.procesos[0]!.proceso.proceso_id : null),
+  };
+});
+
+const heroProcesos = ficha.procesos.map((pr) => ({
+  proceso_id: pr.proceso.proceso_id,
+  nombre: pr.proceso.nombre,
+  descripcion: pr.proceso.descripcion,
+  energiaTexto:
+    pr.proceso.energia_especifica.estado === "dato"
+      ? `${pr.proceso.energia_especifica.valor.toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${pr.proceso.energia_especifica.unidad}`
+      : null,
+  baseCalculo: pr.pfd?.base_calculo ?? null,
+  meta: view.procesoMetaById?.[pr.proceso.proceso_id],
+}));
 
 const RenderedEssay = mdxEntry ? (await render(mdxEntry)).Content : null;
 
@@ -219,134 +271,32 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
   />
 
   <main class="mx-auto max-w-[1600px] px-5 pb-20 pt-6 sm:px-8 lg:px-10">
-    <nav
-      aria-label="Secciones de la ficha"
-      class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3 text-[13px] text-ink-muted"
-    >
-      <a
-        href="/#mapa"
-        class="font-medium text-ink transition-colors duration-150 hover:text-cobalt"
-      >
-        ← Volver al mapa territorial
-      </a>
-      <div class="flex flex-wrap items-center gap-4">
-        {view.anatomy && (
-          <a
-            href="#anatomia"
-            class="transition-colors duration-150 hover:text-ink"
-          >
-            Planta 3D
-          </a>
-        )}
-        <a
-          href="#diagrama"
-          class="transition-colors duration-150 hover:text-ink"
-        >
-          Diagrama PFD
-        </a>
-        <a href="#datos" class="transition-colors duration-150 hover:text-ink">
-          Producción y comercio
-        </a>
-        <a
-          href="#empresas"
-          class="transition-colors duration-150 hover:text-ink tabular-nums"
-        >
-          Plantas ({ficha.plantas.length})
-        </a>
-        <a
-          href="#fuentes"
-          class="transition-colors duration-150 hover:text-ink tabular-nums"
-        >
-          Fuentes ({ficha.fuentesCitadas.length})
-        </a>
-      </div>
-    </nav>
-
-    {/* Cabecera de la cadena productiva */}
-    <section class="border-b border-rule pb-8">
-      <div class="flex flex-wrap items-start justify-between gap-6">
-        <div class="flex items-start gap-4">
-          <ProductSpecimen
-            productoId={ficha.producto.producto_id}
-            size="lg"
-            fallbackIconId={ficha.producto.icono_id}
-            priority
-            className="mt-0.5"
-          />
-          <div>
-            <div class="flex flex-wrap items-center gap-3">
-              <h1 class="font-display text-[clamp(1.85rem,3vw,2.6rem)] font-medium leading-[1.06] tracking-[-0.032em] text-ink">
-                {ficha.producto.nombre}
-              </h1>
-              {ficha.producto.formula_quimica && (
-                <span
-                  class={`font-display text-[19px] font-medium tabular-nums ${view.formulaTextClass}`}
-                >
-                  {ficha.producto.formula_quimica}
-                </span>
-              )}
-            </div>
-            {operadorasUnicas.length > 0 && (
-              <div class="mt-2.5 h-[38px] flex items-center">
-                <ProductCompanyHeaderBadge client:idle operadoras={operadorasUnicas} />
-              </div>
-            )}
-            <p class="mt-2 max-w-[68ch] text-[15px] text-ink-muted">
-              {ficha.producto.descripcion_corta}
-            </p>
-            <div class="mt-2.5 flex flex-wrap items-center gap-2 text-[13px] text-ink-muted tabular-nums">
-              <span>Jurisdicción:</span>
-              {ficha.zonas.length > 0 ? (
-                ficha.zonas.map((z) => (
-                  <a
-                    href={`/?provincia=${z.provincia_id}#mapa`}
-                    class="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-stone-bg px-2 py-0.5 text-[12.5px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
-                  >
-                    <ProvinceFlag provinciaId={z.provincia_id} size="xs" decorative />
-                    <span>{z.provincia.nombre}</span>
-                  </a>
-                ))
-              ) : (
-                <span>{view.jurisdiccionLine}</span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <div class="inline-flex items-center rounded-sm border border-emerald-react/25 bg-[#E7F6F1] px-3 py-1 text-[12.5px] font-medium text-emerald-react">
-          Cadena verificada · Fuentes oficiales
-        </div>
-      </div>
-
-      <dl class="mt-8 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
-        {view.kpis.map((kpi) => (
-          <div>
-            <dt class="text-[13px] text-ink-muted">{kpi.label}</dt>
-            <dd
-              class={`mt-1 font-display text-[24px] font-medium leading-tight tracking-[-0.02em] ${kpi.valueClass ?? "text-ink"}`}
-            >
-              {kpi.value}
-            </dd>
-            <p class="mt-1 text-[13px] text-ink-muted">{kpi.sublabel}</p>
-          </div>
-        ))}
-      </dl>
-    </section>
+    <ProductHeroContext
+      client:load
+      productoId={ficha.producto.producto_id}
+      productoNombre={ficha.producto.nombre}
+      formulaQuimica={ficha.producto.formula_quimica}
+      formulaTextClass={view.formulaTextClass}
+      iconoId={ficha.producto.icono_id}
+      descripcionCorta={ficha.producto.descripcion_corta}
+      provinciasUnicas={provinciasUnicas}
+      operadoras={operadorasUnicas}
+      plantas={heroPlantas}
+      procesos={heroProcesos}
+      chainKpis={view.kpis}
+      hasAnatomy={Boolean(view.anatomy)}
+      fuentesCount={ficha.fuentesCitadas.length}
+    />
 
     {/* Boceto 3D interactivo estilo Inkworks-Atlas (solo cuando el producto tiene mecanismo 3D) */}
     {view.anatomy && (
-      <section id="anatomia" class="scroll-mt-24 pt-16">
-        <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
-          <div class="max-w-3xl">
-            <h2 class="font-display text-[23px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
-              {view.anatomy.title}
-            </h2>
-            <p class="mt-1.5 text-[15px] text-ink-muted">
-              {view.anatomy.description}
-            </p>
-          </div>
-          <p class="text-[13px] text-ink-muted tabular-nums">
-            {view.anatomy.hint}
+      <section id="anatomia" class="scroll-mt-24 pt-12">
+        <div class="mb-4 max-w-3xl">
+          <h2 class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
+            {view.anatomy.title}
+          </h2>
+          <p class="mt-1.5 text-[14.5px] text-ink-muted">
+            {view.anatomy.description}
           </p>
         </div>
 
@@ -491,58 +441,43 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
       </section>
     )}
 
-    {/* Diagrama PFD ISO 10628 + Grafo interactivo (soporta selector multi-ruta automático) */}
-    <section id="diagrama" class="scroll-mt-24 pt-20">
-      <div class="mb-5 flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-3xl">
-          <h2 class="font-display text-[23px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
-            {view.diagramTitle}
-          </h2>
-          <p class="mt-1.5 text-[15px] text-ink-muted">
-            {view.diagramDescription}
-          </p>
-        </div>
-        {view.diagramBadge && (
-          <p class="text-[13px] text-ink-muted tabular-nums">
-            {view.diagramBadge.label}:{" "}
-            <strong class="font-medium text-ink">
-              {view.diagramBadge.strong}
-            </strong>
-          </p>
-        )}
-      </div>
-
+    {/* Diagrama PFD ISO 10628 + Grafo interactivo (cabecera unificada en ProcessFlowDiagram) */}
+    <section id="diagrama" class="scroll-mt-24 pt-10">
       {ficha.procesos.length > 1 ? (
         <ProcessFlowDiagram
-          client:visible={{ rootMargin: "300px" }}
+          client:load
           procesos={ficha.procesos}
           procesoMetaById={view.procesoMetaById}
+          sectionTitle={view.diagramTitle}
         />
       ) : (
         <ProcessFlowDiagram
           client:visible={{ rootMargin: "300px" }}
           procesoCompleto={procesoPrincipal}
+          sectionTitle={view.diagramTitle}
+          reaccionGlobal={procesoPrincipal.proceso.reaccion_global}
         />
       )}
     </section>
 
     {/* Producción física y comercio exterior verificados */}
-    <section id="datos" class="scroll-mt-24 pt-20">
+    <section id="datos" class="scroll-mt-24 pt-16">
       <div class="border-b border-rule pb-4">
-        <h2 class="font-display text-[23px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
-          Producción física y comercio exterior verificados
+        <h2 class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
+          Producción física y comercio exterior
         </h2>
-        <p class="mt-1.5 max-w-[70ch] text-[15px] text-ink-muted">
-          Registros oficiales verificados por organismo y año. Donde no existen
-          series públicas auditadas se declara explícitamente sin datos.
-        </p>
+        {prodGroups.length === 0 && view.sinDatosProduccionExplicacion && (
+          <p class="mt-2 max-w-[78ch] text-[13.5px] leading-relaxed text-ink-muted">
+            {view.sinDatosProduccionExplicacion}
+          </p>
+        )}
       </div>
 
-      <div class="mt-8 grid gap-8 lg:grid-cols-12">
-        {/* Columna izquierda: Series de producción o estado explícito sin_datos */}
-        <div class="space-y-6 lg:col-span-5">
-          {prodGroups.length > 0 ? (
-            prodGroups.map(([groupLabel, rows]) => {
+      <div class="mt-7 grid gap-8 lg:grid-cols-12">
+        {/* Columna izquierda: solo si existen series de producción físicas verificadas */}
+        {prodGroups.length > 0 && (
+          <div class="space-y-6 lg:col-span-5">
+            {prodGroups.map(([groupLabel, rows]) => {
               const maxVal = Math.max(
                 ...rows.map((r) =>
                   r.medicion.estado === "dato" ? r.medicion.valor : 0,
@@ -553,7 +488,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
               return (
                 <div class="rounded-lg border border-rule bg-white p-6 shadow-2xs">
                   <div class="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 class="font-display text-[17px] font-medium text-ink">
+                    <h3 class="font-display text-[17px] font-normal text-ink">
                       {groupLabel}
                     </h3>
                     <span class="text-[12px] text-ink-muted">
@@ -594,33 +529,16 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
                   </div>
                 </div>
               );
-            })
-          ) : (
-            <div class="rounded-lg border border-rule bg-white p-6 shadow-2xs">
-              <h3 class="font-display text-[17px] font-medium text-ink">
-                Auditoría de producción física
-              </h3>
-              <p class="mt-2 text-[14px] text-ink-muted">
-                Estado actual:{" "}
-                <strong class="font-medium text-ink">
-                  Sin datos públicos auditados
-                </strong>
-                .
-              </p>
-              <p class="mt-3 text-[14px] leading-relaxed text-ink-muted">
-                {view.sinDatosProduccionExplicacion ??
-                  "No figura una serie anual abierta y auditada para esta jurisdicción o producto en organismos oficiales primarios. Nunca completamos con estimaciones propias."}
-              </p>
-            </div>
-          )}
-        </div>
+            })}
+          </div>
+        )}
 
-        {/* Columna derecha: Comercio exterior monetario y físico */}
-        <div class="space-y-6 lg:col-span-7">
+        {/* Columna derecha (o ancho completo si no hay serie de producción física): Comercio exterior */}
+        <div class={`space-y-6 ${prodGroups.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
           {comexUsd.length > 0 && (
             <div class="rounded-lg border border-rule bg-white p-6 shadow-2xs">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="font-display text-[17px] font-medium text-ink">
+                <h3 class="font-display text-[17px] font-normal text-ink">
                   Comercio exterior en valor (millones USD)
                 </h3>
                 <span class="text-[13px] text-ink-muted">
@@ -691,7 +609,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
           {comexVol.length > 0 && (
             <div class="rounded-lg border border-rule bg-white p-6 shadow-2xs">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 class="font-display text-[17px] font-medium text-ink">
+                <h3 class="font-display text-[17px] font-normal text-ink">
                   Volúmenes físicos aduaneros (toneladas)
                 </h3>
                 <span class="text-[13px] text-ink-muted">UN Comtrade</span>
@@ -742,15 +660,20 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
     </section>
 
     {/* Plantas georreferenciadas y valuación bursátil cuando aplica */}
-    <section id="empresas" class="scroll-mt-24 pt-20">
+    <section id="empresas" class="scroll-mt-24 pt-16">
       <div class="border-b border-rule pb-4">
-        <h2 class="font-display text-[23px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
+        <h2 class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
           Plantas industriales y empresas operadoras ({ficha.plantas.length})
         </h2>
       </div>
 
-      <div class="mt-8 grid gap-6 md:grid-cols-2">
-        {ficha.plantas.map((pl) => (
+      <div class="mt-7 grid gap-6 md:grid-cols-2">
+        {ficha.plantas.map((pl) => {
+          const plActivity = getPlantLocalActivity(pl, ficha.producto);
+          const plFocusHref = buildProductPlantUrl(pl, {
+            procesoId: plActivity.preferredProcesoId,
+          });
+          return (
           <article class="flex flex-col justify-between rounded-lg border border-rule bg-white p-6 shadow-2xs">
             <div>
               <div class="flex flex-wrap items-start justify-between gap-3">
@@ -763,13 +686,13 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
                     className="mt-0.5"
                   />
                   <div>
-                    <h3 class="font-display text-[18px] font-medium text-ink">
+                    <h3 class="font-display text-[18px] font-normal text-ink">
                       {pl.nombre}
                     </h3>
                     <p class="mt-1 text-[13px] text-ink-muted tabular-nums">
                       {pl.localidad}
-                      {pl.provincia ? `, ${pl.provincia.nombre}` : ""} · Coord.{" "}
-                      {pl.lat.toFixed(3)}, {pl.lon.toFixed(3)}
+                      {pl.provincia ? `, ${pl.provincia.nombre}` : ""} ·{" "}
+                      <span class="font-medium text-ink">{plActivity.badge}</span>
                     </p>
                   </div>
                 </div>
@@ -789,12 +712,22 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
 
               {pl.empresa && (
                 <div class="mt-3 border-t border-rule pt-3">
-                  <a
-                    href={`/empresas/${pl.empresa.empresa_id}`}
-                    class="text-[14px] font-medium text-ink transition-colors hover:text-cobalt"
-                  >
-                    {pl.empresa.razon_social} →
-                  </a>
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <a
+                      href={`/empresas/${pl.empresa.empresa_id}`}
+                      class="text-[14px] font-medium text-ink transition-colors hover:text-cobalt"
+                    >
+                      {pl.empresa.razon_social} →
+                    </a>
+                    {ficha.plantas.length > 1 && (
+                      <a
+                        href={plFocusHref}
+                        class="text-[12.5px] font-medium text-cobalt hover:underline"
+                      >
+                        Enfocar esta planta ↑
+                      </a>
+                    )}
+                  </div>
                   <p class="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
                     {pl.empresa.hechos_verificables}
                   </p>
@@ -827,13 +760,13 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
               )}
             </p>
           </article>
-        ))}
+        );})}
       </div>
     </section>
 
     {/* Ensayo técnico MDX cuando existe en src/content/productos/<slug>.mdx */}
     {RenderedEssay && (
-      <section class="pt-20">
+      <section class="pt-16">
         <div class="border border-rule bg-stone-surface p-6 sm:p-8 lg:p-10">
           <div class="atlas-prose max-w-[74ch]">
             <RenderedEssay />
@@ -843,16 +776,12 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
     )}
 
     {/* Registro de fuentes primarias oficiales */}
-    <section id="fuentes" class="scroll-mt-24 pt-20">
+    <section id="fuentes" class="scroll-mt-24 pt-16">
       <div class="border-b border-rule pb-4">
-        <h2 class="font-display text-[23px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
+        <h2 class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
           Fuentes oficiales consultadas (
           {ficha.fuentesCitadas.length})
         </h2>
-        <p class="mt-1.5 text-[15px] text-ink-muted">
-          Cada cifra, equipo y corriente de esta ficha remite a una fuente
-          oficial verificada con enlace público.
-        </p>
       </div>
 
       <div class="mt-6 overflow-x-auto rounded-lg border border-rule bg-white shadow-2xs">
