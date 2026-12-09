@@ -2,24 +2,29 @@
 
 Este archivo define las reglas operativas obligatorias para cualquier agente o colaborador que trabaje en este repositorio.
 
-## 0. Principio de ejecución y alcance
+## 0. Principio de ejecución, alcance y contratos deterministas
 
 - **Si algo no está claro, revisá el código y lo conversado; si seguís con dudas, preguntá.**
 - **No inventes requisitos ni hagas cambios fuera de lo pedido.**
+- **Controles automáticos obligatorios (también ejecutados en `.github/workflows/ci.yml`):**
+  - `npm run atlas:lint`: paleta oficial (`#0E6BA8`, cero `#0A42E0`), tipografía (`Geist Serif` 400 sin faux-bold), cero `transition-all`, cero Supabase en browser, cero imports estáticos de `three`/`@xyflow/react`, plantilla única `[slug].astro` y cero jerga interna en UI/MDX.
+  - `npm run data:validate:strict`: hashes SHA-256 LF, Zod + CUIT módulo 11, integridad referencial de 14 tablas, geometría PFD (`<= 105 px` y grado in/out), paridad 24/24 de shards IGN, `plantas -> productos_zonas` 1:1 y point-in-polygon WGS84.
+  - `npm test` + `npm run check` + `npm run build` + `npm run qa:e2e` (Chrome headless sobre `dist/`: 0 errores JS, 0 404, 0 fugas de foco) + `pytest` en `pipeline/`.
+  - `npm run data:ingest -- <spec.json> [--dry-run] [--emit-sql <migracion.sql>]`: alta/actualización atómica de tandas (actualiza 14 tablas, `manifest.json`, `supabase/seed.sql`, shards IGN y `CACHE_VERSION`).
+  - `npm run atlas:watchdog` (y cron semanal `.github/workflows/watchdog.yml`): audita nuevos Form 20-F/10-K en SEC EDGAR, CUITs contra BCRA y enlaces muertos en `fuentes.json`.
 
 ## 1. Fuente de verdad y flujo obligatorio hacia Supabase
 
 - **Supabase (`project_ref: rbjymgrimmrbetgbeios`, Postgres 17) es la fuente de verdad SQL del proyecto.**
 - Toda información nueva (provincias, departamentos, productos, vínculos territoriales, procesos, pasos, conexiones, empresas, plantas, unidades de planta, vínculos B2B, producción y comercio exterior) **debe quedar cargada en las 14 tablas relacionales de Supabase** (`public.fuentes`, `provincias`, `departamentos`, `productos`, `productos_zonas`, `procesos`, `pasos_proceso`, `conexiones_proceso`, `empresas`, `plantas`, `unidades_planta`, `vinculos_b2b`, `produccion`, `comercio_exterior` + `atlas_manifest`).
-- **Checklist territorial obligatorio al incorporar una planta o departamento nuevo:**
-  1. Registrar el par `(producto_id, departamento_id)` en `productos_zonas` (sin huecos entre `plantas` y `productos_zonas`).
-  2. Registrar las unidades productivas en `unidades_planta` y la especialidad/proceso preferido en `src/lib/plantActivity.ts`.
-  3. Si se habilita un departamento nuevo, sincronizar el flag `activo` en `public/geo/provincias/<provincia_id>.json` (minificado) + `public/geo/provincias/manifest.json` y subir `CACHE_VERSION` en `src/lib/useProvinceDeptGeo.ts`.
+- **Checklist territorial y de ingesta (preferir `npm run data:ingest`):**
+  1. Usar `npm run data:ingest -- <spec.json> --dry-run --emit-sql <sql>` para validar atómicamente las 14 tablas, `productos_zonas` 1:1, `unidades_planta`, shards IGN (`activo`) y `CACHE_VERSION` en `src/lib/useProvinceDeptGeo.ts`.
+  2. Registrar especialidad y proceso preferido en `src/lib/plantActivity.ts` y logo PNG oficial vía `npm run data:logos`.
 - **Conversión desde otros formatos (sin llenar el disco local):** si una fuente oficial se obtiene en **CSV, Excel, PDF, API JSON o texto de una página web**, el flujo obligatorio es:
   1. Descargar en memoria, calcular su hash `sha256:<64 hex>` y archivar el crudo en el **bucket privado de Supabase Storage** (`storage://atlas-raw-sources/<fuente_id>/<archivo>`) sin acumular PDFs/Excels pesados en `data/raw/` local.
   2. Extraer y normalizar las filas al esquema relacional (validando con Pydantic + los 6 verificadores químicos + Agente 3).
-  3. Tras verificación y aprobación humana (`interrupt` / PR), **subir directamente a las 12 tablas SQL de Supabase** (`ON CONFLICT DO UPDATE`).
-  4. Re-sincronizar únicamente el snapshot liviano `data/validated/*.json` (~200 KB) desde Supabase con `npm run data:sync:supabase` y verificar con `npm run data:validate`.
+  3. Tras verificación y aprobación humana (`interrupt` / PR), **subir directamente a las 14 tablas SQL de Supabase** (`ON CONFLICT DO UPDATE`) usando el SQL emitido por `data:ingest` o `supabase:seed`.
+  4. Re-sincronizar únicamente el snapshot liviano `data/validated/*.json` desde Supabase con `npm run data:sync:supabase` y verificar con `npm run data:validate:strict`.
 - **Capa única de lectura en la web (`src/data/`):** el sitio estático Astro nunca consulta Supabase ni Google Sheets desde el navegador; lee exclusivamente `data/validated/*.json` a través de `src/data/`.
 - **Seguridad en Supabase:** RLS habilitado en todas las tablas (lectura `SELECT` para `anon, authenticated`; escritura bloqueada para clientes públicos). Nunca exponer `service_role` ni credenciales en el frontend ni commitear `.env`.
 
@@ -40,9 +45,7 @@ Este archivo define las reglas operativas obligatorias para cualquier agente o c
 
 ## 4. Convenciones de código, diseño y Git
 
-- **Diseño frontend:** estética de Atlas Cartográfico editorial en paleta Pantone Celeste y blanco porcelana (`#EEF5FB`, `#FFFFFF`, tinta marino `#0C1D33`, celeste cerúleo `#0E6BA8` — prohibido el azul heredado `#0A42E0`) con dos rupturas cromáticas deliberadas (terracota `#D95D24` y jade `#0D8A6A`), tipografía **`Geist Serif` (peso 400 estricto; nunca aplicar `font-medium`/`font-semibold` faux-bold en `font-display`) + `IBM Plex Sans` (`tabular-nums`)**, sin rayas largas (`—`) en textos de interfaz.
-- **Disciplina anti-"AI slop" (obligatoria en toda vista):** prohibido agregar recuadros anidados innecesarios, pills decorativas fijas (`Cadena verificada · Fuentes oficiales`), copy de disculpa tipo LLM (`nunca estimamos`), tarjetas KPI vacías de `Sin datos` en el hero, micro-etiquetas obvias (`Click para enfocar`, `Click para acercar`, `Qué hace esta planta`, `Equipo mayor`, `Datos confiables`), sopas de mini-chips con borde o códigos `Georef` en subtítulos visibles.
-- **Lenguaje claro en interfaz:** prohibido mostrar jerga interna de infraestructura o proveedores técnicos en textos visibles al usuario (`Supabase`, `SHA-256`, `hash verificado`, `DolarApi`, `Georef 06056`). Usar redacción clara y directa (`Fuentes oficiales`, `Último cierre verificado`, `Dólar en vivo`).
+- **Diseño editorial y disciplina anti-"AI slop":** paleta Pantone Celeste y blanco porcelana (`#EEF5FB`, `#FFFFFF`, `#0C1D33`, `#0E6BA8`) con acentos terracota `#D95D24` y jade `#0D8A6A`; `Geist Serif` 400 + `IBM Plex Sans` (`tabular-nums`). Prohibido agregar recuadros anidados innecesarios, pills decorativas fijas, tarjetas KPI vacías de `Sin datos` en el hero, micro-etiquetas obvias (`Click para enfocar`, `Qué hace esta planta`, `Equipo mayor`, `Datos confiables`) o sopas de mini-chips. *(Reglas de paleta, pesos, `transition-all` y jerga técnica en UI/MDX están blindadas por `npm run atlas:lint`.)*
 - **Diagramas y mapa:** React Flow y D3 dirigidos 100% por datos desde `src/data/` (nunca hardcodear nodos, aristas ni cifras en componentes).
 - **Git:** trabajar en ramas por tarea (`feat/`, `fix/`, `data/`, `docs/`, `chore/`), usar Conventional Commits y separar commits de código de commits de datos (declarando URLs y hashes en los commits de datos).
 
@@ -92,9 +95,9 @@ Todas las nuevas cadenas, bocetos 3D y diagramas de proceso deben respetar estos
 
 Decisiones de arquitectura y secuencia aprobadas por el usuario para escalar sin acumular código innecesario:
 
-1. **Base nacional completada (`24` provincias, `44` departamentos, `54` plantas, `32` PFDs, `56` empresas, `39` vínculos B2B):**
+1. **Base nacional activa (`24` provincias, `45` departamentos, `25` cadenas, `57` plantas, `34` PFDs, `58` empresas, `41` vínculos B2B):**
    - Mantener las 6 categorías actuales (`metalurgia`, `mineria_quimica`, `fertilizantes`, `agroindustria`, `petroquimica`, `bioenergia`) sin abrir rubros vacíos.
-   - Prioridad de expansión territorial actual: incorporar grandes complejos faltantes (refinerías madre YPF La Plata / Raízen Dock Sud, siderurgia Ternium Ramallo enlazada a Loma Negra) y cerrar los 5 departamentos productivos que aún figuran sin planta georreferenciada.
+   - Tanda 1A completada (Ternium Ramallo `siderurgia-acero`, YPF Refinería La Plata CILP, Signar Energy Dock Sud / Avellaneda `06035`). Próxima expansión territorial: cerrar los departamentos productivos que aún figuran sin planta georreferenciada y profundizar polos industriales verificables con `npm run data:ingest`.
 2. **Doble lectura Empresa Nacional vs. Localidad Independiente (activo vía `unidades_planta` y `ProductHeroContext`):**
    - Las fichas `/empresas/[slug]` muestran toda la línea multiprovincial y red B2B de la empresa, mientras que al entrar a una provincia, departamento o planta se mantiene estricta independencia territorial y tecnológica (solo el proceso y capacidad de esa localidad).
 3. **Regla estricta para vínculos proveedor-cliente B2B y futuro Agente 4:**
