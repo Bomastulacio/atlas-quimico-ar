@@ -112,6 +112,22 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "sde.gob.ar",
         "www.insudpharma.com",
         "www.druetta.com.ar",
+        # Organismos provinciales/regulador SEC y operadores auditados (etapas 11-17 / Tanda 1A)
+        "www.sec.gov",
+        "ambiente.neuquen.gov.ar",
+        "boletinoficial.neuquen.gov.ar",
+        "vmos.ar",
+        "www.albanesi.com.ar",
+        "www.axionenergy.com",
+        "www.centralpuerto.com",
+        "www.gypnqn.com.ar",
+        "www.pan-energy.com",
+        "www.pluspetrol.net",
+        "www.shell.com.ar",
+        "www.signarenergy.com",
+        "www.techint.com",
+        "www.tecpetrol.com",
+        "www.ypfluz.com",
     }
 )
 
