@@ -363,8 +363,22 @@ async function main() {
 
     for (const c of cases) {
       const prevExceptions = cdp.exceptions.length;
+      const expectsFocus = c.url.includes('planta=') || c.url.includes('ruta=');
       await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}${c.url}` });
-      await sleep(1600);
+
+      // Espera determinista de carga e hidratación (evita flakes en runners lentos como GitHub Actions)
+      const deadline = Date.now() + 10000;
+      while (Date.now() < deadline) {
+        const ready = await cdp.eval<boolean>(
+          `Boolean(document.readyState === 'complete' && document.querySelector('h1') && (${
+            expectsFocus ? "Boolean(document.getElementById('detalle-foco'))" : 'true'
+          }))`
+        );
+        if (ready) break;
+        await sleep(150);
+      }
+      await sleep(300);
+
       const metrics = await cdp.eval<PageMetrics>(INSPECT_EXPR);
 
       assert(
