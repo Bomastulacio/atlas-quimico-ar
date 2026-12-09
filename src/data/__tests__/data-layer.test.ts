@@ -748,20 +748,46 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const viewSoja = buildProductPageView(getFichaProducto('soja')!);
     expect(viewSoja.kpis[0]!.value).toContain('51,11 Mt');
 
-    // 5) Paridad estricta de flag activo entre departamentos.json y shards public/geo/provincias/*.json
+    // 5) Paridad estricta de flag activo en las 24 provincias entre departamentos.json y public/geo/provincias/*.json
     const activeDepts = new Set(getDepartamentos().map((d) => d.departamento_id));
-    for (const provId of ['06', '58']) {
-      const shardPath = path.resolve(process.cwd(), 'public', 'geo', 'provincias', `${provId}.json`);
+    for (const prov of getProvincias()) {
+      const shardPath = path.resolve(process.cwd(), 'public', 'geo', 'provincias', `${prov.provincia_id}.json`);
       const shard = JSON.parse(fs.readFileSync(shardPath, 'utf8')) as {
         features: Array<{ properties: { id: string; activo: boolean } }>;
       };
       for (const feat of shard.features) {
         expect(
           feat.properties.activo,
-          `Shard ${provId}.json depto ${feat.properties.id} desincronizado`
+          `Shard ${prov.provincia_id}.json depto ${feat.properties.id} desincronizado`
         ).toBe(activeDepts.has(feat.properties.id));
       }
     }
+
+    // 5b) Contrato de supabase/seed.sql con las 14 tablas relacionales + atlas_manifest
+    const seedSql = fs.readFileSync(path.resolve(process.cwd(), 'supabase', 'seed.sql'), 'utf8');
+    for (const table of [
+      'atlas_manifest',
+      'fuentes',
+      'provincias',
+      'departamentos',
+      'productos',
+      'productos_zonas',
+      'procesos',
+      'pasos_proceso',
+      'conexiones_proceso',
+      'empresas',
+      'plantas',
+      'unidades_planta',
+      'vinculos_b2b',
+      'produccion',
+      'comercio_exterior',
+    ]) {
+      expect(seedSql, `Falta bloque INSERT INTO public.${table} en supabase/seed.sql`).toContain(
+        `INSERT INTO public.${table}`
+      );
+    }
+    expect(seedSql).toContain('energia_especifica_valor');
+    expect(seedSql).not.toContain('INSERT INTO public.pfd_procesos');
 
     // 6) Regresión Tanda 1A: Ternium Ramallo (polo 2 plantas + escoria Loma Negra), YPF CILP (Ensenada 3 plantas + YPF Luz), Signar Dock Sud (Avellaneda)
     const ternium = getFichaEmpresa('ternium-argentina-sa')!;

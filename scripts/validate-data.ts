@@ -171,9 +171,106 @@ async function main() {
     process.exit(1);
   }
 
+  // Invariantes territoriales y geométricos (propiedades 24/24 sobre shards IGN + productos_zonas)
+  type Ring = Array<[number, number]>;
+  interface ShardFeature {
+    properties: { id: string; nombre: string; provincia_id: string; activo: boolean };
+    geometry: { type: 'Polygon'; coordinates: Ring[] } | { type: 'MultiPolygon'; coordinates: Ring[][] };
+  }
+  const pointInRing = (lon: number, lat: number, ring: Ring): boolean => {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i]!;
+      const [xj, yj] = ring[j]!;
+      if ((yi > lat) !== (yj > lat) && lon < ((xj - xi) * (lat - yi)) / (yj - yi + 1e-15) + xi) {
+        inside = !inside;
+      }
+    }
+    return inside;
+  };
+  const distPointToSeg = (px: number, py: number, ax: number, ay: number, bx: number, by: number): number => {
+    const dx = bx - ax;
+    const dy = by - ay;
+    const lenSq = dx * dx + dy * dy;
+    const t = lenSq === 0 ? 0 : Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / lenSq));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+  };
+  const pointInOrNearFeature = (lon: number, lat: number, feat: ShardFeature, tolDeg = 0.035): boolean => {
+    const polys = feat.geometry.type === 'Polygon' ? [feat.geometry.coordinates] : feat.geometry.coordinates;
+    for (const poly of polys) {
+      if (poly.length > 0 && pointInRing(lon, lat, poly[0]!)) {
+        const inHole = poly.slice(1).some((hole) => pointInRing(lon, lat, hole));
+        if (!inHole) return true;
+      }
+    }
+    // Tolerancia acotada para plantas costeras/portuarias ante simplificación Douglas-Peucker
+    for (const poly of polys) {
+      for (const ring of poly) {
+        for (let i = 0; i < ring.length - 1; i++) {
+          const [ax, ay] = ring[i]!;
+          const [bx, by] = ring[i + 1]!;
+          if (distPointToSeg(lon, lat, ax, ay, bx, by) <= tolDeg) return true;
+        }
+      }
+    }
+    return false;
+  };
+
+  const geoErrors: string[] = [];
+  const activeDeptIds = new Set(parsed.data.departamentos.map((d) => d.departamento_id));
+  const shardFeaturesByDept = new Map<string, ShardFeature>();
+  const shardsDir = path.join(process.cwd(), 'public', 'geo', 'provincias');
+
+  for (const prov of parsed.data.provincias) {
+    const shardRaw = await fs.readFile(path.join(shardsDir, `${prov.provincia_id}.json`), 'utf-8');
+    const shard = JSON.parse(shardRaw) as { features: ShardFeature[] };
+    for (const feat of shard.features) {
+      shardFeaturesByDept.set(feat.properties.id, feat);
+      const expectedActive = activeDeptIds.has(feat.properties.id);
+      if (feat.properties.activo !== expectedActive) {
+        geoErrors.push(
+          `Shard ${prov.provincia_id}.json depto ${feat.properties.id} ("${feat.properties.nombre}"): activo=${feat.properties.activo}, esperado=${expectedActive}`
+        );
+      }
+    }
+  }
+
+  // Invariante 1:1 plantas -> productos_zonas y point-in-polygon WGS84
+  // Concesiones mineras en límite interdepartamental patagónico con tolerancia documentada <= 0.12° (~13 km)
+  const BORDER_CONCESSION_ALLOWLIST = new Set(['cerro-vanguardia-san-julian']);
+  const pzKeys = new Set(
+    parsed.data.productos_zonas
+      .filter((z) => z.departamento_id)
+      .map((z) => `${z.producto_id}::${z.departamento_id}`)
+  );
+  for (const pl of parsed.data.plantas) {
+    if (pl.departamento_id) {
+      if (!pzKeys.has(`${pl.producto_id}::${pl.departamento_id}`)) {
+        geoErrors.push(
+          `Planta "${pl.planta_id}" sin vínculo (${pl.producto_id}, ${pl.departamento_id}) en productos_zonas`
+        );
+      }
+      const feat = shardFeaturesByDept.get(pl.departamento_id);
+      const tolDeg = BORDER_CONCESSION_ALLOWLIST.has(pl.planta_id) ? 0.12 : 0.035;
+      if (!feat) {
+        geoErrors.push(`Planta "${pl.planta_id}": departamento_id "${pl.departamento_id}" no existe en shards IGN`);
+      } else if (pl.lat !== null && pl.lon !== null && !pointInOrNearFeature(pl.lon, pl.lat, feat, tolDeg)) {
+        geoErrors.push(
+          `Planta "${pl.planta_id}" (${pl.lat}, ${pl.lon}) cae fuera del polígono IGN de ${pl.departamento_id} ("${feat.properties.nombre}")`
+        );
+      }
+    }
+  }
+
+  if (geoErrors.length > 0) {
+    console.error('[data:validate] ERROR de invariantes territoriales / geométricos:');
+    for (const e of geoErrors) console.error(`  - ${e}`);
+    process.exit(1);
+  }
+
   const totalTablas = TABS.length;
   console.log(
-    `[data:validate] OK — ${totalTablas} tablas, ${parsed.data.provincias.length} provincias, ${parsed.data.productos.length} productos, ${pfdParsed.data.length} PFDs ISO 10628, modo=${
+    `[data:validate] OK — ${totalTablas} tablas, ${parsed.data.provincias.length} provincias (24 shards IGN), ${parsed.data.productos.length} productos, ${parsed.data.plantas.length} plantas (point-in-polygon OK), ${pfdParsed.data.length} PFDs ISO 10628, modo=${
       parsed.data.manifest.es_ejemplo ? 'EJEMPLO' : 'OFICIAL'
     }${strictReal ? ' (strict-real)' : ''}.`
   );

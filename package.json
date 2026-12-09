@@ -10,6 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check",
+    "atlas:lint": "tsx scripts/atlas-lint.ts",
+    "qa:e2e": "tsx scripts/qa-e2e.ts",
     "test": "vitest run",
     "test:watch": "vitest",
     "data:sync": "tsx scripts/sheets-to-json.ts",

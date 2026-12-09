@@ -1,5 +1,5 @@
 /**
- * Descarga las 12 tablas relacionales desde Supabase (PostgREST API usando
+ * Descarga las 14 tablas relacionales desde Supabase (PostgREST API usando
  * clave pública `SUPABASE_PUBLISHABLE_KEY`), valida esquema + integridad
  * referencial con Zod y escribe los JSON compilados en `data/validated/`.
  *
@@ -42,7 +42,8 @@ type TabName = (typeof TABS)[number];
 type DbRow = Record<string, unknown>;
 
 function sha256(content: string): string {
-  return `sha256:${crypto.createHash('sha256').update(content).digest('hex')}`;
+  const normalized = content.replace(/\r\n/g, '\n');
+  return `sha256:${crypto.createHash('sha256').update(normalized).digest('hex')}`;
 }
 
 const PAGE_SIZE = 1000;
