@@ -68,6 +68,8 @@ export function shortChainLabel(prod: Producto): string {
       return 'Farma (IFA)';
     case 'galvanizado-caliente':
       return 'Galvanizado';
+    case 'siderurgia-acero':
+      return 'Acero integrado';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

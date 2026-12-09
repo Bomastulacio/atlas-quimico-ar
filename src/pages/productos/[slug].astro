@@ -26,10 +26,19 @@ import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
 import { ProductHeroContext } from "@/components/ProductHeroContext";
 import {
+  ProductFocusDetails,
+  type FocusPlantaDetail,
+  type FocusProcesoDetail,
+  type FocusVinculoRef,
+} from "@/components/ProductFocusDetails";
+import {
+  getEmpresa,
   getFichaProducto,
   getMercadoSnapshot,
   getProductos,
   getSearchIndex,
+  getUnidadesPorPlanta,
+  getVinculosB2B,
 } from "@/data";
 import { buildProductPageView } from "@/data/productPageConfig";
 import { getPlantLocalActivity } from "@/lib/plantActivity";
@@ -124,6 +133,141 @@ const heroProcesos = ficha.procesos.map((pr) => ({
   baseCalculo: pr.pfd?.base_calculo ?? null,
   meta: view.procesoMetaById?.[pr.proceso.proceso_id],
 }));
+
+const allVinculosB2B = getVinculosB2B();
+const plantasCountByEmpresaInProduct = new Map<string, number>();
+for (const pl of ficha.plantas) {
+  plantasCountByEmpresaInProduct.set(
+    pl.empresa_id,
+    (plantasCountByEmpresaInProduct.get(pl.empresa_id) ?? 0) + 1,
+  );
+}
+
+const focusPlantas: FocusPlantaDetail[] = ficha.plantas.map((pl) => {
+  const activity = getPlantLocalActivity(pl, ficha.producto);
+  const unidades = getUnidadesPorPlanta(pl.planta_id).map((u) => ({
+    unidad_id: u.unidad_id,
+    proceso_id: u.proceso_id,
+    nombre_unidad: u.nombre_unidad,
+    rol_unidad: u.rol_unidad,
+    capacidadTexto:
+      u.capacidad.estado === "dato"
+        ? `${u.capacidad.valor.toLocaleString("es-AR")} ${u.capacidad.unidad}`
+        : null,
+    anio: u.procedencia.anio,
+    cita: u.procedencia.cita_ubicacion,
+    fuente_id: u.procedencia.fuente_id,
+  }));
+
+  const isSinglePlantForEmpHere =
+    (plantasCountByEmpresaInProduct.get(pl.empresa_id) ?? 0) === 1;
+  const vinculos: FocusVinculoRef[] = [];
+  for (const v of allVinculosB2B) {
+    const matchesAsClient =
+      v.planta_cliente_id === pl.planta_id ||
+      (v.planta_cliente_id === null &&
+        v.cliente_empresa_id === pl.empresa_id &&
+        v.producto_id === ficha.producto.producto_id &&
+        isSinglePlantForEmpHere);
+    const matchesAsProvider =
+      v.proveedor_empresa_id === pl.empresa_id &&
+      (v.producto_id === ficha.producto.producto_id ||
+        v.vinculo_id.includes(pl.localidad.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""))) &&
+      isSinglePlantForEmpHere;
+
+    if (matchesAsClient) {
+      const prov = getEmpresa(v.proveedor_empresa_id);
+      if (prov) {
+        vinculos.push({
+          vinculo_id: v.vinculo_id,
+          direccion: "proveedor",
+          contraparte_id: prov.empresa_id,
+          contraparte_nombre: prov.razon_social,
+          tipo_vinculo: v.tipo_vinculo,
+          insumo_o_servicio: v.insumo_o_servicio,
+          volumenTexto:
+            v.volumen.estado === "dato"
+              ? `${v.volumen.valor.toLocaleString("es-AR")} ${v.volumen.unidad}`
+              : null,
+          fuente_id: v.procedencia.fuente_id,
+        });
+      }
+    } else if (matchesAsProvider) {
+      const cli = getEmpresa(v.cliente_empresa_id);
+      if (cli) {
+        vinculos.push({
+          vinculo_id: v.vinculo_id,
+          direccion: "cliente",
+          contraparte_id: cli.empresa_id,
+          contraparte_nombre: cli.razon_social,
+          tipo_vinculo: v.tipo_vinculo,
+          insumo_o_servicio: v.insumo_o_servicio,
+          volumenTexto:
+            v.volumen.estado === "dato"
+              ? `${v.volumen.valor.toLocaleString("es-AR")} ${v.volumen.unidad}`
+              : null,
+          fuente_id: v.procedencia.fuente_id,
+        });
+      }
+    }
+  }
+
+  const fuenteIds = Array.from(
+    new Set<string>([
+      pl.procedencia.fuente_id,
+      ...(pl.empresa ? [pl.empresa.procedencia.fuente_id] : []),
+      ...unidades.map((u) => u.fuente_id),
+      ...vinculos.map((v) => v.fuente_id),
+    ]),
+  );
+
+  return {
+    planta_id: pl.planta_id,
+    nombre: pl.nombre,
+    localidad: pl.localidad,
+    provinciaNombre: pl.provincia?.nombre ?? pl.provincia_id,
+    empresa_id: pl.empresa_id,
+    empresaNombre: pl.empresa?.razon_social ?? pl.nombre,
+    empresaHechos: pl.empresa?.hechos_verificables ?? null,
+    empresaWeb: pl.empresa?.sitio_web_oficial ?? null,
+    capacidadTexto:
+      pl.capacidad.estado === "dato"
+        ? `${pl.capacidad.valor.toLocaleString("es-AR")} ${pl.capacidad.unidad}`
+        : null,
+    hasExact3D: activity.hasExact3D,
+    preferredProcesoId:
+      activity.preferredProcesoId ??
+      (ficha.procesos.length === 1 ? ficha.procesos[0]!.proceso.proceso_id : null),
+    unidades,
+    vinculos,
+    fuenteIds,
+  };
+});
+
+const focusProcesos: FocusProcesoDetail[] = ficha.procesos.map((pr) => ({
+  proceso_id: pr.proceso.proceso_id,
+  nombre: pr.proceso.nombre,
+  ruta_tecnologica: pr.proceso.ruta_tecnologica,
+  descripcion: pr.proceso.descripcion,
+  pfdNotaMetodologica: pr.pfd?.nota_metodologica ?? null,
+  meta: view.procesoMetaById?.[pr.proceso.proceso_id],
+  fuenteIds: Array.from(
+    new Set<string>([
+      pr.proceso.procedencia.fuente_id,
+      ...pr.pasos.map((s) => s.procedencia.fuente_id),
+      ...pr.conexiones.map((c) => c.procedencia.fuente_id),
+      ...Object.keys(pr.pfdFuentes),
+    ]),
+  ),
+}));
+
+const ESSAY_PROCESO_IDS: Record<string, string[]> = {
+  petroquimica: [
+    "petroquimica-steam-cracking-polietileno",
+    "petroquimica-cloro-alcali-pvc",
+  ],
+  litio: ["litio-salmuera-carbonatacion"],
+};
 
 const RenderedEssay = mdxEntry ? (await render(mdxEntry)).Content : null;
 
@@ -460,6 +604,17 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
       )}
     </section>
 
+    {/* Ficha técnica contextual cuando el usuario enfoca una planta o ruta puntual */}
+    <ProductFocusDetails
+      client:load
+      productoId={ficha.producto.producto_id}
+      productoNombre={ficha.producto.nombre}
+      plantas={focusPlantas}
+      procesos={focusProcesos}
+      essayProcesoIds={ESSAY_PROCESO_IDS[ficha.producto.producto_id]}
+      totalFuentesCount={ficha.fuentesCitadas.length}
+    />
+
     {/* Producción física y comercio exterior verificados */}
     <section id="datos" class="scroll-mt-24 pt-16">
       <div class="border-b border-rule pb-4">
@@ -662,7 +817,10 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
     {/* Plantas georreferenciadas y valuación bursátil cuando aplica */}
     <section id="empresas" class="scroll-mt-24 pt-16">
       <div class="border-b border-rule pb-4">
-        <h2 class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
+        <h2
+          data-empresas-heading
+          class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink"
+        >
           Plantas industriales y empresas operadoras ({ficha.plantas.length})
         </h2>
       </div>
@@ -674,7 +832,11 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             procesoId: plActivity.preferredProcesoId,
           });
           return (
-          <article class="flex flex-col justify-between rounded-lg border border-rule bg-white p-6 shadow-2xs">
+          <article
+            data-planta-card={pl.planta_id}
+            data-proceso-card={plActivity.preferredProcesoId ?? ""}
+            class="flex flex-col justify-between rounded-lg border border-rule bg-white p-6 shadow-2xs transition-colors"
+          >
             <div>
               <div class="flex flex-wrap items-start justify-between gap-3">
                 <div class="flex items-start gap-3">
@@ -720,12 +882,22 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
                       {pl.empresa.razon_social} →
                     </a>
                     {ficha.plantas.length > 1 && (
-                      <a
-                        href={plFocusHref}
-                        class="text-[12.5px] font-medium text-cobalt hover:underline"
-                      >
-                        Enfocar esta planta ↑
-                      </a>
+                      <>
+                        <a
+                          data-focus-planta-link
+                          href={plFocusHref}
+                          class="text-[12.5px] font-medium text-cobalt hover:underline"
+                        >
+                          Enfocar esta planta ↑
+                        </a>
+                        <span
+                          data-selected-planta-tag
+                          hidden
+                          class="text-[12px] font-medium text-cobalt"
+                        >
+                          Planta seleccionada
+                        </span>
+                      </>
                     )}
                   </div>
                   <p class="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
@@ -766,7 +938,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
 
     {/* Ensayo técnico MDX cuando existe en src/content/productos/<slug>.mdx */}
     {RenderedEssay && (
-      <section class="pt-16">
+      <section id="ensayo-cadena" class="pt-16">
         <div class="border border-rule bg-stone-surface p-6 sm:p-8 lg:p-10">
           <div class="atlas-prose max-w-[74ch]">
             <RenderedEssay />
@@ -778,7 +950,10 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
     {/* Registro de fuentes primarias oficiales */}
     <section id="fuentes" class="scroll-mt-24 pt-16">
       <div class="border-b border-rule pb-4">
-        <h2 class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
+        <h2
+          data-fuentes-heading
+          class="font-display text-[23px] font-normal leading-[1.15] tracking-[-0.022em] text-ink"
+        >
           Fuentes oficiales consultadas (
           {ficha.fuentesCitadas.length})
         </h2>
@@ -796,7 +971,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
           </thead>
           <tbody class="divide-y divide-rule">
             {ficha.fuentesCitadas.map((f) => (
-              <tr class="align-top">
+              <tr data-fuente-row={f.fuente_id} class="align-top">
                 <td class="px-4 py-3">
                   <a
                     href={f.url}

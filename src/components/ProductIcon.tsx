@@ -269,6 +269,17 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Siderurgia y acero integrado: bobina laminada concéntrica + planchón
+    case 'siderurgia-acero':
+      return (
+        <svg {...common}>
+          <circle cx="9.5" cy="11.5" r="5.5" />
+          <circle cx="9.5" cy="11.5" r="2.2" />
+          <path d="M9.5 17H19.5V13.5H14.5" />
+          <path d="M9.5 6H17.5" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

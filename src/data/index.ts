@@ -943,6 +943,10 @@ export function getVinculosB2B(): VinculoB2B[] {
   return loadDataset().vinculos_b2b;
 }
 
+export function getUnidadesPorPlanta(plantaId: string): UnidadPlanta[] {
+  return loadIndexes().unidadesByPlanta.get(plantaId) ?? [];
+}
+
 function hydrateVinculoB2B(v: VinculoB2B, idx: DatasetIndexes): VinculoB2BDetalle | null {
   const proveedor = idx.empresaById.get(v.proveedor_empresa_id);
   const cliente = idx.empresaById.get(v.cliente_empresa_id);

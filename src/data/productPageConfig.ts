@@ -226,11 +226,19 @@ const PROCESO_META_BY_PRODUCT: Record<
     },
     'petroquimica-refinacion-conversion-campana': {
       etiqueta: 'Refinación de conversión total (Coker, FCC y ULSD)',
-      etiquetaCorta: 'Refinación de crudo',
+      etiquetaCorta: 'Refinación Campana',
       ubicacion: 'Refinería Campana · AXION energy / PAE (Buenos Aires)',
       ubicacionCorta: 'AXION · Campana',
       categoriaKicker: 'Refinación',
       formulaTag: 'ULSD / Naftas / Coque',
+    },
+    'petroquimica-refinacion-la-plata': {
+      etiqueta: 'Refinación de conversión profunda (Topping A/C/D, Coqueo y FCC)',
+      etiquetaCorta: 'Refinación La Plata',
+      ubicacion: 'Complejo Industrial La Plata (YPF CILP · Ensenada)',
+      ubicacionCorta: 'YPF CILP · Ensenada',
+      categoriaKicker: 'Refinación',
+      formulaTag: 'Crudo · ULSD / Coque',
     },
   },
   'glp-gas-natural': {
@@ -319,6 +327,8 @@ const NCM_LABELS: Record<string, string> = {
   '7901.11': 'Zinc en bruto sin alear >= 99,99% SHG (HS 7901.11)',
   '7901.12': 'Zinc en bruto sin alear < 99,99% (HS 7901.12)',
   '7308.90': 'Estructuras y partes de hierro o acero (HS 7308.90)',
+  '7208': 'Laminados planos de acero en caliente >= 600 mm (HS 7208)',
+  '7207': 'Semielaborados y planchones de hierro o acero sin alear (HS 7207)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {

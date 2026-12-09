@@ -179,6 +179,33 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-refinacion-conversion-campana',
     };
   }
+  if (id === 'ypf-refineria-la-plata' || n.includes('refinería la plata') || n.includes('refineria la plata')) {
+    return {
+      badge: 'Refinería La Plata',
+      summary:
+        'Mayor refinería de la Argentina (Complejo Industrial La Plata, 198,9 kbbl/d nominales; 190,2 kbbl/d procesados en 2025): 3 Topping, 2 Vacío, 2 Coqueo Retardado, 2 FCC, hidrotratamiento ULSD y 2 Platforming integrados con YPF CIE y La Plata Cogeneración (218 MW / 400 t/h vapor).',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-refinacion-la-plata',
+    };
+  }
+  if (id === 'signar-refineria-dock-sud' || n.includes('dock sud')) {
+    return {
+      badge: 'Refinería Dock Sud',
+      summary:
+        'Mayor refinería privada de la Argentina (Refinería Buenos Aires, Signar Energy S.A.U. / licencia Shell): más de 100.000 barriles/día de procesamiento y más de 440.000 m³ de almacenamiento integrado en Dock Sud.',
+      hasExact3D: false,
+      preferredProcesoId: 'petroquimica-refinacion-la-plata',
+    };
+  }
+  if (id === 'ternium-general-savio-ramallo' || planta.producto_id === 'siderurgia-acero') {
+    return {
+      badge: 'Siderurgia · BF/BOF',
+      summary:
+        'Complejo siderúrgico integrado de Ternium Argentina (Planta General Savio, 3,0 Mt/año terminados): coquería (1,04 Mt/a), sínter (1,48 Mt/a), altos hornos (2,21 Mt/a), acería BOF (3,50 Mt/a), colada continua, laminación caliente/frío, central térmica 108 MW y escoria granulada a Loma Negra Ramallo.',
+      hasExact3D: false,
+      preferredProcesoId: 'siderurgia-alto-horno-bof-ramallo',
+    };
+  }
 
   // Polipropileno (Luján de Cuyo y Ensenada)
   if (id === 'ypf-cilc-lujan-de-cuyo') {

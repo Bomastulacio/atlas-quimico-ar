@@ -68,7 +68,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(santaFe.secundarios.map((p) => p.producto_id)).toContain('biodiesel');
   });
 
-  it('valida las 24 cadenas completas con procesos, pasos y comercio exterior verificados', () => {
+  it('valida las 25 cadenas completas con procesos, pasos y comercio exterior verificados', () => {
     const expectedIds = [
       'aluminio',
       'litio',
@@ -94,8 +94,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'aceite-oliva',
       'farmoquimica-ifa',
       'galvanizado-caliente',
+      'siderurgia-acero',
     ];
-    expect(getProductos()).toHaveLength(24);
+    expect(getProductos()).toHaveLength(25);
 
     for (const id of expectedIds) {
       const ficha = getFichaProducto(id);
@@ -117,6 +118,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'petroquimica-reformado-btx-ensenada',
       'petroquimica-estireno-poliestireno-sbr',
       'petroquimica-refinacion-conversion-campana',
+      'petroquimica-refinacion-la-plata',
     ]);
     expect(getFichaProducto('glp-gas-natural')?.procesos.map((p) => p.proceso.proceso_id)).toEqual([
       'glp-fraccionamiento-austral',
@@ -153,11 +155,11 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(44);
-    expect(getDepartamentos()).toHaveLength(44);
+    expect(resumen.departamentosConDatos).toBe(45);
+    expect(getDepartamentos()).toHaveLength(45);
   });
 
-  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 54 plantas', () => {
+  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 57 plantas', () => {
     const continental = getGeoContinental();
     const antartida = getGeoAntartidaIslas();
     const manifestGeo = getGeoManifest();
@@ -174,16 +176,16 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(54);
+    expect(totalPlantas).toBe(57);
   });
 
-  it('alinea 1:1 los 44 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
+  it('alinea 1:1 los 45 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
     const deptGeo = getGeoDepartamentos();
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(44);
-    expect(deptData).toHaveLength(44);
+    expect(deptGeo.features).toHaveLength(45);
+    expect(deptData).toHaveLength(45);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -194,14 +196,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(44);
+    expect(searchDeptItems).toHaveLength(45);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(56);
+    expect(empresas).toHaveLength(58);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(40);
+    expect(operadorasConPlanta).toHaveLength(42);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -212,7 +214,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(56);
+    expect(searchEmpItems).toHaveLength(58);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -220,8 +222,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(56);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(54);
+    expect(cov.totales.empresasVerificadas).toBe(58);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(57);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -232,7 +234,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('valida el snapshot bursátil y las conversiones ARS/USD por tipo de dólar (CCL, MEP, Oficial)', () => {
     const snap = getMercadoSnapshot();
-    expect(snap.empresas).toHaveLength(14);
+    expect(snap.empresas).toHaveLength(16);
     expect(snap.tipos_cambio.map((t) => t.casa)).toEqual(
       expect.arrayContaining(['contadoconliqui', 'bolsa', 'oficial', 'usd_brl'])
     );
@@ -263,7 +265,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('construye los datos del comparador de productos, provincias y cadena de valor transversal (Etapa 9)', () => {
     const prodComp = getComparadorProductosData();
-    expect(prodComp).toHaveLength(24);
+    expect(prodComp).toHaveLength(25);
     const al = prodComp.find((p) => p.producto.producto_id === 'aluminio')!;
     expect(al.proceso?.energia_especifica.estado).toBe('dato');
     expect(al.ultimoComexUsd?.saldo_comercial.estado).toBe('dato');
@@ -292,9 +294,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 32 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
+  it('valida los 34 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
     const pfds = getPfdProcesos();
-    expect(pfds).toHaveLength(32);
+    expect(pfds).toHaveLength(34);
 
     for (const pfd of pfds) {
       expect(pfd.equipos.length).toBeGreaterThanOrEqual(7);
@@ -336,9 +338,10 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const bahiaBlanca = deptos.find((d) => d.departamento.departamento_id === '06056')!;
     expect(susques.rutasPorProducto.litio[0].procesoId).toBe('litio-salmuera-carbonatacion');
     expect(antofagasta.rutasPorProducto.litio[0].procesoId).toBe('litio-dle-adsorcion');
-    // Independencia territorial por localidad vía unidades_planta (Ensenada BTX ≠ Bahía Blanca PE/PVC)
+    // Independencia territorial por localidad vía unidades_planta (Ensenada BTX + Refinería La Plata ≠ Bahía Blanca PE/PVC)
     expect(ensenada.rutasPorProducto.petroquimica.map((r) => r.procesoId)).toEqual([
       'petroquimica-reformado-btx-ensenada',
+      'petroquimica-refinacion-la-plata',
     ]);
     expect(bahiaBlanca.rutasPorProducto.petroquimica.map((r) => r.procesoId)).toEqual([
       'petroquimica-steam-cracking-polietileno',
@@ -397,19 +400,19 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf).toBeDefined();
     expect(ypf.empresa.cuit).toBe('30-54668997-9');
     expect(ypf.provincias.map((p) => p.provincia_id).sort()).toEqual(['06', '50', '58']);
-    expect(ypf.plantas).toHaveLength(4);
-    expect(ypf.unidadesCount).toBe(9);
+    expect(ypf.plantas).toHaveLength(5);
+    expect(ypf.unidadesCount).toBe(11);
     expect(ypf.complejosPorProvincia).toHaveLength(3);
     expect(ypf.mercado?.ticker).toBe('YPF');
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 53 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 55 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(53);
+    expect(conCuit).toHaveLength(55);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -519,20 +522,20 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 56 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
+  it('valida los 58 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(56);
+    expect(empresas).toHaveLength(58);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
       expect(logo, `Falta logo PNG para ${emp.empresa_id}`).not.toBeNull();
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(56);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(58);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
-    expect(multiPlant).toEqual(['06056', '06245', '50063', '58014', '58035', '82084', '82119']);
+    expect(multiPlant).toEqual(['06056', '06245', '06665', '50063', '58014', '58035', '82084', '82119']);
   });
 
   it('verifica empresas relacionadas y red B2B del Polo Petroquímico (TGS, Central Puerto, Solalban, Transener)', () => {
@@ -682,9 +685,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
   });
 
-  it('valida las 24 muestras visuales de productos en WebP + PNG (320x320)', () => {
+  it('valida las 25 muestras visuales de productos en WebP + PNG (320x320)', () => {
     const productos = getProductos();
-    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(24);
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(25);
     for (const prod of productos) {
       const spec = getProductSpecimen(prod.producto_id);
       expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
@@ -759,5 +762,37 @@ describe('Capa única de acceso a datos (src/data)', () => {
         ).toBe(activeDepts.has(feat.properties.id));
       }
     }
+
+    // 6) Regresión Tanda 1A: Ternium Ramallo (polo 2 plantas + escoria Loma Negra), YPF CILP (Ensenada 3 plantas + YPF Luz), Signar Dock Sud (Avellaneda)
+    const ternium = getFichaEmpresa('ternium-argentina-sa')!;
+    expect(ternium.empresa.cuit).toBe('30-51688824-1');
+    expect(ternium.mercado?.ticker).toBe('TXAR');
+    expect(ternium.plantas.map((p) => p.planta_id)).toEqual(['ternium-general-savio-ramallo']);
+    expect(ternium.vinculosComoProveedor.map((v) => v.vinculo_id)).toContain('b2b-ternium-lomanegra-escoria-ramallo');
+
+    const signar = getFichaEmpresa('signar-energy-sau')!;
+    expect(signar.empresa.cuit).toBe('30-50672680-4');
+    expect(signar.plantas.map((p) => p.planta_id)).toEqual(['signar-refineria-dock-sud']);
+
+    const ypf = getFichaEmpresa('ypf-sa')!;
+    expect(ypf.plantas.map((p) => p.planta_id)).toContain('ypf-refineria-la-plata');
+    expect(ypf.vinculosComoCliente.map((v) => v.vinculo_id)).toContain('b2b-ypfluz-ypf-cogeneracion-laplata');
+    const oldelvalYpf = ypf.vinculosComoCliente.find((v) => v.vinculo_id === 'b2b-oldelval-ypf-oleoducto');
+    expect(oldelvalYpf?.planta_cliente_id).toBe('ypf-refineria-la-plata');
+
+    const depts = getMapaDepartamentosData();
+    const ramallo = depts.find((d) => d.departamento.departamento_id === '06665')!;
+    expect(ramallo.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'loma-negra-ramallo-ba',
+      'ternium-general-savio-ramallo',
+    ]);
+    const ensenada = depts.find((d) => d.departamento.departamento_id === '06245')!;
+    expect(ensenada.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'petrocuyo-ensenada',
+      'ypf-cie-ensenada',
+      'ypf-refineria-la-plata',
+    ]);
+    const avellaneda = depts.find((d) => d.departamento.departamento_id === '06035')!;
+    expect(avellaneda.plantas.map((p) => p.planta_id)).toEqual(['signar-refineria-dock-sud']);
   });
 });

@@ -245,14 +245,31 @@ export const ProductHeroContext = memo(function ProductHeroContext({
           scope: 'proceso',
         });
       } else if (pr?.baseCalculo) {
-        const [firstPart, ...restParts] = pr.baseCalculo.split('(');
-        list.push({
-          label: 'Base de cálculo PFD',
-          value: firstPart!.trim(),
-          sublabel: restParts.length > 0 ? restParts.join('(').replace(/\)$/, '').trim() : pr.meta?.etiquetaCorta ?? 'Balance de masa ISO 10628',
-          valueClass: 'text-ink',
-          scope: 'proceso',
-        });
+        const isSharedOtherCity =
+          resolved.routePlantas.length > 1 &&
+          pr.meta?.ubicacionCorta &&
+          !pr.meta.ubicacionCorta.toLowerCase().includes(pl.localidad.split(',')[0]!.trim().toLowerCase());
+        if (!isSharedOtherCity) {
+          const [firstPart, ...restParts] = pr.baseCalculo.split('(');
+          list.push({
+            label: 'Base de cálculo PFD',
+            value: firstPart!.trim(),
+            sublabel:
+              restParts.length > 0
+                ? restParts.join('(').replace(/\)$/, '').trim()
+                : pr.meta?.etiquetaCorta ?? 'Balance de masa ISO 10628',
+            valueClass: 'text-ink',
+            scope: 'proceso',
+          });
+        } else {
+          list.push({
+            label: 'Proceso operativo',
+            value: pr.meta?.categoriaKicker ?? pr.meta?.etiquetaCorta ?? pr.nombre,
+            sublabel: 'Esquema técnico de referencia ISO 10628',
+            valueClass: 'text-ink',
+            scope: 'proceso',
+          });
+        }
       }
     } else if (pr) {
       if (pr.energiaTexto) {
