@@ -461,8 +461,11 @@ async function computeFollowUpChecklist(rootDir: string, spec: TandaSpec): Promi
       path.join(rootDir, 'public', 'logos', 'empresas', 'manifest.json'),
       'utf-8'
     );
-    const logosManifest = JSON.parse(logosManifestRaw) as { empresas?: Record<string, unknown> };
-    const existingLogos = new Set(Object.keys(logosManifest.empresas ?? {}));
+    const logosManifest = JSON.parse(logosManifestRaw) as {
+      logos?: Record<string, unknown>;
+      empresas?: Record<string, unknown>;
+    };
+    const existingLogos = new Set(Object.keys(logosManifest.logos ?? logosManifest.empresas ?? {}));
     for (const emp of spec.empresas) {
       if (!existingLogos.has(emp.empresa_id)) {
         hints.push(

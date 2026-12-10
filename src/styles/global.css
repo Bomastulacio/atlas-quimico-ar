@@ -915,16 +915,63 @@
   will-change: transform;
 }
 
+/* Lienzo técnico punteado para diagramas de relación empresaria (referencia Clerk / Vercel en porcelana celeste) */
+.atlas-drafting-grid {
+  background-color: #fafdfe;
+  background-image: radial-gradient(rgba(12, 29, 51, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes atlas-edge-dash-flow {
+  from {
+    stroke-dashoffset: 24;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes atlas-b2b-stage-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.atlas-edge-flow {
+  stroke-dasharray: 5 7;
+  animation: atlas-edge-dash-flow 1.15s linear infinite;
+}
+
+.atlas-b2b-stage-enter {
+  animation: atlas-b2b-stage-in 180ms var(--ease-out) both;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .atlas-ticker:hover .atlas-ticker-track {
     animation-play-state: paused;
+  }
+
+  .atlas-b2b-node:hover {
+    border-color: rgba(14, 107, 168, 0.62);
+    box-shadow:
+      0 0 0 1px rgba(14, 107, 168, 0.18),
+      0 8px 20px -10px rgba(12, 29, 51, 0.22);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .atlas-hero-lead,
   .atlas-hero-support,
-  .atlas-hero-cta {
+  .atlas-hero-cta,
+  .atlas-edge-flow,
+  .atlas-b2b-stage-enter {
     animation: none;
   }
 

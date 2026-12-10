@@ -314,6 +314,29 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.signarenergy.com/'],
     domain: 'signarenergy.com',
   },
+  'papel-misionero-saifc': {
+    wikimediaFiles: ['File:Arcor_logo.svg', 'File:Logo_Arcor.svg'],
+    webPages: ['https://www.arcor.com/ar/nuestros-negocios-packaging'],
+    domain: 'arcor.com',
+  },
+  'jucofer-coop-ltda': {
+    directUrls: ['https://jucofer.com.ar/wp-content/uploads/2019/02/logo_a70.png'],
+    webPages: ['https://jucofer.com.ar/'],
+    domain: 'jucofer.com.ar',
+  },
+  'diclas-sa': {
+    directUrls: [
+      'https://www.diclas.com.ar/logo-diclas.png',
+      'https://www.diclas.com.ar/logo-diclas.svg',
+    ],
+    webPages: ['https://www.diclas.com.ar/'],
+    domain: 'diclas.com.ar',
+  },
+  'algoservicios-sa': {
+    directUrls: ['https://algoservicios.com.ar/wp-content/uploads/2020/03/Logoblanco.png'],
+    webPages: ['https://algoservicios.com.ar/'],
+    domain: 'algoservicios.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

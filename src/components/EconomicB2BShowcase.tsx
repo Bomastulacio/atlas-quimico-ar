@@ -5,6 +5,7 @@ import {
   useReducedMotion,
 } from 'motion/react';
 import {
+  ArrowLeft,
   ArrowRight,
   Globe,
   RefreshCw,
@@ -27,6 +28,7 @@ import type {
   VinculoB2BDetalle,
 } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
+import { B2B_EDGE_META, shortCompanyLabel } from '@/lib/b2bGraphLayout';
 import { CompanyLogo } from './CompanyLogo';
 import { CompaniesMarketTicker } from './CompaniesMarketTicker';
 import { InteractiveCardCarousel } from './InteractiveCardCarousel';
@@ -206,77 +208,139 @@ const ListedCompanyCard = memo(function ListedCompanyCard({
   );
 });
 
-const VinculoB2BCard = memo(function VinculoB2BCard({ item }: { item: VinculoB2BDetalle }) {
+const B2B_PAGE_SIZE = 6;
+
+const B2BHomeCircuitStage = memo(function B2BHomeCircuitStage({
+  item,
+}: {
+  item: VinculoB2BDetalle;
+}) {
+  const meta = B2B_EDGE_META[item.tipo_vinculo];
   const volumenText =
     item.volumen.estado === 'dato'
       ? `${item.volumen.valor.toLocaleString('es-AR')} ${item.volumen.unidad}`
       : null;
 
+  const relacionLabel =
+    item.relacion_societaria === 'controlada'
+      ? 'Controlada'
+      : item.relacion_societaria === 'vinculada_jv'
+        ? 'Vinculada / JV'
+        : 'Tercero verificable';
+
   return (
-    <div className="atlas-surface rounded-lg bg-[#F7FBFF]/80 p-3.5 transition-colors duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:bg-white">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-[11.5px]">
-        <span className="inline-flex items-center gap-1.5 rounded-sm bg-[#EBF4FC] px-2.5 py-0.5 font-medium text-cobalt">
-          <span>{VINCULO_SHORT_LABEL[item.tipo_vinculo]}</span>
-        </span>
-        <span className="text-ink-muted tabular-nums">
-          {item.relacion_societaria === 'controlada'
-            ? 'Sociedad controlada'
-            : item.relacion_societaria === 'vinculada_jv'
-              ? 'Vinculada / JV'
-              : 'Tercero verificable'}{' '}
-          · {item.procedencia.anio}
-        </span>
-      </div>
-
-      <div className="mt-2.5 grid items-center gap-2 sm:grid-cols-[1fr_auto_1fr]">
-        <a
-          href={`/empresas/${item.proveedor.empresa_id}`}
-          className="group flex min-w-0 items-center gap-2.5 rounded-lg border border-rule/70 bg-white px-2.5 py-2 transition-colors hover:border-cobalt/50"
+    <div className="overflow-hidden rounded-[6px] border border-rule bg-white">
+      {/* Escenario arquitectónico punteado estilo Clerk / Vercel */}
+      <div className="atlas-drafting-grid relative px-4 py-5 sm:px-5">
+        <div
+          key={item.vinculo_id}
+          className="atlas-b2b-stage-enter grid items-center gap-3 sm:grid-cols-[minmax(0,1fr)_116px_minmax(0,1fr)]"
         >
-          <CompanyLogo
-            empresaId={item.proveedor.empresa_id}
-            empresaNombre={item.proveedor.razon_social}
-            size="sm"
-          />
-          <div className="min-w-0">
-            <p className="truncate text-[13px] font-medium text-ink group-hover:text-cobalt">
-              {item.proveedor.razon_social}
-            </p>
-            <p className="truncate text-[11px] text-ink-muted tabular-nums">
-              {item.proveedor.cuit ? `CUIT ${item.proveedor.cuit}` : 'Proveedor'}
-            </p>
-          </div>
-        </a>
+          {/* Nodo proveedor */}
+          <a
+            href={`/empresas/${item.proveedor.empresa_id}`}
+            className="atlas-b2b-node bencho-press group flex min-w-0 items-center gap-2.5 rounded-[6px] border border-rule bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(12,29,51,0.05),0_4px_12px_-6px_rgba(12,29,51,0.1)]"
+          >
+            <div className="shrink-0">
+              <CompanyLogo
+                empresaId={item.proveedor.empresa_id}
+                empresaNombre={item.proveedor.razon_social}
+                size="sm"
+                eager
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium leading-tight text-ink transition-colors duration-150 group-hover:text-cobalt">
+                {shortCompanyLabel(item.proveedor.razon_social)}
+              </p>
+              <p className="mt-0.5 truncate text-[11px] leading-tight text-ink-muted tabular-nums">
+                {item.proveedor.cuit ? `CUIT ${item.proveedor.cuit}` : 'Proveedor verificado'}
+              </p>
+            </div>
+          </a>
 
-        <div className="hidden items-center justify-center px-1 text-ochre-metal sm:flex">
-          <ArrowRight className="h-4 w-4" />
+          {/* Conector SVG con pulso direccional sutil (GPU compositor, respeta reduced-motion) */}
+          <div className="flex flex-col items-center justify-center">
+            <span
+              className="mb-1 text-[10.5px] font-medium tracking-[-0.005em]"
+              style={{ color: meta.color }}
+            >
+              {VINCULO_SHORT_LABEL[item.tipo_vinculo]}
+            </span>
+            <svg
+              viewBox="0 0 116 18"
+              className="h-[18px] w-full max-w-[116px] overflow-visible"
+              aria-hidden="true"
+            >
+              <line
+                x1="4"
+                y1="9"
+                x2="108"
+                y2="9"
+                stroke={meta.color}
+                strokeWidth="1.6"
+                strokeLinecap="round"
+              />
+              <line
+                x1="4"
+                y1="9"
+                x2="108"
+                y2="9"
+                stroke="#FFFFFF"
+                strokeOpacity="0.82"
+                strokeWidth="1.4"
+                strokeLinecap="round"
+                className="atlas-edge-flow"
+              />
+              <circle cx="4" cy="9" r="2.6" fill={meta.color} />
+              <path
+                d="M 103 5 L 111 9 L 103 13"
+                fill="none"
+                stroke={meta.color}
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </div>
+
+          {/* Nodo cliente */}
+          <a
+            href={`/empresas/${item.cliente.empresa_id}`}
+            className="atlas-b2b-node bencho-press group flex min-w-0 items-center gap-2.5 rounded-[6px] border border-rule bg-white px-3 py-2.5 shadow-[0_1px_2px_rgba(12,29,51,0.05),0_4px_12px_-6px_rgba(12,29,51,0.1)]"
+          >
+            <div className="shrink-0">
+              <CompanyLogo
+                empresaId={item.cliente.empresa_id}
+                empresaNombre={item.cliente.razon_social}
+                size="sm"
+                eager
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-[13px] font-medium leading-tight text-ink transition-colors duration-150 group-hover:text-cobalt">
+                {shortCompanyLabel(item.cliente.razon_social)}
+              </p>
+              <p className="mt-0.5 truncate text-[11px] leading-tight text-ink-muted tabular-nums">
+                {item.plantaCliente?.localidad ??
+                  (item.cliente.cuit ? `CUIT ${item.cliente.cuit}` : 'Operadora cliente')}
+              </p>
+            </div>
+          </a>
         </div>
-
-        <a
-          href={`/empresas/${item.cliente.empresa_id}`}
-          className="group flex min-w-0 items-center gap-2.5 rounded-lg border border-rule/70 bg-white px-2.5 py-2 transition-colors hover:border-cobalt/50"
-        >
-          <CompanyLogo
-            empresaId={item.cliente.empresa_id}
-            empresaNombre={item.cliente.razon_social}
-            size="sm"
-          />
-          <div className="min-w-0">
-            <p className="truncate text-[13px] font-medium text-ink group-hover:text-cobalt">
-              {item.cliente.razon_social}
-            </p>
-            <p className="truncate text-[11px] text-ink-muted tabular-nums">
-              {item.plantaCliente?.localidad ??
-                (item.cliente.cuit ? `CUIT ${item.cliente.cuit}` : 'Operadora cliente')}
-            </p>
-          </div>
-        </a>
       </div>
 
-      <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[12px]">
-        <p className="text-ink-muted">{item.insumo_o_servicio}</p>
+      {/* Pie técnico compacto de 1 fila sin recuadros extra */}
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-rule/80 bg-white px-4 py-2.5 text-[12.5px]">
+        <p className="min-w-0 flex-1 text-ink">
+          <span className="font-medium">{item.insumo_o_servicio}</span>
+          <span className="text-ink-muted">
+            {' · '}
+            {relacionLabel} · {item.procedencia.anio}
+          </span>
+        </p>
         {volumenText && (
-          <span className="shrink-0 rounded-md border border-emerald-react/25 bg-[#E7F6F1] px-2 py-0.5 font-medium text-emerald-react tabular-nums">
+          <span className="shrink-0 font-medium text-emerald-react tabular-nums">
             {volumenText}
           </span>
         )}
@@ -292,6 +356,8 @@ export function EconomicB2BShowcase({
 }: EconomicB2BShowcaseProps) {
   const prefersReduced = useReducedMotion() ?? false;
   const [b2bFilter, setB2bFilter] = useState<B2BFilter>('todos');
+  const [b2bPage, setB2bPage] = useState(0);
+  const [activeVinculoId, setActiveVinculoId] = useState<string | null>(null);
   const [activeGrupoIdx, setActiveGrupoIdx] = useState(0);
 
   const {
@@ -332,6 +398,31 @@ export function EconomicB2BShowcase({
     () => redData.vinculos.filter((v) => matchesB2BFilter(v, b2bFilter)),
     [redData.vinculos, b2bFilter]
   );
+
+  const totalB2BPages = Math.max(1, Math.ceil(filteredVinculos.length / B2B_PAGE_SIZE));
+  const safeB2BPage = Math.min(b2bPage, totalB2BPages - 1);
+  const pagedVinculos = useMemo(
+    () =>
+      filteredVinculos.slice(
+        safeB2BPage * B2B_PAGE_SIZE,
+        safeB2BPage * B2B_PAGE_SIZE + B2B_PAGE_SIZE
+      ),
+    [filteredVinculos, safeB2BPage]
+  );
+
+  const activeVinculo = useMemo(() => {
+    if (activeVinculoId) {
+      const hit = filteredVinculos.find((v) => v.vinculo_id === activeVinculoId);
+      if (hit) return hit;
+    }
+    return pagedVinculos[0] ?? filteredVinculos[0] ?? null;
+  }, [activeVinculoId, filteredVinculos, pagedVinculos]);
+
+  const handleSelectB2BFilter = useCallback((next: B2BFilter) => {
+    setB2bFilter(next);
+    setB2bPage(0);
+    setActiveVinculoId(null);
+  }, []);
 
   const grupos = redData.gruposMultiCuit;
   const stackedGrupos = useMemo(() => {
@@ -523,23 +614,34 @@ export function EconomicB2BShowcase({
                   ductos y ferrocarriles.
                 </p>
               </div>
-              <span className="rounded-sm bg-[#FDF0E9] px-3 py-1 text-[12px] font-medium text-ochre-metal tabular-nums">
-                {filteredVinculos.length} vínculos mostrados
-              </span>
+              <a
+                href="/empresas#red-b2b"
+                className="bencho-press inline-flex items-center gap-1.5 rounded-[4px] border border-rule bg-white px-3 py-1.5 text-[12.5px] font-medium text-cobalt transition-colors duration-150 hover:border-cobalt"
+              >
+                <span>Ver diagrama de red</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
             </div>
 
-            <div className="atlas-no-scrollbar mt-4 flex items-center gap-1.5 overflow-x-auto pb-1">
+            {/* Filtros editoriales por subrayado (sin sopa de píldoras) */}
+            <div
+              className="atlas-no-scrollbar mt-3 flex items-center gap-4 overflow-x-auto border-b border-rule"
+              role="tablist"
+              aria-label="Filtrar vínculos B2B por categoría"
+            >
               {B2B_FILTER_TABS.map((tab) => {
                 const active = b2bFilter === tab.id;
                 return (
                   <button
                     key={tab.id}
                     type="button"
-                    onClick={() => setB2bFilter(tab.id)}
-                    className={`shrink-0 cursor-pointer rounded-full border px-3 py-1 text-[12.5px] font-medium transition-colors ${
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => handleSelectB2BFilter(tab.id)}
+                    className={`relative -mb-px shrink-0 cursor-pointer border-b-2 pb-2.5 pt-1 text-[12.5px] font-medium transition-colors duration-150 ${
                       active
-                        ? 'border-cobalt bg-cobalt text-white'
-                        : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt/50 hover:text-ink'
+                        ? 'border-cobalt text-ink'
+                        : 'border-transparent text-ink-muted hover:text-ink'
                     }`}
                   >
                     {tab.label}
@@ -548,10 +650,114 @@ export function EconomicB2BShowcase({
               })}
             </div>
 
-            <div className="mt-4 grid max-h-[430px] gap-3 overflow-y-auto pr-1">
-              {filteredVinculos.map((item) => (
-                <VinculoB2BCard key={item.vinculo_id} item={item} />
-              ))}
+            {/* Escenario interactivo del circuito seleccionado */}
+            {activeVinculo && (
+              <div className="mt-4">
+                <B2BHomeCircuitStage item={activeVinculo} />
+              </div>
+            )}
+
+            {/* Ledger editorial limpio de 6 filas por página (sin scrollbar interno) */}
+            <div className="mt-3 overflow-hidden rounded-[6px] border border-rule bg-white">
+              <ul className="divide-y divide-rule/75">
+                {pagedVinculos.map((item) => {
+                  const isActive = activeVinculo?.vinculo_id === item.vinculo_id;
+                  const meta = B2B_EDGE_META[item.tipo_vinculo];
+                  const volumenShort =
+                    item.volumen.estado === 'dato'
+                      ? `${item.volumen.valor.toLocaleString('es-AR')} ${item.volumen.unidad}`
+                      : meta.shortLabel;
+
+                  return (
+                    <li key={item.vinculo_id}>
+                      <button
+                        type="button"
+                        onClick={() => setActiveVinculoId(item.vinculo_id)}
+                        className={`relative flex w-full cursor-pointer items-center justify-between gap-3 px-3.5 py-2.5 text-left transition-colors duration-150 ${
+                          isActive
+                            ? 'bg-stone-tint text-ink'
+                            : 'bg-white text-ink hover:bg-stone-tint/60'
+                        }`}
+                      >
+                        {isActive && (
+                          <span
+                            className="absolute bottom-0 left-0 top-0 w-[2px] bg-cobalt"
+                            aria-hidden="true"
+                          />
+                        )}
+                        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                          <span
+                            className="h-1.5 w-1.5 shrink-0 rounded-full"
+                            style={{ backgroundColor: meta.color }}
+                            aria-hidden="true"
+                          />
+                          <CompanyLogo
+                            empresaId={item.proveedor.empresa_id}
+                            empresaNombre={item.proveedor.razon_social}
+                            size="xs"
+                          />
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-[12.5px] font-medium text-ink">
+                              {shortCompanyLabel(item.proveedor.razon_social)}
+                              <span className="mx-1.5 text-ink-muted">→</span>
+                              {shortCompanyLabel(item.cliente.razon_social)}
+                            </p>
+                            <p className="truncate text-[11.5px] text-ink-muted">
+                              {item.insumo_o_servicio}
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          className="shrink-0 text-[11.5px] font-medium tabular-nums"
+                          style={{
+                            color: item.volumen.estado === 'dato' ? '#0D8A6A' : '#48627F',
+                          }}
+                        >
+                          {volumenShort}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+
+              {/* Paginación compacta de ancho fijo */}
+              <div className="flex items-center justify-between border-t border-rule bg-stone-tint/50 px-3.5 py-2 text-[12px] text-ink-muted tabular-nums">
+                <span>
+                  {filteredVinculos.length === 0
+                    ? '0 vínculos'
+                    : `${safeB2BPage * B2B_PAGE_SIZE + 1}–${Math.min(
+                        (safeB2BPage + 1) * B2B_PAGE_SIZE,
+                        filteredVinculos.length
+                      )} de ${filteredVinculos.length} vínculos`}
+                </span>
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={safeB2BPage === 0}
+                    onClick={() => {
+                      setB2bPage((p) => Math.max(0, p - 1));
+                      setActiveVinculoId(null);
+                    }}
+                    aria-label="Página anterior de vínculos B2B"
+                    className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:cursor-default disabled:opacity-40"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                  </button>
+                  <button
+                    type="button"
+                    disabled={safeB2BPage >= totalB2BPages - 1}
+                    onClick={() => {
+                      setB2bPage((p) => Math.min(totalB2BPages - 1, p + 1));
+                      setActiveVinculoId(null);
+                    }}
+                    aria-label="Página siguiente de vínculos B2B"
+                    className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:cursor-default disabled:opacity-40"
+                  >
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
 

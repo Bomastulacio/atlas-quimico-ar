@@ -298,6 +298,51 @@ export function getPlantLocalActivity(
       hasExact3D: true,
     };
   }
+  if (id === 'papel-misionero-puerto-mineral') {
+    return {
+      badge: 'Kraft · Papel Misionero',
+      summary:
+        'Complejo foresto-industrial integrado de Grupo Arcor en Puerto Mineral (Puerto Leoni): digestión Kraft de fibra virgen de pino, papeles Kraft Linerboard y Sack Kraft y bolsas industriales multipliego.',
+      hasExact3D: true,
+      preferredProcesoId: 'celulosa-kraft-blanqueada',
+    };
+  }
+  if (id === 'jucofer-villa-del-rosario') {
+    return {
+      badge: 'Cítricos · JUCOFER',
+      summary:
+        'Planta agroindustrial cooperativa en Villa del Rosario (Depto. Federación): extracción de jugos cítricos concentrados y recuperación de aceites esenciales de naranja, mandarina, pomelo y limón.',
+      hasExact3D: true,
+      preferredProcesoId: 'citricos-aceite-jugo-concordia',
+    };
+  }
+  if (id === 'diclas-deslintado-villa-angela') {
+    return {
+      badge: 'Deslintado H2SO4',
+      summary:
+        'Planta química de Diclas S.A. en Villa Ángela (RN 95 Km 1026,5): deslintado químico de semilla de algodón con ácido sulfúrico controlado, curado fungicida y laboratorio propio de poder germinativo.',
+      hasExact3D: true,
+      preferredProcesoId: 'algodon-desmote-refinacion-celulosa',
+    };
+  }
+  if (id === 'marfra-desmotadora-saenz-pena') {
+    return {
+      badge: 'Desmote · MARFRA',
+      summary:
+        'Planta desmotadora industrial de MARFRA S.A. en Presidencia Roque Sáenz Peña (RN 16 Km 167): separación mecánica de fibra de celulosa y semilla de algodón en bruto y prensado en fardos.',
+      hasExact3D: true,
+      preferredProcesoId: 'algodon-desmote-refinacion-celulosa',
+    };
+  }
+  if (id === 'algoservicios-desmotadora-bandera') {
+    return {
+      badge: 'Desmote · Bandera',
+      summary:
+        'Planta desmotadora y base operativa algodonera de Algoservicios S.A. (ASSA) en Bandera (Depto. Belgrano, primer departamento productor de algodón de Santiago del Estero).',
+      hasExact3D: true,
+      preferredProcesoId: 'algodon-desmote-refinacion-celulosa',
+    };
+  }
 
   const fallbackBadge = producto ? shortChainLabel(producto) : planta.localidad;
   return {

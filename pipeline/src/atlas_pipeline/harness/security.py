@@ -128,6 +128,12 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.techint.com",
         "www.tecpetrol.com",
         "www.ypfluz.com",
+        # Operadores auditados (Tanda 1B — cierre de 5 departamentos)
+        "www.arcor.com",
+        "jucofer.com.ar",
+        "camaraalgodonera.com.ar",
+        "www.diclas.com.ar",
+        "algoservicios.com.ar",
     }
 )
 

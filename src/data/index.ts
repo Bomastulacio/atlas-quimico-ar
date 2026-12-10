@@ -1779,3 +1779,139 @@ export function getRedIndustrialHomeData(): RedIndustrialHomeData {
   };
   return cachedRedIndustrialHome;
 }
+
+export interface B2BGraphNode {
+  empresa_id: string;
+  razon_social: string;
+  cuit: string | null;
+  rol_societario: Empresa['rol_societario'];
+  empresa_matriz_id: string | null;
+  participacion_matriz_pct: number | null;
+  tipo_capital: Empresa['tipo_capital'];
+  plantasCount: number;
+  provinciasNombres: string[];
+  productoPrincipalId: string | null;
+  productoPrincipalIcono: string | null;
+  ticker: string | null;
+}
+
+export interface B2BGraphEdge {
+  vinculo_id: string;
+  proveedor_empresa_id: string;
+  cliente_empresa_id: string;
+  tipo_vinculo: VinculoB2B['tipo_vinculo'];
+  insumo_o_servicio: string;
+  relacion_societaria: VinculoB2B['relacion_societaria'];
+  producto_id: string | null;
+  producto_nombre: string | null;
+  planta_cliente_id: string | null;
+  planta_cliente_nombre: string | null;
+  volumen_label: string | null;
+  cita_ubicacion: string;
+  fuente_nombre: string;
+  anio: number;
+}
+
+export interface B2BCorporateEdge {
+  id: string;
+  matriz_empresa_id: string;
+  filial_empresa_id: string;
+  participacion_pct: number | null;
+  rol_filial: Empresa['rol_societario'];
+}
+
+export interface B2BNetworkGraphData {
+  nodes: B2BGraphNode[];
+  edges: B2BGraphEdge[];
+  corporateEdges: B2BCorporateEdge[];
+}
+
+let cachedB2BNetworkGraph: B2BNetworkGraphData | null = null;
+
+/**
+ * Construye el grafo serializable completo de relaciones B2B y societarias (matriz-filial)
+ * en O(N) a partir de `loadIndexes()` para alimentar diagramas interactivos sin hardcodear nodos.
+ */
+export function getB2BNetworkGraphData(): B2BNetworkGraphData {
+  if (cachedB2BNetworkGraph) return cachedB2BNetworkGraph;
+  const ds = loadDataset();
+  const idx = loadIndexes();
+  const mercadoMap = getMercadoByEmpresaMap();
+
+  const connectedIds = new Set<string>();
+  const edges: B2BGraphEdge[] = [];
+  for (const v of ds.vinculos_b2b) {
+    if (!idx.empresaById.has(v.proveedor_empresa_id) || !idx.empresaById.has(v.cliente_empresa_id)) {
+      continue;
+    }
+    connectedIds.add(v.proveedor_empresa_id);
+    connectedIds.add(v.cliente_empresa_id);
+    const prod = v.producto_id ? idx.productoById.get(v.producto_id) : undefined;
+    const plantaCliente = v.planta_cliente_id ? idx.plantaById.get(v.planta_cliente_id) : undefined;
+    const fuente = idx.fuenteById.get(v.procedencia.fuente_id);
+    edges.push({
+      vinculo_id: v.vinculo_id,
+      proveedor_empresa_id: v.proveedor_empresa_id,
+      cliente_empresa_id: v.cliente_empresa_id,
+      tipo_vinculo: v.tipo_vinculo,
+      insumo_o_servicio: v.insumo_o_servicio,
+      relacion_societaria: v.relacion_societaria,
+      producto_id: v.producto_id,
+      producto_nombre: prod?.nombre ?? null,
+      planta_cliente_id: v.planta_cliente_id,
+      planta_cliente_nombre: plantaCliente?.nombre ?? null,
+      volumen_label:
+        v.volumen.estado === 'dato'
+          ? `${v.volumen.valor.toLocaleString('es-AR')} ${v.volumen.unidad}`
+          : null,
+      cita_ubicacion: v.procedencia.cita_ubicacion,
+      fuente_nombre: fuente?.nombre ?? v.procedencia.fuente,
+      anio: v.procedencia.anio,
+    });
+  }
+
+  const corporateEdges: B2BCorporateEdge[] = [];
+  for (const emp of ds.empresas) {
+    if (!emp.empresa_matriz_id || !idx.empresaById.has(emp.empresa_matriz_id)) continue;
+    connectedIds.add(emp.empresa_id);
+    connectedIds.add(emp.empresa_matriz_id);
+    corporateEdges.push({
+      id: `corp-${emp.empresa_matriz_id}-${emp.empresa_id}`,
+      matriz_empresa_id: emp.empresa_matriz_id,
+      filial_empresa_id: emp.empresa_id,
+      participacion_pct: emp.participacion_matriz_pct,
+      rol_filial: emp.rol_societario,
+    });
+  }
+
+  const nodes: B2BGraphNode[] = [];
+  for (const emp of ds.empresas) {
+    if (!connectedIds.has(emp.empresa_id)) continue;
+    const empPlantas = idx.plantasByEmpresa.get(emp.empresa_id) ?? [];
+    const provSet = new Set<string>();
+    for (const pl of empPlantas) {
+      const pn = idx.provinciaById.get(pl.provincia_id)?.nombre;
+      if (pn) provSet.add(pn);
+    }
+    const firstProd = empPlantas[0] ? idx.productoById.get(empPlantas[0].producto_id) : undefined;
+    const mercado = mercadoMap.get(emp.empresa_id);
+    nodes.push({
+      empresa_id: emp.empresa_id,
+      razon_social: emp.razon_social,
+      cuit: emp.cuit,
+      rol_societario: emp.rol_societario,
+      empresa_matriz_id: emp.empresa_matriz_id,
+      participacion_matriz_pct: emp.participacion_matriz_pct,
+      tipo_capital: emp.tipo_capital,
+      plantasCount: empPlantas.length,
+      provinciasNombres: [...provSet].sort((a, b) => a.localeCompare(b, 'es')),
+      productoPrincipalId: firstProd?.producto_id ?? null,
+      productoPrincipalIcono: firstProd?.icono_id ?? null,
+      ticker: mercado && mercado.tipo_cotizacion !== 'no_cotiza' ? mercado.ticker : null,
+    });
+  }
+
+  nodes.sort((a, b) => a.razon_social.localeCompare(b.razon_social, 'es'));
+  cachedB2BNetworkGraph = { nodes, edges, corporateEdges };
+  return cachedB2BNetworkGraph;
+}

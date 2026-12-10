@@ -176,7 +176,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(57);
+    expect(totalPlantas).toBe(62);
   });
 
   it('alinea 1:1 los 45 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
@@ -201,9 +201,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(58);
+    expect(empresas).toHaveLength(63);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(42);
+    expect(operadorasConPlanta).toHaveLength(47);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -214,7 +214,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(58);
+    expect(searchEmpItems).toHaveLength(63);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -222,8 +222,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(58);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(57);
+    expect(cov.totales.empresasVerificadas).toBe(63);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(62);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -407,12 +407,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 55 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 60 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(55);
+    expect(conCuit).toHaveLength(60);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -522,16 +522,21 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 58 logos PNG originales y los departamentos multi-planta para mapa real (Etapa 14)', () => {
+  it('valida los 62 logos PNG originales (y fallback sin marca en marfra-sa) y departamentos multi-planta (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(58);
+    expect(empresas).toHaveLength(63);
+    const empresasSinSitioPropio = new Set(['marfra-sa']);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
+      if (empresasSinSitioPropio.has(emp.empresa_id)) {
+        expect(logo).toBeNull();
+        continue;
+      }
       expect(logo, `Falta logo PNG para ${emp.empresa_id}`).not.toBeNull();
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(58);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(62);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
@@ -820,5 +825,19 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ]);
     const avellaneda = depts.find((d) => d.departamento.departamento_id === '06035')!;
     expect(avellaneda.plantas.map((p) => p.planta_id)).toEqual(['signar-refineria-dock-sud']);
+
+    // 7) Regresión Tanda 1B: 45/45 departamentos activos cuentan con al menos 1 planta georreferenciada
+    const deptosSinPlanta = depts.filter((d) => d.plantas.length === 0);
+    expect(deptosSinPlanta.map((d) => d.departamento.departamento_id)).toEqual([]);
+    for (const [deptId, expectedPlantId] of [
+      ['54077', 'papel-misionero-puerto-mineral'],
+      ['30028', 'jucofer-villa-del-rosario'],
+      ['22021', 'marfra-desmotadora-saenz-pena'],
+      ['22098', 'diclas-deslintado-villa-angela'],
+      ['86042', 'algoservicios-desmotadora-bandera'],
+    ] as const) {
+      const dept = depts.find((d) => d.departamento.departamento_id === deptId)!;
+      expect(dept.plantas.map((p) => p.planta_id)).toContain(expectedPlantId);
+    }
   });
 });

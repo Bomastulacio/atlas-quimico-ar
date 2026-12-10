@@ -204,9 +204,9 @@ const INSPECT_EXPR = `(() => {
   const heroSec = document.querySelector('main > astro-island, main > section, main > div');
   const heroText = (heroSec?.innerText || '').slice(0, 1400);
   const clone = document.body.cloneNode(true);
-  clone.querySelectorAll('#fuentes').forEach(n => n.remove());
-  clone.querySelectorAll('p').forEach(p => { if (/^Cita\\s*\\(/i.test((p.textContent || '').trim())) p.remove(); });
-  const bodyText = clone.innerText || clone.textContent || '';
+  clone.querySelectorAll('script, style, noscript, #fuentes').forEach(n => n.remove());
+  clone.querySelectorAll('p, span').forEach(p => { if (/^Cita\\s*[(:]/i.test((p.textContent || '').trim())) p.remove(); });
+  const bodyText = clone.textContent || '';
   const forbiddenPatterns = [/\\bGeoref\\b/i, /\\bSupabase\\b/i, /\\bSHA-256\\b/i, /\\bDolarApi\\b/i, /nunca estimamos/i];
   const forbiddenTextHits = forbiddenPatterns.filter(rx => rx.test(bodyText)).map(rx => rx.source);
   return {
@@ -359,6 +359,21 @@ async function main() {
           assert(m.heroText.includes('30-51688824-1'), 'Falta CUIT 30-51688824-1 en Ternium');
         },
       },
+      {
+        name: 'Directorio Empresas + Red B2B (/empresas)',
+        url: '/empresas',
+        verify: (m) => {
+          assert(m.h1?.includes('Empresas predominantes') ?? false, `h1 inesperado: ${m.h1}`);
+        },
+      },
+      {
+        name: 'Ficha YPF S.A. + Diagrama Ecosistema',
+        url: '/empresas/ypf-sa',
+        verify: (m) => {
+          assert(m.h1 === 'YPF S.A.', `h1 inesperado: ${m.h1}`);
+          assert(m.heroText.includes('30-54668997-9'), 'Falta CUIT YPF S.A.');
+        },
+      },
     ];
 
     for (const c of cases) {
@@ -412,7 +427,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('\n[qa:e2e] OK — 9 rutas críticas verificadas en Chrome headless (0 errores JS, 0 404, 0 fugas de foco).');
+  console.log('\n[qa:e2e] OK — 11 rutas críticas verificadas en Chrome headless (0 errores JS, 0 404, 0 fugas de foco).');
 }
 
 main().catch((err) => {

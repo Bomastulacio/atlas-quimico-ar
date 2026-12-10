@@ -1,0 +1,86 @@
+import { describe, expect, it } from 'vitest';
+import { getB2BNetworkGraphData } from '../index';
+import {
+  B2B_CLUSTER_TABS,
+  computeClusterLayout,
+  computeEgoLayout,
+  type PositionedNode,
+} from '../../lib/b2bGraphLayout';
+
+function rectsOverlap(a: PositionedNode, b: PositionedNode): boolean {
+  return !(
+    a.x + a.width <= b.x ||
+    b.x + b.width <= a.x ||
+    a.y + a.height <= b.y ||
+    b.y + b.height <= a.y
+  );
+}
+
+describe('Diagramas de relaciones empresarias B2B (layout determinista sin solapes)', () => {
+  const graph = getB2BNetworkGraphData();
+
+  it('construye el grafo nacional completo desde data/validated sin nodos huérfanos', () => {
+    expect(graph.nodes.length).toBeGreaterThanOrEqual(30);
+    expect(graph.edges.length).toBe(41);
+    expect(graph.corporateEdges.length).toBe(15);
+
+    const ids = new Set(graph.nodes.map((n) => n.empresa_id));
+    for (const e of graph.edges) {
+      expect(ids.has(e.proveedor_empresa_id)).toBe(true);
+      expect(ids.has(e.cliente_empresa_id)).toBe(true);
+    }
+    for (const ce of graph.corporateEdges) {
+      expect(ids.has(ce.matriz_empresa_id)).toBe(true);
+      expect(ids.has(ce.filial_empresa_id)).toBe(true);
+    }
+  });
+
+  it('genera layouts sin solapamiento de cajas en los 4 ecosistemas', () => {
+    for (const tab of B2B_CLUSTER_TABS) {
+      const layout = computeClusterLayout(graph, tab.id, { includeCorporate: true });
+      expect(layout.nodes.length).toBeGreaterThanOrEqual(4);
+      expect(layout.edges.length).toBeGreaterThanOrEqual(4);
+      expect(layout.width).toBeGreaterThan(300);
+      expect(layout.height).toBeGreaterThan(200);
+
+      for (let i = 0; i < layout.nodes.length; i++) {
+        for (let j = i + 1; j < layout.nodes.length; j++) {
+          expect(
+            rectsOverlap(layout.nodes[i], layout.nodes[j]),
+            `Solape en cluster ${tab.id} entre ${layout.nodes[i].node.empresa_id} y ${layout.nodes[j].node.empresa_id}`
+          ).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('genera diagramas de ecosistema sin solapes para hubs críticos (YPF, Aluar, Rio Tinto, Loma Negra)', () => {
+    const byId = new Map(graph.nodes.map((n) => [n.empresa_id, n]));
+    for (const empresaId of ['ypf-sa', 'aluar-saic', 'rio-tinto-litio-ar', 'loma-negra-ciasa']) {
+      const focusNode = byId.get(empresaId)!;
+      const matrizNode = focusNode.empresa_matriz_id ? (byId.get(focusNode.empresa_matriz_id) ?? null) : null;
+      const filialesNodes = graph.nodes.filter((n) => n.empresa_matriz_id === empresaId);
+      const incomingEdges = graph.edges.filter((e) => e.cliente_empresa_id === empresaId);
+      const outgoingEdges = graph.edges.filter((e) => e.proveedor_empresa_id === empresaId);
+
+      const layout = computeEgoLayout({
+        focusNode,
+        matrizNode,
+        filialesNodes,
+        incomingEdges,
+        outgoingEdges,
+        nodesById: byId,
+      });
+
+      expect(layout.nodes.length).toBeGreaterThanOrEqual(3);
+      for (let i = 0; i < layout.nodes.length; i++) {
+        for (let j = i + 1; j < layout.nodes.length; j++) {
+          expect(
+            rectsOverlap(layout.nodes[i], layout.nodes[j]),
+            `Solape en ego ${empresaId} entre ${layout.nodes[i].node.empresa_id} y ${layout.nodes[j].node.empresa_id}`
+          ).toBe(false);
+        }
+      }
+    }
+  });
+});

@@ -5,7 +5,9 @@ import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProductIcon } from "@/components/ProductIcon";
 import { ProvinceFlag } from "@/components/ProvinceFlag";
 import { CompanyLiveMarketWidget } from "@/components/CompanyLiveMarketWidget";
+import { CompanyRelationGraph } from "@/components/CompanyRelationGraph";
 import {
+  getB2BNetworkGraphData,
   getEmpresas,
   getFichaEmpresa,
   getMercadoSnapshot,
@@ -48,6 +50,34 @@ const {
 const primaryAccent = productos[0]
   ? getCategoryAccent(productos[0].categoria)
   : "#111214";
+
+// Subgrafo liviano serializable para el diagrama interactivo de relaciones (cero payload innecesario)
+const fullB2BGraph = getB2BNetworkGraphData();
+const b2bNodesById = new Map(fullB2BGraph.nodes.map((n) => [n.empresa_id, n]));
+const focusGraphNode = b2bNodesById.get(empresa.empresa_id) ?? null;
+const egoIncomingEdges = focusGraphNode
+  ? fullB2BGraph.edges.filter((e) => e.cliente_empresa_id === empresa.empresa_id)
+  : [];
+const egoOutgoingEdges = focusGraphNode
+  ? fullB2BGraph.edges.filter((e) => e.proveedor_empresa_id === empresa.empresa_id)
+  : [];
+const egoMatrizNode = empresaMatriz ? (b2bNodesById.get(empresaMatriz.empresa_id) ?? null) : null;
+const egoFilialesNodes = sociedadesVinculadas
+  .map((f) => b2bNodesById.get(f.empresa_id))
+  .filter((n): n is NonNullable<typeof n> => Boolean(n));
+const egoPeerIds = new Set<string>();
+for (const e of egoIncomingEdges) egoPeerIds.add(e.proveedor_empresa_id);
+for (const e of egoOutgoingEdges) egoPeerIds.add(e.cliente_empresa_id);
+const egoRelatedNodes = [...egoPeerIds]
+  .map((id) => b2bNodesById.get(id))
+  .filter((n): n is NonNullable<typeof n> => Boolean(n));
+const hasRelationGraph = Boolean(
+  focusGraphNode &&
+    (egoIncomingEdges.length > 0 ||
+      egoOutgoingEdges.length > 0 ||
+      egoMatrizNode ||
+      egoFilialesNodes.length > 0)
+);
 
 const CAPITAL_LABEL: Record<Empresa["tipo_capital"], string> = {
   nacional: "Capital nacional",
@@ -488,6 +518,38 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
             </article>
           ))}
         </div>
+      </section>
+    )}
+
+    {/* Diagrama interactivo de ecosistema B2B y estructura societaria */}
+    {hasRelationGraph && focusGraphNode && (
+      <section id="relaciones" class="mt-12 scroll-mt-20 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3 border-b border-rule pb-4">
+          <div>
+            <h2 class="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink">
+              Diagrama de relaciones empresarias y red B2B
+            </h2>
+            <p class="mt-1 text-[14px] text-ink-muted">
+              Proveedores aguas arriba, estructura societaria y clientes verificados desde memorias auditadas y registros públicos.
+            </p>
+          </div>
+          <a
+            href="/empresas#red-b2b"
+            class="text-[13px] font-medium text-cobalt transition-colors duration-150 hover:underline"
+          >
+            Ver red nacional completa →
+          </a>
+        </div>
+
+        <CompanyRelationGraph
+          client:visible={{ rootMargin: "250px" }}
+          focusNode={focusGraphNode}
+          matrizNode={egoMatrizNode}
+          filialesNodes={egoFilialesNodes}
+          incomingEdges={egoIncomingEdges}
+          outgoingEdges={egoOutgoingEdges}
+          relatedNodes={egoRelatedNodes}
+        />
       </section>
     )}
 
