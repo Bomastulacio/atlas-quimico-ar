@@ -873,27 +873,30 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   <h2 className="font-display text-[19px] font-normal leading-[1.15] tracking-[-0.02em] text-ink">
                     Explorá el territorio
                   </h2>
-                  <p className="mt-0.5 text-[12.5px] text-ink-muted tabular-nums">
-                    {activas.length} de {allProvincias.length} jurisdicciones · {totalDeptosConfiables}{' '}
-                    deptos verificados
+                  <p className="mt-1 text-[12.5px] text-ink-muted tabular-nums">
+                    {activas.length === allProvincias.length
+                      ? `${activas.length} jurisdicciones · ${totalDeptosConfiables} departamentos relevados`
+                      : `${activas.length} de ${allProvincias.length} jurisdicciones · ${totalDeptosConfiables} departamentos relevados`}
                     {sinDatosCount > 0 ? ` · ${sinDatosCount} sin datos` : ''}
                   </p>
                 </div>
                 <a
                   href="/cobertura"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-rule bg-stone-bg px-2.5 py-1 text-[11.5px] font-medium text-cobalt transition-colors duration-150 hover:border-cobalt"
+                  className="bencho-press inline-flex shrink-0 items-center gap-1 rounded-md border border-rule bg-white px-2.5 py-1 text-[11.5px] font-medium text-ink-muted transition-colors duration-150 hover:border-cobalt/55 hover:text-cobalt"
                 >
                   <span>Cobertura</span>
                   <ArrowRight className="h-3 w-3" />
                 </a>
               </div>
 
-              <div className="h-1.5 w-full overflow-hidden rounded-sm bg-stone-subtle">
-                <div
-                  className="h-full rounded-sm bg-cobalt transition-[transform,opacity,background-color,border-color,color,width] duration-300"
-                  style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
-                />
-              </div>
+              {activas.length < allProvincias.length && (
+                <div className="h-1.5 w-full overflow-hidden rounded-sm bg-stone-subtle">
+                  <div
+                    className="h-full rounded-sm bg-cobalt transition-[width] duration-300"
+                    style={{ width: `${(activas.length / allProvincias.length) * 100}%` }}
+                  />
+                </div>
+              )}
 
               {/* Buscador instantáneo en vivo */}
               <div className="relative">

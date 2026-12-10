@@ -101,8 +101,9 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 Cobertura por región argentina
               </h2>
               <p className="mt-1 text-[14px] text-ink-muted">
-                Hacé click en cualquier región para filtrar la tabla de las 24 jurisdicciones.
-                Actualmente el atlas cubre {pctNacional}% de las jurisdicciones ({cobertura.totales.provinciasConDatos} de 24).
+                {cobertura.totales.provinciasSinDatos === 0
+                  ? `Las ${cobertura.totales.totalProvincias} jurisdicciones cuentan con cadenas productivas y plantas registradas. Seleccioná una región para filtrar el detalle.`
+                  : `Seleccioná una región para filtrar la tabla. Actualmente el atlas cubre ${pctNacional}% del país (${cobertura.totales.provinciasConDatos} de ${cobertura.totales.totalProvincias}).`}
               </p>
             </div>
             <button
@@ -152,30 +153,34 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                         }`}
                       >
                         <span className="sm:hidden">
-                          {reg.conDatos}/{reg.total}
+                          {reg.sinDatos === 0 ? `${reg.total} prov.` : `${reg.conDatos}/${reg.total}`}
                         </span>
                         <span className="hidden sm:inline">
-                          {reg.conDatos} de {reg.total} ({reg.porcentaje}%)
+                          {reg.sinDatos === 0
+                            ? `${reg.total} ${reg.total === 1 ? 'jurisdicción' : 'jurisdicciones'}`
+                            : `${reg.conDatos} de ${reg.total} (${reg.porcentaje}%)`}
                         </span>
                       </span>
                     </div>
 
-                    <div
-                      className={`mt-2.5 h-1.5 w-full overflow-hidden rounded-full sm:mt-3 ${
-                        isSelected ? 'bg-white/20' : 'bg-stone-subtle'
-                      }`}
-                    >
+                    {reg.sinDatos > 0 && (
                       <div
-                        className={`h-full rounded-full transition-[width] duration-300 ${
-                          isSelected
-                            ? 'bg-white'
-                            : isEmpty
-                              ? 'bg-ink-muted/30'
-                              : 'bg-cobalt'
+                        className={`mt-2.5 h-1.5 w-full overflow-hidden rounded-full sm:mt-3 ${
+                          isSelected ? 'bg-white/20' : 'bg-stone-subtle'
                         }`}
-                        style={{ width: `${reg.porcentaje}%` }}
-                      />
-                    </div>
+                      >
+                        <div
+                          className={`h-full rounded-full transition-[width] duration-300 ${
+                            isSelected
+                              ? 'bg-white'
+                              : isEmpty
+                                ? 'bg-ink-muted/30'
+                                : 'bg-cobalt'
+                          }`}
+                          style={{ width: `${reg.porcentaje}%` }}
+                        />
+                      </div>
+                    )}
                   </div>
 
                   <p
@@ -183,16 +188,22 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                       isSelected ? 'text-white/85' : 'text-ink-muted'
                     }`}
                   >
-                    {isSelected ? 'Filtro activo · Ver lista ↓' : `${reg.porcentaje}% cubierta · Ver ↓`}
+                    {isSelected
+                      ? 'Filtro activo · Ver lista ↓'
+                      : reg.sinDatos === 0
+                        ? `${reg.provinciasConDatos.slice(0, 2).join(', ')}${reg.provinciasConDatos.length > 2 ? '…' : ''}`
+                        : `${reg.porcentaje}% cubierta · Ver ↓`}
                   </p>
 
                   <p
-                    className={`mt-3.5 hidden text-[13px] sm:block ${
-                      isSelected ? 'text-white/80' : 'text-ink-muted'
+                    className={`mt-2.5 hidden text-[13px] leading-relaxed sm:block ${
+                      isSelected ? 'text-white/85' : 'text-ink-muted'
                     }`}
                   >
                     {reg.conDatos > 0
-                      ? `Cubiertas: ${reg.provinciasConDatos.join(', ')}. Restan ${reg.sinDatos} sin datos.`
+                      ? reg.sinDatos === 0
+                        ? reg.provinciasConDatos.join(', ')
+                        : `${reg.provinciasConDatos.join(', ')} · Restan ${reg.sinDatos} sin datos.`
                       : `Sin cadenas cargadas todavía (${reg.sinDatos} jurisdicciones en estado sin datos).`}
                   </p>
                 </button>
@@ -214,7 +225,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                   id="tabla-jurisdicciones-heading"
                   className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink"
                 >
-                  Estado por jurisdicción (24 códigos Georef)
+                  Detalle por jurisdicción
                 </h2>
                 {selectedRegion !== 'todas' && (
                   <button

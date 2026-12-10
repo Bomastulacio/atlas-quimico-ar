@@ -1,5 +1,20 @@
 import { useMemo, useRef, useState } from 'react';
-import { ArrowUpRight, Globe, Lock, MapPin, RefreshCw, Scale } from './AtlasIcons';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
+import {
+  ArrowUpRight,
+  ChevronDown,
+  GitBranch,
+  Globe,
+  Lock,
+  MapPin,
+  RefreshCw,
+  Scale,
+  Search,
+  SlidersHorizontal,
+  TrendingDown,
+  TrendingUp,
+  X,
+} from './AtlasIcons';
 import type {
   CadenaValorTransversalData,
   ComparadorEmpresaResumen,
@@ -14,6 +29,8 @@ import {
   type TipoCambioRegistro,
 } from '@/schemas';
 import { useLiveMarket } from '@/lib/useLiveMarket';
+import { buildProductPlantUrl } from '@/lib/productLinks';
+import { CompanyLogo } from './CompanyLogo';
 import { ProductIcon } from './ProductIcon';
 import { ProductSpecimen } from './ProductSpecimen';
 import { ProvinceFlag } from './ProvinceFlag';
@@ -28,6 +45,45 @@ interface ValueChainComparatorProps {
 
 type CompareMode = 'productos' | 'provincias';
 
+const SPRING_TAB = {
+  type: 'spring' as const,
+  stiffness: 420,
+  damping: 34,
+  mass: 0.85,
+};
+
+const EASE_OUT = [0.23, 1, 0.32, 1] as const;
+
+const SLOT_THEMES = [
+  {
+    letter: 'A',
+    hex: '#0E6BA8',
+    softBg: 'bg-[#EEF6FD]',
+    border: 'border-cobalt/35',
+    text: 'text-cobalt',
+    badge: 'bg-cobalt text-white',
+    bar: 'bg-cobalt',
+  },
+  {
+    letter: 'B',
+    hex: '#0D8A6A',
+    softBg: 'bg-[#EDF8F4]',
+    border: 'border-emerald-react/35',
+    text: 'text-emerald-react',
+    badge: 'bg-emerald-react text-white',
+    bar: 'bg-emerald-react',
+  },
+  {
+    letter: 'C',
+    hex: '#D95D24',
+    softBg: 'bg-[#FDF2EC]',
+    border: 'border-ochre-metal/35',
+    text: 'text-ochre-metal',
+    badge: 'bg-ochre-metal text-white',
+    bar: 'bg-ochre-metal',
+  },
+] as const;
+
 const CATEGORIA_LABEL: Record<string, string> = {
   metalurgia: 'Metalurgia',
   mineria_quimica: 'Minería química',
@@ -37,12 +93,7 @@ const CATEGORIA_LABEL: Record<string, string> = {
   bioenergia: 'Bioenergía',
 };
 
-const COBERTURA_LABEL: Record<string, string> = {
-  completa: 'Cobertura completa',
-  parcial: 'Cobertura parcial',
-  baja: 'Cobertura baja',
-  sin_datos: 'Sin datos cargados',
-};
+const REGION_ORDER = ['Todas', 'Pampeana', 'Patagonia', 'NOA', 'Centro', 'NEA', 'Cuyo'] as const;
 
 const DOLAR_LABELS: Record<DolarSelector, string> = {
   contadoconliqui: 'CCL',
@@ -51,17 +102,26 @@ const DOLAR_LABELS: Record<DolarSelector, string> = {
 };
 
 const PRODUCT_PRESETS: Array<{ label: string; ids: string[] }> = [
-  { label: 'Aluminio vs Litio vs Soja', ids: ['aluminio', 'litio', 'soja'] },
-  { label: 'Polo Bahía Blanca (Urea vs Petroquímica)', ids: ['urea', 'petroquimica'] },
-  { label: 'Up-River (Soja vs Biodiésel)', ids: ['soja', 'biodiesel'] },
-  { label: 'Electrointensiva vs Gas (Aluminio vs Urea)', ids: ['aluminio', 'urea'] },
+  { label: 'Aluminio · Litio · Soja', ids: ['aluminio', 'litio', 'soja'] },
+  { label: 'Gas: Urea · Petroquímica · Metanol', ids: ['urea', 'petroquimica', 'metanol'] },
+  { label: 'Up-River: Soja · Biodiésel', ids: ['soja', 'biodiesel'] },
+  { label: 'Acero · Galvanizado · Aluminio', ids: ['siderurgia-acero', 'galvanizado-caliente', 'aluminio'] },
+  { label: 'Salares: Sal · Soda Solvay · Litio', ids: ['sal-industrial', 'soda-solvay', 'litio'] },
 ];
 
 const PROVINCE_PRESETS: Array<{ label: string; ids: string[] }> = [
-  { label: 'Polos industriales (Chubut, Buenos Aires, Santa Fe)', ids: ['26', '06', '82'] },
-  { label: 'Triángulo del Litio (Jujuy, Catamarca, Salta)', ids: ['38', '10', '66'] },
-  { label: 'NEA vs Patagonia (Chaco vs Chubut)', ids: ['22', '26'] },
+  { label: 'Buenos Aires · Santa Fe · Neuquén', ids: ['06', '82', '58'] },
+  { label: 'Triángulo del Litio (Jujuy · Catamarca · Salta)', ids: ['38', '10', '66'] },
+  { label: 'Patagonia (Chubut · Santa Cruz · Río Negro)', ids: ['26', '78', '62'] },
+  { label: 'NEA (Misiones · Chaco · Corrientes)', ids: ['54', '22', '18'] },
 ];
+
+function normalizeText(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+}
 
 function formatProduccionValue(item: ComparadorProductoItem): {
   principal: string;
@@ -86,8 +146,8 @@ function formatProduccionValue(item: ComparadorProductoItem): {
 
   return {
     principal: formatted,
-    detalle: `${reg.anio} · ${reg.procedencia.fuente.slice(0, 56)}${
-      reg.procedencia.fuente.length > 56 ? '...' : ''
+    detalle: `${reg.anio} · ${reg.procedencia.fuente.slice(0, 52)}${
+      reg.procedencia.fuente.length > 52 ? '…' : ''
     }`,
   };
 }
@@ -110,16 +170,32 @@ function renderMarketList(
 
   return (
     <div className="space-y-2.5">
-      {empresas.map((emp) => {
+      {empresas.slice(0, 5).map((emp) => {
         const m = emp.mercado;
         if (!m || m.tipo_cotizacion === 'no_cotiza') {
           return (
-            <div key={emp.empresa_id} className="border-t border-rule pt-2 first:border-t-0 first:pt-0">
-              <p className="text-[13px] font-medium text-ink">{emp.razon_social}</p>
-              <p className="mt-0.5 inline-flex items-center gap-1 text-[12px] text-ink-muted">
-                <Lock className="h-3 w-3 shrink-0" />
-                <span>No cotiza en bolsa</span>
-              </p>
+            <div
+              key={emp.empresa_id}
+              className="flex items-start gap-2.5 border-t border-rule/80 pt-2 first:border-t-0 first:pt-0"
+            >
+              <CompanyLogo
+                empresaId={emp.empresa_id}
+                empresaNombre={emp.razon_social}
+                size="xs"
+                className="mt-0.5"
+              />
+              <div className="min-w-0 flex-1">
+                <a
+                  href={`/empresas/${emp.empresa_id}`}
+                  className="block truncate text-[13px] font-medium text-ink hover:text-cobalt hover:underline"
+                >
+                  {emp.razon_social}
+                </a>
+                <p className="mt-0.5 inline-flex items-center gap-1 text-[11.5px] text-ink-muted">
+                  <Lock className="h-3 w-3 shrink-0" />
+                  <span>No cotiza en bolsa</span>
+                </p>
+              </div>
             </div>
           );
         }
@@ -128,34 +204,57 @@ function renderMarketList(
         const isGlobal = m.tipo_cotizacion === 'matriz_global';
 
         return (
-          <div key={emp.empresa_id} className="border-t border-rule pt-2 first:border-t-0 first:pt-0">
-            <div className="flex flex-wrap items-baseline justify-between gap-1">
-              <p className="text-[13px] font-medium text-ink">{emp.razon_social}</p>
-              {m.bolsa && m.ticker && (
-                <span className="text-[11px] font-medium text-ink-muted tabular-nums">
-                  {m.bolsa} · {m.ticker}
-                </span>
+          <div
+            key={emp.empresa_id}
+            className="flex items-start gap-2.5 border-t border-rule/80 pt-2 first:border-t-0 first:pt-0"
+          >
+            <CompanyLogo
+              empresaId={emp.empresa_id}
+              empresaNombre={emp.razon_social}
+              size="xs"
+              className="mt-0.5"
+            />
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-baseline justify-between gap-1">
+                <a
+                  href={`/empresas/${emp.empresa_id}`}
+                  className="truncate text-[13px] font-medium text-ink hover:text-cobalt hover:underline"
+                >
+                  {emp.razon_social}
+                </a>
+                {m.bolsa && m.ticker && (
+                  <span className="shrink-0 text-[11px] font-medium text-ink-muted tabular-nums">
+                    {m.bolsa} · {m.ticker}
+                  </span>
+                )}
+              </div>
+              {isGlobal && (
+                <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-ink-muted">
+                  <Globe className="h-3 w-3 shrink-0" />
+                  <span>Matriz global ({m.entidad_cotizante})</span>
+                </p>
+              )}
+              {val ? (
+                <div className="mt-1 flex flex-wrap items-baseline gap-x-2 text-[12px] tabular-nums">
+                  <span className="font-medium text-cobalt">
+                    {formatMarketCap(val.marketCapUsd, 'USD')} ({DOLAR_LABELS[dolarCasa]})
+                  </span>
+                  <span className="text-[11.5px] text-ink-muted">
+                    {formatMarketCap(val.marketCapArs, 'ARS')}
+                  </span>
+                </div>
+              ) : (
+                <p className="mt-0.5 text-[12px] text-ink-muted">Sin datos de capitalización</p>
               )}
             </div>
-            {isGlobal && (
-              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] text-ink-muted">
-                <Globe className="h-3 w-3 shrink-0" />
-                <span>Matriz global ({m.entidad_cotizante})</span>
-              </p>
-            )}
-            {val ? (
-              <div className="mt-1 space-y-0.5 text-[12px] tabular-nums">
-                <p className="font-medium text-cobalt">
-                  {formatMarketCap(val.marketCapUsd, 'USD')} ({DOLAR_LABELS[dolarCasa]})
-                </p>
-                <p className="text-ink-muted">{formatMarketCap(val.marketCapArs, 'ARS')}</p>
-              </div>
-            ) : (
-              <p className="mt-0.5 text-[12px] text-ink-muted">Sin datos de capitalización</p>
-            )}
           </div>
         );
       })}
+      {empresas.length > 5 && (
+        <p className="border-t border-rule/80 pt-2 text-[11.5px] text-ink-muted tabular-nums">
+          +{empresas.length - 5} operadoras adicionales en las fichas provinciales
+        </p>
+      )}
     </div>
   );
 }
@@ -172,7 +271,11 @@ export function ValueChainComparator({
     'litio',
     'soja',
   ]);
-  const [selectedProvinceIds, setSelectedProvinceIds] = useState<string[]>(['26', '06', '82']);
+  const [selectedProvinceIds, setSelectedProvinceIds] = useState<string[]>(['06', '82', '58']);
+  const [pickerOpen, setPickerOpen] = useState(false);
+  const [pickerQuery, setPickerQuery] = useState('');
+  const [pickerCategory, setPickerCategory] = useState<string>('todas');
+  const [pickerRegion, setPickerRegion] = useState<string>('Todas');
 
   const comparatorSectionRef = useRef<HTMLDivElement | null>(null);
   const {
@@ -187,7 +290,6 @@ export function ValueChainComparator({
   } = useLiveMarket(mercadoSnapshot);
   const activeTc = tiposCambio.find((tc) => tc.casa === dolarCasa) ?? tiposCambio[0];
 
-  // Actualizar datos de mercado en vivo dentro de cada producto/provincia
   const liveMercadoByEmp = useMemo(
     () => new Map(empresasMercado.map((m) => [m.empresa_id, m])),
     [empresasMercado]
@@ -233,7 +335,6 @@ export function ValueChainComparator({
     [selectedProvinceIds, provinciasWithLiveMarket]
   );
 
-  // Escala máxima de comercio exterior USD entre los productos seleccionados para barras proporcionales
   const maxComexScaleUsd = useMemo(() => {
     let maxVal = 1;
     for (const p of selectedProducts) {
@@ -247,10 +348,190 @@ export function ValueChainComparator({
     return maxVal;
   }, [selectedProducts]);
 
+  // Síntesis automática del cruce: MODO PRODUCTOS
+  const productCrossInsights = useMemo(() => {
+    // 1. Líder de balanza / exportación
+    const withSaldo = selectedProducts
+      .map((item, idx) => ({
+        item,
+        idx,
+        saldo:
+          item.ultimoComexUsd?.saldo_comercial.estado === 'dato'
+            ? item.ultimoComexUsd.saldo_comercial.valor
+            : null,
+        exp:
+          item.ultimoComexUsd?.exportacion.estado === 'dato'
+            ? item.ultimoComexUsd.exportacion.valor
+            : null,
+        anio: item.ultimoComexUsd?.anio ?? null,
+      }))
+      .filter((x) => x.saldo !== null || x.exp !== null);
+
+    let comexTitle = 'Sin series de comercio exterior';
+    let comexDetail = 'Las cadenas seleccionadas no declaran saldo USD en el mismo corte.';
+    let comexPositive: boolean | null = null;
+    if (withSaldo.length > 0) {
+      const sorted = [...withSaldo].sort(
+        (a, b) => (b.saldo ?? b.exp ?? -Infinity) - (a.saldo ?? a.exp ?? -Infinity)
+      );
+      const leader = sorted[0];
+      const runner = sorted[1];
+      if (leader.saldo !== null) {
+        comexTitle = `${leader.item.producto.nombre} lidera el saldo (${leader.saldo >= 0 ? '+' : ''}${formatUsdMillion(leader.saldo)})`;
+        comexPositive = leader.saldo >= 0;
+        if (runner && runner.saldo !== null) {
+          const diff = leader.saldo - runner.saldo;
+          comexDetail = `Supera por ${formatUsdMillion(Math.abs(diff))} a ${runner.item.producto.nombre} (${leader.anio ?? ''}).`;
+        } else {
+          comexDetail = `Dato comercial oficial ${leader.anio ?? ''} (NCM ${leader.item.ultimoComexUsd?.ncm_codigo ?? ''}).`;
+        }
+      } else if (leader.exp !== null) {
+        comexTitle = `${leader.item.producto.nombre} lidera exportación (${formatUsdMillion(leader.exp)})`;
+        comexPositive = true;
+        comexDetail = `Registro comercial oficial ${leader.anio ?? ''}.`;
+      }
+    }
+
+    // 2. Coincidencia territorial (provincias en común)
+    const provCount = new Map<string, { nombre: string; provincia_id: string; count: number }>();
+    for (const p of selectedProducts) {
+      for (const pr of p.provincias) {
+        const curr = provCount.get(pr.provincia_id);
+        if (curr) curr.count += 1;
+        else provCount.set(pr.provincia_id, { nombre: pr.nombre, provincia_id: pr.provincia_id, count: 1 });
+      }
+    }
+    const sharedProvs = [...provCount.values()].filter((v) => v.count >= 2);
+    const totalPlantas = selectedProducts.reduce((acc, p) => acc + p.plantasCount, 0);
+
+    // 3. Relación en cadena de valor transversal
+    const selectedSet = new Set(selectedProducts.map((p) => p.producto.producto_id));
+    let directLink: { fromName: string; toName: string; troncoTitulo: string } | null = null;
+    let sharedTronco: { troncoTitulo: string; count: number } | null = null;
+
+    for (const tronco of cadenaValor.troncos) {
+      const inTronco = tronco.productoIds.filter((id) => selectedSet.has(id));
+      if (inTronco.length >= 2) {
+        sharedTronco = { troncoTitulo: tronco.titulo, count: inTronco.length };
+      }
+      for (const v of tronco.vinculos) {
+        if (
+          v.tipo === 'encadenamiento_aguas_abajo' &&
+          v.desdeProductoId &&
+          selectedSet.has(v.desdeProductoId) &&
+          selectedSet.has(v.haciaProductoId)
+        ) {
+          const fromP = productos.find((p) => p.producto.producto_id === v.desdeProductoId);
+          const toP = productos.find((p) => p.producto.producto_id === v.haciaProductoId);
+          directLink = {
+            fromName: fromP?.producto.nombre ?? v.desdeProductoId,
+            toName: toP?.producto.nombre ?? v.haciaProductoId,
+            troncoTitulo: tronco.titulo,
+          };
+          break;
+        }
+      }
+      if (directLink) break;
+    }
+
+    return {
+      comexTitle,
+      comexDetail,
+      comexPositive,
+      sharedProvs,
+      totalPlantas,
+      uniqueProvsCount: provCount.size,
+      directLink,
+      sharedTronco,
+    };
+  }, [selectedProducts, cadenaValor.troncos, productos]);
+
+  // Síntesis automática + matriz de intersección: MODO PROVINCIAS
+  const provinceCrossInsights = useMemo(() => {
+    const chainMap = new Map<
+      string,
+      {
+        producto_id: string;
+        nombre: string;
+        icono_id: string;
+        slotIndices: number[];
+      }
+    >();
+
+    selectedProvinces.forEach((prov, slotIdx) => {
+      const chains = prov.dominante ? [prov.dominante, ...prov.secundarios] : [];
+      for (const c of chains) {
+        const curr = chainMap.get(c.producto_id);
+        if (curr) {
+          if (!curr.slotIndices.includes(slotIdx)) curr.slotIndices.push(slotIdx);
+        } else {
+          chainMap.set(c.producto_id, {
+            producto_id: c.producto_id,
+            nombre: c.nombre,
+            icono_id: c.icono_id,
+            slotIndices: [slotIdx],
+          });
+        }
+      }
+    });
+
+    const allChainsMatrix = [...chainMap.values()].sort((a, b) => {
+      if (b.slotIndices.length !== a.slotIndices.length) {
+        return b.slotIndices.length - a.slotIndices.length;
+      }
+      return a.nombre.localeCompare(b.nombre, 'es');
+    });
+
+    const sharedChains = allChainsMatrix.filter((c) => c.slotIndices.length >= 2);
+    const maxPlants = Math.max(1, ...selectedProvinces.map((p) => p.plantas.length));
+    const maxDepts = Math.max(1, ...selectedProvinces.map((p) => p.departamentosConfiables.length));
+    const maxChains = Math.max(
+      1,
+      ...selectedProvinces.map((p) => (p.dominante ? 1 + p.secundarios.length : 0))
+    );
+
+    const plantsLeader = [...selectedProvinces].sort((a, b) => b.plantas.length - a.plantas.length)[0];
+
+    return {
+      allChainsMatrix,
+      sharedChains,
+      maxPlants,
+      maxDepts,
+      maxChains,
+      plantsLeader,
+    };
+  }, [selectedProvinces]);
+
+  // Catálogo filtrado dentro del selector desplegable
+  const filteredPickerProducts = useMemo(() => {
+    const q = normalizeText(pickerQuery.trim());
+    return productosWithLiveMarket.filter((item) => {
+      if (pickerCategory !== 'todas' && item.producto.categoria !== pickerCategory) return false;
+      if (!q) return true;
+      return normalizeText(
+        `${item.producto.nombre} ${item.producto.formula_quimica ?? ''} ${item.provincias
+          .map((p) => p.nombre)
+          .join(' ')}`
+      ).includes(q);
+    });
+  }, [productosWithLiveMarket, pickerCategory, pickerQuery]);
+
+  const filteredPickerProvinces = useMemo(() => {
+    const q = normalizeText(pickerQuery.trim());
+    return provinciasWithLiveMarket.filter((item) => {
+      if (pickerRegion !== 'Todas' && item.provincia.region !== pickerRegion) return false;
+      if (!q) return true;
+      const chains = item.dominante ? [item.dominante, ...item.secundarios] : [];
+      return normalizeText(
+        `${item.provincia.nombre} ${item.provincia.region} ${chains.map((c) => c.nombre).join(' ')}`
+      ).includes(q);
+    });
+  }, [provinciasWithLiveMarket, pickerRegion, pickerQuery]);
+
   const toggleProduct = (id: string) => {
     setSelectedProductIds((prev) => {
       if (prev.includes(id)) {
-        if (prev.length <= 2) return prev; // mantener mínimo 2 para comparar
+        if (prev.length <= 2) return prev;
         return prev.filter((item) => item !== id);
       }
       if (prev.length >= 3) {
@@ -277,347 +558,579 @@ export function ValueChainComparator({
     if (ids.length >= 2) {
       setMode('productos');
       setSelectedProductIds(ids.slice(0, 3));
+      setPickerOpen(false);
       comparatorSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
-  const colGridClass =
-    (mode === 'productos' ? selectedProducts.length : selectedProvinces.length) === 2
-      ? 'md:grid-cols-2'
-      : 'md:grid-cols-3';
+  const activeCount = mode === 'productos' ? selectedProducts.length : selectedProvinces.length;
+  const matrixColsClass =
+    activeCount === 2 ? 'md:grid-cols-[190px_1fr_1fr]' : 'md:grid-cols-[180px_1fr_1fr_1fr]';
 
   return (
-    <div className="space-y-16">
-      {/* BLOQUE 1: Comparador lado a lado (Productos o Provincias) */}
-      <section ref={comparatorSectionRef} id="comparador" className="scroll-mt-24 space-y-6">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
-          <div className="max-w-2xl">
-            <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
-              Comparador lado a lado
-            </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
-              Elegí entre 2 y 3 cadenas industriales o provincias para contrastar producción,
-              comercio exterior en USD, energía específica, plantas verificadas y valuación bursátil.
-            </p>
-          </div>
+    <MotionConfig reducedMotion="user">
+      <div className="space-y-16">
+        {/* BLOQUE 1: Comparador lado a lado */}
+        <section ref={comparatorSectionRef} id="comparador" className="scroll-mt-24 space-y-6">
+          {/* Cabecera + selector de modo animado */}
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
+            <div className="max-w-2xl">
+              <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
+                Comparador lado a lado
+              </h2>
+              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
+                Elegí 2 o 3 {mode === 'productos' ? 'cadenas industriales' : 'provincias'} para ver
+                en paralelo sus diferencias, puntos en común y balanza económica.
+              </p>
+            </div>
 
-          {/* Selector de modo: Productos vs Provincias */}
-          <div className="inline-flex rounded-sm border border-rule bg-white p-1 text-[13px]">
-            <button
-              type="button"
-              onClick={() => setMode('productos')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
-                mode === 'productos' ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
-              }`}
+            <div
+              role="tablist"
+              aria-label="Modo de comparación"
+              className="inline-flex rounded-full border border-rule bg-white p-1 text-[13px] shadow-2xs"
             >
-              <Scale className="h-3.5 w-3.5" />
-              <span>Comparar productos</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMode('provincias')}
-              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
-                mode === 'provincias' ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
-              }`}
-            >
-              <MapPin className="h-3.5 w-3.5" />
-              <span>Comparar provincias</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Barra compacta de selector de dólar para la fila de valuación bursátil */}
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-3 text-[12px]">
-          <div className="flex flex-wrap items-center gap-3 tabular-nums">
-            <span className="font-medium text-ink">Conversión bursátil ARS / USD:</span>
-            <div className="inline-flex overflow-hidden rounded-sm border border-rule bg-stone-bg p-0.5">
-              {(['contadoconliqui', 'bolsa', 'oficial'] as DolarSelector[]).map((casa) => {
-                const tc = tiposCambio.find((item) => item.casa === casa);
-                const active = dolarCasa === casa;
+              {(
+                [
+                  { id: 'productos', label: 'Comparar productos', icon: Scale },
+                  { id: 'provincias', label: 'Comparar provincias', icon: MapPin },
+                ] as const
+              ).map((tab) => {
+                const active = mode === tab.id;
+                const Icon = tab.icon;
                 return (
                   <button
-                    key={casa}
+                    key={tab.id}
                     type="button"
-                    onClick={() => setDolarCasa(casa)}
-                    className={`cursor-pointer rounded-full px-2.5 py-1 font-medium transition-colors duration-150 ${
-                      active ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => {
+                      setMode(tab.id);
+                      setPickerQuery('');
+                    }}
+                    className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
+                      active ? 'text-white' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
-                    {DOLAR_LABELS[casa]}
-                    {tc ? ` $${Math.round(tc.venta).toLocaleString('es-AR')}` : ''}
+                    {active && (
+                      <motion.span
+                        layoutId="compare-mode-pill"
+                        transition={SPRING_TAB}
+                        className="absolute inset-0 rounded-full bg-cobalt"
+                      />
+                    )}
+                    <Icon className="relative z-10 h-3.5 w-3.5" />
+                    <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          <div className="flex items-center gap-3 text-ink-muted">
-            <span className="min-w-[148px] tabular-nums sm:text-right">
-              {marketMode === 'live_edge'
-                ? 'Bolsa y dólar en vivo'
-                : marketMode === 'live_dolarapi'
-                  ? 'Dólar en vivo'
-                  : `Cierre ${(activeTc?.fecha_actualizacion ?? lastUpdatedIso).slice(0, 10)}`}
-            </span>
-            <button
-              type="button"
-              onClick={() => void refreshNow()}
-              disabled={isRefreshing}
-              className="inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm border border-rule bg-stone-bg px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt disabled:opacity-50"
-            >
-              <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
-              <span>Actualizar</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Controles de selección según modo */}
-        {mode === 'productos' ? (
-          <div className="space-y-3 rounded-lg border border-rule bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-              <span className="font-medium text-ink">
-                Cadenas seleccionadas ({selectedProductIds.length} de 3 máx., mínimo 2)
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {PRODUCT_PRESETS.map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => setSelectedProductIds(preset.ids)}
-                    className="cursor-pointer rounded-sm border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {productosWithLiveMarket.map((item) => {
-                const active = selectedProductIds.includes(item.producto.producto_id);
-                return (
-                  <button
-                    key={item.producto.producto_id}
-                    type="button"
-                    onClick={() => toggleProduct(item.producto.producto_id)}
-                    aria-pressed={active}
-                    className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                      active
-                        ? 'border-cobalt bg-cobalt text-white'
-                        : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
-                    }`}
-                  >
-                    <ProductIcon iconId={item.producto.icono_id} size={15} />
-                    <span>{item.producto.nombre}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ) : (
-          <div className="space-y-3 rounded-lg border border-rule bg-white p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-[12px]">
-              <span className="font-medium text-ink">
-                Provincias seleccionadas ({selectedProvinceIds.length} de 3 máx., mínimo 2)
-              </span>
-              <div className="flex flex-wrap items-center gap-1.5">
-                {PROVINCE_PRESETS.map((preset) => (
-                  <button
-                    key={preset.label}
-                    type="button"
-                    onClick={() => setSelectedProvinceIds(preset.ids)}
-                    className="cursor-pointer rounded-sm border border-rule bg-stone-bg px-2.5 py-1 text-[12px] text-ink-muted transition-colors duration-150 hover:border-cobalt hover:text-ink"
-                  >
-                    {preset.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2.5">
-              <div>
-                <p className="mb-1.5 text-[12px] text-ink-muted">
-                  Con cobertura completa verificada (7)
-                </p>
-                <div className="flex flex-wrap gap-1.5">
-                  {provinciasWithLiveMarket
-                    .filter((p) => p.provincia.cobertura_datos !== 'sin_datos')
-                    .map((item) => {
-                      const active = selectedProvinceIds.includes(item.provincia.provincia_id);
-                      return (
-                        <button
-                          key={item.provincia.provincia_id}
-                          type="button"
-                          onClick={() => toggleProvince(item.provincia.provincia_id)}
-                          aria-pressed={active}
-                          className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                            active
-                              ? 'border-cobalt bg-cobalt text-white'
-                              : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
-                          }`}
-                        >
-                          <ProvinceFlag
-                            provinciaId={item.provincia.provincia_id}
-                            size="xs"
-                            decorative
-                          />
-                          <span>{item.provincia.nombre}</span>
-                        </button>
-                      );
-                    })}
+          {/* Mesa de comparación: Slots A / B / C con color constante + Presets + Selector desplegable */}
+          <div className="rounded-lg border border-rule bg-white shadow-[0_1px_2px_rgba(12,29,51,0.04)]">
+            <div className="p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-[12px] font-medium text-ink-muted">En comparación:</span>
+                  {mode === 'productos'
+                    ? selectedProducts.map((item, idx) => {
+                        const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                        return (
+                          <span
+                            key={item.producto.producto_id}
+                            className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-[13px] font-medium text-ink ${slot.softBg} ${slot.border}`}
+                          >
+                            <span
+                              className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10.5px] font-semibold ${slot.badge}`}
+                            >
+                              {slot.letter}
+                            </span>
+                            <ProductSpecimen
+                              productoId={item.producto.producto_id}
+                              size="sm"
+                              fallbackIconId={item.producto.icono_id}
+                              className="!h-5 !w-5 !rounded-xs"
+                            />
+                            <span>{item.producto.nombre}</span>
+                            {selectedProducts.length > 2 && (
+                              <button
+                                type="button"
+                                onClick={() => toggleProduct(item.producto.producto_id)}
+                                aria-label={`Quitar ${item.producto.nombre} del comparador`}
+                                className="ml-0.5 cursor-pointer rounded-xs p-0.5 text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            )}
+                          </span>
+                        );
+                      })
+                    : selectedProvinces.map((item, idx) => {
+                        const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                        return (
+                          <span
+                            key={item.provincia.provincia_id}
+                            className={`inline-flex items-center gap-2 rounded-md border px-2.5 py-1 text-[13px] font-medium text-ink ${slot.softBg} ${slot.border}`}
+                          >
+                            <span
+                              className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10.5px] font-semibold ${slot.badge}`}
+                            >
+                              {slot.letter}
+                            </span>
+                            <ProvinceFlag
+                              provinciaId={item.provincia.provincia_id}
+                              size="xs"
+                              decorative
+                            />
+                            <span>{item.provincia.nombre}</span>
+                            {selectedProvinces.length > 2 && (
+                              <button
+                                type="button"
+                                onClick={() => toggleProvince(item.provincia.provincia_id)}
+                                aria-label={`Quitar ${item.provincia.nombre} del comparador`}
+                                className="ml-0.5 cursor-pointer rounded-xs p-0.5 text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            )}
+                          </span>
+                        );
+                      })}
                 </div>
-              </div>
 
-              <details className="text-[12px]">
-                <summary className="cursor-pointer font-medium text-ink-muted hover:text-ink">
-                  También podés incluir jurisdicciones sin datos cargados (17)
-                </summary>
-                <div className="mt-2 flex flex-wrap gap-1.5">
-                  {provinciasWithLiveMarket
-                    .filter((p) => p.provincia.cobertura_datos === 'sin_datos')
-                    .map((item) => {
-                      const active = selectedProvinceIds.includes(item.provincia.provincia_id);
-                      return (
-                        <button
-                          key={item.provincia.provincia_id}
-                          type="button"
-                          onClick={() => toggleProvince(item.provincia.provincia_id)}
-                          aria-pressed={active}
-                          className={`inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[12px] transition-colors duration-150 ${
-                            active
-                              ? 'border-cobalt bg-cobalt font-medium text-white'
-                              : 'border-rule bg-stone-bg text-ink-muted hover:border-cobalt hover:text-ink'
-                          }`}
-                        >
-                          <ProvinceFlag
-                            provinciaId={item.provincia.provincia_id}
-                            size="xs"
-                            decorative
-                          />
-                          <span>{item.provincia.nombre}</span>
-                        </button>
-                      );
-                    })}
-                </div>
-              </details>
-            </div>
-          </div>
-        )}
-
-        {/* Matriz comparativa: MODO PRODUCTOS */}
-        {mode === 'productos' && (
-          <div className={`grid gap-5 ${colGridClass}`}>
-            {selectedProducts.map((item) => {
-              const prod = formatProduccionValue(item);
-              const comex = item.ultimoComexUsd;
-              const expVal =
-                comex && comex.exportacion.estado === 'dato' ? comex.exportacion.valor : null;
-              const impVal =
-                comex && comex.importacion.estado === 'dato' ? comex.importacion.valor : null;
-              const saldoVal =
-                comex && comex.saldo_comercial.estado === 'dato'
-                  ? comex.saldo_comercial.valor
-                  : null;
-
-              return (
-                <article
-                  key={item.producto.producto_id}
-                  className="flex flex-col border border-rule bg-stone-surface"
+                <button
+                  type="button"
+                  onClick={() => setPickerOpen((v) => !v)}
+                  aria-expanded={pickerOpen}
+                  className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-150 ${
+                    pickerOpen
+                      ? 'border-cobalt bg-cobalt text-white'
+                      : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt hover:text-cobalt'
+                  }`}
                 >
-                  {/* Cabecera de la tarjeta */}
-                  <div className="border-b border-rule bg-stone-bg p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <ProductSpecimen
-                          productoId={item.producto.producto_id}
-                          size="md"
-                          fallbackIconId={item.producto.icono_id}
-                        />
-                        <div>
-                          <h3 className="font-display text-[17px] font-normal leading-tight tracking-[-0.015em] text-ink">
-                            {item.producto.nombre}
-                          </h3>
-                          <p className="mt-0.5 text-[12px] text-ink-muted">
-                            {CATEGORIA_LABEL[item.producto.categoria] ?? item.producto.categoria}
-                            {item.producto.formula_quimica
-                              ? ` · ${item.producto.formula_quimica}`
-                              : ''}
-                          </p>
-                        </div>
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <span>
+                    {pickerOpen
+                      ? 'Ocultar catálogo'
+                      : mode === 'productos'
+                        ? `Elegir cadenas (${productos.length})`
+                        : `Elegir provincias (${provincias.length})`}
+                  </span>
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      pickerOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {/* Presets rápidos en 1 click */}
+              <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-rule/75 pt-3 text-[12px]">
+                <span className="mr-1 text-ink-muted">Cruces sugeridos:</span>
+                {(mode === 'productos' ? PRODUCT_PRESETS : PROVINCE_PRESETS).map((preset) => {
+                  const currentIds =
+                    mode === 'productos' ? selectedProductIds : selectedProvinceIds;
+                  const isActivePreset =
+                    preset.ids.length === currentIds.length &&
+                    preset.ids.every((id, i) => currentIds[i] === id);
+                  return (
+                    <button
+                      key={preset.label}
+                      type="button"
+                      onClick={() => {
+                        if (mode === 'productos') setSelectedProductIds(preset.ids);
+                        else setSelectedProvinceIds(preset.ids);
+                      }}
+                      className={`bencho-press cursor-pointer rounded-full border px-2.5 py-0.5 transition-colors duration-150 ${
+                        isActivePreset
+                          ? 'border-cobalt/45 bg-[#EBF4FC] font-medium text-cobalt'
+                          : 'border-rule bg-[#FAFBFD] text-ink-muted hover:border-cobalt/50 hover:text-ink'
+                      }`}
+                    >
+                      {preset.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Selector desplegable con búsqueda y filtros de rubro/región */}
+            <AnimatePresence initial={false}>
+              {pickerOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16, ease: EASE_OUT }}
+                  className="border-t border-rule bg-[#FAFBFD] p-4 sm:p-5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div className="relative min-w-[240px] flex-1 max-w-sm">
+                      <Search className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-cobalt/70" />
+                      <input
+                        type="search"
+                        value={pickerQuery}
+                        onChange={(e) => setPickerQuery(e.target.value)}
+                        placeholder={
+                          mode === 'productos'
+                            ? 'Filtrar por cadena, fórmula o provincia...'
+                            : 'Filtrar por provincia, región o cadena...'
+                        }
+                        className="w-full rounded-md border border-rule bg-white py-1.5 pl-8 pr-8 text-[13px] text-ink placeholder:text-ink-muted focus:border-cobalt focus:outline-none"
+                      />
+                      {pickerQuery && (
+                        <button
+                          type="button"
+                          onClick={() => setPickerQuery('')}
+                          aria-label="Limpiar filtro"
+                          className="absolute right-2 top-1/2 -translate-y-1/2 cursor-pointer text-ink-muted hover:text-ink"
+                        >
+                          <X className="h-3.5 w-3.5" />
+                        </button>
+                      )}
+                    </div>
+
+                    {mode === 'productos' ? (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {(['todas', ...Object.keys(CATEGORIA_LABEL)] as string[]).map((cat) => {
+                          const active = pickerCategory === cat;
+                          return (
+                            <button
+                              key={cat}
+                              type="button"
+                              onClick={() => setPickerCategory(cat)}
+                              className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors ${
+                                active
+                                  ? 'border-cobalt bg-cobalt text-white'
+                                  : 'border-rule bg-white text-ink-muted hover:border-cobalt/50 hover:text-ink'
+                              }`}
+                            >
+                              {cat === 'todas' ? 'Todos los rubros' : CATEGORIA_LABEL[cat]}
+                            </button>
+                          );
+                        })}
                       </div>
-                      <a
-                        href={`/productos/${item.producto.producto_id}`}
-                        className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-cobalt hover:underline"
-                      >
-                        <span>Ficha</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                    ) : (
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        {REGION_ORDER.map((reg) => {
+                          const active = pickerRegion === reg;
+                          return (
+                            <button
+                              key={reg}
+                              type="button"
+                              onClick={() => setPickerRegion(reg)}
+                              className={`cursor-pointer rounded-full border px-2.5 py-0.5 text-[11.5px] font-medium transition-colors ${
+                                active
+                                  ? 'border-cobalt bg-cobalt text-white'
+                                  : 'border-rule bg-white text-ink-muted hover:border-cobalt/50 hover:text-ink'
+                              }`}
+                            >
+                              {reg}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  <p className="mt-3 text-[12px] text-ink-muted">
+                    Seleccioná entre 2 y 3 elementos. Si ya hay 3 activos, el nuevo reemplaza al
+                    primero.
+                  </p>
+
+                  {mode === 'productos' ? (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {filteredPickerProducts.map((item) => {
+                        const slotIdx = selectedProductIds.indexOf(item.producto.producto_id);
+                        const active = slotIdx >= 0;
+                        const slot = active ? SLOT_THEMES[slotIdx] : null;
+                        return (
+                          <button
+                            key={item.producto.producto_id}
+                            type="button"
+                            onClick={() => toggleProduct(item.producto.producto_id)}
+                            aria-pressed={active}
+                            className={`bencho-press inline-flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors duration-150 ${
+                              active && slot
+                                ? `${slot.border} ${slot.softBg} text-ink`
+                                : 'border-rule bg-white text-ink hover:border-cobalt/55'
+                            }`}
+                          >
+                            {active && slot ? (
+                              <span
+                                className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-semibold ${slot.badge}`}
+                              >
+                                {slot.letter}
+                              </span>
+                            ) : (
+                              <ProductIcon iconId={item.producto.icono_id} size={14} />
+                            )}
+                            <span>{item.producto.nombre}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {filteredPickerProvinces.map((item) => {
+                        const slotIdx = selectedProvinceIds.indexOf(item.provincia.provincia_id);
+                        const active = slotIdx >= 0;
+                        const slot = active ? SLOT_THEMES[slotIdx] : null;
+                        return (
+                          <button
+                            key={item.provincia.provincia_id}
+                            type="button"
+                            onClick={() => toggleProvince(item.provincia.provincia_id)}
+                            aria-pressed={active}
+                            className={`bencho-press inline-flex cursor-pointer items-center gap-2 rounded-md border px-2.5 py-1.5 text-[12.5px] font-medium transition-colors duration-150 ${
+                              active && slot
+                                ? `${slot.border} ${slot.softBg} text-ink`
+                                : 'border-rule bg-white text-ink hover:border-cobalt/55'
+                            }`}
+                          >
+                            {active && slot && (
+                              <span
+                                className={`inline-flex h-4 w-4 items-center justify-center rounded-sm text-[10px] font-semibold ${slot.badge}`}
+                              >
+                                {slot.letter}
+                              </span>
+                            )}
+                            <ProvinceFlag
+                              provinciaId={item.provincia.provincia_id}
+                              size="xs"
+                              decorative
+                            />
+                            <span>{item.provincia.nombre}</span>
+                            <span className="text-[11px] font-normal text-ink-muted tabular-nums">
+                              ({item.plantas.length})
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* CONTENIDO SEGÚN MODO con transición suave */}
+          <AnimatePresence mode="wait" initial={false}>
+            {mode === 'productos' ? (
+              <motion.div
+                key={`mode-productos-${selectedProductIds.join('-')}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+                className="space-y-6"
+              >
+                {/* 1. Síntesis automática del cruce (qué revela esta comparación) */}
+                <div className="grid gap-4 lg:grid-cols-3">
+                  <div className="rounded-lg border border-rule bg-gradient-to-br from-[#F3F8FD] via-white to-white p-4">
+                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-cobalt">
+                      {productCrossInsights.comexPositive === false ? (
+                        <TrendingDown className="h-3.5 w-3.5 text-signal-red" />
+                      ) : (
+                        <TrendingUp className="h-3.5 w-3.5 text-emerald-react" />
+                      )}
+                      <span>Balanza exterior USD</span>
+                    </div>
+                    <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink tabular-nums">
+                      {productCrossInsights.comexTitle}
+                    </p>
+                    <p className="mt-1 text-[12.5px] text-ink-muted tabular-nums">
+                      {productCrossInsights.comexDetail}
+                    </p>
+                  </div>
+
+                  <div className="rounded-lg border border-rule bg-white p-4">
+                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-muted">
+                      <MapPin className="h-3.5 w-3.5 text-cobalt" />
+                      <span>Cruce territorial</span>
+                    </div>
+                    {productCrossInsights.sharedProvs.length > 0 ? (
+                      <>
+                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                          Coinciden en{' '}
+                          {productCrossInsights.sharedProvs.map((p) => p.nombre).join(' y ')}
+                        </p>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[12px] text-ink-muted tabular-nums">
+                          {productCrossInsights.sharedProvs.slice(0, 3).map((p) => (
+                            <span key={p.provincia_id} className="inline-flex items-center gap-1">
+                              <ProvinceFlag provinciaId={p.provincia_id} size="xs" decorative />
+                              <span>{p.nombre}</span>
+                            </span>
+                          ))}
+                          <span>· {productCrossInsights.totalPlantas} plantas en total</span>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                          Operan en jurisdicciones distintas
+                        </p>
+                        <p className="mt-1 text-[12.5px] text-ink-muted tabular-nums">
+                          {productCrossInsights.uniqueProvsCount} provincias involucradas ·{' '}
+                          {productCrossInsights.totalPlantas} plantas relevadas
+                        </p>
+                      </>
+                    )}
+                  </div>
+
+                  <div className="rounded-lg border border-rule bg-white p-4">
+                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-muted">
+                      <GitBranch className="h-3.5 w-3.5 text-ochre-metal" />
+                      <span>Vínculo en cadena de valor</span>
+                    </div>
+                    {productCrossInsights.directLink ? (
+                      <>
+                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                          Encadenamiento directo: {productCrossInsights.directLink.fromName} →{' '}
+                          {productCrossInsights.directLink.toName}
+                        </p>
+                        <a
+                          href="#cadena-de-valor"
+                          className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-medium text-cobalt hover:underline"
+                        >
+                          <span>Ver flujo en {productCrossInsights.directLink.troncoTitulo}</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      </>
+                    ) : productCrossInsights.sharedTronco ? (
+                      <>
+                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                          Comparten insumo en {productCrossInsights.sharedTronco.troncoTitulo}
+                        </p>
+                        <a
+                          href="#cadena-de-valor"
+                          className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-medium text-cobalt hover:underline"
+                        >
+                          <span>Explorar tronco común</span>
+                          <ArrowUpRight className="h-3 w-3" />
+                        </a>
+                      </>
+                    ) : (
+                      <>
+                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                          Cadenas de troncos independientes
+                        </p>
+                        <p className="mt-1 text-[12.5px] text-ink-muted">
+                          Útil para contrastar intensidad energética, balanza USD y escala.
+                        </p>
+                      </>
+                    )}
+                  </div>
+                </div>
+
+                {/* 2. Gráfico comparado directo de Balanza Comercial en USD */}
+                <div className="rounded-lg border border-rule bg-white p-5">
+                  <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule/80 pb-3">
+                    <div>
+                      <h3 className="font-display text-[17px] font-normal text-ink">
+                        Comercio exterior comparado en una misma escala
+                      </h3>
+                      <p className="mt-0.5 text-[12.5px] text-ink-muted">
+                        Exportación e importación anual en millones de USD según posición NCM de
+                        cada cadena.
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-4 text-[12px] text-ink-muted">
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-emerald-react" />
+                        Exportación
+                      </span>
+                      <span className="inline-flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-signal-red" />
+                        Importación
+                      </span>
                     </div>
                   </div>
 
-                  {/* Filas de métricas alineadas */}
-                  <div className="flex-1 divide-y divide-rule text-[13px]">
-                    {/* Producción */}
-                    <div className="p-4 tabular-nums">
-                      <p className="text-[12px] text-ink-muted">Producción registrada</p>
-                      <p className="mt-1 font-display text-[19px] font-normal leading-tight tracking-[-0.02em] text-ink">
-                        {prod.principal}
-                      </p>
-                      <p className="mt-1 text-[12px] text-ink-muted">{prod.detalle}</p>
-                    </div>
+                  <div className="mt-4 space-y-4 tabular-nums">
+                    {selectedProducts.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      const comex = item.ultimoComexUsd;
+                      const expVal =
+                        comex && comex.exportacion.estado === 'dato'
+                          ? comex.exportacion.valor
+                          : null;
+                      const impVal =
+                        comex && comex.importacion.estado === 'dato'
+                          ? comex.importacion.valor
+                          : null;
+                      const saldoVal =
+                        comex && comex.saldo_comercial.estado === 'dato'
+                          ? comex.saldo_comercial.valor
+                          : null;
+                      const expPct =
+                        expVal !== null
+                          ? Math.max(2, Math.round((Math.abs(expVal) / maxComexScaleUsd) * 100))
+                          : 0;
+                      const impPct =
+                        impVal !== null
+                          ? Math.max(2, Math.round((Math.abs(impVal) / maxComexScaleUsd) * 100))
+                          : 0;
 
-                    {/* Comercio exterior en USD con barras proporcionales */}
-                    <div className="p-4 tabular-nums">
-                      <div className="flex items-baseline justify-between gap-2">
-                        <p className="text-[12px] text-ink-muted">
-                          Comercio exterior{comex ? ` (${comex.anio} · NCM ${comex.ncm_codigo})` : ''}
-                        </p>
-                      </div>
+                      return (
+                        <div
+                          key={item.producto.producto_id}
+                          className="grid gap-3 md:grid-cols-[220px_1fr_150px] md:items-center"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <span
+                              className={`inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-[11px] font-semibold ${slot.badge}`}
+                            >
+                              {slot.letter}
+                            </span>
+                            <div className="min-w-0">
+                              <p className="truncate text-[13.5px] font-medium text-ink">
+                                {item.producto.nombre}
+                              </p>
+                              <p className="text-[11.5px] text-ink-muted">
+                                {comex ? `${comex.anio} · NCM ${comex.ncm_codigo}` : 'Sin partida'}
+                              </p>
+                            </div>
+                          </div>
 
-                      {comex ? (
-                        <div className="mt-2.5 space-y-2">
-                          <div>
-                            <div className="flex justify-between text-[12px]">
-                              <span className="text-ink-muted">Exportación</span>
-                              <span className="font-medium text-ink">
+                          <div className="space-y-1.5">
+                            <div className="flex items-center gap-2">
+                              <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-[#ECF3F9]">
+                                {expVal !== null && (
+                                  <motion.div
+                                    initial={{ width: 0 }}
+                                    animate={{ width: `${expPct}%` }}
+                                    transition={{ duration: 0.4, ease: EASE_OUT }}
+                                    className="h-full rounded-full bg-emerald-react"
+                                  />
+                                )}
+                              </div>
+                              <span className="w-[104px] text-right text-[12px] font-medium text-ink">
                                 {expVal !== null ? formatUsdMillion(expVal) : 'Sin datos'}
                               </span>
                             </div>
-                            <div className="mt-1 h-1.5 w-full bg-stone-subtle">
-                              {expVal !== null && (
-                                <div
-                                  className="h-full bg-emerald-react"
-                                  style={{
-                                    width: `${Math.max(3, (Math.abs(expVal) / maxComexScaleUsd) * 100)}%`,
-                                  }}
-                                />
-                              )}
-                            </div>
-                          </div>
 
-                          <div>
-                            <div className="flex justify-between text-[12px]">
-                              <span className="text-ink-muted">Importación</span>
-                              <span className="font-medium text-ink">
+                            <div className="flex items-center gap-2">
+                              <div className="h-2 flex-1 overflow-hidden rounded-full bg-[#F5EFEF]">
+                                {impVal !== null && (
+                                  <motion.div
+                                    initial={{ width: 0 }}
+                                    animate={{ width: `${impPct}%` }}
+                                    transition={{ duration: 0.4, delay: 0.04, ease: EASE_OUT }}
+                                    className="h-full rounded-full bg-signal-red/85"
+                                  />
+                                )}
+                              </div>
+                              <span className="w-[104px] text-right text-[12px] text-ink-muted">
                                 {impVal !== null ? formatUsdMillion(impVal) : 'Sin datos'}
                               </span>
                             </div>
-                            <div className="mt-1 h-1.5 w-full bg-stone-subtle">
-                              {impVal !== null && (
-                                <div
-                                  className="h-full bg-signal-red"
-                                  style={{
-                                    width: `${Math.max(3, (Math.abs(impVal) / maxComexScaleUsd) * 100)}%`,
-                                  }}
-                                />
-                              )}
-                            </div>
                           </div>
 
-                          <div className="flex items-baseline justify-between border-t border-rule pt-2 text-[13px]">
-                            <span className="text-ink-muted">Saldo comercial</span>
-                            <span
-                              className={`font-medium ${
+                          <div className="text-left md:border-l md:border-rule/80 md:pl-4 md:text-right">
+                            <p className="text-[11px] text-ink-muted">Saldo neto</p>
+                            <p
+                              className={`text-[14px] font-semibold ${
                                 saldoVal === null
                                   ? 'text-ink-muted'
                                   : saldoVal >= 0
@@ -628,258 +1141,609 @@ export function ValueChainComparator({
                               {saldoVal !== null
                                 ? `${saldoVal >= 0 ? '+' : ''}${formatUsdMillion(saldoVal)}`
                                 : 'Sin datos'}
-                            </span>
+                            </p>
                           </div>
                         </div>
-                      ) : (
-                        <p className="mt-1 text-ink-muted">Sin datos</p>
-                      )}
-                    </div>
+                      );
+                    })}
+                  </div>
+                </div>
 
-                    {/* Energía específica y proceso */}
-                    <div className="p-4">
-                      <p className="text-[12px] text-ink-muted">Energía específica del proceso</p>
-                      <p className="mt-1 font-medium text-ink tabular-nums">
-                        {item.proceso?.energia_especifica.estado === 'dato'
-                          ? `${item.proceso.energia_especifica.valor.toLocaleString('es-AR', {
-                              maximumFractionDigits: 2,
-                            })} ${item.proceso.energia_especifica.unidad}`
-                          : 'Sin datos'}
-                      </p>
-                      {item.proceso?.reaccion_global && (
-                        <p className="mt-2 border-l-2 border-cobalt/40 pl-2.5 text-[12px] text-ink tabular-nums">
-                          {item.proceso.reaccion_global}
-                        </p>
-                      )}
-                      {item.proceso && (
-                        <p className="mt-1.5 text-[12px] text-ink-muted">
-                          {item.proceso.pasosCount} pasos modelados
-                        </p>
-                      )}
+                {/* 3. Barra compacta de tipo de cambio para la fila de bolsa */}
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-2.5 text-[12px]">
+                  <div className="flex flex-wrap items-center gap-2.5 tabular-nums">
+                    <span className="font-medium text-ink">Tipo de cambio bursátil:</span>
+                    <div className="inline-flex overflow-hidden rounded-full border border-rule bg-[#F6FAFE] p-0.5">
+                      {(['contadoconliqui', 'bolsa', 'oficial'] as DolarSelector[]).map((casa) => {
+                        const tc = tiposCambio.find((item) => item.casa === casa);
+                        const active = dolarCasa === casa;
+                        return (
+                          <button
+                            key={casa}
+                            type="button"
+                            onClick={() => setDolarCasa(casa)}
+                            className={`cursor-pointer rounded-full px-2.5 py-0.5 font-medium transition-colors duration-150 ${
+                              active ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
+                            }`}
+                          >
+                            {DOLAR_LABELS[casa]}
+                            {tc ? ` $${Math.round(tc.venta).toLocaleString('es-AR')}` : ''}
+                          </button>
+                        );
+                      })}
                     </div>
+                  </div>
 
-                    {/* Territorio y plantas */}
-                    <div className="p-4">
-                      <p className="text-[12px] text-ink-muted">Territorio y plantas</p>
-                      {item.provincias.length > 0 ? (
-                        <div className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-medium text-ink">
-                          {item.provincias.map((p) => (
-                            <span key={p.provincia_id} className="inline-flex items-center gap-1.5">
-                              <ProvinceFlag provinciaId={p.provincia_id} size="xs" decorative />
-                              <span>{p.nombre}</span>
-                            </span>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="mt-1 font-medium text-ink">Sin datos</p>
-                      )}
-                      <p className="mt-1 text-[12px] text-ink-muted tabular-nums">
-                        {item.plantasCount} {item.plantasCount === 1 ? 'planta' : 'plantas'}{' '}
-                        georreferenciadas ({item.plantasConCapacidad} con capacidad pública)
-                      </p>
-                      {item.departamentos.length > 0 && (
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {item.departamentos.map((d) => (
+                  <div className="flex items-center gap-3 text-ink-muted">
+                    <span className="min-w-[144px] tabular-nums sm:text-right">
+                      {marketMode === 'live_edge'
+                        ? 'Bolsa y dólar en vivo'
+                        : marketMode === 'live_dolarapi'
+                          ? 'Dólar en vivo'
+                          : `Cierre ${(activeTc?.fecha_actualizacion ?? lastUpdatedIso).slice(0, 10)}`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void refreshNow()}
+                      disabled={isRefreshing}
+                      className="bencho-press inline-flex min-w-[100px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-md border border-rule bg-[#FAFBFD] px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+                    >
+                      <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+                      <span>Actualizar</span>
+                    </button>
+                  </div>
+                </div>
+
+                {/* 4. Matriz comparativa alineada fila por fila (MODO PRODUCTOS) */}
+                <div className="overflow-hidden rounded-lg border border-rule bg-white shadow-[0_1px_2px_rgba(12,29,51,0.04)]">
+                  {/* Cabecera de columnas */}
+                  <div
+                    className={`hidden border-b border-rule bg-[#F6FAFE] md:grid md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="flex items-end p-4 text-[12px] font-medium text-ink-muted">
+                      Dimensión
+                    </div>
+                    {selectedProducts.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div key={item.producto.producto_id} className="p-4">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex min-w-0 items-center gap-2.5">
+                              <ProductSpecimen
+                                productoId={item.producto.producto_id}
+                                size="sm"
+                                fallbackIconId={item.producto.icono_id}
+                              />
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span
+                                    className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-[10px] font-semibold ${slot.badge}`}
+                                  >
+                                    {slot.letter}
+                                  </span>
+                                  <h3 className="truncate font-display text-[16px] font-normal leading-tight text-ink">
+                                    {item.producto.nombre}
+                                  </h3>
+                                </div>
+                                <p className="mt-0.5 truncate text-[12px] text-ink-muted">
+                                  {CATEGORIA_LABEL[item.producto.categoria] ?? item.producto.categoria}
+                                  {item.producto.formula_quimica
+                                    ? ` · ${item.producto.formula_quimica}`
+                                    : ''}
+                                </p>
+                              </div>
+                            </div>
                             <a
-                              key={d.departamento_id}
-                              href={`/?provincia=${d.provincia_id}&departamento=${d.departamento_id}#mapa`}
-                              className="border border-rule bg-stone-bg px-2 py-0.5 text-[12px] text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                              href={`/productos/${item.producto.producto_id}`}
+                              className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-medium text-cobalt hover:underline"
                             >
-                              {d.nombre}
+                              <span>Ficha</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
                             </a>
-                          ))}
+                          </div>
                         </div>
-                      )}
-                    </div>
-
-                    {/* Empresas y valuación bursátil en vivo */}
-                    <div className="p-4">
-                      <p className="mb-2 text-[12px] text-ink-muted">
-                        Empresas operadoras y valuación bursátil
-                      </p>
-                      {renderMarketList(item.empresas, tiposCambio, dolarCasa)}
-                    </div>
+                      );
+                    })}
                   </div>
-                </article>
-              );
-            })}
-          </div>
-        )}
 
-        {/* Matriz comparativa: MODO PROVINCIAS */}
-        {mode === 'provincias' && (
-          <div className={`grid gap-5 ${colGridClass}`}>
-            {selectedProvinces.map((item) => {
-              const allChains = item.dominante
-                ? [item.dominante, ...item.secundarios]
-                : [];
-              const hasData = item.provincia.cobertura_datos !== 'sin_datos';
-
-              return (
-                <article
-                  key={item.provincia.provincia_id}
-                  className="flex flex-col border border-rule bg-stone-surface"
-                >
-                  {/* Cabecera provincial */}
-                  <div className="border-b border-rule bg-stone-bg p-5">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-start gap-3">
-                        <ProvinceFlag
-                          provinciaId={item.provincia.provincia_id}
-                          size="lg"
-                          className="mt-0.5"
-                        />
-                        <div>
-                          <h3 className="font-display text-[17px] font-normal leading-tight tracking-[-0.015em] text-ink">
-                            {item.provincia.nombre}
-                          </h3>
-                          <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                            {item.provincia.region} · Georef {item.provincia.provincia_id} ·{' '}
-                            <span
-                              className={
-                                hasData ? 'font-medium text-emerald-react' : 'text-ink-muted'
-                              }
-                            >
-                              {COBERTURA_LABEL[item.provincia.cobertura_datos]}
-                            </span>
+                  {/* Fila 1: Producción */}
+                  <div
+                    className={`grid border-b border-rule md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Producción física
+                    </div>
+                    {selectedProducts.map((item, idx) => {
+                      const prod = formatProduccionValue(item);
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.producto.producto_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0 tabular-nums"
+                        >
+                          <p className={`mb-1 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.producto.nombre}
                           </p>
+                          <p className="font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink">
+                            {prod.principal}
+                          </p>
+                          <p className="mt-1 text-[12px] text-ink-muted">{prod.detalle}</p>
                         </div>
-                      </div>
-                      <a
-                        href={`/?provincia=${item.provincia.provincia_id}#mapa`}
-                        className="inline-flex shrink-0 items-center gap-1 text-[12px] font-medium text-cobalt hover:underline"
-                      >
-                        <span>Mapa</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 2: Energía específica y reacción */}
+                  <div
+                    className={`grid border-b border-rule md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Energía y reacción
+                    </div>
+                    {selectedProducts.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.producto.producto_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0"
+                        >
+                          <p className={`mb-1 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.producto.nombre}
+                          </p>
+                          <p className="text-[14px] font-medium text-ink tabular-nums">
+                            {item.proceso?.energia_especifica.estado === 'dato'
+                              ? `${item.proceso.energia_especifica.valor.toLocaleString('es-AR', {
+                                  maximumFractionDigits: 2,
+                                })} ${item.proceso.energia_especifica.unidad}`
+                              : 'Sin datos'}
+                          </p>
+                          {item.proceso?.reaccion_global && (
+                            <p className="mt-2 border-l-2 border-cobalt/40 pl-2.5 text-[12px] leading-relaxed text-ink tabular-nums">
+                              {item.proceso.reaccion_global}
+                            </p>
+                          )}
+                          {item.proceso && (
+                            <p className="mt-1.5 text-[12px] text-ink-muted tabular-nums">
+                              {item.proceso.pasosCount} etapas modeladas en PFD
+                            </p>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 3: Territorio y plantas */}
+                  <div
+                    className={`grid border-b border-rule md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Territorio y polos
+                    </div>
+                    {selectedProducts.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.producto.producto_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0"
+                        >
+                          <p className={`mb-1 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.producto.nombre}
+                          </p>
+                          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] font-medium text-ink">
+                            {item.provincias.map((p) => (
+                              <span key={p.provincia_id} className="inline-flex items-center gap-1.5">
+                                <ProvinceFlag provinciaId={p.provincia_id} size="xs" decorative />
+                                <span>{p.nombre}</span>
+                              </span>
+                            ))}
+                          </div>
+                          <p className="mt-1.5 text-[12px] text-ink-muted tabular-nums">
+                            {item.plantasCount} {item.plantasCount === 1 ? 'planta' : 'plantas'}{' '}
+                            relevadas ({item.plantasConCapacidad} con capacidad pública)
+                          </p>
+                          {item.departamentos.length > 0 && (
+                            <div className="mt-2.5 flex flex-wrap gap-1.5">
+                              {item.departamentos.map((d) => (
+                                <a
+                                  key={d.departamento_id}
+                                  href={`/?provincia=${d.provincia_id}&departamento=${d.departamento_id}#mapa`}
+                                  className="rounded-sm border border-rule bg-[#FAFBFD] px-2 py-0.5 text-[11.5px] text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                                >
+                                  {d.nombre}
+                                </a>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 4: Empresas y valuación bursátil */}
+                  <div className={`grid md:divide-x md:divide-rule ${matrixColsClass}`}>
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Empresas y bolsa
+                    </div>
+                    {selectedProducts.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.producto.producto_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0"
+                        >
+                          <p className={`mb-2 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.producto.nombre}
+                          </p>
+                          {renderMarketList(item.empresas, tiposCambio, dolarCasa)}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key={`mode-provincias-${selectedProvinceIds.join('-')}`}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.18, ease: EASE_OUT }}
+                className="space-y-6"
+              >
+                {/* 1. Perfil industrial comparado + Matriz de intersección de cadenas */}
+                <div className="grid gap-5 lg:grid-cols-12">
+                  {/* Escala territorial comparada */}
+                  <div className="rounded-lg border border-rule bg-white p-5 lg:col-span-6">
+                    <h3 className="font-display text-[17px] font-normal text-ink">
+                      Escala industrial comparada
+                    </h3>
+                    <p className="mt-0.5 text-[12.5px] text-ink-muted">
+                      Comparación directa de plantas instaladas, departamentos relevados y cadenas
+                      activas.
+                    </p>
+
+                    <div className="mt-4 space-y-4 tabular-nums">
+                      {(
+                        [
+                          {
+                            label: 'Plantas relevadas',
+                            getVal: (p: ComparadorProvinciaItem) => p.plantas.length,
+                            max: provinceCrossInsights.maxPlants,
+                          },
+                          {
+                            label: 'Departamentos con planta',
+                            getVal: (p: ComparadorProvinciaItem) => p.departamentosConfiables.length,
+                            max: provinceCrossInsights.maxDepts,
+                          },
+                          {
+                            label: 'Cadenas productivas',
+                            getVal: (p: ComparadorProvinciaItem) =>
+                              p.dominante ? 1 + p.secundarios.length : 0,
+                            max: provinceCrossInsights.maxChains,
+                          },
+                        ] as const
+                      ).map((metric) => (
+                        <div key={metric.label} className="space-y-1.5">
+                          <p className="text-[12px] font-medium text-ink-muted">{metric.label}</p>
+                          <div className="space-y-1.5">
+                            {selectedProvinces.map((prov, idx) => {
+                              const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                              const val = metric.getVal(prov);
+                              const pct = Math.max(4, Math.round((val / metric.max) * 100));
+                              return (
+                                <div
+                                  key={prov.provincia.provincia_id}
+                                  className="grid grid-cols-[120px_1fr_32px] items-center gap-2.5 text-[12.5px]"
+                                >
+                                  <span className="inline-flex items-center gap-1.5 truncate text-ink">
+                                    <span
+                                      className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-[10px] font-semibold ${slot.badge}`}
+                                    >
+                                      {slot.letter}
+                                    </span>
+                                    <span className="truncate">{prov.provincia.nombre}</span>
+                                  </span>
+                                  <div className="h-2 overflow-hidden rounded-full bg-[#ECF3F9]">
+                                    <motion.div
+                                      initial={{ width: 0 }}
+                                      animate={{ width: `${pct}%` }}
+                                      transition={{ duration: 0.35, ease: EASE_OUT }}
+                                      className={`h-full rounded-full ${slot.bar}`}
+                                    />
+                                  </div>
+                                  <span className="text-right font-medium text-ink">{val}</span>
+                                </div>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      ))}
                     </div>
                   </div>
 
-                  {/* Filas de métricas provinciales */}
-                  <div className="flex-1 divide-y divide-rule text-[13px]">
-                    {/* Cadenas activas */}
-                    <div className="p-4">
-                      <p className="text-[12px] text-ink-muted">Cadenas verificadas</p>
-                      {allChains.length > 0 ? (
-                        <ul className="mt-2 space-y-2">
-                          {allChains.map((prod, idx) => (
+                  {/* Matriz de intersección de cadenas: qué comparten vs qué es exclusivo */}
+                  <div className="rounded-lg border border-rule bg-white p-5 lg:col-span-6">
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <div>
+                        <h3 className="font-display text-[17px] font-normal text-ink">
+                          Cruce de cadenas productivas
+                        </h3>
+                        <p className="mt-0.5 text-[12.5px] text-ink-muted">
+                          {provinceCrossInsights.sharedChains.length > 0
+                            ? `${provinceCrossInsights.sharedChains.length} ${
+                                provinceCrossInsights.sharedChains.length === 1
+                                  ? 'cadena compartida'
+                                  : 'cadenas compartidas'
+                              } entre las provincias seleccionadas.`
+                            : 'Perfiles complementarios: no repiten ninguna cadena entre sí.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="mt-3 max-h-[250px] overflow-x-hidden overflow-y-auto overscroll-contain pr-1">
+                      <ul className="divide-y divide-rule/75 text-[13px]">
+                        {provinceCrossInsights.allChainsMatrix.map((row) => {
+                          const isShared = row.slotIndices.length >= 2;
+                          return (
                             <li
-                              key={prod.producto_id}
-                              className="flex items-center justify-between gap-2"
+                              key={row.producto_id}
+                              className={`flex items-center justify-between gap-3 px-2 py-2 ${
+                                isShared ? 'rounded-sm bg-[#F3F8FD]/75' : ''
+                              }`}
                             >
                               <a
-                                href={`/productos/${prod.producto_id}`}
-                                className="inline-flex items-center gap-2 font-medium text-ink hover:text-cobalt"
+                                href={`/productos/${row.producto_id}`}
+                                className="inline-flex min-w-0 items-center gap-2 font-medium text-ink hover:text-cobalt"
                               >
-                                <ProductIcon iconId={prod.icono_id} size={15} />
-                                <span>{prod.nombre}</span>
+                                <ProductIcon iconId={row.icono_id} size={15} />
+                                <span className="truncate">{row.nombre}</span>
                               </a>
-                              <span className="text-[11px] text-ink-muted">
-                                {idx === 0 ? 'Dominante' : 'Secundaria'}
-                              </span>
+                              <div className="flex shrink-0 items-center gap-1.5">
+                                {isShared && (
+                                  <span className="mr-1 text-[11px] font-medium text-cobalt">
+                                    En común
+                                  </span>
+                                )}
+                                {selectedProvinces.map((prov, slotIdx) => {
+                                  const present = row.slotIndices.includes(slotIdx);
+                                  const slot = SLOT_THEMES[slotIdx] ?? SLOT_THEMES[0];
+                                  return (
+                                    <span
+                                      key={prov.provincia.provincia_id}
+                                      title={
+                                        present
+                                          ? `${prov.provincia.nombre}: activa`
+                                          : `${prov.provincia.nombre}: sin planta registrada`
+                                      }
+                                      className={`inline-flex h-5 w-5 items-center justify-center rounded-sm text-[10.5px] font-semibold ${
+                                        present
+                                          ? slot.badge
+                                          : 'border border-rule bg-[#FAFBFD] text-ink-muted/40'
+                                      }`}
+                                    >
+                                      {present ? slot.letter : '·'}
+                                    </span>
+                                  );
+                                })}
+                              </div>
                             </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="mt-1 text-ink-muted">Sin datos cargados</p>
-                      )}
-                    </div>
-
-                    {/* Departamentos confiables */}
-                    <div className="p-4">
-                      <p className="text-[12px] text-ink-muted">
-                        Departamentos con datos confiables ({item.departamentosConfiables.length})
-                      </p>
-                      {item.departamentosConfiables.length > 0 ? (
-                        <div className="mt-2 flex flex-wrap gap-1.5">
-                          {item.departamentosConfiables.map((d) => (
-                            <a
-                              key={d.departamento_id}
-                              href={`/?provincia=${item.provincia.provincia_id}&departamento=${d.departamento_id}#mapa`}
-                              className="border border-rule bg-stone-bg px-2.5 py-1 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
-                            >
-                              {d.nombre}
-                            </a>
-                          ))}
-                        </div>
-                      ) : (
-                        <p className="mt-1 text-ink-muted">Sin departamentos relevados</p>
-                      )}
-                    </div>
-
-                    {/* Plantas georreferenciadas */}
-                    <div className="p-4">
-                      <p className="text-[12px] text-ink-muted">
-                        Plantas georreferenciadas ({item.plantas.length})
-                      </p>
-                      {item.plantas.length > 0 ? (
-                        <ul className="mt-2 space-y-2.5">
-                          {item.plantas.map((pl) => (
-                            <li
-                              key={pl.planta_id}
-                              className="border-t border-rule pt-2 first:border-t-0 first:pt-0"
-                            >
-                              <p className="font-medium text-ink">{pl.nombre}</p>
-                              <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                                {pl.localidad} ·{' '}
-                                {pl.capacidad.estado === 'dato'
-                                  ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
-                                  : 'Capacidad sin datos'}
-                              </p>
-                            </li>
-                          ))}
-                        </ul>
-                      ) : (
-                        <p className="mt-1 text-ink-muted">Sin plantas registradas</p>
-                      )}
-                    </div>
-
-                    {/* Empresas y valuación bursátil */}
-                    <div className="p-4">
-                      <p className="mb-2 text-[12px] text-ink-muted">
-                        Empresas operadoras y valuación bursátil
-                      </p>
-                      {renderMarketList(item.empresas, tiposCambio, dolarCasa)}
-                    </div>
-
-                    {/* Trazabilidad */}
-                    <div className="flex items-center justify-between p-4 text-[12px] text-ink-muted tabular-nums">
-                      <span>Fuentes auditadas: {item.fuentesCount}</span>
-                      <span>
-                        Último dato: {item.ultimoAnioDato ? item.ultimoAnioDato : 'Sin datos'}
-                      </span>
+                          );
+                        })}
+                      </ul>
                     </div>
                   </div>
-                </article>
-              );
-            })}
+                </div>
+
+                {/* 2. Matriz detallada alineada fila por fila (MODO PROVINCIAS) */}
+                <div className="overflow-hidden rounded-lg border border-rule bg-white shadow-[0_1px_2px_rgba(12,29,51,0.04)]">
+                  {/* Cabecera provincial */}
+                  <div
+                    className={`hidden border-b border-rule bg-[#F6FAFE] md:grid md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="flex items-end p-4 text-[12px] font-medium text-ink-muted">
+                      Dimensión
+                    </div>
+                    {selectedProvinces.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div key={item.provincia.provincia_id} className="p-4">
+                          <div className="flex items-start justify-between gap-2">
+                            <div className="flex min-w-0 items-start gap-2.5">
+                              <ProvinceFlag
+                                provinciaId={item.provincia.provincia_id}
+                                size="md"
+                                className="mt-0.5"
+                              />
+                              <div className="min-w-0">
+                                <div className="flex items-center gap-1.5">
+                                  <span
+                                    className={`inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-[10px] font-semibold ${slot.badge}`}
+                                  >
+                                    {slot.letter}
+                                  </span>
+                                  <h3 className="truncate font-display text-[16px] font-normal leading-tight text-ink">
+                                    {item.provincia.nombre}
+                                  </h3>
+                                </div>
+                                <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                                  {item.provincia.region} · {item.plantas.length}{' '}
+                                  {item.plantas.length === 1 ? 'planta' : 'plantas'}
+                                </p>
+                              </div>
+                            </div>
+                            <a
+                              href={`/?provincia=${item.provincia.provincia_id}#mapa`}
+                              className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-medium text-cobalt hover:underline"
+                            >
+                              <span>Mapa</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 1: Departamentos relevados */}
+                  <div
+                    className={`grid border-b border-rule md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Departamentos relevados
+                    </div>
+                    {selectedProvinces.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.provincia.provincia_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0"
+                        >
+                          <p className={`mb-1.5 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.provincia.nombre}
+                          </p>
+                          <div className="flex flex-wrap gap-1.5">
+                            {item.departamentosConfiables.map((d) => (
+                              <a
+                                key={d.departamento_id}
+                                href={`/?provincia=${item.provincia.provincia_id}&departamento=${d.departamento_id}#mapa`}
+                                className="rounded-sm border border-rule bg-[#FAFBFD] px-2.5 py-1 text-[12px] font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                              >
+                                {d.nombre}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 2: Plantas instaladas */}
+                  <div
+                    className={`grid border-b border-rule md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Plantas instaladas
+                    </div>
+                    {selectedProvinces.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.provincia.provincia_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0"
+                        >
+                          <p className={`mb-1.5 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.provincia.nombre}
+                          </p>
+                          <ul className="space-y-2 text-[13px]">
+                            {item.plantas.slice(0, 6).map((pl) => (
+                              <li
+                                key={pl.planta_id}
+                                className="border-t border-rule/75 pt-2 first:border-t-0 first:pt-0"
+                              >
+                                <a
+                                  href={buildProductPlantUrl({
+                                    producto_id: pl.producto_id,
+                                    planta_id: pl.planta_id,
+                                    nombre: pl.nombre,
+                                    localidad: pl.localidad,
+                                  })}
+                                  className="font-medium text-ink hover:text-cobalt hover:underline"
+                                >
+                                  {pl.nombre}
+                                </a>
+                                <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
+                                  {pl.localidad} ·{' '}
+                                  {pl.capacidad.estado === 'dato'
+                                    ? `${pl.capacidad.valor.toLocaleString('es-AR')} ${pl.capacidad.unidad}`
+                                    : pl.productoNombre}
+                                </p>
+                              </li>
+                            ))}
+                          </ul>
+                          {item.plantas.length > 6 && (
+                            <a
+                              href={`/?provincia=${item.provincia.provincia_id}#mapa`}
+                              className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-cobalt hover:underline tabular-nums"
+                            >
+                              <span>Ver las {item.plantas.length} plantas en el mapa</span>
+                              <ArrowUpRight className="h-3 w-3" />
+                            </a>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 3: Empresas y bolsa */}
+                  <div
+                    className={`grid border-b border-rule md:divide-x md:divide-rule ${matrixColsClass}`}
+                  >
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Empresas y bolsa
+                    </div>
+                    {selectedProvinces.map((item, idx) => {
+                      const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
+                      return (
+                        <div
+                          key={item.provincia.provincia_id}
+                          className="border-b border-rule/60 p-4 last:border-b-0 md:border-b-0"
+                        >
+                          <p className={`mb-2 text-[11.5px] font-medium md:hidden ${slot.text}`}>
+                            {slot.letter} · {item.provincia.nombre}
+                          </p>
+                          {renderMarketList(item.empresas, tiposCambio, dolarCasa)}
+                        </div>
+                      );
+                    })}
+                  </div>
+
+                  {/* Fila 4: Trazabilidad */}
+                  <div className={`grid md:divide-x md:divide-rule ${matrixColsClass}`}>
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
+                      Trazabilidad
+                    </div>
+                    {selectedProvinces.map((item) => (
+                      <div
+                        key={item.provincia.provincia_id}
+                        className="flex items-center justify-between gap-2 p-4 text-[12px] text-ink-muted tabular-nums"
+                      >
+                        <span>{item.fuentesCount} fuentes públicas</span>
+                        <span>
+                          Último registro: {item.ultimoAnioDato ? item.ultimoAnioDato : 'Sin datos'}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </section>
+
+        {/* BLOQUE 2: Mapa de cadena de valor transversal */}
+        <section id="cadena-de-valor" className="scroll-mt-24 border-t border-rule pt-14">
+          <div className="mb-6 max-w-3xl">
+            <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
+              Mapa transversal de cadenas de valor
+            </h2>
+            <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
+              Cómo se conectan las materias primas, la energía y las transformaciones químicas entre
+              regiones: del gas natural a fertilizantes y polímeros, de la sal y soda Solvay al
+              litio de la Puna, y del acero al galvanizado industrial.
+            </p>
           </div>
-        )}
-      </section>
 
-      {/* BLOQUE 2: Mapa de cadena de valor transversal */}
-      <section id="cadena-de-valor" className="scroll-mt-24 border-t border-rule pt-14">
-        <div className="mb-6 max-w-3xl">
-          <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
-            Mapa transversal de cadenas de valor
-          </h2>
-          <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
-            Cómo se encadenan las materias primas, la energía y las transformaciones químicas entre
-            regiones: desde gas natural compartido en Bahía Blanca hasta la integración vertical
-            soja-biodiésel en el Up-River santafesino.
-          </p>
-        </div>
-
-        <ValueChainFlowMap
-          data={cadenaValor}
-          selectedProductIds={selectedProductIds}
-          onCompareProducts={handleCompareTronco}
-          onToggleProductInComparator={(id) => {
-            setMode('productos');
-            toggleProduct(id);
-          }}
-        />
-      </section>
-    </div>
+          <ValueChainFlowMap
+            data={cadenaValor}
+            selectedProductIds={selectedProductIds}
+            onCompareProducts={handleCompareTronco}
+            onToggleProductInComparator={(id) => {
+              setMode('productos');
+              toggleProduct(id);
+            }}
+          />
+        </section>
+      </div>
+    </MotionConfig>
   );
 }

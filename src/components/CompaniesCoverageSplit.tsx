@@ -178,9 +178,35 @@ export function CompaniesCoverageSplit({
   }, [visibleEmpresas, safeDesktopPage, showAllDesktop]);
 
   const hoveredSet = useMemo(() => new Set(hoveredRegions), [hoveredRegions]);
-  const pctCobertura = Math.round(
-    (cobertura.totales.provinciasConDatos / cobertura.totales.totalProvincias) * 100
-  );
+
+  const regionStats = useMemo(() => {
+    const empByRegion = new Map<string, number>();
+    const plantsByRegion = new Map<string, number>();
+    for (const reg of cobertura.porRegion) {
+      empByRegion.set(reg.region, 0);
+      plantsByRegion.set(reg.region, 0);
+    }
+    for (const entry of empresaEntries) {
+      for (const r of entry.regions) {
+        empByRegion.set(r, (empByRegion.get(r) ?? 0) + 1);
+      }
+    }
+    for (const prov of cobertura.provincias) {
+      const r = prov.provincia.region;
+      plantsByRegion.set(r, (plantsByRegion.get(r) ?? 0) + prov.plantasCount);
+    }
+    const maxPlants = Math.max(1, ...plantsByRegion.values());
+    return cobertura.porRegion.map((reg) => {
+      const empresasCount = empByRegion.get(reg.region) ?? 0;
+      const plantasCount = plantsByRegion.get(reg.region) ?? 0;
+      return {
+        ...reg,
+        empresasCount,
+        plantasCount,
+        sharePct: Math.max(8, Math.round((plantasCount / maxPlants) * 100)),
+      };
+    });
+  }, [cobertura, empresaEntries]);
 
   return (
     <div className="grid gap-6 lg:grid-cols-12 lg:items-start">
@@ -347,109 +373,158 @@ export function CompaniesCoverageSplit({
         </p>
       </div>
 
-      {/* Columna derecha fija (sticky) en marino Pantone profundo + silueta territorial */}
-      <aside className="relative overflow-hidden rounded-lg border border-navy-surface/60 bg-gradient-to-br from-navy-deep via-navy-mid to-navy-surface p-6 text-white shadow-[0_12px_24px_-12px_rgba(11,35,59,0.32)] sm:p-7 lg:sticky lg:top-24 lg:col-span-5">
-        {/* Silueta SVG oficial de Argentina en celeste translúcido */}
-        {argentinaSilhouettePath && (
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 260 360"
-            className="pointer-events-none absolute -right-4 top-6 h-[320px] w-[230px] text-sky-light/[0.09]"
-          >
-            <path d={argentinaSilhouettePath} fill="currentColor" stroke="currentColor" strokeWidth="1" />
-          </svg>
-        )}
+      {/* Columna derecha fija (sticky) en porcelana + Pantone Celeste editorial */}
+      <aside className="relative overflow-hidden rounded-lg border border-rule bg-white text-ink shadow-[0_1px_2px_rgba(12,29,51,0.04),0_12px_28px_-16px_rgba(14,107,168,0.16)] lg:sticky lg:top-24 lg:col-span-5">
+        {/* Cabecera editorial con tinte Pantone Celeste suave y silueta oficial de Argentina */}
+        <div className="relative overflow-hidden border-b border-rule bg-gradient-to-br from-[#EEF6FD] via-[#F6FAFE] to-white px-6 pb-5 pt-6 sm:px-7">
+          {argentinaSilhouettePath && (
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 260 360"
+              className="pointer-events-none absolute -right-6 -top-2 h-[270px] w-[196px] text-cobalt/[0.08]"
+            >
+              <path d={argentinaSilhouettePath} fill="currentColor" stroke="currentColor" strokeWidth="0.9" />
+            </svg>
+          )}
 
-        <div className="relative z-10">
-          <div className="border-b border-white/14 pb-4">
-            <h2 className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.018em] text-white">
-              Indicador de cobertura
+          <div className="relative z-10">
+            <h2 className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.02em] text-ink">
+              Cobertura territorial
             </h2>
-            <p className="mt-1 text-[14px] font-normal text-sky-mist/80">
-              Donde faltan datos confiables, el atlas lo declara sin estimaciones.
+            <p className="mt-1.5 max-w-[38ch] text-[13.5px] leading-relaxed text-ink-muted">
+              Registros públicos de todo el país, sin estimaciones ni cifras completadas.
             </p>
+
+            {/* 3 métricas clave sin redundancias ni barras al 100% */}
+            <dl className="mt-5 grid grid-cols-3 divide-x divide-rule/80 border-t border-rule/80 pt-4 tabular-nums">
+              <div className="pr-3">
+                <dd className="font-display text-[24px] font-normal leading-none tracking-[-0.02em] text-cobalt">
+                  {cobertura.totales.provinciasConDatos}
+                </dd>
+                <dt className="mt-1.5 text-[12px] text-ink-muted">Jurisdicciones</dt>
+              </div>
+              <div className="px-3">
+                <dd className="font-display text-[24px] font-normal leading-none tracking-[-0.02em] text-ink">
+                  {cobertura.totales.departamentosConDatos}
+                </dd>
+                <dt className="mt-1.5 text-[12px] text-ink-muted">Departamentos</dt>
+              </div>
+              <div className="pl-3">
+                <dd className="font-display text-[24px] font-normal leading-none tracking-[-0.02em] text-ink">
+                  {cobertura.totales.fuentesVerificadas}
+                </dd>
+                <dt className="mt-1.5 text-[12px] text-ink-muted">Fuentes públicas</dt>
+              </div>
+            </dl>
+          </div>
+        </div>
+
+        {/* Distribución regional proporcional a la densidad industrial real */}
+        <div className="px-6 py-5 sm:px-7">
+          <div className="mb-3 flex items-baseline justify-between gap-3">
+            <p className="text-[12px] font-medium text-ink-muted">
+              Distribución por región
+            </p>
+            {selectedRegion ? (
+              <button
+                type="button"
+                onClick={() => handleToggleRegion(null)}
+                className="cursor-pointer text-[12px] font-medium text-cobalt hover:underline"
+              >
+                Ver todas
+              </button>
+            ) : (
+              <span className="text-[11.5px] text-ink-muted/85">Plantas · Operadoras</span>
+            )}
           </div>
 
-          <div className="mt-5">
-            <div className="flex items-baseline justify-between gap-3 text-[14px] tabular-nums">
-              <span className="font-normal text-white/90">Cobertura jurisdiccional verificada</span>
-              <span className="shrink-0 whitespace-nowrap font-display text-[19px] font-normal tracking-[-0.015em] text-sky-light sm:text-[20px]">
-                {cobertura.totales.provinciasConDatos} / {cobertura.totales.totalProvincias} ({pctCobertura}%)
-              </span>
-            </div>
-            <div className="mt-2.5 h-2.5 w-full overflow-hidden rounded-sm bg-white/14">
-              <div
-                className="h-full rounded-sm bg-sky-light"
-                style={{ width: `${pctCobertura}%` }}
-              />
-            </div>
-            <p className="mt-3 text-[13px] font-normal text-sky-mist/75 tabular-nums">
-              {cobertura.totales.departamentosConDatos} departamentos confiables ·{' '}
-              {cobertura.totales.provinciasSinDatos} provincias sin datos ·{' '}
-              {cobertura.totales.fuentesVerificadas} fuentes oficiales verificadas.
-            </p>
-          </div>
-
-          {/* Desglose interactivo por región (se ilumina al pasar sobre empresas y filtra con click) */}
-          <div className="mt-5">
-            <p className="mb-2 text-[12px] font-medium text-sky-muted">
-              <span className="lg:hidden">Regiones (tocá una para subir y ver sus empresas ↑)</span>
-              <span className="hidden lg:inline">Regiones (click para filtrar empresas)</span>
-            </p>
-            <ul className="divide-y divide-white/10 rounded-md border border-white/12 bg-white/[0.04] text-[13px] tabular-nums">
-              {cobertura.porRegion.map((reg) => {
-                const isSelected = selectedRegion === reg.region;
-                const isHovered = hoveredSet.has(reg.region);
-                const isHighlighted = isSelected || isHovered;
-                return (
-                  <li key={reg.region}>
-                    <button
-                      type="button"
-                      onClick={() => handleToggleRegion(reg.region, { scrollToCompanies: true })}
-                      className={`flex w-full cursor-pointer items-center justify-between gap-3 px-3 py-2.5 text-left transition-colors duration-150 ${
+          <ul className="divide-y divide-rule/75 border-y border-rule/75 text-[13px] tabular-nums">
+            {regionStats.map((reg) => {
+              const isSelected = selectedRegion === reg.region;
+              const isHovered = hoveredSet.has(reg.region);
+              const isHighlighted = isSelected || isHovered;
+              return (
+                <li key={reg.region}>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleRegion(reg.region, { scrollToCompanies: true })}
+                    aria-pressed={isSelected}
+                    className={`group relative flex w-full cursor-pointer items-center justify-between gap-3 px-2.5 py-2.5 text-left transition-colors duration-150 ${
+                      isSelected
+                        ? 'bg-[#EBF4FC] text-ink'
+                        : isHovered
+                          ? 'bg-[#F4F9FE] text-ink'
+                          : 'text-ink hover:bg-[#F7FBFE]'
+                    }`}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={`absolute inset-y-1 left-0 w-[2.5px] rounded-full transition-opacity duration-150 ${
                         isSelected
-                          ? 'bg-white/14 text-white'
+                          ? 'bg-cobalt opacity-100'
                           : isHovered
-                            ? 'bg-white/[0.08] text-white'
-                            : 'text-white/85 hover:bg-white/[0.06] hover:text-white'
+                            ? 'bg-cobalt/65 opacity-100'
+                            : 'bg-cobalt opacity-0'
                       }`}
-                    >
-                      <span className="inline-flex items-center gap-2 font-medium">
-                        <span>{reg.region}</span>
+                    />
+                    <div className="min-w-0">
+                      <span
+                        className={`block font-medium leading-tight transition-colors duration-150 ${
+                          isSelected ? 'text-cobalt' : 'text-ink group-hover:text-cobalt'
+                        }`}
+                      >
+                        {reg.region}
                       </span>
-                      <div className="flex items-center gap-3">
-                        <div className="h-1.5 w-24 overflow-hidden rounded-sm bg-white/14">
-                          <div
-                            className={`h-full rounded-sm transition-[transform,opacity,background-color,border-color,color,width] duration-200 ${
-                              isHighlighted
-                                ? 'bg-ochre-metal'
-                                : reg.conDatos > 0
-                                  ? 'bg-sky-accent'
-                                  : 'bg-white/25'
-                            }`}
-                            style={{ width: `${reg.porcentaje}%` }}
-                          />
-                        </div>
-                        <span className="w-16 text-right text-sky-mist/85">
-                          {reg.conDatos} de {reg.total}
+                      <span className="mt-0.5 block text-[11.5px] text-ink-muted">
+                        {reg.sinDatos > 0
+                          ? `${reg.conDatos} de ${reg.total} prov.`
+                          : `${reg.total} ${reg.total === 1 ? 'provincia' : 'provincias'}`}
+                      </span>
+                    </div>
+
+                    <div className="flex shrink-0 items-center gap-3">
+                      <div
+                        aria-hidden="true"
+                        className="hidden h-[5px] w-20 overflow-hidden rounded-full bg-[#E5EFF8] sm:block"
+                      >
+                        <div
+                          className={`h-full rounded-full transition-[width,background-color] duration-200 ${
+                            isHighlighted ? 'bg-cobalt' : 'bg-[#6FA8D2]'
+                          }`}
+                          style={{ width: `${reg.sharePct}%` }}
+                        />
+                      </div>
+                      <div className="min-w-[98px] text-right leading-tight">
+                        <span className="font-medium text-ink">
+                          {reg.plantasCount} {reg.plantasCount === 1 ? 'planta' : 'plantas'}
+                        </span>
+                        <span className="mt-0.5 block text-[11.5px] text-ink-muted">
+                          {reg.empresasCount} {reg.empresasCount === 1 ? 'empresa' : 'empresas'}
                         </span>
                       </div>
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
+                    </div>
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
 
-          <div className="mt-6 border-t border-white/14 pt-4">
-            <a
-              href="/cobertura"
-              className="bencho-press inline-flex w-full items-center justify-center gap-2 rounded-sm bg-ochre-metal px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-ochre-hover"
-            >
-              <span>Ver tablero de cobertura y faltantes</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
+          {cobertura.totales.provinciasSinDatos > 0 && (
+            <p className="mt-3 text-[12px] text-ink-muted tabular-nums">
+              Restan {cobertura.totales.provinciasSinDatos} jurisdicciones pendientes de relevamiento.
+            </p>
+          )}
+        </div>
+
+        {/* Pie sobrio en cobalto oficial */}
+        <div className="border-t border-rule/80 bg-[#F8FBFE] px-6 py-4 sm:px-7">
+          <a
+            href="/cobertura"
+            className="bencho-press inline-flex w-full items-center justify-center gap-2 rounded-md bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+          >
+            <span>Explorar cobertura por provincia</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </a>
         </div>
       </aside>
     </div>

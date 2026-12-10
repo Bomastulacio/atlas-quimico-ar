@@ -64,42 +64,46 @@ const pctNacional = Math.round(
       {/* 4 indicadores clave de cobertura */}
       <dl class="mt-8 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
         <div>
-          <dt class="text-[13px] text-ink-muted">Jurisdicciones con datos</dt>
+          <dt class="text-[13px] text-ink-muted">Jurisdicciones relevadas</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-cobalt">
-            {cobertura.totales.provinciasConDatos} de {cobertura.totales.totalProvincias}
+            {cobertura.totales.provinciasSinDatos === 0
+              ? cobertura.totales.provinciasConDatos
+              : `${cobertura.totales.provinciasConDatos} de ${cobertura.totales.totalProvincias}`}
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            {pctNacional}% del total jurisdiccional ({cobertura.totales.provinciasSinDatos} sin datos)
+            {cobertura.totales.provinciasSinDatos === 0
+              ? 'Todas las provincias y CABA con registro activo'
+              : `${pctNacional}% del país (${cobertura.totales.provinciasSinDatos} sin datos)`}
           </p>
         </div>
 
         <div>
-          <dt class="text-[13px] text-ink-muted">Departamentos confiables</dt>
+          <dt class="text-[13px] text-ink-muted">Departamentos relevados</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-emerald-react">
             {cobertura.totales.departamentosConDatos}
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            Polígonos IGN activos en zoom profundo
+            Polígonos oficiales con planta georreferenciada
           </p>
         </div>
 
         <div>
           <dt class="text-[13px] text-ink-muted">Empresas y plantas</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
-            {cobertura.totales.empresasVerificadas} / {cobertura.totales.plantasGeorreferenciadas}
+            {cobertura.totales.empresasVerificadas} · {cobertura.totales.plantasGeorreferenciadas}
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            Operadores verificados e instalaciones georreferenciadas
+            Operadoras y complejos industriales con ubicación exacta
           </p>
         </div>
 
         <div>
-          <dt class="text-[13px] text-ink-muted">Fuentes oficiales auditadas</dt>
+          <dt class="text-[13px] text-ink-muted">Fuentes públicas</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
             {cobertura.totales.fuentesVerificadas}
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            Respaldadas con enlace y fecha oficial
+            Con organismo, fecha y enlace directo
           </p>
         </div>
       </dl>

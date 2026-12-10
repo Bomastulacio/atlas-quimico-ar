@@ -42,32 +42,32 @@ const encadenamientosDirectos = cadenaValor.troncos.reduce(
       </a>
       <div class="flex flex-wrap items-center gap-4">
         <a href="#cadena-de-valor" class="transition-colors duration-150 hover:text-ink">
-          Ir a cadena de valor transversal
+          Mapa de encadenamientos
         </a>
         <a href="/empresas" class="transition-colors duration-150 hover:text-ink">
           Empresas ({cobertura.totales.empresasVerificadas})
         </a>
         <a href="/cobertura" class="transition-colors duration-150 hover:text-ink">
-          Cobertura ({cobertura.totales.provinciasConDatos}/24)
+          Cobertura ({cobertura.totales.provinciasConDatos} jurisdicciones)
         </a>
       </div>
     </nav>
 
     {/* Cabecera editorial */}
-    <section class="border-b border-rule pb-10">
+    <section class="border-b border-rule pb-8">
       <div class="max-w-3xl">
         <h1 class="font-display text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.06] tracking-[-0.032em] text-ink">
           Cadena de valor y comparador territorial
         </h1>
         <p class="mt-3 text-[15px] font-normal leading-relaxed text-ink-muted">
-          Contrastá entre 2 y 3 productos o provincias con cifras oficiales verificadas, y
-          recorré cómo se conectan los insumos básicos, la energía y las transformaciones químicas
-          entre regiones del país.
+          Contrastá entre 2 y 3 cadenas productivas o provincias lado a lado para leer diferencias
+          de balanza comercial, huella industrial y valuación, y seguí cómo los insumos primarios
+          se transforman aguas abajo entre regiones.
         </p>
       </div>
 
-      {/* 4 indicadores resumen 100% reales */}
-      <dl class="mt-8 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
+      {/* 4 indicadores resumen sin redundancias */}
+      <dl class="mt-7 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
         <div>
           <dt class="text-[13px] text-ink-muted">Cadenas comparables</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
@@ -79,22 +79,22 @@ const encadenamientosDirectos = cadenaValor.troncos.reduce(
         </div>
 
         <div>
-          <dt class="text-[13px] text-ink-muted">Troncos de insumos</dt>
+          <dt class="text-[13px] text-ink-muted">Troncos y encadenamientos</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-cobalt">
-            {cadenaValor.troncos.length}
+            {cadenaValor.troncos.length} · {encadenamientosDirectos} saltos
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            Gas, soja, electrometalurgia, Puna y NEA ({encadenamientosDirectos} encadenamiento vertical)
+            Gas, soja, metalurgia, salares y foresto-industrial
           </p>
         </div>
 
         <div>
-          <dt class="text-[13px] text-ink-muted">Jurisdicciones disponibles</dt>
+          <dt class="text-[13px] text-ink-muted">Alcance territorial</dt>
           <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-emerald-react">
-            {cobertura.totales.provinciasConDatos} completas · {cobertura.totales.totalProvincias} total
+            {cobertura.totales.provinciasConDatos} jurisdicciones
           </dd>
           <p class="mt-1 text-[13px] text-ink-muted">
-            {cobertura.totales.departamentosConDatos} departamentos con datos confiables
+            {cobertura.totales.departamentosConDatos} departamentos y {cobertura.totales.plantasGeorreferenciadas} plantas relevadas
           </p>
         </div>
 
