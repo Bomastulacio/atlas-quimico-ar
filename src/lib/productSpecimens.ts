@@ -63,11 +63,11 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "png": "/images/productos/soja.png",
     "width": 320,
     "height": 320,
-    "framing": "photo",
+    "framing": "cutout",
     "alt": "Granos y aceite crudo de soja del complejo oleaginoso",
-    "sha256": "sha256:ae47f4a7a9dd886c6b099ee1fe84106b141bf06e399369dabb51018a6cbdb1e7",
-    "sourceLabel": "Wikimedia Commons",
-    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Soybean_Oil_%2810059657806%29.jpg"
+    "sha256": "sha256:cdb07b7dd3af0f58cd007eb2783d74c02317fad7b92da1a6508100cf38df5293",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/soja"
   },
   "petroquimica": {
     "productoId": "petroquimica",
@@ -102,11 +102,11 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "png": "/images/productos/metanol.png",
     "width": 320,
     "height": 320,
-    "framing": "photo",
-    "alt": "Muestra de metanol industrial incoloro en frasco de laboratorio",
-    "sha256": "sha256:0740371eaf7449d132848ea1c99bb6cad6cc6e4caaeadfd0bed0cbcd78f83041",
-    "sourceLabel": "Wikimedia Commons",
-    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Methanol_by_Danny_S._-_001.JPG"
+    "framing": "cutout",
+    "alt": "Muestra de metanol industrial incoloro en matraz de laboratorio",
+    "sha256": "sha256:0be916a770c01441c3c32e13dbfa88acd333630b350c39ccaf2466a246558c6f",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/metanol"
   },
   "polipropileno": {
     "productoId": "polipropileno",
@@ -115,11 +115,11 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "png": "/images/productos/polipropileno.png",
     "width": 320,
     "height": 320,
-    "framing": "photo",
+    "framing": "cutout",
     "alt": "Gránulos y pellets industriales de polipropileno",
-    "sha256": "sha256:12197ac92f0e99903a0aa66028ab1007c0493f7d888cc604c96bf3ad8c5dc483",
-    "sourceLabel": "Wikimedia Commons",
-    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Pellets_di_masterbatch_carbonato_per_plastica_2.jpg"
+    "sha256": "sha256:4042a15c614c3eb45d15716a4779694f53769c836f2bb7253d4c58df16df992a",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/polipropileno"
   },
   "bioetanol-maiz": {
     "productoId": "bioetanol-maiz",
@@ -167,11 +167,11 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "png": "/images/productos/cal-industrial.png",
     "width": 320,
     "height": 320,
-    "framing": "photo",
-    "alt": "Cal industrial (óxido e hidróxido de calcio) en polvo mineral blanco",
-    "sha256": "sha256:a81ccf4703259c9614153b295ff3a42db9a883f2927567d5217f04d547161844",
-    "sourceLabel": "Wikimedia Commons",
-    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Calcium_hydroxide.jpg"
+    "framing": "cutout",
+    "alt": "Cal industrial (óxido e hidróxido de calcio) en polvo y terrones calcinados",
+    "sha256": "sha256:cea8ccc70566db87248b8243f650e66776f527bab8c912c7d08649c851789d2f",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/cal-industrial"
   },
   "oro-plata": {
     "productoId": "oro-plata",

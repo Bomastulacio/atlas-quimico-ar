@@ -14,7 +14,7 @@ export const CATEGORY_MEDIA: Record<Producto['categoria'], CategoryMediaAsset> =
     jpg: '/images/cadenas/metalurgia.jpg',
     width: 800,
     height: 480,
-    alt: 'Nave industrial metalúrgica con lingotes, bobinas y celdas electrolíticas sin operarios',
+    alt: 'Nave industrial metalúrgica con bobinas de acero y aluminio laminado y puente grúa',
   },
   mineria_quimica: {
     webp: '/images/cadenas/mineria_quimica.webp',

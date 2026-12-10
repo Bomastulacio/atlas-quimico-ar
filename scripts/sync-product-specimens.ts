@@ -10,6 +10,8 @@ const TS_OUT_PATH = path.resolve('src/lib/productSpecimens.ts');
 const UA = 'AtlasQuimicoArgentino/1.0 (https://atlas-quimico-ar.vercel.app)';
 const ARTIFACTS_DIR =
   'C:/Users/Agostina Verri/.gemini/antigravity/brain/c2c5d1fe-a93f-4a4d-a8de-26981535359b';
+const WAVE_B_DIR =
+  'C:/Users/Agostina Verri/.gemini/antigravity/brain/fce04fa6-29fd-4f7a-86e4-2945e1fccdd3';
 
 type Framing = 'cutout' | 'photo';
 
@@ -45,11 +47,11 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceUrl: 'local://studio/urea',
   },
   soja: {
-    framing: 'photo',
+    framing: 'cutout',
     alt: 'Granos y aceite crudo de soja del complejo oleaginoso',
-    wikimediaTitle: 'File:Soybean Oil (10059657806).jpg',
-    sourceLabel: 'Wikimedia Commons',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Soybean_Oil_(10059657806).jpg',
+    localPath: `${WAVE_B_DIR}/specimen_soja_1796856563217.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/soja',
   },
   petroquimica: {
     framing: 'cutout',
@@ -66,19 +68,18 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceUrl: 'local://studio/biodiesel',
   },
   metanol: {
-    framing: 'photo',
-    alt: 'Muestra de metanol industrial incoloro en frasco de laboratorio',
-    wikimediaTitle: 'File:Methanol by Danny S. - 001.JPG',
-    sourceLabel: 'Wikimedia Commons',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Methanol_by_Danny_S._-_001.JPG',
+    framing: 'cutout',
+    alt: 'Muestra de metanol industrial incoloro en matraz de laboratorio',
+    localPath: `${WAVE_B_DIR}/specimen_metanol_1796856561639.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/metanol',
   },
   polipropileno: {
-    framing: 'photo',
+    framing: 'cutout',
     alt: 'Gránulos y pellets industriales de polipropileno',
-    wikimediaTitle: 'File:Pellets di masterbatch carbonato per plastica 2.jpg',
-    sourceLabel: 'Wikimedia Commons',
-    sourceUrl:
-      'https://commons.wikimedia.org/wiki/File:Pellets_di_masterbatch_carbonato_per_plastica_2.jpg',
+    localPath: `${WAVE_B_DIR}/specimen_polipropileno_1796856571708.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/polipropileno',
   },
   'bioetanol-maiz': {
     framing: 'cutout',
@@ -102,11 +103,11 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceUrl: 'local://curated/soda-solvay',
   },
   'cal-industrial': {
-    framing: 'photo',
-    alt: 'Cal industrial (óxido e hidróxido de calcio) en polvo mineral blanco',
-    wikimediaTitle: 'File:Calcium hydroxide.jpg',
-    sourceLabel: 'Wikimedia Commons',
-    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Calcium_hydroxide.jpg',
+    framing: 'cutout',
+    alt: 'Cal industrial (óxido e hidróxido de calcio) en polvo y terrones calcinados',
+    localPath: `${WAVE_B_DIR}/specimen_cal_industrial_1796856568928.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/cal-industrial',
   },
   'oro-plata': {
     framing: 'cutout',
@@ -252,7 +253,17 @@ async function fetchWikimediaBuffer(title: string): Promise<{ buf: Buffer; sourc
 }
 
 async function main() {
+  const refreshRemote = process.argv.includes('--refresh-remote');
   await fs.mkdir(OUT_DIR, { recursive: true });
+  let prevManifest: Record<string, SpecimenEntry> = {};
+  try {
+    const raw = JSON.parse(await fs.readFile(MANIFEST_PATH, 'utf8')) as {
+      specimens?: Record<string, SpecimenEntry>;
+    };
+    prevManifest = raw.specimens ?? {};
+  } catch {
+    prevManifest = {};
+  }
   const entries: Record<string, SpecimenEntry> = {};
 
   for (const prod of productosData) {
@@ -262,12 +273,30 @@ async function main() {
       throw new Error(`Falta configuración en SPECIMEN_SOURCES para ${id}`);
     }
 
-    let rawBuf: Buffer;
+    const existingWebpPath = path.join(OUT_DIR, `${id}.webp`);
+    const existingPngPath = path.join(OUT_DIR, `${id}.png`);
+    const prev = prevManifest[id];
+
+    let rawBuf: Buffer | null = null;
     let resolvedUrl = spec.sourceUrl;
 
     if (spec.localPath) {
-      rawBuf = await fs.readFile(spec.localPath);
+      try {
+        rawBuf = await fs.readFile(spec.localPath);
+      } catch {
+        if (prev && (await fs.stat(existingWebpPath).catch(() => null))) {
+          entries[id] = { ...prev, nombre: prod.nombre, alt: spec.alt, framing: spec.framing };
+          console.log(`  -> CACHE ${id} [${spec.framing}] (archivo local fuente no presente, preservando dist)`);
+          continue;
+        }
+        throw new Error(`No existe archivo local ${spec.localPath} para ${id}`);
+      }
     } else if (spec.wikimediaTitle) {
+      if (!refreshRemote && prev && (await fs.stat(existingWebpPath).catch(() => null)) && (await fs.stat(existingPngPath).catch(() => null))) {
+        entries[id] = { ...prev, nombre: prod.nombre, alt: spec.alt, framing: spec.framing };
+        console.log(`  -> CACHE ${id} [${spec.framing}] (Wikimedia preservado sin red)`);
+        continue;
+      }
       console.log(`[specimens] Descargando ${id} desde ${spec.wikimediaTitle}...`);
       const fetched = await fetchWikimediaBuffer(spec.wikimediaTitle);
       rawBuf = fetched.buf;
@@ -359,9 +388,9 @@ export function getProductSpecimen(productoId: string | null | undefined): Produ
 
   await fs.writeFile(TS_OUT_PATH, tsContent, 'utf8');
 
-  // Hoja de contacto 6x4 para auditoría visual
+  // Hoja de contacto 6xN para auditoría visual
   const COLS = 6;
-  const ROWS = 4;
+  const ROWS = Math.ceil(productosData.length / COLS);
   const CELL_W = 190;
   const CELL_H = 212;
   const THUMB = 156;
@@ -401,9 +430,9 @@ export function getProductSpecimen(productoId: string | null | undefined): Produ
   })
     .composite([...composites, { input: overlay, left: 0, top: 0 }])
     .png()
-    .toFile(`${ARTIFACTS_DIR}/scratch/specimens_contact_sheet.png`);
+    .toFile(`${WAVE_B_DIR}/scratch/specimens_contact_sheet.png`);
 
-  console.log(`\n[data:specimens] Listo: ${Object.keys(entries).length}/24 muestras generadas + hoja de contacto.`);
+  console.log(`\n[data:specimens] Listo: ${Object.keys(entries).length}/${productosData.length} muestras generadas + hoja de contacto.`);
 }
 
 main().catch((err) => {
