@@ -18752,7 +18752,6 @@
       {
         "tag": "V-101",
         "nombre": "Slug Catcher y separador",
-        "subtitulo": "Condensado y agua libre",
         "simbolo": "tank",
         "area_id": "area-100",
         "x": 310,
@@ -18768,7 +18767,6 @@
       {
         "tag": "T-102",
         "nombre": "Contactora de aminas",
-        "subtitulo": "CO2 < 2% mol (ENARGAS)",
         "simbolo": "column",
         "area_id": "area-100",
         "x": 486,
@@ -18784,7 +18782,6 @@
       {
         "tag": "T-103",
         "nombre": "Regeneradora de amina",
-        "subtitulo": "Reciclo cerrado MDEA",
         "simbolo": "column",
         "area_id": "area-100",
         "x": 486,
@@ -18800,7 +18797,6 @@
       {
         "tag": "T-201",
         "nombre": "Deshidratación TEG / 4A",
-        "subtitulo": "H2O < 65 mg/Sm3",
         "simbolo": "column",
         "area_id": "area-200",
         "x": 672,
@@ -18816,7 +18812,6 @@
       {
         "tag": "E-202",
         "nombre": "Intercambiador gas-gas",
-        "subtitulo": "Integración frigorífica",
         "simbolo": "heat_exchanger",
         "area_id": "area-200",
         "x": 848,
@@ -18832,7 +18827,6 @@
       {
         "tag": "K-301",
         "nombre": "Turbo-expansor / JT",
-        "subtitulo": "Expansión criogénica",
         "simbolo": "compressor",
         "area_id": "area-300",
         "x": 1034,
@@ -18848,7 +18842,6 @@
       {
         "tag": "V-302",
         "nombre": "Separador frío LTS",
-        "subtitulo": "Gas residual / NGL",
         "simbolo": "separator",
         "area_id": "area-300",
         "x": 1210,
@@ -18864,7 +18857,6 @@
       {
         "tag": "K-401",
         "nombre": "Compresión troncal",
-        "subtitulo": "GPNK / Neuba II / Centro",
         "simbolo": "compressor",
         "area_id": "area-400",
         "x": 1482,
@@ -18880,7 +18872,6 @@
       {
         "tag": "T-402",
         "nombre": "Estabilizadora NGL/GLP",
-        "subtitulo": "Propano, butano y C5+",
         "simbolo": "column",
         "area_id": "area-400",
         "x": 1482,
@@ -19519,7 +19510,6 @@
       {
         "tag": "V-101",
         "nombre": "Separador trifásico FWKO",
-        "subtitulo": "Gas libre y agua libre",
         "simbolo": "separator",
         "area_id": "area-100",
         "x": 310,
@@ -19535,7 +19525,6 @@
       {
         "tag": "E-102",
         "nombre": "Intercambiador crudo-crudo",
-        "subtitulo": "Recuperación térmica",
         "simbolo": "heat_exchanger",
         "area_id": "area-100",
         "x": 486,
@@ -19551,7 +19540,6 @@
       {
         "tag": "F-201",
         "nombre": "Calentador indirecto",
-        "subtitulo": "Calentamiento de emulsión",
         "simbolo": "furnace",
         "area_id": "area-200",
         "x": 672,
@@ -19567,7 +19555,6 @@
       {
         "tag": "V-202",
         "nombre": "Tratador electrostático",
-        "subtitulo": "BSW < 0,5% · sales < 100 mg/L",
         "simbolo": "separator",
         "area_id": "area-200",
         "x": 848,
@@ -19583,7 +19570,6 @@
       {
         "tag": "T-301",
         "nombre": "Torre estabilizadora",
-        "subtitulo": "Control TVR < 9-10 psia",
         "simbolo": "column",
         "area_id": "area-300",
         "x": 1054,
@@ -19599,7 +19585,6 @@
       {
         "tag": "K-302",
         "nombre": "Compresión gas y VRU",
-        "subtitulo": "Recuperación de vapores",
         "simbolo": "compressor",
         "area_id": "area-300",
         "x": 1188,
@@ -19615,7 +19600,6 @@
       {
         "tag": "TK-401",
         "nombre": "Tanques almacenaje fiscal",
-        "subtitulo": "Techo flotante / VRU",
         "simbolo": "tank",
         "area_id": "area-400",
         "x": 1396,
@@ -19631,7 +19615,6 @@
       {
         "tag": "P-402",
         "nombre": "Medición LACT y bombeo",
-        "subtitulo": "Oldelval / VMOS / OTASA",
         "simbolo": "pump",
         "area_id": "area-400",
         "x": 1570,
@@ -20268,7 +20251,6 @@
       {
         "tag": "TK-101",
         "nombre": "Tolvas de clínker y yeso",
-        "subtitulo": "Clínker desde Olavarría",
         "simbolo": "tank",
         "area_id": "area-100",
         "x": 330,
@@ -20284,7 +20266,6 @@
       {
         "tag": "D-102",
         "nombre": "Secador de escoria",
-        "subtitulo": "Escoria alto horno < 1% H2O",
         "simbolo": "dryer_bed",
         "area_id": "area-100",
         "x": 330,
@@ -20300,7 +20281,6 @@
       {
         "tag": "V-103",
         "nombre": "Dosificación gravimétrica",
-        "subtitulo": "Proporción norma IRAM",
         "simbolo": "separator",
         "area_id": "area-100",
         "x": 560,
@@ -20316,7 +20296,6 @@
       {
         "tag": "M-201",
         "nombre": "Molino de cemento",
-        "subtitulo": "Solo molienda mecánica",
         "simbolo": "mill_gin",
         "area_id": "area-200",
         "x": 820,
@@ -20332,7 +20311,6 @@
       {
         "tag": "S-202",
         "nombre": "Separador dinámico",
-        "subtitulo": "Blaine 3.500-4.200 cm2/g",
         "simbolo": "separator",
         "area_id": "area-200",
         "x": 1050,
@@ -20348,7 +20326,6 @@
       {
         "tag": "F-203",
         "nombre": "Filtro de mangas",
-        "subtitulo": "Polvo < 20 mg/Nm3",
         "simbolo": "filter_baghouse",
         "area_id": "area-200",
         "x": 1050,
@@ -20364,7 +20341,6 @@
       {
         "tag": "TK-301",
         "nombre": "Silos de cemento",
-        "subtitulo": "Acopio por tipo IRAM",
         "simbolo": "tank",
         "area_id": "area-300",
         "x": 1320,
@@ -20380,7 +20356,6 @@
       {
         "tag": "C-302",
         "nombre": "Despacho granel y bolsas",
-        "subtitulo": "500.000 t/año nominales",
         "simbolo": "extruder",
         "area_id": "area-300",
         "x": 1545,
@@ -20957,7 +20932,6 @@
       {
         "tag": "R-101",
         "nombre": "Reactor de alquilación",
-        "subtitulo": "C6H6 + C2H4 -> EB",
         "simbolo": "reactor",
         "area_id": "area-100",
         "x": 310,
@@ -20973,7 +20947,6 @@
       {
         "tag": "T-102",
         "nombre": "Destilación etilbenceno",
-        "subtitulo": "180.000 t/año EB (PGSM)",
         "simbolo": "column",
         "area_id": "area-100",
         "x": 488,
@@ -20989,7 +20962,6 @@
       {
         "tag": "R-202",
         "nombre": "Reactores deshidrogenación",
-        "subtitulo": "600-640 °C con vapor",
         "simbolo": "reactor",
         "area_id": "area-200",
         "x": 716,
@@ -21005,7 +20977,6 @@
       {
         "tag": "V-301",
         "nombre": "Separador trifásico",
-        "subtitulo": "Gas H2 / agua / crudo SM",
         "simbolo": "separator",
         "area_id": "area-300",
         "x": 954,
@@ -21021,7 +20992,6 @@
       {
         "tag": "T-302",
         "nombre": "Columnas al vacío SM",
-        "subtitulo": "160.000 t/año estireno",
         "simbolo": "column",
         "area_id": "area-300",
         "x": 1134,
@@ -21037,7 +21007,6 @@
       {
         "tag": "R-401",
         "nombre": "Reactores emulsión SBR",
-        "subtitulo": "Estireno + butadieno PGSM",
         "simbolo": "reactor",
         "area_id": "area-400",
         "x": 1344,
@@ -21053,7 +21022,6 @@
       {
         "tag": "D-402",
         "nombre": "Coagulación y secado SBR",
-        "subtitulo": "55.000 t/año fardos SBR",
         "simbolo": "dryer_bed",
         "area_id": "area-400",
         "x": 1554,
@@ -21069,7 +21037,6 @@
       {
         "tag": "R-403",
         "nombre": "Polimerización masa PS",
-        "subtitulo": "Estireno -> Poliestireno",
         "simbolo": "reactor",
         "area_id": "area-400",
         "x": 1344,
@@ -21085,7 +21052,6 @@
       {
         "tag": "EX-404",
         "nombre": "Extrusión peletizado PS",
-        "subtitulo": "65.000 t/año en Zárate",
         "simbolo": "extruder",
         "area_id": "area-400",
         "x": 1554,
@@ -21826,7 +21792,6 @@
       {
         "tag": "V-101",
         "nombre": "Desalador electrostático",
-        "subtitulo": "Remoción agua y sales",
         "simbolo": "separator",
         "area_id": "area-100",
         "x": 310,
@@ -21842,7 +21807,6 @@
       {
         "tag": "T-102",
         "nombre": "Destilación ATU / CVU",
-        "subtitulo": "95.000 bbl/d nominales",
         "simbolo": "column",
         "area_id": "area-100",
         "x": 486,
@@ -21858,7 +21822,6 @@
       {
         "tag": "R-201",
         "nombre": "Coqueo Retardado (Coker)",
-        "subtitulo": "235.000 L/h de pitch",
         "simbolo": "reactor",
         "area_id": "area-200",
         "x": 758,
@@ -21874,7 +21837,6 @@
       {
         "tag": "R-202",
         "nombre": "Craqueo Catalítico FCC",
-        "subtitulo": "VGO a naftas y GLP",
         "simbolo": "reactor",
         "area_id": "area-200",
         "x": 758,
@@ -21890,7 +21852,6 @@
       {
         "tag": "R-301",
         "nombre": "Hidrotratamiento ULSD",
-        "subtitulo": "3 unidades · <10 ppm S",
         "simbolo": "reactor",
         "area_id": "area-300",
         "x": 1034,
@@ -21906,7 +21867,6 @@
       {
         "tag": "R-302",
         "nombre": "Reformado catalítico",
-        "subtitulo": "Nafta alto octanaje",
         "simbolo": "reactor",
         "area_id": "area-300",
         "x": 1208,
@@ -21922,7 +21882,6 @@
       {
         "tag": "R-303",
         "nombre": "Hidrogenación solventes",
-        "subtitulo": "Hexano y alifáticos",
         "simbolo": "reactor",
         "area_id": "area-300",
         "x": 1120,
@@ -21938,7 +21897,6 @@
       {
         "tag": "T-401",
         "nombre": "Tratamiento gas y azufre",
-        "subtitulo": "-99% emisiones SO2",
         "simbolo": "column",
         "area_id": "area-400",
         "x": 1482,
@@ -21954,7 +21912,6 @@
       {
         "tag": "TK-402",
         "nombre": "Terminal Paraná km 96,5",
-        "subtitulo": "Despacho 99.000 bbl/d",
         "simbolo": "tank",
         "area_id": "area-400",
         "x": 1482,
@@ -23463,29 +23420,6 @@
         "nota": "Subproducto siderúrgico suministrado a la planta de molienda Loma Negra en Ramallo.",
         "fuente_id": "lomanegra-sec-20f-2025"
       }
-    ],
-    "fuentes_ref": [
-      {
-        "fuente_id": "ternium-sec-20f-2025",
-        "nombre": "Ternium S.A. · Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
-        "organismo": "Ternium S.A. / U.S. SEC EDGAR (NYSE: TX)",
-        "url": "https://www.sec.gov/Archives/edgar/data/1342874/000134287426000020/tx-20251231.htm",
-        "hash": "sha256:c9db28cc462bf4b13e47d68a86d497561e7d1661ec005c81746cb69e18840484"
-      },
-      {
-        "fuente_id": "eu-bref-is-2013",
-        "nombre": "Best Available Techniques (BAT) Reference Document for Iron and Steel Production (IS BREF)",
-        "organismo": "European Commission Joint Research Centre (JRC / EU-BRITE)",
-        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/iron-and-steel-production",
-        "hash": "sha256:707952ac9128a382916de9379d555e9f364fba2d9c25042f7ff5770fe2aaeaed"
-      },
-      {
-        "fuente_id": "lomanegra-sec-20f-2025",
-        "nombre": "Loma Negra C.I.A.S.A. Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
-        "organismo": "Loma Negra C.I.A.S.A. / U.S. SEC EDGAR",
-        "url": "https://www.sec.gov/Archives/edgar/data/1711375/000171137526000030/loma-20251231.htm",
-        "hash": "sha256:777250c4af14988f0b023cf2a3d44d5da7af7a69db3e52da10050af34198fc1d"
-      }
     ]
   },
   {
@@ -24221,29 +24155,6 @@
         "y": 650,
         "nota": "Coque verde de petróleo descargado de cámaras de coqueo y corrientes aromáticas al CIE.",
         "fuente_id": "ypf-sec-20f-2025"
-      }
-    ],
-    "fuentes_ref": [
-      {
-        "fuente_id": "ypf-sec-20f-2025",
-        "nombre": "YPF Sociedad Anónima — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
-        "organismo": "YPF S.A. / U.S. Securities and Exchange Commission (SEC EDGAR · CIK 0000904851)",
-        "url": "https://www.sec.gov/Archives/edgar/data/904851/000119312526126363/d95578d20f.htm",
-        "hash": "sha256:8d9d89011f05c6525bc48aaf98862cf3e985496b6622baddea112f1c020894ac"
-      },
-      {
-        "fuente_id": "ypfluz-activos-2026",
-        "nombre": "YPF Luz — Sitios en Operación (Complejo La Plata Cogeneración)",
-        "organismo": "YPF Energía Eléctrica S.A. (YPF Luz)",
-        "url": "https://www.ypfluz.com/NuestrosActivos/Home",
-        "hash": "sha256:8ccbf83409ec601dbaf1bec9567c48a82e0f13ea5039c93ef97f6b419a77e0c7"
-      },
-      {
-        "fuente_id": "eu-bref-ref",
-        "nombre": "Reference Document on Best Available Techniques for the Refining of Mineral Oil and Gas (REF BREF)",
-        "organismo": "Comisión Europea · Joint Research Centre (JRC / EU-BRITE)",
-        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/refining-mineral-oil-and-gas",
-        "hash": "sha256:682ce5d7c61e02b0442cdb38770c98735dd7406ddb30321e2338b5bdcf05a1c7"
       }
     ]
   }

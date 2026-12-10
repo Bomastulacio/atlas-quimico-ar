@@ -2107,5 +2107,145 @@
       "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (Refinería Buenos Aires, Dock Sud, Avellaneda, Buenos Aires)",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "papel-misionero-puerto-mineral",
+    "empresa_id": "papel-misionero-saifc",
+    "producto_id": "celulosa-kraft",
+    "provincia_id": "54",
+    "departamento_id": "54077",
+    "nombre": "Complejo Foresto-Industrial Papel Misionero (Puerto Mineral)",
+    "localidad": "Puerto Mineral (Puerto Leoni)",
+    "lat": -26.93535,
+    "lon": -55.12093,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "arcor-packaging-oficial-2025",
+      "fuente": "Grupo Arcor: División Packaging (Papeles de fibra virgen Kraft Linerboard, Sack Kraft y bolsas)",
+      "url": "https://www.arcor.com/ar/nuestros-negocios-packaging",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:fcc55d05a1d2278ad818f7529fe9764edd012372d4383f3d932cff3e550c9cf6",
+      "cita_ubicacion": "Sección Packaging (Papel virgen Kraft Linerboard y Sack Kraft) + localización Puerto Mineral, Puerto Leoni (Depto. 54077)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "jucofer-villa-del-rosario",
+    "empresa_id": "jucofer-coop-ltda",
+    "producto_id": "citricos-limoneno",
+    "provincia_id": "30",
+    "departamento_id": "30028",
+    "nombre": "Planta Industrial Citrícola JUCOFER (Villa del Rosario)",
+    "localidad": "Villa del Rosario",
+    "lat": -30.79575,
+    "lon": -57.91461,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jucofer-institucional-2026",
+      "fuente": "JUCOFER: Portal institucional (Jugos concentrados y aceites esenciales, Villa del Rosario, Depto. Federación)",
+      "url": "https://jucofer.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:8b0e5e9d557870ba2c3aac49f26b35bda64f77c53d275ab4d89ed564ce4e20c1",
+      "cita_ubicacion": "Portal oficial JUCOFER: Villa del Rosario, Depto. Federación, Entre Ríos (Jugos concentrados y Aceites esenciales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "marfra-desmotadora-saenz-pena",
+    "empresa_id": "marfra-sa",
+    "producto_id": "algodon",
+    "provincia_id": "22",
+    "departamento_id": "22021",
+    "nombre": "Planta Desmotadora MARFRA (Sáenz Peña)",
+    "localidad": "Presidencia Roque Sáenz Peña",
+    "lat": -26.78057,
+    "lon": -60.45351,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "caa-socios-desmotadores-2026",
+      "fuente": "Cámara Algodonera Argentina: padrón oficial de socios categoría Desmotadores",
+      "url": "https://camaraalgodonera.com.ar/la-camara/socios/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:e9944a1b431834c11aecf410bf6a91c37459cce90e46bdbb9c7a2d56664247c0",
+      "cita_ubicacion": "Padrón de socios Desmotadores (MARFRA S.A., RN 16 Km 167, Presidencia Roque Sáenz Peña)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "diclas-deslintado-villa-angela",
+    "empresa_id": "diclas-sa",
+    "producto_id": "algodon",
+    "provincia_id": "22",
+    "departamento_id": "22098",
+    "nombre": "Planta de Deslintado Químico Diclas (Villa Ángela)",
+    "localidad": "Villa Ángela",
+    "lat": -27.57682,
+    "lon": -60.71121,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "diclas-institucional-2026",
+      "fuente": "Diclas S.A.: Planta de deslintado químico de semilla de algodón con ácido sulfúrico (Villa Ángela)",
+      "url": "https://www.diclas.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:016ebff105e1e64c3504c89e2899107833f88fd1858b5dc6e31ab607896f43cf",
+      "cita_ubicacion": "Portal oficial Diclas S.A.: Planta RN 95 Km 1026,5, Villa Ángela, Chaco (deslintado químico H2SO4)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "algoservicios-desmotadora-bandera",
+    "empresa_id": "algoservicios-sa",
+    "producto_id": "algodon",
+    "provincia_id": "86",
+    "departamento_id": "86042",
+    "nombre": "Planta Desmotadora y Base Algodonera Algoservicios (Bandera)",
+    "localidad": "Bandera",
+    "lat": -28.88785,
+    "lon": -62.26888,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "algoservicios-institucional-2026",
+      "fuente": "Algoservicios S.A. (ASSA): Desmotadoras y logística algodonera en Bandera (Santiago del Estero)",
+      "url": "https://algoservicios.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:ddd18a715c2d57cd752c54a27a363b3358576bbf4ca1a291141d31518bbac8af",
+      "cita_ubicacion": "Portal oficial Algoservicios S.A.: operación de desmotadoras y sede en Bandera (Colón 355, Depto. Belgrano)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -10,30 +10,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t Al",
         "especie": "Bauxita seca",
-        "cantidad": 4
+        "cantidad": 4,
+        "unidad": "t/t Al"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Al",
         "especie": "Al2O3 (alúmina calcinada)",
-        "cantidad": 1.96
+        "cantidad": 1.96,
+        "unidad": "t/t Al"
       }
     ],
     "insumos": [
       {
-        "unidad": "reciclo",
         "especie": "NaOH (digestión Bayer en origen)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "subproductos": [
       {
-        "unidad": "residuo",
         "especie": "Lodo rojo (en país de origen)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "residuo"
       }
     ],
     "energia": {
@@ -76,16 +76,16 @@
     "presion_bar": "0.65",
     "reactivos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera subterránea con LiCl, NaCl, MgCl2",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera cruda hacia piletas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "insumos": [],
@@ -130,23 +130,23 @@
     "presion_bar": "40",
     "reactivos": [
       {
-        "unidad": "t/t urea",
         "especie": "CH4 (gas natural de cuenca Neuquina/Austral)",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t urea"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t urea",
         "especie": "CH4 desulfurado",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t urea"
       }
     ],
     "insumos": [
       {
-        "unidad": "catalizador",
         "especie": "Lecho de ZnO (absorción de azufre)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "catalizador"
       }
     ],
     "subproductos": [],
@@ -190,30 +190,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Algodón en bruto cosechado",
-        "cantidad": 3
+        "cantidad": 3,
+        "unidad": "t/t fibra"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Algodón en bruto seco y limpio",
-        "cantidad": 2.7
+        "cantidad": 2.7,
+        "unidad": "t/t fibra"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Aire caliente de secado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Restos vegetales, brácteas y polvo",
-        "cantidad": 0.3
+        "cantidad": 0.3,
+        "unidad": "t/t fibra"
       }
     ],
     "energia": {
@@ -256,30 +256,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t soja",
         "especie": "Poroto de soja (Glycine max)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t soja"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t soja",
         "especie": "Láminas acondicionadas de soja",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t soja"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Vapor de acondicionamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t soja",
         "especie": "Cáscara (pelletizada) e impurezas",
-        "cantidad": 0.03
+        "cantidad": 0.03,
+        "unidad": "t/t soja"
       }
     ],
     "energia": {
@@ -322,16 +322,16 @@
     "presion_bar": "30",
     "reactivos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "C2H6 en líquidos de gas natural (Cuenca Neuquina)",
-        "cantidad": 1.245
+        "cantidad": 1.245,
+        "unidad": "t/t C2H4"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "C2H6 (etano grado petroquímico)",
-        "cantidad": 1.245
+        "cantidad": 1.245,
+        "unidad": "t/t C2H4"
       }
     ],
     "insumos": [],
@@ -376,30 +376,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Aceite crudo desgomado de soja",
-        "cantidad": 1.02
+        "cantidad": 1.02,
+        "unidad": "t/t biodiésel"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Aceite de soja neutro y seco (triglicéridos)",
-        "cantidad": 1.005
+        "cantidad": 1.005,
+        "unidad": "t/t biodiésel"
       }
     ],
     "insumos": [
       {
-        "unidad": "reactivo auxiliar",
         "especie": "Ácido fosfórico / NaOH de neutralización",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reactivo auxiliar"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Borras de neutralización y ácidos grasos libres",
-        "cantidad": 0.015
+        "cantidad": 0.015,
+        "unidad": "t/t biodiésel"
       }
     ],
     "energia": {
@@ -442,16 +442,16 @@
     "presion_bar": "2-4",
     "reactivos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera continental con LiCl",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera filtrada hacia columnas DLE",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "insumos": [],
@@ -496,23 +496,23 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t NaCl/t Cl2",
         "especie": "NaCl industrial + agua de proceso",
-        "cantidad": 1.66
+        "cantidad": 1.66,
+        "unidad": "t NaCl/t Cl2"
       }
     ],
     "productos": [
       {
-        "unidad": "t NaCl/t Cl2",
         "especie": "Salmuera saturada NaCl (~300 g/L)",
-        "cantidad": 1.66
+        "cantidad": 1.66,
+        "unidad": "t NaCl/t Cl2"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Resinas quelantes (Ca/Mg < 20 ppb)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [],
@@ -556,23 +556,23 @@
     "presion_bar": "30-35",
     "reactivos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "CH4 (gas natural cuenca neuquina)",
-        "cantidad": 0.56
+        "cantidad": 0.56,
+        "unidad": "t/t CH3OH"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Gas natural desulfurado",
-        "cantidad": 0.56
+        "cantidad": 0.56,
+        "unidad": "t/t CH3OH"
       }
     ],
     "insumos": [
       {
-        "unidad": "adsorbente",
         "especie": "Lecho ZnO (remoción H2S < 0,1 ppm)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "adsorbente"
       }
     ],
     "subproductos": [],
@@ -616,23 +616,23 @@
     "presion_bar": "2,0-2,5",
     "reactivos": [
       {
-        "unidad": "t/t PP",
         "especie": "Gasoil pesado de vacío (crudo cuyano/neuquino)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t PP"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PP",
         "especie": "Corte C3 de refinería (propileno + propano)",
-        "cantidad": 1.45
+        "cantidad": 1.45,
+        "unidad": "t/t PP"
       }
     ],
     "insumos": [
       {
-        "unidad": "lecho fluidizado",
         "especie": "Catalizador zeolítico FCC regenerado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "lecho fluidizado"
       }
     ],
     "subproductos": [],
@@ -676,24 +676,24 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Grano de maíz seco (Córdoba)",
-        "cantidad": 3.1
+        "cantidad": 3.1,
+        "unidad": "t/t etanol"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Harina fina de maíz (almidón ~70%)",
-        "cantidad": 3.08
+        "cantidad": 3.08,
+        "unidad": "t/t etanol"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Impurezas y polvo de zaranda",
-        "cantidad": 0.02
+        "cantidad": 0.02,
+        "unidad": "t/t etanol"
       }
     ],
     "energia": {
@@ -736,30 +736,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t caña/t etanol eq",
         "especie": "Caña de azúcar cosechada (Tucumán)",
-        "cantidad": 14.5
+        "cantidad": 14.5,
+        "unidad": "t caña/t etanol eq"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol eq",
         "especie": "Jugo mixto de sacarosa (13-15% Brix)",
-        "cantidad": 10.4
+        "cantidad": 10.4,
+        "unidad": "t/t etanol eq"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Agua de imbibición",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t etanol eq",
         "especie": "Bagazo fibroso a caldera de cogeneración",
-        "cantidad": 4.1
+        "cantidad": 4.1,
+        "unidad": "t/t etanol eq"
       }
     ],
     "energia": {
@@ -802,45 +802,45 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "NaCl",
-        "cantidad": 1.5
+        "cantidad": 1.5,
+        "unidad": "t/t Na2CO3"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "CaCO3",
-        "cantidad": 1.25
+        "cantidad": 1.25,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "productos": [
       {
-        "unidad": "m3/t",
         "especie": "Salmuera purificada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "CO2",
-        "cantidad": 0.55
+        "cantidad": 0.55,
+        "unidad": "t/t Na2CO3"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "CaO",
-        "cantidad": 0.7
+        "cantidad": 0.7,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "insumos": [
       {
-        "unidad": "GJ/t",
         "especie": "Coque / gas natural",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "GJ/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "Lodos de Ca/Mg",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -883,30 +883,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t CaO",
         "especie": "CaCO3 (caliza)",
-        "cantidad": 1.82
+        "cantidad": 1.82,
+        "unidad": "t/t CaO"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CaO",
         "especie": "Caliza clasificada (30-90 mm)",
-        "cantidad": 1.8
+        "cantidad": 1.8,
+        "unidad": "t/t CaO"
       }
     ],
     "insumos": [
       {
-        "unidad": "kWh/t",
         "especie": "Energía mecánica",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kWh/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t CaO",
         "especie": "Finos de caliza",
-        "cantidad": 0.02
+        "cantidad": 0.02,
+        "unidad": "t/t CaO"
       }
     ],
     "energia": {
@@ -949,28 +949,28 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t mena/lote",
         "especie": "Mineral epitermal Au/Ag",
-        "cantidad": 1000
+        "cantidad": 1000,
+        "unidad": "t mena/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "t sólidos",
         "especie": "Pulpa molida (<75 micras)",
-        "cantidad": 1000
+        "cantidad": 1000,
+        "unidad": "t sólidos"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de proceso reciclada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       },
       {
-        "unidad": "kg/t",
         "especie": "CaO (ajuste pH >10,5)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [],
@@ -1014,30 +1014,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "m3/t ADt",
         "especie": "Rollizos de pino (Pinus taeda/elliottii)",
-        "cantidad": 4.5
+        "cantidad": 4.5,
+        "unidad": "m3/t ADt"
       }
     ],
     "productos": [
       {
-        "unidad": "t seca/t ADt",
         "especie": "Chips calibrados de fibra larga",
-        "cantidad": 2.1
+        "cantidad": 2.1,
+        "unidad": "t seca/t ADt"
       }
     ],
     "insumos": [
       {
-        "unidad": "MWh/t",
         "especie": "Energía eléctrica cogenerada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MWh/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t ADt",
         "especie": "Corteza y aserrín a caldera biomasa",
-        "cantidad": 0.35
+        "cantidad": 0.35,
+        "unidad": "t/t ADt"
       }
     ],
     "energia": {
@@ -1080,35 +1080,35 @@
     "presion_bar": "70-85",
     "reactivos": [
       {
-        "unidad": "base flujo",
         "especie": "Gas natural húmedo Cuenca Austral",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "base flujo"
       }
     ],
     "productos": [
       {
-        "unidad": "MMm3/d",
         "especie": "Gas húmedo libre de condensado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MMm3/d"
       },
       {
-        "unidad": "m3/d",
         "especie": "Condensado crudo C5+",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/d"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/MMm3",
         "especie": "Inhibidor de hidratos (MEG)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/MMm3"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/d",
         "especie": "Agua de formación a tratamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/d"
       }
     ],
     "energia": {
@@ -1151,30 +1151,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t NaCl refinado",
         "especie": "Costra evaporítica de NaCl en salina",
-        "cantidad": 1.18
+        "cantidad": 1.18,
+        "unidad": "t/t NaCl refinado"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Sal bruta cosechada en parvas de escurrido",
-        "cantidad": 1.15
+        "cantidad": 1.15,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "renovable",
         "especie": "Evaporación solar natural pampeana",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "renovable"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/t",
         "especie": "Salmuera residual de drenaje en salina",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "energia": {
@@ -1217,23 +1217,23 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Caliza CaCO3 (~80%) + arcilla/pizarra (~18%) + mineral de hierro",
-        "cantidad": 1.56
+        "cantidad": 1.56,
+        "unidad": "t/t clínker"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Harina cruda homogeneizada (<90 micras)",
-        "cantidad": 1.55
+        "cantidad": 1.55,
+        "unidad": "t/t clínker"
       }
     ],
     "insumos": [
       {
-        "unidad": "kWh/t",
         "especie": "Energía eléctrica molino vertical de rodillos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kWh/t"
       }
     ],
     "subproductos": [],
@@ -1277,33 +1277,33 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t fruta/t jugo 65°Brix",
         "especie": "Naranja y mandarina fresca de Concordia/Federación",
-        "cantidad": 14
+        "cantidad": 14,
+        "unidad": "t fruta/t jugo 65°Brix"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Jugo simple crudo (11-12 °Brix)",
-        "cantidad": 6.2
+        "cantidad": 6.2,
+        "unidad": "t/t concentrado"
       },
       {
-        "unidad": "m3/t",
         "especie": "Emulsión acuosa de aceite esencial de cáscara",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       },
       {
-        "unidad": "t/t",
         "especie": "Cáscara húmeda y pulpa prensada",
-        "cantidad": 6.8
+        "cantidad": 6.8,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de lavado en recirculación",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [],
@@ -1347,23 +1347,23 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t colofonia",
         "especie": "Oleorresina cruda (miera de Pinus elliottii)",
-        "cantidad": 1.43
+        "cantidad": 1.43,
+        "unidad": "t/t colofonia"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Miera diluida fluida",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "reciclo",
         "especie": "Trementina de dilución (reciclo)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "subproductos": [],
@@ -1407,16 +1407,16 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t extracto",
         "especie": "Rollizos de Schinopsis balansae (quebracho colorado)",
-        "cantidad": 3.3
+        "cantidad": 3.3,
+        "unidad": "t/t extracto"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t extracto",
         "especie": "Aserrín y chips calibrados de duramen",
-        "cantidad": 3.3
+        "cantidad": 3.3,
+        "unidad": "t/t extracto"
       }
     ],
     "insumos": [],
@@ -1461,23 +1461,23 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Aceitunas frescas (Arauco, Arbequina, Picual)",
-        "cantidad": 5.5
+        "cantidad": 5.5,
+        "unidad": "t/t aceite"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Pasta de aceituna molida",
-        "cantidad": 5.5
+        "cantidad": 5.5,
+        "unidad": "t/t aceite"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de lavado en circuito cerrado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [],
@@ -1521,23 +1521,23 @@
     "presion_bar": "1.5",
     "reactivos": [
       {
-        "unidad": "kg/lote",
         "especie": "Intermedios heterocíclicos y reactivos finos (HS 2933.99)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Masa de reacción con IFA crudo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "reciclo",
         "especie": "Solventes orgánicos grado farmacéutico",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "subproductos": [],
@@ -1581,35 +1581,35 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/lote",
         "especie": "Piezas y estructuras de acero negro",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero desengrasado y enjuagado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "baño",
         "especie": "Solución desengrasante alcalina",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño"
       },
       {
-        "unidad": "baño",
         "especie": "Agua de enjuague industrial",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/lote",
         "especie": "Efluente alcalino a planta de tratamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/lote"
       }
     ],
     "energia": {
@@ -1652,35 +1652,35 @@
     "presion_bar": "20-35",
     "reactivos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Nafta virgen (C6-C10)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       },
       {
-        "unidad": "t/t BTX",
         "especie": "H2 de reciclo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Nafta hidrotratada (<1 ppm S)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "Catalizador CoMo/NiMo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "kg/t",
         "especie": "H2S / NH3 a aminas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "energia": {
@@ -1723,26 +1723,26 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t Al",
         "especie": "Al2O3 importada",
-        "cantidad": 1.96
+        "cantidad": 1.96,
+        "unidad": "t/t Al"
       },
       {
-        "unidad": "t/t Al",
         "especie": "Coque calcinado y brea",
-        "cantidad": 0.45
+        "cantidad": 0.45,
+        "unidad": "t/t Al"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Al",
         "especie": "Al2O3 en silos",
-        "cantidad": 1.96
+        "cantidad": 1.96,
+        "unidad": "t/t Al"
       },
       {
-        "unidad": "t/t Al",
         "especie": "Coque y brea en silos",
-        "cantidad": 0.45
+        "cantidad": 0.45,
+        "unidad": "t/t Al"
       }
     ],
     "insumos": [],
@@ -1787,35 +1787,35 @@
     "presion_bar": "0.65",
     "reactivos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera cruda",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Salmuera concentrada en LiCl",
-        "cantidad": 1.25
+        "cantidad": 1.25,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [
       {
-        "unidad": "evaporación natural",
         "especie": "Radiación solar y viento de altura",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "evaporación natural"
       }
     ],
     "subproductos": [
       {
-        "unidad": "evaporación",
         "especie": "H2O evaporada a atmósfera",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "evaporación"
       },
       {
-        "unidad": "sal descartada",
         "especie": "Halita (NaCl) y sales de K/Mg precipitadas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "sal descartada"
       }
     ],
     "energia": {
@@ -1858,45 +1858,45 @@
     "presion_bar": "30",
     "reactivos": [
       {
-        "unidad": "t/t urea",
         "especie": "CH4 (gas natural proceso)",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t urea"
       },
       {
-        "unidad": "t/t urea",
         "especie": "H2O (vapor de proceso)",
-        "cantidad": 0.56
+        "cantidad": 0.56,
+        "unidad": "t/t urea"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t urea",
         "especie": "H2 (gas de síntesis)",
-        "cantidad": 0.11
+        "cantidad": 0.11,
+        "unidad": "t/t urea"
       },
       {
-        "unidad": "t/t urea",
         "especie": "CO2 capturado en regenerador",
-        "cantidad": 0.75
+        "cantidad": 0.75,
+        "unidad": "t/t urea"
       }
     ],
     "insumos": [
       {
-        "unidad": "aire ambiente",
         "especie": "Aire de reformado secundario (aporte N2 y O2)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "aire ambiente"
       },
       {
-        "unidad": "energía térmica",
         "especie": "Gas natural combustible (horno reformador)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "energía térmica"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t urea",
         "especie": "CO2 excedente no capturado (emisión NH3)",
-        "cantidad": 0.23
+        "cantidad": 0.23,
+        "unidad": "t/t urea"
       }
     ],
     "energia": {
@@ -1939,24 +1939,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Algodón en bruto seco y limpio",
-        "cantidad": 2.7
+        "cantidad": 2.7,
+        "unidad": "t/t fibra"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Fibra de algodón cruda (celulosa ~94%)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t fibra"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Semilla de algodón (a aceite y forraje)",
-        "cantidad": 1.7
+        "cantidad": 1.7,
+        "unidad": "t/t fibra"
       }
     ],
     "energia": {
@@ -1999,26 +1999,26 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t soja",
         "especie": "Láminas de soja",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t soja"
       },
       {
-        "unidad": "t/t soja",
         "especie": "Hexano comercial (C6H14, circuito cerrado)",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t soja"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t soja",
         "especie": "Miscela aceite-hexano",
-        "cantidad": 1.16
+        "cantidad": 1.16,
+        "unidad": "t/t soja"
       },
       {
-        "unidad": "t/t soja",
         "especie": "Harina húmeda impregnada en solvente",
-        "cantidad": 0.78
+        "cantidad": 0.78,
+        "unidad": "t/t soja"
       }
     ],
     "insumos": [],
@@ -2063,40 +2063,40 @@
     "presion_bar": "1.5-2.0",
     "reactivos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "C2H6 (etano fresco + reciclo)",
-        "cantidad": 1.245
+        "cantidad": 1.245,
+        "unidad": "t/t C2H4"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "C2H4 (etileno en gas de pirólisis)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t C2H4"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Vapor de dilución (reduce coquificación)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       },
       {
-        "unidad": "energía térmica",
         "especie": "Gas combustible de hornos (0,95 t CO2/t C2H4, IPCC Table 3.14)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "energía térmica"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "H2 coproducido (60 kg/t etano, IPCC Table 3.25)",
-        "cantidad": 0.075
+        "cantidad": 0.075,
+        "unidad": "t/t C2H4"
       },
       {
-        "unidad": "t/t C2H4",
         "especie": "CH4, propileno, butadieno y C4+ en gas craqueado",
-        "cantidad": 0.17
+        "cantidad": 0.17,
+        "unidad": "t/t C2H4"
       }
     ],
     "energia": {
@@ -2139,24 +2139,24 @@
     "presion_bar": "0.6",
     "reactivos": [
       {
-        "unidad": "kg/lote",
         "especie": "Masa de reacción con IFA crudo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Solución concentrada de IFA purificado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "reciclo",
         "especie": "Solvente recuperado (reciclo cerrado)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "energia": {
@@ -2199,35 +2199,35 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "C57H104O6 (aceite de soja refinado)",
-        "cantidad": 1.005
+        "cantidad": 1.005,
+        "unidad": "t/t biodiésel"
       },
       {
-        "unidad": "t/t biodiésel",
         "especie": "CH4O (metanol neto consumido)",
-        "cantidad": 0.11
+        "cantidad": 0.11,
+        "unidad": "t/t biodiésel"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "C19H36O2 (ésteres metílicos FAME crudos)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t biodiésel"
       }
     ],
     "insumos": [
       {
-        "unidad": "catalizador",
         "especie": "Metilato de sodio (NaOCH3, catalizador)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "catalizador"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "C3H8O3 (fase glicerina y sales de neutralización)",
-        "cantidad": 0.115
+        "cantidad": 0.115,
+        "unidad": "t/t biodiésel"
       }
     ],
     "energia": {
@@ -2270,30 +2270,30 @@
     "presion_bar": "2-5",
     "reactivos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera cruda filtrada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Eluato concentrado y limpio de LiCl",
-        "cantidad": 1.15
+        "cantidad": 1.15,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Agua fresca / recuperada de elución",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/t LCE",
         "especie": "Salmuera agotada devuelta a reinyección/piletas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t LCE"
       }
     ],
     "energia": {
@@ -2336,35 +2336,35 @@
     "presion_bar": "1,0-1,2",
     "reactivos": [
       {
-        "unidad": "t/t Cl2",
         "especie": "NaCl purificado + H2O",
-        "cantidad": 1.66
+        "cantidad": 1.66,
+        "unidad": "t/t Cl2"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Cl2",
         "especie": "Cl2 gaseoso anódico",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t Cl2"
       },
       {
-        "unidad": "t/t Cl2",
         "especie": "NaOH soda cáustica (base seca 1,13 t)",
-        "cantidad": 1.13
+        "cantidad": 1.13,
+        "unidad": "t/t Cl2"
       }
     ],
     "insumos": [
       {
-        "unidad": "MWh/t Cl2",
         "especie": "Electricidad DC celdas de membrana",
-        "cantidad": 2.5
+        "cantidad": 2.5,
+        "unidad": "MWh/t Cl2"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t Cl2",
         "especie": "H2 catódico (0,028 t/t Cl2)",
-        "cantidad": 0.028
+        "cantidad": 0.028,
+        "unidad": "t/t Cl2"
       }
     ],
     "energia": {
@@ -2407,35 +2407,35 @@
     "presion_bar": "20-25",
     "reactivos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "CH4 desulfurado",
-        "cantidad": 0.56
+        "cantidad": 0.56,
+        "unidad": "t/t CH3OH"
       },
       {
-        "unidad": "t/t CH3OH",
         "especie": "H2O (vapor de proceso)",
-        "cantidad": 0.62
+        "cantidad": 0.62,
+        "unidad": "t/t CH3OH"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Syngas (CO + H2 + CO2)",
-        "cantidad": 1.18
+        "cantidad": 1.18,
+        "unidad": "t/t CH3OH"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Gas combustible de horno reformador",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t CO2/t CH3OH",
         "especie": "CO2 de combustión y proceso (IPCC Table 3.12)",
-        "cantidad": 0.67
+        "cantidad": 0.67,
+        "unidad": "t CO2/t CH3OH"
       }
     ],
     "energia": {
@@ -2478,30 +2478,30 @@
     "presion_bar": "18-22",
     "reactivos": [
       {
-        "unidad": "t/t PP",
         "especie": "Corte C3 mezclado (C3H6 / C3H8)",
-        "cantidad": 1.45
+        "cantidad": 1.45,
+        "unidad": "t/t PP"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PP",
         "especie": "Propileno grado polímero (C3H6 >99,5%)",
-        "cantidad": 1.015
+        "cantidad": 1.015,
+        "unidad": "t/t PP"
       }
     ],
     "insumos": [
       {
-        "unidad": "adsorción",
         "especie": "Lechos de purificación (remoción CO/H2O/S)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "adsorción"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t PP",
         "especie": "Propano comercial (C3H8 a GLP)",
-        "cantidad": 0.435
+        "cantidad": 0.435,
+        "unidad": "t/t PP"
       }
     ],
     "energia": {
@@ -2544,23 +2544,23 @@
     "presion_bar": "1,5-2,0",
     "reactivos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Harina de maíz + agua de proceso",
-        "cantidad": 3.08
+        "cantidad": 3.08,
+        "unidad": "t/t etanol"
       }
     ],
     "productos": [
       {
-        "unidad": "t glucosa eq/t etanol",
         "especie": "Mosto hidrolizado rico en glucosa",
-        "cantidad": 2.04
+        "cantidad": 2.04,
+        "unidad": "t glucosa eq/t etanol"
       }
     ],
     "insumos": [
       {
-        "unidad": "biocatalizador",
         "especie": "Enzimas alfa-amilasa y glucoamilasa",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "biocatalizador"
       }
     ],
     "subproductos": [],
@@ -2604,35 +2604,35 @@
     "presion_bar": "0,2-1,5",
     "reactivos": [
       {
-        "unidad": "t/t etanol eq",
         "especie": "Jugo mixto de caña",
-        "cantidad": 10.4
+        "cantidad": 10.4,
+        "unidad": "t/t etanol eq"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol eq",
         "especie": "Melaza y jugo clarificado hacia destilería",
-        "cantidad": 3.4
+        "cantidad": 3.4,
+        "unidad": "t/t etanol eq"
       },
       {
-        "unidad": "coproducto flexible",
         "especie": "Azúcar de caña cristalizado (HS 1701.99)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "coproducto flexible"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Lechada de cal Ca(OH)2 y vapor de caldera",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t etanol eq",
         "especie": "Cachaza orgánica (enmienda agrícola)",
-        "cantidad": 0.45
+        "cantidad": 0.45,
+        "unidad": "t/t etanol eq"
       }
     ],
     "energia": {
@@ -2675,28 +2675,28 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "NaCl",
-        "cantidad": 1.5
+        "cantidad": 1.5,
+        "unidad": "t/t Na2CO3"
       },
       {
-        "unidad": "reciclo cerrado",
         "especie": "NH3",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo cerrado"
       }
     ],
     "productos": [
       {
-        "unidad": "m3/t",
         "especie": "Salmuera amoniacal",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de enfriamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [],
@@ -2740,23 +2740,23 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t CaO",
         "especie": "Caliza clasificada",
-        "cantidad": 1.8
+        "cantidad": 1.8,
+        "unidad": "t/t CaO"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CaO",
         "especie": "Caliza precalentada",
-        "cantidad": 1.8
+        "cantidad": 1.8,
+        "unidad": "t/t CaO"
       }
     ],
     "insumos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Gases calientes del cuba paralelo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "subproductos": [],
@@ -2800,40 +2800,40 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/h",
         "especie": "Pulpa Au/Ag",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/h"
       },
       {
-        "unidad": "kg/t mena",
         "especie": "NaCN",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t mena"
       },
       {
-        "unidad": "Nm3/t",
         "especie": "O2",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "productos": [
       {
-        "unidad": "m3/h",
         "especie": "Solución rica Na[Au(CN)2] / Na[Ag(CN)2]",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/h"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "CaO (control pH 10,5-11)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/h",
         "especie": "Relaves agotados hacia detoxificación",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/h"
       }
     ],
     "energia": {
@@ -2876,40 +2876,40 @@
     "presion_bar": "8-10",
     "reactivos": [
       {
-        "unidad": "t seca/t ADt",
         "especie": "Chips de pino",
-        "cantidad": 2.1
+        "cantidad": 2.1,
+        "unidad": "t seca/t ADt"
       },
       {
-        "unidad": "m3/t ADt",
         "especie": "Licor blanco (NaOH + Na2S)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t ADt"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t ADt",
         "especie": "Pulpa marrón cruda (celulosa)",
-        "cantidad": 1.05
+        "cantidad": 1.05,
+        "unidad": "t/t ADt"
       },
       {
-        "unidad": "m3/t ADt",
         "especie": "Licor negro débil (lignina + reactivos)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t ADt"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor de media presión",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "kg/t",
         "especie": "Trementina y tall-oil crudo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "energia": {
@@ -2952,30 +2952,30 @@
     "presion_bar": "70",
     "reactivos": [
       {
-        "unidad": "MMm3/d",
         "especie": "Gas húmedo C1-C5",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MMm3/d"
       }
     ],
     "productos": [
       {
-        "unidad": "MMm3/d",
         "especie": "Gas seco (<0,1 ppmv H2O)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MMm3/d"
       }
     ],
     "insumos": [
       {
-        "unidad": "ciclo térmico",
         "especie": "Zeolita 4A (tamices regenerables)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "ciclo térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "kg/h",
         "especie": "Vapor de agua de regeneración",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/h"
       }
     ],
     "energia": {
@@ -3018,35 +3018,35 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Sal bruta (NaCl ~96-97%)",
-        "cantidad": 1.15
+        "cantidad": 1.15,
+        "unidad": "t/t"
       },
       {
-        "unidad": "m3/t",
         "especie": "Salmuera saturada de lavado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Cristales lavados de NaCl (>99,3% base seca)",
-        "cantidad": 1.02
+        "cantidad": 1.02,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Circuito cerrado de decantación de salmuera",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "Lodos insolubles (arcillas y yeso CaSO4) + sales de Mg",
-        "cantidad": 0.13
+        "cantidad": 0.13,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -3089,35 +3089,35 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Harina cruda seca",
-        "cantidad": 1.55
+        "cantidad": 1.55,
+        "unidad": "t/t clínker"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Harina descarbonatada (~90% calcinada)",
-        "cantidad": 1.05
+        "cantidad": 1.05,
+        "unidad": "t/t clínker"
       },
       {
-        "unidad": "t/t clínker",
         "especie": "CO2 de descarbonatación",
-        "cantidad": 0.52
+        "cantidad": 0.52,
+        "unidad": "t/t clínker"
       }
     ],
     "insumos": [
       {
-        "unidad": "GJ/t",
         "especie": "Combustible secundario / gas natural en precalcinador",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "GJ/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Gases de escape a filtros de mangas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "energia": {
@@ -3160,30 +3160,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "m3/t",
         "especie": "Emulsión agua-aceite de cáscara",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Aceite esencial frío prensado (>90% D-limoneno C10H16)",
-        "cantidad": 0.045
+        "cantidad": 0.045,
+        "unidad": "t/t concentrado"
       }
     ],
     "insumos": [
       {
-        "unidad": "kWh/t",
         "especie": "Centrífuga desfangadora + pulidora de discos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kWh/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de emulsión clarificada reciclada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "energia": {
@@ -3226,30 +3226,30 @@
     "presion_bar": "2.5",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Miera diluida con acículas y corteza",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Solución de resina limpia",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Agua caliente de lavado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "residuo",
         "especie": "Restos vegetales (corteza/acículas)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "residuo"
       }
     ],
     "energia": {
@@ -3292,30 +3292,30 @@
     "presion_bar": "2.0",
     "reactivos": [
       {
-        "unidad": "t/t extracto",
         "especie": "Chips de quebracho colorado",
-        "cantidad": 3.3
+        "cantidad": 3.3,
+        "unidad": "t/t extracto"
       }
     ],
     "productos": [
       {
-        "unidad": "m3/t",
         "especie": "Licor tánico diluido (6-8 °Bé)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua desmineralizada caliente",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t extracto",
         "especie": "Aserrín agotado (a caldera de biomasa)",
-        "cantidad": 2.3
+        "cantidad": 2.3,
+        "unidad": "t/t extracto"
       }
     ],
     "energia": {
@@ -3358,23 +3358,23 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Pasta de aceituna molida",
-        "cantidad": 5.5
+        "cantidad": 5.5,
+        "unidad": "t/t aceite"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Pasta coalescida con gotas libres de aceite",
-        "cantidad": 5.5
+        "cantidad": 5.5,
+        "unidad": "t/t aceite"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Agua tibia en camisa (<=27 °C)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [],
@@ -3418,40 +3418,40 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero con calamina y óxidos (Fe2O3 / Fe3O4)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       },
       {
-        "unidad": "baño",
         "especie": "Ácido clorhídrico (HCl acuoso)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño"
       }
     ],
     "productos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero químicamente limpio",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "baño",
         "especie": "Agua de enjuague y neutralización",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño"
       }
     ],
     "subproductos": [
       {
-        "unidad": "Nm3/h",
         "especie": "Vapores ácidos HCl a torre lavadora de gases",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/h"
       },
       {
-        "unidad": "m3",
         "especie": "Licor ácido agotado con FeCl2/FeCl3",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3"
       }
     ],
     "energia": {
@@ -3494,35 +3494,35 @@
     "presion_bar": "5-15",
     "reactivos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Naftenos y parafinas (C6-C9)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Reformado rico en aromáticos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       },
       {
-        "unidad": "t/t BTX",
         "especie": "Hidrógeno (H2)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "Catalizador Pt-Sn/Al2O3",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Gas combustible C1-C4",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "energia": {
@@ -3565,30 +3565,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t Al",
         "especie": "Coque de petróleo calcinado y brea",
-        "cantidad": 0.45
+        "cantidad": 0.45,
+        "unidad": "t/t Al"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Al",
         "especie": "Ánodos precocidos de carbono (C)",
-        "cantidad": 0.43
+        "cantidad": 0.43,
+        "unidad": "t/t Al"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t ánodo",
         "especie": "Coque de empaque (packing coke)",
-        "cantidad": 0.015
+        "cantidad": 0.015,
+        "unidad": "t/t ánodo"
       }
     ],
     "subproductos": [
       {
-        "unidad": "emisión tratada",
         "especie": "Volátiles de brea (captados y quemados)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "emisión tratada"
       }
     ],
     "energia": {
@@ -3631,30 +3631,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Salmuera concentrada en LiCl",
-        "cantidad": 1.25
+        "cantidad": 1.25,
+        "unidad": "t/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Solución purificada de LiCl",
-        "cantidad": 1.25
+        "cantidad": 1.25,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [
       {
-        "unidad": "reactivo auxiliar",
         "especie": "Ca(OH)2 (encalado) y resinas de intercambio",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reactivo auxiliar"
       }
     ],
     "subproductos": [
       {
-        "unidad": "residuo sólido",
         "especie": "Torta de hidróxidos de Mg/Ca y boratos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "residuo sólido"
       }
     ],
     "energia": {
@@ -3697,35 +3697,35 @@
     "presion_bar": "150-200",
     "reactivos": [
       {
-        "unidad": "t/t urea",
         "especie": "H2 (gas de síntesis)",
-        "cantidad": 0.11
+        "cantidad": 0.11,
+        "unidad": "t/t urea"
       },
       {
-        "unidad": "t/t urea",
         "especie": "N2 (proveniente del aire)",
-        "cantidad": 0.49
+        "cantidad": 0.49,
+        "unidad": "t/t urea"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t urea",
         "especie": "NH3 (amoníaco anhidro)",
-        "cantidad": 0.578
+        "cantidad": 0.578,
+        "unidad": "t/t urea"
       }
     ],
     "insumos": [
       {
-        "unidad": "lecho catalítico",
         "especie": "Catalizador de hierro promovido",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "lecho catalítico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t urea",
         "especie": "Gases de purga (CH4/Ar)",
-        "cantidad": 0.022
+        "cantidad": 0.022,
+        "unidad": "t/t urea"
       }
     ],
     "energia": {
@@ -3768,24 +3768,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Fibra de algodón cruda",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t fibra"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Fardos de fibra clasificada (HS 5201.00)",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t fibra"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Linters y fibrilla corta",
-        "cantidad": 0.03
+        "cantidad": 0.03,
+        "unidad": "t/t fibra"
       }
     ],
     "energia": {
@@ -3828,30 +3828,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t soja",
         "especie": "Harina húmeda con solvente",
-        "cantidad": 0.78
+        "cantidad": 0.78,
+        "unidad": "t/t soja"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t soja",
         "especie": "Harina y pellets de soja (46-47% proteína, HS 2304.00)",
-        "cantidad": 0.76
+        "cantidad": 0.76,
+        "unidad": "t/t soja"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Vapor vivo de stripping",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t soja",
         "especie": "Vapores de hexano/agua a condensación",
-        "cantidad": 0.02
+        "cantidad": 0.02,
+        "unidad": "t/t soja"
       }
     ],
     "energia": {
@@ -3894,34 +3894,34 @@
     "presion_bar": "35",
     "reactivos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "Gas de pirólisis craqueado",
-        "cantidad": 1.245
+        "cantidad": 1.245,
+        "unidad": "t/t C2H4"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "C2H4 (etileno grado polímero >99,9%)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t C2H4"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "H2 (60 kg/t etano, IPCC Table 3.25)",
-        "cantidad": 0.075
+        "cantidad": 0.075,
+        "unidad": "t/t C2H4"
       },
       {
-        "unidad": "t/t C2H4",
         "especie": "CH4 combustible de hornos (61 kg/t etano)",
-        "cantidad": 0.076
+        "cantidad": 0.076,
+        "unidad": "t/t C2H4"
       },
       {
-        "unidad": "t/t C2H4",
         "especie": "Propileno, butadieno y C4+ (IPCC Table 3.25)",
-        "cantidad": 0.094
+        "cantidad": 0.094,
+        "unidad": "t/t C2H4"
       }
     ],
     "energia": {
@@ -3964,29 +3964,29 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Mezcla FAME + glicerina",
-        "cantidad": 1.115
+        "cantidad": 1.115,
+        "unidad": "t/t biodiésel"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Biodiésel crudo (fase liviana)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t biodiésel"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "C3H8O3 (glicerina cruda/refinada USP)",
-        "cantidad": 0.105
+        "cantidad": 0.105,
+        "unidad": "t/t biodiésel"
       },
       {
-        "unidad": "t/t biodiésel",
         "especie": "Sales de neutralización y restos grasos",
-        "cantidad": 0.01
+        "cantidad": 0.01,
+        "unidad": "t/t biodiésel"
       }
     ],
     "energia": {
@@ -4029,23 +4029,23 @@
     "presion_bar": "10-40",
     "reactivos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Eluato de LiCl",
-        "cantidad": 1.15
+        "cantidad": 1.15,
+        "unidad": "t/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Solución concentrada LiCl (>99% pureza)",
-        "cantidad": 1.15
+        "cantidad": 1.15,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [
       {
-        "unidad": "reciclo",
         "especie": "Agua desmineralizada recuperada por ósmosis inversa",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "subproductos": [],
@@ -4089,21 +4089,21 @@
     "presion_bar": "1,5-5,0",
     "reactivos": [
       {
-        "unidad": "t/t PVC",
         "especie": "Cl2 (desde celdas de membrana)",
-        "cantidad": 0.58
+        "cantidad": 0.58,
+        "unidad": "t/t PVC"
       },
       {
-        "unidad": "t/t PVC",
         "especie": "C2H4 (etileno del Polo Bahía Blanca)",
-        "cantidad": 0.46
+        "cantidad": 0.46,
+        "unidad": "t/t PVC"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PVC",
         "especie": "Dicloroetano (EDC = C2H4Cl2)",
-        "cantidad": 1.6
+        "cantidad": 1.6,
+        "unidad": "t/t PVC"
       }
     ],
     "insumos": [],
@@ -4148,24 +4148,24 @@
     "presion_bar": "60-80",
     "reactivos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Syngas reformado",
-        "cantidad": 1.18
+        "cantidad": 1.18,
+        "unidad": "t/t CH3OH"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Syngas comprimido seco (65 bar)",
-        "cantidad": 1.08
+        "cantidad": 1.08,
+        "unidad": "t/t CH3OH"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Condensado de proceso recuperado",
-        "cantidad": 0.1
+        "cantidad": 0.1,
+        "unidad": "t/t CH3OH"
       }
     ],
     "energia": {
@@ -4208,35 +4208,35 @@
     "presion_bar": "28-35",
     "reactivos": [
       {
-        "unidad": "t/t PP",
         "especie": "C3H6 (propileno fresco + reciclo)",
-        "cantidad": 1.015
+        "cantidad": 1.015,
+        "unidad": "t/t PP"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PP",
         "especie": "Polvo de polipropileno isotáctico",
-        "cantidad": 1.005
+        "cantidad": 1.005,
+        "unidad": "t/t PP"
       }
     ],
     "insumos": [
       {
-        "unidad": "catalizador",
         "especie": "Catalizador Ziegler-Natta (TiCl4/MgCl2 + AlEt3)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "catalizador"
       },
       {
-        "unidad": "aditivo",
         "especie": "H2 regulador de peso molecular",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "aditivo"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t PP",
         "especie": "Monómero C3H6 no convertido (reciclo)",
-        "cantidad": 0.01
+        "cantidad": 0.01,
+        "unidad": "t/t PP"
       }
     ],
     "energia": {
@@ -4279,30 +4279,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Glucosa (C6H12O6) en mosto",
-        "cantidad": 2.04
+        "cantidad": 2.04,
+        "unidad": "t/t etanol"
       }
     ],
     "productos": [
       {
-        "unidad": "t etanol eq/t",
         "especie": "Vino fermentado (12-15% v/v etanol)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t etanol eq/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "inóculo",
         "especie": "Levadura Saccharomyces cerevisiae",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "inóculo"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t etanol",
         "especie": "CO2 biogénico de fermentación (capturable)",
-        "cantidad": 0.96
+        "cantidad": 0.96,
+        "unidad": "t/t etanol"
       }
     ],
     "energia": {
@@ -4345,23 +4345,23 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "kg/lote",
         "especie": "Solución concentrada de IFA",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Suspensión de cristales polimórficos puros",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "L/lote",
         "especie": "Antisolvente / agua purificada USP",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "L/lote"
       }
     ],
     "subproductos": [],
@@ -4405,30 +4405,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t sacarosa eq/t etanol",
         "especie": "Sacarosa y azúcares reductores en mosto",
-        "cantidad": 1.95
+        "cantidad": 1.95,
+        "unidad": "t sacarosa eq/t etanol"
       }
     ],
     "productos": [
       {
-        "unidad": "t etanol eq/t",
         "especie": "Vino fermentado (8-10% v/v etanol)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t etanol eq/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "reciclo biológico",
         "especie": "Levadura reciclada por centrifugación",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo biológico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t etanol",
         "especie": "CO2 biogénico de fermentación",
-        "cantidad": 0.95
+        "cantidad": 0.95,
+        "unidad": "t/t etanol"
       }
     ],
     "energia": {
@@ -4471,33 +4471,33 @@
     "presion_bar": "2,0",
     "reactivos": [
       {
-        "unidad": "m3/t",
         "especie": "Salmuera amoniacal",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "CO2",
-        "cantidad": 0.55
+        "cantidad": 0.55,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "NaHCO3",
-        "cantidad": 1.58
+        "cantidad": 1.58,
+        "unidad": "t/t Na2CO3"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "NH4Cl",
-        "cantidad": 1.01
+        "cantidad": 1.01,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de lavado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [],
@@ -4541,35 +4541,35 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t CaO",
         "especie": "CaCO3",
-        "cantidad": 1.8
+        "cantidad": 1.8,
+        "unidad": "t/t CaO"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CaO",
         "especie": "CaO (cal viva)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t CaO"
       },
       {
-        "unidad": "t/t CaO",
         "especie": "CO2 de proceso",
-        "cantidad": 0.785
+        "cantidad": 0.785,
+        "unidad": "t/t CaO"
       }
     ],
     "insumos": [
       {
-        "unidad": "GJ/t",
         "especie": "Gas natural / combustible",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "GJ/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t CaO",
         "especie": "CO2 descarbonatación + combustión",
-        "cantidad": 0.785
+        "cantidad": 0.785,
+        "unidad": "t/t CaO"
       }
     ],
     "energia": {
@@ -4612,33 +4612,33 @@
     "presion_bar": "0,2 (vacío desaireación)",
     "reactivos": [
       {
-        "unidad": "m3/h",
         "especie": "Solución rica clarificada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/h"
       },
       {
-        "unidad": "kg/lote",
         "especie": "Zn en polvo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Precipitado metálico Au/Ag",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       },
       {
-        "unidad": "m3/h",
         "especie": "Solución estéril reciclada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/h"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/lote",
         "especie": "Tierra de diatomeas (filtros)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "subproductos": [],
@@ -4682,35 +4682,35 @@
     "presion_bar": "3-5",
     "reactivos": [
       {
-        "unidad": "t/t ADt",
         "especie": "Pulpa marrón lavada",
-        "cantidad": 1.05
+        "cantidad": 1.05,
+        "unidad": "t/t ADt"
       },
       {
-        "unidad": "kg/t ADt",
         "especie": "O2 + ClO2 + H2O2 + NaOH",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t ADt"
       }
     ],
     "productos": [
       {
-        "unidad": "t ADt/t ADt",
         "especie": "Pulpa Kraft blanqueada ECF",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t ADt/t ADt"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua tratada de río Paraná",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/t",
         "especie": "Efluente a tratamiento biológico secundario",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "energia": {
@@ -4753,28 +4753,28 @@
     "presion_bar": "28-35",
     "reactivos": [
       {
-        "unidad": "MMm3/d",
         "especie": "Gas seco C1-C5 a 70 bar",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MMm3/d"
       }
     ],
     "productos": [
       {
-        "unidad": "MMm3/d",
         "especie": "Gas residual CH4 seco (a gasoducto)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MMm3/d"
       },
       {
-        "unidad": "t/d",
         "especie": "Corriente LGN condensada (C2-C5+)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/d"
       }
     ],
     "insumos": [
       {
-        "unidad": "MW",
         "especie": "Recuperación mecánica eje turbo-compresor",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MW"
       }
     ],
     "subproductos": [],
@@ -4818,30 +4818,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Suspensión de cristales lavados de NaCl",
-        "cantidad": 1.02
+        "cantidad": 1.02,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Sal húmeda centrifugada (3% humedad)",
-        "cantidad": 1.01
+        "cantidad": 1.01,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "kWh/t",
         "especie": "Energía eléctrica centrífuga pusher",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kWh/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/t",
         "especie": "Salmuera clarificada reciclada al lavador",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "energia": {
@@ -4884,30 +4884,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Harina precalcinada (CaO + SiO2 + Al2O3 + Fe2O3)",
-        "cantidad": 1.05
+        "cantidad": 1.05,
+        "unidad": "t/t clínker"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Clínker incandescente (C3S, C2S, C3A, C4AF)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t clínker"
       }
     ],
     "insumos": [
       {
-        "unidad": "GJ/t",
         "especie": "Gas natural / coque de petróleo / coprocesamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "GJ/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Gases calientes hacia torre precalcinadora",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "energia": {
@@ -4950,30 +4950,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Aceite esencial crudo de naranja/mandarina",
-        "cantidad": 0.045
+        "cantidad": 0.045,
+        "unidad": "t/t concentrado"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Aceite esencial descerado y terpeno D-limoneno (C10H16)",
-        "cantidad": 0.043
+        "cantidad": 0.043,
+        "unidad": "t/t concentrado"
       }
     ],
     "insumos": [
       {
-        "unidad": "kWh/t",
         "especie": "Frío mecánico (-18 °C) + inertización con N2",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kWh/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "Ceras naturales de cáscara filtradas",
-        "cantidad": 0.002
+        "cantidad": 0.002,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -5016,24 +5016,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Emulsión resina-agua lavada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Oleorresina clarificada anhidra",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "efluente",
         "especie": "Agua ácida decantada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "efluente"
       }
     ],
     "energia": {
@@ -5076,30 +5076,30 @@
     "presion_bar": "0.35",
     "reactivos": [
       {
-        "unidad": "m3/t",
         "especie": "Licor tánico diluido",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Licor tánico concentrado (~50% sólidos)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor de baja presión (desde biomasa)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "reciclo",
         "especie": "Condensado vegetal reciclado a difusores",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "energia": {
@@ -5142,24 +5142,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Pasta coalescida",
-        "cantidad": 5.5
+        "cantidad": 5.5,
+        "unidad": "t/t aceite"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Mosto oleoso virgen",
-        "cantidad": 1.03
+        "cantidad": 1.03,
+        "unidad": "t/t aceite"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Alperujo (orujo húmedo + carozo)",
-        "cantidad": 4.47
+        "cantidad": 4.47,
+        "unidad": "t/t aceite"
       }
     ],
     "energia": {
@@ -5202,30 +5202,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero decapado y enjuagado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero fluxado y precalentado seco",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "baño",
         "especie": "Solución flux (ZnCl2·2NH4Cl)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño"
       }
     ],
     "subproductos": [
       {
-        "unidad": "kg/lote",
         "especie": "Vapor de agua de secado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "energia": {
@@ -5268,30 +5268,30 @@
     "presion_bar": "3-8",
     "reactivos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Reformado estabilizado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Extracto aromático BTX",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "Solvente sulfolano (reciclo cerrado)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Rafinado alifático a pool de naftas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "energia": {
@@ -5334,50 +5334,50 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t Al",
         "especie": "Al2O3 (alúmina calcinada)",
-        "cantidad": 1.96
+        "cantidad": 1.96,
+        "unidad": "t/t Al"
       },
       {
-        "unidad": "t/t Al",
         "especie": "C (ánodos precocidos)",
-        "cantidad": 0.43
+        "cantidad": 0.43,
+        "unidad": "t/t Al"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Al",
         "especie": "Al (aluminio líquido, pureza hasta 99,86%)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t Al"
       }
     ],
     "insumos": [
       {
-        "unidad": "baño electrolítico",
         "especie": "Na3AlF6 (criolita fundida ~80% baño)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño electrolítico"
       },
       {
-        "unidad": "MWh/t Al",
         "especie": "Electricidad CC (Futaleufú + térmica + eólica)",
-        "cantidad": 14.2
+        "cantidad": 14.2,
+        "unidad": "MWh/t Al"
       },
       {
-        "unidad": "aire ambiente",
         "especie": "O2 atmosférico (oxidación secundaria de ánodos)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "aire ambiente"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t Al",
         "especie": "CO2 de proceso (factor Prebake IPCC)",
-        "cantidad": 1.6
+        "cantidad": 1.6,
+        "unidad": "t/t Al"
       },
       {
-        "unidad": "t/t Al",
         "especie": "Gases fluorados y PFCs (CF4/C2F6)",
-        "cantidad": 0.00044
+        "cantidad": 0.00044,
+        "unidad": "t/t Al"
       }
     ],
     "energia": {
@@ -5420,40 +5420,40 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t LCE",
         "especie": "LiCl (en salmuera purificada)",
-        "cantidad": 1.25
+        "cantidad": 1.25,
+        "unidad": "t/t LCE"
       },
       {
-        "unidad": "t/t LCE",
         "especie": "Na2CO3 (ceniza de soda / soda solvay)",
-        "cantidad": 1.8
+        "cantidad": 1.8,
+        "unidad": "t/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Li2CO3 precipitado húmedo",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Vapor de calentamiento (80-90 °C)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t LCE",
         "especie": "NaCl en licor madre",
-        "cantidad": 1.58
+        "cantidad": 1.58,
+        "unidad": "t/t LCE"
       },
       {
-        "unidad": "reciclo",
         "especie": "Licor madre con Li residual (a reciclo)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "energia": {
@@ -5496,34 +5496,34 @@
     "presion_bar": "140-160",
     "reactivos": [
       {
-        "unidad": "t/t urea",
         "especie": "NH3 (amoníaco anhidro)",
-        "cantidad": 0.578
+        "cantidad": 0.578,
+        "unidad": "t/t urea"
       },
       {
-        "unidad": "t/t urea",
         "especie": "CO2 recuperado del reformado",
-        "cantidad": 0.745
+        "cantidad": 0.745,
+        "unidad": "t/t urea"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t urea",
         "especie": "CO(NH2)2 (solución de urea)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t urea"
       },
       {
-        "unidad": "t/t urea",
         "especie": "H2O de reacción (a tratamiento/condensado)",
-        "cantidad": 0.3
+        "cantidad": 0.3,
+        "unidad": "t/t urea"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t urea",
         "especie": "CO2 residual venteado (IPCC Box 3.3: 2-7 kg/t)",
-        "cantidad": 0.005
+        "cantidad": 0.005,
+        "unidad": "t/t urea"
       }
     ],
     "energia": {
@@ -5566,35 +5566,35 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Fardos de fibra clasificada",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t fibra"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Celulosa de algodón purificada y blanqueada",
-        "cantidad": 0.92
+        "cantidad": 0.92,
+        "unidad": "t/t fibra"
       }
     ],
     "insumos": [
       {
-        "unidad": "reactivo auxiliar",
         "especie": "NaOH (saponificación de ceras y pectinas)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reactivo auxiliar"
       },
       {
-        "unidad": "reactivo auxiliar",
         "especie": "H2O2 (blanqueo oxidativo controlado)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reactivo auxiliar"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Ceras, pectinas y efluente neutralizado",
-        "cantidad": 0.05
+        "cantidad": 0.05,
+        "unidad": "t/t fibra"
       }
     ],
     "energia": {
@@ -5637,24 +5637,24 @@
     "presion_bar": "0.4",
     "reactivos": [
       {
-        "unidad": "t/t soja",
         "especie": "Miscela aceite-hexano",
-        "cantidad": 1.16
+        "cantidad": 1.16,
+        "unidad": "t/t soja"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t soja",
         "especie": "Aceite crudo de soja",
-        "cantidad": 0.19
+        "cantidad": 0.19,
+        "unidad": "t/t soja"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t soja",
         "especie": "Hexano condensado y recuperado (reciclo)",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t soja"
       }
     ],
     "energia": {
@@ -5697,30 +5697,30 @@
     "presion_bar": "20-2000",
     "reactivos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "C2H4 (etileno grado polímero)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t C2H4"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "Resina de polietileno fundido / polvo",
-        "cantidad": 0.99
+        "cantidad": 0.99,
+        "unidad": "t/t C2H4"
       }
     ],
     "insumos": [
       {
-        "unidad": "catalizador",
         "especie": "Catalizadores Ziegler-Natta / metalocenos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "catalizador"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "Etileno no reaccionado y purgas",
-        "cantidad": 0.01
+        "cantidad": 0.01,
+        "unidad": "t/t C2H4"
       }
     ],
     "energia": {
@@ -5763,24 +5763,24 @@
     "presion_bar": "0.3",
     "reactivos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Biodiésel crudo con metanol residual",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t biodiésel"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Biodiésel desmetanolizado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t biodiésel"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "reciclo",
         "especie": "Metanol rectificado (reciclo al reactor)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "energia": {
@@ -5823,29 +5823,29 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t LCE",
         "especie": "LiCl concentrado",
-        "cantidad": 1.15
+        "cantidad": 1.15,
+        "unidad": "t/t LCE"
       },
       {
-        "unidad": "t/t LCE",
         "especie": "Na2CO3 (ceniza de soda)",
-        "cantidad": 1.434
+        "cantidad": 1.434,
+        "unidad": "t/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Li2CO3 precipitado y lavado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t LCE",
         "especie": "NaCl en aguas madres",
-        "cantidad": 1.58
+        "cantidad": 1.58,
+        "unidad": "t/t LCE"
       }
     ],
     "energia": {
@@ -5888,24 +5888,24 @@
     "presion_bar": "20-26",
     "reactivos": [
       {
-        "unidad": "t/t PVC",
         "especie": "EDC purificado",
-        "cantidad": 1.6
+        "cantidad": 1.6,
+        "unidad": "t/t PVC"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PVC",
         "especie": "Monómero Cloruro de Vinilo (MVC)",
-        "cantidad": 1.01
+        "cantidad": 1.01,
+        "unidad": "t/t PVC"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t PVC",
         "especie": "HCl anhidro reciclado a oxicloración",
-        "cantidad": 0.59
+        "cantidad": 0.59,
+        "unidad": "t/t PVC"
       }
     ],
     "energia": {
@@ -5948,30 +5948,30 @@
     "presion_bar": "60-80",
     "reactivos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Syngas (CO + 2 H2) fresco + reciclo",
-        "cantidad": 1.08
+        "cantidad": 1.08,
+        "unidad": "t/t CH3OH"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Metanol crudo condensado (CH3OH + H2O)",
-        "cantidad": 1.04
+        "cantidad": 1.04,
+        "unidad": "t/t CH3OH"
       }
     ],
     "insumos": [
       {
-        "unidad": "lecho fijo",
         "especie": "Catalizador Cu/ZnO/Al2O3",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "lecho fijo"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Gas de purga combustible (H2/CH4)",
-        "cantidad": 0.04
+        "cantidad": 0.04,
+        "unidad": "t/t CH3OH"
       }
     ],
     "energia": {
@@ -6014,30 +6014,30 @@
     "presion_bar": "1,2-2,0",
     "reactivos": [
       {
-        "unidad": "t/t PP",
         "especie": "Polvo de PP con monómero ocluido",
-        "cantidad": 1.005
+        "cantidad": 1.005,
+        "unidad": "t/t PP"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PP",
         "especie": "Polvo de polipropileno desgasificado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t PP"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Nitrógeno y vapor de desactivación",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t PP",
         "especie": "C3H6 recuperado (recompresión a reactor)",
-        "cantidad": 0.005
+        "cantidad": 0.005,
+        "unidad": "t/t PP"
       }
     ],
     "energia": {
@@ -6080,30 +6080,30 @@
     "presion_bar": "1,0-3,5",
     "reactivos": [
       {
-        "unidad": "t etanol eq/t",
         "especie": "Vino fermentado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t etanol eq/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Bioetanol anhidro (>99,5% v/v, HS 2207.10)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t etanol"
       }
     ],
     "insumos": [
       {
-        "unidad": "adsorción PSA",
         "especie": "Tamices moleculares zeolíticos 3A",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "adsorción PSA"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t sólida eq/t etanol",
         "especie": "Vinaza entera hacia centrífugas de burlanda",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t sólida eq/t etanol"
       }
     ],
     "energia": {
@@ -6146,30 +6146,30 @@
     "presion_bar": "1,0-3,5",
     "reactivos": [
       {
-        "unidad": "t etanol eq/t",
         "especie": "Vino fermentado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t etanol eq/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Bioetanol anhidro de caña (>99,5% v/v)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t etanol"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio térmico",
         "especie": "Vapor de baja presión desde cogeneración",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio térmico"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/m3 etanol",
         "especie": "Vinaza tratada (fertirriego controlado / biogás)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/m3 etanol"
       }
     ],
     "energia": {
@@ -6212,28 +6212,28 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "NaHCO3",
-        "cantidad": 1.58
+        "cantidad": 1.58,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "Na2CO3",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t Na2CO3"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "CO2 reciclado",
-        "cantidad": 0.42
+        "cantidad": 0.42,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor de calentamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [],
@@ -6277,30 +6277,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t CaO",
         "especie": "CaO incandescente",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t CaO"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CaO",
         "especie": "Cal viva granulada / molida",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t CaO"
       }
     ],
     "insumos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Aire de enfriamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "kg/t",
         "especie": "Polvo retenido en filtros de mangas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "energia": {
@@ -6343,30 +6343,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "kg/lote",
         "especie": "Precipitado Au/Ag seco",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Lingote doré (aleación Au/Ag)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/lote",
         "especie": "Fundentes (bórax, sílice, nitrato)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "subproductos": [
       {
-        "unidad": "kg/lote",
         "especie": "Escoria vitrificada (reprocesable)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "energia": {
@@ -6409,23 +6409,23 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t ADt/t ADt",
         "especie": "Suspensión de pulpa blanqueada",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t ADt/t ADt"
       }
     ],
     "productos": [
       {
-        "unidad": "t ADt",
         "especie": "Fardos de celulosa Kraft fibra larga (90% seca)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t ADt"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor de baja presión",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [],
@@ -6469,40 +6469,40 @@
     "presion_bar": "12-26",
     "reactivos": [
       {
-        "unidad": "t/d",
         "especie": "Líquidos del gas natural (LGN)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/d"
       }
     ],
     "productos": [
       {
-        "unidad": "t/d",
         "especie": "Propano comercial (C3H8 >95%)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/d"
       },
       {
-        "unidad": "t/d",
         "especie": "Butano comercial (C4H10)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/d"
       },
       {
-        "unidad": "t/d",
         "especie": "Gasolina natural estabilizada (C5+)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/d"
       }
     ],
     "insumos": [
       {
-        "unidad": "GJ/t",
         "especie": "Aceite térmico en rehervidores",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "GJ/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/d",
         "especie": "Etano liviano reinyectado a gas residual",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/d"
       }
     ],
     "energia": {
@@ -6545,30 +6545,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Sal centrifugada (3% H2O)",
-        "cantidad": 1.01
+        "cantidad": 1.01,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "NaCl seco (<0,15% humedad)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "GJ/t",
         "especie": "Aire caliente por gas natural",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "GJ/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Aire húmedo filtrado en ciclones",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "energia": {
@@ -6611,30 +6611,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Clínker a 1.350 °C",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t clínker"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t clínker",
         "especie": "Clínker estabilizado en nódulos (<100 °C)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t clínker"
       }
     ],
     "insumos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Aire de enfriamiento insuflado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "reciclo térmico",
         "especie": "Aire secundario y terciario caliente (800-1.000 °C) al horno",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo térmico"
       }
     ],
     "energia": {
@@ -6677,24 +6677,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "kg/lote",
         "especie": "Suspensión cristalina",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Torta húmeda de IFA purificado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "reciclo",
         "especie": "Aguas madres hacia recuperación",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "energia": {
@@ -6737,30 +6737,30 @@
     "presion_bar": "0,15-0,8 (vacío)",
     "reactivos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Jugo simple filtrado (11-12 °Brix)",
-        "cantidad": 6.2
+        "cantidad": 6.2,
+        "unidad": "t/t concentrado"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Jugo concentrado congelado (65 °Brix)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t concentrado"
       }
     ],
     "insumos": [
       {
-        "unidad": "t vapor/t",
         "especie": "Vapor de calentamiento en 5-7 efectos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t vapor/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "Condensado de agua vegetal + fase acuosa aromática",
-        "cantidad": 5.2
+        "cantidad": 5.2,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -6803,28 +6803,28 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Oleorresina clarificada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t colofonia",
         "especie": "Colofonia fundida (ácidos resínicos)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t colofonia"
       },
       {
-        "unidad": "t/t colofonia",
         "especie": "Vapor de trementina (α/β-pineno)",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t colofonia"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor vivo de arrastre (3 bar)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [],
@@ -6868,23 +6868,23 @@
     "presion_bar": "1.2",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Licor tánico concentrado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Extracto tánico solubilizado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "Bisulfito de sodio (NaHSO3)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [],
@@ -6928,24 +6928,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Mosto oleoso virgen",
-        "cantidad": 1.03
+        "cantidad": 1.03,
+        "unidad": "t/t aceite"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Aceite de oliva virgen extra clarificado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t aceite"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Micro-borras y trazas de agua vegetal",
-        "cantidad": 0.03
+        "cantidad": 0.03,
+        "unidad": "t/t aceite"
       }
     ],
     "energia": {
@@ -6988,40 +6988,40 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero fluxado seco",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       },
       {
-        "unidad": "kg/t acero",
         "especie": "Zinc fundido en lingotes SHG (HS 7901.11)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t acero"
       }
     ],
     "productos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero con recubrimiento metalúrgico Fe-Zn",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "Nm3/h",
         "especie": "Gas natural para calentamiento controlado de cuba",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/h"
       }
     ],
     "subproductos": [
       {
-        "unidad": "Nm3/h",
         "especie": "Humos de NH4Cl/ZnO captados a filtro y lavador",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/h"
       },
       {
-        "unidad": "kg/t",
         "especie": "Cenizas y matas de zinc (reciclables)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "energia": {
@@ -7064,40 +7064,40 @@
     "presion_bar": "1-2",
     "reactivos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Extracto aromático tratado en arcillas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Benceno (C6H6)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       },
       {
-        "unidad": "t/t BTX",
         "especie": "Tolueno (C7H8)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       },
       {
-        "unidad": "t/t BTX",
         "especie": "Xilenos mixtos y ortoxileno (C8H10)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Vapor de rehervidores",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Aromáticos pesados C9+",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "energia": {
@@ -7140,35 +7140,35 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t Al",
         "especie": "Gases de cuba (CO2, HF, PFCs)",
-        "cantidad": 1.6
+        "cantidad": 1.6,
+        "unidad": "t/t Al"
       }
     ],
     "productos": [
       {
-        "unidad": "reciclo",
         "especie": "Alúmina fluorada reciclada a cubas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo"
       }
     ],
     "insumos": [
       {
-        "unidad": "contacto gas-sólido",
         "especie": "Alúmina fresca (lecho adsorbente)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "contacto gas-sólido"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t Al",
         "especie": "CO2 emitido a atmósfera (Tier 1 Prebake)",
-        "cantidad": 1.6
+        "cantidad": 1.6,
+        "unidad": "t/t Al"
       },
       {
-        "unidad": "t/t Al",
         "especie": "CF4 + C2F6 (efectos anódicos, Tier 1 CWPB)",
-        "cantidad": 0.00044
+        "cantidad": 0.00044,
+        "unidad": "t/t Al"
       }
     ],
     "energia": {
@@ -7211,30 +7211,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Li2CO3 precipitado húmedo",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Li2CO3 (grado técnico y grado batería)",
-        "cantidad": 0.995
+        "cantidad": 0.995,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Agua desmineralizada de lavado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Finos y solución de lavado reciclada",
-        "cantidad": 0.005
+        "cantidad": 0.005,
+        "unidad": "t/t LCE"
       }
     ],
     "energia": {
@@ -7277,16 +7277,16 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Torta húmeda de Li2CO3",
-        "cantidad": 1.07
+        "cantidad": 1.07,
+        "unidad": "t/t LCE"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t LCE",
         "especie": "Carbonato de litio grado batería",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t LCE"
       }
     ],
     "insumos": [],
@@ -7331,30 +7331,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t urea",
         "especie": "CO(NH2)2 (solución de urea)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t urea"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t urea",
         "especie": "Urea granulada (46% N)",
-        "cantidad": 0.998
+        "cantidad": 0.998,
+        "unidad": "t/t urea"
       }
     ],
     "insumos": [
       {
-        "unidad": "aire ambiente",
         "especie": "Aire de enfriamiento y fluidización",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "aire ambiente"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t urea",
         "especie": "Polvo de urea recuperado en scrubbers",
-        "cantidad": 0.002
+        "cantidad": 0.002,
+        "unidad": "t/t urea"
       }
     ],
     "energia": {
@@ -7397,24 +7397,24 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Celulosa de algodón purificada",
-        "cantidad": 0.92
+        "cantidad": 0.92,
+        "unidad": "t/t fibra"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Hilados y tejidos de algodón (celulosa)",
-        "cantidad": 0.9
+        "cantidad": 0.9,
+        "unidad": "t/t fibra"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t fibra",
         "especie": "Borra corta recuperada en cardas",
-        "cantidad": 0.02
+        "cantidad": 0.02,
+        "unidad": "t/t fibra"
       }
     ],
     "energia": {
@@ -7457,35 +7457,35 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t soja",
         "especie": "Aceite crudo de soja",
-        "cantidad": 0.19
+        "cantidad": 0.19,
+        "unidad": "t/t soja"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t soja",
         "especie": "Aceite crudo desgomado / neutro (HS 1507.10)",
-        "cantidad": 0.185
+        "cantidad": 0.185,
+        "unidad": "t/t soja"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Agua desmineralizada de hidratación de gomas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       },
       {
-        "unidad": "reactivo auxiliar",
         "especie": "NaOH diluido (neutralización de ácidos grasos libres)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reactivo auxiliar"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t soja",
         "especie": "Lecitina comercial y borras de neutralización",
-        "cantidad": 0.005
+        "cantidad": 0.005,
+        "unidad": "t/t soja"
       }
     ],
     "energia": {
@@ -7528,23 +7528,23 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "Resina de polietileno",
-        "cantidad": 0.99
+        "cantidad": 0.99,
+        "unidad": "t/t C2H4"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t C2H4",
         "especie": "Pellets de polietileno (HS 3901.10 / 3901.20)",
-        "cantidad": 0.99
+        "cantidad": 0.99,
+        "unidad": "t/t C2H4"
       }
     ],
     "insumos": [
       {
-        "unidad": "aditivo",
         "especie": "Aditivos antioxidantes y estabilizantes UV",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "aditivo"
       }
     ],
     "subproductos": [],
@@ -7588,30 +7588,30 @@
     "presion_bar": "0.1",
     "reactivos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Biodiésel desmetanolizado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t biodiésel"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Biodiésel B100 IRAM / EN 14214 (HS 3826.00)",
-        "cantidad": 0.995
+        "cantidad": 0.995,
+        "unidad": "t/t biodiésel"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Agua ácida de lavado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t biodiésel",
         "especie": "Agua de lavado a tratamiento",
-        "cantidad": 0.005
+        "cantidad": 0.005,
+        "unidad": "t/t biodiésel"
       }
     ],
     "energia": {
@@ -7654,16 +7654,16 @@
     "presion_bar": "7-12",
     "reactivos": [
       {
-        "unidad": "t/t PVC",
         "especie": "MVC líquido (C2H3Cl)",
-        "cantidad": 1.01
+        "cantidad": 1.01,
+        "unidad": "t/t PVC"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PVC",
         "especie": "Resina PVC en polvo (HS 3904.10)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t PVC"
       }
     ],
     "insumos": [],
@@ -7708,24 +7708,24 @@
     "presion_bar": "1,2-2,0",
     "reactivos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Metanol crudo",
-        "cantidad": 1.04
+        "cantidad": 1.04,
+        "unidad": "t/t CH3OH"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Metanol anhidro grado AA (>99,85%, HS 2905.11)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t CH3OH"
       }
     ],
     "insumos": [],
     "subproductos": [
       {
-        "unidad": "t/t CH3OH",
         "especie": "Agua de fondos y alcoholes pesados",
-        "cantidad": 0.04
+        "cantidad": 0.04,
+        "unidad": "t/t CH3OH"
       }
     ],
     "energia": {
@@ -7768,23 +7768,23 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t PP",
         "especie": "Polvo de polipropileno",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t PP"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t PP",
         "especie": "Pellets de polipropileno (HS 3902.10)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t PP"
       }
     ],
     "insumos": [
       {
-        "unidad": "aditivo",
         "especie": "Antioxidantes y estabilizantes térmicos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "aditivo"
       }
     ],
     "subproductos": [],
@@ -7828,21 +7828,21 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Bioetanol anhidro + vinaza entera",
-        "cantidad": 1.97
+        "cantidad": 1.97,
+        "unidad": "t/t etanol"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Bioetanol anhidro para corte obligatorio en naftas",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t etanol"
       },
       {
-        "unidad": "t/t etanol",
         "especie": "Burlanda proteica (WDGS/DDGS) para feedlots",
-        "cantidad": 0.97
+        "cantidad": 0.97,
+        "unidad": "t/t etanol"
       }
     ],
     "insumos": [],
@@ -7887,26 +7887,26 @@
     "presion_bar": "1,0-45",
     "reactivos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Bioetanol anhidro de caña",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t etanol"
       },
       {
-        "unidad": "t/t etanol eq",
         "especie": "Bagazo seco en caldera",
-        "cantidad": 4.1
+        "cantidad": 4.1,
+        "unidad": "t/t etanol eq"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t etanol",
         "especie": "Bioetanol anhidro para mezcla en naftas (HS 2207.10)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t etanol"
       },
       {
-        "unidad": "coproducto",
         "especie": "Azúcar de caña y electricidad renovable",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "coproducto"
       }
     ],
     "insumos": [],
@@ -7951,35 +7951,35 @@
     "presion_bar": "1,2",
     "reactivos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "NH4Cl",
-        "cantidad": 1.01
+        "cantidad": 1.01,
+        "unidad": "t/t Na2CO3"
       },
       {
-        "unidad": "t/t Na2CO3",
         "especie": "Ca(OH)2",
-        "cantidad": 0.72
+        "cantidad": 0.72,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "productos": [
       {
-        "unidad": "reciclo >99%",
         "especie": "NH3 reciclado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo >99%"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor vivo",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t Na2CO3",
         "especie": "CaCl2 en efluente",
-        "cantidad": 1.05
+        "cantidad": 1.05,
+        "unidad": "t/t Na2CO3"
       }
     ],
     "energia": {
@@ -8022,35 +8022,35 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t Ca(OH)2",
         "especie": "CaO",
-        "cantidad": 0.76
+        "cantidad": 0.76,
+        "unidad": "t/t Ca(OH)2"
       },
       {
-        "unidad": "t/t Ca(OH)2",
         "especie": "H2O",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t Ca(OH)2"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Ca(OH)2 (cal hidratada) y CaO a granel",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "t/t",
         "especie": "Agua desmineralizada",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "Vapor de agua",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -8093,35 +8093,35 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/h",
         "especie": "Relaves con cianuro WAD",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/h"
       },
       {
-        "unidad": "kg/t",
         "especie": "SO2 / metabisulfito + aire",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/h",
         "especie": "Relave detoxificado (cianato CNO-)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/h"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "CuSO4 catalizador + cal",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3/h",
         "especie": "Agua clarificada recuperada",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/h"
       }
     ],
     "energia": {
@@ -8164,40 +8164,40 @@
     "presion_bar": "65 (vapor cogeneración)",
     "reactivos": [
       {
-        "unidad": "t sólidos/t ADt",
         "especie": "Licor negro concentrado (75% sólidos)",
-        "cantidad": 1.5
+        "cantidad": 1.5,
+        "unidad": "t sólidos/t ADt"
       },
       {
-        "unidad": "t/t ADt",
         "especie": "CaO (horno de cal cerrado)",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t ADt"
       }
     ],
     "productos": [
       {
-        "unidad": "reciclo >96%",
         "especie": "Licor blanco regenerado (NaOH + Na2S)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "reciclo >96%"
       },
       {
-        "unidad": "MWh/t",
         "especie": "Vapor y electricidad renovable (lignina)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MWh/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "Reposición Na2SO4 / CaCO3",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "CO2 biogénico de lignina",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -8240,23 +8240,23 @@
     "presion_bar": "6-14",
     "reactivos": [
       {
-        "unidad": "t GLP",
         "especie": "Propano C3H8 + Butano C4H10 en especificación",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t GLP"
       }
     ],
     "productos": [
       {
-        "unidad": "t GLP",
         "especie": "GLP licuado grado exportación y consumo interno",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t GLP"
       }
     ],
     "insumos": [
       {
-        "unidad": "MW",
         "especie": "Compresión de gas de inyección al Gasoducto San Martín",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "MW"
       }
     ],
     "subproductos": [],
@@ -8300,23 +8300,23 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "NaCl seco purificado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t",
         "especie": "Sal industrial (cloro-soda/curtiembre) y alimentaria",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t"
       }
     ],
     "insumos": [
       {
-        "unidad": "ppm",
         "especie": "Yodato de potasio KIO3 (grado alimentario) / antiaglutinante",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "ppm"
       }
     ],
     "subproductos": [],
@@ -8360,28 +8360,28 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t cemento",
         "especie": "Clínker Portland",
-        "cantidad": 0.85
+        "cantidad": 0.85,
+        "unidad": "t/t cemento"
       },
       {
-        "unidad": "t/t cemento",
         "especie": "Yeso CaSO4·2H2O (regulador de fragüe) + filler calizo",
-        "cantidad": 0.15
+        "cantidad": 0.15,
+        "unidad": "t/t cemento"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t cemento",
         "especie": "Cemento Portland CPC/CPN (Blaine >3.200 cm2/g)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t cemento"
       }
     ],
     "insumos": [
       {
-        "unidad": "kWh/t",
         "especie": "Energía eléctrica molino de cemento + separador dinámico",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kWh/t"
       }
     ],
     "subproductos": [],
@@ -8425,30 +8425,30 @@
     "presion_bar": "1,0",
     "reactivos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Cáscara húmeda y pulpa residual",
-        "cantidad": 6.8
+        "cantidad": 6.8,
+        "unidad": "t/t concentrado"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t concentrado",
         "especie": "Cáscara deshidratada / pellets para pectina y nutrición",
-        "cantidad": 1.35
+        "cantidad": 1.35,
+        "unidad": "t/t concentrado"
       }
     ],
     "insumos": [
       {
-        "unidad": "kg/t",
         "especie": "Cal hidratada Ca(OH)2 (despectinización para prensado)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/t"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t",
         "especie": "Licor de prensa a melaza cítrica / recuperación de terpenos",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "energia": {
@@ -8491,28 +8491,28 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Colofonia fundida + Vapor de trementina",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t colofonia",
         "especie": "Colofonia sólida grado WW/WG (HS 3806.10)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t colofonia"
       },
       {
-        "unidad": "t/t colofonia",
         "especie": "Trementina refinada (HS 3805.10)",
-        "cantidad": 0.25
+        "cantidad": 0.25,
+        "unidad": "t/t colofonia"
       }
     ],
     "insumos": [
       {
-        "unidad": "m3/t",
         "especie": "Agua de enfriamiento",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3/t"
       }
     ],
     "subproductos": [],
@@ -8556,23 +8556,23 @@
     "presion_bar": "0.05",
     "reactivos": [
       {
-        "unidad": "kg/lote",
         "especie": "Torta húmeda de IFA",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "kg/lote",
         "especie": "Ingrediente Farmacéutico Activo GMP (HS 2933 / 3004)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "kg/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "servicio",
         "especie": "Vacío + aire filtrado HEPA clase ISO 8",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "servicio"
       }
     ],
     "subproductos": [],
@@ -8616,23 +8616,23 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t",
         "especie": "Extracto tánico concentrado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t extracto",
         "especie": "Extracto de quebracho en polvo (HS 3201.10)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t extracto"
       }
     ],
     "insumos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Aire caliente de secado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "subproductos": [],
@@ -8676,23 +8676,23 @@
     "presion_bar": "1.05",
     "reactivos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Aceite de oliva virgen extra clarificado",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t aceite"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t aceite",
         "especie": "Aceite de oliva virgen extra (HS 1509.20)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t aceite"
       }
     ],
     "insumos": [
       {
-        "unidad": "Nm3/t",
         "especie": "Nitrógeno inerte de inertización (N2)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "Nm3/t"
       }
     ],
     "subproductos": [],
@@ -8736,30 +8736,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/lote",
         "especie": "Acero recién galvanizado a 450 °C",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "productos": [
       {
-        "unidad": "t/lote",
         "especie": "Estructuras y piezas de acero galvanizado certificadas",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/lote"
       }
     ],
     "insumos": [
       {
-        "unidad": "baño",
         "especie": "Pileta de enfriamiento con agua o aire ambiente",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "baño"
       }
     ],
     "subproductos": [
       {
-        "unidad": "m3",
         "especie": "Agua de proceso a planta de tratamiento de efluentes",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "m3"
       }
     ],
     "energia": {
@@ -8802,31 +8802,31 @@
     "presion_bar": "20-30",
     "reactivos": [
       {
-        "unidad": "t/t BTX",
         "especie": "Benceno y corrientes C4/C9+",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       },
       {
-        "unidad": "t/t BTX",
         "especie": "Hidrógeno de reformado",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/t BTX"
       }
     ],
     "productos": [
       {
-        "unidad": "t/año",
         "especie": "Ciclohexano (95 kt/año)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/año"
       },
       {
-        "unidad": "t/año",
         "especie": "LAB / LAS (53 / 32 kt/año)",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/año"
       },
       {
-        "unidad": "t/año",
         "especie": "BTX y solventes a despacho",
-        "cantidad": null
+        "cantidad": null,
+        "unidad": "t/año"
       }
     ],
     "insumos": [],
@@ -8871,30 +8871,30 @@
     "presion_bar": "1.0",
     "reactivos": [
       {
-        "unidad": "t/t Al",
         "especie": "Al (aluminio líquido)",
-        "cantidad": 1
+        "cantidad": 1,
+        "unidad": "t/t Al"
       }
     ],
     "productos": [
       {
-        "unidad": "t/t Al",
         "especie": "Lingotes puros, barrotes, lingotes T, alambrón y placas",
-        "cantidad": 0.994
+        "cantidad": 0.994,
+        "unidad": "t/t Al"
       }
     ],
     "insumos": [
       {
-        "unidad": "MWh/t Al",
         "especie": "Energía resto de planta (fundición, ánodos, aux.)",
-        "cantidad": 0.86
+        "cantidad": 0.86,
+        "unidad": "MWh/t Al"
       }
     ],
     "subproductos": [
       {
-        "unidad": "t/t Al",
         "especie": "Escoria / mermas de fundición",
-        "cantidad": 0.006
+        "cantidad": 0.006,
+        "unidad": "t/t Al"
       }
     ],
     "energia": {

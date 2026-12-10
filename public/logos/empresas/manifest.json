@@ -1,9 +1,11 @@
 {
   "version": 1,
   "generated_at": "2026-12-09",
-  "total_empresas": 58,
-  "resolved_count": 58,
-  "missing": [],
+  "total_empresas": 63,
+  "resolved_count": 62,
+  "missing": [
+    "marfra-sa"
+  ],
   "logos": {
     "buyatti-saica": {
       "empresaId": "buyatti-saica",
@@ -533,6 +535,46 @@
       "surface": "light",
       "sha256": "sha256:0e2c0bf0c7f60f5f51571166331179c6ca8867acb1487c428a9856e3c1299fe8",
       "sourceUrl": "https://www.signarenergy.com/brand/signar-logo-positivo.svg",
+      "originKind": "official_site"
+    },
+    "papel-misionero-saifc": {
+      "empresaId": "papel-misionero-saifc",
+      "src": "/logos/empresas/papel-misionero-saifc.png",
+      "width": 160,
+      "height": 112,
+      "surface": "light",
+      "sha256": "sha256:b61a459114528217a991a0baad7153f007fd47d9cb85744582a09e69c26565c5",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Arcor_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
+    "jucofer-coop-ltda": {
+      "empresaId": "jucofer-coop-ltda",
+      "src": "/logos/empresas/jucofer-coop-ltda.png",
+      "width": 114,
+      "height": 70,
+      "surface": "light",
+      "sha256": "sha256:fe3e2545cec3830e8ade7f3ccfbf69d086d221269154abbd439ecab188ef6841",
+      "sourceUrl": "https://jucofer.com.ar/wp-content/uploads/2019/02/logo_a70.png",
+      "originKind": "official_site"
+    },
+    "diclas-sa": {
+      "empresaId": "diclas-sa",
+      "src": "/logos/empresas/diclas-sa.png",
+      "width": 160,
+      "height": 25,
+      "surface": "light",
+      "sha256": "sha256:92b4f9bd14fdc190a703c45982579c139f79754a570e409b7af2eedbe7a97736",
+      "sourceUrl": "https://www.diclas.com.ar/logo-diclas.png",
+      "originKind": "official_site"
+    },
+    "algoservicios-sa": {
+      "empresaId": "algoservicios-sa",
+      "src": "/logos/empresas/algoservicios-sa.png",
+      "width": 155,
+      "height": 160,
+      "surface": "dark",
+      "sha256": "sha256:fcf97cf6ebee517623ece638c412a79e21c61f7cb80cbd4b78d3bb3ff7e919ed",
+      "sourceUrl": "https://algoservicios.com.ar/wp-content/uploads/2020/03/Logoblanco.png",
       "originKind": "official_site"
     },
     "minera-del-altiplano-sa": {

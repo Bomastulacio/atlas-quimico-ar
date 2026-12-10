@@ -2539,5 +2539,125 @@
       "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "pm-puerto-mineral-pasta-papel-kraft",
+    "planta_id": "papel-misionero-puerto-mineral",
+    "proceso_id": "celulosa-kraft-blanqueada",
+    "producto_id": "celulosa-kraft",
+    "nombre_unidad": "Digestión Kraft de fibra virgen de pino, máquina de papel Kraft (Linerboard/Sack Kraft) y bolsas industriales",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "arcor-packaging-oficial-2025",
+      "fuente": "Grupo Arcor: División Packaging (Papeles de fibra virgen Kraft Linerboard, Sack Kraft y bolsas)",
+      "url": "https://www.arcor.com/ar/nuestros-negocios-packaging",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:fcc55d05a1d2278ad818f7529fe9764edd012372d4383f3d932cff3e550c9cf6",
+      "cita_ubicacion": "Sección Packaging: Papeles de fibra virgen (Kraft Linerboard y Sack Kraft) y Bolsas de Papel",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jucofer-villa-rosario-jugos-aceites",
+    "planta_id": "jucofer-villa-del-rosario",
+    "proceso_id": "citricos-aceite-jugo-concordia",
+    "producto_id": "citricos-limoneno",
+    "nombre_unidad": "Línea de extracción de jugos cítricos concentrados y recuperación de aceites esenciales",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jucofer-institucional-2026",
+      "fuente": "JUCOFER: Portal institucional (Jugos concentrados y aceites esenciales, Villa del Rosario, Depto. Federación)",
+      "url": "https://jucofer.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:8b0e5e9d557870ba2c3aac49f26b35bda64f77c53d275ab4d89ed564ce4e20c1",
+      "cita_ubicacion": "Secciones Productos: Jugos concentrados y Aceites esenciales",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "marfra-saenz-pena-desmote",
+    "planta_id": "marfra-desmotadora-saenz-pena",
+    "proceso_id": "algodon-desmote-refinacion-celulosa",
+    "producto_id": "algodon",
+    "nombre_unidad": "Planta de desmote mecánico de algodón en bruto y prensado de fibra en fardos",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "caa-socios-desmotadores-2026",
+      "fuente": "Cámara Algodonera Argentina: padrón oficial de socios categoría Desmotadores",
+      "url": "https://camaraalgodonera.com.ar/la-camara/socios/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:e9944a1b431834c11aecf410bf6a91c37459cce90e46bdbb9c7a2d56664247c0",
+      "cita_ubicacion": "Categoría Desmotadores CAA: MARFRA S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "diclas-villa-angela-deslintado-h2so4",
+    "planta_id": "diclas-deslintado-villa-angela",
+    "proceso_id": "algodon-desmote-refinacion-celulosa",
+    "producto_id": "algodon",
+    "nombre_unidad": "Planta química de deslintado de semilla de algodón con ácido sulfúrico (H2SO4), curado fungicida y laboratorio PG",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "diclas-institucional-2026",
+      "fuente": "Diclas S.A.: Planta de deslintado químico de semilla de algodón con ácido sulfúrico (Villa Ángela)",
+      "url": "https://www.diclas.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:016ebff105e1e64c3504c89e2899107833f88fd1858b5dc6e31ab607896f43cf",
+      "cita_ubicacion": "Sección Proceso: Deslintado químico con ácido sulfúrico controlado, curado y laboratorio propio",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "algoservicios-bandera-desmote",
+    "planta_id": "algoservicios-desmotadora-bandera",
+    "proceso_id": "algodon-desmote-refinacion-celulosa",
+    "producto_id": "algodon",
+    "nombre_unidad": "Planta de desmote industrial de algodón en bruto y logística de fibra y semilla",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "algoservicios-institucional-2026",
+      "fuente": "Algoservicios S.A. (ASSA): Desmotadoras y logística algodonera en Bandera (Santiago del Estero)",
+      "url": "https://algoservicios.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:ddd18a715c2d57cd752c54a27a363b3358576bbf4ca1a291141d31518bbac8af",
+      "cita_ubicacion": "Portal oficial Algoservicios S.A.: sección Desmotadoras y Logística (Bandera)",
+      "confianza": "alta"
+    }
   }
 ]

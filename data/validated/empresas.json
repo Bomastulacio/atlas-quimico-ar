@@ -1216,5 +1216,110 @@
       "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion y /nosotros/quienes-somos (+100.000 bbl/d, +440.000 m³, Mercuria Energy Group, licencia Shell) · Verificación CUIT 30-50672680-4 vía API oficial BCRA (bcra-cuit-signar-energy-sau)",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "papel-misionero-saifc",
+    "razon_social": "Papel Misionero S.A.I.F.C. (Grupo Arcor)",
+    "cuit": "30-54037289-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.arcor.com/ar/nuestros-negocios-packaging",
+    "hechos_verificables": "Complejo foresto-industrial de la División Packaging de Grupo Arcor (incorporado en 2017 con Grupo Zucamor) radicado en Puerto Mineral (Municipio de Puerto Leoni, Depto. Libertador General San Martín, Misiones). Produce pasta celulósica Kraft de fibra virgen de pino, papeles Kraft Linerboard y Sack Kraft y bolsas industriales multipliego con certificaciones ISO 9001 e ISO 14001. CUIT 30-54037289-2 verificado en BCRA.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "arcor-packaging-oficial-2025",
+      "fuente": "Grupo Arcor: División Packaging (Papeles de fibra virgen Kraft Linerboard, Sack Kraft y bolsas)",
+      "url": "https://www.arcor.com/ar/nuestros-negocios-packaging",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:fcc55d05a1d2278ad818f7529fe9764edd012372d4383f3d932cff3e550c9cf6",
+      "cita_ubicacion": "Sección Packaging / Información destacada (Grupo Arcor 2025) + BCRA CUIT 30-54037289-2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "jucofer-coop-ltda",
+    "razon_social": "Cooperativa de Provisión, Transformación y Comercialización Citrícola del Noreste Entrerriano Ltda. (JUCOFER)",
+    "cuit": "30-71187102-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://jucofer.com.ar/",
+    "hechos_verificables": "Cooperativa agroindustrial citrícola (Jugos de las Colonias del Departamento Federación) con planta industrial en Villa del Rosario (Depto. Federación, Entre Ríos). Elabora jugos cítricos concentrados y aceites esenciales de naranja, mandarina, pomelo y limón bajo certificaciones internacionales. CUIT 30-71187102-7 verificado en BCRA.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jucofer-institucional-2026",
+      "fuente": "JUCOFER: Portal institucional (Jugos concentrados y aceites esenciales, Villa del Rosario, Depto. Federación)",
+      "url": "https://jucofer.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:8b0e5e9d557870ba2c3aac49f26b35bda64f77c53d275ab4d89ed564ce4e20c1",
+      "cita_ubicacion": "Portada oficial y secciones Productos (Jugos concentrados, Aceites esenciales) + BCRA CUIT 30-71187102-7",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "marfra-sa",
+    "razon_social": "MARFRA S.A.",
+    "cuit": "30-65120514-6",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": null,
+    "hechos_verificables": "Operadora desmotadora industrial de algodón registrada como socia activa en la categoría Desmotadores de la Cámara Algodonera Argentina (CAA), con establecimiento en Presidencia Roque Sáenz Peña (RN 16 Km 167, Depto. Comandante Fernández, Chaco). CUIT 30-65120514-6 verificado en BCRA (situación 1).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "caa-socios-desmotadores-2026",
+      "fuente": "Cámara Algodonera Argentina: padrón oficial de socios categoría Desmotadores",
+      "url": "https://camaraalgodonera.com.ar/la-camara/socios/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:e9944a1b431834c11aecf410bf6a91c37459cce90e46bdbb9c7a2d56664247c0",
+      "cita_ubicacion": "Padrón de socios — Categoría Desmotadores: MARFRA S.A. + BCRA CUIT 30-65120514-6",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "diclas-sa",
+    "razon_social": "Diclas S.A.",
+    "cuit": "30-70835582-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.diclas.com.ar/",
+    "hechos_verificables": "Planta agroquímica algodonera fundada en 2003 en Villa Ángela (RN 95 Km 1026,5, Depto. Mayor Luis J. Fontana, Chaco). Realiza deslintado químico de semilla de algodón con ácido sulfúrico (H2SO4) controlado, curado fungicida, análisis de poder y energía germinativa en laboratorio propio y trazabilidad por lote. CUIT 30-70835582-4 verificado en sitio oficial y BCRA.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "diclas-institucional-2026",
+      "fuente": "Diclas S.A.: Planta de deslintado químico de semilla de algodón con ácido sulfúrico (Villa Ángela)",
+      "url": "https://www.diclas.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:016ebff105e1e64c3504c89e2899107833f88fd1858b5dc6e31ab607896f43cf",
+      "cita_ubicacion": "Secciones Proceso y Quiénes somos: Planta RN 95 Km 1026,5, Villa Ángela, CUIT 30-70835582-4",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "algoservicios-sa",
+    "razon_social": "Algoservicios S.A.",
+    "cuit": "30-71121018-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://algoservicios.com.ar/",
+    "hechos_verificables": "Operadora algodonera (marca ASSA) especializada en desmote industrial, cosecha mecanizada y logística integral de algodón con sede operativa en Bandera (Colón 355, Depto. Belgrano, Santiago del Estero) y oficinas en CABA. CUIT 30-71121018-7 verificado en BCRA (situación 1).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "algoservicios-institucional-2026",
+      "fuente": "Algoservicios S.A. (ASSA): Desmotadoras y logística algodonera en Bandera (Santiago del Estero)",
+      "url": "https://algoservicios.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:ddd18a715c2d57cd752c54a27a363b3358576bbf4ca1a291141d31518bbac8af",
+      "cita_ubicacion": "Portal oficial secciones Desmotadoras y Contacto (Colón 355, Bandera, CP 3064) + BCRA CUIT 30-71121018-7",
+      "confianza": "alta"
+    }
   }
 ]

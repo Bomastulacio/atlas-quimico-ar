@@ -916,5 +916,41 @@
       "cita_ubicacion": "signarenergy.com/nuestras-operaciones/refinacion (Refinería Buenos Aires, Dock Sud, Avellaneda: +100.000 bbl/día y +440.000 m³)",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "algodon-chaco-22021-saenz-pena",
+    "producto_id": "algodon",
+    "provincia_id": "22",
+    "departamento_id": "22021",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "caa-socios-desmotadores-2026",
+      "fuente": "Cámara Algodonera Argentina: padrón oficial de socios categoría Desmotadores",
+      "url": "https://camaraalgodonera.com.ar/la-camara/socios/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:e9944a1b431834c11aecf410bf6a91c37459cce90e46bdbb9c7a2d56664247c0",
+      "cita_ubicacion": "Sección Desmotadores (MARFRA S.A.) — polo desmotador de Presidencia Roque Sáenz Peña",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "algodon-chaco-22098-villa-angela",
+    "producto_id": "algodon",
+    "provincia_id": "22",
+    "departamento_id": "22098",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "diclas-institucional-2026",
+      "fuente": "Diclas S.A.: Planta de deslintado químico de semilla de algodón con ácido sulfúrico (Villa Ángela)",
+      "url": "https://www.diclas.com.ar/",
+      "fecha_descarga": "2026-12-09",
+      "hash": "sha256:016ebff105e1e64c3504c89e2899107833f88fd1858b5dc6e31ab607896f43cf",
+      "cita_ubicacion": "Sección Quiénes somos: Planta Ruta Nacional 95 Km 1026,5, Villa Ángela, Chaco",
+      "confianza": "alta"
+    }
   }
 ]

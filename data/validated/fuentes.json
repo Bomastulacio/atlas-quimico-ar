@@ -1901,5 +1901,115 @@
     "hash": "sha256:8ccbf83409ec601dbaf1bec9567c48a82e0f13ea5039c93ef97f6b419a77e0c7",
     "archivo_raw": null,
     "notas": "Complejo La Plata Cogeneración (Ensenada, Buenos Aires): 2 centrales de cogeneración con 218 MW instalados, 1.454 GWh generados en 2024 y 400 ton/hora de vapor para Refinería YPF (CILP)."
+  },
+  {
+    "fuente_id": "arcor-packaging-oficial-2025",
+    "nombre": "Grupo Arcor: División Packaging (Papeles de fibra virgen Kraft Linerboard, Sack Kraft y bolsas)",
+    "organismo": "Grupo Arcor S.A.I.C.",
+    "tipo": "empresa",
+    "url": "https://www.arcor.com/ar/nuestros-negocios-packaging",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:fcc55d05a1d2278ad818f7529fe9764edd012372d4383f3d932cff3e550c9cf6",
+    "archivo_raw": null,
+    "notas": "Página oficial de la división Packaging de Grupo Arcor (Copyright Arcor 2025): adquisición de Zucamor/Papel Misionero (2017), fabricación de papeles Kraft de fibra virgen (Kraft Linerboard y Sack Kraft), bolsas de papel industriales y 23.000 ha forestales."
+  },
+  {
+    "fuente_id": "bcra-cuit-papel-misionero-2026",
+    "nombre": "BCRA Central de Deudores: verificación societaria Papel Misionero S.A.I.F.C. (CUIT 30-54037289-2)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30540372892",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:c79788f664d4c5e1cb5267f0fb1f6f9764300cb7cfe758d952dc086be4d46f8c",
+    "archivo_raw": null,
+    "notas": "Consulta oficial API BCRA: identificacion 30540372892, denominacion PAPEL MISIONERO S A I F C, periodo 202610, situacion 1."
+  },
+  {
+    "fuente_id": "jucofer-institucional-2026",
+    "nombre": "JUCOFER: Portal institucional (Jugos concentrados y aceites esenciales, Villa del Rosario, Depto. Federación)",
+    "organismo": "JUCOFER (Cooperativa Citrícola del Noreste Entrerriano Ltda.)",
+    "tipo": "empresa",
+    "url": "https://jucofer.com.ar/",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:8b0e5e9d557870ba2c3aac49f26b35bda64f77c53d275ab4d89ed564ce4e20c1",
+    "archivo_raw": null,
+    "notas": "Sitio oficial de JUCOFER (Jugos de las Colonias del depto. Federación, Villa del Rosario, Entre Ríos): elaboración industrial de jugos cítricos concentrados y aceites esenciales."
+  },
+  {
+    "fuente_id": "bcra-cuit-jucofer-2026",
+    "nombre": "BCRA Central de Deudores: verificación societaria JUCOFER Cooperativa Ltda. (CUIT 30-71187102-7)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30711871027",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:b1aa9e138031d627c47c3152af7ca37a21b43f6301cd8e980fe85e7ecbe9bdca",
+    "archivo_raw": null,
+    "notas": "Consulta oficial API BCRA: identificacion 30711871027, denominacion COOPERATIVA DE PROVISION , TRANSFORMACION Y COMERCIALIZ, periodo 202610, situacion 1."
+  },
+  {
+    "fuente_id": "caa-socios-desmotadores-2026",
+    "nombre": "Cámara Algodonera Argentina: padrón oficial de socios categoría Desmotadores",
+    "organismo": "Cámara Algodonera Argentina (CAA)",
+    "tipo": "tecnica",
+    "url": "https://camaraalgodonera.com.ar/la-camara/socios/",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:e9944a1b431834c11aecf410bf6a91c37459cce90e46bdbb9c7a2d56664247c0",
+    "archivo_raw": null,
+    "notas": "Registro sectorial oficial de socios desmotadores de la Cámara Algodonera Argentina, incluyendo MARFRA S.A."
+  },
+  {
+    "fuente_id": "bcra-cuit-marfra-2026",
+    "nombre": "BCRA Central de Deudores: verificación societaria MARFRA S.A. (CUIT 30-65120514-6)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30651205146",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:4f850e5e909ed6a5bcf6cc67dbc459a328d0ef89e6547059ac4310a4158e6c88",
+    "archivo_raw": null,
+    "notas": "Consulta oficial API BCRA: identificacion 30651205146, denominacion MARFRA SA, periodo 202610, situacion 1."
+  },
+  {
+    "fuente_id": "diclas-institucional-2026",
+    "nombre": "Diclas S.A.: Planta de deslintado químico de semilla de algodón con ácido sulfúrico (Villa Ángela)",
+    "organismo": "Diclas S.A.",
+    "tipo": "empresa",
+    "url": "https://www.diclas.com.ar/",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:016ebff105e1e64c3504c89e2899107833f88fd1858b5dc6e31ab607896f43cf",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial de Diclas S.A. (fundada 2003, CUIT 30-70835582-4): planta activa en RN 95 Km 1026,5, Villa Ángela (Chaco), deslintado químico con ácido sulfúrico controlado, curado fungicida y laboratorio propio."
+  },
+  {
+    "fuente_id": "bcra-cuit-diclas-2026",
+    "nombre": "BCRA Central de Deudores: verificación societaria Diclas S.A. (CUIT 30-70835582-4)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708355824",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:cf69064595a7c62ac0549e737149c25c2c1b291404307a3e585947ea32ee17fa",
+    "archivo_raw": null,
+    "notas": "Consulta oficial API BCRA: identificacion 30708355824, denominacion DICLAS S.A., periodo 202610, situacion 1."
+  },
+  {
+    "fuente_id": "algoservicios-institucional-2026",
+    "nombre": "Algoservicios S.A. (ASSA): Desmotadoras y logística algodonera en Bandera (Santiago del Estero)",
+    "organismo": "Algoservicios S.A.",
+    "tipo": "empresa",
+    "url": "https://algoservicios.com.ar/",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:ddd18a715c2d57cd752c54a27a363b3358576bbf4ca1a291141d31518bbac8af",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial de Algoservicios S.A.: operación de desmotadoras, cosechadoras y logística algodonera con base en Bandera (Colón 355, CP 3064, Depto. Belgrano, Santiago del Estero)."
+  },
+  {
+    "fuente_id": "bcra-cuit-algoservicios-2026",
+    "nombre": "BCRA Central de Deudores: verificación societaria Algoservicios S.A. (CUIT 30-71121018-7)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30711210187",
+    "fecha_descarga": "2026-12-09",
+    "hash": "sha256:1dbe9d75c51127f3ae2aede0f7e3ce77fccbfa0a9a3c82b051fc055c52cc1ec3",
+    "archivo_raw": null,
+    "notas": "Consulta oficial API BCRA: identificacion 30711210187, denominacion ALGOSERVICIOS SA, periodo 202610, situacion 1."
   }
 ]
