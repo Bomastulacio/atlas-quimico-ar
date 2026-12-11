@@ -332,10 +332,10 @@ export const ProductHeroContext = memo(function ProductHeroContext({
 
   const kpiGridCols =
     displayedKpis.length <= 2
-      ? 'sm:grid-cols-2'
+      ? 'grid-cols-2'
       : displayedKpis.length === 3
-        ? 'sm:grid-cols-3'
-        : 'sm:grid-cols-2 lg:grid-cols-4';
+        ? 'grid-cols-2 sm:grid-cols-3'
+        : 'grid-cols-2 lg:grid-cols-4';
 
   return (
     <>
@@ -624,17 +624,17 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         {/* KPIs limpios y contextuales (sin tarjetas "Sin datos" ni cifras de otra ciudad) */}
         {displayedKpis.length > 0 && (
           <dl
-            className={`mt-7 grid gap-6 border-t border-rule pt-5 tabular-nums ${kpiGridCols}`}
+            className={`mt-6 grid gap-x-4 gap-y-5 border-t border-rule pt-5 tabular-nums sm:mt-7 sm:gap-6 ${kpiGridCols}`}
           >
             {displayedKpis.map((kpi) => (
-              <div key={`${kpi.label}-${kpi.value}`}>
-                <dt className="text-[12.5px] text-ink-muted">{kpi.label}</dt>
+              <div key={`${kpi.label}-${kpi.value}`} className="min-w-0">
+                <dt className="text-[12px] text-ink-muted sm:text-[12.5px]">{kpi.label}</dt>
                 <dd
-                  className={`mt-1 font-display text-[23px] font-normal leading-tight tracking-[-0.02em] ${kpi.valueClass ?? 'text-ink'}`}
+                  className={`mt-1 font-display text-[19px] font-normal leading-tight tracking-[-0.02em] sm:text-[23px] ${kpi.valueClass ?? 'text-ink'}`}
                 >
                   {kpi.value}
                 </dd>
-                <p className="mt-1 text-[12.5px] text-ink-muted">{kpi.sublabel}</p>
+                <p className="mt-1 text-[12px] text-ink-muted sm:text-[12.5px]">{kpi.sublabel}</p>
               </div>
             ))}
           </dl>

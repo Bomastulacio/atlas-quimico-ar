@@ -236,9 +236,9 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
   const slideWidthClass = useMemo(() => {
     if (desktopCols === 1) return 'w-full shrink-0 snap-center';
     if (desktopCols === 2) {
-      return 'w-[83vw] max-w-[336px] shrink-0 snap-center md:w-[calc((100%-1rem)/2)] md:max-w-none md:snap-start';
+      return 'w-[88%] max-w-[344px] shrink-0 snap-center md:w-[calc((100%-1rem)/2)] md:max-w-none md:snap-start';
     }
-    return 'w-[83vw] max-w-[336px] shrink-0 snap-center md:w-[calc((100%-1rem)/2)] md:max-w-none md:snap-start xl:w-[calc((100%-2rem)/3)]';
+    return 'w-[88%] max-w-[344px] shrink-0 snap-center md:w-[calc((100%-1rem)/2)] md:max-w-none md:snap-start xl:w-[calc((100%-2rem)/3)]';
   }, [desktopCols]);
 
   const progressPct = totalPages <= 1 ? 100 : ((activePage + 1) / totalPages) * 100;
@@ -246,10 +246,10 @@ export const InteractiveCardCarousel = memo(function InteractiveCardCarousel({
   return (
     <div className="min-w-0 max-w-full space-y-4">
       {/* Cabecera de navegación y controles */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
         <div className="min-w-0 flex-1">{title}</div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <span className="min-w-[3.75rem] text-right text-[12.5px] font-medium text-ink-muted tabular-nums">
             {activePage + 1} / {totalPages}
           </span>

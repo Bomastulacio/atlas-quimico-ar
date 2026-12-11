@@ -586,7 +586,7 @@ export function ProcessPfdDiagram({
           <div
             ref={viewportRef}
             onMouseLeave={() => setShowWheelHint(false)}
-            className={`relative w-full overflow-hidden ${expanded ? 'h-[660px]' : 'h-[430px] sm:h-[500px] lg:h-[540px]'
+            className={`relative w-full overflow-hidden ${expanded ? 'h-[660px]' : 'h-[270px] sm:h-[460px] lg:h-[540px]'
               }`}
           >
             <svg
@@ -600,7 +600,7 @@ export function ProcessPfdDiagram({
               role="img"
               aria-label={pfd.titulo}
               className="h-full w-full cursor-grab select-none bg-[#F7F7F5] active:cursor-grabbing"
-              style={{ touchAction: 'none' }}
+              style={{ touchAction: zoom <= 1.05 ? 'pan-y' : 'none' }}
             >
               <defs>
                 <pattern

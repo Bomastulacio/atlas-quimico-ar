@@ -89,6 +89,13 @@ export function SiteHeader({
   const isDarkSurface = variant === 'hero' && headerTone !== 'solid' && !mobileMenuOpen;
   const isHeroGlass = variant === 'hero' && headerTone === 'hero-glass' && !mobileMenuOpen;
 
+  // Sincroniza la barra de estado de iOS Safari / Android Chrome con la superficie superior activa
+  useEffect(() => {
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) return;
+    meta.content = isDarkSurface ? '#0d1117' : '#ffffff';
+  }, [isDarkSurface]);
+
   useEffect(() => {
     if (variant !== 'hero') {
       setHeaderTone('solid');
@@ -258,7 +265,7 @@ export function SiteHeader({
   return (
     <MotionConfig reducedMotion="user">
       <header
-        className={`${positionClass} z-40 transition-[background-color,border-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+        className={`${positionClass} z-40 pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isDarkSurface
             ? isHeroGlass
               ? 'border-b border-white/10 bg-[#0D1117]/65 text-white backdrop-blur-md'

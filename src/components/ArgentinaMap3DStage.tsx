@@ -2091,7 +2091,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         ref={canvasRef}
         aria-label="Mapa 3D interactivo de provincias, localidades y plantas industriales de Argentina"
         className="block h-full w-full"
-        style={{ touchAction: 'none' }}
+        style={{
+          touchAction:
+            isCoarsePointer && selectedId === null && !touchFreeOrbit ? 'pan-y' : 'none',
+        }}
       />
 
       {/* Conectores vectoriales ultralivianos actualizados directo en DOM a 60 fps */}

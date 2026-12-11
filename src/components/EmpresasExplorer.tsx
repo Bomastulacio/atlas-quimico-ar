@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import {
   ArrowRight,
@@ -79,6 +79,11 @@ export function EmpresasExplorer({
   const [selectedCapital, setSelectedCapital] = useState<Empresa['tipo_capital'] | 'todos'>('todos');
   const [scopeFilter, setScopeFilter] = useState<'operadoras' | 'todas'>('operadoras');
   const [query, setQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(12);
+
+  useEffect(() => {
+    setVisibleCount(12);
+  }, [scopeFilter, selectedProductId, selectedCapital, query]);
 
   const {
     dolarCasa,
@@ -346,7 +351,7 @@ export function EmpresasExplorer({
         {/* Lista de empresas con fichas auditables y sus plantas georreferenciadas */}
         {filtered.length > 0 ? (
           <div className="space-y-5">
-            {filtered.map((item) => {
+            {filtered.slice(0, visibleCount).map((item) => {
               const { empresa, plantas, productos: empProds, provincias: empProvs } = item;
               const primaryAccent = empProds[0]
                 ? getCategoryAccent(empProds[0].categoria)
@@ -645,6 +650,27 @@ export function EmpresasExplorer({
                 </article>
               );
             })}
+
+            {visibleCount < filtered.length && (
+              <div className="flex flex-col items-center justify-center gap-2.5 pt-3 sm:flex-row">
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((c) => c + 16)}
+                  className="bencho-press inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-sm border border-cobalt bg-cobalt px-5 py-2.5 text-[13.5px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688] sm:w-auto tabular-nums"
+                >
+                  <span>
+                    Mostrar más empresas ({filtered.length - visibleCount} restantes)
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filtered.length)}
+                  className="bencho-press inline-flex w-full cursor-pointer items-center justify-center rounded-sm border border-rule bg-white px-4 py-2.5 text-[13px] font-medium text-ink-muted transition-colors hover:border-cobalt hover:text-cobalt sm:w-auto tabular-nums"
+                >
+                  Ver todas ({filtered.length})
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           <div className="border border-rule bg-stone-surface px-6 py-12 text-center">

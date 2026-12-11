@@ -75,6 +75,8 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
   const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 240);
 
   const controls = new OrbitControls(camera, canvas);
+  // OrbitControls fuerza touch-action: none por defecto; restauramos pan-y para permitir scroll vertical fluido en mobile
+  canvas.style.touchAction = 'pan-y';
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = true;

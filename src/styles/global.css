@@ -90,9 +90,32 @@
     scrollbar-gutter: stable;
     scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
+  }
+
+  /* Evita el auto-zoom forzado de iOS Safari al tocar inputs/selects menores a 16px */
+  @media (pointer: coarse) {
+    input,
+    textarea,
+    select {
+      font-size: 16px !important;
+    }
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -188,13 +211,15 @@
   border-radius: 0;
 }
 
-.atlas-flow .react-flow__controls-button:hover {
-  background: var(--color-cobalt);
-  color: #ffffff;
-}
+@media (hover: hover) and (pointer: fine) {
+  .atlas-flow .react-flow__controls-button:hover {
+    background: var(--color-cobalt);
+    color: #ffffff;
+  }
 
-.atlas-flow .react-flow__controls-button:hover svg {
-  fill: #ffffff;
+  .atlas-flow .react-flow__controls-button:hover svg {
+    fill: #ffffff;
+  }
 }
 
 .atlas-flow .react-flow__minimap {

@@ -21,6 +21,8 @@ import { TaninoQuebrachoProcessAnatomy } from "@/components/TaninoQuebrachoProce
 import { AceiteOlivaProcessAnatomy } from "@/components/AceiteOlivaProcessAnatomy";
 import { FarmoquimicaIfaProcessAnatomy } from "@/components/FarmoquimicaIfaProcessAnatomy";
 import { GalvanizadoCalienteProcessAnatomy } from "@/components/GalvanizadoCalienteProcessAnatomy";
+import { AcidoSulfuricoProcessAnatomy } from "@/components/AcidoSulfuricoProcessAnatomy";
+import { VidrioIndustrialProcessAnatomy } from "@/components/VidrioIndustrialProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -385,6 +387,22 @@ const zincImp2024UsdM = (() => {
   const r = comexUsd.find((x) => x.ncm_codigo === "7901.11" && x.anio === 2024);
   return r?.importacion.estado === "dato" ? r.importacion.valor : null;
 })();
+const impH2so4UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "2807" && x.anio === 2024);
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const impSspUsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "3103" && x.anio === 2024);
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const expEnvasesUsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "7010" && x.anio === 2024);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const saldoEnvasesUsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "7010" && x.anio === 2024);
+  return r?.saldo_comercial.estado === "dato" ? r.saldo_comercial.valor : null;
+})();
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -414,7 +432,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
     currentPath={`/productos/${ficha.producto.producto_id}`}
   />
 
-  <main class="mx-auto max-w-[1600px] px-5 pb-20 pt-6 sm:px-8 lg:px-10">
+  <main class="mx-auto max-w-[1600px] px-4 pb-20 pt-6 sm:px-8 lg:px-10">
     <ProductHeroContext
       client:load
       productoId={ficha.producto.producto_id}
@@ -582,6 +600,22 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             importZinc2024UsdM={zincImp2024UsdM}
           />
         )}
+        {slug === "acido-sulfurico-fosfatados" && (
+          <AcidoSulfuricoProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={procesoPrincipal.pasos}
+            impH2so4UsdM={impH2so4UsdM}
+            impSspUsdM={impSspUsdM}
+          />
+        )}
+        {slug === "vidrio-industrial" && (
+          <VidrioIndustrialProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={procesoPrincipal.pasos}
+            expEnvasesUsdM={expEnvasesUsdM}
+            saldoEnvasesUsdM={saldoEnvasesUsdM}
+          />
+        )}
       </section>
     )}
 
@@ -628,10 +662,10 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
         )}
       </div>
 
-      <div class="mt-7 grid gap-8 lg:grid-cols-12">
+      <div class="mt-7 grid gap-6 sm:gap-8 lg:grid-cols-12">
         {/* Columna izquierda: solo si existen series de producción físicas verificadas */}
         {prodGroups.length > 0 && (
-          <div class="space-y-6 lg:col-span-5">
+          <div class="min-w-0 space-y-6 lg:col-span-5">
             {prodGroups.map(([groupLabel, rows]) => {
               const maxVal = Math.max(
                 ...rows.map((r) =>
@@ -689,9 +723,9 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
         )}
 
         {/* Columna derecha (o ancho completo si no hay serie de producción física): Comercio exterior */}
-        <div class={`space-y-6 ${prodGroups.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
+        <div class={`min-w-0 space-y-6 ${prodGroups.length > 0 ? "lg:col-span-7" : "lg:col-span-12"}`}>
           {comexUsd.length > 0 && (
-            <div class="rounded-lg border border-rule bg-white p-6 shadow-2xs">
+            <div class="rounded-lg border border-rule bg-white p-4 shadow-2xs sm:p-6">
               <div class="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 class="font-display text-[17px] font-normal text-ink">
                   Comercio exterior en valor (millones USD)

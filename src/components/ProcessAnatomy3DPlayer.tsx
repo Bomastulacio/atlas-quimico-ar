@@ -834,7 +834,7 @@ export function ProcessAnatomy3DPlayer({
         <div className="flex flex-col lg:col-span-8 lg:border-r lg:border-rule">
           <div
             ref={stageRef}
-            className="relative h-[380px] w-full overflow-hidden select-none sm:h-[460px] lg:h-[520px]"
+            className="relative h-[320px] w-full overflow-hidden select-none sm:h-[460px] lg:h-[520px]"
             style={{
               backgroundColor: PAPER_HEX,
               backgroundImage:
@@ -847,7 +847,7 @@ export function ProcessAnatomy3DPlayer({
               ref={canvasRef}
               aria-label={canvasAriaLabel}
               className="block h-full w-full cursor-grab active:cursor-grabbing"
-              style={{ touchAction: 'none' }}
+              style={{ touchAction: 'pan-y' }}
             />
 
             {webglStatus !== 'ready' && (

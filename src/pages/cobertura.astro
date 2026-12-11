@@ -19,7 +19,7 @@ const pctNacional = Math.round(
 >
   <SiteHeader client:idle variant="solid" searchItems={searchItems} currentPath="/cobertura" />
 
-  <main class="mx-auto max-w-[1600px] px-5 pb-20 pt-8 sm:px-8 lg:px-10">
+  <main class="mx-auto max-w-[1600px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-10">
     {/* Navegación contextual */}
     <nav
       aria-label="Ruta de navegación"
@@ -52,7 +52,7 @@ const pctNacional = Math.round(
           </p>
         </div>
 
-        <div class="rounded-lg border border-rule bg-white px-4 py-3 text-[13px] shadow-2xs tabular-nums">
+        <div class="w-full rounded-lg border border-rule bg-white px-4 py-3 text-[13px] shadow-2xs tabular-nums sm:w-auto">
           <p class="font-medium text-ink">Datos oficiales verificados</p>
           <p class="mt-0.5 text-ink-muted">
             {cobertura.totales.fuentesVerificadas} fuentes oficiales · Actualizado{' '}
@@ -62,47 +62,47 @@ const pctNacional = Math.round(
       </div>
 
       {/* 4 indicadores clave de cobertura */}
-      <dl class="mt-8 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
-        <div>
-          <dt class="text-[13px] text-ink-muted">Jurisdicciones relevadas</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-cobalt">
+      <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-rule pt-5 sm:mt-8 sm:gap-6 sm:pt-6 lg:grid-cols-4 tabular-nums">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Jurisdicciones relevadas</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-cobalt sm:text-[24px]">
             {cobertura.totales.provinciasSinDatos === 0
               ? cobertura.totales.provinciasConDatos
               : `${cobertura.totales.provinciasConDatos} de ${cobertura.totales.totalProvincias}`}
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             {cobertura.totales.provinciasSinDatos === 0
               ? 'Todas las provincias y CABA con registro activo'
               : `${pctNacional}% del país (${cobertura.totales.provinciasSinDatos} sin datos)`}
           </p>
         </div>
 
-        <div>
-          <dt class="text-[13px] text-ink-muted">Departamentos relevados</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-emerald-react">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Departamentos relevados</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-emerald-react sm:text-[24px]">
             {cobertura.totales.departamentosConDatos}
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             Polígonos oficiales con planta georreferenciada
           </p>
         </div>
 
-        <div>
-          <dt class="text-[13px] text-ink-muted">Empresas y plantas</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Empresas y plantas</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
             {cobertura.totales.empresasVerificadas} · {cobertura.totales.plantasGeorreferenciadas}
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             Operadoras y complejos industriales con ubicación exacta
           </p>
         </div>
 
-        <div>
-          <dt class="text-[13px] text-ink-muted">Fuentes públicas</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Fuentes públicas</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
             {cobertura.totales.fuentesVerificadas}
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             Con organismo, fecha y enlace directo
           </p>
         </div>

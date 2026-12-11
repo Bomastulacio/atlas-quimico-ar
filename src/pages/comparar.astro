@@ -31,7 +31,7 @@ const encadenamientosDirectos = cadenaValor.troncos.reduce(
 >
   <SiteHeader client:idle variant="solid" searchItems={searchItems} currentPath="/comparar" />
 
-  <main class="mx-auto max-w-[1600px] px-5 pb-20 pt-8 sm:px-8 lg:px-10">
+  <main class="mx-auto max-w-[1600px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-10">
     {/* Navegación contextual */}
     <nav
       aria-label="Ruta de navegación"
@@ -67,43 +67,43 @@ const encadenamientosDirectos = cadenaValor.troncos.reduce(
       </div>
 
       {/* 4 indicadores resumen sin redundancias */}
-      <dl class="mt-7 grid gap-6 border-t border-rule pt-6 sm:grid-cols-2 lg:grid-cols-4 tabular-nums">
-        <div>
-          <dt class="text-[13px] text-ink-muted">Cadenas comparables</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
+      <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-rule pt-5 sm:mt-7 sm:gap-6 sm:pt-6 lg:grid-cols-4 tabular-nums">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Cadenas comparables</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
             {productos.length}
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             Con proceso balanceado y comercio exterior
           </p>
         </div>
 
-        <div>
-          <dt class="text-[13px] text-ink-muted">Troncos y encadenamientos</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-cobalt">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Troncos y encadenamientos</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-cobalt sm:text-[24px]">
             {cadenaValor.troncos.length} · {encadenamientosDirectos} saltos
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             Gas, soja, metalurgia, salares y foresto-industrial
           </p>
         </div>
 
-        <div>
-          <dt class="text-[13px] text-ink-muted">Alcance territorial</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-emerald-react">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Alcance territorial</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-emerald-react sm:text-[24px]">
             {cobertura.totales.provinciasConDatos} jurisdicciones
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             {cobertura.totales.departamentosConDatos} departamentos y {cobertura.totales.plantasGeorreferenciadas} plantas relevadas
           </p>
         </div>
 
-        <div>
-          <dt class="text-[13px] text-ink-muted">Empresas y cotización</dt>
-          <dd class="mt-1 font-display text-[24px] font-normal leading-tight tracking-[-0.02em] text-ink">
+        <div class="min-w-0">
+          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Empresas y cotización</dt>
+          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
             {cobertura.totales.empresasVerificadas} operadoras
           </dd>
-          <p class="mt-1 text-[13px] text-ink-muted">
+          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
             Valuación ARS/USD en vivo o declaración sin cotización
           </p>
         </div>

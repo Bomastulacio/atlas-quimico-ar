@@ -458,7 +458,7 @@ export function EconomicB2BShowcase({
 
           <a
             href="/empresas"
-            className="bencho-press inline-flex items-center gap-2 rounded-sm bg-cobalt px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
+            className="bencho-press inline-flex w-full items-center justify-center gap-2 rounded-sm bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688] sm:w-auto sm:py-2"
           >
             <span>Explorar las {redData.resumen.totalEmpresas} empresas y CUITs</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -467,16 +467,17 @@ export function EconomicB2BShowcase({
 
         {/* Barra de conversión Dólar vivo + 4 métricas de cruzamiento */}
         <div className="grid gap-4 lg:grid-cols-12">
-          <div className="flex min-w-0 flex-wrap items-center justify-between gap-4 rounded-lg border border-rule bg-white p-4 shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)] sm:px-5 lg:col-span-7">
-            <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex min-w-0 flex-col gap-3 rounded-lg border border-rule bg-white p-3.5 shadow-[0_14px_34px_-22px_rgba(12,29,51,0.14)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-5 sm:py-4 lg:col-span-7">
+            <div className="w-full sm:w-auto">
               <div
                 role="tablist"
                 aria-label="Tipo de cambio para valuación"
-                className="inline-flex flex-wrap rounded-sm border border-rule bg-stone-subtle p-1 text-[12.5px]"
+                className="grid w-full grid-cols-3 rounded-sm border border-rule bg-stone-subtle p-1 text-[12px] sm:inline-flex sm:w-auto sm:text-[12.5px]"
               >
                 {DOLAR_OPTIONS.map((opt) => {
                   const fx = tiposCambio.find((t) => t.casa === opt.casa);
                   const active = dolarCasa === opt.casa;
+                  const shortLabel = opt.label.replace(/^Dólar\s+/, '');
                   return (
                     <button
                       key={opt.casa}
@@ -484,7 +485,7 @@ export function EconomicB2BShowcase({
                       role="tab"
                       aria-selected={active}
                       onClick={() => setDolarCasa(opt.casa)}
-                      className={`relative cursor-pointer rounded-full px-3 py-1 font-medium transition-colors tabular-nums ${
+                      className={`relative cursor-pointer rounded-sm px-2 py-1.5 text-center font-medium transition-colors tabular-nums sm:rounded-full sm:px-3 sm:py-1 ${
                         active ? 'text-white' : 'text-ink-muted hover:text-ink'
                       }`}
                     >
@@ -495,14 +496,18 @@ export function EconomicB2BShowcase({
                           className="absolute inset-0 rounded-sm bg-cobalt shadow-xs"
                         />
                       )}
-                      <span className="relative z-10">
-                        {opt.label}{' '}
-                        {fx
-                          ? `· $${fx.venta.toLocaleString('es-AR', {
+                      <span className="relative z-10 flex flex-col items-center leading-tight sm:inline sm:leading-normal">
+                        <span className="sm:hidden">{shortLabel}</span>
+                        <span className="hidden sm:inline">{opt.label}</span>
+                        {fx && (
+                          <span className="text-[11px] opacity-90 sm:text-[12.5px] sm:opacity-100">
+                            <span className="hidden sm:inline"> · </span>$
+                            {fx.venta.toLocaleString('es-AR', {
                               minimumFractionDigits: 1,
                               maximumFractionDigits: 1,
-                            })}`
-                          : ''}
+                            })}
+                          </span>
+                        )}
                       </span>
                     </button>
                   );
@@ -510,8 +515,8 @@ export function EconomicB2BShowcase({
               </div>
             </div>
 
-            <div className="flex items-center gap-2.5 text-[12px] text-ink-muted">
-              <span className="inline-flex min-w-[148px] items-center justify-center rounded-sm bg-[#E7F6F1] px-3 py-1 font-medium text-emerald-react tabular-nums">
+            <div className="grid w-full grid-cols-2 items-center gap-2 text-[12px] text-ink-muted sm:flex sm:w-auto sm:gap-2.5">
+              <span className="inline-flex items-center justify-center rounded-sm bg-[#E7F6F1] px-2.5 py-1.5 font-medium text-emerald-react tabular-nums sm:min-w-[148px] sm:px-3 sm:py-1">
                 {mode === 'live_edge'
                   ? 'Bolsa y dólar en vivo'
                   : mode === 'live_dolarapi'
@@ -523,7 +528,7 @@ export function EconomicB2BShowcase({
                 onClick={() => void refreshNow()}
                 disabled={isRefreshing}
                 aria-label="Actualizar cotizaciones"
-                className="bencho-press inline-flex min-w-[104px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm border border-rule bg-stone-bg px-3 py-1 font-medium text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-50"
+                className="bencho-press inline-flex shrink-0 cursor-pointer items-center justify-center gap-1 rounded-sm border border-rule bg-stone-bg px-2.5 py-1.5 font-medium text-ink hover:border-cobalt hover:text-cobalt disabled:opacity-50 sm:min-w-[104px] sm:px-3 sm:py-1"
               >
                 <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
                 <span>Actualizar</span>
