@@ -70,6 +70,10 @@ export function shortChainLabel(prod: Producto): string {
       return 'Galvanizado';
     case 'siderurgia-acero':
       return 'Acero integrado';
+    case 'acido-sulfurico-fosfatados':
+      return 'Sulfúrico / SSP';
+    case 'vidrio-industrial':
+      return 'Vidrio industrial';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

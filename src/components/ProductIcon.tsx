@@ -280,6 +280,27 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Ácido sulfúrico y fosfatados (SSP): matraz Erlenmeyer con gota ácida y nivel
+    case 'sulfurico-fosfato':
+      return (
+        <svg {...common}>
+          <path d="M9 4H15" />
+          <path d="M10 4V9L5.5 18.5H18.5L14 9V4" />
+          <path d="M7.5 14.5H16.5" />
+          <circle cx="11.2" cy="16.7" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="14.2" cy="16.2" r="0.7" fill="currentColor" stroke="none" />
+        </svg>
+      );
+
+    // Vidrio industrial (plano Float y envases): lámina vítrea inclinada + reflejo especular
+    case 'vidrio-float':
+      return (
+        <svg {...common}>
+          <polygon points="4.5,7 19.5,4.5 19.5,17 4.5,19.5" />
+          <path d="M8.5 9.5L13 7.5M8.5 13.5L15.5 10.5" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

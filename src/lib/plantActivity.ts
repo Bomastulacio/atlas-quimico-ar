@@ -225,8 +225,84 @@ export function getPlantLocalActivity(
     };
   }
 
+  // Ácido sulfúrico y fertilizantes fosfatados (SSP)
+  if (id === 'bunge-complejo-ramallo') {
+    return {
+      badge: 'Fosfatados · SPS Ramallo',
+      summary:
+        'Complejo Industrial Ramallo de Bunge Argentina: acidulación de roca fosfórica con H2SO4 y granulación de Superfosfato Simple (SPS 0-19-0-12S-20Ca).',
+      hasExact3D: true,
+      preferredProcesoId: 'acido-sulfurico-dcda-ssp',
+    };
+  }
+  if (id === 'fm-rio-tercero-quimica') {
+    return {
+      badge: 'Ácido sulfúrico · H2SO4',
+      summary:
+        'División Química de Fábrica Militar Río Tercero (F.M.S.A.U.): síntesis de ácido sulfúrico (H2SO4) y óleum por doble contacto para la industria nacional.',
+      hasExact3D: true,
+      preferredProcesoId: 'acido-sulfurico-dcda-ssp',
+    };
+  }
+  if (planta.producto_id === 'acido-sulfurico-fosfatados') {
+    return {
+      badge: 'Sulfúrico / SSP',
+      summary:
+        'Síntesis de ácido sulfúrico (H2SO4) por doble contacto y elaboración de fertilizantes fosfatados (Superfosfato Simple).',
+      hasExact3D: true,
+      preferredProcesoId: 'acido-sulfurico-dcda-ssp',
+    };
+  }
+
+  // Vidrio industrial (plano Float y envases IS)
+  if (id === 'vasa-planta-los-cardales') {
+    return {
+      badge: 'Vidrio plano · Float 2',
+      summary:
+        'Planta Los Cardales de VASA (NSG/Saint-Gobain): horno continuo regenerativo y baño de estaño Float 2 para vidrio plano arquitectónico y automotriz.',
+      hasExact3D: true,
+      preferredProcesoId: 'vidrio-float-envases',
+    };
+  }
+  if (id === 'vasa-planta-llavallol') {
+    return {
+      badge: 'Vidrio plano · Float 1',
+      summary:
+        'Planta Llavallol de VASA (Lomas de Zamora): fusión continua y conformado Float 1 de vidrio plano sódico-cálcico.',
+      hasExact3D: true,
+      preferredProcesoId: 'vidrio-float-envases',
+    };
+  }
+  if (id === 'verallia-rodeo-de-la-cruz') {
+    return {
+      badge: 'Envases vidrio · Mendoza',
+      summary:
+        'Planta Rodeo de la Cruz de Rayén Cura S.A.I.C. (Verallia Argentina): 3 hornos continuos y líneas IS de botellas de vidrio para la industria vitivinícola y olivícola.',
+      hasExact3D: true,
+      preferredProcesoId: 'vidrio-float-envases',
+    };
+  }
+  if (id === 'rigolleau-planta-berazategui') {
+    return {
+      badge: 'Envases y cristalería',
+      summary:
+        'Planta Berazategui de Cristalerías Rigolleau S.A.: fabricación de envases de vidrio alimentario, medicinal y cristalería de mesa.',
+      hasExact3D: true,
+      preferredProcesoId: 'vidrio-float-envases',
+    };
+  }
+  if (planta.producto_id === 'vidrio-industrial') {
+    return {
+      badge: 'Vidrio industrial',
+      summary:
+        'Fusión regenerativa de vidrio sódico-cálcico (SiO2 + Na2CO3 + CaCO3) hacia vidrio plano Float y envases.',
+      hasExact3D: true,
+      preferredProcesoId: 'vidrio-float-envases',
+    };
+  }
+
   // Cemento (clinkerización vs. molienda)
-  if (id === 'loma-negra-ramallo-ba' || n.includes('ramallo')) {
+  if (id === 'loma-negra-ramallo-ba' || (planta.producto_id === 'cemento-clinker' && n.includes('ramallo'))) {
     return {
       badge: 'Molienda cemento',
       summary:

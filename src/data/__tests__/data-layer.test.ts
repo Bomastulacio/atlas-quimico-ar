@@ -68,7 +68,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(santaFe.secundarios.map((p) => p.producto_id)).toContain('biodiesel');
   });
 
-  it('valida las 25 cadenas completas con procesos, pasos y comercio exterior verificados', () => {
+  it('valida las 27 cadenas completas con procesos, pasos y comercio exterior verificados', () => {
     const expectedIds = [
       'aluminio',
       'litio',
@@ -95,8 +95,10 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'farmoquimica-ifa',
       'galvanizado-caliente',
       'siderurgia-acero',
+      'acido-sulfurico-fosfatados',
+      'vidrio-industrial',
     ];
-    expect(getProductos()).toHaveLength(25);
+    expect(getProductos()).toHaveLength(27);
 
     for (const id of expectedIds) {
       const ficha = getFichaProducto(id);
@@ -155,11 +157,11 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(45);
-    expect(getDepartamentos()).toHaveLength(45);
+    expect(resumen.departamentosConDatos).toBe(50);
+    expect(getDepartamentos()).toHaveLength(50);
   });
 
-  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 57 plantas', () => {
+  it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 68 plantas', () => {
     const continental = getGeoContinental();
     const antartida = getGeoAntartidaIslas();
     const manifestGeo = getGeoManifest();
@@ -176,16 +178,16 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(62);
+    expect(totalPlantas).toBe(68);
   });
 
-  it('alinea 1:1 los 45 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
+  it('alinea 1:1 los 50 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
     const deptGeo = getGeoDepartamentos();
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(45);
-    expect(deptData).toHaveLength(45);
+    expect(deptGeo.features).toHaveLength(50);
+    expect(deptData).toHaveLength(50);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -196,14 +198,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(45);
+    expect(searchDeptItems).toHaveLength(50);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(63);
+    expect(empresas).toHaveLength(68);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(47);
+    expect(operadorasConPlanta).toHaveLength(52);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -214,7 +216,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(63);
+    expect(searchEmpItems).toHaveLength(68);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -222,8 +224,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(63);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(62);
+    expect(cov.totales.empresasVerificadas).toBe(68);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(68);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -265,7 +267,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('construye los datos del comparador de productos, provincias y cadena de valor transversal (Etapa 9)', () => {
     const prodComp = getComparadorProductosData();
-    expect(prodComp).toHaveLength(25);
+    expect(prodComp).toHaveLength(27);
     const al = prodComp.find((p) => p.producto.producto_id === 'aluminio')!;
     expect(al.proceso?.energia_especifica.estado).toBe('dato');
     expect(al.ultimoComexUsd?.saldo_comercial.estado).toBe('dato');
@@ -294,9 +296,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 34 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
+  it('valida los 36 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
     const pfds = getPfdProcesos();
-    expect(pfds).toHaveLength(34);
+    expect(pfds).toHaveLength(36);
 
     for (const pfd of pfds) {
       expect(pfd.equipos.length).toBeGreaterThanOrEqual(7);
@@ -407,12 +409,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 60 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 65 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(60);
+    expect(conCuit).toHaveLength(65);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -522,9 +524,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 62 logos PNG originales (y fallback sin marca en marfra-sa) y departamentos multi-planta (Etapa 14)', () => {
+  it('valida los 67 logos PNG originales (y fallback sin marca en marfra-sa) y departamentos multi-planta (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(63);
+    expect(empresas).toHaveLength(68);
     const empresasSinSitioPropio = new Set(['marfra-sa']);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
@@ -536,7 +538,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(62);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(67);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
@@ -690,9 +692,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
   });
 
-  it('valida las 25 muestras visuales de productos en WebP + PNG (320x320)', () => {
+  it('valida las 27 muestras visuales de productos en WebP + PNG (320x320)', () => {
     const productos = getProductos();
-    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(25);
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(27);
     for (const prod of productos) {
       const spec = getProductSpecimen(prod.producto_id);
       expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
@@ -814,6 +816,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const depts = getMapaDepartamentosData();
     const ramallo = depts.find((d) => d.departamento.departamento_id === '06665')!;
     expect(ramallo.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'bunge-complejo-ramallo',
       'loma-negra-ramallo-ba',
       'ternium-general-savio-ramallo',
     ]);
@@ -826,7 +829,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const avellaneda = depts.find((d) => d.departamento.departamento_id === '06035')!;
     expect(avellaneda.plantas.map((p) => p.planta_id)).toEqual(['signar-refineria-dock-sud']);
 
-    // 7) Regresión Tanda 1B: 45/45 departamentos activos cuentan con al menos 1 planta georreferenciada
+    // 7) Regresión Tanda 1B + Opción A: 50/50 departamentos activos cuentan con al menos 1 planta georreferenciada
     const deptosSinPlanta = depts.filter((d) => d.plantas.length === 0);
     expect(deptosSinPlanta.map((d) => d.departamento.departamento_id)).toEqual([]);
     for (const [deptId, expectedPlantId] of [
@@ -835,9 +838,33 @@ describe('Capa única de acceso a datos (src/data)', () => {
       ['22021', 'marfra-desmotadora-saenz-pena'],
       ['22098', 'diclas-deslintado-villa-angela'],
       ['86042', 'algoservicios-desmotadora-bandera'],
+      ['14161', 'fm-rio-tercero-quimica'],
+      ['06490', 'vasa-planta-llavallol'],
+      ['06266', 'vasa-planta-los-cardales'],
+      ['06091', 'rigolleau-planta-berazategui'],
+      ['50028', 'verallia-rodeo-de-la-cruz'],
     ] as const) {
       const dept = depts.find((d) => d.departamento.departamento_id === deptId)!;
       expect(dept.plantas.map((p) => p.planta_id)).toContain(expectedPlantId);
     }
+
+    // 8) Regresión Opción A: Ácido sulfúrico/SSP + Vidrio industrial con actividad local diferenciada y encadenamiento Soda Solvay -> Vidrio
+    expect(getFichaEmpresa('bunge-argentina-sa')?.empresa.cuit).toBe('30-70086991-8');
+    expect(getFichaEmpresa('fabricaciones-militares-sau')?.empresa.cuit).toBe('30-54669396-8');
+    expect(getFichaEmpresa('vasa-sa')?.empresa.cuit).toBe('30-50083408-7');
+    expect(getFichaEmpresa('rayen-cura-verallia-saic')?.empresa.cuit).toBe('30-50228166-2');
+    expect(getFichaEmpresa('rigolleau-sa')?.empresa.cuit).toBe('30-50052693-5');
+    expect(getPfdPorProceso('acido-sulfurico-dcda-ssp')).toBeDefined();
+    expect(getPfdPorProceso('vidrio-float-envases')).toBeDefined();
+    const cadena = getCadenaValorTransversalData();
+    const punaTronco = cadena.troncos.find((t) => t.troncoId === 'puna-litio')!;
+    expect(
+      punaTronco.vinculos.some(
+        (v) =>
+          v.desdeProductoId === 'soda-solvay' &&
+          v.haciaProductoId === 'vidrio-industrial' &&
+          v.tipo === 'encadenamiento_aguas_abajo'
+      )
+    ).toBe(true);
   });
 });

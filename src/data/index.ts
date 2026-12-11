@@ -1552,10 +1552,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
       formulaInsumo: 'CH4 + C2H6 + C3H8',
       acento: 'cobalt',
       resumen:
-        'Desde la separación criogénica de gas natural en Cuenca Neuquina y Tierra del Fuego se ramifican los grandes complejos petroquímicos y nitrogenados: el metano sintetiza amoníaco/urea y metanol; el etano y propileno alimentan polietilenos, PVC y polipropileno.',
-      productoIds: ['glp-gas-natural', 'urea', 'petroquimica', 'metanol', 'polipropileno'].filter(
-        (id) => validIds.has(id)
-      ),
+        'Desde la separación criogénica de gas natural en Cuenca Neuquina y Tierra del Fuego se ramifican los grandes complejos petroquímicos y de fertilizantes: el metano sintetiza amoníaco/urea y metanol; el etano y propileno alimentan polietilenos, PVC y polipropileno, complementados por la química base de ácido sulfúrico y fosfatados.',
+      productoIds: [
+        'glp-gas-natural',
+        'urea',
+        'petroquimica',
+        'metanol',
+        'polipropileno',
+        'acido-sulfurico-fosfatados',
+      ].filter((id) => validIds.has(id)),
       vinculos: [
         {
           id: 'gas-a-glp',
@@ -1574,6 +1579,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           flujoQuimico: 'Reformado catalítico + Haber-Bosch -> NH3 + CO2 -> CO(NH2)2 granulada',
           nodoTerritorial: 'Ingeniero White, Bahía Blanca (Buenos Aires)',
           tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'azufre-a-sulfurico-ssp',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Azufre elemental (S8) + aire + roca fosfórica',
+          haciaProductoId: 'acido-sulfurico-fosfatados',
+          flujoQuimico: 'Doble contacto DCDA (V2O5) -> H2SO4 98% y acidulación a superfosfato simple (SSP)',
+          nodoTerritorial: 'Ramallo (Buenos Aires) y Río Tercero (Córdoba)',
+          tipo: 'insumo_primario',
         },
         {
           id: 'gas-a-petroquimica',
@@ -1679,14 +1693,16 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
     },
     {
       troncoId: 'puna-litio',
-      titulo: 'Tronco Salares, Álcalis y Litio',
-      regionClave: 'Río Negro, La Pampa, Jujuy, Catamarca y Salta',
-      insumoBase: 'Salmuera de salar, cloruro de sodio y caliza',
-      formulaInsumo: 'NaCl -> Na2CO3 + LiCl -> Li2CO3',
+      titulo: 'Tronco Salares, Álcalis, Litio y Vidrio',
+      regionClave: 'Río Negro, La Pampa, Jujuy, Catamarca, Salta, Buenos Aires y Mendoza',
+      insumoBase: 'Salmuera de salar, cloruro de sodio, caliza y arena silícea',
+      formulaInsumo: 'NaCl -> Na2CO3 -> Li2CO3 / SiO2-Na2O-CaO',
       acento: 'emerald',
       resumen:
-        'Cruce químico clave entre regiones: la sal industrial y la caliza producen carbonato de sodio (soda Solvay) en la costa patagónica, reactivo esencial para precipitar carbonato de litio grado batería a partir de salmueras concentradas en la Puna.',
-      productoIds: ['sal-industrial', 'soda-solvay', 'litio'].filter((id) => validIds.has(id)),
+        'Cruce químico clave entre regiones: la sal industrial y la caliza producen carbonato de sodio (soda Solvay) en la costa patagónica, reactivo esencial tanto para precipitar carbonato de litio en la Puna como para actuar como fundente principal en hornos de vidrio Float y envases.',
+      productoIds: ['sal-industrial', 'soda-solvay', 'litio', 'vidrio-industrial'].filter((id) =>
+        validIds.has(id)
+      ),
       vinculos: [
         {
           id: 'salina-a-sal',
@@ -1713,6 +1729,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'litio',
           flujoQuimico: 'Evaporación solar o DLE + carbonatación -> Li2CO3 grado batería (>99,5%)',
           nodoTerritorial: 'Susques (Jujuy), Antofagasta de la Sierra (Catamarca) y Los Andes (Salta)',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'soda-a-vidrio',
+          desdeProductoId: 'soda-solvay',
+          desdeEtiqueta: 'Soda Solvay (Na2CO3) + arena silícea (SiO2) + caliza + cullet',
+          haciaProductoId: 'vidrio-industrial',
+          flujoQuimico: 'Fusión regenerativa (1.550 °C) + baño Float de Sn / moldeo IS -> vidrio plano y envases',
+          nodoTerritorial: 'Llavallol, Los Cardales y Berazategui (Buenos Aires) · Guaymallén (Mendoza)',
           tipo: 'encadenamiento_aguas_abajo',
         },
       ],

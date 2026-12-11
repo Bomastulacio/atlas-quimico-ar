@@ -337,6 +337,29 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://algoservicios.com.ar/'],
     domain: 'algoservicios.com.ar',
   },
+  'bunge-argentina-sa': {
+    wikimediaFiles: ['File:Bunge_Limited_Logo.svg', 'File:Bunge_logo.svg'],
+    webPages: ['https://www.bunge.ar/'],
+    domain: 'bunge.ar',
+  },
+  'fabricaciones-militares-sau': {
+    wikimediaFiles: ['File:Logo_Fabricaciones_Militares.svg', 'File:Fabricaciones_Militares_logo.png'],
+    webPages: ['https://www.fm.gob.ar/'],
+    domain: 'fm.gob.ar',
+  },
+  'vasa-sa': {
+    webPages: ['https://www.vasa.com.ar/'],
+    domain: 'vasa.com.ar',
+  },
+  'rayen-cura-verallia-saic': {
+    wikimediaFiles: ['File:Verallia_logo.svg', 'File:Verallia_Logo.svg'],
+    webPages: ['https://ar.verallia.com/'],
+    domain: 'verallia.com',
+  },
+  'rigolleau-sa': {
+    webPages: ['https://www.rigolleau.com.ar/'],
+    domain: 'rigolleau.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

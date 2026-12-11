@@ -134,6 +134,13 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "camaraalgodonera.com.ar",
         "www.diclas.com.ar",
         "algoservicios.com.ar",
+        # Operadores y bibliografía auditada (Tanda Opción A — H2SO4/SSP + Vidrio)
+        "www.bunge.ar",
+        "www.fm.gob.ar",
+        "www.vasa.com.ar",
+        "ar.verallia.com",
+        "www.rigolleau.com.ar",
+        "publications.jrc.ec.europa.eu",
     }
 )
 

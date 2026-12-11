@@ -200,6 +200,20 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/siderurgia-acero',
   },
+  'acido-sulfurico-fosfatados': {
+    framing: 'cutout',
+    alt: 'Matraz de ácido sulfúrico (H2SO4), cristal de azufre elemental y gránulos de superfosfato simple (SSP)',
+    localPath: `${WAVE_B_DIR}/specimen_sulfurico_fosfatados_1796986159947.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/acido-sulfurico-fosfatados',
+  },
+  'vidrio-industrial': {
+    framing: 'cutout',
+    alt: 'Placas apiladas de vidrio plano Float y envases industriales de vidrio claro y verde',
+    localPath: `${WAVE_B_DIR}/specimen_vidrio_industrial_1796986199488.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/vidrio-industrial',
+  },
 };
 
 interface SpecimenEntry {

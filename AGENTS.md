@@ -95,9 +95,9 @@ Todas las nuevas cadenas, bocetos 3D y diagramas de proceso deben respetar estos
 
 Decisiones de arquitectura y secuencia aprobadas por el usuario para escalar sin acumular código innecesario:
 
-1. **Base nacional activa (`24` provincias, `45` departamentos — `45/45` con planta georreferenciada, `25` cadenas, `62` plantas, `34` PFDs, `63` empresas, `41` vínculos B2B):**
+1. **Base nacional activa (`24` provincias, `50` departamentos — `50/50` con planta georreferenciada, `27` cadenas, `68` plantas, `36` PFDs, `68` empresas, `41` vínculos B2B):**
    - Mantener las 6 categorías actuales (`metalurgia`, `mineria_quimica`, `fertilizantes`, `agroindustria`, `petroquimica`, `bioenergia`) sin abrir rubros vacíos.
-   - Tanda 1A (Ternium Ramallo, YPF La Plata CILP, Signar Dock Sud) y Tanda 1B (cierre 45/45 de departamentos: Papel Misionero `54077`, JUCOFER `30028`, MARFRA `22021`, Diclas `22098`, Algoservicios `86042`) completadas y sincronizadas en Supabase. Próxima expansión territorial: profundizar polos industriales y vínculos B2B verificables con `npm run data:ingest`.
+   - Tanda 1A (Ternium Ramallo, YPF La Plata CILP, Signar Dock Sud), Tanda 1B (cierre 45/45 de departamentos) y Opción A (cadenas `acido-sulfurico-fosfatados` y `vidrio-industrial` con Bunge Ramallo, FM Río Tercero, VASA Llavallol/Los Cardales, Verallia/Rayén Cura Guaymallén y Rigolleau Berazategui; `50/50` departamentos) completadas y sincronizadas en Supabase. Próxima expansión territorial: profundizar polos industriales y vínculos B2B verificables con `npm run data:ingest`.
 2. **Doble lectura Empresa Nacional vs. Localidad Independiente (activo vía `unidades_planta` y `ProductHeroContext`):**
    - Las fichas `/empresas/[slug]` muestran toda la línea multiprovincial y red B2B de la empresa, mientras que al entrar a una provincia, departamento o planta se mantiene estricta independencia territorial y tecnológica (solo el proceso y capacidad de esa localidad).
 3. **Regla estricta para vínculos proveedor-cliente B2B y futuro Agente 4:**

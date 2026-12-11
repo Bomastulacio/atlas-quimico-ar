@@ -167,6 +167,18 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina interactiva en 3D del galvanizado por inmersión en caliente: puente grúa de 12 t, desengrase alcalino, decapado en HCl, fluxado y secado (60-100 °C), cuba principal de zinc fundido de 13 m a 450 °C, enfriamiento y lavado de humos.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'acido-sulfurico-fosfatados': {
+    title: 'Circuito 3D en movimiento: Ácido sulfúrico (DCDA) y Superfosfato Simple (SSP)',
+    description:
+      'Lámina interactiva en 3D de la síntesis de ácido sulfúrico por doble contacto y doble absorción (combustión de azufre a 1.050 °C, caldera de vapor, convertidor V2O5 de 4 lechos y torres de absorción) acoplada a la acidulación de roca fosfórica y granulación de SSP.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'vidrio-industrial': {
+    title: 'Circuito 3D en movimiento: Fusión regenerativa de vidrio (Float y envases IS)',
+    description:
+      'Lámina interactiva en 3D de la industria vidriera sódico-cálcica: dosificación de arena silícea, soda Solvay, caliza y cullet reciclado, horno regenerativo a 1.550 °C, baño de estaño fundido Float / conformado IS, túnel de recocido y filtro de gases.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -329,6 +341,10 @@ const NCM_LABELS: Record<string, string> = {
   '7308.90': 'Estructuras y partes de hierro o acero (HS 7308.90)',
   '7208': 'Laminados planos de acero en caliente >= 600 mm (HS 7208)',
   '7207': 'Semielaborados y planchones de hierro o acero sin alear (HS 7207)',
+  '2807': 'Ácido sulfúrico y óleum grado industrial (HS 2807)',
+  '3103': 'Abonos minerales o químicos fosfatados / superfosfatos (HS 3103)',
+  '7005': 'Vidrio flotado y vidrio desbastado o pulido en placas (HS 7005)',
+  '7010': 'Botellas, frascos y envases de vidrio industrial (HS 7010)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -362,6 +378,10 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'El informe oficial de INDEC Industria Farmacéutica releva facturación en pesos por ventas internas y exportaciones sin desagregar tonelaje físico de principios activos (IFAs). Se declara sin datos la serie física y se muestran los flujos aduaneros verificados UN Comtrade HS 3004.90 y 2933.99.',
   'galvanizado-caliente':
     'No existe serie estadística pública abierta de toneladas de acero galvanizado por inmersión en caliente por lote ni capacidad nominal anual publicada para la planta de General Rodríguez. Se declara explícitamente sin datos y se muestran las importaciones oficiales de zinc sin alear (HS 7901.11/7901.12) y el comercio exterior de estructuras de acero (HS 7308.90).',
+  'acido-sulfurico-fosfatados':
+    'No existe serie anual estadística pública abierta de toneladas producidas de ácido sulfúrico (H2SO4) ni superfosfato simple (SSP) desagregada por planta en Ramallo y Río Tercero. El campo de producción física permanece declarado sin datos y se muestran las importaciones verificadas de ácido sulfúrico (HS 2807) y fosfatados (HS 3103) en UN Comtrade.',
+  'vidrio-industrial':
+    'No existe serie anual pública abierta de toneladas fundidas de vidrio plano Float ni envases de vidrio por horno en Argentina. Se declara explícitamente sin datos la producción física y se muestran el comercio exterior oficial de envases (HS 7010) y vidrio flotado (HS 7005), junto con parámetros energéticos EU BREF Glass y emisiones IPCC 2006.',
 };
 
 function fmtNum(v: number, decimals = 0): string {
