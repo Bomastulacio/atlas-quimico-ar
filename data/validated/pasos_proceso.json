@@ -11244,5 +11244,627 @@
       "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "sulf-p1-combustion",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "orden": 1,
+    "nombre": "Combustión de azufre y caldera recuperadora",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "S(l) + O2(g) -> SO2(g)",
+    "temperatura_c": "950-1050",
+    "presion_bar": "1.3",
+    "reactivos": [
+      {
+        "especie": "Azufre elemental fundido (S)",
+        "cantidad": null,
+        "unidad": "kg/t H2SO4"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Gas de proceso SO2 (10-12%)",
+        "cantidad": null,
+        "unidad": "Nm3/t H2SO4"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire seco deshumidificado",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de alta presión recuperado",
+        "cantidad": null,
+        "unidad": "GJ/t H2SO4"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2007,
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — Sulfuric Acid sulfur burner & waste heat boiler",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El azufre elemental fundido se pulveriza y quema con aire seco (~950-1.050 °C) produciendo gas de proceso con 10-12% de SO2. Una caldera acuotubular recupera el calor exotérmico como vapor.",
+    "pos_x": 20,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2007,
+      "fuente_id": "eu-bref-lvic-aaf-2007",
+      "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+      "cita_ubicacion": "EU BREF LVIC-AAF (2007) — combustión de azufre y recuperación de vapor",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sulf-p2-convertidor",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "orden": 2,
+    "nombre": "Oxidación catalítica en convertidor V2O5",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "2 SO2 + O2 <-> 2 SO3",
+    "temperatura_c": "420-620",
+    "presion_bar": "1.2",
+    "reactivos": [
+      {
+        "especie": "SO2 + O2",
+        "cantidad": null,
+        "unidad": "gas proceso"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "SO3 (trióxido de azufre)",
+        "cantidad": null,
+        "unidad": "gas proceso"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Catalizador V2O5 (4 lechos)",
+        "cantidad": null,
+        "unidad": "lecho fijo"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2007,
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — oxidación catalítica de SO2 en lechos de V2O5",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El gas SO2 atraviesa un convertidor de 4 lechos catalíticos de pentóxido de vanadio (V2O5) con enfriamiento interetapa para desplazar el equilibrio exotérmico hacia trióxido de azufre (SO3).",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2007,
+      "fuente_id": "eu-bref-lvic-aaf-2007",
+      "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+      "cita_ubicacion": "EU BREF LVIC-AAF (2007) — oxidación catalítica de SO2 en lechos de V2O5",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sulf-p3-dcda",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "orden": 3,
+    "nombre": "Doble absorción intermedia y final (DCDA)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "SO3(g) + H2O(en H2SO4 98%) -> H2SO4(l)",
+    "temperatura_c": "70-180",
+    "presion_bar": "1.05",
+    "reactivos": [
+      {
+        "especie": "SO3(g) + H2O",
+        "cantidad": null,
+        "unidad": "absorción"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Ácido sulfúrico comercial (H2SO4 98%)",
+        "cantidad": 1,
+        "unidad": "t base"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua desmineralizada",
+        "cantidad": null,
+        "unidad": "t/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gas de cola abatido (conversión >99,5%)",
+        "cantidad": null,
+        "unidad": "emisión controlada"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2007,
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — BAT Double Contact Double Absorption (DCDA)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tras el 3° lecho el SO3 se absorbe en H2SO4 al 98,5% (torre intermedia); el gas remanente vuelve al 4° lecho y pasa a la torre final, logrando una conversión global superior al 99,5%.",
+    "pos_x": 540,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2007,
+      "fuente_id": "eu-bref-lvic-aaf-2007",
+      "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+      "cita_ubicacion": "EU BREF LVIC-AAF (2007) — BAT Double Contact Double Absorption (DCDA)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sulf-p4-acidulacion",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "orden": 4,
+    "nombre": "Acidulación de roca fosfórica y cámara de curado",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "2 Ca5(PO4)3F + 7 H2SO4 + 3 H2O -> 3 Ca(H2PO4)2·H2O + 7 CaSO4 + 2 HF",
+    "temperatura_c": "90-115",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Roca fosfórica molida Ca5(PO4)3F",
+        "cantidad": null,
+        "unidad": "t/t SSP"
+      },
+      {
+        "especie": "H2SO4 (65-75%)",
+        "cantidad": null,
+        "unidad": "t/t SSP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Superfosfato simple curado Ca(H2PO4)2·H2O + CaSO4",
+        "cantidad": null,
+        "unidad": "t/t SSP"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Gases fluorados (HF / SiF4) a lavador",
+        "cantidad": null,
+        "unidad": "abatement"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+        "cita_ubicacion": "US EPA AP-42 Vol. I Cap. 8 Sec. 8.5.1 (Normal Superphosphate)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Roca fosfórica molida (fluorapatita) se mezcla en reactor continuo con H2SO4 al 65-75%. La masa reacciona en cámara de solidificación (den) formando fosfato monocálcico soluble y sulfato de calcio (yeso).",
+    "pos_x": 800,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-ch8-inorganic",
+      "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+      "cita_ubicacion": "US EPA AP-42 Vol. I Cap. 8 Sec. 8.5.1 (Normal Superphosphate — acidulación y curado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "sulf-p5-granulacion",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "orden": 5,
+    "nombre": "Granulación, secado y lavado de fluoruros (SSP)",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": "3 SiF4 + 2 H2O -> 2 H2SiF6 + SiO2 (lavado húmedo gases)",
+    "temperatura_c": "80-95",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Superfosfato simple curado",
+        "cantidad": null,
+        "unidad": "t/t SSP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "SSP granulado (grado 0-19-0-12S-20Ca)",
+        "cantidad": 1,
+        "unidad": "t SSP base"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de lavado de fluoruros",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+        "cita_ubicacion": "US EPA AP-42 Vol. I Cap. 8 Sec. 8.5.1 (granulación SSP y lavado de fluoruros)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El superfosfato curado se granula, seca y clasifica por tamaño (grado comercial 0-19-0-12S-20Ca). Los gases con HF/SiF4 se abaten en lavador húmedo antes de venteo.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-ch8-inorganic",
+      "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+      "cita_ubicacion": "US EPA AP-42 Vol. I Cap. 8 Sec. 8.5.1 (granulación SSP y abatement de fluoruros)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vidrio-p1-mezcla",
+    "proceso_id": "vidrio-float-envases",
+    "orden": 1,
+    "nombre": "Dosificación de mezcla vitrificable y cullet",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": "Mezcla física: 6 SiO2 + Na2CO3 + CaCO3 + cullet",
+    "temperatura_c": "25",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Arena silícea (SiO2 ~71%)",
+        "cantidad": null,
+        "unidad": "t/t vidrio"
+      },
+      {
+        "especie": "Soda Solvay (Na2CO3) + Caliza (CaCO3)",
+        "cantidad": null,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mezcla vitrificable homogeneizada",
+        "cantidad": 1.19,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Casco reciclado (cullet 10-25% Float; 30-80% envases)",
+        "cantidad": null,
+        "unidad": "reciclo"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2006,
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "fuente": "IPCC 2006 Guidelines Vol. 3 Chapter 2: Mineral Industry Emissions (Lime & Soda Ash)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:f76b756a812afeb3da0c6824cf3747d2d11002a386e1885b374138796c4e1240",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4 Table 2.6",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Pesaje automatizado y mezclado de arena silícea (~71% SiO2), Soda Solvay (~13,5% Na2O vía Na2CO3), caliza/dolomita (~10,5% CaO/MgO) y vidrio reciclado (cullet).",
+    "pos_x": 20,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2006,
+      "fuente_id": "ipcc-2006-mineral-cap2",
+      "fuente": "IPCC 2006 Guidelines Vol. 3 Chapter 2: Mineral Industry Emissions (Lime & Soda Ash)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:f76b756a812afeb3da0c6824cf3747d2d11002a386e1885b374138796c4e1240",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4 Table 2.6 (cullet ratios Float y Container Glass)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vidrio-p2-horno",
+    "proceso_id": "vidrio-float-envases",
+    "orden": 2,
+    "nombre": "Fusión y afinado en horno regenerativo",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "Na2CO3 + CaCO3 + 6 SiO2 -> Na2O·CaO·6SiO2 + 2 CO2",
+    "temperatura_c": "1500-1580",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Mezcla vitrificable + cullet",
+        "cantidad": 1.19,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vidrio fundido afinado Na2O·CaO·6SiO2",
+        "cantidad": 1,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Gas natural / aire precalentado (1.200 °C)",
+        "cantidad": 6.5,
+        "unidad": "GJ/t Float (rango 5,0-8,5)"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "CO2 de proceso por carbonatos (IPCC Tier 1)",
+        "cantidad": 0.2,
+        "unidad": "t CO2/t vidrio"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 6.5,
+      "unidad": "GJ/t vidrio fundido (rango BREF 5,0-8,5 Float)",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013): rango hornos continuos Float 5,0-8,5 GJ/t",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Fusión continua a gas natural con cámaras regeneradoras refractarias. Los carbonatos descomponen liberando CO2 (0,20 t/t IPCC Tier 1) y forman silicato sódico-cálcico libre de burbujas.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013): hornos regenerativos continuos 1.500-1.580 °C",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vidrio-p3-conformado",
+    "proceso_id": "vidrio-float-envases",
+    "orden": 3,
+    "nombre": "Conformado Float (baño de estaño) o máquinas IS",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Conformado térmico continuo (sin cambio químico)",
+    "temperatura_c": "1050-600",
+    "presion_bar": "1.02",
+    "reactivos": [
+      {
+        "especie": "Vidrio fundido afinado (~1.100 °C)",
+        "cantidad": 1,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cinta Float continua / envases moldeados IS",
+        "cantidad": 1,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Atmósfera reductora N2 / H2 sobre baño Sn",
+        "cantidad": null,
+        "unidad": "Float"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Float tin bath & IS machines",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En vidrio plano (VASA), la masa flota sobre estaño fundido bajo atmósfera protectora N2/H2 (1.050 -> 600 °C) logrando planimetría óptica. En envases (Verallia/Rigolleau), las gotas se moldean en máquinas IS.",
+    "pos_x": 540,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013): conformado en baño Float y máquinas IS de envases",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vidrio-p4-recocido",
+    "proceso_id": "vidrio-float-envases",
+    "orden": 4,
+    "nombre": "Recocido controlado (túnel Lehr)",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "Relajación térmica de tensiones vítreas (550 -> 100 °C)",
+    "temperatura_c": "550-100",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Vidrio conformado (~600 °C)",
+        "cantidad": 1,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vidrio recocido sin tensiones internas",
+        "cantidad": 1,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Annealing lehr",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Enfriamiento gradual en túnel continuo de recocido (~550 °C -> ~100 °C) para relajar tensiones térmicas internas y garantizar resistencia mecánica al corte y llenado.",
+    "pos_x": 800,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013): túnel de recocido annealing lehr",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vidrio-p5-inspeccion",
+    "proceso_id": "vidrio-float-envases",
+    "orden": 5,
+    "nombre": "Inspección óptica, corte/paletizado y reciclo cullet",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": "Inspección láser, corte y retorno cerrado de cullet",
+    "temperatura_c": "35-50",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Vidrio recocido",
+        "cantidad": 1,
+        "unidad": "t/t vidrio"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vidrio plano Float / Botellas y envases terminados",
+        "cantidad": 1,
+        "unidad": "t base"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Cullet interno retornado a dosificación",
+        "cantidad": null,
+        "unidad": "reciclo"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Inspection & internal cullet loop",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Escaneo láser automático de defectos, corte en hojas estándar (Float) o paletizado de botellas (envases). Los descartes vuelven cerrados como cullet al horno reduciendo energía y emisiones.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013): inspección, corte/embalaje y reciclo de cullet interno",
+      "confianza": "alta"
+    }
   }
 ]

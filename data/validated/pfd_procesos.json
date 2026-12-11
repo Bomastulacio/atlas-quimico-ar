@@ -24157,5 +24157,1303 @@
         "fuente_id": "ypf-sec-20f-2025"
       }
     ]
+  },
+  {
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "titulo": "PFD — Ácido sulfúrico doble contacto (DCDA) y Superfosfato Simple (SSP)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t H2SO4 (98%) -> acidulación a SSP (0-19-0-12S-20Ca)",
+    "resumen_tecnico": "Bloque 100-200: combustión de azufre con aire seco, caldera recuperadora de vapor, convertidor catalítico V2O5 de 4 lechos con doble absorción (conversión >99,5%). Bloque 300-400: acidulación de roca fosfórica con H2SO4 (65-75%), cámara de curado, granulación SSP y lavado húmedo de fluoruros.",
+    "nota_metodologica": "Estequiometría y esquema BAT basados en EU BREF LVIC-AAF (2007) y US EPA AP-42 Cap. 8 (Sec. 8.10 Sulfuric Acid y Sec. 8.5.1 Normal Superphosphate).",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Combustión S y vapor",
+        "x": 228,
+        "y": 65,
+        "width": 387,
+        "height": 530
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Conversión V2O5 y DCDA",
+        "x": 639,
+        "y": 65,
+        "width": 417,
+        "height": 530
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Acidulación y curado SSP",
+        "x": 1080,
+        "y": 65,
+        "width": 268,
+        "height": 530
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Granulación y abatement",
+        "x": 1372,
+        "y": 65,
+        "width": 280,
+        "height": 530
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "F-101",
+        "nombre": "Horno de azufre",
+        "simbolo": "furnace",
+        "area_id": "area-100",
+        "x": 335,
+        "y": 230,
+        "temperatura_op": "950-1050 °C",
+        "presion_op": "1,3 bar",
+        "reaccion": "S(l) + O2 -> SO2",
+        "condicion_critica": "Aire seco (<50 mg H2O/Nm3)",
+        "descripcion": "Combustión de azufre líquido atomizado con aire seco para producir gas SO2 al 10-12% sin niebla ácida.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — Sulfuric Acid sulfur burner"
+      },
+      {
+        "tag": "E-101",
+        "nombre": "Caldera recuperadora",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-100",
+        "x": 538,
+        "y": 230,
+        "temperatura_op": "1000 -> 420 °C",
+        "presion_op": "40 bar vapor",
+        "reaccion": null,
+        "condicion_critica": "Generación vapor HP",
+        "descripcion": "Enfría el gas SO2 hasta la temperatura de encendido del catalizador generando vapor de alta presión.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — Waste heat boiler"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Convertidor V2O5",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 746,
+        "y": 230,
+        "temperatura_op": "420-620 °C",
+        "presion_op": "1,2 bar",
+        "reaccion": "2 SO2 + O2 <-> 2 SO3",
+        "condicion_critica": "4 lechos V2O5 (>99,5%)",
+        "descripcion": "Reactor catalítico multilecho con enfriamiento intermedio para maximizar la conversión exotérmica de SO2 a SO3.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — Multi-bed V2O5 converter"
+      },
+      {
+        "tag": "T-201",
+        "nombre": "Torre absorción interm.",
+        "simbolo": "column",
+        "area_id": "area-200",
+        "x": 961,
+        "y": 205,
+        "temperatura_op": "75-180 °C",
+        "presion_op": "1,1 bar",
+        "reaccion": "SO3 + H2O -> H2SO4",
+        "condicion_critica": "H2SO4 98,5% en reciclo",
+        "descripcion": "Absorbe el SO3 formado en los primeros 3 lechos y retorna el gas pobre en SO3 al 4° lecho catalítico.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — Intermediate absorption tower (DCDA)"
+      },
+      {
+        "tag": "T-202",
+        "nombre": "Torre absorción final",
+        "simbolo": "column",
+        "area_id": "area-200",
+        "x": 961,
+        "y": 430,
+        "temperatura_op": "70-120 °C",
+        "presion_op": "1,05 bar",
+        "reaccion": "SO3 + H2O -> H2SO4",
+        "condicion_critica": "Eliminador de nieblas",
+        "descripcion": "Completa la absorción final de SO3 y despacha ácido sulfúrico comercial (98%) hacia almacenamiento o acidulación.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — Final absorption tower"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Acidulador y cámara den",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1211,
+        "y": 230,
+        "temperatura_op": "90-115 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "2 Ca5(PO4)3F + 7 H2SO4 + 3 H2O -> 3 Ca(H2PO4)2·H2O + 7 CaSO4 + 2 HF",
+        "condicion_critica": "H2SO4 65-75% + roca molida",
+        "descripcion": "Mezclador continuo y cámara de curado donde la roca fosfórica reacciona con ácido sulfúrico formando SSP.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Cap. 8 Sec. 8.5.1 — Cone mixer and continuous den"
+      },
+      {
+        "tag": "G-401",
+        "nombre": "Tambor granulador SSP",
+        "simbolo": "granulator",
+        "area_id": "area-400",
+        "x": 1491,
+        "y": 230,
+        "temperatura_op": "80-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Grado 0-19-0-12S-20Ca",
+        "descripcion": "Granulación, secado y zarandeo del superfosfato simple curado para despacho a granel o bolsa.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Cap. 8 Sec. 8.5.1 — Granulation and drying"
+      },
+      {
+        "tag": "S-401",
+        "nombre": "Lavador de fluoruros",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-400",
+        "x": 1491,
+        "y": 430,
+        "temperatura_op": "45-60 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "3 SiF4 + 2 H2O -> 2 H2SiF6 + SiO2",
+        "condicion_critica": "Abatement HF / SiF4",
+        "descripcion": "Lavador húmedo que captura gases fluorados (HF/SiF4) del acidulador y granulador antes de la chimenea.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Cap. 8 Sec. 8.5.1 — Fluoride wet scrubber"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Azufre líquido + aire seco",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "F-101",
+        "puntos": [
+          [
+            210,
+            230
+          ],
+          [
+            294,
+            230
+          ]
+        ],
+        "flag_pos": [
+          252,
+          230
+        ],
+        "especies": "S(l) + O2 / N2 seco",
+        "fase": "Bifásico",
+        "temperatura_c": "135 °C",
+        "presion_bar": "1,3 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg S / t H2SO4"
+        },
+        "nota_tecnica": "Azufre elemental fundido y aire deshumidificado con H2SO4.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Gas caliente de combustión (SO2)",
+        "tipo": "proceso",
+        "origen_tag": "F-101",
+        "destino_tag": "E-101",
+        "puntos": [
+          [
+            377,
+            230
+          ],
+          [
+            496,
+            230
+          ]
+        ],
+        "flag_pos": [
+          437,
+          230
+        ],
+        "especies": "SO2 (10-12%), O2, N2",
+        "fase": "Gas",
+        "temperatura_c": "1000 °C",
+        "presion_bar": "1,3 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t H2SO4"
+        },
+        "nota_tecnica": "Gas de combustión exotérmica hacia caldera de recuperación.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)"
+      },
+      {
+        "numero": 3,
+        "nombre": "Gas SO2 acondicionado",
+        "tipo": "proceso",
+        "origen_tag": "E-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            580,
+            230
+          ],
+          [
+            705,
+            230
+          ]
+        ],
+        "flag_pos": [
+          641,
+          230
+        ],
+        "especies": "SO2, O2, N2",
+        "fase": "Gas",
+        "temperatura_c": "420 °C",
+        "presion_bar": "1,25 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t H2SO4"
+        },
+        "nota_tecnica": "Ingreso al primer lecho catalítico de pentóxido de vanadio.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)"
+      },
+      {
+        "numero": 4,
+        "nombre": "Gas SO3 tras 3° lecho",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "T-201",
+        "puntos": [
+          [
+            788,
+            205
+          ],
+          [
+            919,
+            205
+          ]
+        ],
+        "flag_pos": [
+          854,
+          205
+        ],
+        "especies": "SO3, SO2 residual, O2, N2",
+        "fase": "Gas",
+        "temperatura_c": "180 °C",
+        "presion_bar": "1,15 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t H2SO4"
+        },
+        "nota_tecnica": "Enfriado en economizador antes de absorción intermedia.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)"
+      },
+      {
+        "numero": 5,
+        "nombre": "Reciclo gas a 4° lecho V2O5",
+        "tipo": "reciclo",
+        "origen_tag": "T-201",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            961,
+            155
+          ],
+          [
+            961,
+            115
+          ],
+          [
+            746,
+            115
+          ],
+          [
+            746,
+            180
+          ]
+        ],
+        "flag_pos": [
+          854,
+          115
+        ],
+        "especies": "SO2 residual, O2, N2",
+        "fase": "Gas",
+        "temperatura_c": "420 °C",
+        "presion_bar": "1,1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t H2SO4"
+        },
+        "nota_tecnica": "Recalentado y reenviado al 4° lecho catalítico para conversión >99,5%.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — DCDA loop"
+      },
+      {
+        "numero": 6,
+        "nombre": "Gas SO3 final a absorción",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "T-202",
+        "puntos": [
+          [
+            746,
+            280
+          ],
+          [
+            746,
+            430
+          ],
+          [
+            919,
+            430
+          ]
+        ],
+        "flag_pos": [
+          830,
+          430
+        ],
+        "especies": "SO3 final, N2, O2",
+        "fase": "Gas",
+        "temperatura_c": "160 °C",
+        "presion_bar": "1,05 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t H2SO4"
+        },
+        "nota_tecnica": "Corriente del 4° lecho hacia la torre de absorción final.",
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)"
+      },
+      {
+        "numero": 7,
+        "nombre": "H2SO4 concentrado (65-98%)",
+        "tipo": "proceso",
+        "origen_tag": "T-202",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            1003,
+            430
+          ],
+          [
+            1116,
+            430
+          ],
+          [
+            1116,
+            230
+          ],
+          [
+            1169,
+            230
+          ]
+        ],
+        "flag_pos": [
+          1116,
+          330
+        ],
+        "especies": "H2SO4 (98% a tanque / 65-75% a SSP)",
+        "fase": "Líquido",
+        "temperatura_c": "60 °C",
+        "presion_bar": "2,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t H2SO4 / t SSP"
+        },
+        "nota_tecnica": "Ácido sulfúrico grado industrial hacia acidulación de roca fosfórica o despacho directo.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1"
+      },
+      {
+        "numero": 8,
+        "nombre": "Roca fosfórica molida",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            1211,
+            105
+          ],
+          [
+            1211,
+            185
+          ]
+        ],
+        "flag_pos": [
+          1211,
+          145
+        ],
+        "especies": "Ca5(PO4)3F (fluorapatita)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t roca / t SSP"
+        },
+        "nota_tecnica": "Roca fosfórica triturada para ataque ácido.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1"
+      },
+      {
+        "numero": 9,
+        "nombre": "Superfosfato simple curado",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "G-401",
+        "puntos": [
+          [
+            1253,
+            230
+          ],
+          [
+            1449,
+            230
+          ]
+        ],
+        "flag_pos": [
+          1352,
+          230
+        ],
+        "especies": "Ca(H2PO4)2·H2O + CaSO4",
+        "fase": "Sólido",
+        "temperatura_c": "90 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t SSP"
+        },
+        "nota_tecnica": "Producto curado hacia granulación y secado.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1"
+      },
+      {
+        "numero": 10,
+        "nombre": "Gases fluorados (HF / SiF4)",
+        "tipo": "emision",
+        "origen_tag": "R-301",
+        "destino_tag": "S-401",
+        "puntos": [
+          [
+            1211,
+            280
+          ],
+          [
+            1211,
+            430
+          ],
+          [
+            1449,
+            430
+          ]
+        ],
+        "flag_pos": [
+          1330,
+          430
+        ],
+        "especies": "HF, SiF4, vapor de agua",
+        "fase": "Gas",
+        "temperatura_c": "95 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg F / t SSP"
+        },
+        "nota_tecnica": "Captados y lavados con agua para abatimiento ambiental.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1"
+      },
+      {
+        "numero": 11,
+        "nombre": "SSP granulado (0-19-0-12S-20Ca)",
+        "tipo": "proceso",
+        "origen_tag": "G-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1533,
+            230
+          ],
+          [
+            1668,
+            230
+          ]
+        ],
+        "flag_pos": [
+          1601,
+          230
+        ],
+        "especies": "Ca(H2PO4)2·H2O + CaSO4 granulado",
+        "fase": "Sólido",
+        "temperatura_c": "40 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t SSP base"
+        },
+        "nota_tecnica": "Superfosfato simple granulado listo para despacho agroindustrial.",
+        "fuente_id": "bunge-ar-institucional",
+        "cita_ubicacion": "bunge.ar — SPS Ramallo grado 0-19-0-12S-20Ca"
+      },
+      {
+        "numero": 12,
+        "nombre": "Gas lavado a chimenea (abatido)",
+        "tipo": "emision",
+        "origen_tag": "S-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1533,
+            430
+          ],
+          [
+            1668,
+            430
+          ]
+        ],
+        "flag_pos": [
+          1601,
+          430
+        ],
+        "especies": "Aire húmedo lavado (HF abatido)",
+        "fase": "Gas",
+        "temperatura_c": "45 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t SSP"
+        },
+        "nota_tecnica": "Efluente gaseoso tratado tras lavador húmedo de fluoruros.",
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-sulf-1",
+        "equipo_tag": "E-101",
+        "etiqueta": "Vapor HP (exportación)",
+        "direccion": "salida",
+        "x": 538,
+        "y": 175,
+        "dx": 0,
+        "dy": -42
+      },
+      {
+        "id": "srv-sulf-2",
+        "equipo_tag": "T-202",
+        "etiqueta": "Agua de proceso",
+        "direccion": "entrada",
+        "x": 961,
+        "y": 485,
+        "dx": 0,
+        "dy": 42
+      },
+      {
+        "id": "srv-sulf-3",
+        "equipo_tag": "S-401",
+        "etiqueta": "Agua lavado gases",
+        "direccion": "entrada",
+        "x": 1491,
+        "y": 485,
+        "dx": 0,
+        "dy": 42
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-sulf-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Azufre elemental y aire seco",
+        "formula": "S + O2",
+        "cantidad_masa": "Según balance H2SO4",
+        "cantidad_molar": "1 kmol S -> 1 kmol H2SO4",
+        "fraccion_pureza": ">99,5% S",
+        "corriente_num": 1,
+        "y": 230,
+        "nota": "Alimentación principal del horno de azufre F-101.",
+        "fuente_id": "eu-bref-lvic-aaf-2007"
+      },
+      {
+        "id": "bl-sulf-in-2",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Roca fosfórica (fluorapatita)",
+        "formula": "Ca5(PO4)3F",
+        "cantidad_masa": "Base estequiométrica SSP",
+        "cantidad_molar": "2 kmol -> 3 kmol Ca(H2PO4)2",
+        "fraccion_pureza": "30-34% P2O5",
+        "corriente_num": 8,
+        "y": 350,
+        "nota": "Roca fosfórica molida para acidulación en R-301.",
+        "fuente_id": "epa-ap42-ch8-inorganic"
+      },
+      {
+        "id": "bl-sulf-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Superfosfato Simple (SSP) y H2SO4",
+        "formula": "Ca(H2PO4)2·H2O + CaSO4 / H2SO4",
+        "cantidad_masa": "1,00 t base SSP",
+        "cantidad_molar": "Grado 0-19-0-12S-20Ca",
+        "fraccion_pureza": "19% P2O5 · 12% S · 20% Ca",
+        "corriente_num": 11,
+        "y": 230,
+        "nota": "Fertilizante fosfatado/azufrado o ácido sulfúrico comercial 98%.",
+        "fuente_id": "bunge-ar-institucional"
+      }
+    ]
+  },
+  {
+    "proceso_id": "vidrio-float-envases",
+    "producto_id": "vidrio-industrial",
+    "titulo": "PFD — Fusión regenerativa de vidrio sódico-cálcico (Float y envases IS)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t vidrio fundido (5,0-8,5 GJ/t Float · 0,20 t CO2 proceso/t IPCC)",
+    "resumen_tecnico": "Mezcla de arena silícea (~71% SiO2), Soda Solvay (Na2CO3), caliza (CaCO3) y cullet reciclado; fusión continua en horno regenerativo a 1.550 °C; conformado en baño de estaño líquido (Float) o máquinas IS (envases); recocido en túnel Lehr e inspección óptica con retorno cerrado de cullet.",
+    "nota_metodologica": "Parámetros energéticos y operativos según EU BREF Manufacture of Glass (EUR 25786 EN, 2013) y factores de emisión de carbonatos según IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4 Table 2.6.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Mezcla y cullet",
+        "x": 228,
+        "y": 65,
+        "width": 250,
+        "height": 530
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Fusión regenerativa",
+        "x": 502,
+        "y": 65,
+        "width": 274,
+        "height": 530
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Conformado Float / IS",
+        "x": 800,
+        "y": 65,
+        "width": 298,
+        "height": 530
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Recocido y despacho",
+        "x": 1122,
+        "y": 65,
+        "width": 530,
+        "height": 530
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "V-101",
+        "nombre": "Mezclador vitrificable",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 353,
+        "y": 235,
+        "temperatura_op": "25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "SiO2 + Na2CO3 + CaCO3 + cullet",
+        "descripcion": "Silos de pesaje y mezclador continuo que homogeniza arena silícea, Soda Solvay, caliza/dolomita y casco reciclado.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Table 2.6 (cullet ratio 10-25% Float; 30-80% Container)"
+      },
+      {
+        "tag": "F-201",
+        "nombre": "Horno regenerativo",
+        "simbolo": "furnace",
+        "area_id": "area-200",
+        "x": 639,
+        "y": 235,
+        "temperatura_op": "1500-1580 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Na2CO3 + CaCO3 + 6 SiO2 -> Na2O·CaO·6SiO2 + 2 CO2",
+        "condicion_critica": "5,0-8,5 GJ/t vidrio Float",
+        "descripcion": "Horno balsa continuo de alta temperatura con quemadores de gas natural y zona de afinado sin burbujas.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Regenerative melting furnace"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Regeneradores y filtro",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-200",
+        "x": 639,
+        "y": 445,
+        "temperatura_op": "1400 -> 450 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Precalent. aire a 1.200 °C",
+        "descripcion": "Cámaras refractarias alternadas que recuperan calor de gases de combustión para precalentar aire secundario y abatir partículas.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Heat recovery regenerators"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Baño Float (Sn líquido)",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 949,
+        "y": 205,
+        "temperatura_op": "1050 -> 600 °C",
+        "presion_op": "1,02 bar (N2/H2)",
+        "reaccion": null,
+        "condicion_critica": "Atmósfera reductora N2/H2",
+        "descripcion": "Ruta vidrio plano (VASA): la cinta continua flota sobre estaño fundido logrando espesor uniforme y caras paralelas.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Float tin bath"
+      },
+      {
+        "tag": "G-301",
+        "nombre": "Máquinas IS (envases)",
+        "simbolo": "extruder",
+        "area_id": "area-300",
+        "x": 949,
+        "y": 415,
+        "temperatura_op": "1100 -> 650 °C",
+        "presion_op": "2-3 bar aire",
+        "reaccion": null,
+        "condicion_critica": "Soplado-soplado / prensado",
+        "descripcion": "Ruta envases (Verallia / Rigolleau): alimentadores forehearth y máquinas IS moldean botellas y frascos.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Container glass IS forming"
+      },
+      {
+        "tag": "D-401",
+        "nombre": "Túnel recocido (Lehr)",
+        "simbolo": "dryer_bed",
+        "area_id": "area-400",
+        "x": 1259,
+        "y": 280,
+        "temperatura_op": "550 -> 100 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Alivio de tensiones térmicas",
+        "descripcion": "Enfriamiento controlado por zonas para eliminar tensiones residuales antes del corte o embalaje.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Annealing lehr"
+      },
+      {
+        "tag": "S-401",
+        "nombre": "Inspección y corte",
+        "simbolo": "separator",
+        "area_id": "area-400",
+        "x": 1515,
+        "y": 280,
+        "temperatura_op": "35-50 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Retorno cerrado de cullet",
+        "descripcion": "Control óptico láser, corte automático en hojas o paletizado de botellas y recuperación de recortes (cullet).",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013) — Inspection, cutting and internal cullet loop"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Arena SiO2 + Soda Solvay + Caliza",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            210,
+            235
+          ],
+          [
+            311,
+            235
+          ]
+        ],
+        "flag_pos": [
+          261,
+          235
+        ],
+        "especies": "SiO2 (~71%), Na2CO3, CaCO3",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.19,
+          "unidad": "t mezcla / t vidrio"
+        },
+        "nota_tecnica": "Rendimiento típico ~0,84 t vidrio/t mezcla cruda por pérdida de CO2 de carbonatos.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4.1.1"
+      },
+      {
+        "numero": 2,
+        "nombre": "Mezcla homogeneizada + cullet",
+        "tipo": "proceso",
+        "origen_tag": "V-101",
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            395,
+            235
+          ],
+          [
+            597,
+            235
+          ]
+        ],
+        "flag_pos": [
+          496,
+          235
+        ],
+        "especies": "SiO2 + Na2CO3 + CaCO3 + cullet",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.19,
+          "unidad": "t/t vidrio"
+        },
+        "nota_tecnica": "Carga continua a la zona de fusión del horno regenerativo.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 3,
+        "nombre": "Gases de horno + CO2 proceso",
+        "tipo": "emision",
+        "origen_tag": "F-201",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            639,
+            285
+          ],
+          [
+            639,
+            405
+          ]
+        ],
+        "flag_pos": [
+          639,
+          345
+        ],
+        "especies": "CO2 (0,20 t proceso/t), N2, H2O",
+        "fase": "Gas",
+        "temperatura_c": "1400 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.2,
+          "unidad": "t CO2 proceso / t vidrio"
+        },
+        "nota_tecnica": "Factor por defecto IPCC Tier 1 (0,20 t CO2/t vidrio; Tier 2: 0,21 sin cullet).",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4.1.1 & Table 2.6"
+      },
+      {
+        "numero": 4,
+        "nombre": "Vidrio fundido a baño Float",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            681,
+            205
+          ],
+          [
+            907,
+            205
+          ]
+        ],
+        "flag_pos": [
+          794,
+          205
+        ],
+        "especies": "Na2O·CaO·6SiO2 fundido",
+        "fase": "Líquido",
+        "temperatura_c": "1100 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t vidrio"
+        },
+        "nota_tecnica": "Ruta plana Float (VASA Llavallol / Los Cardales).",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 5,
+        "nombre": "Vidrio fundido a máquinas IS",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "G-301",
+        "puntos": [
+          [
+            681,
+            255
+          ],
+          [
+            752,
+            255
+          ],
+          [
+            752,
+            415
+          ],
+          [
+            907,
+            415
+          ]
+        ],
+        "flag_pos": [
+          824,
+          415
+        ],
+        "especies": "Na2O·CaO·6SiO2 fundido",
+        "fase": "Líquido",
+        "temperatura_c": "1120 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t vidrio"
+        },
+        "nota_tecnica": "Ruta envases IS (Verallia Mendoza / Rigolleau Berazategui).",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 6,
+        "nombre": "Lámina Float conformada",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "D-401",
+        "puntos": [
+          [
+            991,
+            205
+          ],
+          [
+            1157,
+            205
+          ],
+          [
+            1157,
+            265
+          ],
+          [
+            1217,
+            265
+          ]
+        ],
+        "flag_pos": [
+          1086,
+          205
+        ],
+        "especies": "Lámina continua de vidrio",
+        "fase": "Sólido",
+        "temperatura_c": "600 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t vidrio"
+        },
+        "nota_tecnica": "Transición de baño de estaño a rodillos del túnel Lehr.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 7,
+        "nombre": "Envases moldeados a recocido",
+        "tipo": "proceso",
+        "origen_tag": "G-301",
+        "destino_tag": "D-401",
+        "puntos": [
+          [
+            991,
+            415
+          ],
+          [
+            1157,
+            415
+          ],
+          [
+            1157,
+            295
+          ],
+          [
+            1217,
+            295
+          ]
+        ],
+        "flag_pos": [
+          1086,
+          415
+        ],
+        "especies": "Botellas y frascos recién moldeados",
+        "fase": "Sólido",
+        "temperatura_c": "550 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t vidrio"
+        },
+        "nota_tecnica": "Ingreso inmediato al túnel de recocido tras desmolde IS.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 8,
+        "nombre": "Vidrio recocido a inspección",
+        "tipo": "proceso",
+        "origen_tag": "D-401",
+        "destino_tag": "S-401",
+        "puntos": [
+          [
+            1300,
+            280
+          ],
+          [
+            1473,
+            280
+          ]
+        ],
+        "flag_pos": [
+          1387,
+          280
+        ],
+        "especies": "Vidrio sódico-cálcico recocido",
+        "fase": "Sólido",
+        "temperatura_c": "90 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t vidrio"
+        },
+        "nota_tecnica": "Libre de tensiones residuales hacia inspección láser.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 9,
+        "nombre": "Reciclo cerrado de cullet",
+        "tipo": "reciclo",
+        "origen_tag": "S-401",
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            1515,
+            330
+          ],
+          [
+            1515,
+            555
+          ],
+          [
+            353,
+            555
+          ],
+          [
+            353,
+            285
+          ]
+        ],
+        "flag_pos": [
+          937,
+          555
+        ],
+        "especies": "Casco de vidrio (cullet interno)",
+        "fase": "Sólido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.2,
+          "unidad": "t cullet / t vidrio (ref.)"
+        },
+        "nota_tecnica": "Cada 10% adicional de cullet reduce energía de fusión y CO2 de carbonatos.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Table 2.6"
+      },
+      {
+        "numero": 10,
+        "nombre": "Vidrio plano Float / Envases terminados",
+        "tipo": "proceso",
+        "origen_tag": "S-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1557,
+            280
+          ],
+          [
+            1668,
+            280
+          ]
+        ],
+        "flag_pos": [
+          1613,
+          280
+        ],
+        "especies": "Hojas Float / Botellas y frascos",
+        "fase": "Sólido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t vidrio base"
+        },
+        "nota_tecnica": "Producto terminado inspeccionado listo para construcción, automotriz o vitivinicultura.",
+        "fuente_id": "eu-bref-glass-2013",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)"
+      },
+      {
+        "numero": 11,
+        "nombre": "Gases abatidos a chimenea",
+        "tipo": "emision",
+        "origen_tag": "E-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            681,
+            445
+          ],
+          [
+            746,
+            445
+          ],
+          [
+            746,
+            520
+          ],
+          [
+            1668,
+            520
+          ]
+        ],
+        "flag_pos": [
+          1207,
+          520
+        ],
+        "especies": "CO2 (0,20 t proceso/t), N2, H2O",
+        "fase": "Gas",
+        "temperatura_c": "450 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.2,
+          "unidad": "t CO2 proceso / t vidrio"
+        },
+        "nota_tecnica": "Salida de gases tras regeneración térmica y filtración hacia chimenea.",
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4.1.1"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-vid-1",
+        "equipo_tag": "F-201",
+        "etiqueta": "Gas natural (5,0-8,5 GJ/t)",
+        "direccion": "entrada",
+        "x": 639,
+        "y": 175,
+        "dx": 0,
+        "dy": -42
+      },
+      {
+        "id": "srv-vid-2",
+        "equipo_tag": "R-301",
+        "etiqueta": "Gas protector N2 / H2",
+        "direccion": "entrada",
+        "x": 949,
+        "y": 150,
+        "dx": 0,
+        "dy": -42
+      },
+      {
+        "id": "srv-vid-3",
+        "equipo_tag": "E-201",
+        "etiqueta": "Gases abatidos a chimenea",
+        "direccion": "salida",
+        "x": 639,
+        "y": 500,
+        "dx": 0,
+        "dy": 42
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-vid-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Arena silícea, Soda Solvay y Caliza",
+        "formula": "SiO2 + Na2CO3 + CaCO3",
+        "cantidad_masa": "1,19 t mezcla / t vidrio",
+        "cantidad_molar": "6 SiO2 : 1 Na2CO3 : 1 CaCO3",
+        "fraccion_pureza": "~71% SiO2 · ~13,5% Na2O · ~10,5% CaO",
+        "corriente_num": 1,
+        "y": 235,
+        "nota": "Encadenamiento directo con Soda Solvay (Río Negro) y cal/caliza industrial.",
+        "fuente_id": "ipcc-2006-mineral-cap2"
+      },
+      {
+        "id": "bl-vid-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Vidrio plano Float y Envases",
+        "formula": "Na2O·CaO·6SiO2",
+        "cantidad_masa": "1,00 t vidrio terminado",
+        "cantidad_molar": "Silicato sódico-cálcico",
+        "fraccion_pureza": "Grado óptico Float / alimentario",
+        "corriente_num": 10,
+        "y": 280,
+        "nota": "Hojas Float (VASA) y botellas/frascos (Verallia / Rigolleau).",
+        "fuente_id": "eu-bref-glass-2013"
+      },
+      {
+        "id": "bl-vid-out-2",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "CO2 de descomposición de carbonatos",
+        "formula": "CO2",
+        "cantidad_masa": "0,20 t CO2 / t vidrio (Tier 1)",
+        "cantidad_molar": "2 kmol CO2 / kmol unidad",
+        "fraccion_pureza": "Descarbonatación Na2CO3/CaCO3",
+        "corriente_num": 3,
+        "y": 445,
+        "nota": "Reduce proporcionalmente con el porcentaje de cullet reciclado (IPCC Table 2.6).",
+        "fuente_id": "ipcc-2006-mineral-cap2"
+      }
+    ]
   }
 ]

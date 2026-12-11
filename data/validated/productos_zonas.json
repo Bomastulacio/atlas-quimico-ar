@@ -952,5 +952,113 @@
       "cita_ubicacion": "Sección Quiénes somos: Planta Ruta Nacional 95 Km 1026,5, Villa Ángela, Chaco",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "acido-sulfurico-fosfatados-06-06665",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "provincia_id": "06",
+    "departamento_id": "06665",
+    "es_dominante": false,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bunge-ar-institucional",
+      "fuente": "Bunge Argentina S.A.: portal institucional, Complejo Industrial Ramallo y línea SPS Ramallo",
+      "url": "https://www.bunge.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:1abf3e530e214d39c25fca17f1acc8348ffcab7bdb368ec0a3f0e4b285f8981c",
+      "cita_ubicacion": "bunge.ar — Complejo Industrial Ramallo, producción de Superfosfato Simple (SPS Ramallo 0-19-0-12S-20Ca)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "acido-sulfurico-fosfatados-14-14161",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "provincia_id": "14",
+    "departamento_id": "14161",
+    "es_dominante": false,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fm-gob-ar-institucional",
+      "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+      "url": "https://www.fm.gob.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+      "cita_ubicacion": "fm.gob.ar — Fábrica Militar Río Tercero (División Química), producción de ácido sulfúrico H2SO4 y óleum",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "vidrio-industrial-06-06266",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "06",
+    "departamento_id": "06266",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "vasa.com.ar — Planta Los Cardales (RP 6 Km 179,4, Exaltación de la Cruz), línea vidrio plano Float 2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "vidrio-industrial-06-06490",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "06",
+    "departamento_id": "06490",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "vasa.com.ar — Planta Llavallol (Lomas de Zamora), línea vidrio plano Float 1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "vidrio-industrial-50-50028",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "50",
+    "departamento_id": "50028",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "verallia-ar-institucional",
+      "fuente": "Verallia Argentina (Rayén Cura S.A.I.C.): planta Rodeo de la Cruz, Guaymallén, Mendoza",
+      "url": "https://ar.verallia.com/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:5a6731f37d113d7924bc64e1f41cbf48e44abed8a77fa5af58b2a9d9e12d2d08",
+      "cita_ubicacion": "ar.verallia.com — Planta Rodeo de la Cruz (Guaymallén, Mendoza), 3 hornos de envases de vidrio",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "vidrio-industrial-06-06091",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "06",
+    "departamento_id": "06091",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rigolleau-institucional",
+      "fuente": "Cristalerías Rigolleau S.A.: planta industrial Berazategui (envases y cristalería)",
+      "url": "https://www.rigolleau.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:dee3a7f4d288665257269aeb5fa331ac867dbdcc4b15ece269c936583e25157d",
+      "cita_ubicacion": "rigolleau.com.ar — Planta Berazategui (Lisandro de la Torre 1651), envases y artículos de vidrio",
+      "confianza": "alta"
+    }
   }
 ]

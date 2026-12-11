@@ -2659,5 +2659,203 @@
       "cita_ubicacion": "Portal oficial Algoservicios S.A.: sección Desmotadoras y Logística (Bandera)",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-bunge-ramallo-ssp",
+    "planta_id": "bunge-complejo-ramallo",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "nombre_unidad": "Unidad de Acidulación y Granulación Superfosfato Simple (SPS Ramallo)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año SSP",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bunge-ar-institucional",
+        "fuente": "Bunge Argentina S.A.: portal institucional, Complejo Industrial Ramallo y línea SPS Ramallo",
+        "url": "https://www.bunge.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:1abf3e530e214d39c25fca17f1acc8348ffcab7bdb368ec0a3f0e4b285f8981c",
+        "cita_ubicacion": "bunge.ar — SPS Ramallo 0-19-0-12S-20Ca (sin capacidad nominal primaria auditada)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bunge-ar-institucional",
+      "fuente": "Bunge Argentina S.A.: portal institucional, Complejo Industrial Ramallo y línea SPS Ramallo",
+      "url": "https://www.bunge.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:1abf3e530e214d39c25fca17f1acc8348ffcab7bdb368ec0a3f0e4b285f8981c",
+      "cita_ubicacion": "bunge.ar — Complejo Industrial Ramallo",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-fm-rio-tercero-h2so4",
+    "planta_id": "fm-rio-tercero-quimica",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "nombre_unidad": "Planta Química de Ácido Sulfúrico (H2SO4) y Óleum",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año H2SO4",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fm-gob-ar-institucional",
+        "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+        "url": "https://www.fm.gob.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+        "cita_ubicacion": "fm.gob.ar — División Química Fábrica Militar Río Tercero",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fm-gob-ar-institucional",
+      "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+      "url": "https://www.fm.gob.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+      "cita_ubicacion": "fm.gob.ar — Fábrica Militar Río Tercero",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-vasa-cardales-float2",
+    "planta_id": "vasa-planta-los-cardales",
+    "proceso_id": "vidrio-float-envases",
+    "producto_id": "vidrio-industrial",
+    "nombre_unidad": "Horno Continuo y Baño Float 2 (Los Cardales)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día vidrio Float",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "vasa-institucional",
+        "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+        "url": "https://www.vasa.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+        "cita_ubicacion": "vasa.com.ar — Horno Float 2 Los Cardales",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "vasa.com.ar — Planta Los Cardales",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-vasa-llavallol-float1",
+    "planta_id": "vasa-planta-llavallol",
+    "proceso_id": "vidrio-float-envases",
+    "producto_id": "vidrio-industrial",
+    "nombre_unidad": "Horno Continuo y Baño Float 1 (Llavallol)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día vidrio Float",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "vasa-institucional",
+        "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+        "url": "https://www.vasa.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+        "cita_ubicacion": "vasa.com.ar — Horno Float 1 Llavallol",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "vasa.com.ar — Planta Llavallol",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-verallia-mendoza-hornos",
+    "planta_id": "verallia-rodeo-de-la-cruz",
+    "proceso_id": "vidrio-float-envases",
+    "producto_id": "vidrio-industrial",
+    "nombre_unidad": "Complejo de 3 Hornos Regenerativos de Envases IS (Mendoza)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año envases de vidrio",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "verallia-ar-institucional",
+        "fuente": "Verallia Argentina (Rayén Cura S.A.I.C.): planta Rodeo de la Cruz, Guaymallén, Mendoza",
+        "url": "https://ar.verallia.com/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:5a6731f37d113d7924bc64e1f41cbf48e44abed8a77fa5af58b2a9d9e12d2d08",
+        "cita_ubicacion": "ar.verallia.com — 3 hornos de envases vitivinícolas y olivícolas",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "verallia-ar-institucional",
+      "fuente": "Verallia Argentina (Rayén Cura S.A.I.C.): planta Rodeo de la Cruz, Guaymallén, Mendoza",
+      "url": "https://ar.verallia.com/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:5a6731f37d113d7924bc64e1f41cbf48e44abed8a77fa5af58b2a9d9e12d2d08",
+      "cita_ubicacion": "ar.verallia.com — Planta Rodeo de la Cruz",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-rigolleau-berazategui-vidrio",
+    "planta_id": "rigolleau-planta-berazategui",
+    "proceso_id": "vidrio-float-envases",
+    "producto_id": "vidrio-industrial",
+    "nombre_unidad": "Hornos de Envases y Cristalería (Berazategui)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año envases y cristalería",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "rigolleau-institucional",
+        "fuente": "Cristalerías Rigolleau S.A.: planta industrial Berazategui (envases y cristalería)",
+        "url": "https://www.rigolleau.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dee3a7f4d288665257269aeb5fa331ac867dbdcc4b15ece269c936583e25157d",
+        "cita_ubicacion": "rigolleau.com.ar — Planta Berazategui",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rigolleau-institucional",
+      "fuente": "Cristalerías Rigolleau S.A.: planta industrial Berazategui (envases y cristalería)",
+      "url": "https://www.rigolleau.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:dee3a7f4d288665257269aeb5fa331ac867dbdcc4b15ece269c936583e25157d",
+      "cita_ubicacion": "rigolleau.com.ar — Planta Berazategui",
+      "confianza": "alta"
+    }
   }
 ]

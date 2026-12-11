@@ -23,7 +23,7 @@ export interface ProvinceShardCollection {
 const memoryCache = new Map<string, ProvinceShardCollection>();
 const inFlight = new Map<string, Promise<ProvinceShardCollection | null>>();
 const CACHE_BUCKET = 'atlas-geo-provincias-v2';
-const CACHE_VERSION = '20261209b';
+const CACHE_VERSION = '20261210t008';
 
 function buildShardUrl(provinciaId: string): string {
   return `/geo/provincias/${provinciaId}.json?v=${CACHE_VERSION}`;

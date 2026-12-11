@@ -2011,5 +2011,148 @@
     "hash": "sha256:1dbe9d75c51127f3ae2aede0f7e3ce77fccbfa0a9a3c82b051fc055c52cc1ec3",
     "archivo_raw": null,
     "notas": "Consulta oficial API BCRA: identificacion 30711210187, denominacion ALGOSERVICIOS SA, periodo 202610, situacion 1."
+  },
+  {
+    "fuente_id": "bcra-cuit-bunge-argentina",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-70086991-8 (Bunge Argentina S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30700869918",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:478f33700865e9485676e4270e130197feb2d6a373f61e2e080e8cb1548083a1",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: BUNGE ARGENTINA S A."
+  },
+  {
+    "fuente_id": "bcra-cuit-fm-sau",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-54669396-8 (Fabricaciones Militares S.A.U.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30546693968",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:b15bc7fa084e705dc699716f0afa56796dff682bfde2f4e29a84cb7052a3b24b",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: FABRICACIONES MILITARES S. A. U."
+  },
+  {
+    "fuente_id": "bcra-cuit-vasa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50083408-7 (Vidriería Argentina S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500834087",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:18087aad20b5932488ec8c0aaffab7e27a87e6264cc7803c9cde12d6c1b0cac8",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: VIDRIERIA ARGENTINA SOCIEDAD ANONIMA."
+  },
+  {
+    "fuente_id": "bcra-cuit-rayen-cura-verallia",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50228166-2 (Rayén Cura S.A.I.C. — Verallia Argentina)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30502281662",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:ab3d212a7690987eb69d72d37a73d155543b4d39fce9a6c146f13fe6e8a66bf4",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: RAYEN CURA SOCIEDAD ANONIMA, INDUSTRIAL Y COMERCIAL S."
+  },
+  {
+    "fuente_id": "bcra-cuit-rigolleau",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50052693-5 (Cristalerías Rigolleau S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500526935",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:c4da1e15bb9c5f80217a0b5dcfc478674b9875330612bd5b43ef0baadab1d875",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: RIGOLLEAU SA."
+  },
+  {
+    "fuente_id": "bunge-ar-institucional",
+    "nombre": "Bunge Argentina S.A.: portal institucional, Complejo Industrial Ramallo y línea SPS Ramallo",
+    "organismo": "Bunge Argentina S.A.",
+    "tipo": "empresa",
+    "url": "https://www.bunge.ar/",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:1abf3e530e214d39c25fca17f1acc8348ffcab7bdb368ec0a3f0e4b285f8981c",
+    "archivo_raw": null,
+    "notas": "Confirma operación industrial de Bunge en Ramallo (Buenos Aires) elaborando Superfosfato Simple de Calcio (SPS Ramallo 0-19-0-12S-20Ca)."
+  },
+  {
+    "fuente_id": "fm-gob-ar-institucional",
+    "nombre": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+    "organismo": "Fabricaciones Militares S.A.U. (Ministerio de Defensa)",
+    "tipo": "oficial",
+    "url": "https://www.fm.gob.ar/",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+    "archivo_raw": null,
+    "notas": "Confirma producción activa de ácido sulfúrico (H2SO4), óleum, ácido nítrico y nitrato de amonio en Fábrica Militar Río Tercero (Tercero Arriba, Córdoba)."
+  },
+  {
+    "fuente_id": "vasa-institucional",
+    "nombre": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+    "organismo": "Vidriería Argentina S.A. (NSG Group / Saint-Gobain)",
+    "tipo": "empresa",
+    "url": "https://www.vasa.com.ar/",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+    "archivo_raw": null,
+    "notas": "Confirma plantas operativas de vidrio plano Float en Llavallol (Lomas de Zamora) y Los Cardales (Exaltación de la Cruz, horno Float 2 inaugurado en octubre de 2022)."
+  },
+  {
+    "fuente_id": "verallia-ar-institucional",
+    "nombre": "Verallia Argentina (Rayén Cura S.A.I.C.): planta Rodeo de la Cruz, Guaymallén, Mendoza",
+    "organismo": "Rayén Cura S.A.I.C. / Verallia SA",
+    "tipo": "empresa",
+    "url": "https://ar.verallia.com/",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:5a6731f37d113d7924bc64e1f41cbf48e44abed8a77fa5af58b2a9d9e12d2d08",
+    "archivo_raw": null,
+    "notas": "Confirma razón social legal Rayén Cura S.A.I.C., domicilio Carril Nacional 6070, Rodeo de la Cruz (Guaymallén, Mendoza) y 3 hornos de envases de vidrio."
+  },
+  {
+    "fuente_id": "rigolleau-institucional",
+    "nombre": "Cristalerías Rigolleau S.A.: planta industrial Berazategui (envases y cristalería)",
+    "organismo": "Cristalerías Rigolleau S.A.",
+    "tipo": "empresa",
+    "url": "https://www.rigolleau.com.ar/",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:dee3a7f4d288665257269aeb5fa331ac867dbdcc4b15ece269c936583e25157d",
+    "archivo_raw": null,
+    "notas": "Confirma sede industrial Lisandro de la Torre 1651, Berazategui (Buenos Aires), fabricación de envases de vidrio y artículos para el hogar."
+  },
+  {
+    "fuente_id": "eu-bref-glass-2013",
+    "nombre": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+    "organismo": "Comisión Europea · Joint Research Centre (JRC)",
+    "tipo": "tecnica",
+    "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+    "archivo_raw": null,
+    "notas": "Referencia europea de ingeniería de vidrio plano Float (5,0-8,5 GJ/t vidrio fundido) y envases IS (4,0-10,0 GJ/t), hornos regenerativos a 1.500-1.580 °C, baño de estaño y recocido."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-opcion-a-2024",
+    "nombre": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+    "organismo": "Naciones Unidas (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+    "archivo_raw": null,
+    "notas": "Datos oficiales 2024 de importación/exportación en USD y peso neto (kg) para ácido sulfúrico (2807), abonos fosfatados (3103), vidrio flotado (7005) y envases de vidrio (7010)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-opcion-a-2023",
+    "nombre": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+    "organismo": "Naciones Unidas (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+    "fecha_descarga": "2026-12-10",
+    "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+    "archivo_raw": null,
+    "notas": "Datos oficiales 2023 de importación/exportación en USD y peso neto (kg) para HS 2807, 3103, 7005 y 7010."
   }
 ]

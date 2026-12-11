@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09",
-  "count": 25,
+  "updatedAt": "2026-12-11",
+  "count": 27,
   "specimens": {
     "aluminio": {
       "productoId": "aluminio",
@@ -326,6 +326,32 @@
       "sha256": "sha256:b06492c7a5b7740607492f4d10ec066b42ece5bc1bd58dc904f53be26b771c21",
       "sourceLabel": "Estudio Atlas Químico",
       "sourceUrl": "local://studio/siderurgia-acero"
+    },
+    "acido-sulfurico-fosfatados": {
+      "productoId": "acido-sulfurico-fosfatados",
+      "nombre": "Ácido sulfúrico y fosfatados (SSP)",
+      "webp": "/images/productos/acido-sulfurico-fosfatados.webp",
+      "png": "/images/productos/acido-sulfurico-fosfatados.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Matraz de ácido sulfúrico (H2SO4), cristal de azufre elemental y gránulos de superfosfato simple (SSP)",
+      "sha256": "sha256:b489dc13bd55e564a6a81152e1b670cb7afa3afcf2d900abb1cb2ea2ba12ab3c",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/acido-sulfurico-fosfatados"
+    },
+    "vidrio-industrial": {
+      "productoId": "vidrio-industrial",
+      "nombre": "Vidrio industrial (plano Float y envases)",
+      "webp": "/images/productos/vidrio-industrial.webp",
+      "png": "/images/productos/vidrio-industrial.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Placas apiladas de vidrio plano Float y envases industriales de vidrio claro y verde",
+      "sha256": "sha256:0a7e9a4045f80a88d20c0ba446ce66d6d99ae07d3d9a1e901bde68b969ae6c81",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/vidrio-industrial"
     }
   }
 }

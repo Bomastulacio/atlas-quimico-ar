@@ -1120,5 +1120,71 @@
       "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery nominal 198,9 kbbl/d, throughput 190,2 kbbl/d, 3 Topping, 2 Vacuum, 2 FCC, 2 Coking, 2 Platforming, HDT)",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "nombre": "Ácido sulfúrico doble contacto (DCDA) y Superfosfato Simple (SSP)",
+    "ruta_tecnologica": "Combustión de azufre -> oxidación catalítica V2O5 doble contacto/doble absorción (H2SO4 98%) -> acidulación de roca fosfórica y granulación SSP (0-19-0-12S-20Ca)",
+    "reaccion_global": "2 Ca5(PO4)3F + 7 H2SO4 + 3 H2O -> 3 Ca(H2PO4)2·H2O + 7 CaSO4 + 2 HF (vía H2SO4: S + O2 -> SO2 -> SO3 + H2O -> H2SO4)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t producto",
+      "procedencia": {
+        "anio": 2007,
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007) — proceso H2SO4 altamente exotérmico con exportación neta de vapor; valor específico depende de integración térmica",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso químico inorgánico base: el azufre elemental se quema con aire seco para generar SO2, se oxida exotérmicamente a SO3 sobre lechos de pentóxido de vanadio (V2O5) con doble absorción hacia H2SO4 concentrado (98%) y generación de vapor de alta presión. En el bloque fosfatado, el H2SO4 diluido (65-75%) acidula roca fosfórica molida para sintetizar superfosfato simple (monofosfato de calcio + yeso CaSO4).",
+    "procedencia": {
+      "anio": 2007,
+      "fuente_id": "eu-bref-lvic-aaf-2007",
+      "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+      "cita_ubicacion": "EU BREF LVIC-AAF (2007) + US EPA AP-42 Cap. 8 Sec. 8.10 (Sulfuric Acid) & Sec. 8.5.1 (Normal Superphosphate)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "vidrio-float-envases",
+    "producto_id": "vidrio-industrial",
+    "nombre": "Fusión regenerativa de vidrio sódico-cálcico (Float y envases IS)",
+    "ruta_tecnologica": "Dosificación SiO2 + Na2CO3 + CaCO3 + cullet -> horno regenerativo (1.550 °C) -> baño de estaño Float o moldeo IS -> recocido Lehr y corte/inspección",
+    "reaccion_global": "Na2CO3 + CaCO3 + 6 SiO2 -> Na2O·CaO·6SiO2 + 2 CO2 (emisión proceso IPCC Tier 1: 0,20 t CO2/t vidrio)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 6.5,
+      "unidad": "GJ/t vidrio fundido (rango BREF 5,0-8,5 Float)",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (EUR 25786 EN, 2013): rango BAT hornos continuos Float 5,0-8,5 GJ/t vidrio fundido",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La mezcla vitrificable (arena silícea, Soda Solvay Na2CO3 como fundente, caliza/dolomita como estabilizante y casco reciclado cullet) se funde en hornos regenerativos a ~1.550 °C liberando CO2 de carbonatos. El vidrio fundido se conforma en lámina continua sobre baño de estaño líquido (Float) o en moldes de soplado IS (envases), pasando por túnel de recocido controlado para eliminar tensiones.",
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013) + IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4 Table 2.6",
+      "confianza": "alta"
+    }
   }
 ]

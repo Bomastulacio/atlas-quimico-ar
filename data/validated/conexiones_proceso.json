@@ -5674,5 +5674,269 @@
       "cita_ubicacion": "YPF S.A. Form 20-F FY2025 Item 4 págs. 30-31 (La Plata Refinery)",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "sulf-c1",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "origen_paso_id": "sulf-p1-combustion",
+    "destino_paso_id": "sulf-p2-convertidor",
+    "corriente_nombre": "Gas de proceso SO2 (10-12%) enfriado a 420 °C",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm3/t H2SO4",
+      "procedencia": {
+        "anio": 2007,
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2007,
+      "fuente_id": "eu-bref-lvic-aaf-2007",
+      "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+      "cita_ubicacion": "EU BREF LVIC-AAF (2007)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "sulf-c2",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "origen_paso_id": "sulf-p2-convertidor",
+    "destino_paso_id": "sulf-p3-dcda",
+    "corriente_nombre": "Gas SO3 hacia doble absorción (DCDA)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm3/t H2SO4",
+      "procedencia": {
+        "anio": 2007,
+        "fuente_id": "eu-bref-lvic-aaf-2007",
+        "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+        "cita_ubicacion": "EU BREF LVIC-AAF (2007)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2007,
+      "fuente_id": "eu-bref-lvic-aaf-2007",
+      "fuente": "Reference Document on Best Available Techniques for the Manufacture of Large Volume Inorganic Chemicals: Ammonia, Acids and Fertilisers (LVIC-AAF BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-ammonia-acids-and-fertilisers",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:a7c0fd7b6b6df630910ccefa7cd00bafdc5023f3046a5b667209022d8cedce84",
+      "cita_ubicacion": "EU BREF LVIC-AAF (2007)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "sulf-c3",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "origen_paso_id": "sulf-p3-dcda",
+    "destino_paso_id": "sulf-p4-acidulacion",
+    "corriente_nombre": "H2SO4 (65-75%) hacia acidulación de roca fosfórica",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t H2SO4/t SSP",
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-ch8-inorganic",
+      "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+      "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "sulf-c4",
+    "proceso_id": "acido-sulfurico-dcda-ssp",
+    "origen_paso_id": "sulf-p4-acidulacion",
+    "destino_paso_id": "sulf-p5-granulacion",
+    "corriente_nombre": "Superfosfato simple curado (Ca(H2PO4)2 + CaSO4)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t SSP base",
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-ch8-inorganic",
+        "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+        "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-ch8-inorganic",
+      "fuente": "AP-42 Compilation of Air Pollutant Emissions Factors (Vol. I, Cap. 8: Inorganic Chemical Industry, 8.1 Synthetic Ammonia & 8.2 Urea)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-8-inorganic-chemical-0",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:01dd66c7d2f7bdae219eb0cf1041d13552afa9efef1d7e3697f2e67a21a5cd62",
+      "cita_ubicacion": "US EPA AP-42 Sec. 8.5.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vidrio-c1",
+    "proceso_id": "vidrio-float-envases",
+    "origen_paso_id": "vidrio-p1-mezcla",
+    "destino_paso_id": "vidrio-p2-horno",
+    "corriente_nombre": "Mezcla vitrificable SiO2 + Na2CO3 + CaCO3 + cullet",
+    "tipo_corriente": "insumo",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1.19,
+      "unidad": "t/t vidrio",
+      "procedencia": {
+        "anio": 2006,
+        "fuente_id": "ipcc-2006-mineral-cap2",
+        "fuente": "IPCC 2006 Guidelines Vol. 3 Chapter 2: Mineral Industry Emissions (Lime & Soda Ash)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:f76b756a812afeb3da0c6824cf3747d2d11002a386e1885b374138796c4e1240",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4.1.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2006,
+      "fuente_id": "ipcc-2006-mineral-cap2",
+      "fuente": "IPCC 2006 Guidelines Vol. 3 Chapter 2: Mineral Industry Emissions (Lime & Soda Ash)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_2_Ch2_Mineral_Industry.pdf",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:f76b756a812afeb3da0c6824cf3747d2d11002a386e1885b374138796c4e1240",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4.1.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vidrio-c2",
+    "proceso_id": "vidrio-float-envases",
+    "origen_paso_id": "vidrio-p2-horno",
+    "destino_paso_id": "vidrio-p3-conformado",
+    "corriente_nombre": "Vidrio fundido afinado (~1.100 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t vidrio",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vidrio-c3",
+    "proceso_id": "vidrio-float-envases",
+    "origen_paso_id": "vidrio-p3-conformado",
+    "destino_paso_id": "vidrio-p4-recocido",
+    "corriente_nombre": "Lámina continua Float / envases moldeados (~600 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t vidrio",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "vidrio-c4",
+    "proceso_id": "vidrio-float-envases",
+    "origen_paso_id": "vidrio-p4-recocido",
+    "destino_paso_id": "vidrio-p5-inspeccion",
+    "corriente_nombre": "Vidrio recocido sin tensiones (~100 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t vidrio",
+      "procedencia": {
+        "anio": 2013,
+        "fuente_id": "eu-bref-glass-2013",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+        "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+        "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2013,
+      "fuente_id": "eu-bref-glass-2013",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Manufacture of Glass (EUR 25786 EN, 2013)",
+      "url": "https://publications.jrc.ec.europa.eu/repository/handle/JRC78091",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:817dc4235b956dfc809dfd5de09558b0f530ddf98ba1e660ae68ce9410155fda",
+      "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
+      "confianza": "alta"
+    }
   }
 ]

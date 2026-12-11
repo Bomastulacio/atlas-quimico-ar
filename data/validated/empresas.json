@@ -1321,5 +1321,110 @@
       "cita_ubicacion": "Portal oficial secciones Desmotadoras y Contacto (Colón 355, Bandera, CP 3064) + BCRA CUIT 30-71121018-7",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "bunge-argentina-sa",
+    "razon_social": "Bunge Argentina S.A.",
+    "cuit": "30-70086991-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.bunge.ar/",
+    "hechos_verificables": "Filial argentina de Bunge Global SA (NYSE: BG). Opera el Complejo Industrial Ramallo (Buenos Aires) elaborando Superfosfato Simple de Calcio (SPS Ramallo grado 0-19-0-12S-20Ca) y el complejo portuario de Puerto General San Martín (Santa Fe).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-bunge-argentina",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-70086991-8 (Bunge Argentina S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30700869918",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:478f33700865e9485676e4270e130197feb2d6a373f61e2e080e8cb1548083a1",
+      "cita_ubicacion": "BCRA Central de Deudores Deudas/30700869918 (BUNGE ARGENTINA S A) + bunge.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "fabricaciones-militares-sau",
+    "razon_social": "Fabricaciones Militares S.A.U.",
+    "cuit": "30-54669396-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://www.fm.gob.ar/",
+    "hechos_verificables": "Sociedad anónima unipersonal estatal dependiente del Ministerio de Defensa. En su Fábrica Militar Río Tercero (Córdoba) opera la División Química produciendo ácido sulfúrico (H2SO4), óleum, ácido nítrico y nitrato de amonio para la industria nacional.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-fm-sau",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-54669396-8 (Fabricaciones Militares S.A.U.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30546693968",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:b15bc7fa084e705dc699716f0afa56796dff682bfde2f4e29a84cb7052a3b24b",
+      "cita_ubicacion": "BCRA Central de Deudores Deudas/30546693968 (FABRICACIONES MILITARES S. A. U.) + fm.gob.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "vasa-sa",
+    "razon_social": "Vidriería Argentina S.A. (VASA)",
+    "cuit": "30-50083408-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.vasa.com.ar/",
+    "hechos_verificables": "Joint venture de NSG Group (Pilkington) y Compagnie de Saint-Gobain. Principal fabricante de vidrio plano Float en Argentina con plantas productivas en Llavallol (Lomas de Zamora) y Los Cardales (Exaltación de la Cruz, horno Float 2 inaugurado en 2022).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-vasa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-50083408-7 (Vidriería Argentina S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500834087",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:18087aad20b5932488ec8c0aaffab7e27a87e6264cc7803c9cde12d6c1b0cac8",
+      "cita_ubicacion": "BCRA Central de Deudores Deudas/30500834087 (VIDRIERIA ARGENTINA SOCIEDAD ANONIMA) + vasa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "rayen-cura-verallia-saic",
+    "razon_social": "Rayén Cura S.A.I.C. (Verallia Argentina)",
+    "cuit": "30-50228166-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://ar.verallia.com/",
+    "hechos_verificables": "Filial argentina del grupo francés Verallia SA (Euronext Paris: VRLA). Opera una planta con 3 hornos en Rodeo de la Cruz (Guaymallén, Mendoza) especializada en botellas y envases de vidrio para las industrias vitivinícola y olivícola.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-rayen-cura-verallia",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-50228166-2 (Rayén Cura S.A.I.C. — Verallia Argentina)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30502281662",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:ab3d212a7690987eb69d72d37a73d155543b4d39fce9a6c146f13fe6e8a66bf4",
+      "cita_ubicacion": "BCRA Central de Deudores Deudas/30502281662 (RAYEN CURA S.A.I.C.) + ar.verallia.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "rigolleau-sa",
+    "razon_social": "Cristalerías Rigolleau S.A.",
+    "cuit": "30-50052693-5",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.rigolleau.com.ar/",
+    "hechos_verificables": "Histórico fabricante argentino de vidrio con planta en Berazategui (Buenos Aires) orientada a envases de vidrio alimentario, medicinal y cosmético, además de cristalería de mesa.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-rigolleau",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-50052693-5 (Cristalerías Rigolleau S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500526935",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:c4da1e15bb9c5f80217a0b5dcfc478674b9875330612bd5b43ef0baadab1d875",
+      "cita_ubicacion": "BCRA Central de Deudores Deudas/30500526935 (RIGOLLEAU SA) + rigolleau.com.ar",
+      "confianza": "alta"
+    }
   }
 ]

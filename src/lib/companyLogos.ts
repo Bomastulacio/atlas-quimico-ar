@@ -275,11 +275,11 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   "maprimed-sa": {
     "empresaId": "maprimed-sa",
     "src": "/logos/empresas/maprimed-sa.png",
-    "width": 70,
-    "height": 61,
+    "width": 160,
+    "height": 53,
     "surface": "light",
-    "sha256": "sha256:a38f0b6aeaa306accb35fb56361c718148ffc7470ffbb48c6f625119abb81a4a",
-    "sourceUrl": "https://www.maprimed.com/images/Maprimed-logo-aniversario.png",
+    "sha256": "sha256:ed77e982e7281fe4f5c4af871cf66df97c539750d6c58ba624875c1f86420c21",
+    "sourceUrl": "https://www.insudpharma.com/wp-content/themes/insudpharma/images/Logo.png",
     "originKind": "official_site"
   },
   "druetta-hnos-sa": {
@@ -580,6 +580,56 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "surface": "dark",
     "sha256": "sha256:fcf97cf6ebee517623ece638c412a79e21c61f7cb80cbd4b78d3bb3ff7e919ed",
     "sourceUrl": "https://algoservicios.com.ar/wp-content/uploads/2020/03/Logoblanco.png",
+    "originKind": "official_site"
+  },
+  "bunge-argentina-sa": {
+    "empresaId": "bunge-argentina-sa",
+    "src": "/logos/empresas/bunge-argentina-sa.png",
+    "width": 160,
+    "height": 37,
+    "surface": "light",
+    "sha256": "sha256:3434a4470229eb081bfe7001163185f9056e1e9e8379f82c445c20ec2c69475d",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Bunge_Limited_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "fabricaciones-militares-sau": {
+    "empresaId": "fabricaciones-militares-sau",
+    "src": "/logos/empresas/fabricaciones-militares-sau.png",
+    "width": 160,
+    "height": 37,
+    "surface": "light",
+    "sha256": "sha256:6c9f0be1c331b48614e96c9a196322e81069b964de2ce4753ca794003b722fd8",
+    "sourceUrl": "https://www.fm.gob.ar/img/logo-fm.png",
+    "originKind": "official_site"
+  },
+  "vasa-sa": {
+    "empresaId": "vasa-sa",
+    "src": "/logos/empresas/vasa-sa.png",
+    "width": 100,
+    "height": 25,
+    "surface": "light",
+    "sha256": "sha256:021babca0655244632a09a61fc6ebd40d24040f7c29e5438c8566e42e20f17a6",
+    "sourceUrl": "https://www.vasa.com.ar/wp-content/uploads/2025/03/Logo-VASA-Header-100x25.png",
+    "originKind": "official_site"
+  },
+  "rayen-cura-verallia-saic": {
+    "empresaId": "rayen-cura-verallia-saic",
+    "src": "/logos/empresas/rayen-cura-verallia-saic.png",
+    "width": 32,
+    "height": 31,
+    "surface": "light",
+    "sha256": "sha256:e9865ca7d704a00ad7906adf935b408a92967250208ce467748ec1fdb5b0086b",
+    "sourceUrl": "https://ar.verallia.com/favicon.ico?v=2",
+    "originKind": "official_site"
+  },
+  "rigolleau-sa": {
+    "empresaId": "rigolleau-sa",
+    "src": "/logos/empresas/rigolleau-sa.png",
+    "width": 160,
+    "height": 83,
+    "surface": "light",
+    "sha256": "sha256:29fb695d91f18e00e5ea91a63925815617c16cd4567e45576d2f6593714e913b",
+    "sourceUrl": "https://www.rigolleau.com.ar/wp-content/uploads/2023/08/rigolleau-logo-base.svg",
     "originKind": "official_site"
   },
   "minera-del-altiplano-sa": {

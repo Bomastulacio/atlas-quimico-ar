@@ -1889,5 +1889,67 @@
       "cita_ubicacion": "Ternium S.A. Form 20-F FY2025 Item 5 Operating Results (Southern Region steel shipments: 1,806 kt in 2024)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-sulfurico-ssp-nacional-2024",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "fm-gob-ar-institucional",
+        "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+        "url": "https://www.fm.gob.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+        "cita_ubicacion": "Sin serie física anual abierta en INDEC/SAGyP para H2SO4 y SSP",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "fm-gob-ar-institucional",
+      "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+      "url": "https://www.fm.gob.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+      "cita_ubicacion": "Declaración explícita sin_datos: sin serie física abierta anual oficial",
+      "confianza": "media"
+    }
+  },
+  {
+    "registro_id": "prod-vidrio-nacional-2024",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "vasa-institucional",
+        "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+        "url": "https://www.vasa.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+        "cita_ubicacion": "Sin serie física anual abierta en toneladas en INDEC para vidrio plano y envases",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "Declaración explícita sin_datos: INDEC publica solo IPI agregado sin tonelaje físico",
+      "confianza": "media"
+    }
   }
 ]

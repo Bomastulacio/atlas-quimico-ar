@@ -2247,5 +2247,227 @@
       "cita_ubicacion": "Portal oficial Algoservicios S.A.: operación de desmotadoras y sede en Bandera (Colón 355, Depto. Belgrano)",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "bunge-complejo-ramallo",
+    "empresa_id": "bunge-argentina-sa",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "provincia_id": "06",
+    "departamento_id": "06665",
+    "nombre": "Complejo Industrial Ramallo (SPS Fosfatados)",
+    "localidad": "Ramallo",
+    "lat": -33.4557,
+    "lon": -60.0461,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año SSP",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bunge-ar-institucional",
+        "fuente": "Bunge Argentina S.A.: portal institucional, Complejo Industrial Ramallo y línea SPS Ramallo",
+        "url": "https://www.bunge.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:1abf3e530e214d39c25fca17f1acc8348ffcab7bdb368ec0a3f0e4b285f8981c",
+        "cita_ubicacion": "bunge.ar — sin cifra de capacidad nominal publicada en memoria auditada primaria",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bunge-ar-institucional",
+      "fuente": "Bunge Argentina S.A.: portal institucional, Complejo Industrial Ramallo y línea SPS Ramallo",
+      "url": "https://www.bunge.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:1abf3e530e214d39c25fca17f1acc8348ffcab7bdb368ec0a3f0e4b285f8981c",
+      "cita_ubicacion": "bunge.ar — Complejo Industrial Ramallo (Depto. Ramallo 06665, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "fm-rio-tercero-quimica",
+    "empresa_id": "fabricaciones-militares-sau",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "provincia_id": "14",
+    "departamento_id": "14161",
+    "nombre": "Fábrica Militar Río Tercero (Planta Química H2SO4)",
+    "localidad": "Río Tercero",
+    "lat": -32.1617,
+    "lon": -64.1445,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año H2SO4",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fm-gob-ar-institucional",
+        "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+        "url": "https://www.fm.gob.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+        "cita_ubicacion": "fm.gob.ar — sin cifra oficial de capacidad anual publicada en portal primario",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fm-gob-ar-institucional",
+      "fuente": "Fabricaciones Militares S.A.U.: portal oficial y Fábrica Militar Río Tercero (División Química)",
+      "url": "https://www.fm.gob.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:0038ddb0ec090480b73b446fd7b2633a5ae75b1210768782e1fb699f76d3a730",
+      "cita_ubicacion": "fm.gob.ar — Fábrica Militar Río Tercero (Depto. Tercero Arriba 14161, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "vasa-planta-los-cardales",
+    "empresa_id": "vasa-sa",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "06",
+    "departamento_id": "06266",
+    "nombre": "Planta VASA Los Cardales (Horno Float 2)",
+    "localidad": "Los Cardales",
+    "lat": -34.3303,
+    "lon": -58.9873,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día vidrio Float",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "vasa-institucional",
+        "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+        "url": "https://www.vasa.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+        "cita_ubicacion": "vasa.com.ar — horno Float 2 RP 6 Km 179,4 sin cifra nominal única en documento primario descargado",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "vasa.com.ar — Planta Los Cardales (Depto. Exaltación de la Cruz 06266, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "vasa-planta-llavallol",
+    "empresa_id": "vasa-sa",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "06",
+    "departamento_id": "06490",
+    "nombre": "Planta VASA Llavallol (Horno Float 1)",
+    "localidad": "Llavallol",
+    "lat": -34.7996,
+    "lon": -58.4282,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día vidrio Float",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "vasa-institucional",
+        "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+        "url": "https://www.vasa.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+        "cita_ubicacion": "vasa.com.ar — planta histórica Float 1 sin capacidad aislada en memoria auditada",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "vasa-institucional",
+      "fuente": "VASA (Vidriería Argentina S.A.): plantas industriales Llavallol y Los Cardales (vidrio Float)",
+      "url": "https://www.vasa.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:fe9726afc3d090aa61e86bf1f0c589f542985e7964c6de76dca7ba086543c506",
+      "cita_ubicacion": "vasa.com.ar — Planta Llavallol (Depto. Lomas de Zamora 06490, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "verallia-rodeo-de-la-cruz",
+    "empresa_id": "rayen-cura-verallia-saic",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "50",
+    "departamento_id": "50028",
+    "nombre": "Planta Verallia Argentina (Rodeo de la Cruz)",
+    "localidad": "Rodeo de la Cruz",
+    "lat": -32.9217,
+    "lon": -68.7427,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año envases de vidrio",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "verallia-ar-institucional",
+        "fuente": "Verallia Argentina (Rayén Cura S.A.I.C.): planta Rodeo de la Cruz, Guaymallén, Mendoza",
+        "url": "https://ar.verallia.com/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:5a6731f37d113d7924bc64e1f41cbf48e44abed8a77fa5af58b2a9d9e12d2d08",
+        "cita_ubicacion": "ar.verallia.com — 3 hornos operativos en Mendoza sin tonelaje nominal desagregado en portal local",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "verallia-ar-institucional",
+      "fuente": "Verallia Argentina (Rayén Cura S.A.I.C.): planta Rodeo de la Cruz, Guaymallén, Mendoza",
+      "url": "https://ar.verallia.com/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:5a6731f37d113d7924bc64e1f41cbf48e44abed8a77fa5af58b2a9d9e12d2d08",
+      "cita_ubicacion": "ar.verallia.com — Carril Nacional 6070, Rodeo de la Cruz (Depto. Guaymallén 50028, Mendoza)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "rigolleau-planta-berazategui",
+    "empresa_id": "rigolleau-sa",
+    "producto_id": "vidrio-industrial",
+    "provincia_id": "06",
+    "departamento_id": "06091",
+    "nombre": "Planta Cristalerías Rigolleau (Berazategui)",
+    "localidad": "Berazategui",
+    "lat": -34.7637,
+    "lon": -58.2125,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año envases y cristalería",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "rigolleau-institucional",
+        "fuente": "Cristalerías Rigolleau S.A.: planta industrial Berazategui (envases y cristalería)",
+        "url": "https://www.rigolleau.com.ar/",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dee3a7f4d288665257269aeb5fa331ac867dbdcc4b15ece269c936583e25157d",
+        "cita_ubicacion": "rigolleau.com.ar — sin cifra de capacidad anual en balance público descargado",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rigolleau-institucional",
+      "fuente": "Cristalerías Rigolleau S.A.: planta industrial Berazategui (envases y cristalería)",
+      "url": "https://www.rigolleau.com.ar/",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:dee3a7f4d288665257269aeb5fa331ac867dbdcc4b15ece269c936583e25157d",
+      "cita_ubicacion": "rigolleau.com.ar — Lisandro de la Torre 1651 (Depto. Berazategui 06091, Buenos Aires)",
+      "confianza": "alta"
+    }
   }
 ]

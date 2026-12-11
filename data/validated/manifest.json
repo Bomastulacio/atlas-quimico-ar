@@ -1,65 +1,65 @@
 {
   "version_esquema": "1.0.0",
-  "generado_en": "2026-12-09T20:05:42.602Z",
+  "generado_en": "2026-12-10T14:43:22.812Z",
   "origen": "supabase",
   "es_ejemplo": false,
   "nota": "Dataset oficial sincronizado íntegramente desde Supabase.",
   "tablas": {
     "fuentes": {
-      "registros": 183,
-      "hash": "sha256:a9c586724298fa10c3690f11abcceb909c6a34013572df4a20b9a0e8ff1b4570"
+      "registros": 196,
+      "hash": "sha256:97b029d533a17d698d42bb070f113b912294c97da2cc987f07f9ff939f6d106a"
     },
     "provincias": {
       "registros": 24,
       "hash": "sha256:689e2964cd1822d8d7ace72e442c63fe0417bebeeda0e8f46a79233205f9fcca"
     },
     "departamentos": {
-      "registros": 45,
-      "hash": "sha256:7241daf526d8f3a5104b2c5365cf84babffa824633e7014ca9c585ea8f879b81"
+      "registros": 50,
+      "hash": "sha256:c7c8071f02db00d697de4a41d5ca8a2d4462af2302df605cd435c578cac65ed0"
     },
     "productos": {
-      "registros": 25,
-      "hash": "sha256:7aa5441faf4fcc7224ed90f15a031db9eca450e1aae7885c549fcf505df8cc50"
+      "registros": 27,
+      "hash": "sha256:d3e679c3db96208713bc7646c60ef595974e563f3515133694f6a54e3a3ab10d"
     },
     "productos_zonas": {
-      "registros": 53,
-      "hash": "sha256:0c56757b31df42a7dfb5ce836d76bae52b06a1c8064d6f5a60e336abee12ebb5"
+      "registros": 59,
+      "hash": "sha256:67ec4ac895dd8e9a0f4939c4ad0819dc3a4e99f0041fd02266757a3abc9cc272"
     },
     "procesos": {
-      "registros": 34,
-      "hash": "sha256:84195063dd9c517cc4186f3426731030815ead5da4a6f342e0ba908eede6a432"
+      "registros": 36,
+      "hash": "sha256:a962bd1579248d37b8354e7cd62f3287357f431d0b7a335a3376067d12b505f5"
     },
     "pasos_proceso": {
-      "registros": 171,
-      "hash": "sha256:f981037e1343e8ab1c2b823a941266715e8b710e70da23e406ad1d7fbdd8c26d"
+      "registros": 181,
+      "hash": "sha256:4e3eac3f715640058db593be21fdbe464463beae7e1540ed354603a2514a4f84"
     },
     "conexiones_proceso": {
-      "registros": 172,
-      "hash": "sha256:dd016f2c29a83afdd872b4ea6d826a9f0cbffaffe94af56f69f75afc60ed0522"
+      "registros": 180,
+      "hash": "sha256:91a2dcf5df7bc436c4f71ad5443c1f0d729dd62f1e073d487d1c6400186d3cfd"
     },
     "empresas": {
-      "registros": 63,
-      "hash": "sha256:ac5062cc104e694259b9ea96229e0cdb480910cb1180104f5368ea1880465676"
+      "registros": 68,
+      "hash": "sha256:734da2e255247451b7d3015182fa14dc504ff4335dc5a1f9357f8c842b5e6c71"
     },
     "plantas": {
-      "registros": 62,
-      "hash": "sha256:e95177bee0a507c9ac1636effa30f5e4ba85e36303f0d9bcf7c03ff1496e027e"
+      "registros": 68,
+      "hash": "sha256:ac34710fc21493ae8723bd7aa269fd62890449e44b6e72287e6f4c7ad0ab9af1"
     },
     "unidades_planta": {
-      "registros": 82,
-      "hash": "sha256:acb154702906facab97ecb7e829cf27de2b3adfc877274015190bcf0cb62174c"
+      "registros": 88,
+      "hash": "sha256:48c8792b194e1574b7ea3266bc1536da933f62121ad049e4e3a69490652d0e85"
     },
     "vinculos_b2b": {
       "registros": 41,
       "hash": "sha256:34ae4a2132b1f02196de8af8a6c6d9a7db3d04a7d146c90762884e0cd2a2fcae"
     },
     "produccion": {
-      "registros": 61,
-      "hash": "sha256:63bf98310d0391ae46847b5a7356a1c25a88a22e4f56b5747d21a0964ace4d79"
+      "registros": 63,
+      "hash": "sha256:031578ce7d3c98043914367a8170ba6a7de620f359b3731cb0137b99dc5affbb"
     },
     "comercio_exterior": {
-      "registros": 125,
-      "hash": "sha256:97bc9e9462b533a9d49f2cb3678572a3ee98e8d0ccedfe905f0ed650d5867106"
+      "registros": 134,
+      "hash": "sha256:197df61871fed2e8b87d0fde4bb94097664c708683c0eb01855adbde6b950616"
     }
   }
 }

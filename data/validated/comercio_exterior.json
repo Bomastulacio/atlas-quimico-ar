@@ -7748,5 +7748,563 @@
       "cita_ubicacion": "UN Comtrade Argentina 2024 HS 7207 (semielaborados/planchones, flow M: 128.113.029 kg / USD 76.019.685 CIF)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-sulfurico-hs2807-2024-usd",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "anio": 2024,
+    "ncm_codigo": "2807",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=2807 (sin flujo X agregado en corte 2024)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 24.05,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=2807 flowCode=M primaryValue=24045969.56 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=2807 — requiere ambos flujos para saldo exacto",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 2807 (Ácido sulfúrico; óleum)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-sulfurico-hs2807-2024-vol",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "anio": 2024,
+    "ncm_codigo": "2807",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=2807 (sin flujo X en corte 2024)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 164294,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=2807 flowCode=M netWgt=164294336.89 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=2807",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 2807 peso neto",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-sulfurico-hs2807-2023-usd",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "anio": 2023,
+    "ncm_codigo": "2807",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 0.01,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-opcion-a-2023",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+        "cita_ubicacion": "UN Comtrade 2023 reporterCode=32 cmdCode=2807 flowCode=X primaryValue=7996.08 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 12.12,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-opcion-a-2023",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+        "cita_ubicacion": "UN Comtrade 2023 reporterCode=32 cmdCode=2807 flowCode=M primaryValue=12119610.36 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -12.11,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-opcion-a-2023",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+        "cita_ubicacion": "UN Comtrade 2023 cmdCode=2807: X (0,01 M) - M (12,12 M) = -12,11 M USD",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-opcion-a-2023",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2023 — Argentina HS 2807",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-fosfatados-hs3103-2024-usd",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "anio": 2024,
+    "ncm_codigo": "3103",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=3103 (sin flujo X registrado)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 57.54,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=3103 flowCode=M primaryValue=57543475.39 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=3103",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 3103 (Abonos minerales fosfatados)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-fosfatados-hs3103-2024-vol",
+    "producto_id": "acido-sulfurico-fosfatados",
+    "anio": 2024,
+    "ncm_codigo": "3103",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=3103",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 132038,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=3103 flowCode=M netWgt=132038047.95 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=3103",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 3103 peso neto",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-vidrio-hs7010-2024-usd",
+    "producto_id": "vidrio-industrial",
+    "anio": 2024,
+    "ncm_codigo": "7010",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 20.16,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=7010 flowCode=X primaryValue=20164450.25 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 37.44,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=7010 flowCode=M primaryValue=37442115.68 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -17.28,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=7010: X (20,16 M) - M (37,44 M) = -17,28 M USD",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 7010 (Botellas, frascos y envases de vidrio)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-vidrio-hs7010-2024-vol",
+    "producto_id": "vidrio-industrial",
+    "anio": 2024,
+    "ncm_codigo": "7010",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 32103,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=7010 flowCode=X netWgt=32103053.5 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=7010 flowCode=M netWgt=null",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=7010",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 7010 peso neto exportado",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-vidrio-hs7010-2023-usd",
+    "producto_id": "vidrio-industrial",
+    "anio": 2023,
+    "ncm_codigo": "7010",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 35.5,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-opcion-a-2023",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+        "cita_ubicacion": "UN Comtrade 2023 reporterCode=32 cmdCode=7010 flowCode=X primaryValue=35502851.86 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 47.3,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-opcion-a-2023",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+        "cita_ubicacion": "UN Comtrade 2023 reporterCode=32 cmdCode=7010 flowCode=M primaryValue=47296460.81 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -11.79,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-opcion-a-2023",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+        "cita_ubicacion": "UN Comtrade 2023 cmdCode=7010: X (35,50 M) - M (47,30 M) = -11,79 M USD",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-opcion-a-2023",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:dd2605cd20b1576f07242042e0b14889b48f6d3b5c6074262b4e805c09e2c57d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2023 — Argentina HS 7010",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-vidrio-hs7005-2024-usd",
+    "producto_id": "vidrio-industrial",
+    "anio": 2024,
+    "ncm_codigo": "7005",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=7005 (sin flujo X agregado en corte 2024)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 4.38,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 reporterCode=32 cmdCode=7005 flowCode=M primaryValue=4382785.54 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-opcion-a-2024",
+        "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+        "fecha_descarga": "2026-12-10",
+        "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+        "cita_ubicacion": "UN Comtrade 2024 cmdCode=7005",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-opcion-a-2024",
+      "fuente": "UN Comtrade API Pública v1: comercio exterior de Argentina HS 2807, 3103, 7005 y 7010 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2807,3103,7005,7010",
+      "fecha_descarga": "2026-12-10",
+      "hash": "sha256:3ff71ad36ff1361ade786c6ef74eb4cd282d45d903668fefecd8c66501363b8d",
+      "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 7005 (Vidrio flotado plano)",
+      "confianza": "alta"
+    }
   }
 ]

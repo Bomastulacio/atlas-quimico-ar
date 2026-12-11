@@ -403,5 +403,50 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Cabecera terrestre de la Cuenca Austral (Río Cullen / Cañadón Alfa): acondicionamiento de gas natural y fraccionamiento de GLP y gasolina natural."
+  },
+  {
+    "departamento_id": "14161",
+    "provincia_id": "14",
+    "nombre": "Tercero Arriba",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo químico de Río Tercero (Depto. Tercero Arriba, Córdoba): sede de la División Química de Fábrica Militar Río Tercero (F.M.S.A.U.), productor estatal de ácido sulfúrico (H2SO4), óleum y derivados nitrogenados."
+  },
+  {
+    "departamento_id": "06490",
+    "provincia_id": "06",
+    "nombre": "Lomas de Zamora",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Localidad de Llavallol (Partido de Lomas de Zamora, Buenos Aires): sede histórica de la planta Float 1 de Vidriería Argentina S.A. (VASA, joint venture NSG Group / Saint-Gobain)."
+  },
+  {
+    "departamento_id": "06266",
+    "provincia_id": "06",
+    "nombre": "Exaltación de la Cruz",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Localidad de Los Cardales (RP 6 Km 179,4, Exaltación de la Cruz, Buenos Aires): sede de la planta Float 2 de Vidriería Argentina S.A. (VASA) para vidrio plano arquitectónico y automotriz."
+  },
+  {
+    "departamento_id": "06091",
+    "provincia_id": "06",
+    "nombre": "Berazategui",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Berazategui (Lisandro de la Torre 1651, Buenos Aires): sede industrial histórica de Cristalerías Rigolleau S.A. dedicada a envases y artículos de vidrio."
+  },
+  {
+    "departamento_id": "50028",
+    "provincia_id": "50",
+    "nombre": "Guaymallén",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Distrito Rodeo de la Cruz (Carril Nacional 6070, Guaymallén, Mendoza): sede de los 3 hornos de envases de vidrio de Rayén Cura S.A.I.C. (Verallia Argentina) orientados a la vitivinicultura y olivicultura."
   }
 ]

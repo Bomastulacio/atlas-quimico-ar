@@ -248,5 +248,25 @@
     "descripcion_corta": "Acero plano laminado obtenido en Ramallo (Planta General Savio) por ruta integrada coquería, sinterización, alto horno (BF), acería al oxígeno (BOF) y colada continua.",
     "mdx_slug": "siderurgia-acero",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "acido-sulfurico-fosfatados",
+    "nombre": "Ácido sulfúrico y fosfatados (SSP)",
+    "categoria": "fertilizantes",
+    "formula_quimica": "H2SO4 / Ca(H2PO4)2",
+    "icono_id": "sulfurico-fosfato",
+    "descripcion_corta": "Síntesis de ácido sulfúrico por doble contacto (DCDA) en Río Tercero y acidulación de roca fosfórica a superfosfato simple (SPS) en Ramallo.",
+    "mdx_slug": "acido-sulfurico-fosfatados",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "vidrio-industrial",
+    "nombre": "Vidrio industrial (plano Float y envases)",
+    "categoria": "mineria_quimica",
+    "formula_quimica": "Na2O·CaO·6SiO2",
+    "icono_id": "vidrio-float",
+    "descripcion_corta": "Fusión de vidrio sódico-cálcico a 1.550 °C a partir de arena silícea, Soda Solvay y caliza: vidrio plano Float en Buenos Aires y envases en Mendoza y Berazategui.",
+    "mdx_slug": "vidrio-industrial",
+    "estado_mvp": "validado"
   }
 ]
