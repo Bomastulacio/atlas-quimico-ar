@@ -7622,7 +7622,7 @@
         "anio": 2024,
         "fuente_id": "se-biocombustibles-2026",
         "fuente": "Estadísticas oficiales de Producción, Ventas y Exportaciones de Biodiésel y Bioetanol",
-        "url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/bio/estadisticas_biocombustibles.xls",
+        "url": "https://www.argentina.gob.ar/economia/energia/hidrocarburos/biocombustibles",
         "fecha_descarga": "2026-11-25",
         "hash": "sha256:57bdb23af88de8b8cf6eee977e24141725d6f63b15facf196e34f63364e73ffb",
         "cita_ubicacion": "estadisticas_biocombustibles.xls hoja RESUMEN BIODIESEL fila 23 (2024)",
@@ -7636,7 +7636,7 @@
       "anio": 2024,
       "fuente_id": "se-biocombustibles-2026",
       "fuente": "Estadísticas oficiales de Producción, Ventas y Exportaciones de Biodiésel y Bioetanol",
-      "url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/bio/estadisticas_biocombustibles.xls",
+      "url": "https://www.argentina.gob.ar/economia/energia/hidrocarburos/biocombustibles",
       "fecha_descarga": "2026-11-25",
       "hash": "sha256:57bdb23af88de8b8cf6eee977e24141725d6f63b15facf196e34f63364e73ffb",
       "cita_ubicacion": "estadisticas_biocombustibles.xls hoja RESUMEN BIODIESEL fila 23 (2024)",
@@ -7855,9 +7855,9 @@
         "anio": 2020,
         "fuente_id": "se-bioetanol-total-csv",
         "fuente": "Bioetanol: producción y ventas (total país, desagregado por maíz y caña de azúcar)",
-        "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/e5478cfe-b3ff-4fc7-a564-18cbe4752ad4/download/bioetanol-produccin-y-ventas-total-pas-.csv",
-        "fecha_descarga": "2026-11-26",
-        "hash": "sha256:83cd1c183ede6f2e065743ce18adfe1554b0141c64a5804b0e116f988abd6adc",
+        "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc/resource/2e655417-627a-434f-a5f6-3bf2f1465530/download/bioetanol_produccion_y_ventas_total_pais.csv",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:d7c8715e25b879e3fb8e310bf0624d19cbf3ddb688e7a10c024dff4b753a5d52",
         "cita_ubicacion": "Secretaría de Energía: bioetanol de maíz 423.575 m3 (2020) y 553.829 m3 (2019)",
         "confianza": "alta"
       }
@@ -7869,9 +7869,9 @@
       "anio": 2020,
       "fuente_id": "se-bioetanol-total-csv",
       "fuente": "Bioetanol: producción y ventas (total país, desagregado por maíz y caña de azúcar)",
-      "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/e5478cfe-b3ff-4fc7-a564-18cbe4752ad4/download/bioetanol-produccin-y-ventas-total-pas-.csv",
-      "fecha_descarga": "2026-11-26",
-      "hash": "sha256:83cd1c183ede6f2e065743ce18adfe1554b0141c64a5804b0e116f988abd6adc",
+      "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc/resource/2e655417-627a-434f-a5f6-3bf2f1465530/download/bioetanol_produccion_y_ventas_total_pais.csv",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:d7c8715e25b879e3fb8e310bf0624d19cbf3ddb688e7a10c024dff4b753a5d52",
       "cita_ubicacion": "Secretaría de Energía: bioetanol de maíz 423.575 m3 (2020) y 553.829 m3 (2019)",
       "confianza": "alta"
     }
@@ -7919,9 +7919,9 @@
         "anio": 2020,
         "fuente_id": "se-bioetanol-total-csv",
         "fuente": "Bioetanol: producción y ventas (total país, desagregado por maíz y caña de azúcar)",
-        "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/e5478cfe-b3ff-4fc7-a564-18cbe4752ad4/download/bioetanol-produccin-y-ventas-total-pas-.csv",
-        "fecha_descarga": "2026-11-26",
-        "hash": "sha256:83cd1c183ede6f2e065743ce18adfe1554b0141c64a5804b0e116f988abd6adc",
+        "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc/resource/2e655417-627a-434f-a5f6-3bf2f1465530/download/bioetanol_produccion_y_ventas_total_pais.csv",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:d7c8715e25b879e3fb8e310bf0624d19cbf3ddb688e7a10c024dff4b753a5d52",
         "cita_ubicacion": "bioetanol-produccin-y-ventas-total-pas-.csv",
         "confianza": "alta"
       }
@@ -7933,9 +7933,9 @@
       "anio": 2020,
       "fuente_id": "se-bioetanol-total-csv",
       "fuente": "Bioetanol: producción y ventas (total país, desagregado por maíz y caña de azúcar)",
-      "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/e5478cfe-b3ff-4fc7-a564-18cbe4752ad4/download/bioetanol-produccin-y-ventas-total-pas-.csv",
-      "fecha_descarga": "2026-11-26",
-      "hash": "sha256:83cd1c183ede6f2e065743ce18adfe1554b0141c64a5804b0e116f988abd6adc",
+      "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc/resource/2e655417-627a-434f-a5f6-3bf2f1465530/download/bioetanol_produccion_y_ventas_total_pais.csv",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:d7c8715e25b879e3fb8e310bf0624d19cbf3ddb688e7a10c024dff4b753a5d52",
       "cita_ubicacion": "bioetanol-produccin-y-ventas-total-pas-.csv",
       "confianza": "alta"
     }

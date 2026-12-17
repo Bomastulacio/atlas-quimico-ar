@@ -235,11 +235,11 @@
     "nombre": "Estadísticas oficiales de Producción, Ventas y Exportaciones de Biodiésel y Bioetanol",
     "organismo": "Secretaría de Energía de la Nación",
     "tipo": "oficial",
-    "url": "https://www.energia.gob.ar/contenidos/archivos/Reorganizacion/informacion_del_mercado/mercado_hidrocarburos/bio/estadisticas_biocombustibles.xls",
+    "url": "https://www.argentina.gob.ar/economia/energia/hidrocarburos/biocombustibles",
     "fecha_descarga": "2026-11-25",
     "hash": "sha256:57bdb23af88de8b8cf6eee977e24141725d6f63b15facf196e34f63364e73ffb",
     "archivo_raw": null,
-    "notas": "Hoja RESUMEN BIODIESEL (toneladas 2008-2025): 1.909.618 t (2022), 831.269 t (2023), 1.162.697 t (2024) y 972.202 t prov. (2025)."
+    "notas": "Hoja RESUMEN BIODIESEL (toneladas 2008-2025): 1.909.618 t (2022), 831.269 t (2023), 1.162.697 t (2024) y 972.202 t prov. (2025). Portal oficial vigente de Secretaría de Energía."
   },
   {
     "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
@@ -444,9 +444,9 @@
     "nombre": "Bioetanol: producción y ventas (total país, desagregado por maíz y caña de azúcar)",
     "organismo": "Secretaría de Energía de la Nación (datos.energia.gob.ar)",
     "tipo": "oficial",
-    "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/e5478cfe-b3ff-4fc7-a564-18cbe4752ad4/download/bioetanol-produccin-y-ventas-total-pas-.csv",
-    "fecha_descarga": "2026-11-26",
-    "hash": "sha256:83cd1c183ede6f2e065743ce18adfe1554b0141c64a5804b0e116f988abd6adc",
+    "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc/resource/2e655417-627a-434f-a5f6-3bf2f1465530/download/bioetanol_produccion_y_ventas_total_pais.csv",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:d7c8715e25b879e3fb8e310bf0624d19cbf3ddb688e7a10c024dff4b753a5d52",
     "archivo_raw": null,
     "notas": "Serie mensual oficial en m3 de bioetanol de maíz y bioetanol de caña de azúcar (2016-2020 completos)."
   },
@@ -455,11 +455,11 @@
     "nombre": "Bioetanol: detalle de cupos asignados, producción y ventas por empresa y provincia",
     "organismo": "Secretaría de Energía de la Nación (datos.energia.gob.ar)",
     "tipo": "oficial",
-    "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/0df1eeda-854b-44b0-8ea6-1a537f167fa4/download/bioetanol.csv",
+    "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc",
     "fecha_descarga": "2026-11-26",
     "hash": "sha256:0ca08a9f96046a4e3aab458e61a9011ef3d21c65bde6185398a1310ee44f530d",
     "archivo_raw": null,
-    "notas": "Registro nominal de elaboradoras de bioetanol por localidad y provincia (Bioetanol Río Cuarto S.A., Promaíz S.A., Compañía Bioenergética La Florida S.A., etc.)."
+    "notas": "Registro nominal de elaboradoras de bioetanol por localidad y provincia (Bioetanol Río Cuarto S.A., Promaíz S.A., Compañía Bioenergética La Florida S.A., etc.). Dataset vigente en datos.energia.gob.ar tras migración de UUID CKAN."
   },
   {
     "fuente_id": "eu-bref-polymers",

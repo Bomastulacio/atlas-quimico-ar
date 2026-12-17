@@ -328,7 +328,7 @@
       "anio": 2026,
       "fuente_id": "se-bioetanol-empresas-csv",
       "fuente": "Bioetanol: detalle de cupos asignados, producción y ventas por empresa y provincia",
-      "url": "https://datos.energia.gob.ar/dataset/5ce77ad1-c729-42cd-a8b5-2407de005e5b/resource/0df1eeda-854b-44b0-8ea6-1a537f167fa4/download/bioetanol.csv",
+      "url": "https://datos.energia.gob.ar/dataset/a52e7b78-ab62-41d5-8b14-075f50e2d1bc",
       "fecha_descarga": "2026-11-26",
       "hash": "sha256:0ca08a9f96046a4e3aab458e61a9011ef3d21c65bde6185398a1310ee44f530d",
       "cita_ubicacion": "bioetanol.csv (Compañía Bioenergética La Florida S.A., La Florida, Tucumán) · Verificación CUIT 30-71095985-0 vía API oficial BCRA (bcra-cuit-bioenergetica-la-florida)",
