@@ -360,6 +360,47 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.rigolleau.com.ar/'],
     domain: 'rigolleau.com.ar',
   },
+  'insuga-sa': {
+    directUrls: [
+      'https://insuga.com.ar/wp-content/uploads/2021/06/insuga.png',
+      'https://grupoinsuga.com/wp-content/uploads/2024/07/logo-insuga.svg',
+    ],
+    webPages: ['https://insuga.com.ar/', 'https://grupoinsuga.com/'],
+    domain: 'grupoinsuga.com',
+  },
+  'insuga-chaco-sa': {
+    aliasTo: 'insuga-sa',
+  },
+  'diamond-protein-sa': {
+    aliasTo: 'insuga-sa',
+  },
+  'protegras-srl': {
+    directUrls: ['https://protegras.com.ar/wp-content/uploads/2021/07/Protegras_logO-HZ.png'],
+    webPages: ['https://protegras.com.ar/'],
+    domain: 'protegras.com.ar',
+  },
+  'evasio-marmetto-sa': {
+    domain: 'evasiomarmetto.com.ar',
+  },
+  'quilmes-saicag': {
+    wikimediaFiles: ['File:Quilmes Logo.svg', 'File:Cerveceria quilmes textlogo.svg', 'File:Quilmes Logo Nuevo.png'],
+    webPages: ['https://www.cerveceriaymalteriaquilmes.com/'],
+    domain: 'cerveceriaymalteriaquilmes.com',
+  },
+  'malteria-pampa-sa': {
+    aliasTo: 'quilmes-saicag',
+  },
+  'ccu-cicsa-sa': {
+    wikimediaFiles: ['File:CCU_logo_(2018).svg', 'File:Logo_de_CCU.svg'],
+    webPages: ['https://www.ccu.com.ar/', 'https://www.ccu.cl/'],
+    domain: 'ccu.com.ar',
+  },
+  'boortmalt-argentina-sau': {
+    wikimediaFiles: ['File:Boortmalt.svg'],
+    directUrls: ['https://www.boortmalt.com/sites/default/files/logo.png'],
+    webPages: ['https://www.boortmalt.com/'],
+    domain: 'boortmalt.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

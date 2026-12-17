@@ -32,6 +32,10 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'aceite-oliva',
   'farmoquimica-ifa',
   'galvanizado-caliente',
+  'acido-sulfurico-fosfatados',
+  'vidrio-industrial',
+  'rendering-sebo-oleoquimica',
+  'malteria-cerveceria',
 ]);
 
 export function getPlantLocalActivity(
@@ -417,6 +421,145 @@ export function getPlantLocalActivity(
         'Planta desmotadora y base operativa algodonera de Algoservicios S.A. (ASSA) en Bandera (Depto. Belgrano, primer departamento productor de algodón de Santiago del Estero).',
       hasExact3D: true,
       preferredProcesoId: 'algodon-desmote-refinacion-celulosa',
+    };
+  }
+
+  // Rendering industrial, sebo y harinas proteicas (Grupo Insuga, Protegras y Evasio Marmetto)
+  if (id === 'insuga-planta-recreo') {
+    return {
+      badge: 'Rendering · Insuga',
+      summary:
+        'Planta fundacional de Insuga S.A. (Grupo Insuga, desde 1962) en Recreo (RP 70 Km 2): dry rendering continuo de subproductos cárnicos hacia sebo industrial, harinas de carne y hueso y refinería de grasas bovinas.',
+      hasExact3D: true,
+      preferredProcesoId: 'rendering-seco-continuo-sebo-harina',
+    };
+  }
+  if (id === 'insuga-chaco-puerto-tirol') {
+    return {
+      badge: 'Rendering · Insuga Chaco',
+      summary:
+        'Planta de Insuga Chaco S.A. en el Parque Industrial Puerto Tirol (SENASA N° 4926): sebería incomestible, grasería comestible, harina de carne y hueso y división de alimentos balanceados (Insuga Pet Food).',
+      hasExact3D: true,
+      preferredProcesoId: 'rendering-seco-continuo-sebo-harina',
+    };
+  }
+  if (id === 'diamond-protein-aldea-brasilera') {
+    return {
+      badge: 'Rendering · Diamond',
+      summary:
+        'Planta de Diamond Protein S.A. (Grupo Insuga) en Aldea Brasilera (RN 11 Km 20,5): rendering de subproductos cárnicos del corredor mesopotámico hacia harinas proteicas y sebo industrial.',
+      hasExact3D: true,
+      preferredProcesoId: 'rendering-seco-continuo-sebo-harina',
+    };
+  }
+  if (id === 'protegras-puerto-diamante') {
+    return {
+      badge: 'Rendering avícola',
+      summary:
+        'Planta de Protegras S.R.L. en el predio del Ente Autárquico Puerto Diamante: valorización de subproductos avícolas hacia harina de vísceras, harina de plumas y aceite de pollo.',
+      hasExact3D: true,
+      preferredProcesoId: 'rendering-seco-continuo-sebo-harina',
+    };
+  }
+  if (id === 'evasio-marmetto-necochea') {
+    return {
+      badge: 'Rendering · Marmetto',
+      summary:
+        'Planta de Evasio Marmetto S.A. en Necochea (socia de la Cámara de Subproductos Ganaderos): recolección habilitada SENASA y procesamiento térmico de subproductos bovinos hacia sebo industrial y harina proteica.',
+      hasExact3D: true,
+      preferredProcesoId: 'rendering-seco-continuo-sebo-harina',
+    };
+  }
+  if (planta.producto_id === 'rendering-sebo-oleoquimica') {
+    return {
+      badge: 'Rendering / Sebo',
+      summary:
+        'Valorización físico-térmica (dry rendering) de subproductos ganaderos y avícolas hacia sebo industrial y harinas proteicas.',
+      hasExact3D: true,
+      preferredProcesoId: 'rendering-seco-continuo-sebo-harina',
+    };
+  }
+
+  // Maltería y cervecería industrial (Quilmes, Maltería Pampa, CCU Argentina y Boortmalt)
+  if (id === 'quilmes-cerveceria-quilmes') {
+    return {
+      badge: 'Cervecería · Quilmes',
+      summary:
+        'Sede fundacional (1890) de Cervecería y Maltería Quilmes S.A.I.C.A. y G.: sala de cocimiento, fermentadores CCT, recuperación de CO2 biogénico y líneas de envasado.',
+      hasExact3D: true,
+      preferredProcesoId: 'cerveceria-fermentacion-co2',
+    };
+  }
+  if (id === 'quilmes-cerveceria-zarate') {
+    return {
+      badge: 'Cervecería · Zárate',
+      summary:
+        'Complejo cervecero industrial de alta escala de Cervecería y Maltería Quilmes en RN 9 Km 94,5 (Zárate): maceración, cocción, fermentación CCT y envasado.',
+      hasExact3D: true,
+      preferredProcesoId: 'cerveceria-fermentacion-co2',
+    };
+  }
+  if (id === 'quilmes-malteria-tres-arroyos') {
+    return {
+      badge: 'Maltería · Tres Arroyos',
+      summary:
+        'Maltería industrial de Cervecería y Maltería Quilmes en el núcleo cebadero del sudeste bonaerense (RN 3 Km 496): remojo, germinación controlada y horneado de malta.',
+      hasExact3D: false,
+      preferredProcesoId: 'malteria-cebada-malteado',
+    };
+  }
+  if (id === 'malteria-pampa-puan') {
+    return {
+      badge: 'Maltería · Pampa',
+      summary:
+        'Planta de Maltería Pampa S.A. (grupo Quilmes / AB InBev) en Puán (sudoeste bonaerense): procesamiento de cebada cervecera hacia malta grado industrial y exportación.',
+      hasExact3D: false,
+      preferredProcesoId: 'malteria-cebada-malteado',
+    };
+  }
+  if (id === 'ccu-cerveceria-lujan') {
+    return {
+      badge: 'Cervecería · CCU Luján',
+      summary:
+        'Cervecería Luján de CCU Argentina (RP 6 y RN 34, >3.000.000 hl/año): elaboración industrial de cerveza e instalación recuperadora de CO2 biogénico alimenticio (Eco2brew).',
+      hasExact3D: true,
+      preferredProcesoId: 'cerveceria-fermentacion-co2',
+    };
+  }
+  if (id === 'ccu-cerveceria-santa-fe') {
+    return {
+      badge: 'Cervecería · CCU Santa Fe',
+      summary:
+        'Cervecería Santa Fe de CCU Argentina (Calchines 1401, Depto. La Capital): sala de cocimiento, fermentación en frío y envasado para el corredor Litoral.',
+      hasExact3D: true,
+      preferredProcesoId: 'cerveceria-fermentacion-co2',
+    };
+  }
+  if (id === 'boortmalt-malteria-bahia-blanca') {
+    return {
+      badge: 'Maltería · Boortmalt',
+      summary:
+        'Maltería portuaria de Boortmalt Argentina S.A.U. en Ingeniero White (Bahía Blanca): malteado de cebada del sur bonaerense orientado a exportación (HS 1107.10).',
+      hasExact3D: false,
+      preferredProcesoId: 'malteria-cebada-malteado',
+    };
+  }
+  if (id === 'boortmalt-malteria-punta-alvear') {
+    return {
+      badge: 'Maltería · Punta Alvear',
+      summary:
+        'Maltería y centro de innovación maltera Latam de Boortmalt Argentina S.A.U. en Punta Alvear (RP 21 Km 287, Depto. Rosario) con salida portuaria sobre el Río Paraná.',
+      hasExact3D: false,
+      preferredProcesoId: 'malteria-cebada-malteado',
+    };
+  }
+  if (planta.producto_id === 'malteria-cerveceria') {
+    return {
+      badge: 'Maltería / Cerveza',
+      summary:
+        'Malteado industrial de cebada y elaboración de cerveza con recuperación de CO2 biogénico.',
+      hasExact3D: true,
+      preferredProcesoId: 'cerveceria-fermentacion-co2',
     };
   }
 

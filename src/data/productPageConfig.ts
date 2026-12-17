@@ -179,6 +179,18 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina interactiva en 3D de la industria vidriera sódico-cálcica: dosificación de arena silícea, soda Solvay, caliza y cullet reciclado, horno regenerativo a 1.550 °C, baño de estaño fundido Float / conformado IS, túnel de recocido y filtro de gases.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'rendering-sebo-oleoquimica': {
+    title: 'Circuito 3D en movimiento: Rendering seco continuo (sebo y harinas proteicas)',
+    description:
+      'Lámina interactiva en 3D de la valorización de subproductos cárnicos y avícolas: recepción bajo depresión, trituración (<50 mm), digestor continuo encamisado con discos a vapor (115-133 °C), percolación y prensa a tornillo, clarificación de sebo, molienda de harina proteica y biofiltro MTD de vahos.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'malteria-cerveceria': {
+    title: 'Circuito 3D de referencia: Cervecería industrial y recuperación de CO2 biogénico',
+    description:
+      'Lámina interactiva en 3D del proceso cervecero industrial: maceración enzimática (65-75 °C) y cuba filtro lauter tun, paila de cocción con lúpulo (100 °C) y enfriador de placas, batería de fermentadores cilindro-cónicos CCT en corte, planta recuperadora y licuefacción de CO2 alimenticio (-20 °C, 17 bar), filtración y pasteurización.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -297,6 +309,24 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'Cemento + Escoria',
     },
   },
+  'malteria-cerveceria': {
+    'malteria-cebada-malteado': {
+      etiqueta: 'Malteado industrial de cebada (remojo, germinación y kilning)',
+      etiquetaCorta: 'Malteado de cebada',
+      ubicacion: 'Tres Arroyos, Puán, Bahía Blanca y Punta Alvear',
+      ubicacionCorta: 'Malterías · BA y SF',
+      categoriaKicker: 'Maltería industrial',
+      formulaTag: 'HS 1107.10 · Malta',
+    },
+    'cerveceria-fermentacion-co2': {
+      etiqueta: 'Elaboración de cerveza industrial y recuperación de CO2',
+      etiquetaCorta: 'Cervecería y CO2',
+      ubicacion: 'Quilmes, Zárate, Luján y Santa Fe',
+      ubicacionCorta: 'Quilmes y CCU · BA/SF',
+      categoriaKicker: 'Cervecería industrial',
+      formulaTag: 'C2H5OH / CO2',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -345,6 +375,10 @@ const NCM_LABELS: Record<string, string> = {
   '3103': 'Abonos minerales o químicos fosfatados / superfosfatos (HS 3103)',
   '7005': 'Vidrio flotado y vidrio desbastado o pulido en placas (HS 7005)',
   '7010': 'Botellas, frascos y envases de vidrio industrial (HS 7010)',
+  '1502.10': 'Sebo bovino, ovino o caprino grado industrial (HS 1502.10)',
+  '2301.10': 'Harinas y pellets de carne, hueso y despojos (HS 2301.10)',
+  '1107.10': 'Malta de cebada sin tostar (HS 1107.10)',
+  '2203.00': 'Cerveza de malta envasada y a granel (HS 2203.00)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -382,6 +416,8 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'No existe serie anual estadística pública abierta de toneladas producidas de ácido sulfúrico (H2SO4) ni superfosfato simple (SSP) desagregada por planta en Ramallo y Río Tercero. El campo de producción física permanece declarado sin datos y se muestran las importaciones verificadas de ácido sulfúrico (HS 2807) y fosfatados (HS 3103) en UN Comtrade.',
   'vidrio-industrial':
     'No existe serie anual pública abierta de toneladas fundidas de vidrio plano Float ni envases de vidrio por horno en Argentina. Se declara explícitamente sin datos la producción física y se muestran el comercio exterior oficial de envases (HS 7010) y vidrio flotado (HS 7005), junto con parámetros energéticos EU BREF Glass y emisiones IPCC 2006.',
+  'rendering-sebo-oleoquimica':
+    'No existe serie estadística pública abierta desagregada por planta para toneladas procesadas de subproductos cárnicos y avícolas en Argentina. El campo de producción física permanece declarado sin datos y se consignan las exportaciones aduaneras verificadas de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10) en UN Comtrade.',
 };
 
 function fmtNum(v: number, decimals = 0): string {

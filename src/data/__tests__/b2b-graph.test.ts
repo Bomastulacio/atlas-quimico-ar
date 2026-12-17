@@ -21,8 +21,8 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
 
   it('construye el grafo nacional completo desde data/validated sin nodos huérfanos', () => {
     expect(graph.nodes.length).toBeGreaterThanOrEqual(30);
-    expect(graph.edges.length).toBe(41);
-    expect(graph.corporateEdges.length).toBe(15);
+    expect(graph.edges.length).toBe(42);
+    expect(graph.corporateEdges.length).toBe(18);
 
     const ids = new Set(graph.nodes.map((n) => n.empresa_id));
     for (const e of graph.edges) {

@@ -1620,14 +1620,14 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
     },
     {
       troncoId: 'oleaginoso-up-river',
-      titulo: 'Tronco Oleaginoso · Corredor Up-River',
-      regionClave: 'Santa Fe (San Lorenzo, Timbúes y Rosario)',
-      insumoBase: 'Poroto de soja + solvente hexano y metanol',
-      formulaInsumo: 'Triglicéridos + CH3OH',
+      titulo: 'Tronco Oleaginoso y Lipídico · Corredor Paraná',
+      regionClave: 'Santa Fe (San Lorenzo, Timbúes y Recreo), Entre Ríos (Diamante), Chaco y Buenos Aires',
+      insumoBase: 'Poroto de soja, subproductos ganaderos/avícolas, hexano y metanol',
+      formulaInsumo: 'Triglicéridos C3H5(OOCR)3 + CH3OH',
       acento: 'ochre',
       resumen:
-        'Encadenamiento vertical directo en el mismo cordón portuario del Paraná: la molienda de soja extrae harina proteica y aceite crudo; parte de ese aceite se transesterifica aguas abajo con metanol para producir biodiésel FAME y glicerina.',
-      productoIds: ['soja', 'biodiesel'].filter((id) => validIds.has(id)),
+        'Encadenamiento vertical de lípidos y proteínas sobre el corredor del Paraná: tanto el aceite crudo de soja como el sebo industrial obtenido por rendering seco alimentan la oleoquímica y la transesterificación con metanol hacia biodiésel FAME y glicerina.',
+      productoIds: ['soja', 'rendering-sebo-oleoquimica', 'biodiesel'].filter((id) => validIds.has(id)),
       vinculos: [
         {
           id: 'poroto-a-soja',
@@ -1639,12 +1639,30 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           tipo: 'insumo_primario',
         },
         {
+          id: 'subproductos-a-rendering',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Subproductos cárnicos y avícolas de frigoríficos + vapor indirecto',
+          haciaProductoId: 'rendering-sebo-oleoquimica',
+          flujoQuimico: 'Dry rendering (115-133 °C), prensado y centrifugación -> sebo industrial (HS 1502.10) + harinas proteicas (HS 2301.10)',
+          nodoTerritorial: 'Recreo (Santa Fe), Diamante (Entre Ríos), Puerto Tirol (Chaco) y Necochea (Buenos Aires)',
+          tipo: 'insumo_primario',
+        },
+        {
           id: 'soja-a-biodiesel',
           desdeProductoId: 'soja',
           desdeEtiqueta: 'Aceite crudo de soja + metanol (CH3OH)',
           haciaProductoId: 'biodiesel',
           flujoQuimico: 'Transesterificación alcalina -> biodiésel FAME (B100) + glicerina refinada',
           nodoTerritorial: 'San Lorenzo y Gran Rosario (Santa Fe)',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'rendering-a-biodiesel',
+          desdeProductoId: 'rendering-sebo-oleoquimica',
+          desdeEtiqueta: 'Sebo industrial clarificado C3H5(OOCR)3 + metanol (CH3OH)',
+          haciaProductoId: 'biodiesel',
+          flujoQuimico: 'Esterificación ácida + transesterificación -> biodiésel 2G (FAME) y ácidos grasos oleoquímicos',
+          nodoTerritorial: 'Corredor Paraná (Santa Fe, Entre Ríos y Buenos Aires)',
           tipo: 'encadenamiento_aguas_abajo',
         },
       ],
@@ -1700,7 +1718,7 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
       acento: 'emerald',
       resumen:
         'Cruce químico clave entre regiones: la sal industrial y la caliza producen carbonato de sodio (soda Solvay) en la costa patagónica, reactivo esencial tanto para precipitar carbonato de litio en la Puna como para actuar como fundente principal en hornos de vidrio Float y envases.',
-      productoIds: ['sal-industrial', 'soda-solvay', 'litio', 'vidrio-industrial'].filter((id) =>
+      productoIds: ['sal-industrial', 'soda-solvay', 'litio', 'vidrio-industrial', 'malteria-cerveceria'].filter((id) =>
         validIds.has(id)
       ),
       vinculos: [
@@ -1738,6 +1756,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'vidrio-industrial',
           flujoQuimico: 'Fusión regenerativa (1.550 °C) + baño Float de Sn / moldeo IS -> vidrio plano y envases',
           nodoTerritorial: 'Llavallol, Los Cardales y Berazategui (Buenos Aires) · Guaymallén (Mendoza)',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'vidrio-a-cerveceria',
+          desdeProductoId: 'vidrio-industrial',
+          desdeEtiqueta: 'Envases de vidrio retornables + cebada malteada (HS 1107.10)',
+          haciaProductoId: 'malteria-cerveceria',
+          flujoQuimico: 'Malteado de cebada + fermentación anaerobia CCT + recuperación CO2 -> cerveza envasada (HS 2203.00)',
+          nodoTerritorial: 'Quilmes, Zárate, Luján, Tres Arroyos, Bahía Blanca (BA) · Santa Fe y Punta Alvear (SF)',
           tipo: 'encadenamiento_aguas_abajo',
         },
       ],

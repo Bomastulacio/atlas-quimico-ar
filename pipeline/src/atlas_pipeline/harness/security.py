@@ -141,6 +141,18 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "ar.verallia.com",
         "www.rigolleau.com.ar",
         "publications.jrc.ec.europa.eu",
+        # Operadores y bibliografía auditada (Tanda Rendering / Grupo Insuga)
+        "grupoinsuga.com",
+        "insuga.com.ar",
+        "insugachaco.com",
+        "protegras.com.ar",
+        "www.subproductosganaderos.org",
+        "codex.fao.org",
+        # Operadores auditados (Tanda Maltería y Cervecería Industrial)
+        "www.cerveceriaymalteriaquilmes.com",
+        "www.ccu.com.ar",
+        "www.ccu.cl",
+        "www.boortmalt.com",
     }
 )
 

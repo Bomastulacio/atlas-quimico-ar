@@ -301,6 +301,26 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Rendering industrial y sebo: vaso digestor cilíndrico con gota lipídica clarificada
+    case 'rendering-sebo':
+      return (
+        <svg {...common}>
+          <path d="M12 3.5C12 3.5 7 9.5 7 13.5C7 16.5 9.2 18.8 12 18.8C14.8 18.8 17 16.5 17 13.5C17 9.5 12 3.5 12 3.5Z" />
+          <path d="M7.5 14H16.5" />
+          <path d="M5 20.5H19" />
+        </svg>
+      );
+
+    // Maltería y cervecería: tanque cilindro-cónico fermentador CCT + espiga de cebada
+    case 'malteria-cerveza':
+      return (
+        <svg {...common}>
+          <path d="M7 5H17V13.5L12 19.5L7 13.5V5Z" />
+          <path d="M7 9.5H17" />
+          <path d="M12 3V5M12 19.5V21" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

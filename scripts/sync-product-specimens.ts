@@ -214,6 +214,20 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/vidrio-industrial',
   },
+  'rendering-sebo-oleoquimica': {
+    framing: 'cutout',
+    alt: 'Vaso de precipitados con sebo bovino industrial clarificado y harina proteica de carne y hueso',
+    localPath: `${WAVE_B_DIR}/specimen_rendering_sebo_1797337298422.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/rendering-sebo-oleoquimica',
+  },
+  'malteria-cerveceria': {
+    framing: 'cutout',
+    alt: 'Granos y espigas de cebada malteada junto a vaso de borosilicato con mosto y cerveza ámbar clarificada',
+    localPath: `${WAVE_B_DIR}/specimen_malteria_cerveceria_1797345569910.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/malteria-cerveceria',
+  },
 };
 
 interface SpecimenEntry {

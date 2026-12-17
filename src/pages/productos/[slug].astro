@@ -23,6 +23,8 @@ import { FarmoquimicaIfaProcessAnatomy } from "@/components/FarmoquimicaIfaProce
 import { GalvanizadoCalienteProcessAnatomy } from "@/components/GalvanizadoCalienteProcessAnatomy";
 import { AcidoSulfuricoProcessAnatomy } from "@/components/AcidoSulfuricoProcessAnatomy";
 import { VidrioIndustrialProcessAnatomy } from "@/components/VidrioIndustrialProcessAnatomy";
+import { RenderingSeboProcessAnatomy } from "@/components/RenderingSeboProcessAnatomy";
+import { MalteriaCerveceriaProcessAnatomy } from "@/components/MalteriaCerveceriaProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -403,6 +405,25 @@ const saldoEnvasesUsdM = (() => {
   const r = comexUsd.find((x) => x.ncm_codigo === "7010" && x.anio === 2024);
   return r?.saldo_comercial.estado === "dato" ? r.saldo_comercial.valor : null;
 })();
+const expSebo2024UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "1502.10" && x.anio === 2024);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const expHarina2024UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "2301.10" && x.anio === 2024);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const expMalta2024UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "1107.10" && x.anio === 2024);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const cebadaPais2025T = (() => {
+  const r = produccionDatos.find((x) => x.provincia_id === null);
+  return r?.medicion.estado === "dato" ? r.medicion.valor : null;
+})();
+const pasosCerveceria =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "cerveceria-fermentacion-co2")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -614,6 +635,22 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={procesoPrincipal.pasos}
             expEnvasesUsdM={expEnvasesUsdM}
             saldoEnvasesUsdM={saldoEnvasesUsdM}
+          />
+        )}
+        {slug === "rendering-sebo-oleoquimica" && (
+          <RenderingSeboProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={procesoPrincipal.pasos}
+            expSeboUsdM={expSebo2024UsdM}
+            expHarinaUsdM={expHarina2024UsdM}
+          />
+        )}
+        {slug === "malteria-cerveceria" && (
+          <MalteriaCerveceriaProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosCerveceria}
+            expMaltaUsdM={expMalta2024UsdM}
+            cebadaPaisT={cebadaPais2025T}
           />
         )}
       </section>

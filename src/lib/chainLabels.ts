@@ -74,6 +74,10 @@ export function shortChainLabel(prod: Producto): string {
       return 'Sulfúrico / SSP';
     case 'vidrio-industrial':
       return 'Vidrio industrial';
+    case 'rendering-sebo-oleoquimica':
+      return 'Rendering / Sebo';
+    case 'malteria-cerveceria':
+      return 'Maltería / Cerveza';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }
