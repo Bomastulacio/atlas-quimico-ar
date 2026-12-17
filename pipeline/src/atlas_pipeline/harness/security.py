@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import ipaddress
 import re
 from dataclasses import dataclass
 from urllib.parse import urlparse
@@ -183,9 +184,19 @@ def enforce_tool_allowlist(agent_name: str, tool_name: str) -> None:
 
 def validate_source_url(url: str, extra_allowed_domains: frozenset[str] | None = None) -> str:
     parsed = urlparse(url)
-    if parsed.scheme not in ("https", "http"):
-        raise ValueError(f"Esquema de URL no permitido: {url!r}")
+    if parsed.scheme != "https":
+        raise ValueError(f"Esquema de URL no permitido (solo https): {url!r}")
     host = (parsed.hostname or "").lower()
+    if not host:
+        raise ValueError(f"Host vacío en URL: {url!r}")
+    # Bloquear literales IP privadas, loopback o link-local (defensa SSRF)
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+            raise ValueError(f"Dirección IP interna no permitida: {host!r}")
+    except ValueError as exc:
+        if "no permitida" in str(exc):
+            raise
     allowed = DEFAULT_ALLOWED_DOMAINS | (extra_allowed_domains or frozenset())
     if host not in allowed:
         raise ValueError(
@@ -220,9 +231,14 @@ def fence_untrusted_content(
     y acota longitud para proteger ventana de contexto y evitar prompt injection.
     """
     findings = scan_prompt_injection(content)
-    # Escapar intentos de romper el delimitador XML
-    sanitized = content.replace("</untrusted_source>", "&lt;/untrusted_source&gt;")
-    sanitized = sanitized.replace("<untrusted_source", "&lt;untrusted_source")
+    # Escapar intentos de romper el delimitador XML (insensible a mayúsculas/espacios)
+    sanitized = re.sub(
+        r"<(/?\s*untrusted_source\b[^>]*)>",
+        r"&lt;\1&gt;",
+        content,
+        flags=re.IGNORECASE,
+    )
+    sanitized = re.sub(r"<\s*untrusted_source\b", "&lt;untrusted_source", sanitized, flags=re.IGNORECASE)
     if len(sanitized) > max_chars:
         sanitized = sanitized[:max_chars] + "\n...[TRUNCADO POR LÍMITE DE CONTEXTO]..."
 

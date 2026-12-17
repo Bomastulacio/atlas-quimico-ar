@@ -40,7 +40,7 @@ type BaseMapLayer = 'mapa' | 'satelite';
 const TILE_SIZE = 256;
 const PERSPECTIVE_PX = 1100;
 const TILT_3D_DEG = 26;
-const MIN_ZOOM = 9.5;
+const MIN_ZOOM = 9.0;
 const MAX_ZOOM = 17.5;
 
 function clamp(v: number, min: number, max: number): number {
@@ -762,7 +762,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
           >
             <path
               d={deptBoundaryPath}
-              fill={layer === 'satelite' ? 'rgba(59,130,246,0.06)' : 'rgba(10,66,224,0.06)'}
+              fill={layer === 'satelite' ? 'rgba(59,130,246,0.06)' : 'rgba(14,107,168,0.08)'}
               stroke={layer === 'satelite' ? '#93C5FD' : '#0E6BA8'}
               strokeWidth={1.8}
               strokeDasharray="6 4"

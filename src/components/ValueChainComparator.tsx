@@ -136,13 +136,16 @@ function formatProduccionValue(item: ComparadorProductoItem): {
     };
   }
   const v = reg.medicion.valor;
+  const cleanUnit = reg.medicion.unidad.trim();
+  const displayUnit = cleanUnit.replace(/\bm3\b/gi, 'm³');
+  const isTonnes = /^t(\b|\/|\s|$)|^tonelada/i.test(cleanUnit);
   const formatted =
-    v >= 1_000_000
+    isTonnes && v >= 1_000_000
       ? `${(v / 1_000_000).toLocaleString('es-AR', {
           minimumFractionDigits: 2,
           maximumFractionDigits: 2,
         })} Mt`
-      : `${Math.round(v).toLocaleString('es-AR')} ${reg.medicion.unidad}`;
+      : `${Math.round(v).toLocaleString('es-AR')} ${displayUnit}`;
 
   return {
     principal: formatted,

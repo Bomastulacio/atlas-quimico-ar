@@ -126,6 +126,7 @@ export function useProvinceDeptGeo(provinciaId: string | null): {
     }
 
     let cancelled = false;
+    setShard(null);
     setLoading(true);
     fetchProvinceGeo(provinciaId).then((res) => {
       if (cancelled) return;

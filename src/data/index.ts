@@ -850,6 +850,31 @@ export interface ChainCardSummary {
   metricaValor: string;
 }
 
+export function selectPrimaryProduccion(
+  rows: readonly ProduccionRegistro[]
+): ProduccionRegistro | null {
+  if (rows.length === 0) return null;
+  const withData = rows.filter((r) => r.medicion.estado === 'dato').sort((a, b) => b.anio - a.anio);
+  const nationalData = withData.find((r) => r.provincia_id === null);
+  if (nationalData) return nationalData;
+  if (withData[0]) return withData[0];
+  const sortedAll = [...rows].sort((a, b) => b.anio - a.anio);
+  return sortedAll.find((r) => r.provincia_id === null) ?? sortedAll[0] ?? null;
+}
+
+export function formatProductionMetric(valor: number, unidad: string): string {
+  const cleanUnit = unidad.trim();
+  const displayUnit = cleanUnit.replace(/\bm3\b/gi, 'm³');
+  const isTonnes = /^t(\b|\/|\s|$)|^tonelada/i.test(cleanUnit);
+  if (isTonnes && valor >= 1_000_000) {
+    return `${(valor / 1_000_000).toLocaleString('es-AR', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    })} Mt`;
+  }
+  return `${Math.round(valor).toLocaleString('es-AR')} ${displayUnit}`;
+}
+
 export function getChainCardSummaries(): ChainCardSummary[] {
   if (cachedChainCardSummaries) return cachedChainCardSummaries;
   cachedChainCardSummaries = getProductos().map((producto) => {
@@ -857,9 +882,13 @@ export function getChainCardSummaries(): ChainCardSummary[] {
     const provNames = Array.from(new Set((ficha?.zonas ?? []).map((z) => z.provincia.nombre)));
     const proc = ficha?.procesos[0];
 
-    const latestProd = ficha?.produccion.find((r) => r.medicion.estado === 'dato');
+    const latestProd = selectPrimaryProduccion(ficha?.produccion ?? []);
     const latestComexUsd = ficha?.comercioExterior.find(
-      (c) => c.metrica === 'valor_usd' && c.exportacion.estado === 'dato'
+      (c) =>
+        c.metrica === 'valor_usd' &&
+        (c.saldo_comercial.estado === 'dato' ||
+          c.exportacion.estado === 'dato' ||
+          c.importacion.estado === 'dato')
     );
 
     let metricaLabel = 'Producción registrada';
@@ -867,15 +896,17 @@ export function getChainCardSummaries(): ChainCardSummary[] {
 
     if (latestProd && latestProd.medicion.estado === 'dato') {
       metricaLabel = `Producción (${latestProd.anio})`;
-      const v = latestProd.medicion.valor;
-      metricaValor =
-        v >= 1_000_000
-          ? `${(v / 1_000_000).toLocaleString('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} Mt`
-          : `${Math.round(v).toLocaleString('es-AR')} t`;
+      metricaValor = formatProductionMetric(latestProd.medicion.valor, latestProd.medicion.unidad);
     } else if (latestComexUsd && latestComexUsd.saldo_comercial.estado === 'dato') {
       metricaLabel = `Saldo comercial (${latestComexUsd.anio})`;
       const s = latestComexUsd.saldo_comercial.valor;
       metricaValor = `${s >= 0 ? '+' : ''}USD ${s.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M`;
+    } else if (latestComexUsd && latestComexUsd.exportacion.estado === 'dato') {
+      metricaLabel = `Exportación (${latestComexUsd.anio})`;
+      metricaValor = `USD ${latestComexUsd.exportacion.valor.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M`;
+    } else if (latestComexUsd && latestComexUsd.importacion.estado === 'dato') {
+      metricaLabel = `Importación (${latestComexUsd.anio})`;
+      metricaValor = `USD ${latestComexUsd.importacion.valor.toLocaleString('es-AR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} M`;
     }
 
     return {
@@ -1338,9 +1369,8 @@ export function getComparadorProductosData(): ComparadorProductoItem[] {
     const ficha = getFichaProducto(producto.producto_id)!;
     const procCompleto = ficha.procesos[0] ?? null;
 
-    // Prioriza el año más reciente con dato verificado; si todos son sin_datos, devuelve el más reciente explícito
-    const ultimoProduccion =
-      ficha.produccion.find((r) => r.medicion.estado === 'dato') ?? ficha.produccion[0] ?? null;
+    // Prioriza serie nacional (provincia_id === null) con dato verificado más reciente
+    const ultimoProduccion = selectPrimaryProduccion(ficha.produccion);
 
     const comexUsdList = ficha.comercioExterior.filter((c) => c.metrica === 'valor_usd');
     const ultimoComexUsd =

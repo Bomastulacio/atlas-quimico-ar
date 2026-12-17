@@ -339,7 +339,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                             {item.provincia.nombre}
                           </h3>
                           <p className="mt-0.5 text-[11.5px] text-ink-muted tabular-nums">
-                            Georef {item.provincia.provincia_id} · {item.provincia.iso_3166_2} ·{' '}
+                            Cód. IGN {item.provincia.provincia_id} · {item.provincia.iso_3166_2} ·{' '}
                             {item.provincia.region}
                           </p>
                         </div>
@@ -429,7 +429,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                             <div>
                               <p className="font-medium text-ink">{item.provincia.nombre}</p>
                               <p className="mt-0.5 text-[12px] text-ink-muted tabular-nums">
-                                Georef {item.provincia.provincia_id} · {item.provincia.iso_3166_2}
+                                Cód. IGN {item.provincia.provincia_id} · {item.provincia.iso_3166_2}
                               </p>
                             </div>
                           </div>

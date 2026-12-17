@@ -5,6 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
+from urllib.parse import urljoin
 
 import httpx
 
@@ -106,12 +107,28 @@ def fetch_source(
         raw_bytes = target_path.read_bytes()
         from_local_cache = True
     else:
-        validate_source_url(spec.url, extra_allowed_domains=extra_allowed_domains)
-        with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
-            resp = client.get(
-                spec.url,
-                headers={"User-Agent": "AtlasQuimicoAR-Pipeline/0.1 (datos-publicos)"},
-            )
+        current_url = validate_source_url(spec.url, extra_allowed_domains=extra_allowed_domains)
+        max_redirects = 5
+        with httpx.Client(timeout=timeout_seconds, follow_redirects=False) as client:
+            resp: httpx.Response | None = None
+            for _ in range(max_redirects + 1):
+                resp = client.get(
+                    current_url,
+                    headers={"User-Agent": "AtlasQuimicoAR-Pipeline/0.1 (datos-publicos)"},
+                )
+                if resp.status_code in (301, 302, 303, 307, 308):
+                    location = resp.headers.get("location")
+                    if not location:
+                        break
+                    next_url = urljoin(current_url, location)
+                    current_url = validate_source_url(
+                        next_url, extra_allowed_domains=extra_allowed_domains
+                    )
+                    continue
+                break
+            assert resp is not None
+            if resp.status_code in (301, 302, 303, 307, 308):
+                raise ValueError(f"Demasiadas redirecciones (> {max_redirects}) al descargar {spec.url!r}")
             resp.raise_for_status()
             raw_bytes = resp.content
         if persist_local and target_path is not None:

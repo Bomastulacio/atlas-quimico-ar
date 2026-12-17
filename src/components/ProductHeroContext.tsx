@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowUpRight, ChevronRight } from './AtlasIcons';
 import type { ProductKpiCard, ProcesoRouteMeta } from '@/data/productPageConfig';
 import { CompanyLogo } from './CompanyLogo';
@@ -92,6 +92,7 @@ export const ProductHeroContext = memo(function ProductHeroContext({
     rutaId: string | null;
     empresaId: string | null;
   }>({ plantaId: null, rutaId: null, empresaId: null });
+  const [visibleFuentesCount, setVisibleFuentesCount] = useState<number>(fuentesCount);
 
   const syncFromLocation = useCallback(() => {
     setFocus(readUrlFocus());
@@ -111,11 +112,19 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         empresaId: detail.plantaId === null ? null : prev.empresaId,
       }));
     };
+    const onFuentesCount = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ visible?: number }>).detail;
+      if (typeof detail?.visible === 'number') {
+        setVisibleFuentesCount(detail.visible);
+      }
+    };
     window.addEventListener('popstate', syncFromLocation);
     window.addEventListener('atlas:route-change', onRouteChange);
+    window.addEventListener('atlas:fuentes-count', onFuentesCount);
     return () => {
       window.removeEventListener('popstate', syncFromLocation);
       window.removeEventListener('atlas:route-change', onRouteChange);
+      window.removeEventListener('atlas:fuentes-count', onFuentesCount);
     };
   }, [syncFromLocation]);
 
@@ -179,6 +188,25 @@ export const ProductHeroContext = memo(function ProductHeroContext({
       routePlantas,
     };
   }, [focus, plantas, procesos]);
+
+  // Si entramos con ?planta= o ?empresa= sin &ruta= en una cadena multi-ruta, sincronizar PFD con la ruta resuelta
+  const lastImplicitSyncRef = useRef<string | null>(null);
+  useEffect(() => {
+    if (typeof window === 'undefined' || procesos.length <= 1) return;
+    if (focus.rutaId || !resolved.activeProceso) return;
+    if (!focus.plantaId && !focus.empresaId) return;
+    const syncKey = `${resolved.activePlanta?.planta_id ?? ''}|${resolved.activeProceso.proceso_id}`;
+    if (lastImplicitSyncRef.current === syncKey) return;
+    lastImplicitSyncRef.current = syncKey;
+    window.dispatchEvent(
+      new CustomEvent('atlas:route-change', {
+        detail: {
+          procesoId: resolved.activeProceso.proceso_id,
+          plantaId: resolved.activePlanta?.planta_id ?? null,
+        },
+      })
+    );
+  }, [focus.rutaId, focus.plantaId, focus.empresaId, procesos.length, resolved.activeProceso, resolved.activePlanta]);
 
   const clearFocusToChain = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -250,14 +278,26 @@ export const ProductHeroContext = memo(function ProductHeroContext({
           pr.meta?.ubicacionCorta &&
           !pr.meta.ubicacionCorta.toLowerCase().includes(pl.localidad.split(',')[0]!.trim().toLowerCase());
         if (!isSharedOtherCity) {
-          const [firstPart, ...restParts] = pr.baseCalculo.split('(');
+          const rawBase = pr.baseCalculo.trim();
+          const dotIdx = rawBase.indexOf(' · ');
+          const parenIdx = rawBase.indexOf('(');
+          let baseValue = rawBase;
+          let baseSub = pr.meta?.etiquetaCorta ?? 'Balance de masa ISO 10628';
+          if (dotIdx > 0) {
+            baseValue = rawBase.slice(0, dotIdx).trim();
+            baseSub = rawBase.slice(dotIdx + 3).trim();
+          } else if (
+            parenIdx > 0 &&
+            rawBase.endsWith(')') &&
+            rawBase.indexOf(')', parenIdx) === rawBase.length - 1
+          ) {
+            baseValue = rawBase.slice(0, parenIdx).trim();
+            baseSub = rawBase.slice(parenIdx + 1, -1).trim();
+          }
           list.push({
             label: 'Base de cálculo PFD',
-            value: firstPart!.trim(),
-            sublabel:
-              restParts.length > 0
-                ? restParts.join('(').replace(/\)$/, '').trim()
-                : pr.meta?.etiquetaCorta ?? 'Balance de masa ISO 10628',
+            value: baseValue,
+            sublabel: baseSub,
             valueClass: 'text-ink',
             scope: 'proceso',
           });
@@ -292,8 +332,8 @@ export const ProductHeroContext = memo(function ProductHeroContext({
       }
     }
 
-    // Completar hasta 4 KPIs SOLO con indicadores nacionales relevantes para esta ruta puntual
-    // (ej. nunca mostrar HS 3901.10 Polietileno en Refinería Campana ni Propano GLP en tratamiento de crudo)
+    // Completar hasta 4 KPIs SOLO con indicadores nacionales relevantes para esta ruta/planta puntual
+    // (ej. nunca mostrar HS 3901.10 Polietileno en Refinería Campana, Propano GLP en crudo, Malta en cervecería ni Clínker en molienda)
     const allowNationalComex =
       !(
         productoId === 'petroquimica' &&
@@ -304,6 +344,26 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'glp-gas-natural' &&
         pr &&
         pr.proceso_id === 'glp-tratamiento-crudo-vaca-muerta'
+      ) &&
+      !(
+        productoId === 'malteria-cerveceria' &&
+        pr &&
+        pr.proceso_id === 'cerveceria-fermentacion-co2'
+      ) &&
+      !(
+        productoId === 'cemento-clinker' &&
+        pr &&
+        pr.proceso_id === 'cemento-molienda-escoria-ramallo'
+      ) &&
+      !(
+        productoId === 'vidrio-industrial' &&
+        pl &&
+        pl.planta_id.startsWith('vasa-')
+      ) &&
+      !(
+        productoId === 'acido-sulfurico-fosfatados' &&
+        pl &&
+        pl.planta_id === 'bunge-complejo-ramallo'
       );
 
     if (allowNationalComex) {
@@ -420,7 +480,7 @@ export const ProductHeroContext = memo(function ProductHeroContext({
             Plantas ({plantas.length})
           </a>
           <a href="#fuentes" className="transition-colors duration-150 hover:text-ink tabular-nums">
-            Fuentes ({fuentesCount})
+            Fuentes ({visibleFuentesCount})
           </a>
         </div>
       </nav>

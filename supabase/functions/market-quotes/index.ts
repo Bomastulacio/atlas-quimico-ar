@@ -100,19 +100,19 @@ Deno.serve(async (req: Request) => {
     try {
       const listed = (empresasRows ?? []).filter((r) => r.ticker_feed && r.acciones_circulacion);
 
-      // Todos los fetches externos (DolarApi + BRL=X + tickers Yahoo) corren en una única ola paralela con timeout
+      // Todos los fetches externos (DolarApi + BRL=X + tickers Yahoo) corren en una única ola paralela tolerante a fallos parciales
       const [dolarRes, brlQuote, ...yahooQuotes] = await Promise.all([
         fetch("https://dolarapi.com/v1/dolares", {
           headers: { "User-Agent": "atlas-quimico-ar/1.0" },
           signal: AbortSignal.timeout(4500),
-        }),
+        }).catch(() => null),
         fetchYahooQuote("BRL=X"),
         ...listed.map((row) => fetchYahooQuote(row.ticker_feed)),
       ]);
 
       const nowIso = new Date().toISOString();
       const fxUpserts: Array<Record<string, unknown>> = [];
-      if (dolarRes.ok) {
+      if (dolarRes && dolarRes.ok) {
         const list = (await dolarRes.json()) as DolarApiRow[];
         const labelMap: Record<string, { nombre: string; fuente: string }> = {
           contadoconliqui: { nombre: "Dólar CCL", fuente: "DolarApi.com (referencia CCL)" },
@@ -170,26 +170,38 @@ Deno.serve(async (req: Request) => {
         empPatchById.set(row.empresa_id, patched);
       });
 
-      const writeOps: Array<Promise<unknown>> = [];
+      const writeOps: Array<Promise<{ table: string; error: unknown }>> = [];
       if (fxUpserts.length > 0) {
         writeOps.push(
-          Promise.resolve(supabase.from("tipo_cambio_cache").upsert(fxUpserts, { onConflict: "casa" }))
+          Promise.resolve(
+            supabase.from("tipo_cambio_cache").upsert(fxUpserts, { onConflict: "casa" })
+          ).then(({ error }) => ({ table: "tipo_cambio_cache", error }))
         );
-        const fxByCasa = new Map(fxUpserts.map((r) => [String(r.casa), r]));
-        freshFx = freshFx.map((r) => fxByCasa.get(String(r.casa)) ?? r);
+        const fxMerged = new Map<string, Record<string, unknown>>(
+          freshFx.map((r) => [String(r.casa), r])
+        );
+        for (const r of fxUpserts) {
+          fxMerged.set(String(r.casa), r);
+        }
+        freshFx = Array.from(fxMerged.values());
         anyUpdated = true;
       }
       if (empUpserts.length > 0) {
         writeOps.push(
           Promise.resolve(
             supabase.from("empresas_mercado").upsert(empUpserts, { onConflict: "empresa_id" })
-          )
+          ).then(({ error }) => ({ table: "empresas_mercado", error }))
         );
         freshEmp = freshEmp.map((r) => empPatchById.get(String(r.empresa_id)) ?? r);
         anyUpdated = true;
       }
       if (writeOps.length > 0) {
-        await Promise.all(writeOps);
+        const writeResults = await Promise.all(writeOps);
+        for (const res of writeResults) {
+          if (res.error) {
+            console.error(`[market-quotes] upsert error in ${res.table}:`, res.error);
+          }
+        }
       }
 
       source = anyUpdated ? "live_refreshed" : "cache_fallback";

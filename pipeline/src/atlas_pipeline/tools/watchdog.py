@@ -8,6 +8,7 @@ from dataclasses import asdict, dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
+from urllib.parse import urljoin
 
 import httpx
 
@@ -93,12 +94,31 @@ class WatchdogReport:
         return "\n".join(lines)
 
 
-def _default_http_getter(url: str, timeout_seconds: float) -> tuple[int, bytes]:
-    with httpx.Client(timeout=timeout_seconds, follow_redirects=True) as client:
-        resp = client.get(
-            url,
-            headers={"User-Agent": "AtlasQuimicoAR-Watchdog/0.2 (monitoreo-datos-publicos)"},
-        )
+def _default_http_getter(
+    url: str,
+    timeout_seconds: float,
+    extra_allowed_domains: frozenset[str] | None = None,
+) -> tuple[int, bytes]:
+    current_url = validate_source_url(url, extra_allowed_domains=extra_allowed_domains)
+    max_redirects = 5
+    with httpx.Client(timeout=timeout_seconds, follow_redirects=False) as client:
+        resp: httpx.Response | None = None
+        for _ in range(max_redirects + 1):
+            resp = client.get(
+                current_url,
+                headers={"User-Agent": "AtlasQuimicoAR-Watchdog/0.3 (monitoreo-datos-publicos)"},
+            )
+            if resp.status_code in (301, 302, 303, 307, 308):
+                location = resp.headers.get("location")
+                if not location:
+                    break
+                current_url = validate_source_url(
+                    urljoin(current_url, location),
+                    extra_allowed_domains=extra_allowed_domains,
+                )
+                continue
+            break
+        assert resp is not None
         return resp.status_code, resp.content
 
 

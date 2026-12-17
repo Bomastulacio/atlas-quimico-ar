@@ -22,24 +22,26 @@ from atlas_pipeline.schemas import ProcessDraftBundle
 from atlas_pipeline.tools.fetcher import FetchedSource
 from atlas_pipeline.tools.parsers import ParsedSource
 
-PROCESS_PROMPT_VERSION = "agent2-process-v2.0"
+PROCESS_PROMPT_VERSION = "agent2-process-v2.1"
 
 SYSTEM_PROMPT_AGENT2 = """Sos el Agente 2 (Ingeniería de Procesos Químicos e ISO 10628) del Atlas Químico Argentino.
 Tu tarea es redactar el borrador estructurado (`ProcessDraftBundle`) de la cadena de proceso
-químico/industrial a partir de bibliografía técnica (EU BREF, DOE/AFDC, USGS, IPCC, PubChem/NIST,
-documentación oficial de planta) y fuentes oficiales citadas.
+químico/industrial a partir de bibliografía técnica (EU BREF, DOE/AFDC, US EPA AP-42, USGS, IPCC,
+PubChem/NIST, documentación oficial de planta) y fuentes oficiales citadas.
 
 ESTÁNDAR DE INGENIERÍA DEL ATLAS:
 - Modelá la cadena con etapas numeradas en secuencia física real (desde materias primas en límite de
   batería hasta producto terminado, coproductos, purgas, efluentes y emisiones).
-- Cada paso (`paso_id`, `orden`, `nombre`, `tipo_etapa`) debe especificar:
+- Cada paso (`paso_id`, `orden`, `nombre`, `tipo_etapa`) es un CONTRATO INMUTABLE consumido por los PFDs
+  y por las escenas 3D Inkworks (nunca renombrar `paso_id` existentes sin sincronizar los mecanismos 3D) y debe especificar:
   * Reactivos y productos con fórmula química estándar (`Al2O3`, `CH3OH`, `C2H5OH`, `Li2CO3`, etc.)
     y cantidades específicas por tonelada de producto (`t/t`, `kmol/t`, `MWh/t` o `GJ/t`).
   * Reacción balanceada exacta (si existe transformación química en la etapa).
   * Condiciones operativas verificables (`temperatura_c`, `presion_bar`, catalizador o medio).
   * Insumos auxiliares, subproductos y emisiones explícitas (CO2 de proceso, gases ácidos, lodos, purgas).
-- Coherencia territorial: cuando una cadena tenga más de una ruta tecnológica real en Argentina
-  (ej. litio solar vs. DLE, petroquímica PE vs. PVC), modelá la ruta específica indicada en las fuentes.
+- Coherencia territorial y multi-ruta: cuando una cadena tenga más de una ruta tecnológica real en Argentina
+  (ej. litio solar vs. DLE, petroquímica PE vs. PVC vs. Refinación, maltería vs. cervecería, cemento horno
+  vs. molienda), modelá cada ruta bajo su `proceso_id` independiente sin mezclar capacidades ni descripciones de otra ciudad.
 
 REGLAS NO NEGOCIABLES (VALIDADAS POR 6 VERIFICADORES DETERMINISTAS):
 1. Toda reacción química debe conservar exactamente los átomos por elemento en ambos lados de `->`.

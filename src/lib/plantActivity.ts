@@ -46,7 +46,8 @@ export function getPlantLocalActivity(
   const n = planta.nombre.toLowerCase();
 
   // Polo energético Vaca Muerta (Añelo / Confluencia), Midstream Cerri y Cuenca Austral
-  if (id === 'vista-bajada-del-palo-oeste-anelo' || n.includes('(otp)')) {
+  const isGlp = planta.producto_id === 'glp-gas-natural';
+  if (id === 'vista-bajada-del-palo-oeste-anelo' || (isGlp && n.includes('(otp)'))) {
     return {
       badge: 'Crudo · OTP',
       summary:
@@ -55,7 +56,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-tratamiento-crudo-vaca-muerta',
     };
   }
-  if (id === 'ypf-loma-campana-anelo' || n.includes('(ptc)') || n.includes('tratamiento de crudo')) {
+  if (id === 'ypf-loma-campana-anelo' || (isGlp && (n.includes('(ptc)') || n.includes('tratamiento de crudo')))) {
     return {
       badge: 'Crudo · PTC',
       summary:
@@ -64,7 +65,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-tratamiento-crudo-vaca-muerta',
     };
   }
-  if (id === 'tgs-tratayen-anelo' || n.includes('tratayén') || n.includes('tratayen')) {
+  if (id === 'tgs-tratayen-anelo' || (isGlp && (n.includes('tratayén') || n.includes('tratayen')))) {
     return {
       badge: 'Gas · Acondic.',
       summary:
@@ -73,7 +74,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
-  if (id === 'tecpetrol-fortin-de-piedra-anelo' || n.includes('fortín de piedra')) {
+  if (id === 'tecpetrol-fortin-de-piedra-anelo' || (isGlp && n.includes('fortín de piedra'))) {
     return {
       badge: 'Gas · CPF',
       summary:
@@ -91,7 +92,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
-  if (id === 'shell-sierras-blancas-anelo' || n.includes('sierras blancas')) {
+  if (id === 'shell-sierras-blancas-anelo' || (isGlp && n.includes('sierras blancas'))) {
     return {
       badge: 'Crudo/Gas · CPF',
       summary:
@@ -100,7 +101,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
-  if (id === 'mega-loma-la-lata' || n.includes('loma la lata')) {
+  if (id === 'mega-loma-la-lata' || (isGlp && n.includes('loma la lata'))) {
     return {
       badge: 'Gas · Separadora',
       summary:
@@ -109,7 +110,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
-  if (id === 'tgs-complejo-cerri' || n.includes('cerri')) {
+  if (id === 'tgs-complejo-cerri' || (isGlp && n.includes('cerri'))) {
     return {
       badge: 'Gas · NGL/GLP',
       summary:
@@ -118,7 +119,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'glp-acondicionamiento-vaca-muerta',
     };
   }
-  if (id === 'totalenergies-rio-cullen-tdf' || n.includes('río cullen') || n.includes('rio cullen')) {
+  if (id === 'totalenergies-rio-cullen-tdf' || (isGlp && (n.includes('río cullen') || n.includes('rio cullen')))) {
     return {
       badge: 'Gas y GLP',
       summary:
@@ -128,8 +129,9 @@ export function getPlantLocalActivity(
     };
   }
 
-  // Petroquímica (Bahía Blanca, Ensenada, PGSM, Zárate)
-  if (id === 'unipar-indupa-bahia-blanca' || n.includes('unipar')) {
+  // Petroquímica (Bahía Blanca, Ensenada, PGSM, Zárate, Campana, Dock Sud)
+  const isPetro = planta.producto_id === 'petroquimica';
+  if (id === 'unipar-indupa-bahia-blanca' || (isPetro && n.includes('unipar'))) {
     return {
       badge: 'Cloro-PVC',
       summary:
@@ -138,7 +140,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-cloro-alcali-pvc',
     };
   }
-  if (id === 'dow-polo-bahia-blanca' || n.includes('dow')) {
+  if (id === 'dow-polo-bahia-blanca' || (isPetro && n.includes('dow'))) {
     return {
       badge: 'Etileno / PE',
       summary:
@@ -147,7 +149,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-steam-cracking-polietileno',
     };
   }
-  if (id === 'ypf-cie-ensenada' || n.includes('cie')) {
+  if (id === 'ypf-cie-ensenada' || (isPetro && n.includes('cie'))) {
     return {
       badge: 'BTX Ensenada',
       summary:
@@ -156,7 +158,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-reformado-btx-ensenada',
     };
   }
-  if (id === 'pampa-pgsm-petroquimica' || n.includes('puerto general san mart') || n.includes('pgsm')) {
+  if (id === 'pampa-pgsm-petroquimica' || (isPetro && (n.includes('puerto general san mart') || n.includes('pgsm')))) {
     return {
       badge: 'Estireno / SBR',
       summary:
@@ -165,7 +167,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-estireno-poliestireno-sbr',
     };
   }
-  if (id === 'pampa-zarate-poliestireno' || n.includes('zárate') || n.includes('zarate')) {
+  if (id === 'pampa-zarate-poliestireno' || (isPetro && (n.includes('zárate') || n.includes('zarate')))) {
     return {
       badge: 'Poliestireno',
       summary:
@@ -174,7 +176,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-estireno-poliestireno-sbr',
     };
   }
-  if (id === 'pae-axion-refineria-campana' || n.includes('refinería campana') || n.includes('refineria campana')) {
+  if (id === 'pae-axion-refineria-campana' || (isPetro && (n.includes('refinería campana') || n.includes('refineria campana')))) {
     return {
       badge: 'Refinación · AXION',
       summary:
@@ -183,7 +185,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-refinacion-conversion-campana',
     };
   }
-  if (id === 'ypf-refineria-la-plata' || n.includes('refinería la plata') || n.includes('refineria la plata')) {
+  if (id === 'ypf-refineria-la-plata' || (isPetro && (n.includes('refinería la plata') || n.includes('refineria la plata')))) {
     return {
       badge: 'Refinería La Plata',
       summary:
@@ -192,7 +194,7 @@ export function getPlantLocalActivity(
       preferredProcesoId: 'petroquimica-refinacion-la-plata',
     };
   }
-  if (id === 'signar-refineria-dock-sud' || n.includes('dock sud')) {
+  if (id === 'signar-refineria-dock-sud' || (isPetro && n.includes('dock sud'))) {
     return {
       badge: 'Refinería Dock Sud',
       summary:

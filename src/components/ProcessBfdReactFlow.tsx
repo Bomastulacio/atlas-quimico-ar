@@ -461,7 +461,7 @@ export default function ProcessBfdReactFlow({
               })}
             </div>
             <span className="tabular-nums">
-              {pasos.length} etapas · {conexiones.length} corrientes desde JSON
+              {pasos.length} etapas · {conexiones.length} corrientes
             </span>
           </div>
         </div>

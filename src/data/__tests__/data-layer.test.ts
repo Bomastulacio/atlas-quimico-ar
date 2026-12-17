@@ -10,6 +10,7 @@ import { buildProductPlantUrl } from '@/lib/productLinks';
 import { buildProductPageView } from '@/data/productPageConfig';
 import {
   getCadenaValorTransversalData,
+  getChainCardSummaries,
   getCoberturaDetallada,
   getComercioExterior,
   getComparadorProductosData,
@@ -953,5 +954,102 @@ describe('Capa única de acceso a datos (src/data)', () => {
           v.tipo === 'encadenamiento_aguas_abajo'
       )
     ).toBe(true);
+  });
+
+  it('regresión Ola 1 P0: clasificación de Quilmes Zárate, prioridad nacional con m³ y reacciones 3D de Aluar', () => {
+    // 1) Quilmes Zárate jamás debe colisionar con la regla de Pampa Zárate (Poliestireno)
+    const malteria = getFichaProducto('malteria-cerveceria')!;
+    const quilmesZarate = malteria.plantas.find((p) => p.planta_id === 'quilmes-cerveceria-zarate')!;
+    const act = getPlantLocalActivity(quilmesZarate, malteria.producto);
+    expect(act.badge).toContain('Cervecería');
+    expect(act.badge).not.toContain('Poliestireno');
+    expect(act.preferredProcesoId).toBe('cerveceria-fermentacion-co2');
+    expect(act.hasExact3D).toBe(true);
+    const url = buildProductPlantUrl(quilmesZarate);
+    expect(url).toContain('ruta=cerveceria-fermentacion-co2');
+    expect(url).not.toContain('petroquimica');
+
+    // 2) Cards de portada y comparador priorizan serie nacional (provincia_id === null) y respetan unidad m³
+    const cards = new Map(getChainCardSummaries().map((c) => [c.producto.producto_id, c]));
+    expect(cards.get('bioetanol-cana')?.metricaValor).toContain('m³');
+    expect(cards.get('bioetanol-cana')?.metricaValor).not.toMatch(/\bt$/);
+    expect(cards.get('bioetanol-maiz')?.metricaValor).toContain('m³');
+    expect(cards.get('soja')?.metricaValor).toContain('51,11 Mt');
+    expect(cards.get('algodon')?.metricaValor).toContain('1,10 Mt');
+    expect(cards.get('celulosa-kraft')?.metricaValor).not.toBe('Sin datos');
+
+    const comp = new Map(getComparadorProductosData().map((c) => [c.producto.producto_id, c]));
+    expect(comp.get('soja')?.ultimoProduccion?.provincia_id).toBeNull();
+    expect(comp.get('algodon')?.ultimoProduccion?.provincia_id).toBeNull();
+    expect(comp.get('bioetanol-maiz')?.ultimoProduccion?.provincia_id).toBeNull();
+    expect(comp.get('bioetanol-maiz')?.ultimoProduccion?.medicion.unidad).toBe('m3');
+
+    // 3) Invariante global 81/81 plantas: ninguna heurística de plantActivity puede cruzar a un proceso de otro producto
+    const procesoToProducto = new Map<string, string>();
+    for (const prod of getProductos()) {
+      const f = getFichaProducto(prod.producto_id)!;
+      for (const proc of f.procesos) {
+        procesoToProducto.set(proc.proceso.proceso_id, prod.producto_id);
+      }
+      for (const pl of f.plantas) {
+        const localAct = getPlantLocalActivity(pl, prod);
+        if (localAct.preferredProcesoId) {
+          expect(
+            procesoToProducto.get(localAct.preferredProcesoId),
+            `Planta ${pl.planta_id} (${prod.producto_id}) apuntó a proceso de otro producto: ${localAct.preferredProcesoId}`
+          ).toBe(prod.producto_id);
+        }
+      }
+    }
+
+    // 4) Invariante global 29/29 productos: serie nacional (provincia_id === null) siempre tiene prioridad y m³ nunca se muestra como t/Mt
+    for (const prod of getProductos()) {
+      const f = getFichaProducto(prod.producto_id)!;
+      const hasNationalDato = f.produccion.some(
+        (r) => r.provincia_id === null && r.medicion.estado === 'dato'
+      );
+      const compItem = comp.get(prod.producto_id)!;
+      if (hasNationalDato) {
+        expect(
+          compItem.ultimoProduccion?.provincia_id,
+          `${prod.producto_id} perdió prioridad nacional en comparador`
+        ).toBeNull();
+      }
+      if (
+        compItem.ultimoProduccion?.medicion.estado === 'dato' &&
+        /^m3$/i.test(compItem.ultimoProduccion.medicion.unidad.trim())
+      ) {
+        const cardVal = cards.get(prod.producto_id)?.metricaValor ?? '';
+        expect(cardVal, `${prod.producto_id} en portada perdió unidad m³: ${cardVal}`).toContain('m³');
+      }
+    }
+
+    // 5) Invariante global 23/23 mecanismos 3D Inkworks: todo pasoId debe existir en pasos_proceso.json
+    const allValidPasoIds = new Set<string>();
+    for (const prod of getProductos()) {
+      const f = getFichaProducto(prod.producto_id)!;
+      for (const proc of f.procesos) {
+        for (const step of proc.pasos) {
+          allValidPasoIds.add(step.paso_id);
+        }
+      }
+    }
+    const compDir = path.join(process.cwd(), 'src', 'components');
+    let mechanismFilesChecked = 0;
+    for (const entry of fs.readdirSync(compDir, { withFileTypes: true })) {
+      if (!entry.isDirectory()) continue;
+      const subDir = path.join(compDir, entry.name);
+      for (const file of fs.readdirSync(subDir)) {
+        if (!file.endsWith('InkworksMechanism.ts')) continue;
+        mechanismFilesChecked++;
+        const src = fs.readFileSync(path.join(subDir, file), 'utf8');
+        const ids = [...src.matchAll(/pasoId:\s*'([^']+)'/g)].map((m) => m[1]!);
+        expect(ids.length, `${file} sin pasoId`).toBeGreaterThan(0);
+        for (const pid of ids) {
+          expect(allValidPasoIds.has(pid), `${file} referencia pasoId inexistente: ${pid}`).toBe(true);
+        }
+      }
+    }
+    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(23);
   });
 });

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import type { ProcesoRouteMeta } from '@/data/productPageConfig';
+import type { VinculoB2B } from '@/schemas';
 
 export interface FocusUnidadRef {
   unidad_id: string;
@@ -17,7 +18,7 @@ export interface FocusVinculoRef {
   direccion: 'proveedor' | 'cliente';
   contraparte_id: string;
   contraparte_nombre: string;
-  tipo_vinculo: string;
+  tipo_vinculo: VinculoB2B['tipo_vinculo'];
   insumo_o_servicio: string;
   volumenTexto: string | null;
   fuente_id: string;
@@ -67,14 +68,13 @@ const ROL_LABEL: Record<FocusUnidadRef['rol_unidad'], string> = {
   servicios: 'Servicios / logística',
 };
 
-const TIPO_B2B_LABEL: Record<string, string> = {
+const TIPO_B2B_LABEL: Record<VinculoB2B['tipo_vinculo'], string> = {
   energia_electrica: 'Energía y vapor',
   suministro_insumo: 'Suministro industrial',
   logistica_ducto: 'Ducto / transporte',
-  logistica_ferroviaria: 'Ferrocarril',
-  logistica_portuaria: 'Terminal portuaria',
-  ingenieria_montaje: 'Ingeniería',
-  comercializacion: 'Comercialización',
+  logistica_puerto: 'Terminal portuaria',
+  ingenieria_montaje: 'Ingeniería y montaje',
+  comercializacion_producto: 'Comercialización',
 };
 
 function readFocusFromLocation(): {
@@ -318,6 +318,11 @@ export function ProductFocusDetails({
       } else {
         fuentesHeading.textContent = `Fuentes oficiales consultadas (${totalFuentesCount})`;
       }
+    }
+    if (typeof window !== 'undefined') {
+      window.dispatchEvent(
+        new CustomEvent('atlas:fuentes-count', { detail: { visible: visibleFuentes } })
+      );
     }
   }, [resolved, showAllComex, showAllFuentes, plantas.length, totalFuentesCount]);
 

@@ -80,10 +80,27 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = true;
+  controls.enableZoom = false; // Zoom no invasivo: solo Ctrl + rueda (o pellizco) para no atrapar el scroll de la página
   controls.panSpeed = 0.65;
   controls.maxPolarAngle = Math.PI * 0.485;
   controls.minPolarAngle = Math.PI * 0.08;
   controls.autoRotateSpeed = 0.55;
+
+  const wheelOffset = new THREE.Vector3();
+  const onCanvasWheel = (e: WheelEvent) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    wheelOffset.copy(camera.position).sub(controls.target);
+    const curDist = Math.max(0.1, wheelOffset.length());
+    const factor = Math.exp(Math.max(-120, Math.min(120, e.deltaY)) * 0.0022);
+    const minDist = Math.max(1.5, controls.minDistance || 1.5);
+    const maxDist = Number.isFinite(controls.maxDistance) && controls.maxDistance > 0 ? controls.maxDistance : 80;
+    const nextDist = THREE.MathUtils.clamp(curDist * factor, minDist, maxDist);
+    wheelOffset.setLength(nextDist);
+    camera.position.copy(controls.target).add(wheelOffset);
+    controls.update();
+  };
+  canvas.addEventListener('wheel', onCanvasWheel, { passive: false });
 
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8d97a8, 1.55));
   const sun = new THREE.DirectionalLight(0xffffff, 2.15);
@@ -329,6 +346,34 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
   }
 
   function dispose() {
+    canvas.removeEventListener('wheel', onCanvasWheel);
+    const disposedGeos = new Set<THREE.BufferGeometry>();
+    const disposedMats = new Set<THREE.Material>();
+    scene.traverse((obj) => {
+      const geo = (obj as THREE.Mesh).geometry;
+      if (geo && !disposedGeos.has(geo)) {
+        disposedGeos.add(geo);
+        geo.dispose();
+      }
+      const mat = (obj as THREE.Mesh).material;
+      if (Array.isArray(mat)) {
+        for (const m of mat) {
+          if (m && !disposedMats.has(m)) {
+            disposedMats.add(m);
+            m.dispose();
+          }
+        }
+      } else if (mat && !disposedMats.has(mat)) {
+        disposedMats.add(mat);
+        mat.dispose();
+      }
+    });
+    for (const m of [...Object.values(M), lineMat, seaWaveMat, ghostLine, ghostFill, outlineMat]) {
+      if (!disposedMats.has(m)) {
+        disposedMats.add(m);
+        m.dispose();
+      }
+    }
     controls.dispose();
     ramp.dispose();
     dotTex.dispose();

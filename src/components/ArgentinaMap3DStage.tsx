@@ -236,7 +236,7 @@ function projectRingToShapePts(
   if (pts.length > 2) {
     const first = pts[0]!;
     const last = pts[pts.length - 1]!;
-    if (Math.hypot(first[0], first[1] - last[1]) < 0.0016 && Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.0016) {
+    if (Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.0016) {
       pts.pop();
     }
   }
@@ -1555,7 +1555,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
               ? info.plantas.length === 0
                 ? 'Zona productiva registrada · Sin plantas georreferenciadas'
                 : info.plantas.length === 1
-                  ? '1 fábrica registrada · Click para enfocar'
+                  ? '1 fábrica registrada'
                   : `${info.plantas.length} fábricas registradas · Click para mapa real`
               : 'Partido de referencia territorial · Sin plantas relevadas',
             accent: info ? getZoneHex(info.departamento.tipo_zona) : '#6B7280',
@@ -1844,6 +1844,12 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         r.topMat.dispose();
         r.sideMat.dispose();
         r.edgeMat.dispose();
+      }
+      seaGrid.geometry.dispose();
+      if (Array.isArray(seaGrid.material)) {
+        seaGrid.material.forEach((m) => m.dispose());
+      } else {
+        seaGrid.material.dispose();
       }
       controls.dispose();
       renderer.dispose();

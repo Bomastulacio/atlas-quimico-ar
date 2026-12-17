@@ -158,33 +158,49 @@ export function ProcessAnatomy3DPlayer({
     phaseIdx: 0,
   });
 
+  const wakeRenderRef = useRef<((frames?: number) => void) | null>(null);
+  const stopRecordingRef = useRef<(() => void) | null>(null);
+
   useEffect(() => {
     simRef.current.playing = playing;
+    wakeRenderRef.current?.(20);
   }, [playing]);
 
   useEffect(() => {
     simRef.current.playbackMode = playbackMode;
+    wakeRenderRef.current?.(20);
   }, [playbackMode]);
 
   useEffect(() => {
     simRef.current.speedMult = speedMult;
+    wakeRenderRef.current?.(10);
   }, [speedMult]);
 
   useEffect(() => {
     simRef.current.showCallouts = showCallouts;
+    wakeRenderRef.current?.(6);
   }, [showCallouts]);
 
   useEffect(() => {
     simRef.current.cameraView = cameraView;
+    wakeRenderRef.current?.(30);
   }, [cameraView]);
 
   useEffect(() => {
     simRef.current.model?.setLayer('casings', showCasings);
+    wakeRenderRef.current?.(4);
   }, [showCasings]);
 
   useEffect(() => {
     simRef.current.model?.setLayer('flows', showFlows);
+    wakeRenderRef.current?.(4);
   }, [showFlows]);
+
+  useEffect(() => {
+    return () => {
+      stopRecordingRef.current?.();
+    };
+  }, []);
 
   const getPhaseAt = useCallback(
     (deg: number) => {
@@ -222,6 +238,7 @@ export function ProcessAnatomy3DPlayer({
       );
       simRef.current.hasDesiredCam = true;
       setCameraView('focused');
+      wakeRenderRef.current?.(45);
     },
     [phases, computeFitDistance]
   );
@@ -241,6 +258,7 @@ export function ProcessAnatomy3DPlayer({
     );
     simRef.current.hasDesiredCam = true;
     setCameraView('overview');
+    wakeRenderRef.current?.(45);
   }, [overviewCamera, computeFitDistance]);
 
   const goToPhase = useCallback(
@@ -443,8 +461,60 @@ export function ProcessAnatomy3DPlayer({
     let lastTimeMs = performance.now();
     const desiredCamPos = new THREE.Vector3();
     let rafId = 0;
+    let isDisposed = false;
+    let isIntersecting = true;
+    let settleFrames = 24;
+
+    const shouldKeepRunning = () => {
+      if (isDisposed || document.hidden || !isIntersecting) return false;
+      if (stage.offsetParent === null) return false;
+      const s = simRef.current;
+      return s.playing || s.hasDesiredCam || s.userDraggingOrbit || isPinching || settleFrames > 0;
+    };
+
+    const scheduleFrame = () => {
+      if (rafId !== 0 || !shouldKeepRunning()) return;
+      lastTimeMs = performance.now();
+      rafId = window.requestAnimationFrame(frame);
+    };
+
+    const wakeRender = (frames = 20) => {
+      if (isDisposed) return;
+      settleFrames = Math.max(settleFrames, frames);
+      scheduleFrame();
+    };
+    wakeRenderRef.current = wakeRender;
+
+    const onControlsChange = () => wakeRender(14);
+    kit.controls.addEventListener('change', onControlsChange);
+
+    const onVisibilityChange = () => {
+      if (!document.hidden) wakeRender(8);
+    };
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            (entries) => {
+              const visible = entries.some((e) => e.isIntersecting);
+              isIntersecting = visible;
+              if (visible) wakeRender(8);
+            },
+            { rootMargin: '180px' }
+          )
+        : null;
+    io?.observe(stage);
+
+    const onStagePointerWake = () => wakeRender(20);
+    stage.addEventListener('pointerdown', onStagePointerWake, { passive: true });
+    stage.addEventListener('wheel', onStagePointerWake, { passive: true });
 
     const frame = (nowMs: number) => {
+      rafId = 0;
+      if (isDisposed || document.hidden || !isIntersecting || stage.offsetParent === null) {
+        return;
+      }
       const dt = Math.min(Math.max(0, (nowMs - lastTimeMs) / 1000), 0.05);
       lastTimeMs = nowMs;
       const s = simRef.current;
@@ -504,7 +574,11 @@ export function ProcessAnatomy3DPlayer({
           s.playbackMode === 'step_loop'
             ? ((phi - ph.startDeg) / Math.max(1, ph.endDeg - ph.startDeg)) * 100
             : (phi / cycleDeg) * 100;
-        progressBarRef.current.style.width = `${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
+        const pctText = `${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
+        if (progressBarRef.current.dataset.pct !== pctText) {
+          progressBarRef.current.dataset.pct = pctText;
+          progressBarRef.current.style.width = pctText;
+        }
       }
 
       if (s.showCallouts) {
@@ -526,17 +600,22 @@ export function ProcessAnatomy3DPlayer({
 
           const item = byNum.get(def.n);
           if (!item) {
-            btn.style.opacity = '0';
-            btn.style.pointerEvents = 'none';
-            poly.style.opacity = '0';
-            dot.style.opacity = '0';
+            if (btn.style.opacity !== '0') {
+              btn.style.opacity = '0';
+              btn.style.pointerEvents = 'none';
+              poly.style.opacity = '0';
+              dot.style.opacity = '0';
+            }
             return;
           }
 
           const isLeft = item.side === 'L';
-          btn.style.opacity = '1';
-          btn.style.pointerEvents = 'auto';
-          btn.style.maxWidth = `${item.maxWidth}px`;
+          const mw = `${item.maxWidth}px`;
+          if (btn.style.maxWidth !== mw) btn.style.maxWidth = mw;
+          if (btn.style.opacity !== '1') {
+            btn.style.opacity = '1';
+            btn.style.pointerEvents = 'auto';
+          }
           btn.style.left = `${item.colX.toFixed(1)}px`;
           btn.style.top = `${item.ly.toFixed(1)}px`;
           btn.style.transform = isLeft ? 'translate(-100%, -50%)' : 'translate(0%, -50%)';
@@ -552,21 +631,31 @@ export function ProcessAnatomy3DPlayer({
         });
       }
 
-      rafId = window.requestAnimationFrame(frame);
+      if (settleFrames > 0) settleFrames--;
+      if (shouldKeepRunning()) {
+        rafId = window.requestAnimationFrame(frame);
+      }
     };
 
-    rafId = window.requestAnimationFrame(frame);
+    scheduleFrame();
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      isDisposed = true;
+      wakeRenderRef.current = null;
+      if (rafId !== 0) window.cancelAnimationFrame(rafId);
       stopPinch();
       ro.disconnect();
+      io?.disconnect();
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      stage.removeEventListener('pointerdown', onStagePointerWake);
+      stage.removeEventListener('wheel', onStagePointerWake);
       stage.removeEventListener('touchstart', onStageTouchStart, true);
       stage.removeEventListener('touchmove', onStageTouchMove, true);
       stage.removeEventListener('touchend', onStageTouchEnd, true);
       stage.removeEventListener('touchcancel', onStageTouchEnd, true);
       canvas.removeEventListener('webglcontextlost', onContextLost);
       canvas.removeEventListener('webglcontextrestored', onContextRestored);
+      kit.controls.removeEventListener('change', onControlsChange);
       kit.controls.removeEventListener('start', onStartInteract);
       kit.controls.removeEventListener('end', onEndInteract);
       kit.dispose();
@@ -622,6 +711,47 @@ export function ProcessAnatomy3DPlayer({
     const glCanvas = canvasRef.current;
     if (!glCanvas || isRecording || typeof MediaRecorder === 'undefined') return;
 
+    const supportedMime = [
+      'video/webm;codecs=vp9',
+      'video/webm;codecs=vp8',
+      'video/webm',
+      'video/mp4',
+    ].find((m) => {
+      try {
+        return typeof MediaRecorder.isTypeSupported === 'function' && MediaRecorder.isTypeSupported(m);
+      } catch {
+        return false;
+      }
+    });
+    if (!supportedMime) {
+      showAtlasToast('Tu navegador no admite grabación de video desde canvas', 'info');
+      return;
+    }
+
+    const w = glCanvas.width;
+    const h = glCanvas.height;
+    const recCanvas = document.createElement('canvas');
+    recCanvas.width = w;
+    recCanvas.height = h;
+    const ctx = recCanvas.getContext('2d');
+    if (!ctx || typeof recCanvas.captureStream !== 'function') {
+      showAtlasToast('No fue posible inicializar la captura de video', 'info');
+      return;
+    }
+
+    let recorder: MediaRecorder;
+    let stream: MediaStream;
+    try {
+      stream = recCanvas.captureStream(60);
+      recorder = new MediaRecorder(stream, {
+        mimeType: supportedMime,
+        videoBitsPerSecond: 6_000_000,
+      });
+    } catch {
+      showAtlasToast('Tu navegador no admite el códec de grabación WebM', 'info');
+      return;
+    }
+
     showAtlasToast('Grabando recorrido 3D (18 s)...', 'info');
     setIsRecording(true);
     setPlaybackMode('full_tour');
@@ -634,15 +764,12 @@ export function ProcessAnatomy3DPlayer({
     setPlaying(true);
     simRef.current.playing = true;
     aimCameraAtPhase(0);
-
-    const w = glCanvas.width;
-    const h = glCanvas.height;
-    const recCanvas = document.createElement('canvas');
-    recCanvas.width = w;
-    recCanvas.height = h;
-    const ctx = recCanvas.getContext('2d')!;
+    wakeRenderRef.current?.(60);
 
     let active = true;
+    let compositeRaf = 0;
+    let stopTimer = 0;
+    const phasesTotalLabel = String(phases.length).padStart(2, '0');
     const drawComposite = () => {
       if (!active) return;
       ctx.fillStyle = PAPER_HEX;
@@ -670,46 +797,58 @@ export function ProcessAnatomy3DPlayer({
       ctx.fillRect(24, h - 86, 6, 62);
       ctx.fillStyle = '#ffffff';
       ctx.font = '500 18px Inter, sans-serif';
-      ctx.fillText(`Paso ${ph.code} de 0${phases.length} · ${ph.name}`, 42, h - 59);
+      ctx.fillText(`Paso ${ph.code} de ${phasesTotalLabel} · ${ph.name}`, 42, h - 59);
       ctx.fillStyle = '#d5d8e0';
       ctx.font = '400 14px Inter, sans-serif';
       ctx.fillText(ph.machineAction, 42, h - 36);
 
-      window.requestAnimationFrame(drawComposite);
+      compositeRaf = window.requestAnimationFrame(drawComposite);
     };
-    window.requestAnimationFrame(drawComposite);
+    compositeRaf = window.requestAnimationFrame(drawComposite);
 
-    const stream = recCanvas.captureStream(60);
-    const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-      ? 'video/webm;codecs=vp9'
-      : 'video/webm';
-    const recorder = new MediaRecorder(stream, {
-      mimeType,
-      videoBitsPerSecond: 6_000_000,
-    });
+    const cleanupRecording = () => {
+      active = false;
+      if (compositeRaf !== 0) window.cancelAnimationFrame(compositeRaf);
+      if (stopTimer !== 0) window.clearTimeout(stopTimer);
+      stopRecordingRef.current = null;
+      stream.getTracks().forEach((t) => t.stop());
+    };
+
+    stopRecordingRef.current = () => {
+      cleanupRecording();
+      try {
+        if (recorder.state !== 'inactive') recorder.stop();
+      } catch {
+        // ignorar al desmontar
+      }
+    };
+
     const chunks: BlobPart[] = [];
     recorder.ondataavailable = (ev) => {
       if (ev.data.size > 0) chunks.push(ev.data);
     };
     recorder.onstop = () => {
-      active = false;
+      const wasActive = active;
+      cleanupRecording();
+      if (!wasActive) return;
       setSpeedMult(1);
       simRef.current.speedMult = 1;
       setPlaybackMode('step_loop');
       simRef.current.playbackMode = 'step_loop';
       setIsRecording(false);
-      const blob = new Blob(chunks, { type: mimeType });
+      const ext = supportedMime.includes('mp4') ? 'mp4' : 'webm';
+      const blob = new Blob(chunks, { type: supportedMime });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${exportPrefix}-proceso-3d.webm`;
+      a.download = `${exportPrefix}-proceso-3d.${ext}`;
       a.click();
-      showAtlasToast('Video WebM 60 fps descargado', 'success');
+      showAtlasToast(`Video ${ext.toUpperCase()} 60 fps descargado`, 'success');
       window.setTimeout(() => URL.revokeObjectURL(url), 4000);
     };
 
     recorder.start();
-    window.setTimeout(() => {
+    stopTimer = window.setTimeout(() => {
       if (recorder.state !== 'inactive') recorder.stop();
     }, 18000);
   }, [isRecording, aimCameraAtPhase, phases, exportPrefix]);
@@ -732,7 +871,7 @@ export function ProcessAnatomy3DPlayer({
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-rule bg-[#F6FAFE] px-4 py-3 text-[12px] sm:px-5">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded-sm bg-cobalt px-2.5 py-0.5 font-medium text-white tabular-nums">
-            Paso {activePhase.code} / 0{phases.length}
+            Paso {activePhase.code} / {String(phases.length).padStart(2, '0')}
           </span>
           <span className="min-w-[205px] text-ink-muted">
             {playbackMode === 'step_loop'

@@ -510,13 +510,17 @@ export function ArgentinaMapExplorer({
     [deptBounds, deptCentroids, fitBoundsView]
   );
 
+  const userLocked2DRef = useRef(userLocked2D);
+  userLocked2DRef.current = userLocked2D;
+  const initialUrlAppliedRef = useRef(false);
+
   // Selección directa desde URL (?provincia=22&departamento=22105) o buscador Ctrl+K
   useEffect(() => {
     const selectFromExternal = (provId: string | null) => {
       if (!provId || !dataById.has(provId)) return;
       setSelectedDeptId(null);
       setSelectedId(provId);
-      if (!userLocked2D) setIs3D(true);
+      if (!userLocked2DRef.current) setIs3D(true);
       zoomToProvincia(provId);
     };
 
@@ -526,17 +530,20 @@ export function ArgentinaMapExplorer({
       if (!info) return;
       setSelectedId(info.provincia.provincia_id);
       setSelectedDeptId(deptId);
-      if (!userLocked2D) setIs3D(true);
+      if (!userLocked2DRef.current) setIs3D(true);
       zoomToDepartamento(deptId);
     };
 
-    const params = new URLSearchParams(window.location.search);
-    const initialDept = params.get('departamento');
-    const initialProv = params.get('provincia');
-    if (initialDept) {
-      selectDeptFromExternal(initialDept);
-    } else if (initialProv) {
-      selectFromExternal(initialProv);
+    if (!initialUrlAppliedRef.current) {
+      initialUrlAppliedRef.current = true;
+      const params = new URLSearchParams(window.location.search);
+      const initialDept = params.get('departamento');
+      const initialProv = params.get('provincia');
+      if (initialDept) {
+        selectDeptFromExternal(initialDept);
+      } else if (initialProv) {
+        selectFromExternal(initialProv);
+      }
     }
 
     const onExternalSelect = (ev: Event) => {
@@ -555,7 +562,7 @@ export function ArgentinaMapExplorer({
       window.removeEventListener('atlas:select-provincia', onExternalSelect);
       window.removeEventListener('atlas:select-departamento', onExternalDeptSelect);
     };
-  }, [dataById, deptById, userLocked2D, zoomToProvincia, zoomToDepartamento]);
+  }, [dataById, deptById, zoomToProvincia, zoomToDepartamento]);
 
   useEffect(() => {
     if (selectedId === null) {

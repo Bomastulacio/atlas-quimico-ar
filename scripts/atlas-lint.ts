@@ -74,16 +74,35 @@ async function main() {
     const content = await fs.readFile(filePath, 'utf-8');
     const lines = content.split(/\r?\n/);
 
-    // 2) Prohibido azul heredado #0A42E0 (AGENTS.md §4)
-    const legacyBlue = /#0a42e0/gi;
+    // 2) Prohibido azul heredado #0A42E0 o su equivalente rgba(10, 66, 224, ...) (AGENTS.md §4)
+    const legacyBlue = /#0a42e0|rgba?\(\s*10\s*,\s*66\s*,\s*224\b/gi;
     let m: RegExpExecArray | null;
     while ((m = legacyBlue.exec(content)) !== null) {
       violations.push({
         file: r,
         line: lineOfIndex(content, m.index),
         rule: 'no-legacy-blue',
-        detail: 'Color heredado #0A42E0 prohibido; usar celeste cerúleo #0E6BA8 / token cobalt.',
+        detail: 'Color heredado #0A42E0 / rgba(10,66,224) prohibido; usar celeste cerúleo #0E6BA8 / token cobalt.',
       });
+    }
+
+    // 2b) Seguridad en enlaces externos: todo target="_blank" exige rel con noopener (AGENTS.md §0)
+    if (r.endsWith('.tsx') || r.endsWith('.astro')) {
+      const anchorRegex = /<a\b[\s\S]*?>/g;
+      while ((m = anchorRegex.exec(content)) !== null) {
+        const tag = m[0];
+        if (/target\s*=\s*["']_blank["']/i.test(tag)) {
+          const relMatch = tag.match(/\brel\s*=\s*["']([^"']*)["']/i);
+          if (!relMatch || !/\bnoopener\b/i.test(relMatch[1] ?? '')) {
+            violations.push({
+              file: r,
+              line: lineOfIndex(content, m.index),
+              rule: 'safe-blank-links',
+              detail: 'Todo enlace <a target="_blank"> debe incluir rel="noopener noreferrer".',
+            });
+          }
+        }
+      }
     }
 
     // 3) Prohibido faux-bold sobre Geist Serif (font-display debe ser peso 400 estricto)
@@ -153,6 +172,8 @@ async function main() {
         { rx: /\bSHA-256\b/i, msg: 'No exponer "SHA-256" en textos visibles al usuario.' },
         { rx: /\bDolarApi\b/i, msg: 'No exponer "DolarApi" en textos visibles al usuario.' },
         { rx: /\bGeoref\b/i, msg: 'No exponer código/etiqueta "Georef" en textos visibles al usuario.' },
+        { rx: /\bdesde JSON\b/i, msg: 'No exponer detalle interno "desde JSON" en textos visibles al usuario.' },
+        { rx: /Click para enfocar/i, msg: 'Evitar micro-etiqueta obvia ("Click para enfocar").' },
         { rx: /nunca estimamos/i, msg: 'Evitar copy de disculpa LLM ("nunca estimamos").' },
         { rx: /Cadena verificada\s*·\s*Fuentes oficiales/i, msg: 'Evitar pill decorativa fija ("Cadena verificada · Fuentes oficiales").' },
         { rx: /—/, msg: 'Evitar raya larga "—" en textos de interfaz (usar punto medio "·", ":" o paréntesis).' },

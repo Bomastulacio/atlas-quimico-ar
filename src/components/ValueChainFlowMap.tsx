@@ -29,13 +29,6 @@ const ACCENT_HEX: Record<TroncoCadenaValor['acento'], string> = {
   red: '#C23B22',
 };
 
-const ACCENT_BAR: Record<TroncoCadenaValor['acento'], string> = {
-  cobalt: 'bg-cobalt',
-  emerald: 'bg-emerald-react',
-  ochre: 'bg-ochre',
-  red: 'bg-signal-red',
-};
-
 const ACCENT_TEXT: Record<TroncoCadenaValor['acento'], string> = {
   cobalt: 'text-cobalt',
   emerald: 'text-emerald-react',
@@ -88,13 +81,16 @@ function formatProduccionCorta(item: ComparadorProductoItem): string {
   const prod = item.ultimoProduccion;
   if (!prod || prod.medicion.estado === 'sin_datos') return 'Sin datos';
   const v = prod.medicion.valor;
-  if (v >= 1_000_000) {
+  const cleanUnit = prod.medicion.unidad.trim();
+  const displayUnit = cleanUnit.replace(/\bm3\b/gi, 'm³');
+  const isTonnes = /^t(\b|\/|\s|$)|^tonelada/i.test(cleanUnit);
+  if (isTonnes && v >= 1_000_000) {
     return `${(v / 1_000_000).toLocaleString('es-AR', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })} Mt (${prod.anio})`;
   }
-  return `${Math.round(v).toLocaleString('es-AR')} ${prod.medicion.unidad} (${prod.anio})`;
+  return `${Math.round(v).toLocaleString('es-AR')} ${displayUnit} (${prod.anio})`;
 }
 
 export function ValueChainFlowMap({
@@ -144,9 +140,8 @@ export function ValueChainFlowMap({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTroncoId(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
-                    active ? 'text-white' : 'text-ink-muted hover:text-ink'
-                  }`}
+                  className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                    }`}
                 >
                   {active && (
                     <motion.span
@@ -244,9 +239,8 @@ export function ValueChainFlowMap({
                   <div className="grid divide-y divide-rule lg:grid-cols-12 lg:divide-x lg:divide-y-0">
                     {/* Columna 1: Insumo primario y nodo territorial */}
                     <div
-                      className={`atlas-drafting-grid flex flex-col justify-between p-5 transition-colors duration-150 lg:col-span-3 ${
-                        isTroncoHovered ? 'bg-[#F4F9FE]' : 'bg-[#FAFBFD]'
-                      }`}
+                      className={`atlas-drafting-grid flex flex-col justify-between p-5 transition-colors duration-150 lg:col-span-3 ${isTroncoHovered ? 'bg-[#F4F9FE]' : 'bg-[#FAFBFD]'
+                        }`}
                     >
                       <div>
                         <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted">
@@ -291,9 +285,8 @@ export function ValueChainFlowMap({
                             key={link.id}
                             onMouseEnter={() => setHoveredLinkId(link.id)}
                             onMouseLeave={() => setHoveredLinkId(null)}
-                            className={`grid gap-4 p-5 transition-colors duration-150 md:grid-cols-12 md:items-center ${
-                              isHovered ? 'bg-[#F6FAFE]/85' : 'bg-white'
-                            }`}
+                            className={`grid gap-4 p-5 transition-colors duration-150 md:grid-cols-12 md:items-center ${isHovered ? 'bg-[#F6FAFE]/85' : 'bg-white'
+                              }`}
                           >
                             {/* Etapa 02: Flujo químico y conector direccional SVG */}
                             <div className="md:col-span-5">
@@ -349,16 +342,14 @@ export function ValueChainFlowMap({
                               </div>
 
                               <div
-                                className={`flex items-start gap-2 rounded-md border px-3 py-2 text-[12px] leading-snug ${
-                                  isDownstream
-                                    ? 'border-ochre-metal/25 bg-[#FFF9F5] text-ink'
-                                    : 'border-rule bg-[#F6FAFE] text-ink-muted'
-                                }`}
+                                className={`flex items-start gap-2 rounded-md border px-3 py-2 text-[12px] leading-snug ${isDownstream
+                                  ? 'border-ochre-metal/25 bg-[#FFF9F5] text-ink'
+                                  : 'border-rule bg-[#F6FAFE] text-ink-muted'
+                                  }`}
                               >
                                 <ArrowRight
-                                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${
-                                    isDownstream ? 'text-ochre-metal' : 'text-cobalt'
-                                  }`}
+                                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${isDownstream ? 'text-ochre-metal' : 'text-cobalt'
+                                    }`}
                                 />
                                 <span>{link.flujoQuimico}</span>
                               </div>
@@ -369,11 +360,10 @@ export function ValueChainFlowMap({
 
                             {/* Etapa 03: Producto final con espécimen fotográfico y banderas */}
                             <div
-                              className={`rounded-md border p-4 transition-colors duration-150 md:col-span-7 ${
-                                isSelected
-                                  ? 'border-cobalt/55 bg-[#F2F8FD]/70'
-                                  : 'border-rule bg-[#FAFBFD] hover:border-cobalt/40 hover:bg-white'
-                              }`}
+                              className={`rounded-md border p-4 transition-colors duration-150 md:col-span-7 ${isSelected
+                                ? 'border-cobalt/55 bg-[#F2F8FD]/70'
+                                : 'border-rule bg-[#FAFBFD] hover:border-cobalt/40 hover:bg-white'
+                                }`}
                             >
                               <div className="flex items-start justify-between gap-3">
                                 <div className="flex min-w-0 flex-1 items-center gap-3">
@@ -437,11 +427,10 @@ export function ValueChainFlowMap({
                                       showAtlasToast(`${item.producto.nombre} sumado al comparador`);
                                     }
                                   }}
-                                  className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors duration-150 ${
-                                    isSelected
-                                      ? 'border-cobalt bg-cobalt text-white'
-                                      : 'border-rule bg-white text-ink hover:border-cobalt hover:text-cobalt'
-                                  }`}
+                                  className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-md border px-2.5 py-1 text-[12px] font-medium transition-colors duration-150 ${isSelected
+                                    ? 'border-cobalt bg-cobalt text-white'
+                                    : 'border-rule bg-white text-ink hover:border-cobalt hover:text-cobalt'
+                                    }`}
                                 >
                                   {isSelected ? (
                                     <>
@@ -467,13 +456,12 @@ export function ValueChainFlowMap({
                                 <div>
                                   <dt className="text-ink-muted">{comex.label}</dt>
                                   <dd
-                                    className={`mt-0.5 font-medium ${
-                                      comex.positive === true
-                                        ? 'text-emerald-react'
-                                        : comex.positive === false
-                                          ? 'text-signal-red'
-                                          : 'text-ink-muted'
-                                    }`}
+                                    className={`mt-0.5 font-medium ${comex.positive === true
+                                      ? 'text-emerald-react'
+                                      : comex.positive === false
+                                        ? 'text-signal-red'
+                                        : 'text-ink-muted'
+                                      }`}
                                   >
                                     {comex.value}
                                   </dd>
@@ -483,8 +471,8 @@ export function ValueChainFlowMap({
                                   <dd className="mt-0.5 font-medium text-ink">
                                     {item.proceso?.energia_especifica.estado === 'dato'
                                       ? `${item.proceso.energia_especifica.valor.toLocaleString('es-AR', {
-                                          maximumFractionDigits: 2,
-                                        })} ${item.proceso.energia_especifica.unidad}`
+                                        maximumFractionDigits: 2,
+                                      })} ${item.proceso.energia_especifica.unidad}`
                                       : 'Sin datos'}
                                   </dd>
                                 </div>

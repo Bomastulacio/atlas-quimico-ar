@@ -42,9 +42,10 @@ export const CompanyLogo = memo(function CompanyLogo({
   className = '',
   eager = false,
 }: CompanyLogoProps) {
-  const [imgFailed, setImgFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const logo = getCompanyLogo(empresaId);
   const cfg = SIZE_CLASSES[size];
+  const imgFailed = Boolean(logo && failedSrc === logo.src);
 
   if (!logo || imgFailed) {
     return (
@@ -82,7 +83,7 @@ export const CompanyLogo = memo(function CompanyLogo({
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         draggable={false}
-        onError={() => setImgFailed(true)}
+        onError={() => setFailedSrc(logo.src)}
         className="h-full w-full object-contain select-none"
       />
     </span>

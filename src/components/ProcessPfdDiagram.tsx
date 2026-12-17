@@ -450,6 +450,9 @@ export function ProcessPfdDiagram({
       }
       URL.revokeObjectURL(url);
     };
+    img.onerror = () => {
+      URL.revokeObjectURL(url);
+    };
     img.src = url;
   };
 
@@ -1324,7 +1327,7 @@ export function ProcessPfdDiagram({
                   <a
                     href={activeFuente.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="mt-1.5 inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
                   >
                     <span>{activeFuente.organismo}</span>
@@ -1413,7 +1416,7 @@ export function ProcessPfdDiagram({
                   <a
                     href={activeFuente.url}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                     className="mt-1.5 inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
                   >
                     <span>{activeFuente.organismo}</span>

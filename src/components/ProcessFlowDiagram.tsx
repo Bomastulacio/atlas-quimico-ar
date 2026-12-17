@@ -37,12 +37,11 @@ export function ProcessFlowDiagram({
   );
 
   const activeProceso = useMemo(
-    () => routes.find((r) => r.proceso.proceso_id === activeProcesoId) ?? routes[0],
+    () => routes.find((r) => r.proceso.proceso_id === activeProcesoId) ?? routes[0] ?? null,
     [routes, activeProcesoId]
   );
 
-  const { proceso, pasos, conexiones, pfd, pfdFuentes } = activeProceso;
-  const [viewMode, setViewMode] = useState<'pfd' | 'bfd'>(pfd ? 'pfd' : 'bfd');
+  const [viewMode, setViewMode] = useState<'pfd' | 'bfd'>(() => (activeProceso?.pfd ? 'pfd' : 'bfd'));
 
   useEffect(() => {
     if (typeof window === 'undefined' || routes.length <= 1) return;
@@ -95,6 +94,10 @@ export function ProcessFlowDiagram({
     },
     [routes]
   );
+
+  if (!activeProceso) return null;
+
+  const { proceso, pasos, conexiones, pfd, pfdFuentes } = activeProceso;
 
   const hasMultipleRoutes = routes.length > 1;
   const activeReaction = proceso.reaccion_global ?? reaccionGlobal ?? null;

@@ -171,8 +171,7 @@ const focusPlantas: FocusPlantaDetail[] = ficha.plantas.map((pl) => {
       v.planta_cliente_id === pl.planta_id ||
       (v.planta_cliente_id === null &&
         v.cliente_empresa_id === pl.empresa_id &&
-        v.producto_id === ficha.producto.producto_id &&
-        isSinglePlantForEmpHere);
+        v.producto_id === ficha.producto.producto_id);
     const matchesAsProvider =
       v.proveedor_empresa_id === pl.empresa_id &&
       (v.producto_id === ficha.producto.producto_id ||

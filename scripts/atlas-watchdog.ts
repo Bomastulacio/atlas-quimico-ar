@@ -49,7 +49,7 @@ export interface BcraFinding {
 export interface UrlFinding {
   fuente_id: string;
   url: string;
-  category: 'ok' | 'hard_broken' | 'waf_protected' | 'transient_error';
+  category: 'ok' | 'hard_broken' | 'waf_protected' | 'tls_intermediate' | 'transient_error';
   httpStatus: number | null;
   detail: string;
 }
@@ -284,6 +284,9 @@ async function checkBcraCuits(empresas: Empresa[], online: boolean): Promise<Bcr
   });
 }
 
+const BROWSER_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
+
 async function checkFuenteUrls(fuentes: Fuente[]): Promise<UrlFinding[]> {
   // Evitamos duplicar hits a endpoints BCRA/SEC ya auditados en sus monitores dedicados
   const targets = fuentes.filter(
@@ -293,8 +296,32 @@ async function checkFuenteUrls(fuentes: Fuente[]): Promise<UrlFinding[]> {
   return runPool(targets, 6, async (f): Promise<UrlFinding> => {
     try {
       let res = await fetchWithTimeout(f.url, { method: 'HEAD' }, 9000);
-      if (res.status === 405 || res.status === 501 || res.status === 403 || res.status === 400) {
-        res = await fetchWithTimeout(f.url, { method: 'GET', headers: { Range: 'bytes=0-1023' } }, 10000);
+      // Varias APIs públicas (p. ej. UN Comtrade) devuelven 404/405 en HEAD pero 200 en GET
+      if (
+        res.status === 404 ||
+        res.status === 405 ||
+        res.status === 501 ||
+        res.status === 403 ||
+        res.status === 400
+      ) {
+        res = await fetchWithTimeout(
+          f.url,
+          { method: 'GET', headers: { Range: 'bytes=0-1023' } },
+          11000
+        );
+      }
+      if (res.status === 403) {
+        res = await fetchWithTimeout(
+          f.url,
+          {
+            method: 'GET',
+            headers: {
+              'User-Agent': BROWSER_USER_AGENT,
+              Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            },
+          },
+          12000
+        );
       }
       if (res.status >= 200 && res.status < 400) {
         return { fuente_id: f.fuente_id, url: f.url, category: 'ok', httpStatus: res.status, detail: `HTTP ${res.status}` };
@@ -325,6 +352,68 @@ async function checkFuenteUrls(fuentes: Fuente[]): Promise<UrlFinding[]> {
         detail: `HTTP ${res.status}`,
       };
     } catch (err) {
+      // Reintento único con GET + User-Agent de navegador (resuelve sitios que cortan HEAD o UAs de bot, ej. JRC EU BREF)
+      const causeCode = (err as { cause?: { code?: string } })?.cause?.code ?? '';
+      if (causeCode === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' || causeCode === 'CERT_HAS_EXPIRED') {
+        return {
+          fuente_id: f.fuente_id,
+          url: f.url,
+          category: 'tls_intermediate',
+          httpStatus: null,
+          detail: `Cadena TLS intermedia incompleta en Node (${causeCode})`,
+        };
+      }
+      try {
+        const retry = await fetchWithTimeout(
+          f.url,
+          {
+            method: 'GET',
+            headers: {
+              'User-Agent': BROWSER_USER_AGENT,
+              Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+            },
+          },
+          14000
+        );
+        if (retry.status >= 200 && retry.status < 400) {
+          return {
+            fuente_id: f.fuente_id,
+            url: f.url,
+            category: 'ok',
+            httpStatus: retry.status,
+            detail: `HTTP ${retry.status} (reintento GET)`,
+          };
+        }
+        if (retry.status === 404 || retry.status === 410) {
+          return {
+            fuente_id: f.fuente_id,
+            url: f.url,
+            category: 'hard_broken',
+            httpStatus: retry.status,
+            detail: `Recurso eliminado o movido (HTTP ${retry.status})`,
+          };
+        }
+        if (retry.status === 401 || retry.status === 403 || retry.status === 429) {
+          return {
+            fuente_id: f.fuente_id,
+            url: f.url,
+            category: 'waf_protected',
+            httpStatus: retry.status,
+            detail: `Protegido por WAF / rate-limit (HTTP ${retry.status})`,
+          };
+        }
+      } catch (retryErr) {
+        const retryCause = (retryErr as { cause?: { code?: string } })?.cause?.code ?? '';
+        if (retryCause === 'UNABLE_TO_VERIFY_LEAF_SIGNATURE' || retryCause === 'CERT_HAS_EXPIRED') {
+          return {
+            fuente_id: f.fuente_id,
+            url: f.url,
+            category: 'tls_intermediate',
+            httpStatus: null,
+            detail: `Cadena TLS intermedia incompleta en Node (${retryCause})`,
+          };
+        }
+      }
       const msg = err instanceof Error ? err.message : String(err);
       const isDnsDead = /ENOTFOUND|EAI_NONAME/i.test(msg);
       return {
@@ -332,7 +421,7 @@ async function checkFuenteUrls(fuentes: Fuente[]): Promise<UrlFinding[]> {
         url: f.url,
         category: isDnsDead ? 'hard_broken' : 'transient_error',
         httpStatus: null,
-        detail: msg,
+        detail: causeCode ? `${msg} (${causeCode})` : msg,
       };
     }
   });
@@ -380,13 +469,14 @@ export function renderWatchdogMarkdown(report: WatchdogReport): string {
   // 3. URLs
   const brokenUrls = report.urlFindings.filter((u) => u.category === 'hard_broken');
   const wafUrls = report.urlFindings.filter((u) => u.category === 'waf_protected');
+  const tlsUrls = report.urlFindings.filter((u) => u.category === 'tls_intermediate');
   const transientUrls = report.urlFindings.filter((u) => u.category === 'transient_error');
   lines.push('## 3. Salud HTTP de Fuentes Primarias');
   if (report.mode === 'offline') {
     lines.push('Chequeo HTTP omitido en modo `--offline`.');
   } else if (brokenUrls.length === 0) {
     lines.push(
-      `Cero enlaces muertos (404/410/DNS) sobre ${report.urlFindings.length} URLs verificadas (${wafUrls.length} protegidas por WAF, ${transientUrls.length} transitorias).`
+      `Cero enlaces muertos (404/410/DNS) sobre ${report.urlFindings.length} URLs verificadas (${wafUrls.length} WAF, ${tlsUrls.length} TLS intermedio, ${transientUrls.length} transitorias).`
     );
   } else {
     lines.push(`Se detectaron **${brokenUrls.length}** enlaces rotos (404/410/DNS):`);
@@ -456,7 +546,20 @@ async function main() {
   }
 
   console.log(md);
+
+  // Guard contra falso positivo de conectividad nula en modo online
+  if (!offline && !skipUrls && urlFindings.length > 0) {
+    const transientCount = urlFindings.filter((u) => u.category === 'transient_error').length;
+    if (transientCount / urlFindings.length > 0.8) {
+      console.error(
+        `[atlas:watchdog] ERROR — Sin conectividad de red (${transientCount}/${urlFindings.length} URLs fallaron con error transitorio). Usá --offline si corrés sin internet.`
+      );
+      process.exit(1);
+    }
+  }
+
   console.log(`[atlas:watchdog] OK — actionable=${actionableCount}, mode=${report.mode}`);
+  process.exit(0);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {

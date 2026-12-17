@@ -374,6 +374,30 @@ async function main() {
           assert(m.heroText.includes('30-54668997-9'), 'Falta CUIT YPF S.A.');
         },
       },
+      {
+        name: 'Quilmes Cervecería Zárate (Modo Foco sin colisión petroquímica)',
+        url: '/productos/malteria-cerveceria?planta=quilmes-cerveceria-zarate&ruta=cerveceria-fermentacion-co2&empresa=quilmes-saicag',
+        verify: (m) => {
+          assert(m.h1?.includes('Cervecería Zárate') ?? false, `h1 inesperado: ${m.h1}`);
+          assert(!m.heroText.includes('Poliestireno'), 'Fuga de Poliestireno en Quilmes Zárate');
+          assert(m.anatomiaHidden === false, 'Quilmes Zárate ocultó su corte 3D');
+          assert(m.firstPlantaCard === 'quilmes-cerveceria-zarate', `1ª tarjeta inesperada: ${m.firstPlantaCard}`);
+        },
+      },
+      {
+        name: 'Comparador territorial y cadena de valor (/comparar)',
+        url: '/comparar',
+        verify: (m) => {
+          assert(Boolean(m.h1 && m.h1.length > 5), 'Comparador sin <h1> visible');
+        },
+      },
+      {
+        name: 'Tablero de cobertura (/cobertura)',
+        url: '/cobertura',
+        verify: (m) => {
+          assert(Boolean(m.h1 && m.h1.length > 5), 'Cobertura sin <h1> visible');
+        },
+      },
     ];
 
     for (const c of cases) {
@@ -409,6 +433,43 @@ async function main() {
       console.log(`  ✓ ${c.name}`);
     }
 
+    // Pasada Mobile (iPhone 390x844, DPR 2, touch): 0 overflow horizontal, 0 errores JS
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+      width: 390,
+      height: 844,
+      deviceScaleFactor: 2,
+      mobile: true,
+    });
+    const mobileRoutes = ['/', '/productos/malteria-cerveceria', '/empresas', '/comparar'];
+    for (const mUrl of mobileRoutes) {
+      const prevExceptions = cdp.exceptions.length;
+      await cdp.send('Page.navigate', { url: `http://127.0.0.1:${port}${mUrl}` });
+      const deadline = Date.now() + 8000;
+      while (Date.now() < deadline) {
+        const ready = await cdp.eval<boolean>(
+          `Boolean(document.readyState === 'complete' && document.querySelector('h1'))`
+        );
+        if (ready) break;
+        await sleep(150);
+      }
+      await sleep(250);
+      const mob = await cdp.eval<{ overflow: number; brokenImgs: string[] }>(
+        `({
+          overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
+          brokenImgs: [...document.querySelectorAll('img')]
+            .filter(img => img.complete && img.naturalWidth === 0 && img.offsetParent !== null)
+            .map(img => img.getAttribute('src') || 'unknown')
+        })`
+      );
+      assert(
+        cdp.exceptions.length === prevExceptions,
+        `[Mobile ${mUrl}] Excepción JS: ${cdp.exceptions.slice(prevExceptions).join('; ')}`
+      );
+      assert(mob.overflow === 0, `[Mobile ${mUrl}] Desborde horizontal: ${mob.overflow}px`);
+      assert(mob.brokenImgs.length === 0, `[Mobile ${mUrl}] Imágenes rotas: ${mob.brokenImgs.join(', ')}`);
+      console.log(`  ✓ Mobile 390px ${mUrl}`);
+    }
+
     assert(notFoundUrls.length === 0, `Assets locales 404: ${[...new Set(notFoundUrls)].join(', ')}`);
     cdp.close();
   } finally {
@@ -427,7 +488,7 @@ async function main() {
     process.exit(1);
   }
 
-  console.log('\n[qa:e2e] OK — 11 rutas críticas verificadas en Chrome headless (0 errores JS, 0 404, 0 fugas de foco).');
+  console.log('\n[qa:e2e] OK — 14 rutas desktop + 4 rutas mobile (390px) verificadas en Chrome headless (0 errores JS, 0 404, 0 overflow, 0 fugas de foco).');
 }
 
 main().catch((err) => {

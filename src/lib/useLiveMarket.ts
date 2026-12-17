@@ -87,6 +87,8 @@ async function fetchWithTimeout(url: string, timeoutMs: number): Promise<Respons
   }
 }
 
+let marketFetchSeq = 0;
+
 async function fetchMarketShared(
   initialSnapshot: MercadoSnapshot,
   forceEdgeRefresh: boolean
@@ -100,6 +102,7 @@ async function fetchMarketShared(
     return inFlightPromise;
   }
 
+  const reqSeq = ++marketFetchSeq;
   const run = (async (): Promise<CachedMarketState | null> => {
     try {
       // Intento 1: Supabase Edge Function (trae bolsa + dólar cacheados en Postgres)
@@ -127,7 +130,9 @@ async function fetchMarketShared(
               lastUpdatedIso: payload.consultado_en ?? new Date().toISOString(),
               fetchedAtMs: Date.now(),
             };
-            writeSessionCache(nextState);
+            if (reqSeq === marketFetchSeq) {
+              writeSessionCache(nextState);
+            }
             return nextState;
           }
         }
@@ -163,7 +168,9 @@ async function fetchMarketShared(
           lastUpdatedIso: new Date().toISOString(),
           fetchedAtMs: Date.now(),
         };
-        writeSessionCache(nextState);
+        if (reqSeq === marketFetchSeq) {
+          writeSessionCache(nextState);
+        }
         return nextState;
       }
     } catch {

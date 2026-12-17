@@ -615,11 +615,13 @@ export function filterGraphByCluster(
     };
   }
 
-  // petroquimica_refinacion: energía, insumos químicos, comercialización y polos industriales (sin metales/litio)
+  // petroquimica_refinacion: energía, insumos químicos, comercialización y polos industriales (sin metales/litio ni agro/alimentos)
+  const NON_PETRO_PRODUCTS = new Set(['malteria-cerveceria', 'rendering-sebo-oleoquimica']);
   const petroEdges = graph.edges.filter(
     (e) =>
       !metalsIds.has(e.proveedor_empresa_id) &&
       !metalsIds.has(e.cliente_empresa_id) &&
+      !(e.producto_id && NON_PETRO_PRODUCTS.has(e.producto_id)) &&
       (e.tipo_vinculo === 'suministro_insumo' ||
         e.tipo_vinculo === 'energia_electrica' ||
         e.tipo_vinculo === 'comercializacion_producto' ||
