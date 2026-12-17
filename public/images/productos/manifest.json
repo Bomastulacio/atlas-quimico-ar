@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11",
-  "count": 27,
+  "updatedAt": "2026-12-15",
+  "count": 29,
   "specimens": {
     "aluminio": {
       "productoId": "aluminio",
@@ -352,6 +352,32 @@
       "sha256": "sha256:0a7e9a4045f80a88d20c0ba446ce66d6d99ae07d3d9a1e901bde68b969ae6c81",
       "sourceLabel": "Estudio Atlas Químico",
       "sourceUrl": "local://studio/vidrio-industrial"
+    },
+    "rendering-sebo-oleoquimica": {
+      "productoId": "rendering-sebo-oleoquimica",
+      "nombre": "Rendering industrial, sebo y harinas proteicas",
+      "webp": "/images/productos/rendering-sebo-oleoquimica.webp",
+      "png": "/images/productos/rendering-sebo-oleoquimica.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Vaso de precipitados con sebo bovino industrial clarificado y harina proteica de carne y hueso",
+      "sha256": "sha256:61af740480a592fcfb14252e8cfedf5b9334bed853144502c3df50a15b32ed16",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/rendering-sebo-oleoquimica"
+    },
+    "malteria-cerveceria": {
+      "productoId": "malteria-cerveceria",
+      "nombre": "Maltería y cervecería industrial",
+      "webp": "/images/productos/malteria-cerveceria.webp",
+      "png": "/images/productos/malteria-cerveceria.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Granos y espigas de cebada malteada junto a vaso de borosilicato con mosto y cerveza ámbar clarificada",
+      "sha256": "sha256:feb942e4fd7b19112dc45553a1b3bbafbaba4096c0f5dacef345df16fef5a997",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/malteria-cerveceria"
     }
   }
 }

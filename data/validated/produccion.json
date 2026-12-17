@@ -1951,5 +1951,191 @@
       "cita_ubicacion": "Declaración explícita sin_datos: INDEC publica solo IPI agregado sin tonelaje físico",
       "confianza": "media"
     }
+  },
+  {
+    "registro_id": "prod-rendering-ar-sin-datos",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cam-subproductos-ganaderos",
+        "fuente": "Cámara de Subproductos Ganaderos (Bolsa de Comercio de Buenos Aires): nómina sectorial de rendering",
+        "url": "https://www.subproductosganaderos.org/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:c54e12e04048e0544a996f3f1fa2f66e0af5173a18a2403dfab7a5f3efd8dc1e",
+        "cita_ubicacion": "SAGyP/INDEC/SENASA no publican serie abierta anual desagregada de producción física de sebo industrial ni harinas de carne y hueso",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cam-subproductos-ganaderos",
+      "fuente": "Cámara de Subproductos Ganaderos (Bolsa de Comercio de Buenos Aires): nómina sectorial de rendering",
+      "url": "https://www.subproductosganaderos.org/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:c54e12e04048e0544a996f3f1fa2f66e0af5173a18a2403dfab7a5f3efd8dc1e",
+      "cita_ubicacion": "Sin serie estadística pública oficial desagregada en toneladas (se informan exportaciones aduaneras UN Comtrade HS 1502.10 y 2301.10)",
+      "confianza": "media"
+    }
+  },
+  {
+    "registro_id": "prod-cebada-ar-2025",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 4823506,
+      "unidad": "t cebada (camp. 24/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — cultivo=\"cebada total\", campania=\"2024/2025\", suma total país = 4.823.506 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — cultivo=\"cebada total\", campania=\"2024/2025\", suma total país = 4.823.506 t",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-cebada-ar-2024",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 5097342,
+      "unidad": "t cebada (camp. 23/24)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — cultivo=\"cebada total\", campania=\"2023/2024\", suma total país = 5.097.342 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — cultivo=\"cebada total\", campania=\"2023/2024\", suma total país = 5.097.342 t",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-cebada-ar-2023",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 4695914,
+      "unidad": "t cebada (camp. 22/23)",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — cultivo=\"cebada total\", campania=\"2022/2023\", suma total país = 4.695.914 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — cultivo=\"cebada total\", campania=\"2022/2023\", suma total país = 4.695.914 t",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-cebada-ba-2025",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 4590520,
+      "unidad": "t cebada (camp. 24/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — provincia_id=\"06\" (Buenos Aires, 95,2% del país), campania=\"2024/2025\" = 4.590.520 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — provincia_id=\"06\" (Buenos Aires, 95,2% del país), campania=\"2024/2025\" = 4.590.520 t",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-cebada-ba-2024",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 4831380,
+      "unidad": "t cebada (camp. 23/24)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — provincia_id=\"06\" (Buenos Aires, 94,8% del país), campania=\"2023/2024\" = 4.831.380 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — provincia_id=\"06\" (Buenos Aires, 94,8% del país), campania=\"2023/2024\" = 4.831.380 t",
+      "confianza": "alta"
+    }
   }
 ]

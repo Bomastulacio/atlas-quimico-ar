@@ -25455,5 +25455,1947 @@
         "fuente_id": "ipcc-2006-mineral-cap2"
       }
     ]
+  },
+  {
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "titulo": "Diagrama PFD ISO 10628 · Rendering seco continuo (sebo industrial y harina proteica)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t subproducto animal crudo -> deshidratación indirecta + separación lipídica-proteica",
+    "resumen_tecnico": "Cocción indirecta dry rendering (115-133 °C), percolación (~25% grasa en sólidos), prensado a tornillo (~10% grasa residual), clarificación centrífuga de sebo (C16:0/C18:0/C18:1) y abatimiento MTD de vahos olorosos.",
+    "nota_metodologica": "Parámetros operativos y de separación mecánico-térmica tomados de US EPA AP-42 Sec. 9.5.3, EU SA BREF / Decisión (UE) 2023/2749 y Codex Alimentarius CXS 211-1999. Sin cifras de balance másico inventadas donde los flujos dependen de la especie y humedad de carga.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "sec-rend-100",
+        "titulo": "Área 100 · Recepción y trituración",
+        "x": 228,
+        "y": 42,
+        "width": 245,
+        "height": 664
+      },
+      {
+        "area_id": "sec-rend-200",
+        "titulo": "Área 200 · Cocción y condensación",
+        "x": 493,
+        "y": 42,
+        "width": 325,
+        "height": 664
+      },
+      {
+        "area_id": "sec-rend-300",
+        "titulo": "Área 300 · Prensado y centrifugado",
+        "x": 838,
+        "y": 42,
+        "width": 410,
+        "height": 664
+      },
+      {
+        "area_id": "sec-rend-400",
+        "titulo": "Área 400 · Despacho y abatimiento",
+        "x": 1268,
+        "y": 42,
+        "width": 384,
+        "height": 664
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "C-101",
+        "nombre": "Triturador primario",
+        "simbolo": "mill_gin",
+        "area_id": "sec-rend-100",
+        "x": 350,
+        "y": 265,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Reducción <50 mm",
+        "descripcion": "Triturador industrial de ejes que homogeniza huesos, grasa y despojos de faena (<50 mm) para garantizar transferencia térmica uniforme en el digestor.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9 Sec. 9.5.3"
+      },
+      {
+        "tag": "D-201",
+        "nombre": "Digestor continuo indirecto",
+        "simbolo": "dryer_bed",
+        "area_id": "sec-rend-200",
+        "x": 655,
+        "y": 265,
+        "temperatura_op": "115-133 °C",
+        "presion_op": "1,0-3,0 bar",
+        "reaccion": "H2O(l) + calor -> H2O(v) + sebo fundido + sólidos proteicos",
+        "condicion_critica": "Vapor indirecto · ref. 133 °C/3 bar",
+        "descripcion": "Cocedor/secador horizontal de discos encamisados con vapor indirecto: evapora la humedad tisular, libera los triglicéridos fundidos y esteriliza la fase proteica.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF & Decisión (UE) 2023/2749"
+      },
+      {
+        "tag": "E-501",
+        "nombre": "Condensador de vahos",
+        "simbolo": "condenser",
+        "area_id": "sec-rend-200",
+        "x": 655,
+        "y": 565,
+        "temperatura_op": "45-65 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Condensación indirecta",
+        "descripcion": "Condensa el vapor de agua evaporado en D-201 separando condensado orgánico hacia tratamiento de efluentes y derivando los gases incondensables olorosos a abatimiento.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF — condensación de vahos de cocción"
+      },
+      {
+        "tag": "P-301",
+        "nombre": "Percolador y prensa tornillo",
+        "simbolo": "extruder",
+        "area_id": "sec-rend-300",
+        "x": 945,
+        "y": 265,
+        "temperatura_op": "95-115 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "25% -> ~10% grasa residual",
+        "descripcion": "Bandeja percoladora (~25% grasa en sólidos) seguida de prensa mecánica continua a tornillo que reduce la grasa residual en la torta proteica a ~10%.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9 Sec. 9.5.3 — percolator pan & screw press"
+      },
+      {
+        "tag": "S-301",
+        "nombre": "Decanter centrífugo de sebo",
+        "simbolo": "centrifuge",
+        "area_id": "sec-rend-300",
+        "x": 1145,
+        "y": 175,
+        "temperatura_op": "85-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Clarificación lipídica",
+        "descripcion": "Separa los sólidos proteicos finos en suspensión y humedad remanente del sebo crudo, retornando los finos a P-301 para maximizar rendimiento.",
+        "fuente_id": "codex-cxs-211-animal-fats",
+        "cita_ubicacion": "Codex Alimentarius CXS 211-1999 + EU SA BREF"
+      },
+      {
+        "tag": "T-401",
+        "nombre": "Tanques de sebo industrial",
+        "simbolo": "tank",
+        "area_id": "sec-rend-400",
+        "x": 1460,
+        "y": 175,
+        "temperatura_op": "65-75 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "C3H5(OOCR)3 + 3 CH3OH -> 3 FAME + glicerina (aguas abajo)",
+        "condicion_critica": "HS 1502.10 · calefaccionado",
+        "descripcion": "Almacenamiento calefaccionado de sebo bovino/animal grado industrial (C16:0, C18:0, C18:1) para despacho a oleoquímica, jabonería y biodiésel 2G.",
+        "fuente_id": "codex-cxs-211-animal-fats",
+        "cita_ubicacion": "Codex CXS 211-1999 + UN Comtrade HS 1502.10"
+      },
+      {
+        "tag": "M-401",
+        "nombre": "Molino y tamiz de harina",
+        "simbolo": "mill_gin",
+        "area_id": "sec-rend-400",
+        "x": 1460,
+        "y": 375,
+        "temperatura_op": "35-45 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "HS 2301.10 · carne y hueso",
+        "descripcion": "Enfriamiento, molienda a martillos y tamizado de la torta prensada para obtener harina proteica de carne y hueso (nutrición animal y pet food).",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3 + UN Comtrade HS 2301.10"
+      },
+      {
+        "tag": "S-501",
+        "nombre": "Biofiltro / oxidación térmica",
+        "simbolo": "filter_baghouse",
+        "area_id": "sec-rend-400",
+        "x": 1460,
+        "y": 565,
+        "temperatura_op": "35-55 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Sulfuros + aminas + O2 -> CO2 + H2O + SO4(2-)",
+        "condicion_critica": "Abatimiento MTD de olores",
+        "descripcion": "Sistema de control de emisiones canalizadas de olor (biofiltro biológico o cámara térmica) que abate sulfuros orgánicos, disulfuros, aminas y AGVs.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 — BAT-AEL olor"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Subproductos cárnicos/avícolas crudos",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "C-101",
+        "puntos": [
+          [
+            210,
+            265
+          ],
+          [
+            308,
+            265
+          ]
+        ],
+        "flag_pos": [
+          259,
+          265
+        ],
+        "especies": "Huesos, grasa, recortes y vísceras (SENASA)",
+        "fase": "Sólido",
+        "temperatura_c": "15-25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t carga"
+        },
+        "nota_tecnica": "Materia prima no apta para consumo humano directo proveniente de faena frigorífica.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3"
+      },
+      {
+        "numero": 2,
+        "nombre": "Carga triturada (<50 mm)",
+        "tipo": "proceso",
+        "origen_tag": "C-101",
+        "destino_tag": "D-201",
+        "puntos": [
+          [
+            392,
+            265
+          ],
+          [
+            610,
+            265
+          ]
+        ],
+        "flag_pos": [
+          501,
+          265
+        ],
+        "especies": "Tejido animal homogeneizado",
+        "fase": "Sólido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Tamaño de partícula controlado para cocción y esterilización uniforme.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3"
+      },
+      {
+        "numero": 3,
+        "nombre": "Masa cocida deshidratada",
+        "tipo": "proceso",
+        "origen_tag": "D-201",
+        "destino_tag": "P-301",
+        "puntos": [
+          [
+            700,
+            265
+          ],
+          [
+            900,
+            265
+          ]
+        ],
+        "flag_pos": [
+          800,
+          265
+        ],
+        "especies": "Sebo fundido + sólidos proteicos (chicharrones)",
+        "fase": "Bifásico",
+        "temperatura_c": "115-133 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Descarga del digestor hacia bandeja percoladora y prensa de tornillo.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3"
+      },
+      {
+        "numero": 4,
+        "nombre": "Sebo crudo drenado y prensado",
+        "tipo": "proceso",
+        "origen_tag": "P-301",
+        "destino_tag": "S-301",
+        "puntos": [
+          [
+            985,
+            245
+          ],
+          [
+            1045,
+            245
+          ],
+          [
+            1045,
+            175
+          ],
+          [
+            1105,
+            175
+          ]
+        ],
+        "flag_pos": [
+          1045,
+          210
+        ],
+        "especies": "Triglicéridos C16-C18 + finos proteicos",
+        "fase": "Líquido",
+        "temperatura_c": "95-105 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Fase grasa combinada de bandeja percoladora y prensa a tornillo.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3"
+      },
+      {
+        "numero": 5,
+        "nombre": "Finos proteicos de decanter (reciclo)",
+        "tipo": "reciclo",
+        "origen_tag": "S-301",
+        "destino_tag": "P-301",
+        "puntos": [
+          [
+            1145,
+            135
+          ],
+          [
+            1145,
+            96
+          ],
+          [
+            945,
+            96
+          ],
+          [
+            945,
+            215
+          ]
+        ],
+        "flag_pos": [
+          1045,
+          96
+        ],
+        "especies": "Lodo proteico fino con sebo retenido",
+        "fase": "Bifásico",
+        "temperatura_c": "85-95 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Retorno cerrado al tren de prensado para recuperar proteína y grasa.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF"
+      },
+      {
+        "numero": 6,
+        "nombre": "Sebo industrial clarificado",
+        "tipo": "proceso",
+        "origen_tag": "S-301",
+        "destino_tag": "T-401",
+        "puntos": [
+          [
+            1185,
+            175
+          ],
+          [
+            1418,
+            175
+          ]
+        ],
+        "flag_pos": [
+          1302,
+          175
+        ],
+        "especies": "C3H5(OOCR)3 (C16:0 20-30%, C18:0 15-30%, C18:1 30-45%)",
+        "fase": "Líquido",
+        "temperatura_c": "75-85 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Sebo clarificado con bajo contenido de humedad e impurezas insolubles.",
+        "fuente_id": "codex-cxs-211-animal-fats",
+        "cita_ubicacion": "Codex Alimentarius CXS 211-1999"
+      },
+      {
+        "numero": 7,
+        "nombre": "Sebo industrial a despacho (HS 1502.10)",
+        "tipo": "proceso",
+        "origen_tag": "T-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1502,
+            175
+          ],
+          [
+            1668,
+            175
+          ]
+        ],
+        "flag_pos": [
+          1585,
+          175
+        ],
+        "especies": "Sebo industrial grado oleoquímico / biodiésel",
+        "fase": "Líquido",
+        "temperatura_c": "65-75 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Exportación argentina verificada 2024: 134.391 t (USD 78,71 M, UN Comtrade HS 1502.10).",
+        "fuente_id": "uncomtrade-rendering-2024",
+        "cita_ubicacion": "UN Comtrade API v1 — HS 150210 (2024)"
+      },
+      {
+        "numero": 8,
+        "nombre": "Torta proteica prensada (cracklings)",
+        "tipo": "proceso",
+        "origen_tag": "P-301",
+        "destino_tag": "M-401",
+        "puntos": [
+          [
+            985,
+            290
+          ],
+          [
+            1165,
+            290
+          ],
+          [
+            1165,
+            375
+          ],
+          [
+            1418,
+            375
+          ]
+        ],
+        "flag_pos": [
+          1290,
+          375
+        ],
+        "especies": "Sólidos proteicos (~10% grasa residual)",
+        "fase": "Sólido",
+        "temperatura_c": "70-90 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Sólidos desgrasados en prensa a tornillo rumbo a molienda y tamizado.",
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3 (~10% grasa residual)"
+      },
+      {
+        "numero": 9,
+        "nombre": "Harina de carne y hueso (HS 2301.10)",
+        "tipo": "proceso",
+        "origen_tag": "M-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1502,
+            375
+          ],
+          [
+            1668,
+            375
+          ]
+        ],
+        "flag_pos": [
+          1585,
+          375
+        ],
+        "especies": "Harina proteica animal tamizada y estabilizada",
+        "fase": "Sólido",
+        "temperatura_c": "35-45 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Exportación argentina verificada 2024: 131.030 t (USD 43,68 M, UN Comtrade HS 2301.10).",
+        "fuente_id": "uncomtrade-rendering-2024",
+        "cita_ubicacion": "UN Comtrade API v1 — HS 230110 (2024)"
+      },
+      {
+        "numero": 10,
+        "nombre": "Vahos de cocción (agua + olor)",
+        "tipo": "subproducto",
+        "origen_tag": "D-201",
+        "destino_tag": "E-501",
+        "puntos": [
+          [
+            655,
+            310
+          ],
+          [
+            655,
+            520
+          ]
+        ],
+        "flag_pos": [
+          655,
+          445
+        ],
+        "especies": "H2O(v) + sulfuros orgánicos + aminas + AGVs",
+        "fase": "Gas",
+        "temperatura_c": "100-115 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Vahos extraídos del digestor conducidos a condensación indirecta.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF — gestión de vahos de digestión"
+      },
+      {
+        "numero": 11,
+        "nombre": "Gases incondensables a abatimiento",
+        "tipo": "emision",
+        "origen_tag": "E-501",
+        "destino_tag": "S-501",
+        "puntos": [
+          [
+            697,
+            565
+          ],
+          [
+            1418,
+            565
+          ]
+        ],
+        "flag_pos": [
+          1058,
+          565
+        ],
+        "especies": "H2S, mercaptanos, aminas y COV olorosos",
+        "fase": "Gas",
+        "temperatura_c": "45-55 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Corriente olorosa concentrada derivada a biofiltro / oxidación térmica.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749"
+      },
+      {
+        "numero": 12,
+        "nombre": "Gases abatidos a chimenea (MTD)",
+        "tipo": "emision",
+        "origen_tag": "S-501",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1502,
+            565
+          ],
+          [
+            1668,
+            565
+          ]
+        ],
+        "flag_pos": [
+          1585,
+          565
+        ],
+        "especies": "Aire depurado conforme BAT-AEL de olor",
+        "fase": "Gas",
+        "temperatura_c": "35-50 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Descarga tratada con control de emisiones canalizadas de olores.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-rend-vapor",
+        "equipo_tag": "D-201",
+        "etiqueta": "Vapor indirecto caldera",
+        "direccion": "entrada",
+        "x": 655,
+        "y": 195,
+        "dx": 0,
+        "dy": -42
+      },
+      {
+        "id": "srv-rend-cw",
+        "equipo_tag": "E-501",
+        "etiqueta": "Agua enfriamiento",
+        "direccion": "entrada",
+        "x": 608,
+        "y": 565,
+        "dx": -52,
+        "dy": 0
+      },
+      {
+        "id": "srv-rend-aire",
+        "equipo_tag": "S-501",
+        "etiqueta": "Aire extracción nave",
+        "direccion": "entrada",
+        "x": 1412,
+        "y": 592,
+        "dx": -56,
+        "dy": 36
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-rend-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Subproductos ganaderos y avícolas",
+        "formula": "H2O + lípidos + proteína",
+        "cantidad_masa": "1,00 t carga cruda",
+        "cantidad_molar": "Huesos, grasa y despojos",
+        "fraccion_pureza": "Tránsito federal SENASA",
+        "corriente_num": 1,
+        "y": 265,
+        "nota": "Subproductos de faena frigorífica no aptos para consumo humano directo.",
+        "fuente_id": "epa-ap42-ch9-rendering"
+      },
+      {
+        "id": "bl-rend-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Sebo industrial clarificado",
+        "formula": "C3H5(OOCR)3 (HS 1502.10)",
+        "cantidad_masa": "134.391 t exp. AR (2024)",
+        "cantidad_molar": "C16:0 / C18:0 / C18:1",
+        "fraccion_pureza": "Oleoquímica / biodiésel 2G",
+        "corriente_num": 7,
+        "y": 175,
+        "nota": "Composición GLC Codex CXS 211-1999; exportación AR 2024 USD 78,71 M.",
+        "fuente_id": "uncomtrade-rendering-2024"
+      },
+      {
+        "id": "bl-rend-out-2",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Harina proteica de carne y hueso",
+        "formula": "Proteína + Ca/P (HS 2301.10)",
+        "cantidad_masa": "131.030 t exp. AR (2024)",
+        "cantidad_molar": "~10% grasa residual",
+        "fraccion_pureza": "Nutrición animal y pet food",
+        "corriente_num": 9,
+        "y": 375,
+        "nota": "Exportación argentina verificada 2024 USD 43,68 M (UN Comtrade HS 2301.10).",
+        "fuente_id": "uncomtrade-rendering-2024"
+      },
+      {
+        "id": "bl-rend-out-3",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Gases abatidos (control de olores)",
+        "formula": "BAT-AEL · Biofiltro / OT",
+        "cantidad_masa": "Emisión canalizada tratada",
+        "cantidad_molar": "Abatimiento H2S / aminas",
+        "fraccion_pureza": "Decisión (UE) 2023/2749",
+        "corriente_num": 12,
+        "y": 565,
+        "nota": "Condensación previa de vahos + biofiltro o cámara de oxidación térmica.",
+        "fuente_id": "eu-bref-sa-rendering"
+      }
+    ]
+  },
+  {
+    "proceso_id": "malteria-cebada-malteado",
+    "producto_id": "malteria-cerveceria",
+    "titulo": "PFD: Malteado Industrial de Cebada con Recuperación Térmica (Tres Arroyos, Puán, Bahía Blanca y Punta Alvear)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1",
+    "base_calculo": "1 t de cebada cervecera -> remojo, germinación enzimática y horneado (kilning) hacia malta HS 1107.10",
+    "resumen_tecnico": "Limpieza/clasificación de cebada, remojo en ciclos húmedo-seco (42-46% humedad), germinación controlada (14-20 °C), horneado indirecto con recuperador aire-aire BAT (50-85 °C) y desbrotado hacia malta estable (~4-5% humedad).",
+    "nota_metodologica": "Secuencia unitaria y controles BAT basados en EU FDM BREF (EUR 29978 EN, 2019) y US EPA AP-42 Cap. 9 Sec. 9.12.1. Sin cifras másicas/térmicas individuales inventadas donde varían por variedad de cebada y configuración de horno.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "sec-malt-100",
+        "titulo": "Área 100 · Limpieza y clasificación",
+        "x": 228,
+        "y": 42,
+        "width": 245,
+        "height": 664
+      },
+      {
+        "area_id": "sec-malt-200",
+        "titulo": "Área 200 · Remojo (Steeping)",
+        "x": 493,
+        "y": 42,
+        "width": 325,
+        "height": 664
+      },
+      {
+        "area_id": "sec-malt-300",
+        "titulo": "Área 300 · Germinación y recup. calor",
+        "x": 838,
+        "y": 42,
+        "width": 410,
+        "height": 664
+      },
+      {
+        "area_id": "sec-malt-400",
+        "titulo": "Área 400 · Horneado y despacho malta",
+        "x": 1268,
+        "y": 42,
+        "width": 384,
+        "height": 664
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "C-101",
+        "nombre": "Limpieza y clasificación",
+        "simbolo": "mill_gin",
+        "area_id": "sec-malt-100",
+        "x": 350,
+        "y": 265,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Calibre >2,5 mm · filtros PM",
+        "descripcion": "Zarandeo, limpieza con filtros de mangas y clasificación por tamaño de grano para asegurar hidratación uniforme.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "tag": "T-201",
+        "nombre": "Tanques de remojo",
+        "simbolo": "tank",
+        "area_id": "sec-malt-200",
+        "x": 655,
+        "y": 265,
+        "temperatura_op": "12-18 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Grano 12% -> 42-46% H2O",
+        "condicion_critica": "Ciclos húmedo/aireado",
+        "descripcion": "Inmersión alternada con descansos aireados y extracción de CO2 metabólico para iniciar la germinación.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN)"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Cajas de germinación",
+        "simbolo": "dryer_bed",
+        "area_id": "sec-malt-300",
+        "x": 965,
+        "y": 265,
+        "temperatura_op": "14-20 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Activación alfa/beta-amilasa",
+        "condicion_critica": "4-5 días · ventilación VSD",
+        "descripcion": "Cajas con aire húmedo refrigerado y volteadores helicoidales para modificar el endospermo del grano.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF — VSD germination BAT"
+      },
+      {
+        "tag": "E-401",
+        "nombre": "Recuperador calor horno",
+        "simbolo": "heat_exchanger",
+        "area_id": "sec-malt-300",
+        "x": 1125,
+        "y": 545,
+        "temperatura_op": "35-65 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Intercambio aire-aire BAT",
+        "descripcion": "Intercambiador de placas/tubos que transfiere calor del aire húmedo de escape del horno al aire fresco entrante.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF — kilning heat recovery"
+      },
+      {
+        "tag": "F-401",
+        "nombre": "Horno de secado (Kiln)",
+        "simbolo": "furnace",
+        "area_id": "sec-malt-400",
+        "x": 1365,
+        "y": 265,
+        "temperatura_op": "50-85 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Secado 45% -> ~4-5% H2O",
+        "condicion_critica": "Gas natural indirecto",
+        "descripcion": "Secado multinivel para detener el crecimiento del embrión preservando actividad diastásica y fijando color.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF — kilning"
+      },
+      {
+        "tag": "S-501",
+        "nombre": "Desbrotadora y tamiz",
+        "simbolo": "separator",
+        "area_id": "sec-malt-400",
+        "x": 1555,
+        "y": 265,
+        "temperatura_op": "30-40 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Separación raicilla",
+        "descripcion": "Remoción mecánica de raicillas deshidratadas hacia peletizado de nutrición animal.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "tag": "T-501",
+        "nombre": "Silos de malta terminada",
+        "simbolo": "tank",
+        "area_id": "sec-malt-400",
+        "x": 1555,
+        "y": 515,
+        "temperatura_op": "20-30 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "HS 1107.10 · 517 kt exp.",
+        "descripcion": "Almacenamiento y mezcla de lotes de malta cervecera para cervecerías locales y embarque portuario.",
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "cita_ubicacion": "UN Comtrade HS 1107.10 (2024)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Cebada cervecera cruda",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "C-101",
+        "puntos": [
+          [
+            210,
+            265
+          ],
+          [
+            308,
+            265
+          ]
+        ],
+        "flag_pos": [
+          259,
+          265
+        ],
+        "especies": "Hordeum vulgare (~12% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "15-25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Cosecha nacional 2024/25: 4,82 Mt (95,2% Buenos Aires, SAGyP).",
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "cita_ubicacion": "SAGyP Estimaciones 2024/25"
+      },
+      {
+        "numero": 2,
+        "nombre": "Cebada limpia clasificada",
+        "tipo": "proceso",
+        "origen_tag": "C-101",
+        "destino_tag": "T-201",
+        "puntos": [
+          [
+            392,
+            265
+          ],
+          [
+            612,
+            265
+          ]
+        ],
+        "flag_pos": [
+          502,
+          265
+        ],
+        "especies": "Grano calibre >2,5 mm",
+        "fase": "Sólido",
+        "temperatura_c": "15-25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Grano homogéneo libre de polvo e impurezas.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 3,
+        "nombre": "Cebada hidratada (42-46% H2O)",
+        "tipo": "proceso",
+        "origen_tag": "T-201",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            698,
+            265
+          ],
+          [
+            920,
+            265
+          ]
+        ],
+        "flag_pos": [
+          809,
+          265
+        ],
+        "especies": "Cebada remojada activa",
+        "fase": "Sólido",
+        "temperatura_c": "14-18 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Descarga húmeda hacia cajas de germinación.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 4,
+        "nombre": "Malta verde modificada",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "F-401",
+        "puntos": [
+          [
+            1010,
+            265
+          ],
+          [
+            1322,
+            265
+          ]
+        ],
+        "flag_pos": [
+          1166,
+          265
+        ],
+        "especies": "Grano germinado rico en amilasas",
+        "fase": "Sólido",
+        "temperatura_c": "16-20 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Traslado a pisos del horno de secado.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 5,
+        "nombre": "Malta horneada (~4-5% H2O)",
+        "tipo": "proceso",
+        "origen_tag": "F-401",
+        "destino_tag": "S-501",
+        "puntos": [
+          [
+            1408,
+            265
+          ],
+          [
+            1513,
+            265
+          ]
+        ],
+        "flag_pos": [
+          1460,
+          265
+        ],
+        "especies": "Malta seca + raicilla seca",
+        "fase": "Sólido",
+        "temperatura_c": "35-45 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Malta estabilizada lista para desbrotado.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 6,
+        "nombre": "Malta limpia a silos",
+        "tipo": "proceso",
+        "origen_tag": "S-501",
+        "destino_tag": "T-501",
+        "puntos": [
+          [
+            1555,
+            310
+          ],
+          [
+            1555,
+            470
+          ]
+        ],
+        "flag_pos": [
+          1555,
+          390
+        ],
+        "especies": "Malta cervecera desbrotada",
+        "fase": "Sólido",
+        "temperatura_c": "25-35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Envío a silos de reposo y tipificación.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 7,
+        "nombre": "Malta sin tostar a despacho (HS 1107.10)",
+        "tipo": "proceso",
+        "origen_tag": "T-501",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1598,
+            515
+          ],
+          [
+            1668,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1633,
+          515
+        ],
+        "especies": "Malta cervecera grado exportación",
+        "fase": "Sólido",
+        "temperatura_c": "20-30 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Exportación AR 2024: 517.419 t (USD 310,70 M, UN Comtrade HS 1107.10).",
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "cita_ubicacion": "UN Comtrade HS 1107.10 (2024)"
+      },
+      {
+        "numero": 8,
+        "nombre": "Raicilla y germen de malta",
+        "tipo": "subproducto",
+        "origen_tag": "S-501",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1598,
+            265
+          ],
+          [
+            1668,
+            265
+          ]
+        ],
+        "flag_pos": [
+          1633,
+          265
+        ],
+        "especies": "Brote proteico de cebada",
+        "fase": "Sólido",
+        "temperatura_c": "30-35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Coproducto destinado a nutrición animal.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 9,
+        "nombre": "Aire húmedo escape del horno",
+        "tipo": "reciclo",
+        "origen_tag": "F-401",
+        "destino_tag": "E-401",
+        "puntos": [
+          [
+            1365,
+            310
+          ],
+          [
+            1365,
+            545
+          ],
+          [
+            1168,
+            545
+          ]
+        ],
+        "flag_pos": [
+          1285,
+          545
+        ],
+        "especies": "Aire húmedo caliente de secado",
+        "fase": "Gas",
+        "temperatura_c": "45-70 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Recuperación de calor latente y sensible en intercambiador aire-aire.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF — heat recovery"
+      },
+      {
+        "numero": 10,
+        "nombre": "Aire fresco precalentado a horno",
+        "tipo": "reciclo",
+        "origen_tag": "E-401",
+        "destino_tag": "F-401",
+        "puntos": [
+          [
+            1125,
+            500
+          ],
+          [
+            1125,
+            365
+          ],
+          [
+            1330,
+            365
+          ],
+          [
+            1330,
+            308
+          ]
+        ],
+        "flag_pos": [
+          1225,
+          365
+        ],
+        "especies": "Aire seco precalentado",
+        "fase": "Gas",
+        "temperatura_c": "35-55 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Reduce consumo específico de gas natural en kilning.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-malt-agua",
+        "equipo_tag": "T-201",
+        "etiqueta": "Agua remojo + aire",
+        "direccion": "entrada",
+        "x": 655,
+        "y": 195,
+        "dx": 0,
+        "dy": -42
+      },
+      {
+        "id": "srv-malt-aire",
+        "equipo_tag": "R-301",
+        "etiqueta": "Aire húmedo VSD",
+        "direccion": "entrada",
+        "x": 965,
+        "y": 195,
+        "dx": 0,
+        "dy": -42
+      },
+      {
+        "id": "srv-malt-gas",
+        "equipo_tag": "F-401",
+        "etiqueta": "Gas natural indirecto",
+        "direccion": "entrada",
+        "x": 1365,
+        "y": 195,
+        "dx": 0,
+        "dy": -42
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-malt-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Cebada cervecera",
+        "formula": "Hordeum vulgare (~12% H2O)",
+        "cantidad_masa": "4,82 Mt país (camp. 24/25)",
+        "cantidad_molar": "95,2% Prov. Buenos Aires",
+        "fraccion_pureza": "SAGyP Estimaciones",
+        "corriente_num": 1,
+        "y": 265,
+        "nota": "Cosecha nacional oficial 2024/25 = 4.823.506 t.",
+        "fuente_id": "sagyp-estimaciones-2026-03"
+      },
+      {
+        "id": "bl-malt-out-1",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Raicilla y germen",
+        "formula": "Coproducto proteico",
+        "cantidad_masa": "Subproducto de desbrotado",
+        "cantidad_molar": "Nutrición animal",
+        "fraccion_pureza": "Peletizado",
+        "corriente_num": 8,
+        "y": 265,
+        "nota": "Separado en desbrotadora tras el horneado.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages"
+      },
+      {
+        "id": "bl-malt-out-2",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Malta sin tostar",
+        "formula": "HS 1107.10 (~4-5% H2O)",
+        "cantidad_masa": "517.419 t exp. AR (2024)",
+        "cantidad_molar": "USD 310,70 M FOB (2024)",
+        "fraccion_pureza": "A cervecerías y exportación",
+        "corriente_num": 7,
+        "y": 515,
+        "nota": "Saldo comercial positivo +USD 310,07 M en 2024 (UN Comtrade).",
+        "fuente_id": "uncomtrade-malta-cerveza-2024"
+      }
+    ]
+  },
+  {
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "titulo": "PFD: Elaboración de Cerveza Industrial y Recuperación de CO2 Biogénico (Quilmes, Zárate, Santa Fe y Luján)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1",
+    "base_calculo": "1 hL de cerveza terminada -> EU FDM BAT-AEPL: 0,02-0,05 MWh/hL energía y 0,15-0,50 m3/hL efluentes",
+    "resumen_tecnico": "Maceración enzimática (65-75 °C), filtración en cuba filtro (bagazo húmedo), cocción con lúpulo (~4% evap./h BAT) y enfriamiento recuperativo, fermentación anaerobia en tanques CCT con captura y licuefacción de CO2 grado alimenticio (-20 °C, 17 bar), filtración y pasteurización.",
+    "nota_metodologica": "Parámetros operativos y BAT-AEPLs tomados de la Decisión de Ejecución (UE) 2019/2031 (FDM BAT, Tabla 5), EU FDM BREF (EUR 29978 EN) y US EPA AP-42 Cap. 9 Sec. 9.12.1.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "sec-cerv-100",
+        "titulo": "Área 100 · Maceración y filtración",
+        "x": 228,
+        "y": 42,
+        "width": 245,
+        "height": 664
+      },
+      {
+        "area_id": "sec-cerv-200",
+        "titulo": "Área 200 · Cocción y enfriamiento",
+        "x": 493,
+        "y": 42,
+        "width": 325,
+        "height": 664
+      },
+      {
+        "area_id": "sec-cerv-300",
+        "titulo": "Área 300 · Fermentación y CO2",
+        "x": 838,
+        "y": 42,
+        "width": 410,
+        "height": 664
+      },
+      {
+        "area_id": "sec-cerv-400",
+        "titulo": "Área 400 · Filtración y envasado",
+        "x": 1268,
+        "y": 42,
+        "width": 384,
+        "height": 664
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "M-101",
+        "nombre": "Molino y macerador",
+        "simbolo": "reactor",
+        "area_id": "sec-cerv-100",
+        "x": 350,
+        "y": 215,
+        "temperatura_op": "65-75 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "(C6H10O5)n + n H2O -> maltosa / glucosa",
+        "condicion_critica": "Mashing-in ~60 °C (BAT 18a)",
+        "descripcion": "Hidrólisis enzimática del almidón de malta en azúcares fermentables en cuba de maceración (mash tun).",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 + CID (UE) 2019/2031 BAT 18(a)"
+      },
+      {
+        "tag": "S-101",
+        "nombre": "Cuba filtro (Lauter tun)",
+        "simbolo": "separator",
+        "area_id": "sec-cerv-100",
+        "x": 350,
+        "y": 470,
+        "temperatura_op": "74-78 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Separación de bagazo",
+        "descripcion": "Separa el mosto dulce claro de la cáscara de malta (bagazo húmedo valorizado para nutrición animal).",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Paila cocción y whirlpool",
+        "simbolo": "reactor",
+        "area_id": "sec-cerv-200",
+        "x": 655,
+        "y": 215,
+        "temperatura_op": "100 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Alfa-ácidos -> iso-alfa-ácidos",
+        "condicion_critica": "Evaporación ~4%/h (BAT 18b)",
+        "descripcion": "Cocción con lúpulo para isomerizar amargor y esterilizar el mosto, seguida de clarificación centrípeta en whirlpool.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 18(b)"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Enfriador de mosto",
+        "simbolo": "heat_exchanger",
+        "area_id": "sec-cerv-200",
+        "x": 655,
+        "y": 470,
+        "temperatura_op": "98 -> 10 °C",
+        "presion_op": "1,5 bar",
+        "reaccion": null,
+        "condicion_critica": "Recuperación agua caliente",
+        "descripcion": "Intercambiador de placas que enfría el mosto a temperatura de inoculación recuperando calor en agua de proceso.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Fermentadores CCT",
+        "simbolo": "reactor",
+        "area_id": "sec-cerv-300",
+        "x": 1040,
+        "y": 225,
+        "temperatura_op": "8-15 -> 0-2 °C",
+        "presion_op": "1,0-1,5 bar",
+        "reaccion": "C6H12O6 -> 2 C2H5OH + 2 CO2",
+        "condicion_critica": "Fermentación + maduración",
+        "descripcion": "Tanques cilindro-cónicos refrigerados donde la levadura convierte azúcares en etanol y CO2 biogénico.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF + EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "tag": "K-401",
+        "nombre": "Planta recuperadora CO2",
+        "simbolo": "compressor",
+        "area_id": "sec-cerv-300",
+        "x": 1040,
+        "y": 495,
+        "temperatura_op": "-20 °C",
+        "presion_op": "16-18 bar",
+        "reaccion": "CO2(g) -> CO2(l, >99,9%)",
+        "condicion_critica": "Lavado, carbón y licuefacción",
+        "descripcion": "Captura, depura, comprime y licúa el CO2 biogénico de fermentación para carbonatación e inertización (ej. Eco2brew).",
+        "fuente_id": "ccu-cl-corporativo",
+        "cita_ubicacion": "EU FDM BREF + ccu.cl (Eco2brew Luján)"
+      },
+      {
+        "tag": "S-501",
+        "nombre": "Filtración y carbonatación",
+        "simbolo": "filter_baghouse",
+        "area_id": "sec-cerv-400",
+        "x": 1460,
+        "y": 175,
+        "temperatura_op": "0-2 °C",
+        "presion_op": "2,5 bar",
+        "reaccion": null,
+        "condicion_critica": "Cerveza brillante + CO2",
+        "descripcion": "Clarificación de levaduras remanentes y carbonatación en línea con CO2 biogénico recuperado.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing"
+      },
+      {
+        "tag": "E-501",
+        "nombre": "Pasteurizador y envasado",
+        "simbolo": "heat_exchanger",
+        "area_id": "sec-cerv-400",
+        "x": 1460,
+        "y": 365,
+        "temperatura_op": "60-72 °C",
+        "presion_op": "3,0 bar",
+        "reaccion": null,
+        "condicion_critica": "HS 2203.00 · CIP BAT 7",
+        "descripcion": "Pasteurización térmica controlada y llenado isobárico en botellas de vidrio, latas de aluminio y barriles.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 7 & Tabla 5"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Malta molida + agua de proceso",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            210,
+            215
+          ],
+          [
+            308,
+            215
+          ]
+        ],
+        "flag_pos": [
+          259,
+          215
+        ],
+        "especies": "Malta de cebada + agua tratada",
+        "fase": "Bifásico",
+        "temperatura_c": "60 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hL"
+        },
+        "nota_tecnica": "Mashing-in a mayor temperatura para ahorro térmico (BAT 18a).",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "CID (UE) 2019/2031 BAT 18(a)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Empaste sacarificado",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "S-101",
+        "puntos": [
+          [
+            350,
+            260
+          ],
+          [
+            350,
+            425
+          ]
+        ],
+        "flag_pos": [
+          350,
+          352
+        ],
+        "especies": "Azúcares fermentables + cáscara",
+        "fase": "Bifásico",
+        "temperatura_c": "72-76 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Descarga del mash tun a cuba filtro.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 3,
+        "nombre": "Bagazo húmedo (nutrición animal)",
+        "tipo": "subproducto",
+        "origen_tag": "S-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            350,
+            515
+          ],
+          [
+            350,
+            660
+          ],
+          [
+            1668,
+            660
+          ]
+        ],
+        "flag_pos": [
+          1040,
+          660
+        ],
+        "especies": "Cáscara y proteína de malta húmeda",
+        "fase": "Sólido",
+        "temperatura_c": "65-75 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hL"
+        },
+        "nota_tecnica": "Coproducto agroindustrial de economía circular para alimentación ganadera.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing"
+      },
+      {
+        "numero": 4,
+        "nombre": "Mosto dulce filtrado",
+        "tipo": "proceso",
+        "origen_tag": "S-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            392,
+            470
+          ],
+          [
+            512,
+            470
+          ],
+          [
+            512,
+            215
+          ],
+          [
+            612,
+            215
+          ]
+        ],
+        "flag_pos": [
+          512,
+          345
+        ],
+        "especies": "Solución acuosa de maltosa/glucosa",
+        "fase": "Líquido",
+        "temperatura_c": "75 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Envío a paila de cocción con lúpulo.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 5,
+        "nombre": "Mosto lupulado clarificado",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            655,
+            260
+          ],
+          [
+            655,
+            425
+          ]
+        ],
+        "flag_pos": [
+          655,
+          352
+        ],
+        "especies": "Mosto estéril con iso-alfa-ácidos",
+        "fase": "Líquido",
+        "temperatura_c": "98 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Salida clarificada del whirlpool hacia enfriador de placas.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 6,
+        "nombre": "Mosto frío oxigenado",
+        "tipo": "proceso",
+        "origen_tag": "E-201",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            698,
+            470
+          ],
+          [
+            865,
+            470
+          ],
+          [
+            865,
+            225
+          ],
+          [
+            995,
+            225
+          ]
+        ],
+        "flag_pos": [
+          865,
+          345
+        ],
+        "especies": "Mosto frío + O2 disuelto + levadura",
+        "fase": "Líquido",
+        "temperatura_c": "8-12 °C",
+        "presion_bar": "1,2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Inoculación continua de levadura al ingreso de CCT.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 7,
+        "nombre": "CO2 biogénico de fermentación",
+        "tipo": "subproducto",
+        "origen_tag": "R-301",
+        "destino_tag": "K-401",
+        "puntos": [
+          [
+            1040,
+            270
+          ],
+          [
+            1040,
+            452
+          ]
+        ],
+        "flag_pos": [
+          1040,
+          368
+        ],
+        "especies": "CO2 biogénico húmedo",
+        "fase": "Gas",
+        "temperatura_c": "10-15 °C",
+        "presion_bar": "1,1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hL"
+        },
+        "nota_tecnica": "Capturado en cabecera de fermentadores hacia depuración y licuefacción.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF — CO2 recovery"
+      },
+      {
+        "numero": 8,
+        "nombre": "CO2 alimenticio recuperado (reciclo)",
+        "tipo": "reciclo",
+        "origen_tag": "K-401",
+        "destino_tag": "S-501",
+        "puntos": [
+          [
+            1085,
+            480
+          ],
+          [
+            1302,
+            480
+          ],
+          [
+            1302,
+            190
+          ],
+          [
+            1418,
+            190
+          ]
+        ],
+        "flag_pos": [
+          1302,
+          345
+        ],
+        "especies": "CO2 líquido grado alimenticio (>99,9%)",
+        "fase": "Gas",
+        "temperatura_c": "-20 -> 5 °C",
+        "presion_bar": "17 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hL"
+        },
+        "nota_tecnica": "Reutilizado para carbonatación y barrido inerte sin comprar CO2 fósil.",
+        "fuente_id": "ccu-cl-corporativo",
+        "cita_ubicacion": "ccu.cl + EU FDM BREF"
+      },
+      {
+        "numero": 9,
+        "nombre": "Cerveza verde madurada",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "S-501",
+        "puntos": [
+          [
+            1085,
+            225
+          ],
+          [
+            1235,
+            225
+          ],
+          [
+            1235,
+            165
+          ],
+          [
+            1418,
+            165
+          ]
+        ],
+        "flag_pos": [
+          1235,
+          165
+        ],
+        "especies": "Etanol (~4,5-5% v/v) + agua + levadura",
+        "fase": "Líquido",
+        "temperatura_c": "0-2 °C",
+        "presion_bar": "1,5 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Tras reposo en frío para estabilización coloidal.",
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1"
+      },
+      {
+        "numero": 10,
+        "nombre": "Cerveza brillante carbonatada",
+        "tipo": "proceso",
+        "origen_tag": "S-501",
+        "destino_tag": "E-501",
+        "puntos": [
+          [
+            1460,
+            220
+          ],
+          [
+            1460,
+            322
+          ]
+        ],
+        "flag_pos": [
+          1460,
+          280
+        ],
+        "especies": "Cerveza filtrada con CO2 ajustado",
+        "fase": "Líquido",
+        "temperatura_c": "1-2 °C",
+        "presion_bar": "2,5 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Hacia pasteurización y llenado isobárico.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 11,
+        "nombre": "Cerveza de malta envasada (HS 2203.00)",
+        "tipo": "proceso",
+        "origen_tag": "E-501",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1502,
+            365
+          ],
+          [
+            1668,
+            365
+          ]
+        ],
+        "flag_pos": [
+          1585,
+          365
+        ],
+        "especies": "Cerveza terminada en vidrio/lata/barril",
+        "fase": "Líquido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "2,5 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "hL/h"
+        },
+        "nota_tecnica": "Exportación AR 2024: USD 9,86 M (15,42 M L, UN Comtrade HS 2203.00).",
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "cita_ubicacion": "UN Comtrade HS 2203.00 (2024)"
+      },
+      {
+        "numero": 12,
+        "nombre": "CO2 biogénico excedente",
+        "tipo": "subproducto",
+        "origen_tag": "K-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1085,
+            515
+          ],
+          [
+            1668,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1460,
+          515
+        ],
+        "especies": "CO2 grado alimenticio licuado",
+        "fase": "Líquido",
+        "temperatura_c": "-20 °C",
+        "presion_bar": "17 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hL"
+        },
+        "nota_tecnica": "Almacenamiento y posible despacho de excedente biogénico.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-cerv-vapor",
+        "equipo_tag": "R-201",
+        "etiqueta": "Vapor + lúpulo",
+        "direccion": "entrada",
+        "x": 655,
+        "y": 150,
+        "dx": 0,
+        "dy": -38
+      },
+      {
+        "id": "srv-cerv-frio",
+        "equipo_tag": "R-301",
+        "etiqueta": "Glicol / NH3 frío",
+        "direccion": "entrada",
+        "x": 1040,
+        "y": 155,
+        "dx": 0,
+        "dy": -38
+      },
+      {
+        "id": "srv-cerv-env",
+        "equipo_tag": "E-501",
+        "etiqueta": "Envases vidrio/lata",
+        "direccion": "entrada",
+        "x": 1412,
+        "y": 365,
+        "dx": -52,
+        "dy": 0
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-cerv-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Malta + agua + lúpulo",
+        "formula": "Almidón + H2O tratada",
+        "cantidad_masa": "Energía: 0,02-0,05 MWh/hL",
+        "cantidad_molar": "Efluente: 0,15-0,50 m3/hL",
+        "fraccion_pureza": "EU CID 2019/2031 BAT",
+        "corriente_num": 1,
+        "y": 215,
+        "nota": "Indicadores BAT-AEPL oficiales de la Decisión (UE) 2019/2031.",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "bl-cerv-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Cerveza de malta",
+        "formula": "HS 2203.00 (~4,5-5% EtOH)",
+        "cantidad_masa": "USD 9,86 M exp. (2024)",
+        "cantidad_molar": "15,42 M L exp. AR (2024)",
+        "fraccion_pureza": "Saldo +USD 5,07 M",
+        "corriente_num": 11,
+        "y": 365,
+        "nota": "UN Comtrade HS 2203.00; CCU Luján >3.000.000 hl/año.",
+        "fuente_id": "uncomtrade-malta-cerveza-2024"
+      },
+      {
+        "id": "bl-cerv-out-2",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "CO2 biogénico licuado",
+        "formula": "CO2 (>99,9% alimenticio)",
+        "cantidad_masa": "Recuperado de CCT",
+        "cantidad_molar": "-20 °C · 16-18 bar",
+        "fraccion_pureza": "Carbonatación y excedente",
+        "corriente_num": 12,
+        "y": 515,
+        "nota": "Recuperación cerrada tipo Eco2brew en cervecerías modernas.",
+        "fuente_id": "ccu-cl-corporativo"
+      },
+      {
+        "id": "bl-cerv-out-3",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Bagazo húmedo de malta",
+        "formula": "Fibra + proteína vegetal",
+        "cantidad_masa": "Salida de cuba filtro",
+        "cantidad_molar": "Economía circular",
+        "fraccion_pureza": "Nutrición ganadera",
+        "corriente_num": 3,
+        "y": 660,
+        "nota": "Valorizado directamente en cadenas ganaderas regionales.",
+        "fuente_id": "eu-bref-fdm"
+      }
+    ]
   }
 ]

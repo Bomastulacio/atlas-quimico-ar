@@ -11866,5 +11866,979 @@
       "cita_ubicacion": "EU BREF Manufacture of Glass (2013): inspección, corte/embalaje y reciclo de cullet interno",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "rend-p1-trituracion",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "orden": 1,
+    "nombre": "Recepción y trituración primaria de subproductos",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "15-25",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Subproductos cárnicos / avícolas (huesos, grasa, vísceras)",
+        "cantidad": null,
+        "unidad": "t carga cruda"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Masa homogénea triturada (<50 mm)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Energía eléctrica de molienda",
+        "cantidad": null,
+        "unidad": "kWh/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3 — reducción de tamaño para transferencia térmica uniforme",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Los subproductos provenientes de frigoríficos y faena se reciben en tolvas cerradas bajo depresión y se reducen de tamaño (<50 mm) en trituradores de ejes para asegurar una transferencia de calor homogénea en el digestor.",
+    "pos_x": 20,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch9-rendering",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9 Sec. 9.5.3 — Meat Rendering Plants",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rend-p2-digestion",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "orden": 2,
+    "nombre": "Cocción, deshidratación indirecta y esterilización",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "H2O(l, tejido animal) + calor -> H2O(v) + lípidos fundidos + proteína deshidratada",
+    "temperatura_c": "115-133",
+    "presion_bar": "1.0-3.0",
+    "reactivos": [
+      {
+        "especie": "Subproducto animal triturado",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mezcla cocida (sebo líquido + chicharrones secos)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor saturado indirecto en camisa/discos",
+        "cantidad": null,
+        "unidad": "t vapor/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vahos de cocción cargados con COV y compuestos azufrados",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF — cocción indirecta dry rendering y referencia sanitaria 133 °C / 3 bar / 20 min",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En digestores continuos de discos o batch encamisados con vapor indirecto se evapora el agua contenida en los tejidos (115-133 °C), se rompen las células adiposas liberando el sebo fundido y se esteriliza sanitariamente la fase proteica (ref. UE: 133 °C, 3 bar, 20 min).",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF & Decisión (UE) 2023/2749 — dry rendering y esterilización a presión",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rend-p3-prensado",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "orden": 3,
+    "nombre": "Percolación y prensado continuo a tornillo",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "95-115",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Mezcla cocida (grasa libre + sólidos proteicos)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Sebo crudo drenado y prensado",
+        "cantidad": null,
+        "unidad": "t/h"
+      },
+      {
+        "especie": "Torta proteica (cracklings, ~10% grasa residual)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3 — bandeja percoladora (~25% grasa) y prensa a tornillo (~10% grasa residual)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El material descargado del digestor drena la grasa libre en una bandeja percoladora con tamiz (dejando ~25% de grasa en sólidos) y pasa a prensas continuas a tornillo que extraen sebo adicional hasta ~10% de grasa residual en la torta.",
+    "pos_x": 540,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch9-rendering",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9 Sec. 9.5.3 — percolator drain pan y screw press",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rend-p4-clarificacion",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "orden": 4,
+    "nombre": "Centrifugación de sebo y molienda de harina proteica",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "C3H5(OOCR)3 (C16:0 20-30%, C18:0 15-30%, C18:1 30-45% — Codex CXS 211)",
+    "temperatura_c": "65-95",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Sebo crudo con finos en suspensión",
+        "cantidad": null,
+        "unidad": "t/h"
+      },
+      {
+        "especie": "Torta prensada (cracklings)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Sebo industrial clarificado (HS 1502.10)",
+        "cantidad": null,
+        "unidad": "t/h"
+      },
+      {
+        "especie": "Harina de carne y hueso tamizada (HS 2301.10)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Antioxidante autorizado y trazabilidad SENASA",
+        "cantidad": null,
+        "unidad": "ppm"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Finos proteicos retornados a digestor/prensa",
+        "cantidad": null,
+        "unidad": "reciclo interno"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1999,
+        "fuente_id": "codex-cxs-211-animal-fats",
+        "fuente": "Codex Alimentarius CXS 211-1999: Standard for Named Animal Fats (composición GLC de sebo bovino)",
+        "url": "https://codex.fao.org/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:3ac4b7f87dead51b34b095df28047f80ebf205c6601b619d7c27d3a34ffa3e42",
+        "cita_ubicacion": "Codex Alimentarius CXS 211-1999 — rangos GLC de ácidos grasos del sebo bovino",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El sebo pasa por decanter centrífugo para separar finos proteicos y humedad, y se almacena calefaccionado (65-75 °C) rumbo a oleoquímica, jabonería o biodiésel 2G. En paralelo, los chicharrones se muelen, enfrían y tamizan como harina proteica.",
+    "pos_x": 800,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1999,
+      "fuente_id": "codex-cxs-211-animal-fats",
+      "fuente": "Codex Alimentarius CXS 211-1999: Standard for Named Animal Fats (composición GLC de sebo bovino)",
+      "url": "https://codex.fao.org/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:3ac4b7f87dead51b34b095df28047f80ebf205c6601b619d7c27d3a34ffa3e42",
+      "cita_ubicacion": "Codex Alimentarius CXS 211-1999 + EU SA BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rend-p5-abatimiento",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "orden": 5,
+    "nombre": "Condensación de vahos y abatimiento de olores (MTD)",
+    "tipo_paso": "emision",
+    "reaccion_balanceada": "Sulfuros + aminas + AGVs + O2 -> CO2 + H2O + SO4(2-) (biofiltro / oxidación térmica)",
+    "temperatura_c": "35-65",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Vahos de cocción + aire de extracción de nave",
+        "cantidad": null,
+        "unidad": "Nm3/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Gases incondensables abatidos (control BAT-AEL de olor)",
+        "cantidad": null,
+        "unidad": "Nm3/h"
+      },
+      {
+        "especie": "Condensado tratado en planta de efluentes",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de enfriamiento y lecho biológico / oxidación térmica",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 — BAT-AELs de emisiones canalizadas de olores en plantas >10 t/día",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Los vahos del digestor se condensan con agua de enfriamiento (recuperando calor latente) y los gases incondensables ricos en sulfuros, disulfuros, aldehídos, aminas y ácidos grasos volátiles se tratan en biofiltro o cámara de oxidación térmica.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "Decisión (UE) 2023/2749 (SA BAT) + US EPA AP-42 Sec. 9.5.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "malt-p1-limpieza",
+    "proceso_id": "malteria-cebada-malteado",
+    "orden": 1,
+    "nombre": "Recepción, limpieza y clasificación de cebada",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "15-25",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Cebada cervecera (Hordeum vulgare)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cebada clasificada calibre >2,5 mm",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aspiración y filtros de mangas (control PM)",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Granzones y cebada forrajera de descarte",
+        "cantidad": null,
+        "unidad": "subproducto"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1996,
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9 Sec. 9.12.1 — receiving, cleaning and sizing",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La cebada cosechada en el sudeste/sudoeste bonaerense se recibe en silos, se limpia con filtros de polvo (principal foco PM en EPA AP-42 9.12.1) y se clasifica por calibre homogéneo.",
+    "pos_x": 20,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1996,
+      "fuente_id": "epa-ap42-ch9-malt-beverages",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9 Sec. 9.12.1 — receiving, cleaning and sizing",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "malt-p2-remojo",
+    "proceso_id": "malteria-cebada-malteado",
+    "orden": 2,
+    "nombre": "Remojo en ciclos húmedo-seco (Steeping)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Cebada (12% H2O) + H2O + O2(aire) -> Grano hidratado (42-46% H2O)",
+    "temperatura_c": "12-18",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Cebada limpia clasificada",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cebada remojada (42-46% humedad)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de remojo + aireación de fondo",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Agua de remojo a planta de efluentes",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN) + US EPA AP-42 Sec. 9.12.1 — steeping",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Alternancia de inmersiones con agua y descansos aireados con extracción de CO2 metabólico hasta elevar la humedad del grano de ~12% a 42-46% y despertar el embrión.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN) + US EPA AP-42 Sec. 9.12.1 — steeping",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "malt-p3-germinacion",
+    "proceso_id": "malteria-cebada-malteado",
+    "orden": 3,
+    "nombre": "Germinación controlada y activación enzimática",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "Endospermo + O2 -> activación alfa/beta-amilasa + proteasas + CO2 + calor",
+    "temperatura_c": "14-20",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Cebada remojada (42-46% H2O)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Malta verde modificada",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire húmedo refrigerado con ventiladores VSD",
+        "cantidad": null,
+        "unidad": "kWh/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "CO2 biogénico de respiración del grano",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF — germination & VSD fan control (BAT)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Durante 4-5 días en cajas de germinación con volteadores mecánicos y aire saturado controlado, el grano sintetiza enzimas amilolíticas y modifica la matriz del endospermo.",
+    "pos_x": 540,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF — germination & VSD fan control (BAT)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "malt-p4-horneado",
+    "proceso_id": "malteria-cebada-malteado",
+    "orden": 4,
+    "nombre": "Horneado (Kilning) con recuperación térmica",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Malta verde (~45% H2O) + calor -> Malta horneada (~4-5% H2O) + H2O(v)",
+    "temperatura_c": "50-85",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Malta verde modificada",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Malta horneada estable (~4-5% humedad)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Gas natural indirecto + recuperación de calor aire escape",
+        "cantidad": null,
+        "unidad": "MJ/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Aire húmedo con recuperación térmica BAT",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF — kilning heat recovery & CHP BAT",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Secado gradual en horno multinivel (50 °C -> 80-85 °C en golpe de fuego) preservando el poder diastásico de las enzimas. Un intercambiador aire-aire recupera calor del escape (BAT FDM BREF).",
+    "pos_x": 800,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF — kilning heat recovery & CHP BAT",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "malt-p5-desbrotado",
+    "proceso_id": "malteria-cebada-malteado",
+    "orden": 5,
+    "nombre": "Desbrotado, almacenamiento y despacho de malta",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-35",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Malta seca horneada con raicilla",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Malta cervecera sin tostar (HS 1107.10)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Raicilla / brote de malta (nutrición animal)",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 + UN Comtrade HS 1107.10 (517.419 t exp. AR 2024)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Separación mecánica de las raicillas deshidratadas (pelletizadas como coproducto proteico animal) y almacenamiento en silos para cervecerías locales y exportación portuaria (517 kt en 2024).",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-malta-cerveza-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 + UN Comtrade HS 1107.10 (517.419 t exp. AR 2024)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cerv-p1-maceracion",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "orden": 1,
+    "nombre": "Molienda, maceración enzimática y cuba filtro",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "(C6H10O5)n + n H2O -> n C6H12O6 / C12H22O11 (alfa/beta-amilasa, 65-75 °C)",
+    "temperatura_c": "65-75",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Malta molida + agua de proceso (mashing-in ~60 °C)",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mosto dulce filtrado",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor de calentamiento en cuba de maceración",
+        "cantidad": null,
+        "unidad": "MJ/hL"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Bagazo húmedo de cervecería (nutrición animal)",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 (mash tun 65-75 °C) + CID (UE) 2019/2031 BAT 18(a)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En el mash tun (65-75 °C, EPA AP-42 9.12.1) las amilasas de la malta hidrolizan el almidón en azúcares fermentables. La cuba filtro (lauter tun) separa el mosto claro del bagazo húmedo.",
+    "pos_x": 20,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "epa-ap42-ch9-malt-beverages",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 (mash tun 65-75 °C) + CID (UE) 2019/2031 BAT 18(a)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cerv-p2-coccion",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "orden": 2,
+    "nombre": "Cocción con lúpulo, whirlpool y enfriamiento",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Humulonas (alfa-ácidos lúpulo) + calor (100 °C) -> Iso-alfa-ácidos",
+    "temperatura_c": "100 -> 10",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Mosto dulce + lúpulo",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mosto lupulado frío y oxigenado (8-12 °C)",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor en paila (~4% evap./h BAT 18b) + agua glicolada",
+        "cantidad": null,
+        "unidad": "MJ/hL"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Trub proteico caliente (whirlpool) + vapor recuperado",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 18(b) & 18(c) — brew kettle & high-gravity brewing",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La cocción esteriliza el mosto, isomeriza los alfa-ácidos del lúpulo y evapora compuestos volátiles indeseados (~4%/h BAT 18b). El whirlpool decanta el trub y el enfriador de placas recupera calor hacia agua caliente de proceso.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 18(b) & 18(c) — brew kettle & high-gravity brewing",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cerv-p3-fermentacion",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "orden": 3,
+    "nombre": "Fermentación anaerobia CCT y maduración en frío",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "C6H12O6 -> 2 C2H5OH + 2 CO2(g) (Saccharomyces pastorianus/cerevisiae)",
+    "temperatura_c": "8-15 -> 0-2",
+    "presion_bar": "1.0-1.5",
+    "reactivos": [
+      {
+        "especie": "Mosto frío + levadura cervecera",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cerveza verde madurada (0-2 °C)",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Circuito de refrigeración por amoníaco / glicol",
+        "cantidad": null,
+        "unidad": "kWh/hL"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gas CO2 biogénico a planta de recuperación + levadura excedente",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 + EU FDM BREF Cap. Brewing",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En tanques cilindro-cónicos encamisados (CCT), las levaduras convierten los azúcares fermentables en etanol y CO2 biogénico; luego se enfría a 0-2 °C para maduración y sedimentación de levadura.",
+    "pos_x": 540,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1 + EU FDM BREF Cap. Brewing",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cerv-p4-recuperacion-co2",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "orden": 4,
+    "nombre": "Recuperación, depuración y licuefacción de CO2",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "CO2(g, fermentación) -> lavado + carbón activado + compresión -> CO2(l, >99,9% alimenticio)",
+    "temperatura_c": "-20",
+    "presion_bar": "16-18",
+    "reactivos": [
+      {
+        "especie": "CO2 biogénico crudo de fermentadores CCT",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "CO2 líquido grado alimenticio (carbonatación y barrido)",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Compresión + enfriamiento condensador CO2",
+        "cantidad": null,
+        "unidad": "kWh/t CO2"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "ccu-cl-corporativo",
+        "fuente": "Compañía Cervecerías Unidas S.A. (CCU): portal corporativo y planta recuperadora de CO2 Eco2brew",
+        "url": "https://www.ccu.cl/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:c3092f814d1e7a76dbc8076c133f135f9706d9c010786c1d941c9d3cc29ff713",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing (CO2 recovery) + ccu.cl (planta recuperadora CO2 Eco2brew Luján)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El CO2 generado en fermentación se colecta, lava en espuma/agua, desodoriza en carbón activado, deshidrata, comprime y licúa para reutilizarlo en carbonatación e inertización de tanques (ej. Eco2brew en CCU Luján).",
+    "pos_x": 800,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "ccu-cl-corporativo",
+      "fuente": "Compañía Cervecerías Unidas S.A. (CCU): portal corporativo y planta recuperadora de CO2 Eco2brew",
+      "url": "https://www.ccu.cl/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:c3092f814d1e7a76dbc8076c133f135f9706d9c010786c1d941c9d3cc29ff713",
+      "cita_ubicacion": "EU FDM BREF Cap. Brewing (CO2 recovery) + ccu.cl (planta recuperadora CO2 Eco2brew Luján)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cerv-p5-filtracion-envasado",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "orden": 5,
+    "nombre": "Filtración, carbonatación, pasteurización y envasado",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "0 -> 60-72",
+    "presion_bar": "2.0-3.5",
+    "reactivos": [
+      {
+        "especie": "Cerveza madurada + CO2 recuperado",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cerveza de malta terminada (HS 2203.00)",
+        "cantidad": null,
+        "unidad": "hL/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Envases de vidrio/aluminio + CIP optimizado (BAT 7)",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Efluente tratado (0,15-0,50 m3/hL BAT-AEPL)",
+        "cantidad": null,
+        "unidad": "m3/hL"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 7 & BAT-AEPLs Brewing (0,02-0,05 MWh/hL; 0,15-0,50 m3/hL)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Clarificación a cerveza brillante, ajuste preciso de carbonatación con CO2 recuperado, pasteurización flash/túnel (60-72 °C) y llenado isobárico en botellas retornables, latas y barriles.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 7 & BAT-AEPLs Brewing (0,02-0,05 MWh/hL; 0,15-0,50 m3/hL)",
+      "confianza": "alta"
+    }
   }
 ]

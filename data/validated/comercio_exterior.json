@@ -8306,5 +8306,873 @@
       "cita_ubicacion": "UN Comtrade Public API v1 2024 — Argentina HS 7005 (Vidrio flotado plano)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-rendering-150210-2024-usd",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2024,
+    "ncm_codigo": "1502.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 78.71,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (reporter=32 Argentina, period=2024, HS 150210, flowCode=X): USD 78.710.877",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.02,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (reporter=32 Argentina, period=2024, HS 150210, flowCode=M): USD 17.534",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 78.69,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "Saldo comercial neto HS 1502.10 (Exp 78,71 - Imp 0,02 M USD)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-rendering-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 150210 (Sebo bovino/ovino/caprino)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-rendering-150210-2024-vol",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2024,
+    "ncm_codigo": "1502.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 134391,
+      "unidad": "t sebo",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2024, HS 150210, flowCode=X): 134.390.631 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 — netWgt nulo en flujo M (2024)",
+        "confianza": "media"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "Sin volumen neto importado reportado en 2024",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-rendering-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 150210 volumen físico",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-rendering-150210-2023-usd",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2023,
+    "ncm_codigo": "1502.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 81,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2023, HS 150210, flowCode=X): USD 81.004.289",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "UN Comtrade API v1 — sin flujo M reportado en 2023",
+        "confianza": "media"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "Sin importación reportada en 2023",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-rendering-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 150210",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-rendering-150210-2023-vol",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2023,
+    "ncm_codigo": "1502.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 134260,
+      "unidad": "t sebo",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2023, HS 150210, flowCode=X): 134.260.267 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "Sin flujo M reportado en 2023",
+        "confianza": "media"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "Sin importación reportada en 2023",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-rendering-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 150210 volumen",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-rendering-230110-2024-usd",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2024,
+    "ncm_codigo": "2301.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 43.68,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2024, HS 230110, flowCode=X): USD 43.677.867",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.25,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2024, HS 230110, flowCode=M): USD 1.246.740",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 42.43,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "Saldo comercial neto HS 2301.10 (Exp 43,68 - Imp 1,25 M USD)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-rendering-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 230110 (Harinas de carne y hueso)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-rendering-230110-2024-vol",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2024,
+    "ncm_codigo": "2301.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 131030,
+      "unidad": "t harina",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2024, HS 230110, flowCode=X): 131.029.510 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1610,
+      "unidad": "t harina",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2024, HS 230110, flowCode=M): 1.610.413 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 129420,
+      "unidad": "t harina",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-rendering-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+        "cita_ubicacion": "Saldo físico neto HS 2301.10 (2024)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-rendering-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:29b2dc45eca30b8564eec401a78ac5d53a1b73d7a93e254c0eaf9aa409c0613e",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 230110 volumen",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-rendering-230110-2023-usd",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "anio": 2023,
+    "ncm_codigo": "2301.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 42.76,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2023, HS 230110, flowCode=X): USD 42.761.365",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 2.26,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "UN Comtrade API v1 (Argentina 2023, HS 230110, flowCode=M): USD 2.262.055",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 40.5,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-rendering-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+        "cita_ubicacion": "Saldo comercial neto HS 2301.10 (2023)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-rendering-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=150210,230110",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:d2a76b1efa4c97c2e9c2b276e10ef5312f5a7405199bae52477aabe5686f6825",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 230110",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-malta-110710-2024-usd",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2024,
+    "ncm_codigo": "1107.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 310.7,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 (Malta sin tostar): Exp USD 310,70 M / Imp USD 0,64 M",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.64,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 (Malta sin tostar): Exp USD 310,70 M / Imp USD 0,64 M",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 310.07,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 (Malta sin tostar): Exp USD 310,70 M / Imp USD 0,64 M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-malta-cerveza-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 (Malta sin tostar): Exp USD 310,70 M / Imp USD 0,64 M",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-malta-110710-2024-vol",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2024,
+    "ncm_codigo": "1107.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 517419,
+      "unidad": "t malta",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 volumen físico (517.419 t exp. / 572 t imp.)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 572,
+      "unidad": "t malta",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 volumen físico (517.419 t exp. / 572 t imp.)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 516847,
+      "unidad": "t malta",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 volumen físico (517.419 t exp. / 572 t imp.)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-malta-cerveza-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 110710 volumen físico (517.419 t exp. / 572 t imp.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-malta-110710-2023-usd",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2023,
+    "ncm_codigo": "1107.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 361.28,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 (Malta sin tostar)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.44,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 (Malta sin tostar)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 360.84,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 (Malta sin tostar)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-malta-cerveza-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 (Malta sin tostar)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-malta-110710-2023-vol",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2023,
+    "ncm_codigo": "1107.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 539803,
+      "unidad": "t malta",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 volumen físico",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 473,
+      "unidad": "t malta",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 volumen físico",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 539330,
+      "unidad": "t malta",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 volumen físico",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-malta-cerveza-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 110710 volumen físico",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-cerveza-220300-2024-usd",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2024,
+    "ncm_codigo": "2203.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 9.86,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 (Cerveza de malta): Exp USD 9,86 M / Imp USD 4,79 M",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 4.79,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 (Cerveza de malta): Exp USD 9,86 M / Imp USD 4,79 M",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 5.07,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 (Cerveza de malta): Exp USD 9,86 M / Imp USD 4,79 M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-malta-cerveza-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 (Cerveza de malta): Exp USD 9,86 M / Imp USD 4,79 M",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-cerveza-220300-2024-vol",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2024,
+    "ncm_codigo": "2203.00",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 16753,
+      "unidad": "t cerveza",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 peso neto (15,42 M L exp. / 5,73 M L imp.)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 5715,
+      "unidad": "t cerveza",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 peso neto (15,42 M L exp. / 5,73 M L imp.)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 11038,
+      "unidad": "t cerveza",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-malta-cerveza-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 peso neto (15,42 M L exp. / 5,73 M L imp.)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-malta-cerveza-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 220300 peso neto (15,42 M L exp. / 5,73 M L imp.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-cerveza-220300-2023-usd",
+    "producto_id": "malteria-cerveceria",
+    "anio": 2023,
+    "ncm_codigo": "2203.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 12.9,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 220300 (Cerveza de malta)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 3.13,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 220300 (Cerveza de malta)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 9.77,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-malta-cerveza-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 220300 (Cerveza de malta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-malta-cerveza-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): comercio exterior de malta sin tostar (HS 1107.10) y cerveza de malta (HS 2203.00)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=110710,110720,220300",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:ea8fb6d3d620e95ea85eaf4aa0c91bd74898ec8985fa1d21e705161d8c1f0015",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 220300 (Cerveza de malta)",
+      "confianza": "alta"
+    }
   }
 ]

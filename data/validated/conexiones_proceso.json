@@ -5938,5 +5938,467 @@
       "cita_ubicacion": "EU BREF Manufacture of Glass (2013)",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "rend-c1-2",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "origen_paso_id": "rend-p1-trituracion",
+    "destino_paso_id": "rend-p2-digestion",
+    "corriente_nombre": "Subproductos triturados (<50 mm)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t carga",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch9-rendering",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "rend-c2-3",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "origen_paso_id": "rend-p2-digestion",
+    "destino_paso_id": "rend-p3-prensado",
+    "corriente_nombre": "Masa cocida deshidratada (sebo + sólidos)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t carga",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch9-rendering",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "rend-c3-4",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "origen_paso_id": "rend-p3-prensado",
+    "destino_paso_id": "rend-p4-clarificacion",
+    "corriente_nombre": "Sebo crudo + torta prensada (~10% grasa)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t carga",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch9-rendering",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch9-rendering",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.5.3: Meat Rendering Plants (percolación, prensado y emisiones COV)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.5.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "rend-c4-3-reciclo",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "origen_paso_id": "rend-p4-clarificacion",
+    "destino_paso_id": "rend-p3-prensado",
+    "corriente_nombre": "Finos proteicos de decanter (reciclo)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/t carga",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF — reciclo de sólidos finos de clarificación",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF — reciclo de sólidos finos de clarificación",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "rend-c2-5-vahos",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "origen_paso_id": "rend-p2-digestion",
+    "destino_paso_id": "rend-p5-abatimiento",
+    "corriente_nombre": "Vahos de cocción + gases odoríferos",
+    "tipo_corriente": "emision",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm3/t carga",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 — captura y abatimiento de vahos y olores",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "Decisión (UE) 2023/2749 — captura y abatimiento de vahos y olores",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "malt-c1-2",
+    "proceso_id": "malteria-cebada-malteado",
+    "origen_paso_id": "malt-p1-limpieza",
+    "destino_paso_id": "malt-p2-remojo",
+    "corriente_nombre": "Cebada cervecera clasificada",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 1996,
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1996,
+      "fuente_id": "epa-ap42-ch9-malt-beverages",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "malt-c2-3",
+    "proceso_id": "malteria-cebada-malteado",
+    "origen_paso_id": "malt-p2-remojo",
+    "destino_paso_id": "malt-p3-germinacion",
+    "corriente_nombre": "Cebada hidratada (42-46% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "malt-c3-4",
+    "proceso_id": "malteria-cebada-malteado",
+    "origen_paso_id": "malt-p3-germinacion",
+    "destino_paso_id": "malt-p4-horneado",
+    "corriente_nombre": "Malta verde modificada",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "malt-c4-5",
+    "proceso_id": "malteria-cebada-malteado",
+    "origen_paso_id": "malt-p4-horneado",
+    "destino_paso_id": "malt-p5-desbrotado",
+    "corriente_nombre": "Malta seca (~4-5% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cerv-c1-2",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "origen_paso_id": "cerv-p1-maceracion",
+    "destino_paso_id": "cerv-p2-coccion",
+    "corriente_nombre": "Mosto dulce filtrado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "hL/h",
+      "procedencia": {
+        "anio": 1996,
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1996,
+      "fuente_id": "epa-ap42-ch9-malt-beverages",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cerv-c2-3",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "origen_paso_id": "cerv-p2-coccion",
+    "destino_paso_id": "cerv-p3-fermentacion",
+    "corriente_nombre": "Mosto lupulado frío (8-12 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "hL/h",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cerv-c3-4-co2",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "origen_paso_id": "cerv-p3-fermentacion",
+    "destino_paso_id": "cerv-p4-recuperacion-co2",
+    "corriente_nombre": "CO2 biogénico de fermentación",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF Cap. Brewing",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cerv-c4-5-co2",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "origen_paso_id": "cerv-p4-recuperacion-co2",
+    "destino_paso_id": "cerv-p5-filtracion-envasado",
+    "corriente_nombre": "CO2 líquido alimenticio (carbonatación)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF Cap. Brewing",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF Cap. Brewing",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cerv-c3-5",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "origen_paso_id": "cerv-p3-fermentacion",
+    "destino_paso_id": "cerv-p5-filtracion-envasado",
+    "corriente_nombre": "Cerveza verde madurada (0-2 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "hL/h",
+      "procedencia": {
+        "anio": 1996,
+        "fuente_id": "epa-ap42-ch9-malt-beverages",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+        "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1996,
+      "fuente_id": "epa-ap42-ch9-malt-beverages",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9 Sec. 9.12.1: Malt Beverages (malteado de cebada y elaboración de cerveza)",
+      "url": "https://www.epa.gov/air-emissions-factors-and-quantification/ap-42-fifth-edition-volume-i-chapter-9-food-and-0",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b0e896369eec101d8aa84e25b72e41586ee9ccd261248983905ced20386d027b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
+      "confianza": "alta"
+    }
   }
 ]

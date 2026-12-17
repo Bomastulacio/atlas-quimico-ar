@@ -2857,5 +2857,533 @@
       "cita_ubicacion": "rigolleau.com.ar — Planta Berazategui",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-insuga-recreo-rendering",
+    "planta_id": "insuga-planta-recreo",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "Línea de dry rendering continuo (sebo industrial y harina de carne y hueso)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "insuga-sa-institucional",
+        "fuente": "Insuga S.A.: planta fundacional Recreo (RP 70 Km 2, Santa Fe), sebo, harinas y grasas refinadas",
+        "url": "https://insuga.com.ar/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d14a8ede324cd5737761403b11ed23575b8e1e53b7c4585263c5b887bab2840b",
+        "cita_ubicacion": "insuga.com.ar — línea principal de rendering en Planta Recreo",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "insuga-sa-institucional",
+      "fuente": "Insuga S.A.: planta fundacional Recreo (RP 70 Km 2, Santa Fe), sebo, harinas y grasas refinadas",
+      "url": "https://insuga.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:d14a8ede324cd5737761403b11ed23575b8e1e53b7c4585263c5b887bab2840b",
+      "cita_ubicacion": "insuga.com.ar — Planta Recreo (Santa Fe)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-insuga-recreo-refineria",
+    "planta_id": "insuga-planta-recreo",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "Refinería y envasado de grasas bovinas comestibles y margarinas",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "insuga-sa-institucional",
+        "fuente": "Insuga S.A.: planta fundacional Recreo (RP 70 Km 2, Santa Fe), sebo, harinas y grasas refinadas",
+        "url": "https://insuga.com.ar/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:d14a8ede324cd5737761403b11ed23575b8e1e53b7c4585263c5b887bab2840b",
+        "cita_ubicacion": "insuga.com.ar — división grasas bovinas refinadas y línea de envasado automatizada",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "insuga-sa-institucional",
+      "fuente": "Insuga S.A.: planta fundacional Recreo (RP 70 Km 2, Santa Fe), sebo, harinas y grasas refinadas",
+      "url": "https://insuga.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:d14a8ede324cd5737761403b11ed23575b8e1e53b7c4585263c5b887bab2840b",
+      "cita_ubicacion": "insuga.com.ar — Planta Recreo (Santa Fe)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-insuga-chaco-rendering",
+    "planta_id": "insuga-chaco-puerto-tirol",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "Sebería incomestible y harinas proteicas (Est. SENASA N° 4926)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "insuga-chaco-institucional",
+        "fuente": "Insuga Chaco S.A.: planta Parque Industrial Puerto Tirol (RN 16 Km 26,8, Chaco — SENASA N° 4926)",
+        "url": "https://insugachaco.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b6c861f4be478af67a4cbc1825f8a0d7513918551d3fc542959de545a53246dc",
+        "cita_ubicacion": "insugachaco.com — Parque Industrial Puerto Tirol (Chaco)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "insuga-chaco-institucional",
+      "fuente": "Insuga Chaco S.A.: planta Parque Industrial Puerto Tirol (RN 16 Km 26,8, Chaco — SENASA N° 4926)",
+      "url": "https://insugachaco.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b6c861f4be478af67a4cbc1825f8a0d7513918551d3fc542959de545a53246dc",
+      "cita_ubicacion": "insugachaco.com — Est. Oficial SENASA N° 4926",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-insuga-chaco-petfood",
+    "planta_id": "insuga-chaco-puerto-tirol",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "División de extrusión de alimentos balanceados (Insuga Pet Food)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "insuga-chaco-institucional",
+        "fuente": "Insuga Chaco S.A.: planta Parque Industrial Puerto Tirol (RN 16 Km 26,8, Chaco — SENASA N° 4926)",
+        "url": "https://insugachaco.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:b6c861f4be478af67a4cbc1825f8a0d7513918551d3fc542959de545a53246dc",
+        "cita_ubicacion": "insugachaco.com — división Insuga Pet Food en Puerto Tirol",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "insuga-chaco-institucional",
+      "fuente": "Insuga Chaco S.A.: planta Parque Industrial Puerto Tirol (RN 16 Km 26,8, Chaco — SENASA N° 4926)",
+      "url": "https://insugachaco.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b6c861f4be478af67a4cbc1825f8a0d7513918551d3fc542959de545a53246dc",
+      "cita_ubicacion": "insugachaco.com — Insuga Pet Food Division",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-diamond-protein-rendering",
+    "planta_id": "diamond-protein-aldea-brasilera",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "Planta de rendering cárnico (sebo industrial y harina proteica)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "grupo-insuga-institucional",
+        "fuente": "Grupo Insuga: portal corporativo (plantas Recreo, Puerto Tirol y Aldea Brasilera)",
+        "url": "https://grupoinsuga.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:89603c63efa2609f98e1c8a96b6b419f782b8cc1cd5d543fd4d7d346567506dd",
+        "cita_ubicacion": "grupoinsuga.com — Aldea Brasilera (Depto. Diamante, Entre Ríos)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "grupo-insuga-institucional",
+      "fuente": "Grupo Insuga: portal corporativo (plantas Recreo, Puerto Tirol y Aldea Brasilera)",
+      "url": "https://grupoinsuga.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:89603c63efa2609f98e1c8a96b6b419f782b8cc1cd5d543fd4d7d346567506dd",
+      "cita_ubicacion": "grupoinsuga.com — Planta Diamond Protein S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-protegras-rendering-avicola",
+    "planta_id": "protegras-puerto-diamante",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "Rendering avícola (harina de vísceras, harina de plumas y aceite de pollo)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "protegras-institucional",
+        "fuente": "Protegras S.R.L.: planta de rendering avícola en Puerto Diamante (Entre Ríos)",
+        "url": "https://protegras.com.ar/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:fc86a954e428f742c4545a605072da7196d9832ccd5f4003c7f4727c7738e40c",
+        "cita_ubicacion": "protegras.com.ar — Puerto Diamante (Entre Ríos)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "protegras-institucional",
+      "fuente": "Protegras S.R.L.: planta de rendering avícola en Puerto Diamante (Entre Ríos)",
+      "url": "https://protegras.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:fc86a954e428f742c4545a605072da7196d9832ccd5f4003c7f4727c7738e40c",
+      "cita_ubicacion": "protegras.com.ar — Predio Puerto Diamante",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-evasio-marmetto-rendering",
+    "planta_id": "evasio-marmetto-necochea",
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre_unidad": "Digestión y prensado de subproductos bovinos (sebo industrial y harina)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cam-subproductos-ganaderos",
+        "fuente": "Cámara de Subproductos Ganaderos (Bolsa de Comercio de Buenos Aires): nómina sectorial de rendering",
+        "url": "https://www.subproductosganaderos.org/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:c54e12e04048e0544a996f3f1fa2f66e0af5173a18a2403dfab7a5f3efd8dc1e",
+        "cita_ubicacion": "subproductosganaderos.org — Evasio Marmetto S.A. (Necochea)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cam-subproductos-ganaderos",
+      "fuente": "Cámara de Subproductos Ganaderos (Bolsa de Comercio de Buenos Aires): nómina sectorial de rendering",
+      "url": "https://www.subproductosganaderos.org/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:c54e12e04048e0544a996f3f1fa2f66e0af5173a18a2403dfab7a5f3efd8dc1e",
+      "cita_ubicacion": "subproductosganaderos.org — Cámara de Subproductos Ganaderos",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-quilmes-quilmes-cerveceria",
+    "planta_id": "quilmes-cerveceria-quilmes",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Sala de cocimiento, fermentadores CCT, recuperación de CO2 y envasado",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "hl/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "quilmes-institucional",
+        "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+        "url": "https://www.cerveceriaymalteriaquilmes.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+        "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Cervecería Quilmes",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quilmes-institucional",
+      "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+      "url": "https://www.cerveceriaymalteriaquilmes.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+      "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Cervecería Quilmes",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-quilmes-zarate-cerveceria",
+    "planta_id": "quilmes-cerveceria-zarate",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Complejo cervecero industrial de alta escala y recuperación de CO2",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "hl/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "quilmes-institucional",
+        "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+        "url": "https://www.cerveceriaymalteriaquilmes.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+        "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Cervecería Zárate",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quilmes-institucional",
+      "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+      "url": "https://www.cerveceriaymalteriaquilmes.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+      "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Cervecería Zárate",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-quilmes-tres-arroyos-malteria",
+    "planta_id": "quilmes-malteria-tres-arroyos",
+    "proceso_id": "malteria-cebada-malteado",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Línea industrial de remojo, germinación y horneado de malta (Tres Arroyos)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t malta/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "quilmes-institucional",
+        "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+        "url": "https://www.cerveceriaymalteriaquilmes.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+        "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Maltería Tres Arroyos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quilmes-institucional",
+      "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+      "url": "https://www.cerveceriaymalteriaquilmes.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+      "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Maltería Tres Arroyos",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-malteria-pampa-puan",
+    "planta_id": "malteria-pampa-puan",
+    "proceso_id": "malteria-cebada-malteado",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Maltería industrial de cebada cervecera (Puán)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t malta/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-malteria-pampa-sa",
+        "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-62022318-9 (Maltería Pampa S.A.)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30620223189",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5140ceda2a04464a35c52320091f9e5e78d112164c26bdb6233e0687f0cc9bfb",
+        "cita_ubicacion": "BCRA CUIT 30-62022318-9 + registros PBA",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-malteria-pampa-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-62022318-9 (Maltería Pampa S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30620223189",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5140ceda2a04464a35c52320091f9e5e78d112164c26bdb6233e0687f0cc9bfb",
+      "cita_ubicacion": "BCRA CUIT 30-62022318-9 + registros PBA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ccu-lujan-cerveceria",
+    "planta_id": "ccu-cerveceria-lujan",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Cervecería industrial Luján (>3 M hl/año)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 3000000,
+      "unidad": "hl/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ccu-ar-institucional",
+        "fuente": "CCU Argentina (Compañía Industrial Cervecera S.A.): plantas Santa Fe y Luján (>3 M hl/año y recuperación CO2 Eco2brew)",
+        "url": "https://www.ccu.com.ar/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+        "cita_ubicacion": "ccu.com.ar — Cervecería Luján (>300 M litros/año)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "CCU Argentina (Compañía Industrial Cervecera S.A.): plantas Santa Fe y Luján (>3 M hl/año y recuperación CO2 Eco2brew)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar — Cervecería Luján (>300 M litros/año)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ccu-lujan-eco2brew",
+    "planta_id": "ccu-cerveceria-lujan",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Planta recuperadora de CO2 biogénico alimenticio (Eco2brew)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t CO2/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ccu-cl-corporativo",
+        "fuente": "Compañía Cervecerías Unidas S.A. (CCU): portal corporativo y planta recuperadora de CO2 Eco2brew",
+        "url": "https://www.ccu.cl/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:c3092f814d1e7a76dbc8076c133f135f9706d9c010786c1d941c9d3cc29ff713",
+        "cita_ubicacion": "ccu.cl — recuperación de CO2 en Planta Luján",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ccu-cl-corporativo",
+      "fuente": "Compañía Cervecerías Unidas S.A. (CCU): portal corporativo y planta recuperadora de CO2 Eco2brew",
+      "url": "https://www.ccu.cl/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:c3092f814d1e7a76dbc8076c133f135f9706d9c010786c1d941c9d3cc29ff713",
+      "cita_ubicacion": "ccu.cl — recuperación de CO2 en Planta Luján",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ccu-santafe-cerveceria",
+    "planta_id": "ccu-cerveceria-santa-fe",
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Sala de cocimiento, fermentación y envasado (Cervecería Santa Fe)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "hl/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ccu-ar-institucional",
+        "fuente": "CCU Argentina (Compañía Industrial Cervecera S.A.): plantas Santa Fe y Luján (>3 M hl/año y recuperación CO2 Eco2brew)",
+        "url": "https://www.ccu.com.ar/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+        "cita_ubicacion": "ccu.com.ar — Cervecería Santa Fe (Calchines 1401)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "CCU Argentina (Compañía Industrial Cervecera S.A.): plantas Santa Fe y Luján (>3 M hl/año y recuperación CO2 Eco2brew)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar — Cervecería Santa Fe (Calchines 1401)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-boortmalt-bahia-blanca",
+    "planta_id": "boortmalt-malteria-bahia-blanca",
+    "proceso_id": "malteria-cebada-malteado",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Maltería portuaria Ingeniero White (exportación HS 1107.10)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t malta/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "boortmalt-institucional",
+        "fuente": "Boortmalt (Grupo Axéréal): malterías en Argentina (Ingeniero White / Bahía Blanca y Punta Alvear / Rosario)",
+        "url": "https://www.boortmalt.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:16a9c692c701ca1f595476f473b61182512b4cb42ea75f6a212393ede725f7b4",
+        "cita_ubicacion": "boortmalt.com — Planta Bahía Blanca",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boortmalt-institucional",
+      "fuente": "Boortmalt (Grupo Axéréal): malterías en Argentina (Ingeniero White / Bahía Blanca y Punta Alvear / Rosario)",
+      "url": "https://www.boortmalt.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:16a9c692c701ca1f595476f473b61182512b4cb42ea75f6a212393ede725f7b4",
+      "cita_ubicacion": "boortmalt.com — Planta Bahía Blanca",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-boortmalt-punta-alvear",
+    "planta_id": "boortmalt-malteria-punta-alvear",
+    "proceso_id": "malteria-cebada-malteado",
+    "producto_id": "malteria-cerveceria",
+    "nombre_unidad": "Maltería Punta Alvear y centro de innovación maltera Latam",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t malta/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "boortmalt-institucional",
+        "fuente": "Boortmalt (Grupo Axéréal): malterías en Argentina (Ingeniero White / Bahía Blanca y Punta Alvear / Rosario)",
+        "url": "https://www.boortmalt.com/",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:16a9c692c701ca1f595476f473b61182512b4cb42ea75f6a212393ede725f7b4",
+        "cita_ubicacion": "boortmalt.com — Planta Punta Alvear (RP 21 Km 287)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boortmalt-institucional",
+      "fuente": "Boortmalt (Grupo Axéréal): malterías en Argentina (Ingeniero White / Bahía Blanca y Punta Alvear / Rosario)",
+      "url": "https://www.boortmalt.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:16a9c692c701ca1f595476f473b61182512b4cb42ea75f6a212393ede725f7b4",
+      "cita_ubicacion": "boortmalt.com — Planta Punta Alvear (RP 21 Km 287)",
+      "confianza": "alta"
+    }
   }
 ]

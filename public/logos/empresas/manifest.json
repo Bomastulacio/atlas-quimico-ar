@@ -1,20 +1,21 @@
 {
   "version": 1,
-  "generated_at": "2026-12-10",
-  "total_empresas": 68,
-  "resolved_count": 67,
+  "generated_at": "2026-12-17",
+  "total_empresas": 77,
+  "resolved_count": 75,
   "missing": [
-    "marfra-sa"
+    "marfra-sa",
+    "evasio-marmetto-sa"
   ],
   "logos": {
     "buyatti-saica": {
       "empresaId": "buyatti-saica",
       "src": "/logos/empresas/buyatti-saica.png",
       "width": 160,
-      "height": 53,
+      "height": 159,
       "surface": "light",
-      "sha256": "sha256:9a0f68bf00cbdea5e85c9b60b62a6b60c5eb23aaedc3ec85d62f20680fa2ad79",
-      "sourceUrl": "https://buyatti.com.ar/wp-content/uploads/2023/09/logoweb.png",
+      "sha256": "sha256:a6fa758126728267cb2d4af898dddeb6e8c7f967e0725363feee245a9c4d601b",
+      "sourceUrl": "https://buyatti.com.ar/logo.webp",
       "originKind": "official_site"
     },
     "renova-sa": {
@@ -31,11 +32,11 @@
       "empresaId": "molinos-agro-sa",
       "src": "/logos/empresas/molinos-agro-sa.png",
       "width": 160,
-      "height": 89,
-      "surface": "light",
-      "sha256": "sha256:838681f03a8938aaba4c271f3cd2cb0ec5ba4e9213cea711d7ea6edfd2b3cce5",
-      "sourceUrl": "https://molinosagro.com.ar/wp-content/uploads/2025/11/logo-navbar-nuevo.svg",
-      "originKind": "official_site"
+      "height": 160,
+      "surface": "dark",
+      "sha256": "sha256:ce1ef93c05deeabb0a5fcb3a6afe56530b7b0b70b77d5349d68585b93c300538",
+      "sourceUrl": "https://www.google.com/s2/favicons?domain=molinosagro.com.ar&sz=256",
+      "originKind": "domain_favicon"
     },
     "dow-pbbpolisur": {
       "empresaId": "dow-pbbpolisur",
@@ -330,12 +331,12 @@
     "ypf-energia-electrica-sa": {
       "empresaId": "ypf-energia-electrica-sa",
       "src": "/logos/empresas/ypf-energia-electrica-sa.png",
-      "width": 160,
-      "height": 25,
-      "surface": "dark",
-      "sha256": "sha256:008d05aa0e667cf0e9d278412be059121c4c4f2e0babffdf98d1ddb55d665f5e",
-      "sourceUrl": "https://www.ypfluz.com/Content/images/logo/logo-theme-light.png",
-      "originKind": "official_site"
+      "width": 57,
+      "height": 36,
+      "surface": "light",
+      "sha256": "sha256:4a20e07dbe54086b46bd95422279171700701d8eb9d3ece19541490b529c911f",
+      "sourceUrl": "https://www.google.com/s2/favicons?domain=ypfluz.com&sz=256",
+      "originKind": "domain_favicon"
     },
     "oldelval-sa": {
       "empresaId": "oldelval-sa",
@@ -627,6 +628,56 @@
       "sourceUrl": "https://www.rigolleau.com.ar/wp-content/uploads/2023/08/rigolleau-logo-base.svg",
       "originKind": "official_site"
     },
+    "insuga-sa": {
+      "empresaId": "insuga-sa",
+      "src": "/logos/empresas/insuga-sa.png",
+      "width": 160,
+      "height": 49,
+      "surface": "light",
+      "sha256": "sha256:71b01d6cb7c1b18c48cca208721ab88ae9ae737f22faad7d8efd61ab8222e9dc",
+      "sourceUrl": "https://insuga.com.ar/wp-content/uploads/2021/06/insuga.png",
+      "originKind": "official_site"
+    },
+    "protegras-srl": {
+      "empresaId": "protegras-srl",
+      "src": "/logos/empresas/protegras-srl.png",
+      "width": 160,
+      "height": 42,
+      "surface": "light",
+      "sha256": "sha256:bcd836428f2fbb01cff562ff547fb10f2c2655a95525a7cc5378dd927e2486e4",
+      "sourceUrl": "https://protegras.com.ar/wp-content/uploads/2021/07/Protegras_logO-HZ.png",
+      "originKind": "official_site"
+    },
+    "quilmes-saicag": {
+      "empresaId": "quilmes-saicag",
+      "src": "/logos/empresas/quilmes-saicag.png",
+      "width": 160,
+      "height": 82,
+      "surface": "light",
+      "sha256": "sha256:694f441a941759611341ec2e11962dca4f88eb42d508083b53fd1732b078784b",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Quilmes_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
+    "ccu-cicsa-sa": {
+      "empresaId": "ccu-cicsa-sa",
+      "src": "/logos/empresas/ccu-cicsa-sa.png",
+      "width": 160,
+      "height": 60,
+      "surface": "light",
+      "sha256": "sha256:3b6431b83073404d300b20c969556a542e2c230bd56bb9963e36d86ef3759ba4",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/CCU_logo_%282018%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
+    "boortmalt-argentina-sau": {
+      "empresaId": "boortmalt-argentina-sau",
+      "src": "/logos/empresas/boortmalt-argentina-sau.png",
+      "width": 160,
+      "height": 30,
+      "surface": "light",
+      "sha256": "sha256:ff70bf5180191bc6c0c340cc246a68d5e8f7d433fe0deb641bc03be3948f0fa8",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Boortmalt.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
     "minera-del-altiplano-sa": {
       "empresaId": "minera-del-altiplano-sa",
       "src": "/logos/empresas/rio-tinto-litio-ar.png",
@@ -681,6 +732,39 @@
       "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/96/Logo_de_YPF.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "originKind": "group_alias",
       "aliasTo": "ypf-sa"
+    },
+    "insuga-chaco-sa": {
+      "empresaId": "insuga-chaco-sa",
+      "src": "/logos/empresas/insuga-sa.png",
+      "width": 160,
+      "height": 49,
+      "surface": "light",
+      "sha256": "sha256:71b01d6cb7c1b18c48cca208721ab88ae9ae737f22faad7d8efd61ab8222e9dc",
+      "sourceUrl": "https://insuga.com.ar/wp-content/uploads/2021/06/insuga.png",
+      "originKind": "group_alias",
+      "aliasTo": "insuga-sa"
+    },
+    "diamond-protein-sa": {
+      "empresaId": "diamond-protein-sa",
+      "src": "/logos/empresas/insuga-sa.png",
+      "width": 160,
+      "height": 49,
+      "surface": "light",
+      "sha256": "sha256:71b01d6cb7c1b18c48cca208721ab88ae9ae737f22faad7d8efd61ab8222e9dc",
+      "sourceUrl": "https://insuga.com.ar/wp-content/uploads/2021/06/insuga.png",
+      "originKind": "group_alias",
+      "aliasTo": "insuga-sa"
+    },
+    "malteria-pampa-sa": {
+      "empresaId": "malteria-pampa-sa",
+      "src": "/logos/empresas/quilmes-saicag.png",
+      "width": 160,
+      "height": 82,
+      "surface": "light",
+      "sha256": "sha256:694f441a941759611341ec2e11962dca4f88eb42d508083b53fd1732b078784b",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Quilmes_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "group_alias",
+      "aliasTo": "quilmes-saicag"
     }
   }
 }

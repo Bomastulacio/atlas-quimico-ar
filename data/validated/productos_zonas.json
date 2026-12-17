@@ -1060,5 +1060,221 @@
       "cita_ubicacion": "rigolleau.com.ar — Planta Berazategui (Lisandro de la Torre 1651), envases y artículos de vidrio",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "rendering-sebo-oleoquimica-82-82063",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "provincia_id": "82",
+    "departamento_id": "82063",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "insuga-sa-institucional",
+      "fuente": "Insuga S.A.: planta fundacional Recreo (RP 70 Km 2, Santa Fe), sebo, harinas y grasas refinadas",
+      "url": "https://insuga.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:d14a8ede324cd5737761403b11ed23575b8e1e53b7c4585263c5b887bab2840b",
+      "cita_ubicacion": "insuga.com.ar — Planta Recreo (RP 70 Km 2, Depto. La Capital, Santa Fe): sebo industrial, harinas de carne y hueso y grasas refinadas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "rendering-sebo-oleoquimica-22-22077",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "provincia_id": "22",
+    "departamento_id": "22077",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "insuga-chaco-institucional",
+      "fuente": "Insuga Chaco S.A.: planta Parque Industrial Puerto Tirol (RN 16 Km 26,8, Chaco — SENASA N° 4926)",
+      "url": "https://insugachaco.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:b6c861f4be478af67a4cbc1825f8a0d7513918551d3fc542959de545a53246dc",
+      "cita_ubicacion": "insugachaco.com — Planta Parque Industrial Puerto Tirol (RN 16 Km 26,8, Depto. Libertad, Chaco; SENASA N° 4926)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "rendering-sebo-oleoquimica-30-30021",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "provincia_id": "30",
+    "departamento_id": "30021",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "grupo-insuga-institucional",
+      "fuente": "Grupo Insuga: portal corporativo (plantas Recreo, Puerto Tirol y Aldea Brasilera)",
+      "url": "https://grupoinsuga.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:89603c63efa2609f98e1c8a96b6b419f782b8cc1cd5d543fd4d7d346567506dd",
+      "cita_ubicacion": "grupoinsuga.com y protegras.com.ar — Polo rendering Depto. Diamante (Aldea Brasilera y Puerto Diamante, Entre Ríos)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "rendering-sebo-oleoquimica-06-06581",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "provincia_id": "06",
+    "departamento_id": "06581",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cam-subproductos-ganaderos",
+      "fuente": "Cámara de Subproductos Ganaderos (Bolsa de Comercio de Buenos Aires): nómina sectorial de rendering",
+      "url": "https://www.subproductosganaderos.org/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:c54e12e04048e0544a996f3f1fa2f66e0af5173a18a2403dfab7a5f3efd8dc1e",
+      "cita_ubicacion": "subproductosganaderos.org — Evasio Marmetto S.A. (Necochea, Partido 06581, Buenos Aires): sebo industrial y harina proteica",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-06-06658",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "departamento_id": "06658",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quilmes-institucional",
+      "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+      "url": "https://www.cerveceriaymalteriaquilmes.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+      "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Cervecería Quilmes (Av. 12 de Octubre y Gran Canaria, Quilmes, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-06-06882",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "departamento_id": "06882",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quilmes-institucional",
+      "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+      "url": "https://www.cerveceriaymalteriaquilmes.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+      "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Cervecería Zárate (RN 9 Km 94,5, Zárate, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-06-06833",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "departamento_id": "06833",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quilmes-institucional",
+      "fuente": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.: portal corporativo (Quilmes, Zárate, Tres Arroyos y Maltería Pampa Puán)",
+      "url": "https://www.cerveceriaymalteriaquilmes.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:537e1665dcf9c0188a2938412c3678434b39fe1a9d1658684b7ca56b59c4d6ef",
+      "cita_ubicacion": "cerveceriaymalteriaquilmes.com — Maltería Tres Arroyos (RN 3 Km 496, Tres Arroyos, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-06-06651",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "departamento_id": "06651",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-malteria-pampa-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-62022318-9 (Maltería Pampa S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30620223189",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5140ceda2a04464a35c52320091f9e5e78d112164c26bdb6233e0687f0cc9bfb",
+      "cita_ubicacion": "BCRA CUIT 30-62022318-9 + registros GBA — Maltería Pampa S.A. (Av. Integración y Brasil, Puán, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-06-06497",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "departamento_id": "06497",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "CCU Argentina (Compañía Industrial Cervecera S.A.): plantas Santa Fe y Luján (>3 M hl/año y recuperación CO2 Eco2brew)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar — Cervecería Luján (RP 6 y RN 34, Luján, Buenos Aires; >3.000.000 hl/año)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-06-06056",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "06",
+    "departamento_id": "06056",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boortmalt-institucional",
+      "fuente": "Boortmalt (Grupo Axéréal): malterías en Argentina (Ingeniero White / Bahía Blanca y Punta Alvear / Rosario)",
+      "url": "https://www.boortmalt.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:16a9c692c701ca1f595476f473b61182512b4cb42ea75f6a212393ede725f7b4",
+      "cita_ubicacion": "boortmalt.com — Maltería portuaria Ingeniero White (Bahía Blanca, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-82-82063",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "82",
+    "departamento_id": "82063",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "CCU Argentina (Compañía Industrial Cervecera S.A.): plantas Santa Fe y Luján (>3 M hl/año y recuperación CO2 Eco2brew)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar — Cervecería Santa Fe (Calchines 1401, Depto. La Capital, Santa Fe)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "malteria-cerveceria-82-82084",
+    "producto_id": "malteria-cerveceria",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boortmalt-institucional",
+      "fuente": "Boortmalt (Grupo Axéréal): malterías en Argentina (Ingeniero White / Bahía Blanca y Punta Alvear / Rosario)",
+      "url": "https://www.boortmalt.com/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:16a9c692c701ca1f595476f473b61182512b4cb42ea75f6a212393ede725f7b4",
+      "cita_ubicacion": "boortmalt.com — Maltería Punta Alvear (RP 21 Km 287, Depto. Rosario, Santa Fe)",
+      "confianza": "alta"
+    }
   }
 ]

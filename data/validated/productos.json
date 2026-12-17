@@ -268,5 +268,25 @@
     "descripcion_corta": "Fusión de vidrio sódico-cálcico a 1.550 °C a partir de arena silícea, Soda Solvay y caliza: vidrio plano Float en Buenos Aires y envases en Mendoza y Berazategui.",
     "mdx_slug": "vidrio-industrial",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre": "Rendering industrial, sebo y harinas proteicas",
+    "categoria": "agroindustria",
+    "formula_quimica": "C3H5(OOCR)3",
+    "icono_id": "rendering-sebo",
+    "descripcion_corta": "Valorización físico-térmica (dry rendering) de subproductos ganaderos y avícolas hacia sebo industrial para oleoquímica/biodiésel y harinas proteicas de carne y hueso.",
+    "mdx_slug": null,
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "malteria-cerveceria",
+    "nombre": "Maltería y cervecería industrial",
+    "categoria": "agroindustria",
+    "formula_quimica": "C2H5OH / CO2",
+    "icono_id": "malteria-cerveza",
+    "descripcion_corta": "Transformación bioquímica de cebada cervecera en malta de exportación (HS 1107.10) y fermentación anaerobia industrial hacia cerveza (HS 2203.00) con recuperación de CO2 biogénico alimenticio.",
+    "mdx_slug": null,
+    "estado_mvp": "validado"
   }
 ]

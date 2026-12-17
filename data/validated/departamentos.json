@@ -448,5 +448,68 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Distrito Rodeo de la Cruz (Carril Nacional 6070, Guaymallén, Mendoza): sede de los 3 hornos de envases de vidrio de Rayén Cura S.A.I.C. (Verallia Argentina) orientados a la vitivinicultura y olivicultura."
+  },
+  {
+    "departamento_id": "82063",
+    "provincia_id": "82",
+    "nombre": "La Capital",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Localidad de Recreo (Ruta Provincial 70 Km 2, Depto. La Capital, Santa Fe): planta fundacional y casa matriz de Insuga S.A. (Grupo Insuga, fundada en 1962) dedicada al rendering de subproductos cárnicos, harinas proteicas, sebo industrial y grasas bovinas refinadas."
+  },
+  {
+    "departamento_id": "30021",
+    "provincia_id": "30",
+    "nombre": "Diamante",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo de rendering del Departamento Diamante (Entre Ríos): concentra la planta de rendering cárnico de Diamond Protein S.A. (Grupo Insuga, Aldea Brasilera, RN 11 Km 20,5) y la planta de rendering avícola de Protegras S.R.L. en el Ente Autárquico Puerto Diamante."
+  },
+  {
+    "departamento_id": "06581",
+    "provincia_id": "06",
+    "nombre": "Necochea",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Necochea (Buenos Aires): sede de Evasio Marmetto S.A., operador histórico de rendering bovino miembro de la Cámara de Subproductos Ganaderos (BCBA)."
+  },
+  {
+    "departamento_id": "06658",
+    "provincia_id": "06",
+    "nombre": "Quilmes",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Quilmes (Av. 12 de Octubre y Gran Canaria, Buenos Aires): sede fundacional (1890) y cervecería histórica de Cervecería y Maltería Quilmes S.A.I.C.A. y G. (AB InBev)."
+  },
+  {
+    "departamento_id": "06833",
+    "provincia_id": "06",
+    "nombre": "Tres Arroyos",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Tres Arroyos (RN 3 Km 496, sudeste bonaerense): núcleo nacional de cebada cervecera y sede de Maltería Tres Arroyos de Cervecería y Maltería Quilmes S.A.I.C.A. y G."
+  },
+  {
+    "departamento_id": "06651",
+    "provincia_id": "06",
+    "nombre": "Puán",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Puán (Av. Integración y Brasil, sudoeste bonaerense): sede de Maltería Pampa S.A. (sociedad del grupo Cervecería y Maltería Quilmes / AB InBev) orientada al malteado de cebada."
+  },
+  {
+    "departamento_id": "06497",
+    "provincia_id": "06",
+    "nombre": "Luján",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Partido de Luján (RP 6 y RN 34, Buenos Aires): sede de Cervecería Luján de CCU Argentina (Compañía Industrial Cervecera S.A., >3.000.000 hl/año y planta de recuperación de CO2 biogénico)."
   }
 ]

@@ -1186,5 +1186,104 @@
       "cita_ubicacion": "EU BREF Manufacture of Glass (2013) + IPCC 2006 Vol. 3 Cap. 2 Sec. 2.4 Table 2.6",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "rendering-seco-continuo-sebo-harina",
+    "producto_id": "rendering-sebo-oleoquimica",
+    "nombre": "Rendering seco continuo (cocción, prensado y clarificación de sebo)",
+    "ruta_tecnologica": "Trituración de subproductos -> cocción/evaporación indirecta (115-133 °C) -> percolación y prensado continuo -> centrifugación de sebo (HS 1502.10) + molienda de harina (HS 2301.10) + condensación y biofiltro",
+    "reaccion_global": "Subproducto animal (H2O + lípidos + proteína) -> H2O(v) + Sebo C3H5(OOCR)3 + Harina proteica | Aguas abajo: C3H5(OOCR)3 + 3 CH3OH -> 3 R-COOCH3 (FAME) + C3H5(OH)3",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t subproducto crudo",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF & Decisión (UE) 2023/2749 — consumo térmico de vapor y eléctrico depende de la humedad de la carga y la integración con evaporadores multiefecto",
+        "confianza": "media"
+      }
+    },
+    "descripcion": "Proceso físico-térmico de economía circular (dry rendering): los despojos y huesos de faena se trituran y cuecen en digestores encamisados con vapor indirecto (115-133 °C) evaporando la humedad sin inyección de agua. La fase grasa fundida (sebo) se separa por percolación (~25% grasa en sólidos), prensado mecánico a tornillo (~10% grasa residual) y centrifugación, mientras la torta proteica se muele a harina de carne y hueso y los vahos olorosos se condensan y abaten en biofiltro u oxidación térmica.",
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU BAT Reference Document (SA BREF) & Decisión MTD (UE) 2023/2749: Slaughterhouses and Animal By-products Industries",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF / Decisión (UE) 2023/2749 + US EPA AP-42 Cap. 9 Sec. 9.5.3 + Codex CXS 211-1999",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "malteria-cebada-malteado",
+    "producto_id": "malteria-cerveceria",
+    "nombre": "Malteado industrial de cebada (remojo, germinación y horneado)",
+    "ruta_tecnologica": "Limpieza/clasificación de cebada -> remojo (steeping, 42-46% hum.) -> germinación enzimática (14-20 °C) -> horneado kilning con recuperación térmica (50-85 °C) -> desbrotado y malta (HS 1107.10)",
+    "reaccion_global": "Cebada (almidón (C6H10O5)n + agua + O2) -> activación alfa/beta-amilasa -> Malta seca (~4-5% H2O) + CO2(g) + raicilla",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t malta",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) + US EPA AP-42 Cap. 9 Sec. 9.12.1 Malt Beverages",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso bioquímico-térmico controlado que transforma cebada cervecera en malta industrial de exportación: el remojo hidrata el grano para iniciar la germinación controlada (activando enzimas amilolíticas y proteolíticas), y el horneado (kilning) con recuperación de calor detiene el crecimiento fijando humedad final ~4-5% y perfil enzimático.",
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) + US EPA AP-42 Cap. 9 Sec. 9.12.1 Malt Beverages",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "cerveceria-fermentacion-co2",
+    "producto_id": "malteria-cerveceria",
+    "nombre": "Elaboración de cerveza industrial y recuperación de CO2 biogénico",
+    "ruta_tecnologica": "Molienda y maceración enzimática (65-75 °C) -> cuba filtro (lauter tun, bagazo) -> cocción con lúpulo y whirlpool (100 °C) -> fermentación anaerobia CCT + recuperación/licuefacción de CO2 -> filtración y pasteurización (HS 2203.00)",
+    "reaccion_global": "(C6H10O5)n + n H2O -> n C6H12O6 | C6H12O6 -> 2 C2H5OH + 2 CO2(g) (recuperado y licuado grado alimenticio)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/hL cerveza",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 (FDM BAT Tabla 5: 0,02-0,05 MWh/hL; efluentes 0,15-0,50 m3/hL) + EPA AP-42 Sec. 9.12.1",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso integrado de sala de cocimiento, fermentación anaerobia en tanques cilindro-cónicos (CCT) y recuperación cerrada de CO2 biogénico. Según Decisión (UE) 2019/2031 (FDM BAT-AEPLs), el consumo específico de referencia en cervecerías eficientes se ubica en 0,02-0,05 MWh/hL (72-180 MJ/hL) y la descarga de efluentes en 0,15-0,50 m3/hL.",
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "Decisión (UE) 2019/2031 (FDM BAT Tabla 5: 0,02-0,05 MWh/hL; efluentes 0,15-0,50 m3/hL) + EPA AP-42 Sec. 9.12.1",
+      "confianza": "alta"
+    }
   }
 ]

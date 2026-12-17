@@ -1426,5 +1426,194 @@
       "cita_ubicacion": "BCRA Central de Deudores Deudas/30500526935 (RIGOLLEAU SA) + rigolleau.com.ar",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "insuga-sa",
+    "razon_social": "Insuga S.A.",
+    "cuit": "30-54036712-0",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://grupoinsuga.com/",
+    "hechos_verificables": "Sociedad fundacional (1962) y cabecera operativa del Grupo Insuga en Recreo (RP 70 Km 2, Santa Fe). Opera rendering de subproductos cárnicos hacia sebo industrial, harinas de carne y hueso, y grasas bovinas refinadas; en conjunto con sus vinculadas Insuga Chaco S.A. y Diamond Protein S.A. conforma una red tri-provincial (Santa Fe, Chaco y Entre Ríos).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-insuga-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-54036712-0 (Insuga S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30540367120",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:c4c41f823dda3eebe70302a6c0d41d46b132108f70896ef1c8c4076f8482a000",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-54036712-0 (INSUGA SA) + grupoinsuga.com / insuga.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "insuga-chaco-sa",
+    "razon_social": "Insuga Chaco S.A.",
+    "cuit": "33-71121767-9",
+    "empresa_matriz_id": "insuga-sa",
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://insugachaco.com/",
+    "hechos_verificables": "Sociedad del Grupo Insuga operativa en el Parque Industrial de Puerto Tirol (RN 16 Km 26,8, Chaco) con habilitación SENASA Establecimiento Oficial N° 4926 para sebería incomestible, grasería comestible, harina de carne y hueso y división de alimentos para mascotas (Insuga Pet Food).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-insuga-chaco-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 33-71121767-9 (Insuga Chaco S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/33711217679",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:3edd1f0c8940b60a17f2c34834913da055d3ab710e1a6ebe1951be843d98eb7a",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 33-71121767-9 (INSUGA CHACO S.A.) + insugachaco.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "diamond-protein-sa",
+    "razon_social": "Diamond Protein S.A.",
+    "cuit": "30-71643891-7",
+    "empresa_matriz_id": "insuga-sa",
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://grupoinsuga.com/",
+    "hechos_verificables": "Sociedad incorporada al Grupo Insuga en 2018 con planta de rendering industrial en Aldea Brasilera (RN 11 Km 20,5, Depto. Diamante, Entre Ríos), dedicada al procesamiento de subproductos cárnicos del corredor mesopotámico hacia harinas proteicas y sebo industrial.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-diamond-protein-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-71643891-7 (Diamond Protein S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30716438917",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0e96def8f755ace67ecd6db671124bc5096b1bc3d18ce23e8772d88598e481e1",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-71643891-7 (DIAMOND PROTEIN S.A.) + grupoinsuga.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "protegras-srl",
+    "razon_social": "Protegras S.R.L.",
+    "cuit": "30-71564336-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://protegras.com.ar/",
+    "hechos_verificables": "Operadora independiente de rendering avícola radicada en el predio del Ente Autárquico Puerto Diamante (Entre Ríos). Valoriza vísceras y plumas de faena avícola hacia harina de vísceras, harina de plumas y aceite de pollo con habilitación SENASA.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-protegras-srl",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-71564336-3 (Protegras S.R.L.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30715643363",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:a91991f83fcee4b18afc22c324ca90c73ad4659e84c434e74caaa245eee192e7",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-71564336-3 (PROTEGRAS SRL) + protegras.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "evasio-marmetto-sa",
+    "razon_social": "Evasio Marmetto S.A.",
+    "cuit": "30-53762089-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.subproductosganaderos.org/",
+    "hechos_verificables": "Empresa independiente histórica de Necochea (Buenos Aires), socia de la Cámara de Subproductos Ganaderos (BCBA), dedicada a la recolección con flota habilitada SENASA y procesamiento de subproductos bovinos hacia sebo industrial y harina proteica de carne y hueso.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-evasio-marmetto-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-53762089-3 (Evasio Marmetto S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30537620893",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:bd0e5b72aab182c8f6fd9cd9de0a6b5eec7432cec48febf6acbf040ba3373b7d",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-53762089-3 (EVASIO MARMETTO S A) + subproductosganaderos.org",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "quilmes-saicag",
+    "razon_social": "Cervecería y Maltería Quilmes S.A.I.C.A. y G.",
+    "cuit": "33-50835825-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.cerveceriaymalteriaquilmes.com/",
+    "hechos_verificables": "Principal compañía cervecera y maltera de la Argentina (filial de AB InBev, fundada en 1890 en Quilmes). Opera cervecerías industriales en Quilmes y Zárate, la Maltería Tres Arroyos y controla operativamente Maltería Pampa S.A. (Puán); cuenta con un PPA renovable a 20 años con Central Puerto S.A. (235 GWh/año desde Parque Eólico Manque).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-quilmes-saicag",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 33-50835825-9 (Cervecería y Maltería Quilmes S.A.I.C.A. y G.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/33508358259",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:8b628e38ad47aaad9e21f326d5ab2ee20ae23db1c1cd8c1100b74866049d1236",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 33-50835825-9 (CERVECERIA Y MALTERIA QUILMES S.A.I.C.A. Y G.) + Form 20-F Central Puerto 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "malteria-pampa-sa",
+    "razon_social": "Maltería Pampa S.A.",
+    "cuit": "30-62022318-9",
+    "empresa_matriz_id": "quilmes-saicag",
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.cerveceriaymalteriaquilmes.com/",
+    "hechos_verificables": "Sociedad maltera con CUIT propio integrada al grupo Cervecería y Maltería Quilmes (AB InBev), con planta industrial en Puán (sudoeste bonaerense) dedicada al malteado de cebada para abastecimiento cervecero y exportación.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-malteria-pampa-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-62022318-9 (Maltería Pampa S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30620223189",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5140ceda2a04464a35c52320091f9e5e78d112164c26bdb6233e0687f0cc9bfb",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-62022318-9 (MALTERIA PAMPA SOCIEDAD ANONIMA) + registros industriales PBA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ccu-cicsa-sa",
+    "razon_social": "Compañía Industrial Cervecera S.A. (CCU Argentina)",
+    "cuit": "30-50577985-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.ccu.com.ar/",
+    "hechos_verificables": "Filial argentina de Compañía Cervecerías Unidas S.A. (CCU). Opera Cervecería Santa Fe (Calchines 1401, Depto. La Capital) y Cervecería Luján (RP 6 y RN 34, Buenos Aires, >3.000.000 hl/año e instalación de recuperación de CO2 biogénico Eco2brew).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-ccu-cicsa-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-50577985-8 (Compañía Industrial Cervecera S.A. / CCU Argentina)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30505779858",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:ad5dc7b120d102e64cdf1a270f244234ec3250b70ba10d8f9dbc6a9cc034398d",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-50577985-8 (CIA INDUSTRIAL CERVECERA S A) + ccu.com.ar / ccu.cl",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "boortmalt-argentina-sau",
+    "razon_social": "Boortmalt Argentina S.A.U.",
+    "cuit": "30-71615850-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.boortmalt.com/",
+    "hechos_verificables": "Filial del grupo cooperativo francés Axéréal (adquirida a Cargill Malt en noviembre de 2019). Opera dos malterías industriales con logística portuaria directa en Ingeniero White (Bahía Blanca, Buenos Aires) y Punta Alvear (Depto. Rosario, Santa Fe).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-boortmalt-argentina-sau",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-71615850-7 (Boortmalt Argentina S.A.U.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30716158507",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:f7fc9c084dcbf609ebb3ca40908397b7078e3499da0b02c6766a0a8084ba19dc",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-71615850-7 (BOORTMALT ARGENTINA S. A. U.) + boortmalt.com",
+      "confianza": "alta"
+    }
   }
 ]

@@ -1433,5 +1433,40 @@
       "cita_ubicacion": "ypfluz.com/NuestrosActivos/Home (Complejo La Plata Cogeneración, Ensenada: 218 MW, 1.454 GWh en 2024 y 400 t/h de vapor para Refinería YPF CILP)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-cepu-quilmes-eolica-manque",
+    "proveedor_empresa_id": "central-puerto-sa",
+    "cliente_empresa_id": "quilmes-saicag",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Contrato PPA renovable MATER a 20 años (Parque Eólico Manque, Achiras, Córdoba)",
+    "producto_id": "malteria-cerveceria",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 235000,
+      "unidad": "MWh/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto S.A. SEC Form 20-F FY2025: \"Cervecería y Maltería Quilmes S.A.I.C.A. y G., for a 20-year term and an approximate volume of 235 GWh per year\" (MATER sales under contracts)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. — Form 20-F Annual Report (Ejercicio finalizado el 31/12/2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto S.A. SEC Form 20-F FY2025: \"Cervecería y Maltería Quilmes S.A.I.C.A. y G., for a 20-year term and an approximate volume of 235 GWh per year\" (MATER sales under contracts)",
+      "confianza": "alta"
+    }
   }
 ]
