@@ -65,9 +65,10 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
     canvas,
     antialias: true,
     alpha: true,
-    preserveDrawingBuffer: true,
+    stencil: false,
+    powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x000000, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
@@ -78,7 +79,7 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
   // OrbitControls fuerza touch-action: none por defecto; restauramos pan-y para permitir scroll vertical fluido en mobile
   canvas.style.touchAction = 'pan-y';
   controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
+  controls.dampingFactor = 0.14;
   controls.enablePan = true;
   controls.enableZoom = false; // Zoom no invasivo: solo Ctrl + rueda (o pellizco) para no atrapar el scroll de la página
   controls.panSpeed = 0.65;
@@ -325,20 +326,45 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
     pts.renderOrder = 4;
     if (parent) parent.add(pts);
 
-    const t = Array.from({ length: count }, (_, k) => (k + 0.35) / count);
+    const t = new Float32Array(count);
+    for (let k = 0; k < count; k++) t[k] = (k + 0.35) / count;
+
+    // Tabla pre-muestreada por longitud de arco uniforme: evita búsqueda binaria por partícula en cada frame
+    const LUT_STEPS = 192;
+    const lut = new Float32Array((LUT_STEPS + 1) * 3);
+    for (let i = 0; i <= LUT_STEPS; i++) {
+      curve.getPointAt(i / LUT_STEPS, tmpVec);
+      const o = i * 3;
+      lut[o] = tmpVec.x;
+      lut[o + 1] = tmpVec.y;
+      lut[o + 2] = tmpVec.z;
+    }
+
+    const posAttr = geo.attributes.position as THREE.BufferAttribute;
+    const posArr = posAttr.array as Float32Array;
+    let initialized = false;
 
     const handle: StreamHandle = {
       points: pts,
       curve,
       mat,
       advance(dFraction: number) {
-        const pos = geo.attributes.position as THREE.BufferAttribute;
+        if (initialized && (dFraction === 0 || !pts.visible)) return;
+        initialized = true;
         for (let k = 0; k < count; k++) {
-          t[k] = mod(t[k]! + dFraction, 1);
-          curve.getPointAt(t[k]!, tmpVec);
-          pos.setXYZ(k, tmpVec.x, tmpVec.y, tmpVec.z);
+          const nextT = mod(t[k]! + dFraction, 1);
+          t[k] = nextT;
+          const scaled = nextT * LUT_STEPS;
+          const idx = Math.floor(scaled);
+          const frac = scaled - idx;
+          const o0 = idx * 3;
+          const o1 = Math.min(idx + 1, LUT_STEPS) * 3;
+          const p = k * 3;
+          posArr[p] = lut[o0]! + (lut[o1]! - lut[o0]!) * frac;
+          posArr[p + 1] = lut[o0 + 1]! + (lut[o1 + 1]! - lut[o0 + 1]!) * frac;
+          posArr[p + 2] = lut[o0 + 2]! + (lut[o1 + 2]! - lut[o0 + 2]!) * frac;
         }
-        pos.needsUpdate = true;
+        posAttr.needsUpdate = true;
       },
     };
     handle.advance(0);
@@ -405,6 +431,8 @@ export function makeInkworksKit(canvas: HTMLCanvasElement) {
 
 export type InkworksKit = ReturnType<typeof makeInkworksKit>;
 
+const _calloutProjVec = new THREE.Vector3();
+
 /**
  * Proyecta los puntos de anclaje 3D y distribuye los globos numerados en 2 columnas
  * laterales sin superposiciones (algoritmo de Inkworks adaptado a viewport responsive).
@@ -425,33 +453,36 @@ export function projectCallouts2Columns(
       ? callouts.filter((c) => compactIds.includes(c.n))
       : callouts;
 
-  const v = new THREE.Vector3();
-  const toScreen = (vec: THREE.Vector3): [number, number] => [
-    (vec.x * 0.5 + 0.5) * width,
-    (-vec.y * 0.5 + 0.5) * height,
-  ];
+  const v = _calloutProjVec;
+  const halfW = width * 0.5;
+  const halfH = height * 0.5;
 
   // Caja proyectada del modelo completo para colocar las dos columnas por fuera o en márgenes limpios
   let minX = Infinity;
   let maxX = -Infinity;
   const [bmin, bmax] = worldBox;
-  for (const x of [bmin[0], bmax[0]]) {
-    for (const y of [bmin[1], bmax[1]]) {
-      for (const z of [bmin[2], bmax[2]]) {
+  for (let xi = 0; xi < 2; xi++) {
+    const x = xi === 0 ? bmin[0] : bmax[0];
+    for (let yi = 0; yi < 2; yi++) {
+      const y = yi === 0 ? bmin[1] : bmax[1];
+      for (let zi = 0; zi < 2; zi++) {
+        const z = zi === 0 ? bmin[2] : bmax[2];
         v.set(x, y, z).project(camera);
-        const [sx] = toScreen(v);
-        minX = Math.min(minX, sx);
-        maxX = Math.max(maxX, sx);
+        const sx = (v.x + 1) * halfW;
+        if (sx < minX) minX = sx;
+        if (sx > maxX) maxX = sx;
       }
     }
   }
 
   const raw: Array<CalloutAnchorDef & { ax: number; ay: number }> = [];
-  for (const c of filtered) {
+  for (let i = 0; i < filtered.length; i++) {
+    const c = filtered[i]!;
     c.at(v);
     v.project(camera);
     if (v.z >= 1 || v.z <= -1) continue;
-    const [rawAx, rawAy] = toScreen(v);
+    const rawAx = (v.x + 1) * halfW;
+    const rawAy = (1 - v.y) * halfH;
     if (rawAx < -120 || rawAx > width + 120 || rawAy < -80 || rawAy > height + 80) continue;
     // Mantiene el punto guía dentro del borde visible si el usuario acerca mucho la cámara
     const ax = Math.max(8, Math.min(width - 8, rawAx));

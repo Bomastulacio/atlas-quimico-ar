@@ -106,6 +106,7 @@ export function ProcessAnatomy3DPlayer({
 }: ProcessAnatomy3DPlayerProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const leadersSvgRef = useRef<SVGSVGElement | null>(null);
   const calloutsOverlayRef = useRef<HTMLDivElement | null>(null);
   const calloutItemRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const leaderLineRefs = useRef<Array<SVGPolylineElement | null>>([]);
@@ -141,6 +142,7 @@ export function ProcessAnatomy3DPlayer({
     kit: InkworksKit | null;
     model: MechanismModel3D | null;
     phaseIdx: number;
+    isRecording: boolean;
   }>({
     theta: 6,
     playing: true,
@@ -156,6 +158,7 @@ export function ProcessAnatomy3DPlayer({
     kit: null,
     model: null,
     phaseIdx: 0,
+    isRecording: false,
   });
 
   const wakeRenderRef = useRef<((frames?: number) => void) | null>(null);
@@ -334,12 +337,31 @@ export function ProcessAnatomy3DPlayer({
     kit.controls.minDistance = 6.2;
     kit.controls.maxDistance = 40;
 
+    const setCalloutsInteractive = (enabled: boolean) => {
+      const layer = calloutsOverlayRef.current;
+      const svg = leadersSvgRef.current;
+      if (layer) {
+        if (enabled) {
+          layer.classList.remove('pointer-events-none-children');
+          layer.style.visibility = '';
+        } else {
+          layer.classList.add('pointer-events-none-children');
+          layer.style.visibility = 'hidden';
+        }
+      }
+      if (svg) {
+        svg.style.visibility = enabled ? '' : 'hidden';
+      }
+    };
+
     const onStartInteract = () => {
       simRef.current.userDraggingOrbit = true;
       simRef.current.hasDesiredCam = false;
+      setCalloutsInteractive(false);
     };
     const onEndInteract = () => {
       simRef.current.userDraggingOrbit = false;
+      wakeRenderRef.current?.(10);
     };
     kit.controls.addEventListener('start', onStartInteract);
     kit.controls.addEventListener('end', onEndInteract);
@@ -356,6 +378,7 @@ export function ProcessAnatomy3DPlayer({
       kit.camera.updateProjectionMatrix();
       const vFov = kit.camera.fov * D2R;
       kit.outlineMat.uniforms.uPx!.value = ((2 * Math.tan(vFov / 2)) / vh) * 1.45;
+      wakeRenderRef.current?.(2);
     };
 
     updateLayout();
@@ -376,13 +399,6 @@ export function ProcessAnatomy3DPlayer({
     const pinchOffset = new THREE.Vector3();
     const pinchRight = new THREE.Vector3();
     const pinchFwd = new THREE.Vector3();
-
-    const setCalloutsInteractive = (enabled: boolean) => {
-      const layer = calloutsOverlayRef.current;
-      if (!layer) return;
-      if (enabled) layer.classList.remove('pointer-events-none-children');
-      else layer.classList.add('pointer-events-none-children');
-    };
 
     const stopPinch = () => {
       if (!isPinching) return;
@@ -447,6 +463,7 @@ export function ProcessAnatomy3DPlayer({
 
       kit.camera.position.copy(kit.controls.target).add(pinchOffset);
       kit.camera.lookAt(kit.controls.target);
+      wakeRenderRef.current?.(4);
     };
 
     const onStageTouchEnd = (e: TouchEvent) => {
@@ -458,38 +475,66 @@ export function ProcessAnatomy3DPlayer({
     stage.addEventListener('touchend', onStageTouchEnd, { capture: true, passive: true });
     stage.addEventListener('touchcancel', onStageTouchEnd, { capture: true, passive: true });
 
-    let lastTimeMs = performance.now();
+    let lastRenderMs = performance.now();
     const desiredCamPos = new THREE.Vector3();
+    const prevCamPos = new THREE.Vector3();
+    const prevTarget = new THREE.Vector3();
     let rafId = 0;
     let isDisposed = false;
     let isIntersecting = true;
     let settleFrames = 24;
+    let isInternalControlsUpdate = false;
+
+    const calloutsByPhase = new Map<number, CalloutAnchorDef[]>();
+    for (const c of model.callouts) {
+      const list = calloutsByPhase.get(c.phaseIndex);
+      if (list) list.push(c);
+      else calloutsByPhase.set(c.phaseIndex, [c]);
+    }
+    const calloutPlacedByNum = new Map<number, ReturnType<typeof projectCallouts2Columns>[number]>();
+    const lastCalloutCache = calloutsMeta.map(() => ({
+      visible: false,
+      transform: '',
+      points: '',
+      ax: '',
+      ay: '',
+      maxW: '',
+    }));
 
     const shouldKeepRunning = () => {
       if (isDisposed || document.hidden || !isIntersecting) return false;
       if (stage.offsetParent === null) return false;
       const s = simRef.current;
-      return s.playing || s.hasDesiredCam || s.userDraggingOrbit || isPinching || settleFrames > 0;
+      return (
+        s.playing ||
+        s.hasDesiredCam ||
+        s.userDraggingOrbit ||
+        isPinching ||
+        s.isRecording ||
+        settleFrames > 0
+      );
     };
 
     const scheduleFrame = () => {
       if (rafId !== 0 || !shouldKeepRunning()) return;
-      lastTimeMs = performance.now();
+      lastRenderMs = performance.now() - 40;
       rafId = window.requestAnimationFrame(frame);
     };
 
-    const wakeRender = (frames = 20) => {
+    const wakeRender = (frames = 12) => {
       if (isDisposed) return;
       settleFrames = Math.max(settleFrames, frames);
       scheduleFrame();
     };
     wakeRenderRef.current = wakeRender;
 
-    const onControlsChange = () => wakeRender(14);
+    const onControlsChange = () => {
+      if (!isInternalControlsUpdate) wakeRender(10);
+    };
     kit.controls.addEventListener('change', onControlsChange);
 
     const onVisibilityChange = () => {
-      if (!document.hidden) wakeRender(8);
+      if (!document.hidden) wakeRender(6);
     };
     document.addEventListener('visibilitychange', onVisibilityChange);
 
@@ -499,14 +544,14 @@ export function ProcessAnatomy3DPlayer({
             (entries) => {
               const visible = entries.some((e) => e.isIntersecting);
               isIntersecting = visible;
-              if (visible) wakeRender(8);
+              if (visible) wakeRender(6);
             },
-            { rootMargin: '180px' }
+            { rootMargin: '24px' }
           )
         : null;
     io?.observe(stage);
 
-    const onStagePointerWake = () => wakeRender(20);
+    const onStagePointerWake = () => wakeRender(10);
     stage.addEventListener('pointerdown', onStagePointerWake, { passive: true });
     stage.addEventListener('wheel', onStagePointerWake, { passive: true });
 
@@ -515,9 +560,20 @@ export function ProcessAnatomy3DPlayer({
       if (isDisposed || document.hidden || !isIntersecting || stage.offsetParent === null) {
         return;
       }
-      const dt = Math.min(Math.max(0, (nowMs - lastTimeMs) / 1000), 0.05);
-      lastTimeMs = nowMs;
       const s = simRef.current;
+      const isInteractive =
+        s.userDraggingOrbit || s.hasDesiredCam || isPinching || s.isRecording || settleFrames > 0;
+      const minFrameMs = isInteractive ? 15 : 30;
+      const elapsedMs = nowMs - lastRenderMs;
+      if (elapsedMs < minFrameMs) {
+        if (shouldKeepRunning()) {
+          rafId = window.requestAnimationFrame(frame);
+        }
+        return;
+      }
+
+      const dt = Math.min(Math.max(0, elapsedMs / 1000), 0.06);
+      lastRenderMs = nowMs;
 
       if (s.playing) {
         const degPerSec = 11 * s.speedMult;
@@ -565,24 +621,37 @@ export function ProcessAnatomy3DPlayer({
         }
       }
 
+      prevCamPos.copy(kit.camera.position);
+      prevTarget.copy(kit.controls.target);
+      isInternalControlsUpdate = true;
       kit.controls.update();
+      isInternalControlsUpdate = false;
+
+      const camMovedSq =
+        prevCamPos.distanceToSquared(kit.camera.position) +
+        prevTarget.distanceToSquared(kit.controls.target);
+      if (camMovedSq > 1e-6) {
+        settleFrames = Math.max(settleFrames, 2);
+      }
+
       kit.renderer.render(kit.scene, kit.camera);
 
       if (progressBarRef.current) {
         const ph = phases[s.phaseIdx]!;
-        const pct =
+        const ratio =
           s.playbackMode === 'step_loop'
-            ? ((phi - ph.startDeg) / Math.max(1, ph.endDeg - ph.startDeg)) * 100
-            : (phi / cycleDeg) * 100;
-        const pctText = `${Math.min(100, Math.max(0, pct)).toFixed(1)}%`;
-        if (progressBarRef.current.dataset.pct !== pctText) {
-          progressBarRef.current.dataset.pct = pctText;
-          progressBarRef.current.style.width = pctText;
+            ? (phi - ph.startDeg) / Math.max(1, ph.endDeg - ph.startDeg)
+            : phi / cycleDeg;
+        const clamped = Math.min(1, Math.max(0, ratio));
+        const scaleKey = clamped.toFixed(3);
+        if (progressBarRef.current.dataset.pct !== scaleKey) {
+          progressBarRef.current.dataset.pct = scaleKey;
+          progressBarRef.current.style.transform = `scaleX(${scaleKey})`;
         }
       }
 
-      if (s.showCallouts) {
-        const activeCallouts = model.callouts.filter((c) => c.phaseIndex === s.phaseIdx);
+      if (s.showCallouts && !s.userDraggingOrbit && !isPinching) {
+        const activeCallouts = calloutsByPhase.get(s.phaseIdx) ?? [];
         const placed = projectCallouts2Columns(
           activeCallouts,
           kit.camera,
@@ -590,45 +659,77 @@ export function ProcessAnatomy3DPlayer({
           vh,
           overviewCamera.worldBox
         );
-        const byNum = new Map(placed.map((p) => [p.n, p]));
+        calloutPlacedByNum.clear();
+        for (let i = 0; i < placed.length; i++) {
+          const p = placed[i]!;
+          calloutPlacedByNum.set(p.n, p);
+        }
 
-        calloutsMeta.forEach((def, idx) => {
+        for (let idx = 0; idx < calloutsMeta.length; idx++) {
+          const def = calloutsMeta[idx]!;
           const btn = calloutItemRefs.current[idx];
           const poly = leaderLineRefs.current[idx];
           const dot = leaderDotRefs.current[idx];
-          if (!btn || !poly || !dot) return;
+          if (!btn || !poly || !dot) continue;
 
-          const item = byNum.get(def.n);
+          const cache = lastCalloutCache[idx]!;
+          const item = calloutPlacedByNum.get(def.n);
           if (!item) {
-            if (btn.style.opacity !== '0') {
+            if (cache.visible) {
+              cache.visible = false;
               btn.style.opacity = '0';
               btn.style.pointerEvents = 'none';
               poly.style.opacity = '0';
               dot.style.opacity = '0';
             }
-            return;
+            continue;
           }
 
-          const isLeft = item.side === 'L';
-          const mw = `${item.maxWidth}px`;
-          if (btn.style.maxWidth !== mw) btn.style.maxWidth = mw;
-          if (btn.style.opacity !== '1') {
+          if (!cache.visible) {
+            cache.visible = true;
             btn.style.opacity = '1';
             btn.style.pointerEvents = 'auto';
+            poly.style.opacity = '1';
+            dot.style.opacity = '1';
           }
-          btn.style.left = `${item.colX.toFixed(1)}px`;
-          btn.style.top = `${item.ly.toFixed(1)}px`;
-          btn.style.transform = isLeft ? 'translate(-100%, -50%)' : 'translate(0%, -50%)';
 
-          poly.style.opacity = '1';
-          poly.setAttribute(
-            'points',
-            `${item.ax.toFixed(1)},${item.ay.toFixed(1)} ${item.elbowX.toFixed(1)},${item.ly.toFixed(1)} ${item.colX.toFixed(1)},${item.ly.toFixed(1)}`
-          );
-          dot.style.opacity = '1';
-          dot.setAttribute('cx', item.ax.toFixed(1));
-          dot.setAttribute('cy', item.ay.toFixed(1));
-        });
+          const mw = `${item.maxWidth}px`;
+          if (cache.maxW !== mw) {
+            cache.maxW = mw;
+            btn.style.maxWidth = mw;
+          }
+
+          const colX = (Math.round(item.colX * 2) / 2).toFixed(1);
+          const ly = (Math.round(item.ly * 2) / 2).toFixed(1);
+          const transform =
+            item.side === 'L'
+              ? `translate3d(${colX}px, ${ly}px, 0) translate(-100%, -50%)`
+              : `translate3d(${colX}px, ${ly}px, 0) translate(0%, -50%)`;
+          if (cache.transform !== transform) {
+            cache.transform = transform;
+            btn.style.transform = transform;
+          }
+
+          const ax = (Math.round(item.ax * 2) / 2).toFixed(1);
+          const ay = (Math.round(item.ay * 2) / 2).toFixed(1);
+          const ex = (Math.round(item.elbowX * 2) / 2).toFixed(1);
+          const points = `${ax},${ay} ${ex},${ly} ${colX},${ly}`;
+          if (cache.points !== points) {
+            cache.points = points;
+            poly.setAttribute('points', points);
+          }
+          if (cache.ax !== ax) {
+            cache.ax = ax;
+            dot.setAttribute('cx', ax);
+          }
+          if (cache.ay !== ay) {
+            cache.ay = ay;
+            dot.setAttribute('cy', ay);
+          }
+        }
+        if (calloutsOverlayRef.current?.style.visibility === 'hidden') {
+          setCalloutsInteractive(true);
+        }
       }
 
       if (settleFrames > 0) settleFrames--;
@@ -688,6 +789,10 @@ export function ProcessAnatomy3DPlayer({
       ctx.moveTo(0, y);
       ctx.lineTo(w, y);
       ctx.stroke();
+    }
+    const kit = simRef.current.kit;
+    if (kit) {
+      kit.renderer.render(kit.scene, kit.camera);
     }
     ctx.drawImage(glCanvas, 0, 0);
 
@@ -754,6 +859,7 @@ export function ProcessAnatomy3DPlayer({
 
     showAtlasToast('Grabando recorrido 3D (18 s)...', 'info');
     setIsRecording(true);
+    simRef.current.isRecording = true;
     setPlaybackMode('full_tour');
     simRef.current.playbackMode = 'full_tour';
     setSpeedMult(1.8);
@@ -766,27 +872,40 @@ export function ProcessAnatomy3DPlayer({
     aimCameraAtPhase(0);
     wakeRenderRef.current?.(60);
 
+    // Pre-dibuja el papel milimetrado una sola vez fuera del bucle de 60 fps
+    const gridCanvas = document.createElement('canvas');
+    gridCanvas.width = w;
+    gridCanvas.height = h;
+    const gridCtx = gridCanvas.getContext('2d');
+    if (gridCtx) {
+      gridCtx.fillStyle = PAPER_HEX;
+      gridCtx.fillRect(0, 0, w, h);
+      gridCtx.strokeStyle = 'rgba(20, 23, 31, 0.05)';
+      gridCtx.lineWidth = 1;
+      for (let x = 0; x < w; x += 24) {
+        gridCtx.beginPath();
+        gridCtx.moveTo(x, 0);
+        gridCtx.lineTo(x, h);
+        gridCtx.stroke();
+      }
+      for (let y = 0; y < h; y += 24) {
+        gridCtx.beginPath();
+        gridCtx.moveTo(0, y);
+        gridCtx.lineTo(w, y);
+        gridCtx.stroke();
+      }
+    }
+
     let active = true;
     let compositeRaf = 0;
     let stopTimer = 0;
     const phasesTotalLabel = String(phases.length).padStart(2, '0');
     const drawComposite = () => {
       if (!active) return;
-      ctx.fillStyle = PAPER_HEX;
-      ctx.fillRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(20, 23, 31, 0.05)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 24) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, h);
-        ctx.stroke();
-      }
-      for (let y = 0; y < h; y += 24) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(w, y);
-        ctx.stroke();
+      ctx.drawImage(gridCanvas, 0, 0);
+      const kit = simRef.current.kit;
+      if (kit) {
+        kit.renderer.render(kit.scene, kit.camera);
       }
       ctx.drawImage(glCanvas, 0, 0);
 
@@ -808,6 +927,7 @@ export function ProcessAnatomy3DPlayer({
 
     const cleanupRecording = () => {
       active = false;
+      simRef.current.isRecording = false;
       if (compositeRaf !== 0) window.cancelAnimationFrame(compositeRaf);
       if (stopTimer !== 0) window.clearTimeout(stopTimer);
       stopRecordingRef.current = null;
@@ -975,6 +1095,7 @@ export function ProcessAnatomy3DPlayer({
             ref={stageRef}
             className="relative h-[320px] w-full overflow-hidden select-none sm:h-[460px] lg:h-[520px]"
             style={{
+              contain: 'layout paint',
               backgroundColor: PAPER_HEX,
               backgroundImage:
                 'linear-gradient(to right, rgba(20,23,31,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,23,31,0.045) 1px, transparent 1px), linear-gradient(to right, rgba(20,23,31,0.085) 1px, transparent 1px), linear-gradient(to bottom, rgba(20,23,31,0.085) 1px, transparent 1px)',
@@ -1015,6 +1136,7 @@ export function ProcessAnatomy3DPlayer({
             )}
 
             <svg
+              ref={leadersSvgRef}
               aria-hidden="true"
               className={`pointer-events-none absolute inset-0 h-full w-full transition-opacity duration-150 ${showCallouts ? 'opacity-100' : 'opacity-0'
                 }`}
@@ -1025,6 +1147,7 @@ export function ProcessAnatomy3DPlayer({
                     ref={(el) => {
                       leaderLineRefs.current[idx] = el;
                     }}
+                    style={{ opacity: 0 }}
                     fill="none"
                     stroke="rgba(20, 23, 31, 0.55)"
                     strokeWidth="1.1"
@@ -1033,6 +1156,7 @@ export function ProcessAnatomy3DPlayer({
                     ref={(el) => {
                       leaderDotRefs.current[idx] = el;
                     }}
+                    style={{ opacity: 0 }}
                     r="3"
                     fill={activePhase.color}
                     stroke="#ffffff"
@@ -1044,6 +1168,7 @@ export function ProcessAnatomy3DPlayer({
 
             <div
               ref={calloutsOverlayRef}
+              style={{ contain: 'layout style' }}
               className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-150 ${showCallouts ? 'opacity-100' : 'opacity-0'
                 }`}
             >
@@ -1057,8 +1182,8 @@ export function ProcessAnatomy3DPlayer({
                     }}
                     type="button"
                     onClick={() => setSelectedPartNum(item.n)}
-                    style={{ opacity: 0 }}
-                    className={`absolute inline-flex cursor-pointer items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[11px] leading-snug shadow-2xs transition-colors duration-150 sm:text-[12px] ${isSelected
+                    style={{ opacity: 0, pointerEvents: 'none' }}
+                    className={`absolute left-0 top-0 inline-flex cursor-pointer items-start gap-1.5 rounded-lg border px-2 py-1.5 text-left text-[11px] leading-snug shadow-2xs transition-colors duration-150 sm:text-[12px] ${isSelected
                       ? 'border-cobalt bg-cobalt text-white'
                       : 'border-rule-strong/35 bg-white/95 text-ink hover:border-cobalt'
                       }`}
@@ -1076,8 +1201,8 @@ export function ProcessAnatomy3DPlayer({
             </div>
 
             <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-2 text-[12px]">
-              <span className="border border-rule bg-stone-surface/92 px-2.5 py-1 text-ink-muted backdrop-blur-xs">
-                Arrastrá para girar en 3D · Rueda para acercar
+              <span className="border border-rule bg-[#F7F8FA] px-2.5 py-1 text-ink-muted">
+                Arrastrá para girar · Ctrl + rueda para acercar
               </span>
               {cameraView === 'focused' && (
                 <button
@@ -1167,8 +1292,8 @@ export function ProcessAnatomy3DPlayer({
             <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-sm bg-stone-subtle">
               <div
                 ref={progressBarRef}
-                style={{ width: '10%', backgroundColor: activePhase.color }}
-                className="h-full rounded-sm"
+                style={{ transform: 'scaleX(0.1)', backgroundColor: activePhase.color }}
+                className="h-full w-full origin-left rounded-sm"
               />
             </div>
           </div>
