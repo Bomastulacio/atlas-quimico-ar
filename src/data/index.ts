@@ -1595,6 +1595,7 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
         'Desde la separación criogénica de gas natural en Cuenca Neuquina y Tierra del Fuego se ramifican los grandes complejos petroquímicos y de fertilizantes: el metano sintetiza amoníaco/urea y metanol; el etano y propileno alimentan polietilenos, PVC y polipropileno, complementados por la química base de ácido sulfúrico y fosfatados.',
       productoIds: [
         'glp-gas-natural',
+        'generacion-termoelectrica',
         'urea',
         'petroquimica',
         'metanol',
@@ -1654,6 +1655,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'polipropileno',
           flujoQuimico: 'Polimerización catalítica Ziegler-Natta en fase gas -> pellets de polipropileno',
           nodoTerritorial: 'Luján de Cuyo (Mendoza) y Ensenada (Buenos Aires)',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'gas-a-termoelectrica',
+          desdeProductoId: 'glp-gas-natural',
+          desdeEtiqueta: 'Gas natural de gasoducto troncal (96% matriz térmica AR)',
+          haciaProductoId: 'generacion-termoelectrica',
+          flujoQuimico: 'Combustión Dry Low NOx (Brayton) + caldera HRSG + turbina de vapor (Rankine) -> electricidad SADI',
+          nodoTerritorial: 'Puerto Nuevo (Comuna 2) y Costanera Sur (Comuna 4), CABA',
           tipo: 'encadenamiento_aguas_abajo',
         },
       ],
@@ -1882,7 +1892,7 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
       acento: 'emerald',
       resumen:
         'Procesos agroindustriales de alta integración térmica y fermentativa: el complejo sucroalcoholero del NOA transforma caña en azúcar, cogeneración con bagazo y melaza para bioetanol anhidro, mientras la cuenca lechera central concentra leche cruda hacia polvo spray, quesos y lactosuero.',
-      productoIds: ['azucar-cana-cogeneracion', 'bioetanol-cana', 'lacteos-leche-polvo'].filter((id) =>
+      productoIds: ['azucar-cana-cogeneracion', 'bioetanol-cana', 'lacteos-leche-polvo', 'bebidas-analcoholicas'].filter((id) =>
         validIds.has(id)
       ),
       vinculos: [
@@ -1894,6 +1904,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           flujoQuimico: 'Molienda + evaporación quíntuple efecto + cristalización al vacío -> azúcar y bagazo CHP',
           nodoTerritorial: 'Ledesma (Jujuy), Orán (Salta), Cruz Alta y Famaillá (Tucumán)',
           tipo: 'insumo_primario',
+        },
+        {
+          id: 'azucar-a-bebidas',
+          desdeProductoId: 'azucar-cana-cogeneracion',
+          desdeEtiqueta: 'Azúcar refinado / JMAF + agua tratada + CO2 grado alimenticio',
+          haciaProductoId: 'bebidas-analcoholicas',
+          flujoQuimico: 'Jarabería pasteurizada + desaireación y carbonatación isobárica (2-4 °C) -> embotellado PET/vidrio',
+          nodoTerritorial: 'Nueva Pompeya, Comuna 4 (CABA)',
+          tipo: 'encadenamiento_aguas_abajo',
         },
         {
           id: 'azucar-a-bioetanol-cana',

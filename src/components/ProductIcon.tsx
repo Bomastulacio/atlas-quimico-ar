@@ -342,6 +342,27 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Bebidas analcohólicas y embotellado: botella silueta geométrica + burbujas de carbonatación CO2
+    case 'bebidas-analcoholicas':
+      return (
+        <svg {...common}>
+          <path d="M9.5 3.5H14.5V6.5L16.5 9.5V20.5H7.5V9.5L9.5 6.5V3.5Z" />
+          <path d="M7.5 13H16.5" />
+          <circle cx="10.5" cy="16.2" r="0.9" fill="currentColor" stroke="none" />
+          <circle cx="13.5" cy="17.8" r="0.9" fill="currentColor" stroke="none" />
+        </svg>
+      );
+
+    // Generación termoeléctrica CCGT: turbina / caldera HRSG + rayo SADI
+    case 'generacion-termoelectrica':
+      return (
+        <svg {...common}>
+          <path d="M4 9.5L11 7.5V16.5L4 14.5V9.5Z" />
+          <path d="M11 10H14.5V14H11" />
+          <path d="M18.5 5.5L15.5 12H19.5L16.5 19" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

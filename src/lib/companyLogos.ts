@@ -822,6 +822,26 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://www.biosintex.com.ar/logo-biosintex.png",
     "originKind": "official_site"
   },
+  "coca-cola-femsa-ba": {
+    "empresaId": "coca-cola-femsa-ba",
+    "src": "/logos/empresas/coca-cola-femsa-ba.png",
+    "width": 160,
+    "height": 85,
+    "surface": "light",
+    "sha256": "sha256:26a0ce7bd89e0fdd71b281bc719b8cd56714ba1451ce928b2af1397a0453e7b9",
+    "sourceUrl": "https://coca-colafemsa.com/assets/img/globales/kof-logo.png",
+    "originKind": "official_site"
+  },
+  "central-costanera-sa": {
+    "empresaId": "central-costanera-sa",
+    "src": "/logos/empresas/central-costanera-sa.png",
+    "width": 160,
+    "height": 46,
+    "surface": "dark",
+    "sha256": "sha256:8a7a70a6f66158a55d1f674fe0e02c2137fc5d6a3899a988333ad943c2109d7e",
+    "sourceUrl": "https://www.centralcostanera.com/wp-content/themes/ceco-theme/images/logo.svg",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",

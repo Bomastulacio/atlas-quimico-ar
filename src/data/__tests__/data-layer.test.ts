@@ -103,8 +103,10 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'lacteos-leche-polvo',
       'azucar-cana-cogeneracion',
       'yerba-mate-te',
+      'bebidas-analcoholicas',
+      'generacion-termoelectrica',
     ];
-    expect(getProductos()).toHaveLength(32);
+    expect(getProductos()).toHaveLength(34);
 
     for (const id of expectedIds) {
       const ficha = getFichaProducto(id);
@@ -163,8 +165,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(71);
-    expect(getDepartamentos()).toHaveLength(71);
+    expect(resumen.departamentosConDatos).toBe(72);
+    expect(getDepartamentos()).toHaveLength(72);
   });
 
   it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 100 plantas', () => {
@@ -184,7 +186,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(100);
+    expect(totalPlantas).toBe(103);
   });
 
   it('alinea 1:1 los 71 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
@@ -192,8 +194,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(71);
-    expect(deptData).toHaveLength(71);
+    expect(deptGeo.features).toHaveLength(72);
+    expect(deptData).toHaveLength(72);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -204,14 +206,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(71);
+    expect(searchDeptItems).toHaveLength(72);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(94);
+    expect(empresas).toHaveLength(96);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(77);
+    expect(operadorasConPlanta).toHaveLength(80);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -222,7 +224,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(94);
+    expect(searchEmpItems).toHaveLength(96);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -230,8 +232,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(94);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(100);
+    expect(cov.totales.empresasVerificadas).toBe(96);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(103);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -273,7 +275,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('construye los datos del comparador de productos, provincias y cadena de valor transversal (Etapa 9)', () => {
     const prodComp = getComparadorProductosData();
-    expect(prodComp).toHaveLength(32);
+    expect(prodComp).toHaveLength(34);
     const al = prodComp.find((p) => p.producto.producto_id === 'aluminio')!;
     expect(al.proceso?.energia_especifica.estado).toBe('dato');
     expect(al.ultimoComexUsd?.saldo_comercial.estado).toBe('dato');
@@ -316,9 +318,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 45 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
+  it('valida los 47 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
     const pfds = getPfdProcesos();
-    expect(pfds).toHaveLength(45);
+    expect(pfds).toHaveLength(47);
 
     for (const pfd of pfds) {
       expect(pfd.equipos.length).toBeGreaterThanOrEqual(7);
@@ -434,7 +436,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(91);
+    expect(conCuit).toHaveLength(93);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -544,9 +546,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 92 logos PNG originales (y fallback sin marca en marfra-sa y evasio-marmetto-sa) y departamentos multi-planta (Etapa 14)', () => {
+  it('valida los 94 logos PNG originales (y fallback sin marca en marfra-sa y evasio-marmetto-sa) y departamentos multi-planta (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(94);
+    expect(empresas).toHaveLength(96);
     const empresasSinSitioPropio = new Set(['marfra-sa', 'evasio-marmetto-sa']);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
@@ -558,11 +560,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(92);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(94);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
     expect(multiPlant).toEqual([
+      '02028',
       '06056',
       '06245',
       '06364',
@@ -730,9 +733,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
   });
 
-  it('valida las 32 muestras visuales de productos en WebP + PNG (320x320)', () => {
+  it('valida las 34 muestras visuales de productos en WebP + PNG (320x320)', () => {
     const productos = getProductos();
-    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(32);
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(34);
     for (const prod of productos) {
       const spec = getProductSpecimen(prod.producto_id);
       expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
@@ -1015,6 +1018,26 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(getPlantLocalActivity(klimiukPlanta, yerbaFicha.producto).preferredProcesoId).toBe(
       'te-negro-marchitado-oxidacion'
     );
+
+    // Tanda CABA Bebidas Analcohólicas + Generación Termoeléctrica (Comunas 2 y 4)
+    expect(getFichaEmpresa('coca-cola-femsa-ba')?.empresa.cuit).toBe('30-52539008-6');
+    expect(getFichaEmpresa('central-costanera-sa')?.empresa.cuit).toBe('30-65225424-8');
+    expect(getFichaEmpresa('central-costanera-sa')?.empresa.empresa_matriz_id).toBe('central-puerto-sa');
+    expect(getFichaEmpresa('central-costanera-sa')?.empresa.participacion_matriz_pct).toBe(71.94);
+    expect(getPfdPorProceso('bebidas-embotellado-carbonatado')).toBeDefined();
+    expect(getPfdPorProceso('termoelectrica-ciclo-combinado')).toBeDefined();
+    const comuna2 = depts.find((d) => d.departamento.departamento_id === '02014')!;
+    expect(comuna2.plantas.map((p) => p.planta_id)).toEqual(['central-puerto-complejo-puerto-caba']);
+    const comuna4 = depts.find((d) => d.departamento.departamento_id === '02028')!;
+    expect(comuna4.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'biosintex-barracas-caba',
+      'central-costanera-caba',
+      'kof-alcorta-caba',
+    ]);
+    const termoFicha = getFichaProducto('generacion-termoelectrica')!;
+    expect(buildProductPageView(termoFicha).kpis[0]!.value).toContain('75.239 GWh');
+    const cepuFicha = getFichaEmpresa('central-puerto-sa')!;
+    expect(cepuFicha.vinculosComoCliente.map((v) => v.vinculo_id)).toContain('b2b-tgs-cepu-gas-transporte');
   });
 
   it('regresión Ola 1 P0: clasificación de Quilmes Zárate, prioridad nacional con m³ y reacciones 3D de Aluar', () => {
@@ -1111,6 +1134,6 @@ describe('Capa única de acceso a datos (src/data)', () => {
         }
       }
     }
-    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(26);
+    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(28);
   });
 });

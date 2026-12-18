@@ -209,6 +209,18 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina interactiva en 3D de la industrialización de yerba mate en Misiones y Corrientes: recepción de hoja verde, tambor sapecador rotativo (450 °C, 25 s) alimentado por quemador de chips forestales, secadero de cinta multipiso en corte (90-110 °C), cámara de estacionamiento acelerado (50-60 °C), zarandas vibratorias CAA Art. 1194 y envasado.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'bebidas-analcoholicas': {
+    title: 'Circuito 3D en movimiento en CABA (Planta Alcorta, Comuna 4)',
+    description:
+      'Lámina técnica interactiva en 3D del embotellado industrial de bebidas carbonatadas: tren de carbón activado y ósmosis inversa, sala de jarabe simple y pasteurizador de placas, enfriador-carbonatador isobárico a 2-4 °C en corte, sopladora rotativa PET + llenadora isobárica y estación CIP con planta de efluentes.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'generacion-termoelectrica': {
+    title: 'Circuito 3D en movimiento en CABA (Puerto Nuevo y Costanera)',
+    description:
+      'Lámina técnica interactiva en 3D de una central termoeléctrica en ciclo combinado Brayton-Rankine a orillas del Río de la Plata: estación de gas natural (96% matriz térmica), turbina de gas Dry Low NOx en corte, caldera recuperadora HRSG multipresión con chimenea, turbina de vapor + condensador refrigerado por río y patio de transformadores 132/220 kV hacia el SADI.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -457,6 +469,9 @@ const NCM_LABELS: Record<string, string> = {
   '0402.21': 'Leche en polvo entera y descremada (HS 0402)',
   '0406.90': 'Quesos blandos, semiduros y duros (HS 0406)',
   '0404.10': 'Lactosuero, WPC y permeado en polvo (HS 0404)',
+  '2202.10': 'Agua con azúcar, edulcorantes o aromatizantes / gaseosas (HS 2202.10)',
+  '2202.99': 'Demás bebidas analcohólicas envasadas (HS 2202.99)',
+  '2716.00': 'Energía eléctrica en intercambios internacionales (HS 2716.00)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -496,6 +511,8 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'No existe serie anual pública abierta de toneladas fundidas de vidrio plano Float ni envases de vidrio por horno en Argentina. Se declara explícitamente sin datos la producción física y se muestran el comercio exterior oficial de envases (HS 7010) y vidrio flotado (HS 7005), junto con parámetros energéticos EU BREF Glass y emisiones IPCC 2006.',
   'rendering-sebo-oleoquimica':
     'No existe serie estadística pública abierta desagregada por planta para toneladas procesadas de subproductos cárnicos y avícolas en Argentina. El campo de producción física permanece declarado sin datos y se consignan las exportaciones aduaneras verificadas de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10) en UN Comtrade.',
+  'bebidas-analcoholicas':
+    'Las series públicas abiertas de despachos de gaseosas en datos.gob.ar presentaron divergencias de escala sin conciliación en m³. Como referencia primaria auditada, solo Coca-Cola FEMSA Argentina vendió 178,8 millones de cajas unidad (~1,015 millones de m³) en 2025 (Form 20-F FY2025) y se consignan los flujos aduaneros verificados UN Comtrade HS 2202.10 y 2202.99.',
 };
 
 function fmtNum(v: number, decimals = 0): string {

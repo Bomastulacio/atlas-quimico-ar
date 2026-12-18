@@ -28,6 +28,8 @@ import { MalteriaCerveceriaProcessAnatomy } from "@/components/MalteriaCerveceri
 import { LacteosLechePolvoProcessAnatomy } from "@/components/LacteosLechePolvoProcessAnatomy";
 import { AzucarCanaCogeneracionProcessAnatomy } from "@/components/AzucarCanaCogeneracionProcessAnatomy";
 import { YerbaMateTeProcessAnatomy } from "@/components/YerbaMateTeProcessAnatomy";
+import { BebidasAnalcoholicasProcessAnatomy } from "@/components/BebidasAnalcoholicasProcessAnatomy";
+import { GeneracionTermoelectricaProcessAnatomy } from "@/components/GeneracionTermoelectricaProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -447,6 +449,21 @@ const expYerba2025UsdM = (() => {
 const pasosYerbaSapecado =
   ficha.procesos.find((p) => p.proceso.proceso_id === "yerba-mate-sapecado-molienda")?.pasos ??
   procesoPrincipal.pasos;
+const expBebidas2025UsdM = (() => {
+  const rows = comexUsd.filter((x) => x.anio === 2025 && (x.ncm_codigo === "2202.10" || x.ncm_codigo === "2202.99"));
+  if (rows.length === 0) return null;
+  let sum = 0;
+  for (const r of rows) {
+    if (r.exportacion.estado === "dato") sum += r.exportacion.valor;
+  }
+  return sum > 0 ? Number(sum.toFixed(2)) : null;
+})();
+const pasosBebidas =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "bebidas-embotellado-carbonatado")?.pasos ??
+  procesoPrincipal.pasos;
+const pasosTermo =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "termoelectrica-ciclo-combinado")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -698,6 +715,20 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosYerbaSapecado}
             yerbaPaisT={cebadaPais2025T}
             expYerbaUsdM={expYerba2025UsdM}
+          />
+        )}
+        {slug === "bebidas-analcoholicas" && (
+          <BebidasAnalcoholicasProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosBebidas}
+            expBebidasUsdM={expBebidas2025UsdM}
+          />
+        )}
+        {slug === "generacion-termoelectrica" && (
+          <GeneracionTermoelectricaProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosTermo}
+            generacionTermicaArGwh={etanolNacionalM3}
           />
         )}
       </section>

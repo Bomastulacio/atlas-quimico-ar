@@ -63,11 +63,11 @@ const CATEGORIA_META: Record<
   },
   agroindustria: {
     label: CATEGORIA_LABEL.agroindustria,
-    subtitle: 'Soja, lácteos, azúcar, yerba mate y té, maltería/cerveza, rendering y celulosa',
+    subtitle: 'Soja, lácteos, azúcar, yerba y té, bebidas, maltería/cerveza, rendering y celulosa',
   },
   petroquimica: {
     label: CATEGORIA_LABEL.petroquimica,
-    subtitle: 'Refinación, steam cracking, etileno, polietilenos, PVC, metanol, polipropileno y GLP',
+    subtitle: 'Refinación, steam cracking, etileno, PVC, metanol, GLP y ciclo combinado a gas',
   },
   bioenergia: {
     label: CATEGORIA_LABEL.bioenergia,

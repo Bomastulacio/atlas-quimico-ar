@@ -432,6 +432,32 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "sha256": "sha256:039a066be1d6394a21e87414422f6fd0c96ca12d546296a320417e568fc57e8c",
     "sourceLabel": "Estudio Atlas Químico",
     "sourceUrl": "local://studio/yerba-mate-te"
+  },
+  "bebidas-analcoholicas": {
+    "productoId": "bebidas-analcoholicas",
+    "nombre": "Bebidas analcohólicas y embotellado industrial",
+    "webp": "/images/productos/bebidas-analcoholicas.webp",
+    "png": "/images/productos/bebidas-analcoholicas.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Botella y vaso de bebida carbonatada con cilindro dosificador de CO2 grado alimenticio",
+    "sha256": "sha256:125b8152b9c46ba77fc3ee64a621b8b58a4401814d4eae4d45346ad2dfec87d2",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/bebidas-analcoholicas"
+  },
+  "generacion-termoelectrica": {
+    "productoId": "generacion-termoelectrica",
+    "nombre": "Generación termoeléctrica en ciclo combinado",
+    "webp": "/images/productos/generacion-termoelectrica.webp",
+    "png": "/images/productos/generacion-termoelectrica.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Modelo en corte de rotor de turbina de gas y vapor en ciclo combinado con serpentines HRSG",
+    "sha256": "sha256:727d4bc50d319a5646202cc6b73237b0a06422403333e29d56e9ac49f9365faf",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/generacion-termoelectrica"
   }
 };
 

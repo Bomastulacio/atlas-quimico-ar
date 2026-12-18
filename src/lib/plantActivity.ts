@@ -39,6 +39,8 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'lacteos-leche-polvo',
   'azucar-cana-cogeneracion',
   'yerba-mate-te',
+  'bebidas-analcoholicas',
+  'generacion-termoelectrica',
 ]);
 
 export function getPlantLocalActivity(
@@ -793,6 +795,57 @@ export function getPlantLocalActivity(
         'Síntesis de ingredientes farmacéuticos activos (IFAs) y elaboración de especialidades medicinales bajo normas GMP/ANMAT en la Ciudad Autónoma de Buenos Aires.',
       hasExact3D: true,
       preferredProcesoId: 'farmoquimica-sintesis-ifa',
+    };
+  }
+
+  // Embotellado industrial de bebidas analcohólicas (CABA Comuna 4)
+  const isBebidas = planta.producto_id === 'bebidas-analcoholicas';
+  if (id === 'kof-alcorta-caba') {
+    return {
+      badge: 'Bebidas · Planta Alcorta',
+      summary:
+        'Planta Alcorta de Coca-Cola FEMSA de Buenos Aires S.A. en Av. Amancio Alcorta 3570 (Nueva Pompeya, Comuna 4, CABA): purificación de agua, jarabería, carbonatación isobárica, soplado/llenado PET y planta propia de efluentes.',
+      hasExact3D: true,
+      preferredProcesoId: 'bebidas-embotellado-carbonatado',
+    };
+  }
+  if (isBebidas) {
+    return {
+      badge: 'Bebidas · Embotellado',
+      summary:
+        'Elaboración y embotellado industrial de bebidas carbonatadas y analcohólicas: purificación de agua, jarabería, carbonatación con CO2 grado alimenticio y envasado de alta cadencia.',
+      hasExact3D: true,
+      preferredProcesoId: 'bebidas-embotellado-carbonatado',
+    };
+  }
+
+  // Generación termoeléctrica en ciclo combinado y turbinas de vapor (CABA Comunas 2 y 4)
+  const isTermo = planta.producto_id === 'generacion-termoelectrica';
+  if (id === 'central-puerto-complejo-puerto-caba') {
+    return {
+      badge: 'Termoeléctrica · 1.747 MW',
+      summary:
+        'Complejo Puerto de Central Puerto S.A. en Dársena E (Av. Tomás A. Edison 2701, Comuna 2, CABA): ciclo combinado GE de 798 MW (disponibilidad 95,3%) y 5 turbogrupos a vapor de 949 MW en Puerto Nuevo y Nuevo Puerto (4.936 GWh en 2025).',
+      hasExact3D: true,
+      preferredProcesoId: 'termoelectrica-ciclo-combinado',
+    };
+  }
+  if (id === 'central-costanera-caba') {
+    return {
+      badge: 'Termoeléctrica · 1.789 MW',
+      summary:
+        'Complejo Termoeléctrico Central Costanera S.A. (controlada 71,94% por Central Puerto) en Av. España 3301 (Costanera Sur, Comuna 4, CABA): ciclos combinados Mitsubishi (851 MW) y Siemens (277 MW) más 4 turbinas a vapor de 661 MW (3.947 GWh en 2025).',
+      hasExact3D: true,
+      preferredProcesoId: 'termoelectrica-ciclo-combinado',
+    };
+  }
+  if (isTermo) {
+    return {
+      badge: 'Ciclo combinado · CCGT',
+      summary:
+        'Central termoeléctrica de ciclo combinado Brayton-Rankine (turbina de gas Dry Low NOx, caldera HRSG y turbina de vapor) con despacho de potencia al SADI.',
+      hasExact3D: true,
+      preferredProcesoId: 'termoelectrica-ciclo-combinado',
     };
   }
 

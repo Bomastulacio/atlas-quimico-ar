@@ -134,6 +134,8 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Química Montpellier/i, 'Química Montpellier'],
   [/^Laboratorios Casasco/i, 'Casasco'],
   [/^Biosintex/i, 'Biosintex'],
+  [/^Coca-Cola FEMSA/i, 'Coca-Cola FEMSA'],
+  [/^Central Costanera/i, 'Central Costanera'],
 ];
 
 /**
@@ -590,6 +592,7 @@ const AGRO_PRODUCTS = new Set([
   'lacteos-leche-polvo',
   'azucar-cana-cogeneracion',
   'yerba-mate-te',
+  'bebidas-analcoholicas',
 ]);
 
 function isMetalsNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {

@@ -511,6 +511,21 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.biosintex.com.ar/es'],
     domain: 'biosintex.com.ar',
   },
+  'coca-cola-femsa-ba': {
+    directUrls: [
+      'https://coca-colafemsa.com/assets/img/globales/kof-logo.png',
+    ],
+    webPages: ['https://coca-colafemsa.com/'],
+    domain: 'coca-colafemsa.com',
+  },
+  'central-costanera-sa': {
+    directUrls: [
+      'https://www.centralcostanera.com/wp-content/themes/ceco-theme/images/logo.svg',
+      'https://www.centralcostanera.com/wp-content/uploads/sites/4/2025/08/cp-favicon.png',
+    ],
+    webPages: ['https://www.centralcostanera.com/'],
+    domain: 'centralcostanera.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

@@ -12,6 +12,8 @@ const ARTIFACTS_DIR =
   'C:/Users/Agostina Verri/.gemini/antigravity/brain/c2c5d1fe-a93f-4a4d-a8de-26981535359b';
 const WAVE_B_DIR =
   'C:/Users/Agostina Verri/.gemini/antigravity/brain/fce04fa6-29fd-4f7a-86e4-2945e1fccdd3';
+const CABA_SPECIMENS_DIR =
+  'C:/Users/Agostina Verri/.gemini/antigravity/brain/970c065a-4cb4-48fa-8f4e-14224b4e811e';
 
 type Framing = 'cutout' | 'photo';
 
@@ -249,6 +251,20 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/yerba-mate-te',
   },
+  'bebidas-analcoholicas': {
+    framing: 'cutout',
+    alt: 'Botella y vaso de bebida carbonatada con cilindro dosificador de CO2 grado alimenticio',
+    localPath: `${CABA_SPECIMENS_DIR}/specimen_bebidas_analcoholicas_1797622044409.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/bebidas-analcoholicas',
+  },
+  'generacion-termoelectrica': {
+    framing: 'cutout',
+    alt: 'Modelo en corte de rotor de turbina de gas y vapor en ciclo combinado con serpentines HRSG',
+    localPath: `${CABA_SPECIMENS_DIR}/specimen_generacion_termoelectrica_1797622057164.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/generacion-termoelectrica',
+  },
 };
 
 interface SpecimenEntry {
@@ -479,7 +495,7 @@ export function getProductSpecimen(productoId: string | null | undefined): Produ
   })
     .composite([...composites, { input: overlay, left: 0, top: 0 }])
     .png()
-    .toFile(`${WAVE_B_DIR}/scratch/specimens_contact_sheet.png`);
+    .toFile(`${CABA_SPECIMENS_DIR}/scratch/specimens_contact_sheet.png`);
 
   console.log(`\n[data:specimens] Listo: ${Object.keys(entries).length}/${productosData.length} muestras generadas + hoja de contacto.`);
 }
