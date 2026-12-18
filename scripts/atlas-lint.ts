@@ -164,6 +164,28 @@ async function main() {
       }
     }
 
+    // 6b) Rendimiento WebGL 3D (AGENTS.md §5): prohibido preserveDrawingBuffer: true o backdrop-blur en visores 3D
+    if (r === 'src/lib/inkworks-kit.ts' || r === 'src/components/ProcessAnatomy3DPlayer.tsx' || r === 'src/components/ArgentinaMap3DStage.tsx') {
+      const pdbRx = /preserveDrawingBuffer\s*:\s*true/g;
+      while ((m = pdbRx.exec(content)) !== null) {
+        violations.push({
+          file: r,
+          line: lineOfIndex(content, m.index),
+          rule: 'no-webgl-preserve-drawing-buffer',
+          detail: 'Prohibido preserveDrawingBuffer: true en WebGLRenderer (bloquea swap-chain y frena toda la página). Renderizar justo antes de drawImage para exportar PNG/WebM.',
+        });
+      }
+      const blurOver3dRx = /\bbackdrop-blur(?:-[a-z0-9\[\]]+)?\b/g;
+      while ((m = blurOver3dRx.exec(content)) !== null) {
+        violations.push({
+          file: r,
+          line: lineOfIndex(content, m.index),
+          rule: 'no-backdrop-blur-over-webgl',
+          detail: 'Prohibido backdrop-blur sobre canvas WebGL 3D (dispara readback completo del compositor en cada frame). Usar fondo sólido/opaco.',
+        });
+      }
+    }
+
     // 7) Anti-AI-slop y lenguaje claro en textos JSX visibles de componentes y páginas
     if (r.startsWith('src/components/') || r.startsWith('src/pages/')) {
       const isTextNodeRegex = />([^<>{}]+)</g;

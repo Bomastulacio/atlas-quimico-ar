@@ -1,5 +1,5 @@
-# Guía de Rendimiento y Construcción Optimizada
-
+{______# Guía de Rendimiento y Construcción Optimizadak6ñ*32
+496+-
 Este documento fija los estándares de rendimiento del **Atlas Químico Argentino** para que cada nueva provincia, cadena industrial, visor 3D, diagrama PFD o consulta hacia Supabase mantenga tiempos bajos de carga, cero bloqueos de interfaz y bundles controlados.
 
 ---
@@ -81,7 +81,16 @@ Este documento fija los estándares de rendimiento del **Atlas Químico Argentin
 
 ---
 
-## 6. Línea base medida y checklist antes de cada PR
+## 6. Rendimiento WebGL 3D (visores de procesos y mapa 3D)
+
+- **Swap-chain sin copia (`preserveDrawingBuffer: false`):** nunca activar `preserveDrawingBuffer: true` en `WebGLRenderer`; para capturas PNG o grabación WebM invocar `renderer.render(scene, camera)` justo antes de `ctx.drawImage(glCanvas, 0, 0)`.
+- **Cero `backdrop-blur` sobre canvas WebGL:** usar fondos sólidos en etiquetas/pills flotantes sobre escenas 3D para evitar readbacks del compositor en cada frame.
+- **Cero layout thrashing durante el giro 3D:** posicionar etiquetas con `transform: translate3d(...)` y barras de progreso con `scaleX(...)` (nunca `left`/`top`/`width`), aislar el escenario con `contain: layout paint`, suspender mutaciones DOM/SVG mientras `userDraggingOrbit` está activo y proteger `controls.update()` con bandera interna anti-reentrada.
+- **Presupuesto GPU y reposo real:** limitar `pixelRatio <= 1.5`, pre-muestrear trayectorias `stream()` en LUT `Float32Array` (evita búsqueda binaria `getPointAt`), limitar a `60 fps` interactivo / `30 fps` pasivo y cortar el `rAF` al salir de pantalla (`IntersectionObserver` con `rootMargin: 24px`).
+
+---
+
+## 7. Línea base medida y checklist antes de cada PR
 
 Referencia verificada en commit `5704928`:
 
@@ -102,4 +111,4 @@ pipeline\.venv\Scripts\pytest.exe pipeline\tests -q
 npm run check
 npm run build
 node .agents/skills/atlas-bocetos-proceso/scripts/verify-3d-scene.mjs /productos/aluminio/#anatomia
-```
+```______}
