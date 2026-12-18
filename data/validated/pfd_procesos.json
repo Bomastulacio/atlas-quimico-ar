@@ -33313,5 +33313,1457 @@
         "fuente_id": "eu-bref-lcp-2017"
       }
     ]
+  },
+  {
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "producto_id": "frigorificos-carnes",
+    "titulo": "PFD de frigorífico bovino exportador, central de frío NH3 y planta de biogás (SA BREF 2023)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t canal bovina faenada y enfriada",
+    "resumen_tecnico": "Playa de faena higiénica con segregación de sangre, enfriamiento rápido en cámaras de oreo con central de amoníaco NH3 (<= 7 °C), desposte al vacío, túneles de congelación (-35 °C) y tratamiento DAF + digestor anaerobio con recuperación de biogás.",
+    "nota_metodologica": "Consumos específicos BAT-AEPL bovino (116-240 kWh/t canal y 1,85-3,90 m³/t efluente), BAT 20 (refrigerante NH3) y BAT-AEL de vertido directo (DQO 25-100 mg/L) trazados a EU JRC SA BREF 2023 / Decisión (UE) 2023/2749.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "ÁREA 100 · PLAYA DE FAENA (CICLO I)",
+        "x": 230,
+        "y": 44,
+        "width": 350,
+        "height": 660
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "ÁREA 200 · CENTRAL FRÍO NH3 Y OREO",
+        "x": 596,
+        "y": 44,
+        "width": 360,
+        "height": 660
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "ÁREA 300 · DESPOSTE Y TÚNELES",
+        "x": 972,
+        "y": 44,
+        "width": 340,
+        "height": 660
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "ÁREA 400 · DAF Y BIOGÁS CH4",
+        "x": 1328,
+        "y": 44,
+        "width": 320,
+        "height": 660
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "V-101",
+        "nombre": "Playa de faena y sangrado",
+        "simbolo": "separator",
+        "area_id": "area-100",
+        "x": 405,
+        "y": 230,
+        "temperatura_op": "35-38 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Segregación sangre SENASA",
+        "descripcion": "Insensibilizado, degüello con captación segregada de sangre, desollado y eviscerado sanitario.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 · Faena bovina y segregación de sangre"
+      },
+      {
+        "tag": "S-102",
+        "nombre": "Separación subproductos",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-100",
+        "x": 405,
+        "y": 490,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Hacia rendering y curtiembre",
+        "descripcion": "Clasificación de cueros, menudencias y subproductos cárnicos derivados al eslabón de rendering.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 · Segregación de subproductos animales"
+      },
+      {
+        "tag": "K-201",
+        "nombre": "Compresores central NH3",
+        "simbolo": "compressor",
+        "area_id": "area-200",
+        "x": 775,
+        "y": 490,
+        "temperatura_op": "-35 a +35 °C",
+        "presion_op": "0,7-13,5 bar",
+        "reaccion": "NH3(l) <-> NH3(g) (BAT 20)",
+        "condicion_critica": "NH3 · ODP=0 · GWP=0",
+        "descripcion": "Sala de máquinas de refrigeración industrial con compresores a tornillo de amoníaco y recuperación de calor.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT 9 y BAT 20 (refrigerante NH3)"
+      },
+      {
+        "tag": "E-202",
+        "nombre": "Cámaras de oreo y frío",
+        "simbolo": "condenser",
+        "area_id": "area-200",
+        "x": 775,
+        "y": 230,
+        "temperatura_op": "0-2 °C / <= 7 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Canal <= 7 °C · pH < 5,8",
+        "descripcion": "Enfriamiento rápido y maduración de medias reses hasta <= 7 °C en centro térmico.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 + Reg. (CE) 853/2004 Anexo III Sec. I"
+      },
+      {
+        "tag": "M-301",
+        "nombre": "Sala de desposte y vacío",
+        "simbolo": "mill_gin",
+        "area_id": "area-300",
+        "x": 1140,
+        "y": 230,
+        "temperatura_op": "8-12 °C sala",
+        "presion_op": "0,01 bar vac.",
+        "reaccion": null,
+        "condicion_critica": "Cortes enfriados HS 0201.30",
+        "descripcion": "Cuarteo, deshuesado y termoencogido al vacío para exportación de cortes enfriados.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 + UN Comtrade HS 0201.30"
+      },
+      {
+        "tag": "E-302",
+        "nombre": "Túneles congelación -35 °C",
+        "simbolo": "condenser",
+        "area_id": "area-300",
+        "x": 1140,
+        "y": 490,
+        "temperatura_op": "-35 a -40 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Congelado HS 0202.30",
+        "descripcion": "Congelación rápida por aire forzado y cámaras de almacenamiento a -18 °C.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 + UN Comtrade HS 0202.30"
+      },
+      {
+        "tag": "S-401",
+        "nombre": "Flotador primario DAF",
+        "simbolo": "separator",
+        "area_id": "area-400",
+        "x": 1490,
+        "y": 230,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "4,5 bar aire",
+        "reaccion": null,
+        "condicion_critica": "Remoción FOG y SST",
+        "descripcion": "Flotación por aire disuelto para separación física de grasas, aceites y sólidos suspendidos.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 · Tratamiento primario DAF"
+      },
+      {
+        "tag": "R-402",
+        "nombre": "Digestor anaerobio biogás",
+        "simbolo": "reactor",
+        "area_id": "area-400",
+        "x": 1490,
+        "y": 490,
+        "temperatura_op": "35-38 °C",
+        "presion_op": "1,05 bar",
+        "reaccion": "DQO -> CH4 + CO2 (0,25 kg CH4/kg)",
+        "condicion_critica": "DQO salida 25-100 mg/L",
+        "descripcion": "Digestión anaerobia con captura de biogás CH4 (1,5 MW en Gorina) y pulido biológico aerobio N/P.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 Tabla 1.1 + friggorina.com / rioplatense.com"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Hacienda bovina en pie",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            210,
+            230
+          ],
+          [
+            355,
+            230
+          ]
+        ],
+        "flag_pos": [
+          282,
+          212
+        ],
+        "especies": "Ganado bovino (inspección SENASA)",
+        "fase": "Sólido",
+        "temperatura_c": "38 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "cabezas/t"
+        },
+        "nota_tecnica": "Faena bovina nacional 2025: 13,59 millones de cabezas (SAGyP).",
+        "fuente_id": "datos-gob-ar-faena-carnes-2025",
+        "cita_ubicacion": "Serie 41.1_FCV_0_M_18 (2025)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Subproductos de faena",
+        "tipo": "subproducto",
+        "origen_tag": "V-101",
+        "destino_tag": "S-102",
+        "puntos": [
+          [
+            405,
+            280
+          ],
+          [
+            405,
+            440
+          ]
+        ],
+        "flag_pos": [
+          425,
+          360
+        ],
+        "especies": "Cueros, sangre, vísceras y huesos",
+        "fase": "Sólido",
+        "temperatura_c": "34 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Corriente segregada que alimenta el eslabón de rendering industrial.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 3,
+        "nombre": "Hacia rendering y curtiembre",
+        "tipo": "subproducto",
+        "origen_tag": "S-102",
+        "destino_tag": null,
+        "puntos": [
+          [
+            405,
+            540
+          ],
+          [
+            405,
+            650
+          ],
+          [
+            1668,
+            650
+          ]
+        ],
+        "flag_pos": [
+          1035,
+          650
+        ],
+        "especies": "Subproductos cárnicos y cueros",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Encadenamiento directo hacia rendering-sebo-oleoquimica.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 4,
+        "nombre": "Medias reses frescas",
+        "tipo": "proceso",
+        "origen_tag": "V-101",
+        "destino_tag": "E-202",
+        "puntos": [
+          [
+            455,
+            230
+          ],
+          [
+            725,
+            230
+          ]
+        ],
+        "flag_pos": [
+          590,
+          212
+        ],
+        "especies": "Medias reses bovinas",
+        "fase": "Sólido",
+        "temperatura_c": "36 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t canal"
+        },
+        "nota_tecnica": "Ingreso inmediato a cámaras de enfriamiento rápido.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 5,
+        "nombre": "Amoníaco líquido frío NH3",
+        "tipo": "reciclo",
+        "origen_tag": "K-201",
+        "destino_tag": "E-202",
+        "puntos": [
+          [
+            755,
+            440
+          ],
+          [
+            755,
+            280
+          ]
+        ],
+        "flag_pos": [
+          732,
+          360
+        ],
+        "especies": "NH3 anhidro refrigerante",
+        "fase": "Bifásico",
+        "temperatura_c": "-10 °C",
+        "presion_bar": "2,9 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Evaporación directa o bombeada en evaporadores de cámara.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT 20"
+      },
+      {
+        "numero": 6,
+        "nombre": "Retorno gas NH3 a compresor",
+        "tipo": "reciclo",
+        "origen_tag": "E-202",
+        "destino_tag": "K-201",
+        "puntos": [
+          [
+            795,
+            280
+          ],
+          [
+            795,
+            440
+          ]
+        ],
+        "flag_pos": [
+          818,
+          360
+        ],
+        "especies": "NH3 gas de succión",
+        "fase": "Gas",
+        "temperatura_c": "-8 °C",
+        "presion_bar": "2,9 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Retorno en circuito cerrado hacia compresores a tornillo.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT 20"
+      },
+      {
+        "numero": 7,
+        "nombre": "Medias reses enfriadas (<= 7 °C)",
+        "tipo": "proceso",
+        "origen_tag": "E-202",
+        "destino_tag": "M-301",
+        "puntos": [
+          [
+            825,
+            230
+          ],
+          [
+            1090,
+            230
+          ]
+        ],
+        "flag_pos": [
+          958,
+          212
+        ],
+        "especies": "Medias reses maduradas",
+        "fase": "Sólido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t canal"
+        },
+        "nota_tecnica": "Cumple límite sanitario <= 7 °C antes del desposte.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Reg. (CE) 853/2004 Anexo III"
+      },
+      {
+        "numero": 8,
+        "nombre": "Cortes enfriados al vacío",
+        "tipo": "proceso",
+        "origen_tag": "M-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1190,
+            195
+          ],
+          [
+            1300,
+            118
+          ],
+          [
+            1668,
+            118
+          ]
+        ],
+        "flag_pos": [
+          1480,
+          118
+        ],
+        "especies": "Carne bovina enfriada HS 0201.30",
+        "fase": "Sólido",
+        "temperatura_c": "1 °C",
+        "presion_bar": "0,01 bar vac.",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Exportación argentina 2025: USD 1.250,7 M (113.200 t, UN Comtrade).",
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "cita_ubicacion": "UN Comtrade HS 0201.30 (2025)"
+      },
+      {
+        "numero": 9,
+        "nombre": "Cortes hacia congelación",
+        "tipo": "proceso",
+        "origen_tag": "M-301",
+        "destino_tag": "E-302",
+        "puntos": [
+          [
+            1140,
+            280
+          ],
+          [
+            1140,
+            440
+          ]
+        ],
+        "flag_pos": [
+          1162,
+          360
+        ],
+        "especies": "Cortes envasados para túnel",
+        "fase": "Sólido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Alimentación de túneles de congelación rápida a -35/-40 °C.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 10,
+        "nombre": "Frío baja etapa NH3 (-38 °C)",
+        "tipo": "reciclo",
+        "origen_tag": "K-201",
+        "destino_tag": "E-302",
+        "puntos": [
+          [
+            825,
+            490
+          ],
+          [
+            1090,
+            490
+          ]
+        ],
+        "flag_pos": [
+          958,
+          472
+        ],
+        "especies": "NH3 doble etapa (-38 °C)",
+        "fase": "Bifásico",
+        "temperatura_c": "-38 °C",
+        "presion_bar": "0,8 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Circuito de baja temperatura para túneles de congelación.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 BAT 20"
+      },
+      {
+        "numero": 11,
+        "nombre": "Carne bovina congelada (-18 °C)",
+        "tipo": "proceso",
+        "origen_tag": "E-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1190,
+            525
+          ],
+          [
+            1300,
+            595
+          ],
+          [
+            1668,
+            595
+          ]
+        ],
+        "flag_pos": [
+          1480,
+          595
+        ],
+        "especies": "Carne bovina congelada HS 0202.30",
+        "fase": "Sólido",
+        "temperatura_c": "-18 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t canal"
+        },
+        "nota_tecnica": "Exportación argentina 2025: USD 2.146,3 M (397.254 t, UN Comtrade).",
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "cita_ubicacion": "UN Comtrade HS 0202.30 (2025)"
+      },
+      {
+        "numero": 12,
+        "nombre": "Efluente bruto (1,85-3,90 m³/t)",
+        "tipo": "emision",
+        "origen_tag": "V-101",
+        "destino_tag": "S-401",
+        "puntos": [
+          [
+            405,
+            180
+          ],
+          [
+            405,
+            86
+          ],
+          [
+            1490,
+            86
+          ],
+          [
+            1490,
+            180
+          ]
+        ],
+        "flag_pos": [
+          950,
+          86
+        ],
+        "especies": "Agua lavado + grasas + DQO ~4,1 kg/m³",
+        "fase": "Líquido",
+        "temperatura_c": "30 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 2.8,
+          "unidad": "m³/t canal"
+        },
+        "nota_tecnica": "BAT-AEPL bovino Decisión (UE) 2023/2749: 1,85-3,90 m³/t canal.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL bovino"
+      },
+      {
+        "numero": 13,
+        "nombre": "Efluente clarificado a digestor",
+        "tipo": "proceso",
+        "origen_tag": "S-401",
+        "destino_tag": "R-402",
+        "puntos": [
+          [
+            1490,
+            280
+          ],
+          [
+            1490,
+            440
+          ]
+        ],
+        "flag_pos": [
+          1512,
+          360
+        ],
+        "especies": "Efluente orgánico desgrasado",
+        "fase": "Líquido",
+        "temperatura_c": "34 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 2.8,
+          "unidad": "m³/t canal"
+        },
+        "nota_tecnica": "Ingreso a reactor anaerobio mesofílico.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 14,
+        "nombre": "Biogás CH4 + efluente depurado",
+        "tipo": "emision",
+        "origen_tag": "R-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1540,
+            490
+          ],
+          [
+            1668,
+            490
+          ]
+        ],
+        "flag_pos": [
+          1605,
+          472
+        ],
+        "especies": "Biogás CH4 + vertido DQO 25-100 mg/L",
+        "fase": "Bifásico",
+        "temperatura_c": "30 °C",
+        "presion_bar": "1,05 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 2.8,
+          "unidad": "m³/t canal"
+        },
+        "nota_tecnica": "Biogás valorizado en caldera/motogenerador; vertido cumple Tabla 1.1 SA BREF.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 Tabla 1.1"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-frig-agua",
+        "equipo_tag": "V-101",
+        "etiqueta": "Agua 82 °C",
+        "direccion": "entrada",
+        "x": 345,
+        "y": 185,
+        "dx": 25,
+        "dy": 20
+      },
+      {
+        "id": "srv-frig-elec",
+        "equipo_tag": "K-201",
+        "etiqueta": "116-240 kWh/t",
+        "direccion": "entrada",
+        "x": 775,
+        "y": 565,
+        "dx": 0,
+        "dy": -28
+      },
+      {
+        "id": "srv-frig-recup",
+        "equipo_tag": "K-201",
+        "etiqueta": "Calor recup.",
+        "direccion": "salida",
+        "x": 710,
+        "y": 490,
+        "dx": -28,
+        "dy": 0
+      },
+      {
+        "id": "srv-frig-aire",
+        "equipo_tag": "S-401",
+        "etiqueta": "Aire DAF",
+        "direccion": "entrada",
+        "x": 1555,
+        "y": 230,
+        "dx": -28,
+        "dy": 0
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-frig-in-hac",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Hacienda bovina en pie",
+        "formula": "SENASA · 13,59 M cab.",
+        "cantidad_masa": "1,00 t canal (base)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Faena AR 2025",
+        "corriente_num": 1,
+        "y": 230,
+        "nota": "Serie oficial SAGyP 2025: 13.587.527 cabezas bovinas faenadas.",
+        "fuente_id": "datos-gob-ar-faena-carnes-2025"
+      },
+      {
+        "id": "lb-frig-in-agua",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Agua potable y vapor 82 °C",
+        "formula": "H2O sanitaria",
+        "cantidad_masa": "1,85-3,90 m³/t canal",
+        "cantidad_molar": null,
+        "fraccion_pureza": "BAT-AEPL SA BREF",
+        "corriente_num": null,
+        "y": 375,
+        "nota": "Decisión (UE) 2023/2749 para mataderos bovinos.",
+        "fuente_id": "eu-bref-sa-rendering"
+      },
+      {
+        "id": "lb-frig-in-ener",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Energía eléctrica central NH3",
+        "formula": "NH3 (BAT 20)",
+        "cantidad_masa": "116-240 kWh/t canal",
+        "cantidad_molar": null,
+        "fraccion_pureza": "BAT-AEPL SA BREF",
+        "corriente_num": null,
+        "y": 520,
+        "nota": "Incluye cámaras de oreo, desposte y túneles -35 °C.",
+        "fuente_id": "eu-bref-sa-rendering"
+      },
+      {
+        "id": "lb-frig-out-enfr",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Carne bovina enfriada vacío",
+        "formula": "HS 0201.30 (1 °C)",
+        "cantidad_masa": "USD 1.250,7 M (2025)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "113,2 kt exp. AR",
+        "corriente_num": 8,
+        "y": 118,
+        "nota": "UN Comtrade 2025 Argentina HS 0201.30.",
+        "fuente_id": "uncomtrade-ar-carnes-2025"
+      },
+      {
+        "id": "lb-frig-out-cong",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Carne bovina congelada",
+        "formula": "HS 0202.30 (-18 °C)",
+        "cantidad_masa": "USD 2.146,3 M (2025)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "397,3 kt exp. AR",
+        "corriente_num": 11,
+        "y": 595,
+        "nota": "UN Comtrade 2025 Argentina HS 0202.30.",
+        "fuente_id": "uncomtrade-ar-carnes-2025"
+      },
+      {
+        "id": "lb-frig-out-sub",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Subproductos a rendering",
+        "formula": "Sebo · harinas · cueros",
+        "cantidad_masa": "Hacia cadena rendering",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Valorización 100%",
+        "corriente_num": 3,
+        "y": 350,
+        "nota": "Eslabón aguas arriba de rendering-sebo-oleoquimica.",
+        "fuente_id": "eu-bref-sa-rendering"
+      },
+      {
+        "id": "lb-frig-out-efl",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Biogás CH4 y efluente",
+        "formula": "CH4 · DQO 25-100 mg/L",
+        "cantidad_masa": "1,85-3,90 m³/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "BAT-AEL Tabla 1.1",
+        "corriente_num": 14,
+        "y": 490,
+        "nota": "Digestión anaerobia (1,5 MW en Gorina) y pulido N/P.",
+        "fuente_id": "eu-bref-sa-rendering"
+      }
+    ]
+  },
+  {
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "producto_id": "frigorificos-carnes",
+    "titulo": "PFD de planta avícola integrada (IQF) y elaboración industrial de chacinados (SA/FDM BREF)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t canal aviar / 1 t chacinado terminado",
+    "resumen_tecnico": "Línea avícola con escaldado 52-60 °C, eviscerado, chiller <= 4 °C y túnel IQF -35 °C (GTA y Las Camelias) junto a elaboración industrial de chacinados y salazones con emulsión, curado NaNO2, cocción/ahumado BAT 29 (Paladini) y biodigestión de efluentes.",
+    "nota_metodologica": "BAT-AEPL aviar (170-490 kWh/t canal y 1,45-6,30 m³/t agua/efluente) trazados a Decisión (UE) 2023/2749 (SA BREF 2023); ahumado y curado cárnico trazados a EU JRC FDM BREF 2019 (Sec. 9, BAT 29).",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "ÁREA 100 · FAENA AVIAR Y CHILLER",
+        "x": 230,
+        "y": 44,
+        "width": 420,
+        "height": 660
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "ÁREA 200 · TROZADO Y TÚNEL IQF",
+        "x": 666,
+        "y": 44,
+        "width": 290,
+        "height": 660
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "ÁREA 300 · EMULSIÓN, CURADO Y COCCIÓN",
+        "x": 972,
+        "y": 44,
+        "width": 390,
+        "height": 660
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "ÁREA 400 · DAF Y BIOGÁS",
+        "x": 1378,
+        "y": 44,
+        "width": 270,
+        "height": 660
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "E-101",
+        "nombre": "Escaldado y desplume",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-100",
+        "x": 345,
+        "y": 230,
+        "temperatura_op": "52-60 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Escaldado suave/duro",
+        "descripcion": "Escaldado en baño controlado y desplumado continuo con segregación de plumas hacia rendering.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 · Faena aviar"
+      },
+      {
+        "tag": "V-102",
+        "nombre": "Eviscerado y chiller",
+        "simbolo": "condenser",
+        "area_id": "area-100",
+        "x": 540,
+        "y": 230,
+        "temperatura_op": "<= 4 °C canal",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Chiller agua helada <= 4 °C",
+        "descripcion": "Eviscerado automático y enfriamiento contracorriente hasta <= 4 °C (Reg. CE 853/2004).",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Reg. (CE) 853/2004 + SA BREF 2023"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Túnel IQF -35 °C (NH3)",
+        "simbolo": "condenser",
+        "area_id": "area-200",
+        "x": 810,
+        "y": 230,
+        "temperatura_op": "-35 °C",
+        "presion_op": "0,8 bar NH3",
+        "reaccion": null,
+        "condicion_critica": "Congelado IQF HS 0207.14",
+        "descripcion": "Trozado calibrado y congelación individual rápida IQF alimentada por central NH3.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 · 170-490 kWh/t aviar"
+      },
+      {
+        "tag": "M-301",
+        "nombre": "Cutter emulsión y curado",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1085,
+        "y": 470,
+        "temperatura_op": "0-4 °C",
+        "presion_op": "0,2 bar vac.",
+        "reaccion": "NaNO2 + Mb -> Nitrosomioglobina",
+        "condicion_critica": "Salmuera + NaNO2 < 4 °C",
+        "descripcion": "Picado fino, emulsión con hielo y curado con nitrito de sodio y especias en embutidora al vacío.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 Sec. 9 Meat Processing"
+      },
+      {
+        "tag": "F-302",
+        "nombre": "Hornos cocción y ahumado",
+        "simbolo": "furnace",
+        "area_id": "area-300",
+        "x": 1265,
+        "y": 470,
+        "temperatura_op": "70-75 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Lavado TVOC (BAT 29)",
+        "descripcion": "Cocción al vapor, ahumado con abatimiento húmedo/carbón de TVOC (BAT 29) y secadero climatizado.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 Sec. 9 BAT 29"
+      },
+      {
+        "tag": "S-401",
+        "nombre": "Flotador primario DAF",
+        "simbolo": "separator",
+        "area_id": "area-400",
+        "x": 1510,
+        "y": 230,
+        "temperatura_op": "25-32 °C",
+        "presion_op": "4,5 bar aire",
+        "reaccion": null,
+        "condicion_critica": "Remoción grasas y SST",
+        "descripcion": "Flotación por aire disuelto (DAF) para separar grasas avícolas y sólidos suspendidos antes de digestión.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023 · Tratamiento primario DAF"
+      },
+      {
+        "tag": "R-402",
+        "nombre": "Digestor anaerobio biogás",
+        "simbolo": "reactor",
+        "area_id": "area-400",
+        "x": 1510,
+        "y": 470,
+        "temperatura_op": "35-38 °C",
+        "presion_op": "1,05 bar",
+        "reaccion": "DQO -> CH4 + CO2",
+        "condicion_critica": "1,45-6,30 m³/t · DQO <100",
+        "descripcion": "Digestión anaerobia con biogás propio (Las Camelias y Paladini) y pulido biológico BAT-AEL.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 Tabla 1.1 + lascamelias.com.ar"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Aves vivas integradas",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "E-101",
+        "puntos": [
+          [
+            210,
+            230
+          ],
+          [
+            295,
+            230
+          ]
+        ],
+        "flag_pos": [
+          252,
+          212
+        ],
+        "especies": "Pollos parrilleros (752,6 M aves AR 2025)",
+        "fase": "Sólido",
+        "temperatura_c": "39 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "aves/t"
+        },
+        "nota_tecnica": "Faena aviar nacional 2025: 752,56 millones de cabezas (SAGyP).",
+        "fuente_id": "datos-gob-ar-faena-carnes-2025",
+        "cita_ubicacion": "Serie 41.1_FA_0_M_10 (2025)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Carcasas desplumadas",
+        "tipo": "proceso",
+        "origen_tag": "E-101",
+        "destino_tag": "V-102",
+        "puntos": [
+          [
+            395,
+            230
+          ],
+          [
+            490,
+            230
+          ]
+        ],
+        "flag_pos": [
+          442,
+          212
+        ],
+        "especies": "Carcasas aviares",
+        "fase": "Sólido",
+        "temperatura_c": "40 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t canal"
+        },
+        "nota_tecnica": "Plumas segregadas hacia rendering avícola.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 3,
+        "nombre": "Aves enfriadas (<= 4 °C)",
+        "tipo": "proceso",
+        "origen_tag": "V-102",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            590,
+            230
+          ],
+          [
+            760,
+            230
+          ]
+        ],
+        "flag_pos": [
+          675,
+          212
+        ],
+        "especies": "Pollo y presas refrigeradas",
+        "fase": "Sólido",
+        "temperatura_c": "3 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t canal"
+        },
+        "nota_tecnica": "Enfriamiento rápido en chiller.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Reg. (CE) 853/2004 Sec. II"
+      },
+      {
+        "numero": 4,
+        "nombre": "Pollo congelado IQF y fresco",
+        "tipo": "proceso",
+        "origen_tag": "E-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            810,
+            180
+          ],
+          [
+            810,
+            112
+          ],
+          [
+            1668,
+            112
+          ]
+        ],
+        "flag_pos": [
+          1240,
+          112
+        ],
+        "especies": "Trozos de pollo HS 0207.14",
+        "fase": "Sólido",
+        "temperatura_c": "-18 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Exportación argentina 2025 HS 0207.14: USD 114,69 M (102.817 t).",
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "cita_ubicacion": "UN Comtrade HS 0207.14 (2025)"
+      },
+      {
+        "numero": 5,
+        "nombre": "Recortes porcinos/aviares + NaNO2",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-301",
+        "puntos": [
+          [
+            210,
+            470
+          ],
+          [
+            1035,
+            470
+          ]
+        ],
+        "flag_pos": [
+          620,
+          452
+        ],
+        "especies": "Carne porcina/bovina/aviar + salmuera NaNO2",
+        "fase": "Sólido",
+        "temperatura_c": "2 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Faena porcina nacional 2025: 8,52 millones de cabezas (Paladini >220.000 cab/año).",
+        "fuente_id": "datos-gob-ar-faena-carnes-2025",
+        "cita_ubicacion": "Serie 40.1_PC_0_A_16 + paladini.com"
+      },
+      {
+        "numero": 6,
+        "nombre": "Fracción aviar a elaborados",
+        "tipo": "subproducto",
+        "origen_tag": "V-102",
+        "destino_tag": "M-301",
+        "puntos": [
+          [
+            540,
+            280
+          ],
+          [
+            540,
+            395
+          ],
+          [
+            1085,
+            395
+          ],
+          [
+            1085,
+            420
+          ]
+        ],
+        "flag_pos": [
+          810,
+          395
+        ],
+        "especies": "Carne aviar deshuesada enfriada",
+        "fase": "Sólido",
+        "temperatura_c": "3 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Uso en medallones, salchichas y fiambres cocidos.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 Sec. 9"
+      },
+      {
+        "numero": 7,
+        "nombre": "Embutidos curados a cocción",
+        "tipo": "proceso",
+        "origen_tag": "M-301",
+        "destino_tag": "F-302",
+        "puntos": [
+          [
+            1135,
+            470
+          ],
+          [
+            1215,
+            470
+          ]
+        ],
+        "flag_pos": [
+          1175,
+          452
+        ],
+        "especies": "Emulsión curada en tripa",
+        "fase": "Sólido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Transferencia a carros de hornos de cocción/ahumado o secaderos.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 Sec. 9"
+      },
+      {
+        "numero": 8,
+        "nombre": "Chacinados, fiambres y salazones",
+        "tipo": "proceso",
+        "origen_tag": "F-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1265,
+            520
+          ],
+          [
+            1265,
+            610
+          ],
+          [
+            1668,
+            610
+          ]
+        ],
+        "flag_pos": [
+          1470,
+          610
+        ],
+        "especies": "Fiambres y embutidos HS 1601.00",
+        "fase": "Sólido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Paladini: ~100.000 t/año alimentos en Villa Gobernador Gálvez.",
+        "fuente_id": "paladini-web-2026",
+        "cita_ubicacion": "paladini.com + UN Comtrade HS 1601.00"
+      },
+      {
+        "numero": 9,
+        "nombre": "Efluente aviar/chacinados a DAF",
+        "tipo": "emision",
+        "origen_tag": "E-101",
+        "destino_tag": "S-401",
+        "puntos": [
+          [
+            345,
+            180
+          ],
+          [
+            345,
+            84
+          ],
+          [
+            1510,
+            84
+          ],
+          [
+            1510,
+            180
+          ]
+        ],
+        "flag_pos": [
+          925,
+          84
+        ],
+        "especies": "Agua escaldado/lavado (1,45-6,30 m³/t)",
+        "fase": "Líquido",
+        "temperatura_c": "32 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3.5,
+          "unidad": "m³/t canal"
+        },
+        "nota_tecnica": "BAT-AEPL pollos SA BREF 2023: 1,45-6,30 m³/t.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL pollos"
+      },
+      {
+        "numero": 10,
+        "nombre": "Efluente clarificado a digestor",
+        "tipo": "proceso",
+        "origen_tag": "S-401",
+        "destino_tag": "R-402",
+        "puntos": [
+          [
+            1510,
+            280
+          ],
+          [
+            1510,
+            420
+          ]
+        ],
+        "flag_pos": [
+          1534,
+          350
+        ],
+        "especies": "Efluente orgánico desgrasado",
+        "fase": "Líquido",
+        "temperatura_c": "34 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3.5,
+          "unidad": "m³/t canal"
+        },
+        "nota_tecnica": "Alimentación de biodigestor anaerobio.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "EU SA BREF 2023"
+      },
+      {
+        "numero": 11,
+        "nombre": "Efluente tratado y biogás CH4",
+        "tipo": "emision",
+        "origen_tag": "R-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1560,
+            470
+          ],
+          [
+            1668,
+            470
+          ]
+        ],
+        "flag_pos": [
+          1614,
+          452
+        ],
+        "especies": "Biogás CH4 + vertido DQO 25-100 mg/L",
+        "fase": "Bifásico",
+        "temperatura_c": "28 °C",
+        "presion_bar": "1,05 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3.5,
+          "unidad": "m³/t canal"
+        },
+        "nota_tecnica": "Biodigestión anaerobia propia en Las Camelias y tratamiento biológico.",
+        "fuente_id": "eu-bref-sa-rendering",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 Tabla 1.1 + lascamelias.com.ar"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-avch-vapor",
+        "equipo_tag": "E-101",
+        "etiqueta": "Vapor 56 °C",
+        "direccion": "entrada",
+        "x": 345,
+        "y": 305,
+        "dx": 0,
+        "dy": -28
+      },
+      {
+        "id": "srv-avch-nh3",
+        "equipo_tag": "E-201",
+        "etiqueta": "170-490 kWh/t",
+        "direccion": "entrada",
+        "x": 810,
+        "y": 305,
+        "dx": 0,
+        "dy": -28
+      },
+      {
+        "id": "srv-avch-tvoc",
+        "equipo_tag": "F-302",
+        "etiqueta": "Scrubber TVOC",
+        "direccion": "salida",
+        "x": 1320,
+        "y": 470,
+        "dx": 28,
+        "dy": 0
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-avch-in-aves",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Aves parrilleras vivas",
+        "formula": "752,6 M aves AR 2025",
+        "cantidad_masa": "1,00 t canal (base)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "SAGyP 2025",
+        "corriente_num": 1,
+        "y": 230,
+        "nota": "Polo entrerriano (Uruguay y Colón): GTA y Las Camelias.",
+        "fuente_id": "datos-gob-ar-faena-carnes-2025"
+      },
+      {
+        "id": "lb-avch-in-porc",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Carne porcina + NaNO2",
+        "formula": "8,52 M cab. AR 2025",
+        "cantidad_masa": "Salmuera y especias",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Curado < 4 °C",
+        "corriente_num": 5,
+        "y": 470,
+        "nota": "Faena porcina récord 2025; Paladini en Villa Gobernador Gálvez.",
+        "fuente_id": "datos-gob-ar-faena-carnes-2025"
+      },
+      {
+        "id": "lb-avch-in-util",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Energía y agua (SA BREF)",
+        "formula": "NH3 · vapor · agua",
+        "cantidad_masa": "170-490 kWh/t · 1,45-6,3 m³/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "BAT-AEPL pollos",
+        "corriente_num": null,
+        "y": 350,
+        "nota": "Decisión (UE) 2023/2749 para mataderos avícolas.",
+        "fuente_id": "eu-bref-sa-rendering"
+      },
+      {
+        "id": "lb-avch-out-iqf",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Pollo congelado IQF / fresco",
+        "formula": "HS 0207.14 (-18 °C)",
+        "cantidad_masa": "USD 114,69 M (2025)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "102,8 kt exp. AR",
+        "corriente_num": 4,
+        "y": 112,
+        "nota": "UN Comtrade 2025 Argentina + 47,66 kg/hab consumo interno.",
+        "fuente_id": "uncomtrade-ar-carnes-2025"
+      },
+      {
+        "id": "lb-avch-out-efl",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Biogás y efluente depurado",
+        "formula": "CH4 · DQO 25-100 mg/L",
+        "cantidad_masa": "1,45-6,30 m³/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "BAT-AEL Tabla 1.1",
+        "corriente_num": 11,
+        "y": 470,
+        "nota": "Autogeneración circular en Las Camelias y plantas integradas.",
+        "fuente_id": "eu-bref-sa-rendering"
+      },
+      {
+        "id": "lb-avch-out-chac",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Chacinados y embutidos",
+        "formula": "HS 1601.00 (Paladini)",
+        "cantidad_masa": "~100.000 t/año Paladini",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Cocidos y curados",
+        "corriente_num": 8,
+        "y": 610,
+        "nota": "Cocción y ahumado con abatimiento BAT 29.",
+        "fuente_id": "paladini-web-2026"
+      }
+    ]
   }
 ]

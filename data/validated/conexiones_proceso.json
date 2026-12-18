@@ -7687,5 +7687,335 @@
       "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "con-frig-1-2",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "origen_paso_id": "frig-p1-faena",
+    "destino_paso_id": "frig-p2-oreo-nh3",
+    "corriente_nombre": "Medias reses frescas (37 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Base 1 t canal bovina",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-frig-2-3",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "origen_paso_id": "frig-p2-oreo-nh3",
+    "destino_paso_id": "frig-p3-desposte-vacio",
+    "corriente_nombre": "Medias reses enfriadas (<= 7 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Base 1 t canal bovina",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-frig-3-4",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "origen_paso_id": "frig-p3-desposte-vacio",
+    "destino_paso_id": "frig-p4-tunel-congelado",
+    "corriente_nombre": "Cortes al vacío para congelación",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF 2023",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-frig-1-5",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "origen_paso_id": "frig-p1-faena",
+    "destino_paso_id": "frig-p5-efluentes-biogas",
+    "corriente_nombre": "Efluente orgánico de playa (1,85-3,90 m³/t)",
+    "tipo_corriente": "residuo",
+    "flujo": {
+      "estado": "dato",
+      "valor": 2.8,
+      "unidad": "m³/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL bovino",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-frig-5-2-biogas",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "origen_paso_id": "frig-p5-efluentes-biogas",
+    "destino_paso_id": "frig-p2-oreo-nh3",
+    "corriente_nombre": "Biogás (CH4) hacia caldera / generación eléctrica",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm³/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Valorización energética de biogás en planta",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-avch-1-2",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "origen_paso_id": "avch-p1-escaldado",
+    "destino_paso_id": "avch-p2-eviscerado-chiller",
+    "corriente_nombre": "Carcasas aviares desplumadas",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Base 1 t canal aviar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-avch-2-3",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "origen_paso_id": "avch-p2-eviscerado-chiller",
+    "destino_paso_id": "avch-p3-iqf-despacho",
+    "corriente_nombre": "Aves enfriadas en chiller (<= 4 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Base 1 t canal aviar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-avch-2-4",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "origen_paso_id": "avch-p2-eviscerado-chiller",
+    "destino_paso_id": "avch-p4-emulsion-curado",
+    "corriente_nombre": "Carne enfriada para emulsión / elaborados",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/t",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 Sec. 9",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-avch-4-5",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "origen_paso_id": "avch-p4-emulsion-curado",
+    "destino_paso_id": "avch-p5-coccion-ahumado-efluentes",
+    "corriente_nombre": "Embutidos y salazones curados (NaNO2)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 Sec. 9",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-avch-1-5-efl",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "origen_paso_id": "avch-p1-escaldado",
+    "destino_paso_id": "avch-p5-coccion-ahumado-efluentes",
+    "corriente_nombre": "Efluente aviar/chacinados a DAF y biogás",
+    "tipo_corriente": "residuo",
+    "flujo": {
+      "estado": "dato",
+      "valor": 3.5,
+      "unidad": "m³/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL pollos 1,45-6,30 m³/t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023",
+      "confianza": "alta"
+    }
   }
 ]

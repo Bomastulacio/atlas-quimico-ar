@@ -1654,5 +1654,113 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (Central Costanera 1.789 MW) + SE CKAN Comuna 4",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-frig-sf-rosario",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "swift-web-2026",
+      "fuente": "Portal corporativo oficial Swift Argentina S.A. (Minerva Foods)",
+      "url": "https://sitio.swift.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba8ca9c50efeb856445775c5b91532ca2d7e79cfe8da783736f79821cc9ccc05",
+      "cita_ubicacion": "Villa Gobernador Gálvez, Depto. Rosario: Swift Argentina S.A. (SENASA N° 13) y Paladini S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-frig-sf-sanmartin",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "82",
+    "departamento_id": "82126",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quickfood-marfrig-web-2026",
+      "fuente": "Portal oficial Quickfood S.A. / Marfrig Argentina (Paty · MBRF)",
+      "url": "https://www.paty.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:5356db7da185181a960b47b9af9c98cdd217d1cfac0b2425371b2974b78fe011",
+      "cita_ubicacion": "San Jorge, Depto. San Martín: Quickfood S.A. (Marfrig Global Foods)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-frig-ba-laplata",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "06",
+    "departamento_id": "06441",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "friggorina-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Gorina S.A.I.C.",
+      "url": "https://www.friggorina.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7ff6cb552a2b252d9fb8cdb2904622b935630ebd7424831b93ad276b5ead5de5",
+      "cita_ubicacion": "Joaquín Gorina, Partido de La Plata: Frigorífico Gorina S.A.I.C. (SENASA N° 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-frig-ba-tigre",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "06",
+    "departamento_id": "06805",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rioplatense-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Rioplatense S.A.I.C.I.F.",
+      "url": "https://www.rioplatense.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:85204bb499fcd54ae34ebb9a66a3365a5a3ea79e99677ed5a68ce378d6f357e4",
+      "cita_ubicacion": "General Pacheco, Partido de Tigre: Frigorífico Rioplatense S.A.I.C.I.F. (SENASA N° 1920)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-frig-er-uruguay",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "30",
+    "departamento_id": "30098",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "granja-tres-arroyos-web-2026",
+      "fuente": "Portal corporativo oficial Granja Tres Arroyos S.A.C.A.F.I. (Grupo GTA)",
+      "url": "https://www.grupogta.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:56d872157835865844f964d8b86ab029e237d9c1522c73b068c652eb39e28ed8",
+      "cita_ubicacion": "Concepción del Uruguay, Depto. Uruguay: Granja Tres Arroyos S.A.C.A.F.I. (Planta La China)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-frig-er-colon",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "30",
+    "departamento_id": "30008",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-camelias-web-2026",
+      "fuente": "Portal corporativo oficial Las Camelias S.A.",
+      "url": "https://www.lascamelias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:6d53d28b96a0e0afa7ef8418717fa3d97e72bd434f6e34daffd011c59ea6f7ac",
+      "cita_ubicacion": "San José, Depto. Colón: Las Camelias S.A. (Ruta 26 Km 5)",
+      "confianza": "alta"
+    }
   }
 ]

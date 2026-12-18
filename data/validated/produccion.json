@@ -2478,5 +2478,98 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4B pp. 115-118 (fuente primaria CAMMESA 2025: 75.239 GWh térmicos sobre 141.249 GWh demanda SADI)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-frig-faena-bovina-2025",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 13587527,
+      "unidad": "cabezas bovinas",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "datos-gob-ar-faena-carnes-2025",
+        "fuente": "Series de Tiempo Argentina: Faena anual bovina, aviar y porcina (2021-2025)",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=41.1_FCV_0_M_18,41.1_FA_0_M_10,40.1_PC_0_A_16&start_date=2021-01-01&format=csv",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:398d09c80560e5ec71d5ded9fa2f25e04032aa2217b2931d0bdb68687867c2ea",
+        "cita_ubicacion": "Series de Tiempo Argentina (41.1_FCV_0_M_18): 13.587,527 miles cabezas bovinas faenadas en 2025 (más 752,56 M aves y 8,52 M porcinos)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "datos-gob-ar-faena-carnes-2025",
+      "fuente": "Series de Tiempo Argentina: Faena anual bovina, aviar y porcina (2021-2025)",
+      "url": "https://apis.datos.gob.ar/series/api/series/?ids=41.1_FCV_0_M_18,41.1_FA_0_M_10,40.1_PC_0_A_16&start_date=2021-01-01&format=csv",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:398d09c80560e5ec71d5ded9fa2f25e04032aa2217b2931d0bdb68687867c2ea",
+      "cita_ubicacion": "apis.datos.gob.ar serie 41.1_FCV_0_M_18 (2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-frig-faena-bovina-2024",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 13931760,
+      "unidad": "cabezas bovinas",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "datos-gob-ar-faena-carnes-2025",
+        "fuente": "Series de Tiempo Argentina: Faena anual bovina, aviar y porcina (2021-2025)",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=41.1_FCV_0_M_18,41.1_FA_0_M_10,40.1_PC_0_A_16&start_date=2021-01-01&format=csv",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:398d09c80560e5ec71d5ded9fa2f25e04032aa2217b2931d0bdb68687867c2ea",
+        "cita_ubicacion": "Series de Tiempo Argentina (41.1_FCV_0_M_18): 13.931,760 miles cabezas bovinas faenadas en 2024 (más 739,17 M aves y 8,31 M porcinos)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "datos-gob-ar-faena-carnes-2025",
+      "fuente": "Series de Tiempo Argentina: Faena anual bovina, aviar y porcina (2021-2025)",
+      "url": "https://apis.datos.gob.ar/series/api/series/?ids=41.1_FCV_0_M_18,41.1_FA_0_M_10,40.1_PC_0_A_16&start_date=2021-01-01&format=csv",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:398d09c80560e5ec71d5ded9fa2f25e04032aa2217b2931d0bdb68687867c2ea",
+      "cita_ubicacion": "apis.datos.gob.ar serie 41.1_FCV_0_M_18 (2024)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-frig-faena-bovina-2023",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 14517001,
+      "unidad": "cabezas bovinas",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "datos-gob-ar-faena-carnes-2025",
+        "fuente": "Series de Tiempo Argentina: Faena anual bovina, aviar y porcina (2021-2025)",
+        "url": "https://apis.datos.gob.ar/series/api/series/?ids=41.1_FCV_0_M_18,41.1_FA_0_M_10,40.1_PC_0_A_16&start_date=2021-01-01&format=csv",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:398d09c80560e5ec71d5ded9fa2f25e04032aa2217b2931d0bdb68687867c2ea",
+        "cita_ubicacion": "Series de Tiempo Argentina (41.1_FCV_0_M_18): 14.517,001 miles cabezas bovinas faenadas en 2023 (más 740,46 M aves y 8,08 M porcinos)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "datos-gob-ar-faena-carnes-2025",
+      "fuente": "Series de Tiempo Argentina: Faena anual bovina, aviar y porcina (2021-2025)",
+      "url": "https://apis.datos.gob.ar/series/api/series/?ids=41.1_FCV_0_M_18,41.1_FA_0_M_10,40.1_PC_0_A_16&start_date=2021-01-01&format=csv",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:398d09c80560e5ec71d5ded9fa2f25e04032aa2217b2931d0bdb68687867c2ea",
+      "cita_ubicacion": "apis.datos.gob.ar serie 41.1_FCV_0_M_18 (2023)",
+      "confianza": "alta"
+    }
   }
 ]

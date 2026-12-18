@@ -338,5 +338,15 @@
     "descripcion_corta": "Generación termoeléctrica de base en ciclo combinado Brayton-Rankine y turbinas de vapor: combustión de gas natural con quemadores Dry Low NOx, recuperación en calderas HRSG y despacho al SADI.",
     "mdx_slug": "generacion-termoelectrica",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "frigorificos-carnes",
+    "nombre": "Industria frigorífica y proteína cárnica",
+    "categoria": "agroindustria",
+    "formula_quimica": "NH3 (frío) · NaNO2 · Biogás CH4",
+    "icono_id": "frigorificos-carnes",
+    "descripcion_corta": "Faena bovina y aviar, refrigeración industrial por amoníaco (NH3), desposte al vacío, elaboración de chacinados y valorización anaerobia de efluentes con biogás; eslabón aguas arriba del rendering.",
+    "mdx_slug": "frigorificos-carnes",
+    "estado_mvp": "validado"
   }
 ]

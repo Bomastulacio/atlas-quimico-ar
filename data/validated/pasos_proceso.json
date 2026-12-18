@@ -15431,5 +15431,652 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (orillas Río de la Plata; inyección 132/220 kV vía Edenor y Edesur; 4.936 + 3.947 GWh en 2025)",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "frig-p1-faena",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "orden": 1,
+    "nombre": "Faena higiénica, sangrado y eviscerado (Ciclo I)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "35-38 °C (res fresca)",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Hacienda bovina en pie (inspección SENASA)",
+        "cantidad": null,
+        "unidad": "cabezas"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Medias reses faenadas con inspección veterinaria",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua potable clorada y agua caliente 82 °C (esterilizadores)",
+        "cantidad": 2.8,
+        "unidad": "m³/t canal"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Cueros, sangre, vísceras y subproductos hacia rendering",
+        "cantidad": null,
+        "unidad": "kg/t canal"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF 2023: consumo integrado en BAT-AEPL bovino 116-240 kWh/t canal",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Insensibilizado, degüello con captación segregada de sangre (para reducir carga orgánica al efluente), desollado mecánico, eviscerado, partición en medias reses y lavado sanitario antes del ingreso inmediato a cámaras de enfriamiento.",
+    "pos_x": 0,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU JRC SA BREF 2023 / Decisión (UE) 2023/2749 (agua/efluentes bovino 1,85-3,90 m³/t canal)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "frig-p2-oreo-nh3",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "orden": 2,
+    "nombre": "Enfriamiento rápido y maduración en cámaras de frío NH3",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "NH3(l) <-> NH3(g) (ciclo de compresión de amoníaco BAT 20)",
+    "temperatura_c": "0-2 °C cámara / <= 7 °C centro de res",
+    "presion_bar": "2,9-13,5 bar (ciclo NH3)",
+    "reactivos": [
+      {
+        "especie": "Medias reses frescas (37 °C)",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Medias reses enfriadas y maduradas (pH < 5,8, <= 7 °C)",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Central frigorífica industrial con amoníaco NH3 (ODP=0, GWP=0)",
+        "cantidad": null,
+        "unidad": "kWh/t canal"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Calor recuperado de condensadores NH3 para agua tibia",
+        "cantidad": null,
+        "unidad": "MJ/t canal"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 178,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL energía bovino 116-240 kWh/t canal y BAT 20 refrigerante NH3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Bajada controlada de temperatura de la media res hasta <= 7 °C (Reg. CE 853/2004) mediante evaporadores de amoníaco (NH3) de alta eficiencia energética, estabilizando el rigor mortis y el pH muscular para cortes de exportación.",
+    "pos_x": 320,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "Decisión (UE) 2023/2749 BAT 9 y BAT 20 (NH3) + Reg. (CE) 853/2004 Anexo III (<= 7 °C)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "frig-p3-desposte-vacio",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "orden": 3,
+    "nombre": "Desposte climatizado (Ciclo II) y envasado al vacío",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "8-12 °C sala / <= 4 °C corte",
+    "presion_bar": "0,01 bar (vacío termoencogible)",
+    "reactivos": [
+      {
+        "especie": "Medias reses maduradas (<= 7 °C)",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cortes bovinos deshuesados al vacío (HS 0201.30)",
+        "cantidad": null,
+        "unidad": "kg/t canal"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Bolsas barrera multicapa O2 y cajas de cartón exportación",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Huesos, grasa y recortes derivados a rendering industrial",
+        "cantidad": null,
+        "unidad": "kg/t canal"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF 2023: sala de desposte climatizada integrada en consumo de planta",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cuarteo, deshuesado y tipificación anatómica en sala climatizada con envasado en bolsas barrera al vacío y termoencogido para cortes enfriados de larga vida útil (Cuota Hilton / UE / EE. UU.), derivando huesos y grasas al eslabón de rendering.",
+    "pos_x": 640,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023 + UN Comtrade HS 0201.30 (USD 1.250,7 M exportados en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "frig-p4-tunel-congelado",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "orden": 4,
+    "nombre": "Túneles de congelación rápida (-35 °C) y cámaras de despacho",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "-35 a -40 °C túnel / -18 °C cámara",
+    "presion_bar": "0,7-13,5 bar (NH3 doble etapa)",
+    "reactivos": [
+      {
+        "especie": "Cortes bovinos envasados para congelación",
+        "cantidad": null,
+        "unidad": "t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Carne bovina congelada deshuesada (HS 0202.30) y enfriada",
+        "cantidad": 1,
+        "unidad": "t producto"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Compresores a tornillo NH3 de doble etapa",
+        "cantidad": null,
+        "unidad": "kWh/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF 2023: congelación rápida -35 a -40 °C en central NH3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Congelación rápida por convección forzada a -35/-40 °C para evitar macrocristales de hielo y preservar la estructura celular, seguida de almacenamiento en cámaras a -18 °C y carga refrigerada a puertos (China, Israel, EE. UU. y UE).",
+    "pos_x": 960,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU SA BREF 2023 (túneles -35 a -40 °C NH3) + UN Comtrade HS 0202.30 (USD 2.146,3 M en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "frig-p5-efluentes-biogas",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "orden": 5,
+    "nombre": "Flotación DAF, digestión anaerobia y recuperación de biogás",
+    "tipo_paso": "emision",
+    "reaccion_balanceada": "C6H12O6 / lípidos (DQO) -> 3 CH4 + 3 CO2 (B0 = 0,25 kg CH4/kg DQO)",
+    "temperatura_c": "35-38 °C (digestor mesofílico)",
+    "presion_bar": "1,05 bar (biogás)",
+    "reactivos": [
+      {
+        "especie": "Efluente frigorífico (1,85-3,90 m³/t; DQO ~4,1 kg/m³)",
+        "cantidad": 2.8,
+        "unidad": "m³/t canal"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Biogás combustible (CH4) para caldera o motogenerador",
+        "cantidad": null,
+        "unidad": "Nm³/t canal"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Coagulantes DAF + aireación pulido biológico N/P",
+        "cantidad": null,
+        "unidad": "kg/m³"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Efluente depurado BAT-AEL (DQO 25-100 mg/L; NT 2-25 mg/L)",
+        "cantidad": 2.8,
+        "unidad": "m³/t canal"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 Tabla 1.1 (DQO 25-100 mg/L) + IPCC 2006 Vol. 5 Cap. 6 (DQO 4,1 kg/m³, B0 0,25 kg CH4/kg DQO)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tamizado de sólidos, flotación por aire disuelto (DAF) para separar grasas y aceites, digestión anaerobia de efluentes y rumen con generación de biogás (ej. 1,5 MW en Gorina y recuperación térmica en Rioplatense) y pulido aerobio con remoción de nitrógeno y fósforo.",
+    "pos_x": 1280,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "Decisión (UE) 2023/2749 Tabla 1.1 + IPCC 2006 Vol. 5 Cap. 6 + Frigorífico Gorina / Rioplatense",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "avch-p1-escaldado",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "orden": 1,
+    "nombre": "Recepción aviar, escaldado controlado y desplume",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "52-60 °C (escaldado)",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Pollos parrilleros vivos de granjas integradas",
+        "cantidad": null,
+        "unidad": "aves"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Carcasas aviares desplumadas limpias",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua caliente de escaldado y vapor de caldera",
+        "cantidad": 3.5,
+        "unidad": "m³/t canal"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Plumas y sangre derivadas a harina de plumas / rendering",
+        "cantidad": null,
+        "unidad": "kg/t canal"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL pollos: energía 170-490 kWh/t, agua 1,45-6,30 m³/t",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Aturdimiento eléctrico o en atmósfera controlada, sangrado, inmersión en tanques de escaldado suave (52-56 °C) o duro (60 °C) con corte automático de agua en paradas y desplumado mecánico continuo.",
+    "pos_x": 0,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU JRC SA BREF 2023 · Líneas de faena aviar (escaldado 52-60 °C y control de agua)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "avch-p2-eviscerado-chiller",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "orden": 2,
+    "nombre": "Eviscerado automático y enfriamiento en chiller (<= 4 °C)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "0-2 °C agua helada / <= 4 °C canal",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Carcasas aviares desplumadas",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Carcasas y presas aviares enfriadas (<= 4 °C)",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua helada / hielo en escamas (central NH3)",
+        "cantidad": null,
+        "unidad": "kWh/t canal"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Menudos comestibles y vísceras hacia rendering avícola",
+        "cantidad": null,
+        "unidad": "kg/t canal"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 330,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL pollos: 170-490 kWh/t canal + Reg. (CE) 853/2004 (<= 4 °C)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Eviscerado automatizado de alta velocidad, inspección veterinaria SENASA, lavado interno-externo y bajada rápida de temperatura en chiller contracorriente de agua helada o aire frío hasta <= 4 °C.",
+    "pos_x": 320,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "Decisión (UE) 2023/2749 BAT-AEPL pollos + Reg. (CE) 853/2004 Anexo III Sec. II (<= 4 °C)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "avch-p3-iqf-despacho",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "orden": 3,
+    "nombre": "Trozado, congelación rápida IQF (-35 °C) y empaque aviar",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "-35 °C túnel IQF / -18 °C despacho",
+    "presion_bar": "0,7-13,5 bar (NH3)",
+    "reactivos": [
+      {
+        "especie": "Pollo entero y trozos calibrados (<= 4 °C)",
+        "cantidad": 1,
+        "unidad": "t canal"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Trozos y pollo congelado IQF (HS 0207.14) y fresco",
+        "cantidad": 1,
+        "unidad": "t producto"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Túnel criogénico/mecánico IQF con amoníaco NH3",
+        "cantidad": null,
+        "unidad": "kWh/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU SA BREF 2023 · Congelación IQF -35 °C con NH3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Clasificación automática por peso, trozado de supremas y cuartos traseros, congelación individual rápida (IQF) a -35 °C y envasado para mercado interno (47,66 kg/hab/año en 2025) y exportación (HS 0207.14).",
+    "pos_x": 640,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-consumo-carnes-2025-pdf",
+      "fuente": "SAGyP: Consumo per cápita de carnes vacuna, aviar y porcina (Año 2025)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/anual_2025_consumo_per_capita_carnes_vf.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:a7a1cb3c961b6db30cf972a29e243acde17ec29a7e55c1de0032a1c4793b0f30",
+      "cita_ubicacion": "SAGyP 2025 (47,66 kg/hab aviar) + UN Comtrade HS 0207.14 (USD 114,69 M en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "avch-p4-emulsion-curado",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "orden": 4,
+    "nombre": "Picado, emulsión cárnica y curado con salmuera/nitrito",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "NaNO2 + Mioglobina -> Nitrosomioglobina (color rojo curado)",
+    "temperatura_c": "0-4 °C (cutter / mezcladora)",
+    "presion_bar": "0,2 bar vac. (embutidora)",
+    "reactivos": [
+      {
+        "especie": "Recortes porcinos/bovinos/aviares enfriados",
+        "cantidad": null,
+        "unidad": "kg/t"
+      },
+      {
+        "especie": "Salmuera (NaCl), nitrito de sodio (NaNO2) y especias",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Emulsiones y pastas cárnicas embutidas en tripa",
+        "cantidad": 1,
+        "unidad": "t chacinado"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Hielo en escamas (control térmico < 4 °C en cutter)",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU JRC FDM BREF 2019 Sec. 9 Meat Processing",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En plantas de chacinados y fiambres (como Paladini), la carne porcina y bovina se pica y emulsiona en cutter con hielo para evitar desnaturalización proteica; el nitrito de sodio reacciona con la mioglobina fijando el color curado e inhibiendo Clostridium botulinum.",
+    "pos_x": 960,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019 Sec. 9 Meat Processing · Curado con nitritos y emulsión",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "avch-p5-coccion-ahumado-efluentes",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "orden": 5,
+    "nombre": "Cocción, ahumado (BAT 29), secadero y tratamiento anaerobio",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "70-75 °C cocción / 12-16 °C secadero",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Embutidos y salazones crudos + efluentes de lavado",
+        "cantidad": 1,
+        "unidad": "t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Fiambres cocidos, salchichas y salames curados (HS 1601.00)",
+        "cantidad": 1,
+        "unidad": "t producto"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor de cocción, humo filtrado y depuración TVOC (BAT 29)",
+        "cantidad": null,
+        "unidad": "MJ/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Biogás anaerobio de efluentes + vertido DQO 25-100 mg/L",
+        "cantidad": null,
+        "unidad": "m³/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 Sec. 9 BAT 29 (abatimiento TVOC en ahumaderos) + SA BREF 2023 Tabla 1.1",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tratamiento térmico en hornos de cocción/ahumado con lavado húmedo o adsorción de TVOC (FDM BREF BAT 29) o maduración controlada en secaderos climatizados para salazones, cerrando con tratamiento DAF y digestión anaerobia (biogás propio en Las Camelias y Paladini).",
+    "pos_x": 1280,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 29 + Decisión (UE) 2023/2749 Tabla 1.1 + paladini.com / lascamelias.com.ar",
+      "confianza": "alta"
+    }
   }
 ]

@@ -842,6 +842,76 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://www.centralcostanera.com/wp-content/themes/ceco-theme/images/logo.svg",
     "originKind": "official_site"
   },
+  "swift-argentina-sa": {
+    "empresaId": "swift-argentina-sa",
+    "src": "/logos/empresas/swift-argentina-sa.png",
+    "width": 124,
+    "height": 49,
+    "surface": "dark",
+    "sha256": "sha256:8967eb8ce06811e157e4add8a9388715ad796e7e5df3d657d7fc938de1ed8154",
+    "sourceUrl": "https://sitio.swift.com.ar/img/logo-menu.png",
+    "originKind": "official_site"
+  },
+  "quickfood-sa": {
+    "empresaId": "quickfood-sa",
+    "src": "/logos/empresas/quickfood-sa.png",
+    "width": 160,
+    "height": 116,
+    "surface": "light",
+    "sha256": "sha256:e885acaf23b20ff515ac8fdaeb639bb81d18a7ae71a86ffe8432079a08225f3c",
+    "sourceUrl": "https://paty-arg.s3.us-west-2.amazonaws.com/assets/template/brand.svg?v=1.2",
+    "originKind": "official_site"
+  },
+  "frigorifico-gorina-saic": {
+    "empresaId": "frigorifico-gorina-saic",
+    "src": "/logos/empresas/frigorifico-gorina-saic.png",
+    "width": 106,
+    "height": 160,
+    "surface": "light",
+    "sha256": "sha256:47316eaabc348296a25f39225631f95a9c055a12d1b708b48986dd58961ad2f4",
+    "sourceUrl": "https://www.friggorina.com/imgs/logo.svg",
+    "originKind": "official_site"
+  },
+  "frigorifico-rioplatense-saicif": {
+    "empresaId": "frigorifico-rioplatense-saicif",
+    "src": "/logos/empresas/frigorifico-rioplatense-saicif.png",
+    "width": 160,
+    "height": 26,
+    "surface": "light",
+    "sha256": "sha256:f939375d052c7cad3627c8b033a748ef527b06cc57cc2f9dd2f8e868441134ce",
+    "sourceUrl": "https://rioplatense.com/wp-content/uploads/2025/10/Rioplatense-Logo-N.png",
+    "originKind": "official_site"
+  },
+  "granja-tres-arroyos-sacafi": {
+    "empresaId": "granja-tres-arroyos-sacafi",
+    "src": "/logos/empresas/granja-tres-arroyos-sacafi.png",
+    "width": 131,
+    "height": 93,
+    "surface": "dark",
+    "sha256": "sha256:505c87272665e36113673500b5291ed3e6cc7de751863b8ea2aba719b86a7223",
+    "sourceUrl": "https://www.grupogta.com.ar/themes/custom/gta/logo.png",
+    "originKind": "official_site"
+  },
+  "las-camelias-sa": {
+    "empresaId": "las-camelias-sa",
+    "src": "/logos/empresas/las-camelias-sa.png",
+    "width": 143,
+    "height": 160,
+    "surface": "light",
+    "sha256": "sha256:f6af43cdd4360877de355c2ab6ab5d4a86286503ee80278a997769f9207893d2",
+    "sourceUrl": "https://www.lascamelias.com.ar/wp-content/uploads/2024/12/logo-10.png",
+    "originKind": "official_site"
+  },
+  "paladini-sa": {
+    "empresaId": "paladini-sa",
+    "src": "/logos/empresas/paladini-sa.png",
+    "width": 160,
+    "height": 120,
+    "surface": "light",
+    "sha256": "sha256:3e0155fa3b7c7a8ae1fa65505a29216d07cf47638cb38b24661e11292358bd18",
+    "sourceUrl": "https://www.paladini.com/assets/images/logo-paladini-nZMplrz.svg",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",

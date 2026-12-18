@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-18",
-  "count": 34,
+  "count": 35,
   "specimens": {
     "aluminio": {
       "productoId": "aluminio",
@@ -443,6 +443,19 @@
       "sha256": "sha256:727d4bc50d319a5646202cc6b73237b0a06422403333e29d56e9ac49f9365faf",
       "sourceLabel": "Estudio Atlas Químico",
       "sourceUrl": "local://studio/generacion-termoelectrica"
+    },
+    "frigorificos-carnes": {
+      "productoId": "frigorificos-carnes",
+      "nombre": "Industria frigorífica y proteína cárnica",
+      "webp": "/images/productos/frigorificos-carnes.webp",
+      "png": "/images/productos/frigorificos-carnes.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Corte bovino al vacío junto a gancho inoxidable, serpentín evaporador de amoníaco y manómetro de frío industrial",
+      "sha256": "sha256:e8189f252fab638bd428cb093b62f042c3cc96fc91523b5c6ced20a12c49f047",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/frigorificos-carnes"
     }
   }
 }

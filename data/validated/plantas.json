@@ -3764,5 +3764,264 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (1.789 MW, Av. España 3301) + SE CKAN CSV COST Comuna 4 (-34.62485, -58.33971)",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "swift-vgg-rosario",
+    "empresa_id": "swift-argentina-sa",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "nombre": "Planta Villa Gobernador Gálvez (Swift / Minerva Foods)",
+    "localidad": "Villa Gobernador Gálvez (Av. Juan D. Perón s/n°, SENASA N° 13)",
+    "lat": -33.0218,
+    "lon": -60.6185,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "cabezas/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "swift-web-2026",
+        "fuente": "Portal corporativo oficial Swift Argentina S.A. (Minerva Foods)",
+        "url": "https://sitio.swift.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba8ca9c50efeb856445775c5b91532ca2d7e79cfe8da783736f79821cc9ccc05",
+        "cita_ubicacion": "Sin capacidad individual auditada publicada por Minerva Foods para Planta VGG en documento primario",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "swift-web-2026",
+      "fuente": "Portal corporativo oficial Swift Argentina S.A. (Minerva Foods)",
+      "url": "https://sitio.swift.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba8ca9c50efeb856445775c5b91532ca2d7e79cfe8da783736f79821cc9ccc05",
+      "cita_ubicacion": "sitio.swift.com.ar · Planta N° 13 Villa Gobernador Gálvez, Depto. Rosario (82084)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "quickfood-san-jorge-sm",
+    "empresa_id": "quickfood-sa",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "82",
+    "departamento_id": "82126",
+    "nombre": "Planta Frigorífica San Jorge (Quickfood / Marfrig)",
+    "localidad": "San Jorge (Av. Jorge Ortiz 2653)",
+    "lat": -31.8962,
+    "lon": -61.8597,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "cabezas/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "quickfood-marfrig-web-2026",
+        "fuente": "Portal oficial Quickfood S.A. / Marfrig Argentina (Paty · MBRF)",
+        "url": "https://www.paty.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:5356db7da185181a960b47b9af9c98cdd217d1cfac0b2425371b2974b78fe011",
+        "cita_ubicacion": "Sin capacidad individual auditada publicada en fuente primaria para Planta San Jorge",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quickfood-marfrig-web-2026",
+      "fuente": "Portal oficial Quickfood S.A. / Marfrig Argentina (Paty · MBRF)",
+      "url": "https://www.paty.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:5356db7da185181a960b47b9af9c98cdd217d1cfac0b2425371b2974b78fe011",
+      "cita_ubicacion": "paty.com.ar · Planta San Jorge, Depto. San Martín (82126), Santa Fe",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "gorina-la-plata",
+    "empresa_id": "frigorifico-gorina-saic",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "06",
+    "departamento_id": "06441",
+    "nombre": "Planta Frigorífico Gorina (SENASA N° 2025)",
+    "localidad": "Joaquín Gorina, La Plata (Calle 501 y 157)",
+    "lat": -34.9054,
+    "lon": -58.0436,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 30000,
+      "unidad": "cabezas/mes",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcva-argentinebeef-2026",
+        "fuente": "Portal oficial IPCVA (Instituto de Promoción de la Carne Vacuna Argentina)",
+        "url": "https://www.argentinebeef.org.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3014eb19f71de3625c563d58b07dc8ef84902423f2630aeda5ce6540b1d39a18",
+        "cita_ubicacion": "IPCVA argentinebeef.org.ar y friggorina.com: capacidad nominal ~30.000 cabezas/mes (en reconstrucción tras siniestro 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "friggorina-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Gorina S.A.I.C.",
+      "url": "https://www.friggorina.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7ff6cb552a2b252d9fb8cdb2904622b935630ebd7424831b93ad276b5ead5de5",
+      "cita_ubicacion": "friggorina.com · Calle 501 esq. 157, Partido de La Plata (06441)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "rioplatense-pacheco-tigre",
+    "empresa_id": "frigorifico-rioplatense-saicif",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "06",
+    "departamento_id": "06805",
+    "nombre": "Planta General Pacheco (Frigorífico Rioplatense)",
+    "localidad": "General Pacheco, Tigre (Av. de los Constituyentes 2499)",
+    "lat": -34.4549,
+    "lon": -58.6341,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1900,
+      "unidad": "cabezas/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcva-argentinebeef-2026",
+        "fuente": "Portal oficial IPCVA (Instituto de Promoción de la Carne Vacuna Argentina)",
+        "url": "https://www.argentinebeef.org.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3014eb19f71de3625c563d58b07dc8ef84902423f2630aeda5ce6540b1d39a18",
+        "cita_ubicacion": "IPCVA argentinebeef.org.ar: capacidad declarada 1.800-2.000 cabezas/día (punto medio 1.900)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rioplatense-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Rioplatense S.A.I.C.I.F.",
+      "url": "https://www.rioplatense.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:85204bb499fcd54ae34ebb9a66a3365a5a3ea79e99677ed5a68ce378d6f357e4",
+      "cita_ubicacion": "rioplatense.com · Av. de los Constituyentes 2499, Partido de Tigre (06805)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "gta-la-china-uruguay",
+    "empresa_id": "granja-tres-arroyos-sacafi",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "30",
+    "departamento_id": "30098",
+    "nombre": "Planta Avícola La China (Granja Tres Arroyos)",
+    "localidad": "Concepción del Uruguay (Depto. Uruguay)",
+    "lat": -32.4847,
+    "lon": -58.2321,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "aves/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "granja-tres-arroyos-web-2026",
+        "fuente": "Portal corporativo oficial Granja Tres Arroyos S.A.C.A.F.I. (Grupo GTA)",
+        "url": "https://www.grupogta.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:56d872157835865844f964d8b86ab029e237d9c1522c73b068c652eb39e28ed8",
+        "cita_ubicacion": "grupogta.com.ar no desglosa la capacidad operativa vigente individual de Planta La China",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "granja-tres-arroyos-web-2026",
+      "fuente": "Portal corporativo oficial Granja Tres Arroyos S.A.C.A.F.I. (Grupo GTA)",
+      "url": "https://www.grupogta.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:56d872157835865844f964d8b86ab029e237d9c1522c73b068c652eb39e28ed8",
+      "cita_ubicacion": "grupogta.com.ar · Planta La China, Concepción del Uruguay, Depto. Uruguay (30098)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "las-camelias-san-jose-colon",
+    "empresa_id": "las-camelias-sa",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "30",
+    "departamento_id": "30008",
+    "nombre": "Complejo Avícola San José (Las Camelias)",
+    "localidad": "San José, Colón (Ruta 26 Km 5)",
+    "lat": -32.2085,
+    "lon": -58.2187,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "aves/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "las-camelias-web-2026",
+        "fuente": "Portal corporativo oficial Las Camelias S.A.",
+        "url": "https://www.lascamelias.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:6d53d28b96a0e0afa7ef8418717fa3d97e72bd434f6e34daffd011c59ea6f7ac",
+        "cita_ubicacion": "lascamelias.com.ar no publica capacidad nominal auditada en aves/día",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-camelias-web-2026",
+      "fuente": "Portal corporativo oficial Las Camelias S.A.",
+      "url": "https://www.lascamelias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:6d53d28b96a0e0afa7ef8418717fa3d97e72bd434f6e34daffd011c59ea6f7ac",
+      "cita_ubicacion": "lascamelias.com.ar · Ruta 26 Km 5, San José, Depto. Colón (30008)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "paladini-vgg-rosario",
+    "empresa_id": "paladini-sa",
+    "producto_id": "frigorificos-carnes",
+    "provincia_id": "82",
+    "departamento_id": "82084",
+    "nombre": "Complejo Industrial Villa Gobernador Gálvez (Paladini)",
+    "localidad": "Villa Gobernador Gálvez (Av. Juan Piazza 63)",
+    "lat": -33.0251,
+    "lon": -60.6337,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 100000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "paladini-web-2026",
+        "fuente": "Portal corporativo oficial Paladini S.A.",
+        "url": "https://www.paladini.com/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7d138283827966a1ed46a62f6e8cdbb5f9d81a5e355b2b59f0692bcf06f3030e",
+        "cita_ubicacion": "paladini.com: producción anual declarada ~100.000 t/año de alimentos y >220.000 cabezas/año faena porcina",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "paladini-web-2026",
+      "fuente": "Portal corporativo oficial Paladini S.A.",
+      "url": "https://www.paladini.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7d138283827966a1ed46a62f6e8cdbb5f9d81a5e355b2b59f0692bcf06f3030e",
+      "cita_ubicacion": "paladini.com · Av. Juan Piazza 63, Villa Gobernador Gálvez, Depto. Rosario (82084)",
+      "confianza": "alta"
+    }
   }
 ]

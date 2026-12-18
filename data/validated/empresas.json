@@ -2014,5 +2014,152 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Items 4 y 5 (71,94% vía Proener S.A.U., 1.789 MW, 3.947 GWh en 2025) + centralcostanera.com + padrón BCRA CUIT 30-65225424-8",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "swift-argentina-sa",
+    "razon_social": "Swift Argentina S.A.",
+    "cuit": "30-56037805-6",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://sitio.swift.com.ar/",
+    "hechos_verificables": "Subsidiaria argentina de Minerva Foods (Minerva S.A., Brasil; adquirida a JBS en 2017). Opera el complejo histórico Planta N° 13 (SENASA) en Villa Gobernador Gálvez (Depto. Rosario, Santa Fe) y plantas en Venado Tuerto, Rosario, Pontevedra y Berazategui dedicadas a faena bovina, cortes de exportación y elaborados cárnicos.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "swift-web-2026",
+      "fuente": "Portal corporativo oficial Swift Argentina S.A. (Minerva Foods)",
+      "url": "https://sitio.swift.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba8ca9c50efeb856445775c5b91532ca2d7e79cfe8da783736f79821cc9ccc05",
+      "cita_ubicacion": "sitio.swift.com.ar + padrón BCRA CUIT 30-56037805-6 (\"SWIFT ARGENTINA S A\")",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "quickfood-sa",
+    "razon_social": "Quickfood S.A.",
+    "cuit": "30-50413188-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.paty.com.ar/",
+    "hechos_verificables": "Subsidiaria argentina de Marfrig Global Foods S.A. (absorbió a Marfrig Argentina S.A. en 2023). Opera la planta frigorífica bovina y de hamburguesas Paty en San Jorge (Depto. San Martín, Santa Fe), junto a plantas de procesamiento y chacinados en Baradero y Arroyo Seco.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quickfood-marfrig-web-2026",
+      "fuente": "Portal oficial Quickfood S.A. / Marfrig Argentina (Paty · MBRF)",
+      "url": "https://www.paty.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:5356db7da185181a960b47b9af9c98cdd217d1cfac0b2425371b2974b78fe011",
+      "cita_ubicacion": "paty.com.ar (MBRF / Marfrig) + padrón BCRA CUIT 30-50413188-9 (\"QUICKFOOD S. A.\")",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "frigorifico-gorina-saic",
+    "razon_social": "Frigorífico Gorina S.A.I.C.",
+    "cuit": "30-53786915-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.friggorina.com/",
+    "hechos_verificables": "Frigorífico bovino exportador de capital nacional (Establecimiento SENASA N° 2025) ubicado en Joaquín Gorina (Partido de La Plata, Buenos Aires), con capacidad declarada en IPCVA de ~30.000 cabezas/mes y planta propia de biodigestión anaerobia de 1,5 MW adjudicada en RenovAr Ronda 3.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "friggorina-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Gorina S.A.I.C.",
+      "url": "https://www.friggorina.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7ff6cb552a2b252d9fb8cdb2904622b935630ebd7424831b93ad276b5ead5de5",
+      "cita_ubicacion": "friggorina.com + IPCVA argentinebeef.org.ar + padrón BCRA CUIT 30-53786915-8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "frigorifico-rioplatense-saicif",
+    "razon_social": "Frigorífico Rioplatense S.A.I.C.I.F.",
+    "cuit": "30-54008029-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.rioplatense.com/",
+    "hechos_verificables": "Frigorífico exportador bovino fundado en 1974 (Establecimiento SENASA N° 1920) ubicado en General Pacheco (Partido de Tigre, Buenos Aires), con capacidad declarada en IPCVA de 1.800-2.000 cabezas/día y planta de tratamiento secundario de efluentes con recuperación de biogás.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rioplatense-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Rioplatense S.A.I.C.I.F.",
+      "url": "https://www.rioplatense.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:85204bb499fcd54ae34ebb9a66a3365a5a3ea79e99677ed5a68ce378d6f357e4",
+      "cita_ubicacion": "rioplatense.com + IPCVA argentinebeef.org.ar + padrón BCRA CUIT 30-54008029-8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "granja-tres-arroyos-sacafi",
+    "razon_social": "Granja Tres Arroyos S.A.C.A.F.I.",
+    "cuit": "30-51730709-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.grupogta.com.ar/",
+    "hechos_verificables": "Principal grupo avícola integrado de capital nacional en Argentina (Grupo GTA), con complejos de incubación, nutrición animal y faena aviar en Entre Ríos (Planta La China en Concepción del Uruguay), Buenos Aires (Capitán Sarmiento, Pilar, Ezeiza) y Córdoba.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "granja-tres-arroyos-web-2026",
+      "fuente": "Portal corporativo oficial Granja Tres Arroyos S.A.C.A.F.I. (Grupo GTA)",
+      "url": "https://www.grupogta.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:56d872157835865844f964d8b86ab029e237d9c1522c73b068c652eb39e28ed8",
+      "cita_ubicacion": "grupogta.com.ar + padrón BCRA CUIT 30-51730709-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "las-camelias-sa",
+    "razon_social": "Las Camelias S.A.",
+    "cuit": "30-51439200-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.lascamelias.com.ar/",
+    "hechos_verificables": "Empresa avícola integrada de capital nacional radicada en San José (Ruta 26 Km 5, Depto. Colón, Entre Ríos), especializada en faena aviar, trozado, congelado IQF y exportación, con autogeneración circular mediante planta propia de biogás anaerobio y energía solar fotovoltaica.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-camelias-web-2026",
+      "fuente": "Portal corporativo oficial Las Camelias S.A.",
+      "url": "https://www.lascamelias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:6d53d28b96a0e0afa7ef8418717fa3d97e72bd434f6e34daffd011c59ea6f7ac",
+      "cita_ubicacion": "lascamelias.com.ar + padrón BCRA CUIT 30-51439200-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "paladini-sa",
+    "razon_social": "Paladini S.A.",
+    "cuit": "30-50334872-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.paladini.com/",
+    "hechos_verificables": "Mayor elaboradora argentina de chacinados, fiambres y embutidos (Av. Juan Piazza 63, Villa Gobernador Gálvez, Depto. Rosario, Santa Fe), con una producción declarada cercana a 100.000 t/año de alimentos y faena/despostada porcina superior a 220.000 cabezas/año (~25.000 t/año).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "paladini-web-2026",
+      "fuente": "Portal corporativo oficial Paladini S.A.",
+      "url": "https://www.paladini.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7d138283827966a1ed46a62f6e8cdbb5f9d81a5e355b2b59f0692bcf06f3030e",
+      "cita_ubicacion": "paladini.com + padrón BCRA CUIT 30-50334872-8 (\"PALADINI S.A.\")",
+      "confianza": "alta"
+    }
   }
 ]

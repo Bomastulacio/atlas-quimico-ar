@@ -4375,5 +4375,236 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 tabla unidades Central Costanera",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-swift-vgg-bovino",
+    "planta_id": "swift-vgg-rosario",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Complejo Frigorífico Bovino y Elaborados Swift VGG (SENASA N° 13)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "cabezas/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "swift-web-2026",
+        "fuente": "Portal corporativo oficial Swift Argentina S.A. (Minerva Foods)",
+        "url": "https://sitio.swift.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba8ca9c50efeb856445775c5b91532ca2d7e79cfe8da783736f79821cc9ccc05",
+        "cita_ubicacion": "Sin capacidad individual pública",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "swift-web-2026",
+      "fuente": "Portal corporativo oficial Swift Argentina S.A. (Minerva Foods)",
+      "url": "https://sitio.swift.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba8ca9c50efeb856445775c5b91532ca2d7e79cfe8da783736f79821cc9ccc05",
+      "cita_ubicacion": "sitio.swift.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-quickfood-sj-bovino",
+    "planta_id": "quickfood-san-jorge-sm",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Frigorífico Bovino, Desposte y Hamburguesas San Jorge",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "cabezas/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "quickfood-marfrig-web-2026",
+        "fuente": "Portal oficial Quickfood S.A. / Marfrig Argentina (Paty · MBRF)",
+        "url": "https://www.paty.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:5356db7da185181a960b47b9af9c98cdd217d1cfac0b2425371b2974b78fe011",
+        "cita_ubicacion": "Sin capacidad individual pública",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "quickfood-marfrig-web-2026",
+      "fuente": "Portal oficial Quickfood S.A. / Marfrig Argentina (Paty · MBRF)",
+      "url": "https://www.paty.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:5356db7da185181a960b47b9af9c98cdd217d1cfac0b2425371b2974b78fe011",
+      "cita_ubicacion": "paty.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-gorina-bovino-biogas",
+    "planta_id": "gorina-la-plata",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Frigorífico Bovino Exportador + Biodigestor Biogás 1,5 MW",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 30000,
+      "unidad": "cabezas/mes",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcva-argentinebeef-2026",
+        "fuente": "Portal oficial IPCVA (Instituto de Promoción de la Carne Vacuna Argentina)",
+        "url": "https://www.argentinebeef.org.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3014eb19f71de3625c563d58b07dc8ef84902423f2630aeda5ce6540b1d39a18",
+        "cita_ubicacion": "IPCVA / friggorina.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "friggorina-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Gorina S.A.I.C.",
+      "url": "https://www.friggorina.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7ff6cb552a2b252d9fb8cdb2904622b935630ebd7424831b93ad276b5ead5de5",
+      "cita_ubicacion": "friggorina.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-rioplatense-bovino",
+    "planta_id": "rioplatense-pacheco-tigre",
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Frigorífico Bovino Ciclo I-II General Pacheco + Planta Efluentes Biogás",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1900,
+      "unidad": "cabezas/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcva-argentinebeef-2026",
+        "fuente": "Portal oficial IPCVA (Instituto de Promoción de la Carne Vacuna Argentina)",
+        "url": "https://www.argentinebeef.org.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3014eb19f71de3625c563d58b07dc8ef84902423f2630aeda5ce6540b1d39a18",
+        "cita_ubicacion": "IPCVA / rioplatense.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "rioplatense-web-2026",
+      "fuente": "Portal corporativo oficial Frigorífico Rioplatense S.A.I.C.I.F.",
+      "url": "https://www.rioplatense.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:85204bb499fcd54ae34ebb9a66a3365a5a3ea79e99677ed5a68ce378d6f357e4",
+      "cita_ubicacion": "rioplatense.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-gta-lachina-aviar",
+    "planta_id": "gta-la-china-uruguay",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Planta de Faena, Trozado y Congelado Aviar La China",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "aves/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "granja-tres-arroyos-web-2026",
+        "fuente": "Portal corporativo oficial Granja Tres Arroyos S.A.C.A.F.I. (Grupo GTA)",
+        "url": "https://www.grupogta.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:56d872157835865844f964d8b86ab029e237d9c1522c73b068c652eb39e28ed8",
+        "cita_ubicacion": "Sin capacidad individual pública",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "granja-tres-arroyos-web-2026",
+      "fuente": "Portal corporativo oficial Granja Tres Arroyos S.A.C.A.F.I. (Grupo GTA)",
+      "url": "https://www.grupogta.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:56d872157835865844f964d8b86ab029e237d9c1522c73b068c652eb39e28ed8",
+      "cita_ubicacion": "grupogta.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-camelias-sanjose-aviar",
+    "planta_id": "las-camelias-san-jose-colon",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Planta de Faena Aviar IQF + Biodigestor Biogás y Solar",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "aves/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "las-camelias-web-2026",
+        "fuente": "Portal corporativo oficial Las Camelias S.A.",
+        "url": "https://www.lascamelias.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:6d53d28b96a0e0afa7ef8418717fa3d97e72bd434f6e34daffd011c59ea6f7ac",
+        "cita_ubicacion": "Sin capacidad individual pública",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-camelias-web-2026",
+      "fuente": "Portal corporativo oficial Las Camelias S.A.",
+      "url": "https://www.lascamelias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:6d53d28b96a0e0afa7ef8418717fa3d97e72bd434f6e34daffd011c59ea6f7ac",
+      "cita_ubicacion": "lascamelias.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-paladini-vgg-chacinados",
+    "planta_id": "paladini-vgg-rosario",
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "producto_id": "frigorificos-carnes",
+    "nombre_unidad": "Planta de Chacinados, Embutidos y Faena Porcina Villa Gobernador Gálvez",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 100000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "paladini-web-2026",
+        "fuente": "Portal corporativo oficial Paladini S.A.",
+        "url": "https://www.paladini.com/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7d138283827966a1ed46a62f6e8cdbb5f9d81a5e355b2b59f0692bcf06f3030e",
+        "cita_ubicacion": "paladini.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "paladini-web-2026",
+      "fuente": "Portal corporativo oficial Paladini S.A.",
+      "url": "https://www.paladini.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7d138283827966a1ed46a62f6e8cdbb5f9d81a5e355b2b59f0692bcf06f3030e",
+      "cita_ubicacion": "paladini.com",
+      "confianza": "alta"
+    }
   }
 ]

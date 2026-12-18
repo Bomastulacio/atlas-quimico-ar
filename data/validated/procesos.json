@@ -1549,5 +1549,71 @@
       "cita_ubicacion": "EU JRC LCP BREF 2017 (EUR 28836 EN) / Decisión (UE) 2021/2326 BAT 40-44 + US EPA AP-42 Sec. 3.1",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "frigorifico-bovino-frio-nh3",
+    "producto_id": "frigorificos-carnes",
+    "nombre": "Frigorífico bovino Ciclo I-II: faena, frío industrial NH3, desposte y biogás",
+    "ruta_tecnologica": "Faena bovina + cámaras de oreo/maduración NH3 + desposte al vacío + túnel -35 °C + DAF y digestión anaerobia",
+    "reaccion_global": "NH3(l) <-> NH3(g) (ciclo compresión frío) · DQO(efluente) -> CH4 + CO2 (B0 = 0,25 kg CH4/kg DQO)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 178,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU JRC SA BREF 2023 / Decisión (UE) 2023/2749 BAT-AEPL bovino: 116-240 kWh/t canal (media 178 kWh/t)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso integrado de frigorífico exportador bovino: insensibilizado, sangrado con recolección separada, cuereado y eviscerado higiénico; enfriamiento rápido en cámaras de oreo alimentadas por central de amoníaco (NH3) hasta <= 7 °C en centro de res; desposte climatizado y envasado al vacío o congelado rápido en túneles (-35 a -40 °C). Los subproductos cárnicos salen hacia plantas de rendering y los efluentes atraviesan flotación DAF y digestión anaerobia con recuperación de biogás.",
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU JRC SA BREF 2023 / Decisión (UE) 2023/2749 (BAT-AEPL bovino energía 116-240 kWh/t, agua 1,85-3,90 m³/t, BAT 20 NH3)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "frigorifico-aviar-chacinados",
+    "producto_id": "frigorificos-carnes",
+    "nombre": "Procesamiento aviar (escaldado, chiller, IQF) y elaboración industrial de chacinados",
+    "ruta_tecnologica": "Escaldado 52-60 °C + chiller <= 4 °C + túnel IQF -35 °C / curado NaNO2 + cocción-ahumado BAT 29",
+    "reaccion_global": "NaNO2 + Mioglobina -> Nitrosomioglobina (curado termoestable) · enfriamiento NH3 <= 4 °C / -35 °C IQF",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 330,
+      "unidad": "kWh/t canal",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-sa-rendering",
+        "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+        "fecha_descarga": "2026-12-15",
+        "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+        "cita_ubicacion": "EU JRC SA BREF 2023 / Decisión (UE) 2023/2749 BAT-AEPL pollos: 170-490 kWh/t canal (media 330 kWh/t)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta combinada de proteína blanca y chacinados industriales: en líneas avícolas las aves atraviesan escaldado controlado (52-60 °C), desplumado, eviscerado automatizado, enfriamiento rápido en chiller hasta <= 4 °C y congelado IQF a -35 °C. En elaboración de chacinados y salazones se realiza picado-emulsión, curado con salmuera y nitrito de sodio (fijación de nitrosomioglobina), cocción al vapor, ahumado con abatimiento de TVOC (FDM BREF BAT 29) y tratamiento DAF/anaerobio de efluentes.",
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-sa-rendering",
+      "fuente": "EU JRC BAT Reference Document for Slaughterhouses, Animal By-products and Edible Co-products (SA BREF 2023)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/slaughterhouses-and-animals-products-industries",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:5ecda504e070c287edc1f3729701d1fd39ec4348f141d35c1ddcd78462b14c3d",
+      "cita_ubicacion": "EU JRC SA BREF 2023 / Decisión (UE) 2023/2749 (aviar 170-490 kWh/t, 1,45-6,30 m³/t) + EU FDM BREF 2019 (chacinados BAT 29)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -11716,5 +11716,1493 @@
       "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2025)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-frig-020230-usd-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "0202.30",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 1769.49,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 10.18,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 1759.31,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020230-t-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "0202.30",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 455061.5,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 2186.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 452875.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020230-usd-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "0202.30",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 1774.05,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 9.99,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 1764.06,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020230-t-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "0202.30",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 469788.5,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 2055.3,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 467733.2,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020230-usd-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "0202.30",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 2146.26,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 64.64,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 2081.62,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020230-t-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "0202.30",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 397253.9,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 15985.2,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 381268.7,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0202.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020130-usd-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "0201.30",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 801.76,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.76,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 801,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020130-t-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "0201.30",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 95632.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 69.7,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 95562.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020130-usd-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "0201.30",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 922.11,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.61,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 920.5,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020130-t-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "0201.30",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 106970.8,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 238.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 106732.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020130-usd-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "0201.30",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 1250.71,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 8.89,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 1241.82,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020130-t-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "0201.30",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 113200.5,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1441.6,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 111758.9,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0201.30)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020714-usd-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "0207.14",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 91.69,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 4.14,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 87.55,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020714-t-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "0207.14",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 92661.2,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1764.7,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 90896.5,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020714-usd-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "0207.14",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 97.99,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 5.57,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 92.42,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020714-t-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "0207.14",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 99122.9,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 4046.8,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 95076.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020714-usd-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "0207.14",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 114.69,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 45.37,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 69.32,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-020714-t-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "0207.14",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 102816.9,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 18579.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 84237.8,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (0207.14)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-160100-usd-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "1601.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 0.66,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.41,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 0.25,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-160100-t-2023",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2023,
+    "ncm_codigo": "1601.00",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 146.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 40.9,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 105.5,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-carnes-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-carnes-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:c2217f08173aac9cc8e5e62673feee539af2efd6a4919303e52ee7e179d91951",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-160100-usd-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "1601.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 0.35,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.12,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 0.23,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-160100-t-2024",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2024,
+    "ncm_codigo": "1601.00",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 74.5,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 11.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 63.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-carnes-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-carnes-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:0952183890eb6e269adf542eefc5bf2433a3e060a6ca7a946f94d2bd82cb3e5f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-160100-usd-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "1601.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 0.36,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.35,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 0.01,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-frig-160100-t-2025",
+    "producto_id": "frigorificos-carnes",
+    "anio": 2025,
+    "ncm_codigo": "1601.00",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 71.3,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 48.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 22.9,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-carnes-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-carnes-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 020130, 020230, 020714 y 160100 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=020130,020230,020714,160100",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
+      "confianza": "alta"
+    }
   }
 ]

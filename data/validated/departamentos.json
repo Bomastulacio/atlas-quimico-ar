@@ -354,10 +354,10 @@
     "departamento_id": "82084",
     "provincia_id": "82",
     "nombre": "Rosario",
-    "tipo_zona": "agro",
+    "tipo_zona": "mixto",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Nodo portuario e industrial del Gran Rosario vinculado a molienda de soja y biodiésel (SAGyP, Secretaría de Energía y UN Comtrade)."
+    "nota_cobertura": "Polo metalmecánico y alimenticio del Gran Rosario: Druetta Hnos. S.A. (Rosario), Swift Argentina S.A. (Minerva Foods, Villa Gobernador Gálvez) y Paladini S.A. (chacinados y faena porcina, Villa Gobernador Gálvez)."
   },
   {
     "departamento_id": "82119",
@@ -646,5 +646,50 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Complejo termoeléctrico Puerto (Puerto Nuevo y Nuevo Puerto, 1.747 MW en ciclo combinado y turbinas de vapor) de Central Puerto S.A. en Av. Tomás A. Edison 2701, verificado con Form 20-F FY2025 ante SEC EDGAR y padrón Secretaría de Energía CKAN."
+  },
+  {
+    "departamento_id": "06441",
+    "provincia_id": "06",
+    "nombre": "La Plata",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo frigorífico exportador de Joaquín Gorina (Frigorífico Gorina S.A.I.C., SENASA N° 2025, con biodigestor de biogás de 1,5 MW), verificado con BCRA, IPCVA y cartografía oficial IGN."
+  },
+  {
+    "departamento_id": "06805",
+    "provincia_id": "06",
+    "nombre": "Tigre",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo frigorífico bovino de General Pacheco (Frigorífico Rioplatense S.A.I.C.I.F., SENASA N° 1920, planta de efluentes con recuperación de biogás), verificado con BCRA, IPCVA y cartografía oficial IGN."
+  },
+  {
+    "departamento_id": "30008",
+    "provincia_id": "30",
+    "nombre": "Colón",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo avícola integrado de San José (Las Camelias S.A., Ruta 26 Km 5, con planta propia de biogás anaerobio y generación solar), verificado con BCRA y cartografía oficial IGN."
+  },
+  {
+    "departamento_id": "30098",
+    "provincia_id": "30",
+    "nombre": "Uruguay",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo avícola entrerriano de Concepción del Uruguay (Granja Tres Arroyos S.A.C.A.F.I., Planta La China), verificado con BCRA y cartografía oficial IGN."
+  },
+  {
+    "departamento_id": "82126",
+    "provincia_id": "82",
+    "nombre": "San Martín",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Complejo frigorífico bovino y planta de hamburguesas de Quickfood S.A. (Marfrig Global Foods) en San Jorge, verificado con BCRA y cartografía oficial IGN."
   }
 ]
