@@ -574,5 +574,41 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Río Seco (Tucumán): sede del Ingenio La Providencia operado por Arcor S.A.I.C. (azúcar industrial/orgánico certificado Bonsucro y cogeneración con bagazo)."
+  },
+  {
+    "departamento_id": "18084",
+    "provincia_id": "18",
+    "nombre": "Ituzaingó",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Colonia Liebig (Corrientes): sede industrial de Cooperativa Agrícola de la Colonia Liebig Ltda. (elaboración, molienda y envasado de Yerba Mate Playadito)."
+  },
+  {
+    "departamento_id": "54007",
+    "provincia_id": "54",
+    "nombre": "Apóstoles",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "San José y Apóstoles (Misiones): polo yerbatero del sur misionero con operaciones de Molinos Río de la Plata S.A. (Nobleza Gaucha y Cruz de Malta)."
+  },
+  {
+    "departamento_id": "54098",
+    "provincia_id": "54",
+    "nombre": "San Ignacio",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Santo Pipó (Misiones): complejo industrial de Productores de Yerba Mate de Santo Pipó S.C.L. (Piporé), referente exportador hacia Medio Oriente y América."
+  },
+  {
+    "departamento_id": "54091",
+    "provincia_id": "54",
+    "nombre": "Oberá",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Campo Viera y Oberá (Misiones): corazón de la cuenca tealera argentina (>95% del té nacional), sede de Klimiuk Hermanos S.A. (té negro CTC, té verde y yerba mate)."
   }
 ]

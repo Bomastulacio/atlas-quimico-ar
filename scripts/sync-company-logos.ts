@@ -440,6 +440,46 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
   'los-balcanes-sa': {
     aliasTo: 'bioenergetica-la-florida',
   },
+  'establecimiento-las-marias-sacifa': {
+    directUrls: [
+      'https://static.wixstatic.com/media/dfa120_6558dcef90b94a9682e0f5017cadf785~mv2.png',
+      'https://static.wixstatic.com/media/dfa120_7919108918b14b52a68cbc08d16b5f93~mv2.png',
+    ],
+    webPages: ['https://www.lasmarias.com.ar/'],
+    domain: 'lasmarias.com.ar',
+  },
+  'cooperativa-colonia-liebig-ltda': {
+    directUrls: [
+      'https://cooperativaliebig.com.ar/wp-content/uploads/2024/06/logo_coopliebig_negro-2.png',
+      'https://cooperativaliebig.com.ar/wp-content/uploads/2024/05/logoliebig-3.png',
+    ],
+    webPages: ['https://cooperativaliebig.com.ar/'],
+    domain: 'cooperativaliebig.com.ar',
+  },
+  'molinos-rio-de-la-plata-sa': {
+    directUrls: [
+      'https://www.molinos.com.ar/media/2023/03/molinos-con-claim.webp',
+      'https://www.molinos.com.ar/media/2022/09/logo-blanco.svg',
+    ],
+    wikimediaFiles: ['File:Molinos_Río_de_la_Plata_logo.svg', 'File:Logo_Molinos_Rio_de_la_Plata.png'],
+    webPages: ['https://www.molinos.com.ar/'],
+    domain: 'molinos.com.ar',
+  },
+  'productores-santo-pipo-scl': {
+    directUrls: [
+      'https://www.pipore.com.ar/wp-content/uploads/2018/01/Disfrutá-piporé.png',
+      'https://www.pipore.com.ar/wp-content/themes/pipore/favicon.png',
+    ],
+    webPages: ['https://www.pipore.com.ar/'],
+    domain: 'pipore.com.ar',
+  },
+  'klimiuk-hermanos-sa': {
+    directUrls: [
+      'https://image.jimcdn.com/app/cms/image/transf/dimension=464x10000:format=png/path/sf6e56563824ffad7/image/idf11e6b3b6199600/version/1775153395/image.png',
+    ],
+    webPages: ['https://www.klimiukinfusiones.com/'],
+    domain: 'klimiukinfusiones.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

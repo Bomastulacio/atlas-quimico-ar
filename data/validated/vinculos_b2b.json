@@ -1503,5 +1503,40 @@
       "cita_ubicacion": "balcanes.com.ar — Integración Grupo Los Balcanes entre Ingenio La Florida y división Bioenergía",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-ypfluz-molinos-solar",
+    "proveedor_empresa_id": "ypf-energia-electrica-sa",
+    "cliente_empresa_id": "molinos-rio-de-la-plata-sa",
+    "tipo_vinculo": "energia_electrica",
+    "insumo_o_servicio": "Energía eléctrica renovable (PPA MATER solar) para nueve plantas industriales de Molinos Río de la Plata",
+    "producto_id": "yerba-mate-te",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/año",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "molinos-ypfluz-ppa-2023",
+        "fuente": "Molinos Río de la Plata: acuerdo de abastecimiento eléctrico renovable con YPF Luz para 9 plantas industriales",
+        "url": "https://www.molinos.com.ar/molinos-rio-de-la-plata-abastecera-nueve-de-sus-plantas-industriales-con-energia-renovable-de-ypf-luz/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:477de9ca7d23e82138599e1299c85d0fc0c309cbfc5d6db9394370fe94b62c9e",
+        "cita_ubicacion": "molinos.com.ar · Comunicado oficial acuerdo renovable YPF Luz para 9 plantas (volumen exacto por planta no desagregado)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "molinos-ypfluz-ppa-2023",
+      "fuente": "Molinos Río de la Plata: acuerdo de abastecimiento eléctrico renovable con YPF Luz para 9 plantas industriales",
+      "url": "https://www.molinos.com.ar/molinos-rio-de-la-plata-abastecera-nueve-de-sus-plantas-industriales-con-energia-renovable-de-ypf-luz/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:477de9ca7d23e82138599e1299c85d0fc0c309cbfc5d6db9394370fe94b62c9e",
+      "cita_ubicacion": "molinos.com.ar · Molinos Río de la Plata abastecerá nueve de sus plantas industriales con energía renovable de YPF Luz",
+      "confianza": "alta"
+    }
   }
 ]

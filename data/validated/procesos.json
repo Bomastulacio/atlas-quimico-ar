@@ -1417,5 +1417,71 @@
       "cita_ubicacion": "US EPA AP-42 Section 1.8 & EU LCP BREF BAT 26 (calderas de biomasa)",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "nombre": "Elaboración de yerba mate: sapecado, secanza a biomasa, estacionamiento y molienda",
+    "ruta_tecnologica": "Sapecado térmico (450 °C, 25 s) + secadero de cinta a chips de biomasa (100 °C) + estacionamiento controlado + molienda y tipificación CAA Art. 1194",
+    "reaccion_global": "Hoja verde Ilex paraguariensis (~65% H2O, PPO/POD) --(450 °C, 25 s)--> Inactivación PPO/POD + Secanza (-60% H2O) -> Yerba canchada (<=5% H2O) -> Estacionamiento (degradación clorofilas a/b) -> Yerba elaborada",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 1.9,
+      "unidad": "kg biomasa / kg canchada",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inti-argentina-portal",
+        "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+        "url": "https://www.argentina.gob.ar/inti",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+        "cita_ubicacion": "Referencia técnica INTI / FAO PROBIOMASA: consumo específico ~1,9 kg de chips de madera o biomasa forestal por kg de yerba canchada",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso térmico continuo del NEA: el choque térmico instantáneo del sapecado desnaturaliza la polifenoloxidasa evitando el pardeamiento, seguido por secanza en cinta con aire caliente de biomasa forestal, maduración en cámara o depósito y clasificación legal CAA.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "anmat-caa-cap15-2025",
+      "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+      "cita_ubicacion": "CAA Cap. XV Art. 1193–1198 e INYM",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "producto_id": "yerba-mate-te",
+    "nombre": "Elaboración de té negro industrial CTC: marchitado, oxidación enzimática y secado FBD",
+    "ruta_tecnologica": "Marchitado en artesas (28–32 °C) + corte/enrulado CTC + oxidación enzimática aeróbica (27 °C, 95% HR) + secado en lecho fluidizado (FBD) + clasificación electrostática",
+    "reaccion_global": "Catequinas (flavan-3-oles) + O2 --(PPO, 27 °C, 95% HR, 90 min)--> o-Quinonas -> Teaflavinas (TF) + Tearubiginas (TR) --(FBD 110 °C)--> Inactivación PPO + Té negro (3% H2O)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MJ/t té seco",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF y Ministerio del Agro de Misiones · Consumo térmico específico varía según secadero FBD/biomasa; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "A diferencia de la yerba mate (que inactiva la polifenoloxidasa al inicio), el té negro CTC potencia deliberadamente la oxidación enzimática controlada de las catequinas tras la disrupción celular para formar teaflavinas y tearubiginas, fijando el perfil en lecho fluidizado.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "anmat-caa-cap15-2025",
+      "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+      "cita_ubicacion": "CAA Cap. XV Art. 1185–1189 y Ministerio del Agro de Misiones",
+      "confianza": "alta"
+    }
   }
 ]

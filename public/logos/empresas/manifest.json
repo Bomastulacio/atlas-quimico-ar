@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generated_at": "2026-12-18",
-  "total_empresas": 85,
-  "resolved_count": 83,
+  "total_empresas": 90,
+  "resolved_count": 88,
   "missing": [
     "marfra-sa",
     "evasio-marmetto-sa"
@@ -726,6 +726,56 @@
       "surface": "light",
       "sha256": "sha256:9c3268e30db562a99727534ff1c7f010bc43193df3fb0d1c9311eef17d68141e",
       "sourceUrl": "https://wordpress-341525-1053703.cloudwaysapps.com/wp-content/uploads/2020/08/seaboard-corp-logo-dark-correct.svg",
+      "originKind": "official_site"
+    },
+    "establecimiento-las-marias-sacifa": {
+      "empresaId": "establecimiento-las-marias-sacifa",
+      "src": "/logos/empresas/establecimiento-las-marias-sacifa.png",
+      "width": 138,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:4032a704dfe9583e52da23a032e78af2e32fa6a9645d895f1fdb5a66a1fbab8d",
+      "sourceUrl": "https://static.wixstatic.com/media/dfa120_6558dcef90b94a9682e0f5017cadf785~mv2.png",
+      "originKind": "official_site"
+    },
+    "cooperativa-colonia-liebig-ltda": {
+      "empresaId": "cooperativa-colonia-liebig-ltda",
+      "src": "/logos/empresas/cooperativa-colonia-liebig-ltda.png",
+      "width": 160,
+      "height": 31,
+      "surface": "light",
+      "sha256": "sha256:8c411d1c59c1b339fe44d75a0f0f6c41e2b55bba992c6a3048da29159c41be6f",
+      "sourceUrl": "https://cooperativaliebig.com.ar/wp-content/uploads/2024/06/logo_coopliebig_negro-2.png",
+      "originKind": "official_site"
+    },
+    "molinos-rio-de-la-plata-sa": {
+      "empresaId": "molinos-rio-de-la-plata-sa",
+      "src": "/logos/empresas/molinos-rio-de-la-plata-sa.png",
+      "width": 160,
+      "height": 121,
+      "surface": "light",
+      "sha256": "sha256:48f1219c366055f701d78b0b6cb29ba5f88a35893edc443207ddc894691d0b4c",
+      "sourceUrl": "https://www.molinos.com.ar/media/2023/03/molinos-con-claim.webp",
+      "originKind": "official_site"
+    },
+    "productores-santo-pipo-scl": {
+      "empresaId": "productores-santo-pipo-scl",
+      "src": "/logos/empresas/productores-santo-pipo-scl.png",
+      "width": 160,
+      "height": 88,
+      "surface": "light",
+      "sha256": "sha256:7c183379fb78ce9f9c178718fd3fdc607261ea15a9128c1e7524205aa5f25878",
+      "sourceUrl": "https://www.pipore.com.ar/wp-content/uploads/2018/01/Disfrutá-piporé.png",
+      "originKind": "official_site"
+    },
+    "klimiuk-hermanos-sa": {
+      "empresaId": "klimiuk-hermanos-sa",
+      "src": "/logos/empresas/klimiuk-hermanos-sa.png",
+      "width": 160,
+      "height": 117,
+      "surface": "light",
+      "sha256": "sha256:974c6644b8f19c8d93b20865aa2aeadfa62e39db5d7558eea8bf032ad0e5f255",
+      "sourceUrl": "https://image.jimcdn.com/app/cms/image/transf/dimension=464x10000:format=png/path/sf6e56563824ffad7/image/idf11e6b3b6199600/version/1775153395/image.png",
       "originKind": "official_site"
     },
     "minera-del-altiplano-sa": {

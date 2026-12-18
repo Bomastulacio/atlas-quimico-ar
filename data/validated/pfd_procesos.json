@@ -30350,5 +30350,1257 @@
         "fuente_id": "eu-bref-lcp-2017"
       }
     ]
+  },
+  {
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "titulo": "PFD · Elaboración Industrial de Yerba Mate (Sapecado, Secanza a Biomasa y Molienda)",
+    "norma_simbologia": "ISO 10628 / CAA Cap. XV Art. 1193–1195",
+    "base_calculo": "1.000 kg de yerba mate canchada seca (3–5% H2O) a partir de 3.000 kg de hoja verde fresca",
+    "resumen_tecnico": "Secuencia continua del NEA: inactivación enzimática instantánea (sapecado 450 °C), secanza en cinta con chips de biomasa implantada (100 °C), estacionamiento controlado y molienda tipificada CAA Art. 1194.",
+    "nota_metodologica": "Balances hídricos y energéticos trazados a CAA Cap. XV (ANMAT 2025), INYM Estadísticas 2025 e INTI / FAO PROBIOMASA (~1,9 kg biomasa/kg canchada).",
+    "canvas_width": 1480,
+    "canvas_height": 620,
+    "secciones": [
+      {
+        "area_id": "A100",
+        "titulo": "ÁREA 100 · RECEPCIÓN, SAPECADO Y SECANZA A BIOMASA",
+        "x": 25,
+        "y": 40,
+        "width": 675,
+        "height": 530
+      },
+      {
+        "area_id": "A200",
+        "titulo": "ÁREA 200 · ESTACIONAMIENTO",
+        "x": 720,
+        "y": 40,
+        "width": 230,
+        "height": 530
+      },
+      {
+        "area_id": "A300",
+        "titulo": "ÁREA 300 · MOLIENDA Y TIPIFICACIÓN CAA",
+        "x": 970,
+        "y": 40,
+        "width": 485,
+        "height": 530
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "TK-101",
+        "nombre": "Tolva de recepción hoja verde",
+        "simbolo": "tank",
+        "area_id": "A100",
+        "x": 115,
+        "y": 220,
+        "temperatura_op": "25 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Procesar dentro de las 24 h de cosecha para evitar ardido y fermentación indeseada",
+        "descripcion": "Planchada y tolva dosificadora que recibe hoja verde fresca (~65% H2O) desde yerbales de Misiones y Corrientes.",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM · Recepción de hoja verde en secaderos"
+      },
+      {
+        "tag": "F-101",
+        "nombre": "Quemador de chips forestales",
+        "simbolo": "furnace",
+        "area_id": "A100",
+        "x": 330,
+        "y": 440,
+        "temperatura_op": "650 -> 850 °C (hogar)",
+        "presion_op": "1,01 bar",
+        "reaccion": "Biomasa forestal + O2 -> CO2 (biogénico) + H2O + Q",
+        "condicion_critica": "Combustión limpia con chips implantados (pino/eucalipto) para evitar HAPs",
+        "descripcion": "Horno alimentado automáticamente con chips de madera implantada que suministra gases limpios al sapecador y aire caliente al secadero.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI / FAO PROBIOMASA (~1,9 kg biomasa / kg canchada)"
+      },
+      {
+        "tag": "R-101",
+        "nombre": "Tambor sapecador rotativo",
+        "simbolo": "reactor",
+        "area_id": "A100",
+        "x": 330,
+        "y": 220,
+        "temperatura_op": "400 -> 550 °C (20–30 s)",
+        "presion_op": "1,01 bar",
+        "reaccion": "PPO/POD activa --(450 °C, 25 s)--> PPO/POD inactivada + vapor flash",
+        "condicion_critica": "Choque térmico inmediato para frenar pardeamiento enzimático sin carbonizar la hoja",
+        "descripcion": "Tambor rotativo de contacto directo donde la hoja verde pierde 20–30% de masa como vapor y fija su color verde al desnaturalizar la polifenoloxidasa.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI / INYM · Sapecado de Ilex paraguariensis"
+      },
+      {
+        "tag": "D-101",
+        "nombre": "Secadero de cinta continua",
+        "simbolo": "dryer_bed",
+        "area_id": "A100",
+        "x": 580,
+        "y": 220,
+        "temperatura_op": "90 -> 110 °C (3–6 h)",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Humedad final 3–5% b.h. con flujo uniforme de aire caliente",
+        "descripcion": "Secadero multipiso de cinta metálica donde la hoja sapecada reduce su humedad de ~45% a 3–5%, saliendo lista para canchado.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI / INYM · Secanza en cinta continua (rendimiento ~3:1)"
+      },
+      {
+        "tag": "S-201",
+        "nombre": "Cámara de estacionamiento",
+        "simbolo": "tank",
+        "area_id": "A200",
+        "x": 835,
+        "y": 220,
+        "temperatura_op": "50 -> 60 °C (30–60 d) o amb.",
+        "presion_op": "1,01 bar",
+        "reaccion": "Clorofilas a/b -> Feofitinas + evolución no enzimática de aroma",
+        "condicion_critica": "Control higroscópico para estabilidad microbiológica (<9,5% H2O)",
+        "descripcion": "Cámara climatizada (30–60 días) o depósito natural (9–18 meses) donde la yerba canchada madura su perfil sensorial y color verde olivo.",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM / CONICET UNaM · Estacionamiento acelerado y natural"
+      },
+      {
+        "tag": "M-301",
+        "nombre": "Molino y zarandas vibratorias",
+        "simbolo": "mill_gin",
+        "area_id": "A300",
+        "x": 1090,
+        "y": 220,
+        "temperatura_op": "25 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "CAA Art. 1194: >=65% hoja y <=35% palo en yerba con palo",
+        "descripcion": "Trituración y clasificación granulométrica en fracciones de hoja gruesa, hoja fina, polvo y palo calibrado para formular cada blend.",
+        "fuente_id": "anmat-caa-cap15-2025",
+        "cita_ubicacion": "CAA Cap. XV Art. 1194 · Tipificación legal yerba mate"
+      },
+      {
+        "tag": "X-301",
+        "nombre": "Envasado y control CAA",
+        "simbolo": "granulator",
+        "area_id": "A300",
+        "x": 1340,
+        "y": 220,
+        "temperatura_op": "22 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Humedad máx. 9,5% y extracto acuoso >=25% s.s. (CAA Art. 1195)",
+        "descripcion": "Mezclado final, control analítico y envasado automático en paquetes de 500 g/1 kg y bolsas de exportación HS 0903.00.",
+        "fuente_id": "anmat-caa-cap15-2025",
+        "cita_ubicacion": "CAA Cap. XV Art. 1195 · Parámetros analíticos obligatorios"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Hoja verde fresca (Ilex paraguariensis)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "TK-101",
+        "puntos": [
+          [
+            35,
+            220
+          ],
+          [
+            72,
+            220
+          ]
+        ],
+        "flag_pos": [
+          52,
+          198
+        ],
+        "especies": "Hoja verde + ramas finas (~65% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3000,
+          "unidad": "kg/t canchada"
+        },
+        "nota_tecnica": "Ingreso diario de zafra (abril–septiembre) y zafriña en secaderos de Misiones y Corrientes.",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM · Relación industrial ~3 kg hoja verde por kg de yerba canchada"
+      },
+      {
+        "numero": 2,
+        "nombre": "Hoja verde dosificada a sapecado",
+        "tipo": "proceso",
+        "origen_tag": "TK-101",
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            158,
+            220
+          ],
+          [
+            285,
+            220
+          ]
+        ],
+        "flag_pos": [
+          222,
+          198
+        ],
+        "especies": "Hoja verde dosificada (~65% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3000,
+          "unidad": "kg/t canchada"
+        },
+        "nota_tecnica": "Alimentación continua por cinta al tambor rotativo sapecador.",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM · Dosificación a sapecador"
+      },
+      {
+        "numero": 3,
+        "nombre": "Chips de biomasa forestal implantada",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "F-101",
+        "puntos": [
+          [
+            120,
+            440
+          ],
+          [
+            285,
+            440
+          ]
+        ],
+        "flag_pos": [
+          200,
+          418
+        ],
+        "especies": "Chips pino/eucalipto (biomasa renovable)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1900,
+          "unidad": "kg/t canchada"
+        },
+        "nota_tecnica": "Sustitución de leña nativa por chips de forestaciones implantadas del NEA.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI / FAO PROBIOMASA (~1,9 kg biomasa / kg canchada)"
+      },
+      {
+        "numero": 4,
+        "nombre": "Gases calientes a sapecador",
+        "tipo": "proceso",
+        "origen_tag": "F-101",
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            330,
+            395
+          ],
+          [
+            330,
+            265
+          ]
+        ],
+        "flag_pos": [
+          352,
+          330
+        ],
+        "especies": "Gases de combustión limpia",
+        "fase": "Gas",
+        "temperatura_c": "450 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Choque térmico directo durante 20–30 s para inactivación enzimática instantánea.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI / INYM · Sapecado térmico"
+      },
+      {
+        "numero": 5,
+        "nombre": "Aire caliente a secadero de cinta",
+        "tipo": "proceso",
+        "origen_tag": "F-101",
+        "destino_tag": "D-101",
+        "puntos": [
+          [
+            375,
+            440
+          ],
+          [
+            580,
+            440
+          ],
+          [
+            580,
+            265
+          ]
+        ],
+        "flag_pos": [
+          480,
+          418
+        ],
+        "especies": "Aire caliente indirecto/diluido",
+        "fase": "Gas",
+        "temperatura_c": "100 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Flujo convectivo en contracorriente a través de las cintas perforadas.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI · Secanza continua de yerba mate"
+      },
+      {
+        "numero": 6,
+        "nombre": "Hoja sapecada (PPO inactivada)",
+        "tipo": "proceso",
+        "origen_tag": "R-101",
+        "destino_tag": "D-101",
+        "puntos": [
+          [
+            375,
+            220
+          ],
+          [
+            535,
+            220
+          ]
+        ],
+        "flag_pos": [
+          455,
+          198
+        ],
+        "especies": "Hoja sapecada (~45% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "65 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 2250,
+          "unidad": "kg/t canchada"
+        },
+        "nota_tecnica": "Pérdida de 25% de masa por evaporación flash en el tambor sapecador.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI / INYM · Balance de humedad"
+      },
+      {
+        "numero": 7,
+        "nombre": "Vapor de agua y gases de secanza",
+        "tipo": "emision",
+        "origen_tag": "D-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            580,
+            175
+          ],
+          [
+            580,
+            95
+          ]
+        ],
+        "flag_pos": [
+          604,
+          130
+        ],
+        "especies": "H2O vapor + aire húmedo + CO2 biogénico",
+        "fase": "Gas",
+        "temperatura_c": "75 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1250,
+          "unidad": "kg H2O/t canchada"
+        },
+        "nota_tecnica": "Evaporación controlada de humedad ligada de la hoja hasta 3–5% residual.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI · Balance hídrico de secanza"
+      },
+      {
+        "numero": 8,
+        "nombre": "Yerba canchada seca a estacionamiento",
+        "tipo": "proceso",
+        "origen_tag": "D-101",
+        "destino_tag": "S-201",
+        "puntos": [
+          [
+            625,
+            220
+          ],
+          [
+            790,
+            220
+          ]
+        ],
+        "flag_pos": [
+          708,
+          198
+        ],
+        "especies": "Yerba canchada (3–5% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "40 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t canchada"
+        },
+        "nota_tecnica": "Triturado grueso previo a big-bags o silos de estacionamiento.",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM · Canchado y transferencia a estacionamiento"
+      },
+      {
+        "numero": 9,
+        "nombre": "Yerba canchada estacionada",
+        "tipo": "proceso",
+        "origen_tag": "S-201",
+        "destino_tag": "M-301",
+        "puntos": [
+          [
+            880,
+            220
+          ],
+          [
+            1045,
+            220
+          ]
+        ],
+        "flag_pos": [
+          962,
+          198
+        ],
+        "especies": "Yerba estacionada (6–8% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Perfil de color olivo y amargor estabilizado tras maduración.",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM · Estacionamiento de yerba canchada"
+      },
+      {
+        "numero": 10,
+        "nombre": "Blend tipificado CAA Art. 1194",
+        "tipo": "proceso",
+        "origen_tag": "M-301",
+        "destino_tag": "X-301",
+        "puntos": [
+          [
+            1135,
+            220
+          ],
+          [
+            1295,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1215,
+          198
+        ],
+        "especies": "Hoja >=65% + palo <=35% + polvo",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 980,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Cumple especificación legal CAA Art. 1194 para yerba mate elaborada con palo.",
+        "fuente_id": "anmat-caa-cap15-2025",
+        "cita_ubicacion": "CAA Cap. XV Art. 1194"
+      },
+      {
+        "numero": 11,
+        "nombre": "Palo grueso descartado (biomasa / compost)",
+        "tipo": "subproducto",
+        "origen_tag": "M-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1090,
+            265
+          ],
+          [
+            1090,
+            390
+          ]
+        ],
+        "flag_pos": [
+          1116,
+          330
+        ],
+        "especies": "Palo grueso leñoso y polvillo de aspiración",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 20,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Aprovechado como compost orgánico o biomasa calórica interna.",
+        "fuente_id": "las-marias-web-2026",
+        "cita_ubicacion": "Economía circular / compostaje en complejos yerbateros NEA"
+      },
+      {
+        "numero": 12,
+        "nombre": "Yerba mate elaborada envasada (HS 0903.00)",
+        "tipo": "proceso",
+        "origen_tag": "X-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1385,
+            220
+          ],
+          [
+            1455,
+            220
+          ]
+        ],
+        "flag_pos": [
+          1420,
+          198
+        ],
+        "especies": "Yerba mate elaborada (<=9,5% H2O, ext. >=25%)",
+        "fase": "Sólido",
+        "temperatura_c": "22 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 980,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Salida de molino nacional 2025: 324.769 t (INYM); exportación HS 0903.00 USD 100,22 M (UN Comtrade).",
+        "fuente_id": "inym-estadisticas-2025",
+        "cita_ubicacion": "INYM 2025 y UN Comtrade HS 0903.00"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-ym-1",
+        "equipo_tag": "S-201",
+        "etiqueta": "Aire 55 °C",
+        "direccion": "entrada",
+        "x": 835,
+        "y": 120,
+        "dx": 0,
+        "dy": 55
+      },
+      {
+        "id": "srv-ym-2",
+        "equipo_tag": "M-301",
+        "etiqueta": "Energía eléctrica",
+        "direccion": "entrada",
+        "x": 1090,
+        "y": 120,
+        "dx": 0,
+        "dy": 55
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-ym-in1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Hoja verde fresca (65% H2O)",
+        "formula": "Ilex paraguariensis",
+        "cantidad_masa": "3.000 kg/t canchada",
+        "cantidad_molar": null,
+        "fraccion_pureza": "~65% H2O (Misiones ~88% / Corrientes ~12%)",
+        "corriente_num": 1,
+        "y": 220,
+        "nota": "Cosecha de hoja verde con ramas finas",
+        "fuente_id": "inym-estadisticas-2025"
+      },
+      {
+        "id": "bl-ym-in2",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Chips de biomasa forestal",
+        "formula": "(C6H10O5)n",
+        "cantidad_masa": "1.900 kg/t canchada",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Pino/eucalipto implantado",
+        "corriente_num": 3,
+        "y": 440,
+        "nota": "Combustible renovable en quemador automatizado",
+        "fuente_id": "inti-argentina-portal"
+      },
+      {
+        "id": "bl-ym-out1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Yerba mate elaborada (HS 0903.00)",
+        "formula": "Ilex paraguariensis",
+        "cantidad_masa": "980 kg/t canchada",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Hoja >=65%, palo <=35%, H2O <=9,5%",
+        "corriente_num": 12,
+        "y": 220,
+        "nota": "Cumple CAA Art. 1194–1195",
+        "fuente_id": "anmat-caa-cap15-2025"
+      },
+      {
+        "id": "bl-ym-out2",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Vapor de agua y gases de secanza",
+        "formula": "H2O (v) + CO2 biog.",
+        "cantidad_masa": "1.250 kg H2O/t secanza",
+        "cantidad_molar": null,
+        "fraccion_pureza": "75 °C aire húmedo",
+        "corriente_num": 7,
+        "y": 120,
+        "nota": "Evaporación controlada de humedad ligada",
+        "fuente_id": "inti-argentina-portal"
+      }
+    ]
+  },
+  {
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "producto_id": "yerba-mate-te",
+    "titulo": "PFD · Elaboración Industrial de Té Negro CTC (Marchitado, Oxidación Enzimática y FBD)",
+    "norma_simbologia": "ISO 10628 / CAA Cap. XV Art. 1185–1189",
+    "base_calculo": "1.000 kg de té negro seco grado exportación (HS 0902.40) a partir de ~4.300 kg de brote tierno de Camellia sinensis",
+    "resumen_tecnico": "Elaboración industrial de té negro CTC en Misiones (>95%) y NE de Corrientes: marchitado en artesas, disrupción celular CTC, oxidación enzimática controlada de catequinas a teaflavinas/tearubiginas y frenado en lecho fluidizado (FBD).",
+    "nota_metodologica": "Parámetros trazados a CAA Cap. XV Art. 1185–1189, Ministerio del Agro de Misiones, EU FDM BREF y UN Comtrade HS 0902.40 (2025).",
+    "canvas_width": 1480,
+    "canvas_height": 600,
+    "secciones": [
+      {
+        "area_id": "T100",
+        "titulo": "ÁREA 100 · RECEPCIÓN, MARCHITADO Y CORTE CTC",
+        "x": 25,
+        "y": 40,
+        "width": 590,
+        "height": 520
+      },
+      {
+        "area_id": "T200",
+        "titulo": "ÁREA 200 · OXIDACIÓN ENZIMÁTICA Y SECADO FBD",
+        "x": 635,
+        "y": 40,
+        "width": 470,
+        "height": 520
+      },
+      {
+        "area_id": "T300",
+        "titulo": "ÁREA 300 · CLASIFICACIÓN Y EXPORTACIÓN",
+        "x": 1125,
+        "y": 40,
+        "width": 330,
+        "height": 520
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "TK-101",
+        "nombre": "Tolva aireada de brotes",
+        "simbolo": "tank",
+        "area_id": "T100",
+        "x": 115,
+        "y": 240,
+        "temperatura_op": "24 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Aireación inmediata para evitar calentamiento y oxidación descontrolada previa",
+        "descripcion": "Recepción de brotes apicales frescos (1 brote + 2 hojas tiernas, ~78% H2O) cosechados en Misiones y NE de Corrientes.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Ministerio del Agro de Misiones · Recepción de brote verde"
+      },
+      {
+        "tag": "D-101",
+        "nombre": "Artesas de marchitado",
+        "simbolo": "dryer_bed",
+        "area_id": "T100",
+        "x": 315,
+        "y": 240,
+        "temperatura_op": "25 -> 35 °C (12–18 h)",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Deshidratación suave de ~78% a ~68% H2O para dar flexibilidad al brote",
+        "descripcion": "Túneles/artesas con aire forzado que reducen la turgencia del brote verde y aumentan la permeabilidad de membranas antes del corte CTC.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Ministerio del Agro de Misiones · Marchitado de té"
+      },
+      {
+        "tag": "M-101",
+        "nombre": "Banco de rodillos CTC",
+        "simbolo": "mill_gin",
+        "area_id": "T100",
+        "x": 520,
+        "y": 240,
+        "temperatura_op": "25 -> 30 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Disrupción celular uniforme (Crush-Tear-Curl) sin sobrecalentamiento",
+        "descripcion": "Rodillos metálicos dentados contra-rotativos que liberan catequinas y polifenoloxidasa formando una masa homogénea (dhool).",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Ministerio del Agro de Misiones · Tecnología CTC de exportación"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Cámara de oxidación aeróbica",
+        "simbolo": "reactor",
+        "area_id": "T200",
+        "x": 740,
+        "y": 240,
+        "temperatura_op": "25 -> 30 °C (90–120 min)",
+        "presion_op": "1,01 bar",
+        "reaccion": "Catequinas + O2 --(PPO)--> o-Quinonas -> Teaflavinas (TF) + Tearubiginas (TR)",
+        "condicion_critica": "95–100% HR constante para evitar desecación superficial del dhool",
+        "descripcion": "Reactor bioquímico aeróbico en banda donde la PPO cataliza la formación controlada de teaflavinas y tearubiginas responsables del color cobrizo y sabor.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF y protocolos INTA Cerro Azul · Oxidación enzimática"
+      },
+      {
+        "tag": "F-201",
+        "nombre": "Generador aire caliente (biomasa)",
+        "simbolo": "furnace",
+        "area_id": "T200",
+        "x": 980,
+        "y": 440,
+        "temperatura_op": "110 °C (aire limpio indirecto)",
+        "presion_op": "1,01 bar",
+        "reaccion": "Biomasa forestal + O2 -> CO2 biogénico + H2O + Q (intercambiador indirecto)",
+        "condicion_critica": "Calentamiento indirecto libre de humo para preservar pureza sensorial del té",
+        "descripcion": "Caldera / intercambiador a chips forestales que entrega aire limpio a 95–115 °C al lecho fluidizado FBD.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF · Generación térmica limpia para secado alimentario"
+      },
+      {
+        "tag": "D-201",
+        "nombre": "Secador de lecho fluidizado (FBD)",
+        "simbolo": "dryer_bed",
+        "area_id": "T200",
+        "x": 980,
+        "y": 240,
+        "temperatura_op": "95 -> 115 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": "PPO activa --(T > 95 °C)--> PPO desnaturalizada + Té negro seco (3–4% H2O)",
+        "condicion_critica": "Frenado térmico instantáneo en la relación óptima TF/TR sin quemar polifenoles",
+        "descripcion": "Lecho fluidizado con aire caliente generado con biomasa que detiene la oxidación enzimática y fija la humedad final en 3–4%.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF · Secado de té en lecho fluidizado"
+      },
+      {
+        "tag": "X-301",
+        "nombre": "Separador electrostático y tamices",
+        "simbolo": "separator",
+        "area_id": "T300",
+        "x": 1275,
+        "y": 240,
+        "temperatura_op": "22 °C",
+        "presion_op": "1,01 bar",
+        "reaccion": null,
+        "condicion_critica": "Remoción de fibra y clasificación en BP, PF, Fannings y Dust (CAA Art. 1185)",
+        "descripcion": "Rodillos electrostáticos separan fibra celulósica liviana y zarandas clasifican los grados comerciales para bolsas multipliego >3 kg de exportación.",
+        "fuente_id": "anmat-caa-cap15-2025",
+        "cita_ubicacion": "CAA Cap. XV Art. 1185–1189 y UN Comtrade HS 0902.40"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Brote fresco Camellia sinensis (~78% H2O)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "TK-101",
+        "puntos": [
+          [
+            35,
+            240
+          ],
+          [
+            72,
+            240
+          ]
+        ],
+        "flag_pos": [
+          52,
+          218
+        ],
+        "especies": "1 brote apical + 2 hojas tiernas (~78% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "24 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 4300,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Cosecha mecanizada en Misiones (~95%) y NE de Corrientes (~5%).",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Ministerio del Agro de Misiones · Relación brote verde a té seco (~4,3:1)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Brotes dosificados a marchitado",
+        "tipo": "proceso",
+        "origen_tag": "TK-101",
+        "destino_tag": "D-101",
+        "puntos": [
+          [
+            158,
+            240
+          ],
+          [
+            270,
+            240
+          ]
+        ],
+        "flag_pos": [
+          214,
+          218
+        ],
+        "especies": "Brotes frescos aireados (~78% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "24 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 4300,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Distribución en capa uniforme sobre las artesas perforadas.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Ministerio del Agro de Misiones"
+      },
+      {
+        "numero": 3,
+        "nombre": "Vapor de marchitado",
+        "tipo": "emision",
+        "origen_tag": "D-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            315,
+            195
+          ],
+          [
+            315,
+            115
+          ]
+        ],
+        "flag_pos": [
+          338,
+          152
+        ],
+        "especies": "Aire húmedo",
+        "fase": "Gas",
+        "temperatura_c": "30 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1300,
+          "unidad": "kg H2O/t té seco"
+        },
+        "nota_tecnica": "Pérdida de agua libre durante 12–18 h en artesas.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Balance hídrico de marchitado"
+      },
+      {
+        "numero": 4,
+        "nombre": "Hoja marchitada flexible (~68% H2O)",
+        "tipo": "proceso",
+        "origen_tag": "D-101",
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            360,
+            240
+          ],
+          [
+            475,
+            240
+          ]
+        ],
+        "flag_pos": [
+          418,
+          218
+        ],
+        "especies": "Camellia sinensis marchitada (~68% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "28 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3000,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Lista para disrupción mecánica en rodillos dentados CTC.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Ministerio del Agro de Misiones"
+      },
+      {
+        "numero": 5,
+        "nombre": "Dhool macerado CTC",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            565,
+            240
+          ],
+          [
+            695,
+            240
+          ]
+        ],
+        "flag_pos": [
+          630,
+          218
+        ],
+        "especies": "Tejido macerado con catequinas + PPO expuesta",
+        "fase": "Sólido",
+        "temperatura_c": "28 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3000,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Inicio inmediato de la reacción aeróbica al romperse la compartimentación celular.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Protocolo CTC"
+      },
+      {
+        "numero": 6,
+        "nombre": "Té oxidado cobrizo (TF + TR)",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "D-201",
+        "puntos": [
+          [
+            785,
+            240
+          ],
+          [
+            935,
+            240
+          ]
+        ],
+        "flag_pos": [
+          860,
+          218
+        ],
+        "especies": "Dhool oxidado rico en teaflavinas y tearubiginas",
+        "fase": "Sólido",
+        "temperatura_c": "28 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 3000,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Perfil de alta limpidez en frío valorado para iced tea en EE. UU.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF y protocolos INTA Cerro Azul"
+      },
+      {
+        "numero": 7,
+        "nombre": "Chips de biomasa a caldera térmica",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            740,
+            440
+          ],
+          [
+            935,
+            440
+          ]
+        ],
+        "flag_pos": [
+          835,
+          418
+        ],
+        "especies": "Chips de madera implantada",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Combustible renovable para calefacción indirecta del secador FBD.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 8,
+        "nombre": "Aire caliente limpio a lecho fluidizado",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "D-201",
+        "puntos": [
+          [
+            980,
+            395
+          ],
+          [
+            980,
+            285
+          ]
+        ],
+        "flag_pos": [
+          1004,
+          340
+        ],
+        "especies": "Aire caliente indirecto libre de humo",
+        "fase": "Gas",
+        "temperatura_c": "110 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Fluidiza el té oxidado y desnaturaliza instantáneamente la PPO.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF · Secado FBD"
+      },
+      {
+        "numero": 9,
+        "nombre": "Aire húmedo de secado FBD",
+        "tipo": "emision",
+        "origen_tag": "D-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            980,
+            195
+          ],
+          [
+            980,
+            115
+          ]
+        ],
+        "flag_pos": [
+          1004,
+          152
+        ],
+        "especies": "Vapor de agua + aire de escape",
+        "fase": "Gas",
+        "temperatura_c": "75 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 2000,
+          "unidad": "kg H2O/t té seco"
+        },
+        "nota_tecnica": "Evaporación rápida en lecho fluidizado para frenar PPO.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "Balance hídrico FBD"
+      },
+      {
+        "numero": 10,
+        "nombre": "Té negro seco estabilizado (3–4% H2O)",
+        "tipo": "proceso",
+        "origen_tag": "D-201",
+        "destino_tag": "X-301",
+        "puntos": [
+          [
+            1025,
+            240
+          ],
+          [
+            1230,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1128,
+          218
+        ],
+        "especies": "Té negro CTC seco (3–4% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t té seco"
+        },
+        "nota_tecnica": "Oxidación detenida; listo para clasificación granulométrica y limpieza electrostática.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF"
+      },
+      {
+        "numero": 11,
+        "nombre": "Fibra celulósica separada",
+        "tipo": "subproducto",
+        "origen_tag": "X-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1275,
+            285
+          ],
+          [
+            1275,
+            415
+          ]
+        ],
+        "flag_pos": [
+          1302,
+          355
+        ],
+        "especies": "Fibra liviana de tallo (rechazo electrostático)",
+        "fase": "Sólido",
+        "temperatura_c": "22 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 30,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Revalorizada como compost o biocombustible.",
+        "fuente_id": "agro-misiones-portal-2026",
+        "cita_ubicacion": "Clasificación electrostática"
+      },
+      {
+        "numero": 12,
+        "nombre": "Té negro clasificado exportación (HS 0902.40)",
+        "tipo": "proceso",
+        "origen_tag": "X-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1320,
+            240
+          ],
+          [
+            1448,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1384,
+          218
+        ],
+        "especies": "Grados BP, PF, Fannings y Dust (3–4% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "22 °C",
+        "presion_bar": "1,01 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 970,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Exportación argentina 2025 HS 0902.40: 51.537 t / USD 55,15 M FOB (UN Comtrade).",
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 0902.40"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-te-1",
+        "equipo_tag": "R-201",
+        "etiqueta": "Aire 95% HR",
+        "direccion": "entrada",
+        "x": 740,
+        "y": 125,
+        "dx": 0,
+        "dy": 70
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-te-in1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Brote verde Camellia sinensis",
+        "formula": "Camellia sinensis",
+        "cantidad_masa": "4.300 kg/t té seco",
+        "cantidad_molar": null,
+        "fraccion_pureza": "~78% H2O (Misiones >95%)",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": "1 brote apical + 2 hojas tiernas",
+        "fuente_id": "agro-misiones-portal-2026"
+      },
+      {
+        "id": "bl-te-in2",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Chips forestales (aire limpio FBD)",
+        "formula": "(C6H10O5)n",
+        "cantidad_masa": "Sin datos",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Calefacción indirecta 110 °C",
+        "corriente_num": 7,
+        "y": 440,
+        "nota": "Libre de humo para calidad sensorial",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "bl-te-out1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Té negro clasificado (HS 0902.40)",
+        "formula": "TF + TR (3-4% H2O)",
+        "cantidad_masa": "970 kg/t té seco",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Grados BP/PF/Fannings/Dust (CAA Art. 1185)",
+        "corriente_num": 12,
+        "y": 240,
+        "nota": "Exportación a granel (>3 kg) liderada por EE. UU.",
+        "fuente_id": "anmat-caa-cap15-2025"
+      },
+      {
+        "id": "bl-te-out2",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Fibra celulósica separada",
+        "formula": "(C6H10O5)n",
+        "cantidad_masa": "30 kg/t té seco",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Rechazo electrostático",
+        "corriente_num": 11,
+        "y": 380,
+        "nota": "Aprovechable como compost o biomasa",
+        "fuente_id": "agro-misiones-portal-2026"
+      },
+      {
+        "id": "bl-te-out3",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Aire húmedo de secado FBD",
+        "formula": "H2O (v)",
+        "cantidad_masa": "2.000 kg H2O/t té seco",
+        "cantidad_molar": null,
+        "fraccion_pureza": "75 °C salida ciclón",
+        "corriente_num": 9,
+        "y": 120,
+        "nota": "Evaporación de frenado enzimático",
+        "fuente_id": "eu-bref-fdm"
+      }
+    ]
   }
 ]

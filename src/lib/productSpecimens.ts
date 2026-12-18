@@ -419,6 +419,19 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "sha256": "sha256:8728e2b35a690e9776e417723c8977722d10ada79fd95e6b756a181660dc54ce",
     "sourceLabel": "Estudio Atlas Químico",
     "sourceUrl": "local://studio/azucar-cana-cogeneracion"
+  },
+  "yerba-mate-te": {
+    "productoId": "yerba-mate-te",
+    "nombre": "Yerba mate y té industrial",
+    "webp": "/images/productos/yerba-mate-te.webp",
+    "png": "/images/productos/yerba-mate-te.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Yerba mate elaborada con palo junto a hojas oxidadas de té negro industrial y hojas frescas de Ilex paraguariensis",
+    "sha256": "sha256:039a066be1d6394a21e87414422f6fd0c96ca12d546296a320417e568fc57e8c",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/yerba-mate-te"
   }
 };
 

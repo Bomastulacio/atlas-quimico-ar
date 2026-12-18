@@ -7060,5 +7060,269 @@
       "cita_ubicacion": "EU FDM BREF",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "ym-c1",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "origen_paso_id": "ym-p1",
+    "destino_paso_id": "ym-p2",
+    "corriente_nombre": "Hoja sapecada (PPO inactivada, 45% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 2250,
+      "unidad": "kg/t canchada",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inti-argentina-portal",
+        "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+        "url": "https://www.argentina.gob.ar/inti",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+        "cita_ubicacion": "Balance de humedad sapecado -> secanza",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inti-argentina-portal",
+      "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+      "url": "https://www.argentina.gob.ar/inti",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+      "cita_ubicacion": "INTI / INYM",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ym-c2",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "origen_paso_id": "ym-p2",
+    "destino_paso_id": "ym-p3",
+    "corriente_nombre": "Yerba mate canchada seca (3-5% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1000,
+      "unidad": "kg/t canchada",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inti-argentina-portal",
+        "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+        "url": "https://www.argentina.gob.ar/inti",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+        "cita_ubicacion": "Rendimiento 3:1 hoja verde a canchada",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inti-argentina-portal",
+      "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+      "url": "https://www.argentina.gob.ar/inti",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+      "cita_ubicacion": "INTI / INYM",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ym-c3",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "origen_paso_id": "ym-p3",
+    "destino_paso_id": "ym-p4",
+    "corriente_nombre": "Yerba canchada estacionada",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1000,
+      "unidad": "kg/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inym-estadisticas-2025",
+        "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+        "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+        "cita_ubicacion": "INYM · Salida de cámara/depósito a molino",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inym-estadisticas-2025",
+      "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+      "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+      "cita_ubicacion": "INYM",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "ym-c4",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "origen_paso_id": "ym-p4",
+    "destino_paso_id": "ym-p5",
+    "corriente_nombre": "Blend tipificado CAA (>=65% hoja, <=35% palo)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 980,
+      "unidad": "kg/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "anmat-caa-cap15-2025",
+        "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+        "cita_ubicacion": "CAA Cap. XV Art. 1194",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "anmat-caa-cap15-2025",
+      "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+      "cita_ubicacion": "CAA Cap. XV Art. 1194",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "te-c1",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "origen_paso_id": "te-p1",
+    "destino_paso_id": "te-p2",
+    "corriente_nombre": "Hoja marchitada flexible (~68% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 3000,
+      "unidad": "kg/t té seco",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "agro-misiones-portal-2026",
+        "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+        "url": "https://agro.misiones.gob.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+        "cita_ubicacion": "Balance marchitado té",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "agro-misiones-portal-2026",
+      "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+      "url": "https://agro.misiones.gob.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+      "cita_ubicacion": "Ministerio del Agro de Misiones",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "te-c2",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "origen_paso_id": "te-p2",
+    "destino_paso_id": "te-p3",
+    "corriente_nombre": "Dhool macerado CTC (catequinas + PPO)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 3000,
+      "unidad": "kg/t té seco",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "agro-misiones-portal-2026",
+        "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+        "url": "https://agro.misiones.gob.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+        "cita_ubicacion": "Salida rodillos CTC",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "agro-misiones-portal-2026",
+      "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+      "url": "https://agro.misiones.gob.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+      "cita_ubicacion": "Ministerio del Agro de Misiones",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "te-c3",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "origen_paso_id": "te-p3",
+    "destino_paso_id": "te-p4",
+    "corriente_nombre": "Té oxidado cobrizo (TF + TR)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 3000,
+      "unidad": "kg/t té seco",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Salida cámara de oxidación aeróbica",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "te-c4",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "origen_paso_id": "te-p4",
+    "destino_paso_id": "te-p5",
+    "corriente_nombre": "Té negro seco estabilizado (3-4% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1000,
+      "unidad": "kg/t té seco",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Salida secador lecho fluidizado FBD",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
   }
 ]

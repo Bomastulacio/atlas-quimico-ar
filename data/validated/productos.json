@@ -308,5 +308,15 @@
     "descripcion_corta": "Industrialización sucroenergética de caña de azúcar mediante extracción, clarificación, evaporación quíntuple efecto, cristalización al vacío en tachos y cogeneración de vapor y electricidad de alta presión con bagazo.",
     "mdx_slug": "azucar-cana-cogeneracion",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "yerba-mate-te",
+    "nombre": "Yerba mate y té industrial",
+    "categoria": "agroindustria",
+    "formula_quimica": "Ilex paraguariensis · Camellia sinensis",
+    "icono_id": "yerba-mate-te",
+    "descripcion_corta": "Industrialización térmica y bioquímica de infusiones del NEA: sapecado de choque térmico (450 °C), secanza con chips de biomasa forestal, estacionamiento controlado y molienda de yerba mate (CAA Art. 1194), junto al marchitado, corte CTC, oxidación enzimática de catequinas a teaflavinas y secado en lecho fluidizado de té negro de exportación.",
+    "mdx_slug": "yerba-mate-te",
+    "estado_mvp": "validado"
   }
 ]

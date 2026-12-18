@@ -2792,5 +2792,181 @@
     "hash": "sha256:8dc1e496628b9cf320859ed277bb5e2a05b7542a72fe2f324f29a02a592e1609",
     "archivo_raw": null,
     "notas": "Denominación oficial verificada en BCRA: COMPAÑIA AZUCARERA LOS BALCANES SA."
+  },
+  {
+    "fuente_id": "bcra-cuit-establecimiento-las-marias-sacifa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50183535-4 (Establecimiento Las Marías S.A.C.I.F.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30501835354",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:366abec43af7ed8b4054dcabe0991aae74f6f108a5c570cbb16296cc175666fa",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: ESTABLECIMIENTO LAS MARIAS S A C I F A."
+  },
+  {
+    "fuente_id": "bcra-cuit-cooperativa-colonia-liebig-ltda",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-51091471-2 (Cooperativa Agrícola de la Colonia Liebig Ltda.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30510914712",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:c08eae33c300ae0ea74c666cd529f940932999bd1f52d2713c84d3693bd195ab",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: COOPERATIVA AGRICOLA DE LA COLONIA LIEBIG LTDA."
+  },
+  {
+    "fuente_id": "bcra-cuit-molinos-rio-de-la-plata-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50085862-8 (Molinos Río de la Plata S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500858628",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:f81b8c5724d2201e1777b6a7e6bd73ed769680e9f54ed76a7317b447f42daa37",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: MOLINOS RIO DE LA PLATA S A."
+  },
+  {
+    "fuente_id": "bcra-cuit-productores-santo-pipo-scl",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50351066-5 (Productores de Yerba Mate de Santo Pipó S.C.L.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30503510665",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:f35fe6ac3ada4f05dddfc1a9e1759fde963d34064ad9abdf8cf19a46860636cd",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: PRODUCTORES DE YERBA MATE DE SANTO PIPO SCL."
+  },
+  {
+    "fuente_id": "bcra-cuit-klimiuk-hermanos-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 33-71124474-9 (Klimiuk Hermanos S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/33711244749",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:304c10a0f8fc86ccc1123822d7ed6b12aba7da694e129fddca79382f66020724",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: KLIMIUK HERMANOS S. A."
+  },
+  {
+    "fuente_id": "las-marias-web-2026",
+    "nombre": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+    "organismo": "Establecimiento Las Marías S.A.C.I.F.A.",
+    "tipo": "empresa",
+    "url": "https://www.lasmarias.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+    "archivo_raw": null,
+    "notas": "Complejo agroindustrial en RN 14 Km 739, Gobernador Virasoro (Corrientes): yerba mate (Taragüi, Unión, Mañanita, La Merced) y té negro/verde con secanza a chips de biomasa forestal."
+  },
+  {
+    "fuente_id": "cooperativa-liebig-web-2026",
+    "nombre": "Cooperativa Agrícola de la Colonia Liebig Ltda.: planta industrial Yerba Mate Playadito",
+    "organismo": "Cooperativa Agrícola de la Colonia Liebig Ltda.",
+    "tipo": "empresa",
+    "url": "https://cooperativaliebig.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:f8050ef4681cdf39fd28e566c2a7203e9f3ae0ea434becf6c035382c6c6947dc",
+    "archivo_raw": null,
+    "notas": "Planta de molienda y envasado de yerba mate Playadito y Liebig Original en Colonia Liebig, Ituzaingó (Corrientes)."
+  },
+  {
+    "fuente_id": "molinos-web-2026",
+    "nombre": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+    "organismo": "Molinos Río de la Plata S.A. (BYMA: MOLI)",
+    "tipo": "empresa",
+    "url": "https://www.molinos.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+    "archivo_raw": null,
+    "notas": "Emisor CNV/BYMA (MOLI). Operación de infusiones y yerba mate en la zona de San José / Apóstoles (Misiones)."
+  },
+  {
+    "fuente_id": "molinos-ypfluz-ppa-2023",
+    "nombre": "Molinos Río de la Plata: acuerdo de abastecimiento eléctrico renovable con YPF Luz para 9 plantas industriales",
+    "organismo": "Molinos Río de la Plata S.A. / YPF Energía Eléctrica S.A.",
+    "tipo": "empresa",
+    "url": "https://www.molinos.com.ar/molinos-rio-de-la-plata-abastecera-nueve-de-sus-plantas-industriales-con-energia-renovable-de-ypf-luz/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:477de9ca7d23e82138599e1299c85d0fc0c309cbfc5d6db9394370fe94b62c9e",
+    "archivo_raw": null,
+    "notas": "Comunicado oficial de PPA MATER de energía solar entre YPF Luz y Molinos Río de la Plata S.A. para nueve plantas industriales en Argentina."
+  },
+  {
+    "fuente_id": "pipore-web-2026",
+    "nombre": "Productores de Yerba Mate de Santo Pipó S.C.L. (Piporé): planta industrial y exportaciones",
+    "organismo": "Productores de Yerba Mate de Santo Pipó S.C.L.",
+    "tipo": "empresa",
+    "url": "https://www.pipore.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:030485ceb7b90a322d20a6f28a621e1b6a49a7f478793a430023816c085ddacd",
+    "archivo_raw": null,
+    "notas": "Sitio oficial de Piporé: cooperativa de Santo Pipó (San Ignacio, Misiones) con más de 5.000 toneladas exportadas hacia 17 países."
+  },
+  {
+    "fuente_id": "klimiuk-web-2026",
+    "nombre": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+    "organismo": "Klimiuk Hermanos S.A.",
+    "tipo": "empresa",
+    "url": "https://www.klimiukinfusiones.com/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+    "archivo_raw": null,
+    "notas": "Complejo industrial en Campo Viera (Depto. Oberá, Misiones) especializado en té negro CTC/ortodoxo, té verde y yerba mate con certificaciones FSSC 22000 y Rainforest Alliance."
+  },
+  {
+    "fuente_id": "inym-estadisticas-2025",
+    "nombre": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+    "organismo": "Instituto Nacional de la Yerba Mate (INYM)",
+    "tipo": "oficial",
+    "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+    "archivo_raw": null,
+    "notas": "Serie anual oficial INYM 2024–2025: 889.253 t de hoja verde y 324.769 t de yerba mate elaborada a salida de molino (mercado interno + exportaciones) en 2025."
+  },
+  {
+    "fuente_id": "anmat-caa-cap15-2025",
+    "nombre": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+    "organismo": "ANMAT · Ministerio de Salud de la Nación",
+    "tipo": "oficial",
+    "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+    "archivo_raw": null,
+    "notas": "Normativa oficial de identidad y calidad para yerba mate (hoja >=65%, palo <=35%, humedad <=9,5%, extracto acuoso >=25%) y té negro/verde."
+  },
+  {
+    "fuente_id": "agro-misiones-portal-2026",
+    "nombre": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+    "organismo": "Ministerio del Agro y la Producción de la Provincia de Misiones",
+    "tipo": "oficial",
+    "url": "https://agro.misiones.gob.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+    "archivo_raw": null,
+    "notas": "Portal oficial provincial que registra la concentración >95% de la superficie y elaboración tealera argentina en Misiones y la zafra tealera."
+  },
+  {
+    "fuente_id": "uncomtrade-yerba-te-2025",
+    "nombre": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+    "organismo": "Naciones Unidas · UN Comtrade Database",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+    "archivo_raw": null,
+    "notas": "Comercio exterior oficial 2025 de Argentina: HS 0903.00 (USD 100,22 M X / 53.188 t) y HS 0902.40 (USD 55,15 M X / 51.537 t)."
+  },
+  {
+    "fuente_id": "uncomtrade-yerba-te-2024",
+    "nombre": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+    "organismo": "Naciones Unidas · UN Comtrade Database",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+    "archivo_raw": null,
+    "notas": "Comercio exterior oficial 2024 de Argentina: HS 0903.00 (USD 83,80 M X / 38.941 t) y HS 0902.40 (USD 64,53 M X / 56.957 t)."
   }
 ]

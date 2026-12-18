@@ -2354,5 +2354,67 @@
       "cita_ubicacion": "IPAAT Reporte Final Zafra 2024 Tucumán",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-yerba-nacional-2025",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 324769,
+      "unidad": "t yerba mate elaborada",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inym-estadisticas-2025",
+        "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+        "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+        "cita_ubicacion": "INYM cierre anual 2025: 324.769 t salida de molino (266.789 t mercado interno + 57.981 t exportaciones; 889.253 t hoja verde a secadero)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inym-estadisticas-2025",
+      "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+      "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+      "cita_ubicacion": "INYM Estadísticas cierre anual 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-yerba-nacional-2024",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 302833,
+      "unidad": "t yerba mate elaborada",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "inym-estadisticas-2025",
+        "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+        "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+        "cita_ubicacion": "INYM cierre anual 2024: 302.833 t salida de molino (258.814 t mercado interno + 44.019 t exportaciones; 986.738 t hoja verde a secadero)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "inym-estadisticas-2025",
+      "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+      "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+      "cita_ubicacion": "INYM Estadísticas cierre anual 2024",
+      "confianza": "alta"
+    }
   }
 ]

@@ -166,6 +166,14 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.seaboard.com.ar",
         "www.ledesma.com.ar",
         "www.balcanes.com.ar",
+        # Organismos y operadores auditados (Tanda Yerba mate y té industrial — NEA)
+        "inym.org.ar",
+        "agro.misiones.gob.ar",
+        "www.lasmarias.com.ar",
+        "cooperativaliebig.com.ar",
+        "www.molinos.com.ar",
+        "www.pipore.com.ar",
+        "www.klimiukinfusiones.com",
     }
 )
 

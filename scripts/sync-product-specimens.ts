@@ -242,6 +242,13 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/azucar-cana-cogeneracion',
   },
+  'yerba-mate-te': {
+    framing: 'cutout',
+    alt: 'Yerba mate elaborada con palo junto a hojas oxidadas de té negro industrial y hojas frescas de Ilex paraguariensis',
+    localPath: `${WAVE_B_DIR}/yerba_mate_black_tea_specimen_white_1797603580097.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/yerba-mate-te',
+  },
 };
 
 interface SpecimenEntry {

@@ -3357,5 +3357,190 @@
       "cita_ubicacion": "balcanes.com.ar — Complejo Industrial La Florida, Depto. Cruz Alta, Tucumán",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "las-marias-virasoro",
+    "empresa_id": "establecimiento-las-marias-sacifa",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": "18",
+    "departamento_id": "18168",
+    "nombre": "Complejo Industrial Establecimiento Las Marías (Virasoro)",
+    "localidad": "Gobernador Virasoro, Santo Tomé",
+    "lat": -28.116,
+    "lon": -56.026,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate y té",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "las-marias-web-2026",
+        "fuente": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+        "url": "https://www.lasmarias.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+        "cita_ubicacion": "lasmarias.com.ar · Capacidad nominal anual exacta no desagregada en ficha web; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-marias-web-2026",
+      "fuente": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+      "url": "https://www.lasmarias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+      "cita_ubicacion": "lasmarias.com.ar · RN 14 Km 739, Gobernador Virasoro, Corrientes",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "colonia-liebig-playadito",
+    "empresa_id": "cooperativa-colonia-liebig-ltda",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": "18",
+    "departamento_id": "18084",
+    "nombre": "Planta Industrial Cooperativa Colonia Liebig (Playadito)",
+    "localidad": "Colonia Liebig, Ituzaingó",
+    "lat": -27.916,
+    "lon": -55.822,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cooperativa-liebig-web-2026",
+        "fuente": "Cooperativa Agrícola de la Colonia Liebig Ltda.: planta industrial Yerba Mate Playadito",
+        "url": "https://cooperativaliebig.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:f8050ef4681cdf39fd28e566c2a7203e9f3ae0ea434becf6c035382c6c6947dc",
+        "cita_ubicacion": "cooperativaliebig.com.ar · Capacidad nominal exacta sujeta a memoria anual; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cooperativa-liebig-web-2026",
+      "fuente": "Cooperativa Agrícola de la Colonia Liebig Ltda.: planta industrial Yerba Mate Playadito",
+      "url": "https://cooperativaliebig.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:f8050ef4681cdf39fd28e566c2a7203e9f3ae0ea434becf6c035382c6c6947dc",
+      "cita_ubicacion": "cooperativaliebig.com.ar · Colonia Liebig, Depto. Ituzaingó, Corrientes",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "molinos-san-jose-yerba",
+    "empresa_id": "molinos-rio-de-la-plata-sa",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": "54",
+    "departamento_id": "54007",
+    "nombre": "Operación Yerbatera San José / Apóstoles (Molinos Río de la Plata)",
+    "localidad": "San José, Apóstoles",
+    "lat": -27.772,
+    "lon": -55.783,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "molinos-web-2026",
+        "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+        "url": "https://www.molinos.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+        "cita_ubicacion": "molinos.com.ar · Capacidad desagregada de infusiones no informada en portada; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "molinos-web-2026",
+      "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+      "url": "https://www.molinos.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+      "cita_ubicacion": "molinos.com.ar · Polo yerbatero San José / Apóstoles, Misiones",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "santo-pipo-pipore",
+    "empresa_id": "productores-santo-pipo-scl",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": "54",
+    "departamento_id": "54098",
+    "nombre": "Planta Industrial Piporé (Santo Pipó S.C.L.)",
+    "localidad": "Santo Pipó, San Ignacio",
+    "lat": -27.141,
+    "lon": -55.411,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pipore-web-2026",
+        "fuente": "Productores de Yerba Mate de Santo Pipó S.C.L. (Piporé): planta industrial y exportaciones",
+        "url": "https://www.pipore.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:030485ceb7b90a322d20a6f28a621e1b6a49a7f478793a430023816c085ddacd",
+        "cita_ubicacion": "pipore.com.ar · Publica >5.000 t exportadas a 17 países sin desglose de capacidad instalada total; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pipore-web-2026",
+      "fuente": "Productores de Yerba Mate de Santo Pipó S.C.L. (Piporé): planta industrial y exportaciones",
+      "url": "https://www.pipore.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:030485ceb7b90a322d20a6f28a621e1b6a49a7f478793a430023816c085ddacd",
+      "cita_ubicacion": "pipore.com.ar · Av. San Martín S/N, Santo Pipó, San Ignacio, Misiones",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "klimiuk-campo-viera-te",
+    "empresa_id": "klimiuk-hermanos-sa",
+    "producto_id": "yerba-mate-te",
+    "provincia_id": "54",
+    "departamento_id": "54091",
+    "nombre": "Complejo Tealero y Yerbatero Klimiuk Infusiones (Campo Viera)",
+    "localidad": "Campo Viera, Oberá",
+    "lat": -27.326,
+    "lon": -55.059,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año té negro y yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "klimiuk-web-2026",
+        "fuente": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+        "url": "https://www.klimiukinfusiones.com/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+        "cita_ubicacion": "klimiukinfusiones.com · Complejo Campo Viera (té negro, té verde y yerba mate); capacidad formal auditada sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "klimiuk-web-2026",
+      "fuente": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+      "url": "https://www.klimiukinfusiones.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+      "cita_ubicacion": "klimiukinfusiones.com · RN 14 Km 903, Campo Viera, Depto. Oberá, Misiones",
+      "confianza": "alta"
+    }
   }
 ]

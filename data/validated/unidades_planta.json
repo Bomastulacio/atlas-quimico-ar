@@ -3880,5 +3880,236 @@
       "cita_ubicacion": "balcanes.com.ar — Ingenio La Florida",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-las-marias-yerba",
+    "planta_id": "las-marias-virasoro",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Secaderos a chips de biomasa, estacionamiento y molino de yerba mate",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "las-marias-web-2026",
+        "fuente": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+        "url": "https://www.lasmarias.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+        "cita_ubicacion": "lasmarias.com.ar · División yerba mate Virasoro",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-marias-web-2026",
+      "fuente": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+      "url": "https://www.lasmarias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+      "cita_ubicacion": "lasmarias.com.ar · División yerba mate Virasoro",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-las-marias-te",
+    "planta_id": "las-marias-virasoro",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Planta de elaboración de té negro y té verde (marchitado, oxidación y secado)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año té seco",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "las-marias-web-2026",
+        "fuente": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+        "url": "https://www.lasmarias.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+        "cita_ubicacion": "lasmarias.com.ar · División té Virasoro",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "las-marias-web-2026",
+      "fuente": "Establecimiento Las Marías S.A.C.I.F.A.: complejo agroindustrial de yerba mate, té y chips de biomasa en Virasoro",
+      "url": "https://www.lasmarias.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:bfcb12b76bac59aef58c9082369fa1741304bc5dd92b9c7c8976debe4705c28c",
+      "cita_ubicacion": "lasmarias.com.ar · División té Virasoro",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-liebig-playadito-yerba",
+    "planta_id": "colonia-liebig-playadito",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Molino, tipificación y envasado automático Playadito",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cooperativa-liebig-web-2026",
+        "fuente": "Cooperativa Agrícola de la Colonia Liebig Ltda.: planta industrial Yerba Mate Playadito",
+        "url": "https://cooperativaliebig.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:f8050ef4681cdf39fd28e566c2a7203e9f3ae0ea434becf6c035382c6c6947dc",
+        "cita_ubicacion": "cooperativaliebig.com.ar · Planta Colonia Liebig",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cooperativa-liebig-web-2026",
+      "fuente": "Cooperativa Agrícola de la Colonia Liebig Ltda.: planta industrial Yerba Mate Playadito",
+      "url": "https://cooperativaliebig.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:f8050ef4681cdf39fd28e566c2a7203e9f3ae0ea434becf6c035382c6c6947dc",
+      "cita_ubicacion": "cooperativaliebig.com.ar · Planta Colonia Liebig",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-molinos-sanjose-yerba",
+    "planta_id": "molinos-san-jose-yerba",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Estacionamiento, molienda y envasado de yerba mate (Nobleza Gaucha / Cruz de Malta)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "molinos-web-2026",
+        "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+        "url": "https://www.molinos.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+        "cita_ubicacion": "molinos.com.ar · Infusiones San José / Apóstoles",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "molinos-web-2026",
+      "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+      "url": "https://www.molinos.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+      "cita_ubicacion": "molinos.com.ar · Infusiones San José / Apóstoles",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-pipore-santopipo-yerba",
+    "planta_id": "santo-pipo-pipore",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Secadero, estacionamiento y molino exportador Piporé",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pipore-web-2026",
+        "fuente": "Productores de Yerba Mate de Santo Pipó S.C.L. (Piporé): planta industrial y exportaciones",
+        "url": "https://www.pipore.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:030485ceb7b90a322d20a6f28a621e1b6a49a7f478793a430023816c085ddacd",
+        "cita_ubicacion": "pipore.com.ar · Planta Santo Pipó",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pipore-web-2026",
+      "fuente": "Productores de Yerba Mate de Santo Pipó S.C.L. (Piporé): planta industrial y exportaciones",
+      "url": "https://www.pipore.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:030485ceb7b90a322d20a6f28a621e1b6a49a7f478793a430023816c085ddacd",
+      "cita_ubicacion": "pipore.com.ar · Planta Santo Pipó",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-klimiuk-campoviera-te",
+    "planta_id": "klimiuk-campo-viera-te",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Línea industrial de té negro CTC/ortodoxo y té verde de exportación",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año té seco",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "klimiuk-web-2026",
+        "fuente": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+        "url": "https://www.klimiukinfusiones.com/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+        "cita_ubicacion": "klimiukinfusiones.com · Planta Campo Viera",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "klimiuk-web-2026",
+      "fuente": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+      "url": "https://www.klimiukinfusiones.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+      "cita_ubicacion": "klimiukinfusiones.com · Planta Campo Viera",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-klimiuk-campoviera-yerba",
+    "planta_id": "klimiuk-campo-viera-te",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "producto_id": "yerba-mate-te",
+    "nombre_unidad": "Línea de elaboración y molienda de yerba mate",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año yerba mate",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "klimiuk-web-2026",
+        "fuente": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+        "url": "https://www.klimiukinfusiones.com/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+        "cita_ubicacion": "klimiukinfusiones.com · Línea yerba mate Campo Viera",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "klimiuk-web-2026",
+      "fuente": "Klimiuk Hermanos S.A. (Klimiuk Infusiones): elaboración y exportación de té negro, té verde y yerba mate",
+      "url": "https://www.klimiukinfusiones.com/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:04a1dee1c6998020ebe7584cfbe7aa878a6408eb277921e15da333f6e99653bc",
+      "cita_ubicacion": "klimiukinfusiones.com · Línea yerba mate Campo Viera",
+      "confianza": "alta"
+    }
   }
 ]

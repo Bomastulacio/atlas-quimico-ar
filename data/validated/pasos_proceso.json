@@ -14142,5 +14142,629 @@
       "cita_ubicacion": "EU FDM BREF — Condensate recovery from first evaporation effect to boilers",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "ym-p1",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "orden": 1,
+    "nombre": "Recepción de hoja verde y sapecado de choque térmico",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "PPO/POD (activa, 65% H2O) --(450 °C, 20-30 s)--> PPO/POD desnaturalizada + 25% evaporación flash H2O",
+    "temperatura_c": "400 -> 550",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Hoja verde Ilex paraguariensis (65% humedad)",
+        "cantidad": 3000,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Hoja sapecada (enzimas inactivadas, ~45% H2O)",
+        "cantidad": 2250,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Gases calientes de combustión limpia de chips",
+        "cantidad": 1,
+        "unidad": "corriente"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de agua flash y gases de chimenea",
+        "cantidad": 750,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inti-argentina-portal",
+        "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+        "url": "https://www.argentina.gob.ar/inti",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+        "cita_ubicacion": "INTI / INYM · Sapecado en tambor rotativo 20-30 s",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La hoja fresca atraviesa un tambor rotativo en contacto directo con gases a 400–550 °C durante 20–30 segundos, inactivando instantáneamente la polifenoloxidasa (PPO) y peroxidasa para fijar el color verde.",
+    "pos_x": 80,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inti-argentina-portal",
+      "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+      "url": "https://www.argentina.gob.ar/inti",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+      "cita_ubicacion": "INTI / INYM · Sapecado de hoja verde",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ym-p2",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "orden": 2,
+    "nombre": "Secanza en cinta continua con quemador a chips de biomasa",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "90 -> 110",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Hoja sapecada (~45% humedad)",
+        "cantidad": 2250,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Hoja seca quebradiza (3-5% humedad)",
+        "cantidad": 1000,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Chips de madera implantada (pino/eucalipto)",
+        "cantidad": 1900,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de secanza (aire húmedo 75 °C)",
+        "cantidad": 1250,
+        "unidad": "kg/t canchada"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 1.9,
+      "unidad": "kg biomasa/kg",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inti-argentina-portal",
+        "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+        "url": "https://www.argentina.gob.ar/inti",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+        "cita_ubicacion": "INTI / FAO PROBIOMASA · Secaderos de cinta con biomasa forestal",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En el secadero de cinta de varios pisos (3–6 h a 90–110 °C), el aire caliente proveniente de quemadores automatizados de chips forestales reduce la humedad hasta 3–5%, obteniendo ~1 t seca cada 3 t de hoja verde.",
+    "pos_x": 330,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inti-argentina-portal",
+      "fuente": "Instituto Nacional de Tecnología Industrial (INTI): asistencia en química, polímeros, metrología y efluentes industriales",
+      "url": "https://www.argentina.gob.ar/inti",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:71af49965c73a89292d2bff7be43077b91572905d0cfbb18c9ee78981a0b7a0a",
+      "cita_ubicacion": "INTI / FAO PROBIOMASA · Secanza en cinta",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ym-p3",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "orden": 3,
+    "nombre": "Canchado grueso y estacionamiento controlado",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "Clorofila a/b + Polifenoles --(50-60 °C, 30-60 d cámara o 9-18 m natural)--> Feofitinas + compuestos aromáticos",
+    "temperatura_c": "50 -> 60",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Yerba mate canchada fresca (3-5% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Yerba mate canchada estacionada (6-8% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire acondicionado de cámara (50-60 °C)",
+        "cantidad": 1,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inym-estadisticas-2025",
+        "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+        "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+        "cita_ubicacion": "INYM / CONICET UNaM · Estacionamiento natural y acelerado",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tras un triturado grueso (canchado), la yerba madura en cámaras aceleradas (50–60 °C durante 30–60 días) o en depósitos naturales (9–18 meses), degradando clorofilas y equilibrando amargor y aroma.",
+    "pos_x": 580,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inym-estadisticas-2025",
+      "fuente": "INYM: Estadísticas oficiales de hoja verde, salida de molino y exportaciones de yerba mate (2024–2025)",
+      "url": "https://inym.org.ar/descargar/publicaciones/estadisticas/2025.html",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3b2982915db4cc2aa7a461b24e316ab4c3a800168e754ce62e28deb438bbd921",
+      "cita_ubicacion": "INYM · Estacionamiento de yerba canchada",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ym-p4",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "orden": 4,
+    "nombre": "Molienda, zarandeo y tipificación (CAA Art. 1194)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Yerba canchada estacionada",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Blend tipificado (>=65% hoja, <=35% palo)",
+        "cantidad": 980,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Palo grueso descartado y polvo fino excedente",
+        "cantidad": 20,
+        "unidad": "kg/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "anmat-caa-cap15-2025",
+        "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+        "cita_ubicacion": "CAA Cap. XV Art. 1194 · Límites de hoja y palo",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Zarandas vibratorias y molinos clasifican hoja gruesa, hoja fina, polvo y palo para recomponer cada blend respetando el Código Alimentario Argentino (Art. 1194: mínimo 65% hoja y máximo 35% palo en yerba elaborada con palo).",
+    "pos_x": 830,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "anmat-caa-cap15-2025",
+      "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+      "cita_ubicacion": "CAA Cap. XV Art. 1194–1195",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ym-p5",
+    "proceso_id": "yerba-mate-sapecado-molienda",
+    "orden": 5,
+    "nombre": "Envasado hermético y despacho nacional / exportación",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "22",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Yerba mate elaborada tipificada (<=9,5% H2O)",
+        "cantidad": 980,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Paquetes 500 g / 1 kg y bolsas exportación HS 0903.00",
+        "cantidad": 980,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Envase multilaminado con barrera a humedad",
+        "cantidad": 1,
+        "unidad": "lote"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "anmat-caa-cap15-2025",
+        "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+        "cita_ubicacion": "CAA Cap. XV Art. 1195 · Humedad máx. 9,5% y extracto acuoso >=25%",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Control analítico final (humedad <=9,5% y extracto acuoso >=25% s.s.) y envasado automático de alta velocidad hacia mercado interno (266.789 t) y exportación (53.188 t en 2025).",
+    "pos_x": 1080,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "anmat-caa-cap15-2025",
+      "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+      "cita_ubicacion": "CAA Cap. XV Art. 1195 e INYM 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "te-p1",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "orden": 1,
+    "nombre": "Recepción de brotes y marchitado con aire forzado",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25 -> 35",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Brotes frescos Camellia sinensis (~78% H2O)",
+        "cantidad": 4300,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Hoja marchitada flexible (~68% H2O)",
+        "cantidad": 3000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire forzado en artesas (12-18 h)",
+        "cantidad": 1,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de marchitado",
+        "cantidad": 1300,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "agro-misiones-portal-2026",
+        "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+        "url": "https://agro.misiones.gob.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+        "cita_ubicacion": "Ministerio del Agro de Misiones · Marchitado industrial de té",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Los brotes apicales cosechados en Misiones y NE de Corrientes se extienden en artesas con flujo de aire a 25–35 °C durante 12–18 horas para perder turgencia sin quebrarse en el corte posterior.",
+    "pos_x": 80,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "agro-misiones-portal-2026",
+      "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+      "url": "https://agro.misiones.gob.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+      "cita_ubicacion": "Ministerio del Agro de Misiones · Cadena tealera",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "te-p2",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "orden": 2,
+    "nombre": "Corte y enrulado en rodillos CTC (Crush-Tear-Curl)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25 -> 30",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Hoja marchitada (~68% H2O)",
+        "cantidad": 3000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Masa celular macerada uniforme (dhool)",
+        "cantidad": 3000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "agro-misiones-portal-2026",
+        "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+        "url": "https://agro.misiones.gob.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+        "cita_ubicacion": "Ministerio del Agro de Misiones · Línea CTC",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Bancos de rodillos contra-rotativos dentados trituran, desgarran y enrollan la hoja marchitada, rompiendo vacuolas celulares para poner en contacto inmediato las catequinas con la enzima polifenoloxidasa (PPO).",
+    "pos_x": 330,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "agro-misiones-portal-2026",
+      "fuente": "Ministerio del Agro y la Producción de Misiones: cadena tealera y producción agroindustrial del NEA",
+      "url": "https://agro.misiones.gob.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3d6c1e2d78b4d6e4f69f85bdf771ffba64893f00b4a8c07dd56006f2bdcd084c",
+      "cita_ubicacion": "Ministerio del Agro de Misiones · Tecnología CTC",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "te-p3",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "orden": 3,
+    "nombre": "Oxidación enzimática aeróbica (\"fermentación\")",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "Catequinas + O2 --(PPO, 27 °C, 95% HR, 90 min)--> o-Quinonas -> Teaflavinas (TF) + Tearubiginas (TR)",
+    "temperatura_c": "25 -> 30",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Dhool rico en catequinas + O2 atmosférico",
+        "cantidad": 3000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Té oxidado color cobrizo (TF + TR)",
+        "cantidad": 3000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire saturado (95-100% HR)",
+        "cantidad": 1,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF y protocolos INTA Cerro Azul · Oxidación enzimática de té negro",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En bandas o cámaras a 25–30 °C y 95–100% de humedad relativa (90–120 min), la PPO oxida catequinas a o-quinonas que condensan en teaflavinas (brillo y astringencia) y tearubiginas (color cobrizo y cuerpo).",
+    "pos_x": 580,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF y protocolos té argentino",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "te-p4",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "orden": 4,
+    "nombre": "Secado en lecho fluidizado (FBD) y frenado enzimático",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "PPO (activa, 68% H2O) --(Aire caliente FBD)--> PPO inactivada + Té negro seco (3-4% H2O)",
+    "temperatura_c": "95 -> 115",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Té oxidado húmedo (~68% H2O)",
+        "cantidad": 3000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Té negro seco estabilizado (3-4% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire caliente de caldera de biomasa",
+        "cantidad": 1,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de agua evacuado por ciclón",
+        "cantidad": 2000,
+        "unidad": "kg/t té seco"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF · Fluidized Bed Drying",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El secador de lecho fluidizado (FBD) suspende las partículas en aire caliente para desnaturalizar la PPO en el punto exacto de relación TF/TR y llevar la humedad final a 3–4% (~4,3 kg de brote fresco por kg seco).",
+    "pos_x": 830,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF · Secado en lecho fluidizado",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "te-p5",
+    "proceso_id": "te-negro-marchitado-oxidacion",
+    "orden": 5,
+    "nombre": "Clasificación electrostática (BP/PF/Dust) y exportación",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "22",
+    "presion_bar": "1,01",
+    "reactivos": [
+      {
+        "especie": "Té negro seco a granel (3-4% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Grados comerciales BP, PF, Fannings y Dust (HS 0902.40)",
+        "cantidad": 970,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Bolsas multipliego >3 kg con barrera de aluminio/PE",
+        "cantidad": 1,
+        "unidad": "lote"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Fibra celulósica separada electrostáticamente",
+        "cantidad": 30,
+        "unidad": "kg/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "anmat-caa-cap15-2025",
+        "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+        "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+        "cita_ubicacion": "CAA Cap. XV Art. 1185–1189 y UN Comtrade HS 0902.40",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Rodillos electrostáticos retiran la fibra celulósica y tamices vibratorios separan grados Broken Pekoe (BP), Pekoe Fannings (PF) y Dust. Más del 90% se exporta a granel (>3 kg), liderado por Estados Unidos para iced tea.",
+    "pos_x": 1080,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "anmat-caa-cap15-2025",
+      "fuente": "Código Alimentario Argentino (CAA) — Capítulo XV: Productos Estimulantes o Fruitivos (Té Art. 1185–1189 y Yerba Mate Art. 1193–1198)",
+      "url": "https://www.argentina.gob.ar/sites/default/files/capitulo_xv_estimulantesactualiz_2025-12.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ed5313131db812369d86c42e34cc78d7e7af7c4f89bf7acce51203227a2a8371",
+      "cita_ubicacion": "CAA Cap. XV Art. 1185 y UN Comtrade 2025",
+      "confianza": "alta"
+    }
   }
 ]

@@ -10414,5 +10414,377 @@
       "cita_ubicacion": "UN Comtrade API v1 Argentina 2023 HS 1701.14",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-yerba-090300-2025-usd",
+    "producto_id": "yerba-mate-te",
+    "anio": 2025,
+    "ncm_codigo": "0903.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 100.22,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090300 flow=X primaryValue=100.219.802 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 22.46,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090300 flow=M primaryValue=22.462.580 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 77.76,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090300 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-yerba-te-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 0903.00",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-yerba-090300-2025-vol",
+    "producto_id": "yerba-mate-te",
+    "anio": 2025,
+    "ncm_codigo": "0903.00",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 53188,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090300 flow=X netWgt=53.188.328 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 11317,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090300 flow=M netWgt=11.317.163 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 41871,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090300 saldo físico X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-yerba-te-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 0903.00",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-te-090240-2025-usd",
+    "producto_id": "yerba-mate-te",
+    "anio": 2025,
+    "ncm_codigo": "0902.40",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 55.15,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090240 flow=X primaryValue=55.151.441 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.3,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090240 flow=M primaryValue=1.304.656 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 53.85,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090240 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-yerba-te-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 0902.40",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-te-090240-2025-vol",
+    "producto_id": "yerba-mate-te",
+    "anio": 2025,
+    "ncm_codigo": "0902.40",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 51537,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090240 flow=X netWgt=51.537.102 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 327,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090240 flow=M netWgt=326.838 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 51210,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-yerba-te-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 090240 saldo físico X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-yerba-te-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:78ebc2c6b9e38e25afc6247dece819be59a983a7d37fc8282bb55cdcc278eb19",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 0902.40",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-yerba-090300-2024-usd",
+    "producto_id": "yerba-mate-te",
+    "anio": 2024,
+    "ncm_codigo": "0903.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 83.8,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-yerba-te-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 090300 flow=X primaryValue=83.803.713 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 22.67,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-yerba-te-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 090300 flow=M primaryValue=22.672.483 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 61.13,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-yerba-te-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 090300 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-yerba-te-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 0903.00",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-te-090240-2024-usd",
+    "producto_id": "yerba-mate-te",
+    "anio": 2024,
+    "ncm_codigo": "0902.40",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 64.53,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-yerba-te-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 090240 flow=X primaryValue=64.531.673 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.7,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-yerba-te-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 090240 flow=M primaryValue=1.695.070 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 62.83,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-yerba-te-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 090240 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-yerba-te-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): yerba mate (HS 0903.00) y té negro fermentado >3 kg (HS 0902.40)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=090300,090240,090230,0902",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 0902.40",
+      "confianza": "alta"
+    }
   }
 ]
