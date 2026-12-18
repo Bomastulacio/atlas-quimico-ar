@@ -130,6 +130,10 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Sucesores de Alfredo Williner/i, 'Williner (Ilolay)'],
   [/^Seaboard Energías Renovables/i, 'Seaboard (Tabacal)'],
   [/^Ledesma S\.A\.A\.I/i, 'Ledesma'],
+  [/^Laboratorios Bagó/i, 'Grupo Bagó'],
+  [/^Química Montpellier/i, 'Química Montpellier'],
+  [/^Laboratorios Casasco/i, 'Casasco'],
+  [/^Biosintex/i, 'Biosintex'],
 ];
 
 /**

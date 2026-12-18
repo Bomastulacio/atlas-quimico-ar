@@ -480,6 +480,37 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.klimiukinfusiones.com/'],
     domain: 'klimiukinfusiones.com',
   },
+  'laboratorios-bago-sa': {
+    directUrls: [
+      'https://www.bago.com.ar/wp-content/uploads/2025/08/logo-bago.svg',
+      'https://www.bago.com.ar/wp-content/uploads/2025/08/cropped-favicon-192x192.png',
+    ],
+    webPages: ['https://www.bago.com.ar/'],
+    domain: 'bago.com.ar',
+  },
+  'quimica-montpellier-sa': {
+    directUrls: [
+      'https://www.montpellier.com.ar/img/logo01.png',
+    ],
+    webPages: ['https://www.montpellier.com.ar/'],
+    domain: 'montpellier.com.ar',
+  },
+  'laboratorios-casasco-saic': {
+    directUrls: [
+      'https://www.casasco.com.ar/sites/default/files/logo_casasco.svg',
+      'https://www.casasco.com.ar/sites/default/files/favicon.png',
+    ],
+    webPages: ['https://www.casasco.com.ar/es'],
+    domain: 'casasco.com.ar',
+  },
+  'biosintex-sa': {
+    directUrls: [
+      'https://www.biosintex.com.ar/logo-biosintex.png',
+      'https://www.biosintex.com/logo-biosintex.png',
+    ],
+    webPages: ['https://www.biosintex.com.ar/es'],
+    domain: 'biosintex.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

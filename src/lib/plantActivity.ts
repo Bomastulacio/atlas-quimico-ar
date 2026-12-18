@@ -748,6 +748,54 @@ export function getPlantLocalActivity(
     };
   }
 
+  // Polo farmacéutico urbano de CABA (Maprimed, Química Montpellier, Casasco y Biosintex)
+  const isFarma = planta.producto_id === 'farmoquimica-ifa';
+  if (id === 'maprimed-mataderos-caba') {
+    return {
+      badge: 'Síntesis IFA · Mataderos',
+      summary:
+        'Planta química de síntesis orgánica fina de Ingredientes Farmacéuticos Activos (IFAs/APIs) y centro de I+D en Av. Directorio 6155 (Comuna 9, CABA) bajo normas GMP/ANMAT/FDA.',
+      hasExact3D: true,
+      preferredProcesoId: 'farmoquimica-sintesis-ifa',
+    };
+  }
+  if (id === 'montpellier-soldati-caba') {
+    return {
+      badge: 'Farma GMP · Soldati',
+      summary:
+        'Planta industrial de Química Montpellier S.A. (Grupo Bagó) en el Polo Farmacéutico Sur (Av. F. Fernández de la Cruz 4365, Comuna 8, CABA): especialidades medicinales sólidas orales y semisólidas bajo normas GMP.',
+      hasExact3D: false,
+      preferredProcesoId: 'farmoquimica-sintesis-ifa',
+    };
+  }
+  if (id === 'casasco-flores-caba') {
+    return {
+      badge: 'Farma GMP · Flores',
+      summary:
+        'Tradicional planta farmacéutica de Laboratorios Casasco S.A.I.C. en Av. Boyacá 237 (Flores, Comuna 7, CABA): elaboración GMP de formas sólidas, líquidas, semisólidas e inyectables.',
+      hasExact3D: false,
+      preferredProcesoId: 'farmoquimica-sintesis-ifa',
+    };
+  }
+  if (id === 'biosintex-barracas-caba') {
+    return {
+      badge: 'Farma / Dermo · Barracas',
+      summary:
+        'Planta industrial de Biosintex S.A. en Dr. Juan F. Salom 651/657 (Barracas, Comuna 4, CABA): producción GMP de especialidades medicinales, semisólidos y líquidos dermocosméticos.',
+      hasExact3D: false,
+      preferredProcesoId: 'farmoquimica-sintesis-ifa',
+    };
+  }
+  if (isFarma) {
+    return {
+      badge: 'Farma GMP · CABA',
+      summary:
+        'Síntesis de ingredientes farmacéuticos activos (IFAs) y elaboración de especialidades medicinales bajo normas GMP/ANMAT en la Ciudad Autónoma de Buenos Aires.',
+      hasExact3D: true,
+      preferredProcesoId: 'farmoquimica-sintesis-ifa',
+    };
+  }
+
   const fallbackBadge = producto ? shortChainLabel(producto) : planta.localidad;
   return {
     badge: fallbackBadge,

@@ -782,6 +782,46 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://image.jimcdn.com/app/cms/image/transf/dimension=464x10000:format=png/path/sf6e56563824ffad7/image/idf11e6b3b6199600/version/1775153395/image.png",
     "originKind": "official_site"
   },
+  "laboratorios-bago-sa": {
+    "empresaId": "laboratorios-bago-sa",
+    "src": "/logos/empresas/laboratorios-bago-sa.png",
+    "width": 160,
+    "height": 53,
+    "surface": "light",
+    "sha256": "sha256:930e60a4acdb1a7f17da22fb4f254edb2a0ae4b77a7f7a2dd5fed91f40dbfc53",
+    "sourceUrl": "https://www.bago.com.ar/wp-content/uploads/2025/08/logo-bago.svg",
+    "originKind": "official_site"
+  },
+  "quimica-montpellier-sa": {
+    "empresaId": "quimica-montpellier-sa",
+    "src": "/logos/empresas/quimica-montpellier-sa.png",
+    "width": 160,
+    "height": 37,
+    "surface": "light",
+    "sha256": "sha256:84d0f188d2d0b1014745c6914087b4a6396b8133afb6a8ab8d6969659794701d",
+    "sourceUrl": "https://www.montpellier.com.ar/img/logo01.png",
+    "originKind": "official_site"
+  },
+  "laboratorios-casasco-saic": {
+    "empresaId": "laboratorios-casasco-saic",
+    "src": "/logos/empresas/laboratorios-casasco-saic.png",
+    "width": 160,
+    "height": 29,
+    "surface": "light",
+    "sha256": "sha256:9ac85002612f36deab5386676f101eac38c9b40f31d9fd2459212a7c4eaca4d8",
+    "sourceUrl": "https://www.casasco.com.ar/sites/default/files/logo_casasco.svg",
+    "originKind": "official_site"
+  },
+  "biosintex-sa": {
+    "empresaId": "biosintex-sa",
+    "src": "/logos/empresas/biosintex-sa.png",
+    "width": 160,
+    "height": 33,
+    "surface": "light",
+    "sha256": "sha256:f8e32d60119cf49e3152779ed946231249d947c1644b618c36ef209c0bfa191f",
+    "sourceUrl": "https://www.biosintex.com.ar/logo-biosintex.png",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",
