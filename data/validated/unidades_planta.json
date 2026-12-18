@@ -4111,5 +4111,104 @@
       "cita_ubicacion": "klimiukinfusiones.com · Línea yerba mate Campo Viera",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-montpellier-soldati-caba",
+    "planta_id": "montpellier-soldati-caba",
+    "proceso_id": "farmoquimica-sintesis-ifa",
+    "producto_id": "farmoquimica-ifa",
+    "nombre_unidad": "Planta de Sólidos Orales y Semisólidos Montpellier (Villa Soldati)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "montpellier-web-2026",
+        "fuente": "Portal oficial Química Montpellier S.A. (Grupo Bagó)",
+        "url": "https://www.montpellier.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3c557785b583e211bb7065c75116b8dcd51bdb799889d4c44371b754ea68869d",
+        "cita_ubicacion": "montpellier.com.ar · Sin capacidad pública declarada",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "montpellier-web-2026",
+      "fuente": "Portal oficial Química Montpellier S.A. (Grupo Bagó)",
+      "url": "https://www.montpellier.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3c557785b583e211bb7065c75116b8dcd51bdb799889d4c44371b754ea68869d",
+      "cita_ubicacion": "Av. F. Fernández de la Cruz 4365, Villa Soldati (Comuna 8, CABA)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-casasco-flores-caba",
+    "planta_id": "casasco-flores-caba",
+    "proceso_id": "farmoquimica-sintesis-ifa",
+    "producto_id": "farmoquimica-ifa",
+    "nombre_unidad": "Planta Farmacéutica GMP Boyacá (Sólidos, Líquidos e Inyectables)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "casasco-web-2026",
+        "fuente": "Portal oficial Laboratorios Casasco S.A.I.C.",
+        "url": "https://www.casasco.com.ar/es",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:8eff1dd35a2a5ae04a098ee67c121d8194812b0ccf1c4b83a6ac1fd1f3748d8a",
+        "cita_ubicacion": "casasco.com.ar · Sin capacidad pública declarada",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "casasco-web-2026",
+      "fuente": "Portal oficial Laboratorios Casasco S.A.I.C.",
+      "url": "https://www.casasco.com.ar/es",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:8eff1dd35a2a5ae04a098ee67c121d8194812b0ccf1c4b83a6ac1fd1f3748d8a",
+      "cita_ubicacion": "Av. Boyacá 237, Flores (Comuna 7, CABA)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-biosintex-barracas-caba",
+    "planta_id": "biosintex-barracas-caba",
+    "proceso_id": "farmoquimica-sintesis-ifa",
+    "producto_id": "farmoquimica-ifa",
+    "nombre_unidad": "Planta Farmacéutica y Dermocosmética Barracas (Semisólidos y Líquidos)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "biosintex-web-2026",
+        "fuente": "Portal oficial Biosintex S.A.",
+        "url": "https://www.biosintex.com.ar/es",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47bf86a37c40000497d9454a3b54c0a744154e3c5b754b6db298a5573e8ac3d8",
+        "cita_ubicacion": "biosintex.com.ar · Sin capacidad pública declarada",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "biosintex-web-2026",
+      "fuente": "Portal oficial Biosintex S.A.",
+      "url": "https://www.biosintex.com.ar/es",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:47bf86a37c40000497d9454a3b54c0a744154e3c5b754b6db298a5573e8ac3d8",
+      "cita_ubicacion": "Dr. Juan F. Salom 651/657, Barracas (Comuna 4, CABA)",
+      "confianza": "alta"
+    }
   }
 ]

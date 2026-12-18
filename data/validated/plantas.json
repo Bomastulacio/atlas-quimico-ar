@@ -3542,5 +3542,116 @@
       "cita_ubicacion": "klimiukinfusiones.com · RN 14 Km 903, Campo Viera, Depto. Oberá, Misiones",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "montpellier-soldati-caba",
+    "empresa_id": "quimica-montpellier-sa",
+    "producto_id": "farmoquimica-ifa",
+    "provincia_id": "02",
+    "departamento_id": "02056",
+    "nombre": "Planta Química Montpellier (Polo Farmacéutico)",
+    "localidad": "Villa Soldati (Comuna 8, CABA)",
+    "lat": -34.6711,
+    "lon": -58.457,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "montpellier-web-2026",
+        "fuente": "Portal oficial Química Montpellier S.A. (Grupo Bagó)",
+        "url": "https://www.montpellier.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:3c557785b583e211bb7065c75116b8dcd51bdb799889d4c44371b754ea68869d",
+        "cita_ubicacion": "montpellier.com.ar · No publica capacidad instalada en unidades/año o t/año",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "montpellier-web-2026",
+      "fuente": "Portal oficial Química Montpellier S.A. (Grupo Bagó)",
+      "url": "https://www.montpellier.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:3c557785b583e211bb7065c75116b8dcd51bdb799889d4c44371b754ea68869d",
+      "cita_ubicacion": "Georef IGN AV F FERNANDEZ DE LA CRUZ 4365, Comuna 8 (-34.6711, -58.4570) · ANMAT / montpellier.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "casasco-flores-caba",
+    "empresa_id": "laboratorios-casasco-saic",
+    "producto_id": "farmoquimica-ifa",
+    "provincia_id": "02",
+    "departamento_id": "02049",
+    "nombre": "Planta Farmacéutica Boyacá (Casasco)",
+    "localidad": "Flores (Comuna 7, CABA)",
+    "lat": -34.6242,
+    "lon": -58.4584,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "casasco-web-2026",
+        "fuente": "Portal oficial Laboratorios Casasco S.A.I.C.",
+        "url": "https://www.casasco.com.ar/es",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:8eff1dd35a2a5ae04a098ee67c121d8194812b0ccf1c4b83a6ac1fd1f3748d8a",
+        "cita_ubicacion": "casasco.com.ar · No publica capacidad instalada en unidades/año o t/año",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "casasco-web-2026",
+      "fuente": "Portal oficial Laboratorios Casasco S.A.I.C.",
+      "url": "https://www.casasco.com.ar/es",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:8eff1dd35a2a5ae04a098ee67c121d8194812b0ccf1c4b83a6ac1fd1f3748d8a",
+      "cita_ubicacion": "Georef IGN AV BOYACA 237, Comuna 7 (-34.6242, -58.4584) · casasco.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "biosintex-barracas-caba",
+    "empresa_id": "biosintex-sa",
+    "producto_id": "farmoquimica-ifa",
+    "provincia_id": "02",
+    "departamento_id": "02028",
+    "nombre": "Planta Industrial Barracas (Biosintex)",
+    "localidad": "Barracas (Comuna 4, CABA)",
+    "lat": -34.6505,
+    "lon": -58.3812,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "biosintex-web-2026",
+        "fuente": "Portal oficial Biosintex S.A.",
+        "url": "https://www.biosintex.com.ar/es",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47bf86a37c40000497d9454a3b54c0a744154e3c5b754b6db298a5573e8ac3d8",
+        "cita_ubicacion": "biosintex.com.ar · No publica capacidad instalada en unidades/año o t/año",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "biosintex-web-2026",
+      "fuente": "Portal oficial Biosintex S.A.",
+      "url": "https://www.biosintex.com.ar/es",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:47bf86a37c40000497d9454a3b54c0a744154e3c5b754b6db298a5573e8ac3d8",
+      "cita_ubicacion": "Georef IGN SALOM 651, Comuna 4 (-34.6505, -58.3812) · biosintex.com.ar",
+      "confianza": "alta"
+    }
   }
 ]

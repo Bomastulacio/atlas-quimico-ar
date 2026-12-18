@@ -2968,5 +2968,93 @@
     "hash": "sha256:aea660d2b0001b319fb9936b4125241cd8a68caef2c243af7cf957d451b1f4dd",
     "archivo_raw": null,
     "notas": "Comercio exterior oficial 2024 de Argentina: HS 0903.00 (USD 83,80 M X / 38.941 t) y HS 0902.40 (USD 64,53 M X / 56.957 t)."
+  },
+  {
+    "fuente_id": "montpellier-web-2026",
+    "nombre": "Portal oficial Química Montpellier S.A. (Grupo Bagó)",
+    "organismo": "Química Montpellier S.A.",
+    "tipo": "empresa",
+    "url": "https://www.montpellier.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:3c557785b583e211bb7065c75116b8dcd51bdb799889d4c44371b754ea68869d",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial que confirma pertenencia al Grupo Bagó y operaciones industriales en CABA (planta en Av. F. Fernández de la Cruz 4365, Polo Farmacéutico Villa Soldati, Comuna 8)."
+  },
+  {
+    "fuente_id": "bago-web-2026",
+    "nombre": "Portal oficial Laboratorios Bagó S.A. (Grupo Bagó)",
+    "organismo": "Laboratorios Bagó S.A.",
+    "tipo": "empresa",
+    "url": "https://www.bago.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:b824f3cdfb1acacbcd4384cabc511dc236e50b6c9aa6039abf50360fbd4f242f",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial de Laboratorios Bagó S.A. (sede Bernardo de Irigoyen 248, CABA), matriz de Química Montpellier S.A. desde 1976."
+  },
+  {
+    "fuente_id": "casasco-web-2026",
+    "nombre": "Portal oficial Laboratorios Casasco S.A.I.C.",
+    "organismo": "Laboratorios Casasco S.A.I.C.",
+    "tipo": "empresa",
+    "url": "https://www.casasco.com.ar/es",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:8eff1dd35a2a5ae04a098ee67c121d8194812b0ccf1c4b83a6ac1fd1f3748d8a",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial con planta industrial GMP en Av. Boyacá 237 (Flores, Comuna 7, CABA)."
+  },
+  {
+    "fuente_id": "biosintex-web-2026",
+    "nombre": "Portal oficial Biosintex S.A.",
+    "organismo": "Biosintex S.A.",
+    "tipo": "empresa",
+    "url": "https://www.biosintex.com.ar/es",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:47bf86a37c40000497d9454a3b54c0a744154e3c5b754b6db298a5573e8ac3d8",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial con planta industrial farmacéutica y dermocosmética en Dr. Juan F. Salom 651/657 (Barracas, Comuna 4, CABA)."
+  },
+  {
+    "fuente_id": "bcra-cuit-quimica-montpellier-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: QUIMICA MONTPELLIER S A (CUIT 30-53599454-0)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30535994540",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:09898fc9a4f6148cb9654e3dc69605b05f113020ce18d9da66f98a78c7fd1355",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"QUIMICA MONTPELLIER S A\", CUIT 30-53599454-0."
+  },
+  {
+    "fuente_id": "bcra-cuit-laboratorios-bago-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: LABORATORIOS BAGO S A (CUIT 30-51602484-0)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30516024840",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:a73a86155600d943fd41a1cc5703c20ff9a82b365e85ead67da7c7be77be45d9",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"LABORATORIOS BAGO S A\", CUIT 30-51602484-0."
+  },
+  {
+    "fuente_id": "bcra-cuit-laboratorios-casasco-saic",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: LABORATORIOS CASASCO S A I C (CUIT 30-50159608-2)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30501596082",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:a57c4f38c19092bd803c27ec5351b839d2494583e7a51f341ebe0de15b8bdb94",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"LABORATORIOS CASASCO S A I C\", CUIT 30-50159608-2."
+  },
+  {
+    "fuente_id": "bcra-cuit-biosintex-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: BIOSINTEX S.A. (CUIT 30-70841203-8)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708412038",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:a78e4f52baaf8112c23d88f2f3bd8e41400c01ade4bcb54a8f3df2852f58b9c8",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"BIOSINTEX S.A.\", CUIT 30-70841203-8."
   }
 ]

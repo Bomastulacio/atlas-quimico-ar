@@ -610,5 +610,32 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Campo Viera y Oberá (Misiones): corazón de la cuenca tealera argentina (>95% del té nacional), sede de Klimiuk Hermanos S.A. (té negro CTC, té verde y yerba mate)."
+  },
+  {
+    "departamento_id": "02028",
+    "provincia_id": "02",
+    "nombre": "Comuna 4",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Barrio de Barracas (Dr. Juan F. Salom 651/657): sede de la planta industrial farmacéutica y dermocosmética de Biosintex S.A."
+  },
+  {
+    "departamento_id": "02049",
+    "provincia_id": "02",
+    "nombre": "Comuna 7",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Barrio de Flores (Av. Boyacá 237): sede de la tradicional planta farmacéutica GMP de Laboratorios Casasco S.A.I.C."
+  },
+  {
+    "departamento_id": "02056",
+    "provincia_id": "02",
+    "nombre": "Comuna 8",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Barrio de Villa Soldati (Av. F. Fernández de la Cruz 4365, Polo Farmacéutico Sur): planta industrial GMP de Química Montpellier S.A. (Grupo Bagó)."
   }
 ]
