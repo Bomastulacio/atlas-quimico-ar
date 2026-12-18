@@ -96,7 +96,7 @@ export function AtlasToastHost() {
       aria-atomic="true"
       onMouseEnter={pauseAll}
       onMouseLeave={resumeAll}
-      className="pointer-events-none fixed bottom-4 right-4 z-[60] flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 sm:bottom-5 sm:right-5"
+      className="pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-4 z-[60] flex max-w-[calc(100vw-2rem)] flex-col items-end gap-2 sm:bottom-5 sm:right-5"
     >
       <AnimatePresence initial={false}>
         {toasts.map((toast) => (

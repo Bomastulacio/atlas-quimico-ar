@@ -333,12 +333,6 @@ export const SlidersHorizontal = createAtlasIcon(() => (
   </>
 ));
 
-export const Sparkles = createAtlasIcon(() => (
-  <>
-    <path d="M12 3.5l1.6 6.9 6.9 1.6-6.9 1.6L12 20.5l-1.6-6.9-6.9-1.6 6.9-1.6L12 3.5z" />
-  </>
-));
-
 export const TrendingDown = createAtlasIcon(() => (
   <>
     <path d="M3.5 7.5l6 6 4-4 7 7M15.5 16.5h5v-5" />

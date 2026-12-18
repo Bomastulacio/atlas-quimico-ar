@@ -57,7 +57,7 @@ async function main() {
       hashMismatches.push(`Falta entrada en manifest.json para la tabla "${tab}"`);
     } else if (actualHash !== expectedHash) {
       hashMismatches.push(
-        `Hash alterado en "${tab}.json": esperado ${expectedHash}, actual ${actualHash}. Regenerar con sheets-to-json.`
+        `Hash alterado en "${tab}.json": esperado ${expectedHash}, actual ${actualHash}. Regenerar con npm run data:sync:supabase o npm run data:ingest.`
       );
     }
   }

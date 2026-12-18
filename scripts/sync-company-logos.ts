@@ -194,8 +194,7 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     aliasTo: 'rio-tinto-litio-ar',
   },
   'sales-de-jujuy-sa': {
-    webPages: ['https://salesdejujuy.com/', 'https://www.salesdejujuy.com/'],
-    domain: 'salesdejujuy.com',
+    aliasTo: 'rio-tinto-litio-ar',
   },
   'rincon-mining-rigi': {
     aliasTo: 'rio-tinto-litio-ar',

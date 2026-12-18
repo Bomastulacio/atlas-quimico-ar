@@ -1,15 +1,15 @@
-# Diseño de Datos y Esquema de Google Sheets
+# Diseño de Datos y Modelo Relacional (14 tablas · Supabase Postgres 17)
 
-> **Estado:** `PENDIENTE DE APROBACIÓN` (Etapa 1).  
-> No se cargará ningún dato real ni oficial hasta que revises y apruebes esta estructura. Los valores que aparecen en las filas de ejemplo y en `data/fixtures/ejemplo_sheets/` son **ficticios** y llevan explícitamente `confianza = "ejemplo"` y `es_ejemplo = true`.
+> **Estado vigente:** `ACTIVO EN SUPABASE POSTGRES 17` (`project_ref: rbjymgrimmrbetgbeios`, 14 tablas normalizadas + `atlas_manifest` + RLS).  
+> Este documento conserva la especificación relacional original de Etapa 1 y fue extendido con `unidades_planta` y `vinculos_b2b`. El flujo legado de Google Sheets (`sheets-to-json.ts` / `data/fixtures/`) fue retirado: la sincronización e ingesta oficial corre mediante `npm run data:ingest` y `npm run data:sync:supabase`.
 
 ---
 
 ## 1. Principios del modelo relacional
 
-1. **Listo para migrar a PostgreSQL / Supabase sin tocar componentes:**
-   - Cada pestaña de Google Sheets corresponde 1:1 a una tabla relacional con **claves primarias estables** (IDs de texto deterministas o códigos oficiales Georef, nunca índices de fila de la planilla).
-   - La web jamás consulta Google Sheets: `scripts/sheets-to-json.ts` descarga las pestañas, valida esquemas y relaciones con Zod y genera los archivos en `data/validated/`. Toda la interfaz lee únicamente a través de `src/data/`.
+1. **Fuente de verdad en PostgreSQL / Supabase sin tocar componentes:**
+   - Cada entidad corresponde 1:1 a una tabla relacional con **claves primarias estables** (IDs de texto deterministas o códigos oficiales IGN).
+   - La web jamás consulta Supabase ni planillas desde el navegador: `npm run data:ingest` / `npm run data:sync:supabase` validan esquemas y relaciones con Zod y generan los archivos livianos en `data/validated/`. Toda la interfaz lee únicamente a través de `src/data/`.
 2. **Identificadores territoriales oficiales (API Georef — `datos.gob.ar`):**
    - `provincias.provincia_id`: código oficial Georef de 2 dígitos (`"02"` CABA hasta `"94"` Tierra del Fuego, Antártida e Islas del Atlántico Sur — 24 jurisdicciones).
    - `departamentos.departamento_id`: código oficial Georef de 5 dígitos (`provincia_id` + 3 dígitos, p. ej. `"26007"` Biedma, Chubut). Solo se cargan departamentos donde existan datos confiables (zonas agroindustriales y polos industriales).

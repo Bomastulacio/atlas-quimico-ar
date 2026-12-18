@@ -112,17 +112,6 @@ class Fuente(BaseModel):
         return _check_slug(v, "fuente_id")
 
 
-class Provincia(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    provincia_id: str = Field(pattern=PROV_ID_RE.pattern)
-    nombre: str = Field(min_length=1)
-    iso_3166_2: str = Field(pattern=ISO_AR_RE.pattern)
-    region: RegionArgentina
-    cobertura_datos: CoberturaDatos
-    nota_cobertura: str | None = None
-
-
 class Departamento(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
@@ -156,23 +145,6 @@ class Producto(BaseModel):
     estado_mvp: EstadoMvp
 
     @field_validator("producto_id", "icono_id")
-    @classmethod
-    def _slug(cls, v: str, info) -> str:
-        return _check_slug(v, info.field_name)
-
-
-class ProductoZona(BaseModel):
-    model_config = ConfigDict(extra="forbid")
-
-    relacion_id: str
-    producto_id: str
-    provincia_id: str = Field(pattern=PROV_ID_RE.pattern)
-    departamento_id: str | None = Field(default=None, pattern=DEPTO_ID_RE.pattern)
-    es_dominante: bool
-    rol_en_cadena: RolEnCadena
-    procedencia: Provenance
-
-    @field_validator("relacion_id", "producto_id")
     @classmethod
     def _slug(cls, v: str, info) -> str:
         return _check_slug(v, info.field_name)

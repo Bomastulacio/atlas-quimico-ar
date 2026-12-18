@@ -294,13 +294,14 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   },
   "sales-de-jujuy-sa": {
     "empresaId": "sales-de-jujuy-sa",
-    "src": "/logos/empresas/sales-de-jujuy-sa.png",
+    "src": "/logos/empresas/rio-tinto-litio-ar.png",
     "width": 160,
     "height": 34,
     "surface": "light",
     "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
     "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
-    "originKind": "official_site"
+    "originKind": "group_alias",
+    "aliasTo": "rio-tinto-litio-ar"
   },
   "hidroelectrica-futaleufu-sa": {
     "empresaId": "hidroelectrica-futaleufu-sa",

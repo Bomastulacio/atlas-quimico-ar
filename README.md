@@ -38,7 +38,7 @@
 
 <br />
 
-`24/24 Jurisdicciones` · `50/50 Departamentos IGN` · `27 Cadenas Químicas` · `68 Plantas WGS84` · `36 PFDs ISO 10628` · `21 Escenas 3D` · `68 Empresas` · `196 Fuentes SHA-256`
+`24/24 Jurisdicciones` · `57/57 Departamentos IGN` · `29 Cadenas Químicas` · `81 Plantas WGS84` · `39 PFDs ISO 10628` · `23 Escenas 3D` · `77 Empresas` · `222 Fuentes SHA-256`
 
 [Explorar la web](https://atlas-quimico-ar.vercel.app) · [Arquitectura](#-arquitectura-end-to-end) · [Pipeline IA + Verificadores Químicos](#-ingeniería-química--pipeline-offline-de-agentes-langgraph) · [Modelo de Datos](#-modelo-relacional-supabase-postgres-17) · [Cómo correrlo](#-ejecución-y-verificación-local)
 
@@ -64,12 +64,12 @@ Al mismo tiempo, quise unir mi formación en ingeniería química con mi pasión
       <img src="docs/screenshots/01-mapa-3d.png" alt="Mapa territorial 3D interactivo de Argentina" />
       <br />
       <strong>1. Cartografía oficial 3D / 2D y Mapa Real</strong><br />
-      <sub>24 jurisdicciones y 50 departamentos IGN en proyección bicontinental. Navegación <em>País → Provincia → Departamento → Planta</em> con conmutación a Mapa Real satelital/calle en polos multi-planta.</sub>
+      <sub>24 jurisdicciones y 57 departamentos IGN en proyección bicontinental. Navegación <em>País → Provincia → Departamento → Planta</em> con conmutación a Mapa Real satelital/calle en polos multi-planta.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="docs/screenshots/02-simulacion-3d.png" alt="Simulador 3D interactivo de Aluar Puerto Madryn" />
       <br />
-      <strong>2. 21 Simuladores 3D de planta (Inkworks-Atlas)</strong><br />
+      <strong>2. 23 Simuladores 3D de planta (Inkworks-Atlas)</strong><br />
       <sub>Escenas Three.js en corte con carcasas translúcidas, flujos animados de materia/energía, reacciones balanceadas paso a paso y exportación directa a <code>PNG</code> y video <code>WebM</code> a 60 fps.</sub>
     </td>
   </tr>
@@ -77,14 +77,14 @@ Al mismo tiempo, quise unir mi formación en ingeniería química con mi pasión
     <td width="50%" valign="top">
       <img src="docs/screenshots/03-pfd-iso10628.png" alt="Diagramas PFD ISO 10628 multi-ruta en Petroquímica" />
       <br />
-      <strong>3. 36 Diagramas PFD ISO 10628 multi-ruta</strong><br />
+      <strong>3. 39 Diagramas PFD ISO 10628 multi-ruta</strong><br />
       <sub>Planos de ingeniería 100% declarativos con tabla de corrientes (T, P, fase, reciclos), límites de batería, vista BFD en React Flow y pestañas por tecnología/localidad sin mezclar plantas.</sub>
     </td>
     <td width="50%" valign="top">
       <img src="docs/screenshots/04-red-b2b.png" alt="Diagrama interactivo de red B2B y grupos societarios" />
       <br />
       <strong>4. Red B2B verificada y valuación en vivo</strong><br />
-      <sub>41 vínculos cliente-proveedor extraídos exclusivamente de balances CNV/SEC (ductos, energía, insumos) + 68 empresas con CUIT BCRA y cotización BYMA/NYSE/B3 convertida a dólar CCL/MEP/Oficial.</sub>
+      <sub>42 vínculos cliente-proveedor extraídos exclusivamente de balances CNV/SEC (ductos, energía, insumos) + 77 empresas con CUIT BCRA y cotización BYMA/NYSE/B3 convertida a dólar CCL/MEP/Oficial.</sub>
     </td>
   </tr>
 </table>
@@ -98,12 +98,12 @@ Cada número se valida automáticamente en cada build mediante `npm run data:val
 | Dimensión | Métrica real | Detalle de verificación |
 | :--- | :---: | :--- |
 | **Jurisdicciones** | **24 / 24** | 23 provincias + CABA en proyección bicontinental IGN (incluye Antártida e Islas del Atlántico Sur). |
-| **Departamentos / Partidos** | **50 / 50** | Polígonos oficiales Georef IGN (`24` shards provinciales) con al menos 1 planta georreferenciada. |
-| **Cadenas industriales** | **27** | Agrupadas en 6 rubros: Metalurgia, Minería química, Fertilizantes, Agroindustria, Petroquímica y Bioenergía. |
-| **Plantas y unidades** | **68 / 88** | Coordenadas `WGS84` verificadas *point-in-polygon* + `88` `unidades_planta` que separan procesos por ciudad. |
-| **Ingeniería de procesos** | **36 PFDs · 21 3D** | `36` PFDs ISO 10628 con chequeo topológico in/out + `21` mecanismos 3D interactivos en Three.js. |
-| **Empresas y red B2B** | **68 · 41 B2B** | `65` CUITs validados con dígito verificador módulo 11 ante BCRA + `67` logos PNG oficiales auditados. |
-| **Fuentes primarias** | **196** | INDEC, Energía, SAGyP, Minería/SIACAM, IGN, BCRA, UN Comtrade, USGS, IPCC, EU BREF, CNV y SEC EDGAR con `SHA-256`. |
+| **Departamentos / Partidos** | **57 / 57** | Polígonos oficiales Georef IGN (`24` shards provinciales) con al menos 1 planta georreferenciada. |
+| **Cadenas industriales** | **29** | Agrupadas en 6 rubros: Metalurgia, Minería química, Fertilizantes, Agroindustria, Petroquímica y Bioenergía. |
+| **Plantas y unidades** | **81 / 104** | Coordenadas `WGS84` verificadas *point-in-polygon* + `104` `unidades_planta` que separan procesos por ciudad. |
+| **Ingeniería de procesos** | **39 PFDs · 23 3D** | `39` PFDs ISO 10628 con chequeo topológico in/out + `23` mecanismos 3D interactivos en Three.js. |
+| **Empresas y red B2B** | **77 · 42 B2B** | `74` CUITs validados con dígito verificador módulo 11 ante BCRA + `66` archivos PNG oficiales auditados (y aliases societarios). |
+| **Fuentes primarias** | **222** | INDEC, Energía, SAGyP, Minería/SIACAM, IGN, BCRA, UN Comtrade, USGS, IPCC, EU BREF, CNV y SEC EDGAR con `SHA-256`. |
 
 ---
 
@@ -135,7 +135,7 @@ flowchart LR
 
     subgraph WEB["4. Build Estático + Producción · Vercel"]
         VAL["Gates de Build<br/>atlas:lint · validate:strict<br/>Vitest · Astro Check · E2E CDP"]
-        AST["Astro 5 Static Site<br/>99 páginas · Three.js · D3 · React Flow"]
+        AST["Astro 5 Static Site<br/>110 páginas · Three.js · D3 · React Flow"]
         USR["Usuario Desktop / Mobile iOS & Android"]
     end
 
@@ -181,7 +181,7 @@ flowchart TD
 ### Controles de Seguridad, Costo y Mantenimiento Continuo
 - **Zero-Trust & Anti Prompt Injection:** lista blanca estricta de dominios oficiales (`harness/security.py`), cercado XML `<untrusted_source>` y permisos mínimos de herramientas por agente.
 - **Control de Presupuesto y Cuota:** `ExecutionBudget` con topes duros de pasos y llamadas LLM, `TokenBucketRateLimiter` con *backoff* exponencial y **caché por hash SHA-256** (re-ejecutar sobre fuentes sin cambios consume **0 tokens**).
-- **Watchdog semanal automático (`.github/workflows/watchdog.yml`):** audita con **0 tokens LLM** si aparecieron nuevos Form 20-F/10-K en SEC EDGAR, cambios de estado en BCRA o enlaces rotos en las `196` fuentes.
+- **Watchdog semanal automático (`.github/workflows/watchdog.yml`):** audita con **0 tokens LLM** si aparecieron nuevos Form 20-F/10-K en SEC EDGAR, cambios de estado en BCRA o enlaces rotos en las `222` fuentes.
 
 ---
 
@@ -224,12 +224,12 @@ erDiagram
 
 | Capa | Tecnologías y versiones | Decisión de ingeniería |
 | :--- | :--- | :--- |
-| **Web & SSG** | **Astro 5** (`output: "static"`), **React 19**, **TypeScript 5.8**, **MDX** | Cero consultas SQL desde el navegador, HTML pre-renderizado (`99` rutas), hidratación parcial (`client:idle` / `client:visible`) y plantilla única dinámica `[slug].astro`. |
+| **Web & SSG** | **Astro 5** (`output: "static"`), **React 19**, **TypeScript 5.8**, **MDX** | Cero consultas SQL desde el navegador, HTML pre-renderizado (`110` rutas), hidratación parcial (`client:idle` / `client:visible`) y plantilla única dinámica `[slug].astro`. |
 | **UI & Mobile** | **Tailwind CSS v4**, **Motion 12**, **Geist Serif + IBM Plex Sans** | Sistema editorial Pantone Celeste con `CLS ~ 0`, `scrollbar-gutter: stable`, `100svh` + `viewport-fit=cover` + `theme-color` dinámico en iOS Safari y `touch-action: pan-y` en lienzos interactivos. |
 | **3D, Cartografía y Grafos** | **Three.js 0.187**, **d3-geo 3.1**, **@xyflow/react 13**, **Esri Tiles** | Lazy-loading con `manualChunks` separados (`three-vendor`, `xyflow-vendor`, `d3-vendor`, `motion-vendor`) para no penalizar páginas que no cargan 3D ni grafos. |
 | **Datos y Tiempo Real** | **Supabase Postgres 17**, **Edge Functions (Deno)**, **Zod 3.24**, **Sharp** | Fuente de verdad SQL con RLS + Edge Function `market-quotes` (Yahoo Finance + DolarApi con caché 15 min) + capa única de lectura `O(N)` indexada por `Map` en `src/data/index.ts`. |
 | **IA Offline & Química** | **Python 3.12 (`uv`)**, **LangGraph 0.3**, **google-genai**, **Pydantic v2** | Orquestación stateful con checkpointer SQLite, 6 verificadores deterministas de ingeniería química, Agente 3 ciego e `interrupt()` humano. |
-| **QA, Linting & CI/CD** | **Vitest**, **Pytest**, **Chrome Headless CDP (`qa:e2e`)**, **GitHub Actions**, **Vercel** | 44 tests TS + 31 tests Python + linter arquitectónico (`atlas:lint`) + validador de hashes/geometría (`data:validate:strict`) + E2E real sobre `dist/`. |
+| **QA, Linting & CI/CD** | **Vitest**, **Pytest**, **Chrome Headless CDP (`qa:e2e`)**, **GitHub Actions**, **Vercel** | 45 tests TS + 31 tests Python + linter arquitectónico (`atlas:lint`) + validador de hashes/geometría (`data:validate:strict`) + E2E real sobre `dist/` (14 desktop + 4 mobile `390px`). |
 
 ---
 
@@ -239,7 +239,7 @@ erDiagram
 2. **Cartografía oficial IGN y lectura `O(N)`:** procesé los límites oficiales de Georef en proyección bicontinental y particioné los 24 shards departamentales para mantener la carga inicial veloz.
 3. **Ingeniería de procesos en la web:** diseñé un motor declarativo para PFDs ISO 10628 (`ProcessPfdDiagram.tsx`) y un kit reutilizable de plantas 3D (`inkworks-kit.ts` + `ProcessAnatomy3DPlayer.tsx`) con protección ante pérdida de contexto WebGL.
 4. **Pipeline LangGraph con verificación determinista:** construí el motor offline en Python con los 6 verificadores químicos, caché `SHA-256`, watchdog y aislamiento estricto del verificador.
-5. **Escala nacional, doble lectura territorial/corporativa y pulido mobile:** completé la cobertura **24/24 provincias** y **50/50 departamentos**, incorporé `unidades_planta` y `Modo Foco` (para que cada localidad muestre solo sus procesos y capacidades), sumé la red B2B auditable y optimicé rendimiento y UX táctil en mobile.
+5. **Escala nacional, doble lectura territorial/corporativa y pulido mobile:** completé la cobertura **24/24 provincias** y **57/57 departamentos**, incorporé `unidades_planta` y `Modo Foco` (para que cada localidad muestre solo sus procesos y capacidades), sumé la red B2B auditable, el catálogo buscable de 222 fuentes en `/cobertura` y optimicé rendimiento y UX táctil en mobile.
 
 ---
 
@@ -283,9 +283,9 @@ A través de `unidades_planta` y el `Modo Foco` (`ProductHeroContext.tsx`): una 
 
 ```text
 ├── src/
-│   ├── components/         # Mapa 3D/2D (Three.js + Esri), 21 escenas 3D, PFD ISO, Red B2B y UI
+│   ├── components/         # Mapa 3D/2D (Three.js + Esri), 23 escenas 3D, PFD ISO, Red B2B y UI
 │   ├── content/productos/  # Ensayos técnicos MDX con estequiometría y contexto territorial
-│   ├── data/               # Capa única O(N) indexada por Map + config de vistas + 44 tests Vitest
+│   ├── data/               # Capa única O(N) indexada por Map + config de vistas + 45 tests Vitest
 │   ├── layouts/            # BaseLayout (SEO, Open Graph, safe-areas iOS/Android, theme-color)
 │   ├── lib/                # Kit 3D Inkworks, actividad por planta, logos PNG, banderas y especímenes
 │   ├── pages/              # Rutas Astro estáticas (/, /comparar, /empresas, /cobertura, [slug])
@@ -316,11 +316,11 @@ npm run dev
 
 # Suite completa de controles (idéntica a GitHub Actions CI)
 npm run atlas:lint           # Paleta, tipografía, arquitectura y límites de bundle
-npm run data:validate:strict # Hashes SHA-256, CUIT mod 11, point-in-polygon 68/68 y 36 PFDs
-npm test                     # 44 tests unitarios y de contrato (Vitest)
+npm run data:validate:strict # Hashes SHA-256, CUIT mod 11, point-in-polygon 81/81 y 39 PFDs
+npm test                     # 45 tests unitarios y de contrato (Vitest)
 npm run check                # Verificación de tipos Astro + TypeScript
-npm run build                # Build estático de producción (99 páginas)
-npm run qa:e2e               # Auditoría Chrome headless vía CDP (0 errores JS / 0 404)
+npm run build                # Build estático de producción (110 páginas)
+npm run qa:e2e               # Auditoría Chrome headless vía CDP (14 desktop + 4 mobile 390px)
 ```
 
 ### 2. Pipeline offline de agentes y verificadores químicos (`pipeline/`)
