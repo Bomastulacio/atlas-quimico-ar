@@ -265,6 +265,13 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/generacion-termoelectrica',
   },
+  'frigorificos-carnes': {
+    framing: 'cutout',
+    alt: 'Corte bovino al vacío junto a gancho inoxidable, serpentín evaporador de amoníaco y manómetro de frío industrial',
+    localPath: `${CABA_SPECIMENS_DIR}/specimen_frigorificos_carnes_1797627723625.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/frigorificos-carnes',
+  },
 };
 
 interface SpecimenEntry {

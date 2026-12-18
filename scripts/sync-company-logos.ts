@@ -526,6 +526,59 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.centralcostanera.com/'],
     domain: 'centralcostanera.com',
   },
+  'swift-argentina-sa': {
+    directUrls: [
+      'https://sitio.swift.com.ar/img/logo-menu.png',
+      'https://sitio.swift.com.ar/img/MF_logo.png',
+    ],
+    webPages: ['https://sitio.swift.com.ar/'],
+    domain: 'swift.com.ar',
+  },
+  'quickfood-sa': {
+    directUrls: [
+      'https://paty-arg.s3.us-west-2.amazonaws.com/assets/template/brand.svg?v=1.2',
+      'https://paty-arg.s3.us-west-2.amazonaws.com/assets/template/logo-mbrf-black.webp?v=1.2',
+    ],
+    webPages: ['https://www.paty.com.ar/'],
+    domain: 'paty.com.ar',
+  },
+  'frigorifico-gorina-saic': {
+    directUrls: [
+      'https://www.friggorina.com/imgs/logo.svg',
+      'https://www.friggorina.com/imgs/ico-gorina.svg',
+    ],
+    webPages: ['https://www.friggorina.com/'],
+    domain: 'friggorina.com',
+  },
+  'frigorifico-rioplatense-saicif': {
+    directUrls: [
+      'https://rioplatense.com/wp-content/uploads/2025/10/Rioplatense-Logo-N.png',
+      'https://rioplatense.com/wp-content/uploads/2025/10/Rioplatense-Logo-B.png',
+    ],
+    webPages: ['https://www.rioplatense.com/'],
+    domain: 'rioplatense.com',
+  },
+  'granja-tres-arroyos-sacafi': {
+    directUrls: [
+      'https://www.grupogta.com.ar/themes/custom/gta/logo.png',
+    ],
+    webPages: ['https://www.grupogta.com.ar/'],
+    domain: 'grupogta.com.ar',
+  },
+  'las-camelias-sa': {
+    directUrls: [
+      'https://www.lascamelias.com.ar/wp-content/uploads/2024/12/logo-10.png',
+    ],
+    webPages: ['https://www.lascamelias.com.ar/'],
+    domain: 'lascamelias.com.ar',
+  },
+  'paladini-sa': {
+    directUrls: [
+      'https://www.paladini.com/assets/images/logo-paladini-nZMplrz.svg',
+    ],
+    webPages: ['https://www.paladini.com/'],
+    domain: 'paladini.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

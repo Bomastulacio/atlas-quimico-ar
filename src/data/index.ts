@@ -1670,15 +1670,24 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
     },
     {
       troncoId: 'oleaginoso-up-river',
-      titulo: 'Tronco Oleaginoso y Lipídico · Corredor Paraná',
-      regionClave: 'Santa Fe (San Lorenzo, Timbúes y Recreo), Entre Ríos (Diamante), Chaco y Buenos Aires',
-      insumoBase: 'Poroto de soja, subproductos ganaderos/avícolas, hexano y metanol',
-      formulaInsumo: 'Triglicéridos C3H5(OOCR)3 + CH3OH',
+      titulo: 'Tronco Proteína Cárnica, Oleaginoso y Lipídico · Corredor Paraná',
+      regionClave: 'Santa Fe (Rosario, San Lorenzo, San Jorge y Recreo), Entre Ríos (Uruguay, Colón y Diamante) y Buenos Aires',
+      insumoBase: 'Hacienda bovina/aviar, poroto de soja, frío NH3, hexano y metanol',
+      formulaInsumo: 'Proteínas · Triglicéridos C3H5(OOCR)3 + CH3OH',
       acento: 'ochre',
       resumen:
-        'Encadenamiento vertical de lípidos y proteínas sobre el corredor del Paraná: tanto el aceite crudo de soja como el sebo industrial obtenido por rendering seco alimentan la oleoquímica y la transesterificación con metanol hacia biodiésel FAME y glicerina.',
-      productoIds: ['soja', 'rendering-sebo-oleoquimica', 'biodiesel'].filter((id) => validIds.has(id)),
+        'Encadenamiento vertical de proteínas y lípidos sobre el corredor del Paraná y la Pampa Húmeda: los frigoríficos bovinos y aviares producen cortes refrigerados/congelados y derivan subproductos al rendering seco; el sebo industrial y el aceite crudo de soja convergen hacia la oleoquímica y el biodiésel FAME.',
+      productoIds: ['frigorificos-carnes', 'soja', 'rendering-sebo-oleoquimica', 'biodiesel'].filter((id) => validIds.has(id)),
       vinculos: [
+        {
+          id: 'hacienda-a-frigorificos',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Hacienda bovina, aves de granjas integradas y porcinos + frío NH3',
+          haciaProductoId: 'frigorificos-carnes',
+          flujoQuimico: 'Faena Ciclo I-II, cámaras NH3 (<= 7 °C / -35 °C) y chacinados -> cortes exportables (HS 0201/0202/0207) y biogás',
+          nodoTerritorial: 'Villa Gobernador Gálvez, San Jorge (SF), La Plata, Tigre (BA) y Concepción del Uruguay / San José (ER)',
+          tipo: 'insumo_primario',
+        },
         {
           id: 'poroto-a-soja',
           desdeProductoId: null,
@@ -1690,12 +1699,12 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
         },
         {
           id: 'subproductos-a-rendering',
-          desdeProductoId: null,
-          desdeEtiqueta: 'Subproductos cárnicos y avícolas de frigoríficos + vapor indirecto',
+          desdeProductoId: 'frigorificos-carnes',
+          desdeEtiqueta: 'Huesos, grasas, vísceras y subproductos cárnicos/avícolas de frigoríficos',
           haciaProductoId: 'rendering-sebo-oleoquimica',
           flujoQuimico: 'Dry rendering (115-133 °C), prensado y centrifugación -> sebo industrial (HS 1502.10) + harinas proteicas (HS 2301.10)',
           nodoTerritorial: 'Recreo (Santa Fe), Diamante (Entre Ríos), Puerto Tirol (Chaco) y Necochea (Buenos Aires)',
-          tipo: 'insumo_primario',
+          tipo: 'encadenamiento_aguas_abajo',
         },
         {
           id: 'soja-a-biodiesel',

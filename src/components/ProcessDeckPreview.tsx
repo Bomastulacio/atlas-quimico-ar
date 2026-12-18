@@ -63,7 +63,7 @@ const CATEGORIA_META: Record<
   },
   agroindustria: {
     label: CATEGORIA_LABEL.agroindustria,
-    subtitle: 'Soja, lácteos, azúcar, yerba y té, bebidas, maltería/cerveza, rendering y celulosa',
+    subtitle: 'Soja, frigoríficos y carnes, lácteos, azúcar, yerba y té, bebidas, maltería, rendering y celulosa',
   },
   petroquimica: {
     label: CATEGORIA_LABEL.petroquimica,

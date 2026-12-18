@@ -221,6 +221,12 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina técnica interactiva en 3D de una central termoeléctrica en ciclo combinado Brayton-Rankine a orillas del Río de la Plata: estación de gas natural (96% matriz térmica), turbina de gas Dry Low NOx en corte, caldera recuperadora HRSG multipresión con chimenea, turbina de vapor + condensador refrigerado por río y patio de transformadores 132/220 kV hacia el SADI.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'frigorificos-carnes': {
+    title: 'Circuito 3D de referencia: Frigorífico bovino Ciclo I-II, frío NH3 y biogás',
+    description:
+      'Lámina técnica interactiva en 3D de un frigorífico bovino exportador: playa de faena higiénica con riel aéreo (Ciclo I), cámara de oreo alimentada por central de amoníaco NH3 (<= 7 °C), sala climatizada de desposte y envasado al vacío (Ciclo II), túnel de congelación rápida a -35 °C y tren DAF + digestor anaerobio de biogás.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -411,6 +417,24 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'HS 0902.40 · TF/TR',
     },
   },
+  'frigorificos-carnes': {
+    'frigorifico-bovino-frio-nh3': {
+      etiqueta: 'Frigorífico bovino Ciclo I-II: faena, frío industrial NH3, desposte y biogás',
+      etiquetaCorta: 'Bovino Ciclo I-II (NH3)',
+      ubicacion: 'Villa Gobernador Gálvez, San Jorge, La Plata y General Pacheco',
+      ubicacionCorta: 'Swift, Quickfood, Gorina y Rioplatense',
+      categoriaKicker: 'Frigorífico bovino · Frío NH3',
+      formulaTag: 'HS 0201 / 0202 · NH3',
+    },
+    'frigorifico-aviar-chacinados': {
+      etiqueta: 'Procesamiento aviar (chiller / IQF) y elaboración industrial de chacinados',
+      etiquetaCorta: 'Aviar IQF y Chacinados',
+      ubicacion: 'Concepción del Uruguay, San José (ER) y Villa Gobernador Gálvez',
+      ubicacionCorta: 'GTA, Las Camelias y Paladini',
+      categoriaKicker: 'Aviar IQF y Chacinados',
+      formulaTag: 'HS 0207.14 / 1601 · NaNO2',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -472,6 +496,10 @@ const NCM_LABELS: Record<string, string> = {
   '2202.10': 'Agua con azúcar, edulcorantes o aromatizantes / gaseosas (HS 2202.10)',
   '2202.99': 'Demás bebidas analcohólicas envasadas (HS 2202.99)',
   '2716.00': 'Energía eléctrica en intercambios internacionales (HS 2716.00)',
+  '0201.30': 'Carne bovina deshuesada fresca o refrigerada (HS 0201.30)',
+  '0202.30': 'Carne bovina deshuesada congelada (HS 0202.30)',
+  '0207.14': 'Trozos y despojos de pollo congelados (HS 0207.14)',
+  '1601.00': 'Embutidos, chacinados y productos cárnicos curados (HS 1601.00)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {

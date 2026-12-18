@@ -379,6 +379,11 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'azucar-cana-cogeneracion' &&
         pr &&
         pr.proceso_id === 'azucar-cogeneracion-bagazo'
+      ) &&
+      !(
+        productoId === 'frigorificos-carnes' &&
+        pr &&
+        pr.proceso_id === 'frigorifico-aviar-chacinados'
       );
 
     if (allowNationalComex) {

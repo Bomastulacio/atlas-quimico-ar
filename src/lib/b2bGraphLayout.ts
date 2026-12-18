@@ -136,6 +136,13 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Biosintex/i, 'Biosintex'],
   [/^Coca-Cola FEMSA/i, 'Coca-Cola FEMSA'],
   [/^Central Costanera/i, 'Central Costanera'],
+  [/^Swift Argentina/i, 'Swift Argentina'],
+  [/^Quickfood/i, 'Quickfood (Marfrig)'],
+  [/^Frigorífico Gorina/i, 'Frigorífico Gorina'],
+  [/^Frigorífico Rioplatense/i, 'Frigorífico Rioplatense'],
+  [/^Granja Tres Arroyos/i, 'Granja Tres Arroyos'],
+  [/^Las Camelias/i, 'Las Camelias'],
+  [/^Paladini/i, 'Paladini'],
 ];
 
 /**
@@ -593,6 +600,7 @@ const AGRO_PRODUCTS = new Set([
   'azucar-cana-cogeneracion',
   'yerba-mate-te',
   'bebidas-analcoholicas',
+  'frigorificos-carnes',
 ]);
 
 function isMetalsNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {

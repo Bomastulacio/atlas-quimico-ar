@@ -363,6 +363,18 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Industria frigorífica y proteína cárnica: cámara frigorífica + cristal de frío NH3 + gancho industrial
+    case 'frigorificos-carnes':
+      return (
+        <svg {...common}>
+          <rect x="4" y="4.5" width="16" height="15" rx="2" />
+          <path d="M12 8V16" />
+          <path d="M8.5 10L15.5 14" />
+          <path d="M15.5 10L8.5 14" />
+          <circle cx="12" cy="12" r="1.4" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

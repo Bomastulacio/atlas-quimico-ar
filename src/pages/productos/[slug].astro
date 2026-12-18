@@ -30,6 +30,7 @@ import { AzucarCanaCogeneracionProcessAnatomy } from "@/components/AzucarCanaCog
 import { YerbaMateTeProcessAnatomy } from "@/components/YerbaMateTeProcessAnatomy";
 import { BebidasAnalcoholicasProcessAnatomy } from "@/components/BebidasAnalcoholicasProcessAnatomy";
 import { GeneracionTermoelectricaProcessAnatomy } from "@/components/GeneracionTermoelectricaProcessAnatomy";
+import { FrigorificosCarnesProcessAnatomy } from "@/components/FrigorificosCarnesProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -464,6 +465,18 @@ const pasosBebidas =
 const pasosTermo =
   ficha.procesos.find((p) => p.proceso.proceso_id === "termoelectrica-ciclo-combinado")?.pasos ??
   procesoPrincipal.pasos;
+const expBovina2025UsdM = (() => {
+  const rows = comexUsd.filter((x) => x.anio === 2025 && (x.ncm_codigo === "0201.30" || x.ncm_codigo === "0202.30"));
+  if (rows.length === 0) return null;
+  let sum = 0;
+  for (const r of rows) {
+    if (r.exportacion.estado === "dato") sum += r.exportacion.valor;
+  }
+  return sum > 0 ? Number(sum.toFixed(2)) : null;
+})();
+const pasosFrigBovino =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "frigorifico-bovino-frio-nh3")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -729,6 +742,14 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             client:visible={{ rootMargin: "250px" }}
             pasos={pasosTermo}
             generacionTermicaArGwh={etanolNacionalM3}
+          />
+        )}
+        {slug === "frigorificos-carnes" && (
+          <FrigorificosCarnesProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosFrigBovino}
+            faenaBovina2025Cab={etanolNacionalM3}
+            expBovina2025UsdM={expBovina2025UsdM}
           />
         )}
       </section>

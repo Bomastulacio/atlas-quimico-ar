@@ -174,6 +174,23 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.molinos.com.ar",
         "www.pipore.com.ar",
         "www.klimiukinfusiones.com",
+        # Operadores auditados (Tanda CABA Farmacéutica — Comunas 4, 7 y 8)
+        "www.bago.com.ar",
+        "www.montpellier.com.ar",
+        "www.casasco.com.ar",
+        "www.biosintex.com.ar",
+        # Operadores auditados (Tanda CABA Bebidas y Termoeléctrica — Comunas 2 y 4)
+        "coca-colafemsa.com",
+        "www.centralcostanera.com",
+        # Operadores e institutos auditados (Tanda Industria Frigorífica y Proteína Cárnica)
+        "sitio.swift.com.ar",
+        "www.paty.com.ar",
+        "www.friggorina.com",
+        "www.rioplatense.com",
+        "www.grupogta.com.ar",
+        "www.lascamelias.com.ar",
+        "www.paladini.com",
+        "www.argentinebeef.org.ar",
     }
 )
 

@@ -88,6 +88,8 @@ export function shortChainLabel(prod: Producto): string {
       return 'Bebidas';
     case 'generacion-termoelectrica':
       return 'Ciclo combinado';
+    case 'frigorificos-carnes':
+      return 'Frigoríficos / Carnes';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

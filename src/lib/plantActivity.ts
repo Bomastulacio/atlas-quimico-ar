@@ -41,6 +41,7 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'yerba-mate-te',
   'bebidas-analcoholicas',
   'generacion-termoelectrica',
+  'frigorificos-carnes',
 ]);
 
 export function getPlantLocalActivity(
@@ -846,6 +847,81 @@ export function getPlantLocalActivity(
         'Central termoeléctrica de ciclo combinado Brayton-Rankine (turbina de gas Dry Low NOx, caldera HRSG y turbina de vapor) con despacho de potencia al SADI.',
       hasExact3D: true,
       preferredProcesoId: 'termoelectrica-ciclo-combinado',
+    };
+  }
+
+  // Industria frigorífica y proteína cárnica (bovino Ciclo I-II + aviar / chacinados)
+  const isFrig = planta.producto_id === 'frigorificos-carnes';
+  if (id === 'swift-vgg-rosario') {
+    return {
+      badge: 'Frigorífico · Swift VGG',
+      summary:
+        'Planta histórica N° 13 (SENASA) de Swift Argentina S.A. (Minerva Foods) en Villa Gobernador Gálvez: faena bovina, cámaras de frío industrial NH3, desposte al vacío para exportación y elaborados cárnicos.',
+      hasExact3D: true,
+      preferredProcesoId: 'frigorifico-bovino-frio-nh3',
+    };
+  }
+  if (id === 'quickfood-san-jorge-sm') {
+    return {
+      badge: 'Frigorífico · Quickfood',
+      summary:
+        'Planta frigorífica bovina y elaboradora de hamburguesas de Quickfood S.A. (Marfrig Global Foods) en San Jorge (Depto. San Martín): faena bovina, frío NH3, desposte y cortes exportables.',
+      hasExact3D: true,
+      preferredProcesoId: 'frigorifico-bovino-frio-nh3',
+    };
+  }
+  if (id === 'gorina-la-plata') {
+    return {
+      badge: 'Frigorífico · Gorina',
+      summary:
+        'Planta exportadora SENASA N° 2025 de Frigorífico Gorina S.A.I.C. en Joaquín Gorina (La Plata, ~30.000 cabezas/mes): faena bovina Ciclo I-II, cámaras NH3, túneles -35 °C y biodigestor anaerobio de 1,5 MW.',
+      hasExact3D: true,
+      preferredProcesoId: 'frigorifico-bovino-frio-nh3',
+    };
+  }
+  if (id === 'rioplatense-pacheco-tigre') {
+    return {
+      badge: 'Frigorífico · Rioplatense',
+      summary:
+        'Planta exportadora SENASA N° 1920 de Frigorífico Rioplatense S.A.I.C.I.F. en General Pacheco (Tigre, 1.800-2.000 cabezas/día): Ciclo I-II bovino, desposte al vacío, congelado rápido y planta de efluentes con biogás.',
+      hasExact3D: true,
+      preferredProcesoId: 'frigorifico-bovino-frio-nh3',
+    };
+  }
+  if (id === 'gta-la-china-uruguay') {
+    return {
+      badge: 'Aviar · Granja Tres Arroyos',
+      summary:
+        'Planta Avícola La China de Granja Tres Arroyos S.A.C.A.F.I. en Concepción del Uruguay (Entre Ríos): escaldado controlado, eviscerado automatizado, chiller <= 4 °C, trozado y congelado IQF (-35 °C).',
+      hasExact3D: false,
+      preferredProcesoId: 'frigorifico-aviar-chacinados',
+    };
+  }
+  if (id === 'las-camelias-san-jose-colon') {
+    return {
+      badge: 'Aviar + Biogás · Las Camelias',
+      summary:
+        'Complejo avícola integrado de Las Camelias S.A. en San José (Depto. Colón, Entre Ríos): faena aviar, chiller, congelación rápida IQF y autogeneración renovable con biodigestor anaerobio y parque solar.',
+      hasExact3D: false,
+      preferredProcesoId: 'frigorifico-aviar-chacinados',
+    };
+  }
+  if (id === 'paladini-vgg-rosario') {
+    return {
+      badge: 'Chacinados · Paladini',
+      summary:
+        'Complejo industrial de Paladini S.A. en Villa Gobernador Gálvez (~100.000 t/año de alimentos; >220.000 cerdos/año): emulsión y curado con nitrito, cocción-ahumado BAT 29 y secaderos climatizados.',
+      hasExact3D: false,
+      preferredProcesoId: 'frigorifico-aviar-chacinados',
+    };
+  }
+  if (isFrig) {
+    return {
+      badge: 'Frigoríficos / Carnes',
+      summary:
+        'Faena bovina y aviar, refrigeración industrial por amoníaco (NH3), desposte al vacío, chacinados y recuperación anaerobia de biogás.',
+      hasExact3D: true,
+      preferredProcesoId: 'frigorifico-bovino-frio-nh3',
     };
   }
 

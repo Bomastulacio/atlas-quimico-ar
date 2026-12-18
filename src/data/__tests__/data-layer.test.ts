@@ -105,8 +105,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'yerba-mate-te',
       'bebidas-analcoholicas',
       'generacion-termoelectrica',
+      'frigorificos-carnes',
     ];
-    expect(getProductos()).toHaveLength(34);
+    expect(getProductos()).toHaveLength(35);
 
     for (const id of expectedIds) {
       const ficha = getFichaProducto(id);
@@ -165,8 +166,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(72);
-    expect(getDepartamentos()).toHaveLength(72);
+    expect(resumen.departamentosConDatos).toBe(77);
+    expect(getDepartamentos()).toHaveLength(77);
   });
 
   it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 100 plantas', () => {
@@ -186,7 +187,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(103);
+    expect(totalPlantas).toBe(110);
   });
 
   it('alinea 1:1 los 71 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
@@ -194,8 +195,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(72);
-    expect(deptData).toHaveLength(72);
+    expect(deptGeo.features).toHaveLength(77);
+    expect(deptData).toHaveLength(77);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -206,14 +207,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(72);
+    expect(searchDeptItems).toHaveLength(77);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(96);
+    expect(empresas).toHaveLength(103);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(80);
+    expect(operadorasConPlanta).toHaveLength(87);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -224,7 +225,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(96);
+    expect(searchEmpItems).toHaveLength(103);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -232,8 +233,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(96);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(103);
+    expect(cov.totales.empresasVerificadas).toBe(103);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(110);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -275,7 +276,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('construye los datos del comparador de productos, provincias y cadena de valor transversal (Etapa 9)', () => {
     const prodComp = getComparadorProductosData();
-    expect(prodComp).toHaveLength(34);
+    expect(prodComp).toHaveLength(35);
     const al = prodComp.find((p) => p.producto.producto_id === 'aluminio')!;
     expect(al.proceso?.energia_especifica.estado).toBe('dato');
     expect(al.ultimoComexUsd?.saldo_comercial.estado).toBe('dato');
@@ -299,7 +300,15 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const neaTronco = cadena.troncos.find((t) => t.troncoId === 'celulosa-nea')!;
     expect(neaTronco.productoIds).toContain('yerba-mate-te');
     const upRiver = cadena.troncos.find((t) => t.troncoId === 'oleaginoso-up-river')!;
-    expect(upRiver.productoIds).toEqual(['soja', 'rendering-sebo-oleoquimica', 'biodiesel']);
+    expect(upRiver.productoIds).toEqual(['frigorificos-carnes', 'soja', 'rendering-sebo-oleoquimica', 'biodiesel']);
+    expect(
+      upRiver.vinculos.some(
+        (v) =>
+          v.tipo === 'encadenamiento_aguas_abajo' &&
+          v.desdeProductoId === 'frigorificos-carnes' &&
+          v.haciaProductoId === 'rendering-sebo-oleoquimica'
+      )
+    ).toBe(true);
     expect(
       upRiver.vinculos.some(
         (v) =>
@@ -318,9 +327,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 47 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
+  it('valida los 49 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
     const pfds = getPfdProcesos();
-    expect(pfds).toHaveLength(47);
+    expect(pfds).toHaveLength(49);
 
     for (const pfd of pfds) {
       expect(pfd.equipos.length).toBeGreaterThanOrEqual(7);
@@ -436,7 +445,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(93);
+    expect(conCuit).toHaveLength(100);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -546,9 +555,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 94 logos PNG originales (y fallback sin marca en marfra-sa y evasio-marmetto-sa) y departamentos multi-planta (Etapa 14)', () => {
+  it('valida los 101 logos PNG originales (y fallback sin marca en marfra-sa y evasio-marmetto-sa) y departamentos multi-planta (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(96);
+    expect(empresas).toHaveLength(103);
     const empresasSinSitioPropio = new Set(['marfra-sa', 'evasio-marmetto-sa']);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
@@ -560,7 +569,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(94);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(101);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
@@ -733,9 +742,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
   });
 
-  it('valida las 34 muestras visuales de productos en WebP + PNG (320x320)', () => {
+  it('valida las 35 muestras visuales de productos en WebP + PNG (320x320)', () => {
     const productos = getProductos();
-    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(34);
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(35);
     for (const prod of productos) {
       const spec = getProductSpecimen(prod.producto_id);
       expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
@@ -1038,6 +1047,29 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(buildProductPageView(termoFicha).kpis[0]!.value).toContain('75.239 GWh');
     const cepuFicha = getFichaEmpresa('central-puerto-sa')!;
     expect(cepuFicha.vinculosComoCliente.map((v) => v.vinculo_id)).toContain('b2b-tgs-cepu-gas-transporte');
+
+    // Tanda Industria Frigorífica y Proteína Cárnica (7 empresas BCRA, 7 plantas, 5 nuevos deptos IGN, 2 rutas PFD)
+    expect(getFichaEmpresa('swift-argentina-sa')?.empresa.cuit).toBe('30-56037805-6');
+    expect(getFichaEmpresa('quickfood-sa')?.empresa.cuit).toBe('30-50413188-9');
+    expect(getFichaEmpresa('frigorifico-gorina-saic')?.empresa.cuit).toBe('30-53786915-8');
+    expect(getFichaEmpresa('frigorifico-rioplatense-saicif')?.empresa.cuit).toBe('30-54008029-8');
+    expect(getFichaEmpresa('granja-tres-arroyos-sacafi')?.empresa.cuit).toBe('30-51730709-9');
+    expect(getFichaEmpresa('las-camelias-sa')?.empresa.cuit).toBe('30-51439200-1');
+    expect(getFichaEmpresa('paladini-sa')?.empresa.cuit).toBe('30-50334872-8');
+    expect(getPfdPorProceso('frigorifico-bovino-frio-nh3')).toBeDefined();
+    expect(getPfdPorProceso('frigorifico-aviar-chacinados')).toBeDefined();
+    const frigFicha = getFichaProducto('frigorificos-carnes')!;
+    expect(frigFicha.plantas).toHaveLength(7);
+    expect(frigFicha.procesos).toHaveLength(2);
+    expect(buildProductPageView(frigFicha).kpis[0]!.value).toContain('13.587.527');
+    const rosarioDepto = depts.find((d) => d.departamento.departamento_id === '82084')!;
+    expect(rosarioDepto.plantas.map((p) => p.planta_id)).toEqual(
+      expect.arrayContaining(['swift-vgg-rosario', 'paladini-vgg-rosario'])
+    );
+    const gtaPlanta = frigFicha.plantas.find((p) => p.planta_id === 'gta-la-china-uruguay')!;
+    expect(getPlantLocalActivity(gtaPlanta, frigFicha.producto).preferredProcesoId).toBe(
+      'frigorifico-aviar-chacinados'
+    );
   });
 
   it('regresión Ola 1 P0: clasificación de Quilmes Zárate, prioridad nacional con m³ y reacciones 3D de Aluar', () => {
@@ -1134,6 +1166,6 @@ describe('Capa única de acceso a datos (src/data)', () => {
         }
       }
     }
-    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(28);
+    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(29);
   });
 });
