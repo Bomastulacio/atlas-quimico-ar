@@ -27406,32 +27406,32 @@
     "base_calculo": "1 t Leche en Polvo Entera (8,755 t leche cruda · DNL/OCLA)",
     "resumen_tecnico": "Línea continua de estandarización centrífuga, pasteurización HTST regenerativa, evaporación de película descendente en múltiple efecto al vacío (12,5% a 50% sólidos totales) y secado spray con lecho fluidizado (FBD) y recuperación de finos.",
     "nota_metodologica": "Parámetros térmicos y rendimientos verificados en Tetra Pak Dairy Processing Handbook (Milk & Whey Powder / Evaporators), EU FDM BREF (JRC 2019) y coeficientes oficiales DNL-SAGyP / OCLA.",
-    "canvas_width": 1380,
-    "canvas_height": 680,
+    "canvas_width": 1880,
+    "canvas_height": 760,
     "secciones": [
       {
         "area_id": "A100",
         "titulo": "Área 100 · Recepción y Estandarización",
-        "x": 185,
-        "y": 78,
-        "width": 295,
-        "height": 520
+        "x": 228,
+        "y": 42,
+        "width": 408,
+        "height": 664
       },
       {
         "area_id": "A200",
         "titulo": "Área 200 · Pasteurización y Evaporación Vacío",
-        "x": 495,
-        "y": 78,
-        "width": 350,
-        "height": 520
+        "x": 657,
+        "y": 42,
+        "width": 484,
+        "height": 664
       },
       {
         "area_id": "A300",
         "titulo": "Área 300 · Secado Spray, FBD y Ciclones",
-        "x": 860,
-        "y": 78,
-        "width": 355,
-        "height": 520
+        "x": 1161,
+        "y": 42,
+        "width": 491,
+        "height": 664
       }
     ],
     "equipos": [
@@ -27440,8 +27440,8 @@
         "nombre": "Silo Isotérmico Leche Cruda",
         "simbolo": "tank",
         "area_id": "A100",
-        "x": 250,
-        "y": 250,
+        "x": 318,
+        "y": 262,
         "temperatura_op": "4 °C",
         "presion_op": "1 bar",
         "reaccion": null,
@@ -27455,8 +27455,8 @@
         "nombre": "Descremadora Centrífuga",
         "simbolo": "centrifuge",
         "area_id": "A100",
-        "x": 415,
-        "y": 250,
+        "x": 546,
+        "y": 262,
         "temperatura_op": "50-55 °C",
         "presion_op": "2-3 bar",
         "reaccion": null,
@@ -27470,8 +27470,8 @@
         "nombre": "Pasteurizador HTST Placas",
         "simbolo": "heat_exchanger",
         "area_id": "A200",
-        "x": 575,
-        "y": 250,
+        "x": 767,
+        "y": 262,
         "temperatura_op": "72-75 °C (15 s)",
         "presion_op": "3 bar",
         "reaccion": null,
@@ -27485,8 +27485,8 @@
         "nombre": "Evaporador Película Descendente",
         "simbolo": "column",
         "area_id": "A200",
-        "x": 755,
-        "y": 250,
+        "x": 1016,
+        "y": 262,
         "temperatura_op": "65 -> 40 °C",
         "presion_op": "0,08-0,30 bar abs",
         "reaccion": null,
@@ -27500,8 +27500,8 @@
         "nombre": "Recompresor MVR / Condensador",
         "simbolo": "compressor",
         "area_id": "A200",
-        "x": 755,
-        "y": 455,
+        "x": 1016,
+        "y": 523,
         "temperatura_op": "55-70 °C",
         "presion_op": "ΔT 3-7 °C",
         "reaccion": null,
@@ -27515,8 +27515,8 @@
         "nombre": "Torre Secado Spray",
         "simbolo": "dryer_bed",
         "area_id": "A300",
-        "x": 945,
-        "y": 250,
+        "x": 1279,
+        "y": 262,
         "temperatura_op": "180-200 -> 85 °C",
         "presion_op": "1 bar",
         "reaccion": null,
@@ -27530,8 +27530,8 @@
         "nombre": "Lecho Fluidizado FBD",
         "simbolo": "granulator",
         "area_id": "A300",
-        "x": 1130,
-        "y": 250,
+        "x": 1534,
+        "y": 262,
         "temperatura_op": "60 -> 25 °C",
         "presion_op": "1 bar",
         "reaccion": null,
@@ -27545,8 +27545,8 @@
         "nombre": "Ciclones y Filtros de Mangas",
         "simbolo": "filter_baghouse",
         "area_id": "A300",
-        "x": 1040,
-        "y": 455,
+        "x": 1410,
+        "y": 523,
         "temperatura_op": "80-85 °C",
         "presion_op": "1 bar",
         "reaccion": null,
@@ -27565,17 +27565,17 @@
         "destino_tag": "T-101",
         "puntos": [
           [
-            120,
-            250
+            138,
+            262
           ],
           [
-            214,
-            250
+            268,
+            262
           ]
         ],
         "flag_pos": [
-          168,
-          232
+          204,
+          239
         ],
         "especies": "H2O (87,5%), grasa, caseína, lactosa",
         "fase": "Líquido",
@@ -27598,17 +27598,17 @@
         "destino_tag": "S-102",
         "puntos": [
           [
-            286,
-            250
+            368,
+            262
           ],
           [
-            379,
-            250
+            496,
+            262
           ]
         ],
         "flag_pos": [
-          332,
-          232
+          431,
+          239
         ],
         "especies": "Leche cruda filtrada",
         "fase": "Líquido",
@@ -27631,21 +27631,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            415,
-            290
+            546,
+            313
           ],
           [
-            415,
-            555
+            546,
+            651
           ],
           [
-            1255,
-            555
+            1707,
+            651
           ]
         ],
         "flag_pos": [
-          495,
-          538
+          657,
+          629
         ],
         "especies": "Crema láctea (~40% grasa)",
         "fase": "Líquido",
@@ -27668,17 +27668,17 @@
         "destino_tag": "E-201",
         "puntos": [
           [
-            451,
-            250
+            596,
+            262
           ],
           [
-            539,
-            250
+            717,
+            262
           ]
         ],
         "flag_pos": [
-          495,
-          232
+          657,
+          239
         ],
         "especies": "Leche estandarizada (~12,5% ST)",
         "fase": "Líquido",
@@ -27701,17 +27701,17 @@
         "destino_tag": "EV-202",
         "puntos": [
           [
-            611,
-            250
+            817,
+            262
           ],
           [
-            719,
-            250
+            966,
+            262
           ]
         ],
         "flag_pos": [
-          665,
-          232
+          892,
+          239
         ],
         "especies": "Leche pasteurizada (~12,5% ST)",
         "fase": "Líquido",
@@ -27734,17 +27734,17 @@
         "destino_tag": "K-203",
         "puntos": [
           [
-            735,
-            290
+            988,
+            313
           ],
           [
-            735,
-            415
+            988,
+            472
           ]
         ],
         "flag_pos": [
-          712,
-          355
+          957,
+          396
         ],
         "especies": "Vapor de agua de leche (vacío)",
         "fase": "Gas",
@@ -27767,17 +27767,17 @@
         "destino_tag": "EV-202",
         "puntos": [
           [
-            775,
-            415
+            1044,
+            472
           ],
           [
-            775,
-            290
+            1044,
+            313
           ]
         ],
         "flag_pos": [
-          798,
-          355
+          1075,
+          396
         ],
         "especies": "Vapor calefactor recomprimido",
         "fase": "Gas",
@@ -27800,25 +27800,25 @@
         "destino_tag": null,
         "puntos": [
           [
-            795,
-            475
+            1071,
+            549
           ],
           [
-            840,
-            475
+            1134,
+            549
           ],
           [
-            840,
-            520
+            1134,
+            606
           ],
           [
-            1255,
-            520
+            1707,
+            606
           ]
         ],
         "flag_pos": [
-          920,
-          504
+          1244,
+          586
         ],
         "especies": "Agua condensada desmineralizada",
         "fase": "Líquido",
@@ -27841,17 +27841,17 @@
         "destino_tag": "SD-301",
         "puntos": [
           [
-            791,
-            250
+            1066,
+            262
           ],
           [
-            909,
-            250
+            1229,
+            262
           ]
         ],
         "flag_pos": [
-          850,
-          232
+          1147,
+          239
         ],
         "especies": "Concentrado lácteo (~48-50% ST)",
         "fase": "Líquido",
@@ -27874,17 +27874,17 @@
         "destino_tag": "FB-302",
         "puntos": [
           [
-            981,
-            250
+            1328,
+            262
           ],
           [
-            1094,
-            250
+            1485,
+            262
           ]
         ],
         "flag_pos": [
-          1038,
-          232
+          1407,
+          239
         ],
         "especies": "Leche en polvo (~6% H2O)",
         "fase": "Sólido",
@@ -27907,21 +27907,21 @@
         "destino_tag": "CY-303",
         "puntos": [
           [
-            945,
-            290
+            1279,
+            313
           ],
           [
-            945,
-            455
+            1279,
+            523
           ],
           [
-            1004,
-            455
+            1360,
+            523
           ]
         ],
         "flag_pos": [
-          945,
-          375
+          1279,
+          421
         ],
         "especies": "Aire húmedo + finos lácteos",
         "fase": "Bifásico",
@@ -27944,25 +27944,25 @@
         "destino_tag": "SD-301",
         "puntos": [
           [
-            1040,
-            415
+            1410,
+            472
           ],
           [
-            1040,
-            355
+            1410,
+            396
           ],
           [
-            965,
-            355
+            1306,
+            396
           ],
           [
-            965,
-            290
+            1306,
+            313
           ]
         ],
         "flag_pos": [
-          1005,
-          338
+          1362,
+          374
         ],
         "especies": "Finos secos de leche en polvo",
         "fase": "Sólido",
@@ -27985,17 +27985,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1076,
-            455
+            1460,
+            523
           ],
           [
-            1255,
-            455
+            1707,
+            523
           ]
         ],
         "flag_pos": [
-          1165,
-          438
+          1583,
+          502
         ],
         "especies": "Aire húmedo filtrado (< 10 mg/Nm3 polvo)",
         "fase": "Gas",
@@ -28018,17 +28018,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1166,
-            250
+            1584,
+            262
           ],
           [
-            1255,
-            250
+            1707,
+            262
           ]
         ],
         "flag_pos": [
-          1212,
-          232
+          1648,
+          239
         ],
         "especies": "Leche en polvo (< 3,5% H2O, HS 0402)",
         "fase": "Sólido",
@@ -28050,19 +28050,19 @@
         "equipo_tag": "E-201",
         "etiqueta": "Vapor HTST",
         "direccion": "entrada",
-        "x": 575,
-        "y": 175,
+        "x": 767,
+        "y": 166,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       },
       {
         "id": "u-lac-2",
         "equipo_tag": "K-203",
         "etiqueta": "Electricidad MVR",
         "direccion": "entrada",
-        "x": 675,
-        "y": 455,
-        "dx": 42,
+        "x": 905,
+        "y": 523,
+        "dx": 58,
         "dy": 0
       },
       {
@@ -28070,20 +28070,20 @@
         "equipo_tag": "SD-301",
         "etiqueta": "Aire 190 °C (Gas nat.)",
         "direccion": "entrada",
-        "x": 945,
-        "y": 175,
+        "x": 1279,
+        "y": 166,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       },
       {
         "id": "u-lac-4",
         "equipo_tag": "FB-302",
         "etiqueta": "Aire frío seco",
         "direccion": "entrada",
-        "x": 1130,
-        "y": 175,
+        "x": 1534,
+        "y": 166,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       }
     ],
     "limites_bateria": [
@@ -28111,7 +28111,7 @@
         "cantidad_molar": "Sin dato público",
         "fraccion_pureza": "27-55% en Spray Dryer",
         "corriente_num": null,
-        "y": 380,
+        "y": 388,
         "nota": "EU BREF FDM 2019 / Tetra Pak DPH",
         "fuente_id": "eu-bref-fdm"
       },
@@ -28153,7 +28153,7 @@
         "cantidad_molar": "Sin dato público",
         "fraccion_pureza": "Reúso CIP / manteca",
         "corriente_num": 8,
-        "y": 538,
+        "y": 570,
         "nota": "Integración hídrica y láctea",
         "fuente_id": "eu-bref-fdm"
       }
@@ -28167,32 +28167,32 @@
     "base_calculo": "10 t leche estandarizada (~1 t queso + 8,5 t lactosuero líquido)",
     "resumen_tecnico": "Coagulación enzimática de κ-caseína con quimosina, desuerado mecánico hacia quesería industrial y fraccionamiento del lactosuero (80-90% vol.) mediante clarificación, ultrafiltración/diafiltración (WPC 35-80), ósmosis inversa (RO) y secado spray.",
     "nota_metodologica": "Esquema basado en Tetra Pak Dairy Processing Handbook (Capítulos Cheese & Whey Processing) y EU FDM BREF (JRC 2019).",
-    "canvas_width": 1380,
-    "canvas_height": 680,
+    "canvas_width": 1880,
+    "canvas_height": 760,
     "secciones": [
       {
         "area_id": "B100",
         "titulo": "Área 100 · Coagulación y Quesería",
-        "x": 185,
-        "y": 78,
-        "width": 320,
-        "height": 520
+        "x": 228,
+        "y": 42,
+        "width": 438,
+        "height": 664
       },
       {
         "area_id": "B200",
         "titulo": "Área 200 · Clarificación y Membranas UF / RO",
-        "x": 520,
-        "y": 78,
-        "width": 365,
-        "height": 520
+        "x": 687,
+        "y": 42,
+        "width": 500,
+        "height": 664
       },
       {
         "area_id": "B300",
         "titulo": "Área 300 · Evaporación, Cristalización y Spray",
-        "x": 900,
-        "y": 78,
-        "width": 325,
-        "height": 520
+        "x": 1207,
+        "y": 42,
+        "width": 445,
+        "height": 664
       }
     ],
     "equipos": [
@@ -28201,8 +28201,8 @@
         "nombre": "Tina de Coagulación Enzimática",
         "simbolo": "reactor",
         "area_id": "B100",
-        "x": 260,
-        "y": 260,
+        "x": 331,
+        "y": 274,
         "temperatura_op": "32-35 °C",
         "presion_op": "1 bar",
         "reaccion": "κ-caseína + quimosina -> gel proteico + suero",
@@ -28216,8 +28216,8 @@
         "nombre": "Desuerador y Prensa de Quesos",
         "simbolo": "extractor",
         "area_id": "B100",
-        "x": 435,
-        "y": 260,
+        "x": 570,
+        "y": 274,
         "temperatura_op": "35-42 °C",
         "presion_op": "1-4 bar",
         "reaccion": null,
@@ -28231,8 +28231,8 @@
         "nombre": "Clarificadora Centrífuga de Suero",
         "simbolo": "centrifuge",
         "area_id": "B200",
-        "x": 600,
-        "y": 260,
+        "x": 796,
+        "y": 274,
         "temperatura_op": "45-55 °C",
         "presion_op": "3 bar",
         "reaccion": null,
@@ -28246,8 +28246,8 @@
         "nombre": "Módulo Ultrafiltración (UF + DF)",
         "simbolo": "separator",
         "area_id": "B200",
-        "x": 790,
-        "y": 260,
+        "x": 1056,
+        "y": 274,
         "temperatura_op": "10-50 °C",
         "presion_op": "3-8 bar",
         "reaccion": null,
@@ -28261,8 +28261,8 @@
         "nombre": "Ósmosis Inversa (RO) Permeado",
         "simbolo": "filter_baghouse",
         "area_id": "B200",
-        "x": 790,
-        "y": 460,
+        "x": 1056,
+        "y": 530,
         "temperatura_op": "15-35 °C",
         "presion_op": "25-40 bar",
         "reaccion": null,
@@ -28276,8 +28276,8 @@
         "nombre": "Evaporador y Cristalizador Lactosa",
         "simbolo": "column",
         "area_id": "B300",
-        "x": 980,
-        "y": 260,
+        "x": 1317,
+        "y": 274,
         "temperatura_op": "55 -> 18 °C",
         "presion_op": "0,15 bar abs",
         "reaccion": null,
@@ -28291,8 +28291,8 @@
         "nombre": "Torre Spray WPC / Permeado",
         "simbolo": "dryer_bed",
         "area_id": "B300",
-        "x": 1150,
-        "y": 260,
+        "x": 1549,
+        "y": 274,
         "temperatura_op": "175-185 -> 80 °C",
         "presion_op": "1 bar",
         "reaccion": null,
@@ -28311,17 +28311,17 @@
         "destino_tag": "R-101",
         "puntos": [
           [
-            120,
-            260
+            139,
+            274
           ],
           [
-            224,
-            260
+            281,
+            274
           ]
         ],
         "flag_pos": [
-          172,
-          242
+          210,
+          251
         ],
         "especies": "Leche pasteurizada (~12,5% ST)",
         "fase": "Líquido",
@@ -28344,17 +28344,17 @@
         "destino_tag": "S-102",
         "puntos": [
           [
-            296,
-            260
+            380,
+            274
           ],
           [
-            399,
-            260
+            521,
+            274
           ]
         ],
         "flag_pos": [
-          348,
-          242
+          451,
+          251
         ],
         "especies": "Granos de cuajada + lactosuero",
         "fase": "Bifásico",
@@ -28377,21 +28377,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            435,
-            220
+            570,
+            223
           ],
           [
-            435,
-            130
+            570,
+            108
           ],
           [
-            1260,
-            130
+            1700,
+            108
           ]
         ],
         "flag_pos": [
-          850,
-          114
+          1139,
+          88
         ],
         "especies": "Quesos blandos, semiduros y duros (HS 0406)",
         "fase": "Sólido",
@@ -28414,17 +28414,17 @@
         "destino_tag": "S-201",
         "puntos": [
           [
-            471,
-            260
+            620,
+            274
           ],
           [
-            564,
-            260
+            747,
+            274
           ]
         ],
         "flag_pos": [
-          518,
-          242
+          684,
+          251
         ],
         "especies": "Lactosuero (~6,5% ST: lactosa, proteínas séricas)",
         "fase": "Líquido",
@@ -28447,21 +28447,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            600,
-            300
+            796,
+            325
           ],
           [
-            600,
-            560
+            796,
+            657
           ],
           [
-            1260,
-            560
+            1700,
+            657
           ]
         ],
         "flag_pos": [
-          940,
-          544
+          1262,
+          637
         ],
         "especies": "Crema de suero (~35-40% grasa)",
         "fase": "Líquido",
@@ -28484,17 +28484,17 @@
         "destino_tag": "M-202",
         "puntos": [
           [
-            636,
-            260
+            846,
+            274
           ],
           [
-            754,
-            260
+            1007,
+            274
           ]
         ],
         "flag_pos": [
-          695,
-          242
+          926,
+          251
         ],
         "especies": "Lactosuero desnatado sin finos",
         "fase": "Líquido",
@@ -28517,17 +28517,17 @@
         "destino_tag": "M-203",
         "puntos": [
           [
-            790,
-            300
+            1056,
+            325
           ],
           [
-            790,
-            420
+            1056,
+            479
           ]
         ],
         "flag_pos": [
-          814,
-          360
+          1089,
+          402
         ],
         "especies": "Lactosa (~4,8%), sales minerales, agua",
         "fase": "Líquido",
@@ -28550,29 +28550,29 @@
         "destino_tag": "S-201",
         "puntos": [
           [
-            754,
-            460
+            1007,
+            530
           ],
           [
-            665,
-            460
+            885,
+            530
           ],
           [
-            665,
-            315
+            885,
+            345
           ],
           [
-            625,
-            315
+            830,
+            345
           ],
           [
-            625,
-            300
+            830,
+            325
           ]
         ],
         "flag_pos": [
-          708,
-          444
+          944,
+          509
         ],
         "especies": "Agua permeada RO (reúso CIP y diafiltración)",
         "fase": "Líquido",
@@ -28595,21 +28595,21 @@
         "destino_tag": "EV-301",
         "puntos": [
           [
-            826,
-            460
+            1106,
+            530
           ],
           [
-            980,
-            460
+            1317,
+            530
           ],
           [
-            980,
-            300
+            1317,
+            325
           ]
         ],
         "flag_pos": [
-          905,
-          444
+          1214,
+          509
         ],
         "especies": "Permeado concentrado (~18-22% ST lactosa)",
         "fase": "Líquido",
@@ -28632,17 +28632,17 @@
         "destino_tag": "EV-301",
         "puntos": [
           [
-            826,
-            260
+            1106,
+            274
           ],
           [
-            944,
-            260
+            1267,
+            274
           ]
         ],
         "flag_pos": [
-          885,
-          242
+          1186,
+          251
         ],
         "especies": "Proteínas de suero (WPC 35 a WPC 80)",
         "fase": "Líquido",
@@ -28665,17 +28665,17 @@
         "destino_tag": "SD-302",
         "puntos": [
           [
-            1016,
-            260
+            1366,
+            274
           ],
           [
-            1114,
-            260
+            1500,
+            274
           ]
         ],
         "flag_pos": [
-          1065,
-          242
+          1433,
+          251
         ],
         "especies": "WPC / Permeado 45-55% ST precristalizado",
         "fase": "Líquido",
@@ -28698,17 +28698,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1186,
-            260
+            1599,
+            274
           ],
           [
-            1260,
-            260
+            1700,
+            274
           ]
         ],
         "flag_pos": [
-          1222,
-          242
+          1648,
+          251
         ],
         "especies": "WPC 35-80 y permeado de suero (HS 0404)",
         "fase": "Sólido",
@@ -28730,40 +28730,40 @@
         "equipo_tag": "R-101",
         "etiqueta": "Quimosina + Fermentos",
         "direccion": "entrada",
-        "x": 260,
-        "y": 185,
+        "x": 331,
+        "y": 179,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       },
       {
         "id": "u-sue-2",
         "equipo_tag": "M-202",
         "etiqueta": "Agua diafiltración",
         "direccion": "entrada",
-        "x": 790,
-        "y": 185,
+        "x": 1056,
+        "y": 179,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       },
       {
         "id": "u-sue-3",
         "equipo_tag": "EV-301",
         "etiqueta": "Vapor vacío / Frío",
         "direccion": "entrada",
-        "x": 980,
-        "y": 185,
+        "x": 1317,
+        "y": 179,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       },
       {
         "id": "u-sue-4",
         "equipo_tag": "SD-302",
         "etiqueta": "Aire 180 °C",
         "direccion": "entrada",
-        "x": 1150,
-        "y": 185,
+        "x": 1549,
+        "y": 179,
         "dx": 0,
-        "dy": 38
+        "dy": 49
       }
     ],
     "limites_bateria": [
@@ -28791,7 +28791,7 @@
         "cantidad_molar": "Sin dato público",
         "fraccion_pureza": "Grado alimenticio",
         "corriente_num": null,
-        "y": 380,
+        "y": 398,
         "nota": "Coagulación específica de κ-caseína",
         "fuente_id": "tetrapak-dph-whey"
       },
@@ -28819,7 +28819,7 @@
         "cantidad_molar": "Sin dato público",
         "fraccion_pureza": "35-80% proteína base seca",
         "corriente_num": 12,
-        "y": 260,
+        "y": 268,
         "nota": "Export. 2025: 45.998 t (USD 76,76 M)",
         "fuente_id": "uncomtrade-lacteos-2025"
       },
@@ -28847,40 +28847,40 @@
     "base_calculo": "1.000 kg caña molida (108 kg azúcar + 280 kg bagazo + 38 kg melaza)",
     "resumen_tecnico": "Extracción de sacarosa en tándem de molinos con imbibición, clarificación cal/SO2 a 105 °C, evaporación quíntuple efecto (14 a 65 °Brix), cristalización al vacío en tachos (3 masas A/B/C) y centrifugación separando azúcar comercial y melaza hacia bioetanol.",
     "nota_metodologica": "Balance másico cerrado (1.281,5 kg entrada = 1.281,5 kg salida) basado en US EPA AP-42 Sección 9.10.1.1 y EU FDM BREF (2019).",
-    "canvas_width": 1400,
-    "canvas_height": 680,
+    "canvas_width": 1880,
+    "canvas_height": 760,
     "secciones": [
       {
         "area_id": "A100",
         "titulo": "Área 100 · Extracción",
-        "x": 100,
-        "y": 40,
-        "width": 220,
-        "height": 590
+        "x": 228,
+        "y": 42,
+        "width": 259,
+        "height": 664
       },
       {
         "area_id": "A200",
         "titulo": "Área 200 · Clarificación",
-        "x": 340,
-        "y": 40,
-        "width": 350,
-        "height": 590
+        "x": 510,
+        "y": 42,
+        "width": 412,
+        "height": 664
       },
       {
         "area_id": "A300",
         "titulo": "Área 300 · Evaporación y Tachos",
-        "x": 710,
-        "y": 40,
-        "width": 340,
-        "height": 590
+        "x": 946,
+        "y": 42,
+        "width": 400,
+        "height": 664
       },
       {
         "area_id": "A400",
         "titulo": "Área 400 · Centrifugado y Secado",
-        "x": 1070,
-        "y": 40,
-        "width": 240,
-        "height": 590
+        "x": 1370,
+        "y": 42,
+        "width": 282,
+        "height": 664
       }
     ],
     "equipos": [
@@ -28889,8 +28889,8 @@
         "nombre": "Tándem de molinos",
         "simbolo": "mill_gin",
         "area_id": "A100",
-        "x": 210,
-        "y": 240,
+        "x": 357,
+        "y": 267,
         "temperatura_op": "30-35 °C",
         "presion_op": "1,0 bar",
         "reaccion": null,
@@ -28904,8 +28904,8 @@
         "nombre": "Sulfitación y encalado",
         "simbolo": "reactor",
         "area_id": "A200",
-        "x": 430,
-        "y": 240,
+        "x": 616,
+        "y": 267,
         "temperatura_op": "40-50 °C",
         "presion_op": "1,0 bar",
         "reaccion": "SO2 + H2O + Ca(OH)2 -> CaSO3 + 2 H2O",
@@ -28919,8 +28919,8 @@
         "nombre": "Calentadores de jugo",
         "simbolo": "heat_exchanger",
         "area_id": "A200",
-        "x": 600,
-        "y": 175,
+        "x": 816,
+        "y": 194,
         "temperatura_op": "105 °C",
         "presion_op": "1,5 bar",
         "reaccion": null,
@@ -28934,8 +28934,8 @@
         "nombre": "Clarificador y filtro vacío",
         "simbolo": "separator",
         "area_id": "A200",
-        "x": 600,
-        "y": 380,
+        "x": 816,
+        "y": 425,
         "temperatura_op": "96 °C",
         "presion_op": "1,0 / 0,4 bar",
         "reaccion": "3 Ca(OH)2 + 2 H3PO4 -> Ca3(PO4)2(s)",
@@ -28949,8 +28949,8 @@
         "nombre": "Evaporador 5 efectos",
         "simbolo": "column",
         "area_id": "A300",
-        "x": 800,
-        "y": 240,
+        "x": 1052,
+        "y": 267,
         "temperatura_op": "120 -> 56 °C",
         "presion_op": "2,0 -> 0,18 bar",
         "reaccion": null,
@@ -28964,8 +28964,8 @@
         "nombre": "Tachos cristalización vacío",
         "simbolo": "reactor",
         "area_id": "A300",
-        "x": 970,
-        "y": 240,
+        "x": 1252,
+        "y": 267,
         "temperatura_op": "65 °C",
         "presion_op": "0,18 bar abs",
         "reaccion": "Siembra y crecimiento cristalino C12H22O11",
@@ -28979,8 +28979,8 @@
         "nombre": "Condensador barométrico",
         "simbolo": "condenser",
         "area_id": "A300",
-        "x": 970,
-        "y": 455,
+        "x": 1252,
+        "y": 509,
         "temperatura_op": "48 °C",
         "presion_op": "0,15 bar abs",
         "reaccion": null,
@@ -28994,8 +28994,8 @@
         "nombre": "Centrífugas A / B / C",
         "simbolo": "centrifuge",
         "area_id": "A400",
-        "x": 1185,
-        "y": 205,
+        "x": 1505,
+        "y": 228,
         "temperatura_op": "60 °C",
         "presion_op": "1,0 bar",
         "reaccion": null,
@@ -29009,8 +29009,8 @@
         "nombre": "Secador-enfriador rotativo",
         "simbolo": "dryer_bed",
         "area_id": "A400",
-        "x": 1185,
-        "y": 425,
+        "x": 1505,
+        "y": 475,
         "temperatura_op": "80 -> 38 °C",
         "presion_op": "1,0 bar",
         "reaccion": null,
@@ -29029,17 +29029,17 @@
         "destino_tag": "M-101",
         "puntos": [
           [
-            45,
-            240
+            163,
+            267
           ],
           [
-            170,
-            240
+            310,
+            267
           ]
         ],
         "flag_pos": [
-          108,
-          240
+          237,
+          267
         ],
         "especies": "Caña (~13,2% sacarosa, 13,5% fibra)",
         "fase": "Sólido",
@@ -29062,21 +29062,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            210,
-            285
+            357,
+            318
           ],
           [
-            210,
-            560
+            357,
+            627
           ],
           [
-            1345,
-            560
+            1693,
+            627
           ]
         ],
         "flag_pos": [
-          510,
-          560
+          711,
+          627
         ],
         "especies": "Bagazo fibroso (50% H2O, PCI 7,7 MJ/kg)",
         "fase": "Sólido",
@@ -29099,17 +29099,17 @@
         "destino_tag": "R-201",
         "puntos": [
           [
-            250,
-            240
+            405,
+            267
           ],
           [
-            390,
-            240
+            569,
+            267
           ]
         ],
         "flag_pos": [
-          320,
-          240
+          487,
+          267
         ],
         "especies": "Jugo de caña (14 °Brix, pH 5,2)",
         "fase": "Líquido",
@@ -29132,25 +29132,25 @@
         "destino_tag": "E-201",
         "puntos": [
           [
-            470,
-            240
+            663,
+            267
           ],
           [
-            520,
-            240
+            722,
+            267
           ],
           [
-            520,
-            175
+            722,
+            194
           ],
           [
-            560,
-            175
+            769,
+            194
           ]
         ],
         "flag_pos": [
-          520,
-          208
+          722,
+          231
         ],
         "especies": "Jugo tratado pH 7,1 (Ca(OH)2/SO2)",
         "fase": "Líquido",
@@ -29173,17 +29173,17 @@
         "destino_tag": "S-201",
         "puntos": [
           [
-            600,
-            215
+            816,
+            239
           ],
           [
-            600,
-            340
+            816,
+            380
           ]
         ],
         "flag_pos": [
-          600,
-          278
+          816,
+          310
         ],
         "especies": "Jugo 105 °C con flóculos cálcicos",
         "fase": "Líquido",
@@ -29206,21 +29206,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            600,
-            425
+            816,
+            475
           ],
           [
-            600,
-            515
+            816,
+            577
           ],
           [
-            1345,
-            515
+            1693,
+            577
           ]
         ],
         "flag_pos": [
-          760,
-          515
+          1005,
+          577
         ],
         "especies": "Cachaza (~72% H2O, fosfatos, ceras)",
         "fase": "Sólido",
@@ -29243,25 +29243,25 @@
         "destino_tag": "E-301",
         "puntos": [
           [
-            640,
-            380
+            864,
+            425
           ],
           [
-            725,
-            380
+            964,
+            425
           ],
           [
-            725,
-            240
+            964,
+            267
           ],
           [
-            760,
-            240
+            1005,
+            267
           ]
         ],
         "flag_pos": [
-          725,
-          310
+          964,
+          346
         ],
         "especies": "Jugo claro (14 °Brix, pH 7,0)",
         "fase": "Líquido",
@@ -29284,25 +29284,25 @@
         "destino_tag": "M-101",
         "puntos": [
           [
-            800,
-            195
+            1052,
+            216
           ],
           [
-            800,
-            88
+            1052,
+            96
           ],
           [
-            210,
-            88
+            357,
+            96
           ],
           [
-            210,
-            195
+            357,
+            216
           ]
         ],
         "flag_pos": [
-          505,
-          88
+          705,
+          96
         ],
         "especies": "Agua condensada vegetal caliente",
         "fase": "Líquido",
@@ -29325,17 +29325,17 @@
         "destino_tag": "R-401",
         "puntos": [
           [
-            840,
-            240
+            1099,
+            267
           ],
           [
-            930,
-            240
+            1205,
+            267
           ]
         ],
         "flag_pos": [
-          885,
-          240
+          1152,
+          267
         ],
         "especies": "Meladura concentrada (65 °Brix)",
         "fase": "Líquido",
@@ -29358,17 +29358,17 @@
         "destino_tag": "C-401",
         "puntos": [
           [
-            970,
-            285
+            1252,
+            318
           ],
           [
-            970,
-            415
+            1252,
+            464
           ]
         ],
         "flag_pos": [
-          970,
-          350
+          1252,
+          391
         ],
         "especies": "Vapor de agua saturado (vacío)",
         "fase": "Gas",
@@ -29391,25 +29391,25 @@
         "destino_tag": "S-501",
         "puntos": [
           [
-            1010,
-            240
+            1299,
+            267
           ],
           [
-            1085,
-            240
+            1387,
+            267
           ],
           [
-            1085,
-            205
+            1387,
+            228
           ],
           [
-            1145,
-            205
+            1458,
+            228
           ]
         ],
         "flag_pos": [
-          1085,
-          222
+          1387,
+          247
         ],
         "especies": "Cristales C12H22O11 + miel madre (94 °Brix)",
         "fase": "Bifásico",
@@ -29432,17 +29432,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1225,
-            205
+            1552,
+            228
           ],
           [
-            1345,
-            205
+            1693,
+            228
           ]
         ],
         "flag_pos": [
-          1285,
-          205
+          1623,
+          228
         ],
         "especies": "Melaza agotada (~80 °Brix, azúcares fermentables)",
         "fase": "Líquido",
@@ -29465,17 +29465,17 @@
         "destino_tag": "D-501",
         "puntos": [
           [
-            1185,
-            250
+            1505,
+            278
           ],
           [
-            1185,
-            385
+            1505,
+            430
           ]
         ],
         "flag_pos": [
-          1185,
-          318
+          1505,
+          355
         ],
         "especies": "Cristales de sacarosa (~1% H2O)",
         "fase": "Sólido",
@@ -29498,17 +29498,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1225,
-            425
+            1552,
+            475
           ],
           [
-            1345,
-            425
+            1693,
+            475
           ]
         ],
         "flag_pos": [
-          1285,
-          425
+          1623,
+          475
         ],
         "especies": "Sacarosa C12H22O11 (99,5-99,8 °Pol)",
         "fase": "Sólido",
@@ -29531,25 +29531,25 @@
         "destino_tag": null,
         "puntos": [
           [
-            1010,
-            455
+            1299,
+            509
           ],
           [
-            1085,
-            455
+            1387,
+            509
           ],
           [
-            1085,
-            495
+            1387,
+            554
           ],
           [
-            1345,
-            495
+            1693,
+            554
           ]
         ],
         "flag_pos": [
-          1185,
-          495
+          1505,
+          554
         ],
         "especies": "Agua tibia a torre de enfriamiento",
         "fase": "Líquido",
@@ -29571,29 +29571,29 @@
         "equipo_tag": "R-201",
         "etiqueta": "Ca(OH)2 + SO2",
         "direccion": "entrada",
-        "x": 430,
-        "y": 155,
+        "x": 616,
+        "y": 171,
         "dx": 0,
-        "dy": 45
+        "dy": 51
       },
       {
         "id": "sv-azu-2",
         "equipo_tag": "E-301",
         "etiqueta": "Vapor 2,0 bar",
         "direccion": "entrada",
-        "x": 800,
-        "y": 345,
+        "x": 1052,
+        "y": 385,
         "dx": 0,
-        "dy": -55
+        "dy": -62
       },
       {
         "id": "sv-azu-3",
         "equipo_tag": "D-501",
         "etiqueta": "Aire seco",
         "direccion": "entrada",
-        "x": 1120,
-        "y": 425,
-        "dx": 35,
+        "x": 1428,
+        "y": 475,
+        "dx": 41,
         "dy": 0
       }
     ],
@@ -29622,7 +29622,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "120 °C",
         "corriente_num": null,
-        "y": 350,
+        "y": 378,
         "nota": "Proveniente de Ruta 2 (turbina CEST)",
         "fuente_id": "eu-bref-fdm"
       },
@@ -29664,7 +29664,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "50% H2O · 7,7 MJ/kg",
         "corriente_num": 2,
-        "y": 560,
+        "y": 563,
         "nota": "Combustible renovable de Ruta 2 (CHP)",
         "fuente_id": "epa-ap42-bagasse-18"
       }
@@ -29678,40 +29678,40 @@
     "base_calculo": "280 kg bagazo húmedo / t caña (PCI 7,7 MJ/kg -> 619 kg vapor 67 bar -> 105 kWh)",
     "resumen_tecnico": "Ciclo Rankine regenerativo con cogeneración CHP en caldera acuotubular a 67 bar y 490 °C, depuración de cenizas volantes BAT 26, turbina CEST de extracción-condensación (2,0 bar al ingenio + excedente eléctrico al SADI) y retorno cerrado de condensados.",
     "nota_metodologica": "Parámetros térmicos y emisiones conforme a US EPA AP-42 Sec. 1.8, EU LCP BREF (BAT 26) y EU FDM BREF (CHP azucarero).",
-    "canvas_width": 1360,
-    "canvas_height": 660,
+    "canvas_width": 1880,
+    "canvas_height": 760,
     "secciones": [
       {
         "area_id": "B100",
         "titulo": "Área 100 · Bagazo y Caldera",
-        "x": 95,
-        "y": 40,
-        "width": 395,
-        "height": 575
+        "x": 228,
+        "y": 42,
+        "width": 471,
+        "height": 664
       },
       {
         "area_id": "B200",
         "titulo": "Área 200 · Humos BAT 26",
-        "x": 510,
-        "y": 40,
-        "width": 255,
-        "height": 575
+        "x": 723,
+        "y": 42,
+        "width": 304,
+        "height": 664
       },
       {
         "area_id": "B300",
         "titulo": "Área 300 · Turbogenerador CEST",
-        "x": 785,
-        "y": 40,
-        "width": 240,
-        "height": 575
+        "x": 1050,
+        "y": 42,
+        "width": 286,
+        "height": 664
       },
       {
         "area_id": "B400",
         "titulo": "Área 400 · Ciclo Agua-Vapor",
-        "x": 1045,
-        "y": 40,
-        "width": 245,
-        "height": 575
+        "x": 1360,
+        "y": 42,
+        "width": 292,
+        "height": 664
       }
     ],
     "equipos": [
@@ -29720,8 +29720,8 @@
         "nombre": "Tolva dosificadora bagazo",
         "simbolo": "tank",
         "area_id": "B100",
-        "x": 185,
-        "y": 255,
+        "x": 335,
+        "y": 290,
         "temperatura_op": "30 °C",
         "presion_op": "1,0 bar",
         "reaccion": null,
@@ -29735,8 +29735,8 @@
         "nombre": "Caldera acuotubular HP",
         "simbolo": "furnace",
         "area_id": "B100",
-        "x": 390,
-        "y": 255,
+        "x": 580,
+        "y": 290,
         "temperatura_op": "950 -> 490 °C",
         "presion_op": "67 bar abs",
         "reaccion": "(C6H10O5)n + 6n O2 -> 6n CO2 + 5n H2O",
@@ -29750,8 +29750,8 @@
         "nombre": "Economizador y precal. aire",
         "simbolo": "heat_exchanger",
         "area_id": "B200",
-        "x": 635,
-        "y": 175,
+        "x": 871,
+        "y": 198,
         "temperatura_op": "350 -> 160 °C",
         "presion_op": "1,0 bar",
         "reaccion": null,
@@ -29765,8 +29765,8 @@
         "nombre": "ESP / Scrubber cenizas",
         "simbolo": "filter_baghouse",
         "area_id": "B200",
-        "x": 635,
-        "y": 380,
+        "x": 871,
+        "y": 435,
         "temperatura_op": "160 -> 70 °C",
         "presion_op": "1,0 bar",
         "reaccion": null,
@@ -29780,8 +29780,8 @@
         "nombre": "Turbogenerador CEST",
         "simbolo": "compressor",
         "area_id": "B300",
-        "x": 905,
-        "y": 255,
+        "x": 1193,
+        "y": 290,
         "temperatura_op": "490 -> 125 / 45 °C",
         "presion_op": "67 -> 2,0 / 0,09 bar",
         "reaccion": null,
@@ -29795,8 +29795,8 @@
         "nombre": "Condensador de superficie",
         "simbolo": "condenser",
         "area_id": "B400",
-        "x": 1165,
-        "y": 185,
+        "x": 1503,
+        "y": 209,
         "temperatura_op": "45 °C",
         "presion_op": "0,09 bar abs",
         "reaccion": null,
@@ -29810,8 +29810,8 @@
         "nombre": "Desaireador y agua RO",
         "simbolo": "tank",
         "area_id": "B400",
-        "x": 1165,
-        "y": 365,
+        "x": 1503,
+        "y": 417,
         "temperatura_op": "110 °C",
         "presion_op": "1,4 bar abs",
         "reaccion": null,
@@ -29825,8 +29825,8 @@
         "nombre": "Bombas alimentación HP",
         "simbolo": "pump",
         "area_id": "B400",
-        "x": 1165,
-        "y": 520,
+        "x": 1503,
+        "y": 596,
         "temperatura_op": "112 °C",
         "presion_op": "78 bar",
         "reaccion": null,
@@ -29845,17 +29845,17 @@
         "destino_tag": "T-101",
         "puntos": [
           [
-            40,
-            255
+            162,
+            290
           ],
           [
-            145,
-            255
+            288,
+            290
           ]
         ],
         "flag_pos": [
-          92,
-          255
+          224,
+          290
         ],
         "especies": "Bagazo fibroso (50% H2O, 2.156 MJ)",
         "fase": "Sólido",
@@ -29878,17 +29878,17 @@
         "destino_tag": "F-201",
         "puntos": [
           [
-            225,
-            255
+            383,
+            290
           ],
           [
-            350,
-            255
+            532,
+            290
           ]
         ],
         "flag_pos": [
-          288,
-          255
+          458,
+          290
         ],
         "especies": "Bagazo dosificado",
         "fase": "Sólido",
@@ -29911,21 +29911,21 @@
         "destino_tag": "E-201",
         "puntos": [
           [
-            430,
-            215
+            627,
+            244
           ],
           [
-            430,
-            175
+            627,
+            198
           ],
           [
-            595,
-            175
+            824,
+            198
           ]
         ],
         "flag_pos": [
-          515,
-          175
+          728,
+          198
         ],
         "especies": "CO2 biogénico + H2O + N2 + ceniza",
         "fase": "Gas",
@@ -29948,17 +29948,17 @@
         "destino_tag": "S-301",
         "puntos": [
           [
-            635,
-            215
+            871,
+            244
           ],
           [
-            635,
-            340
+            871,
+            388
           ]
         ],
         "flag_pos": [
-          635,
-          278
+          871,
+          317
         ],
         "especies": "Humos 160 °C con ceniza volante",
         "fase": "Gas",
@@ -29981,21 +29981,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            635,
-            425
+            871,
+            487
           ],
           [
-            635,
-            475
+            871,
+            544
           ],
           [
-            1310,
-            475
+            1676,
+            544
           ]
         ],
         "flag_pos": [
-          835,
-          475
+          1110,
+          544
         ],
         "especies": "Gases limpios (<15 mg/Nm3 PM)",
         "fase": "Gas",
@@ -30018,17 +30018,17 @@
         "destino_tag": "K-401",
         "puntos": [
           [
-            430,
-            255
+            627,
+            290
           ],
           [
-            865,
-            255
+            1146,
+            290
           ]
         ],
         "flag_pos": [
-          745,
-          255
+          1003,
+          290
         ],
         "especies": "Vapor vivo H2O (67 bar, 490 °C)",
         "fase": "Gas",
@@ -30051,29 +30051,29 @@
         "destino_tag": null,
         "puntos": [
           [
-            905,
-            300
+            1193,
+            342
           ],
           [
-            905,
-            345
+            1193,
+            394
           ],
           [
-            1020,
-            345
+            1330,
+            394
           ],
           [
-            1020,
-            440
+            1330,
+            504
           ],
           [
-            1310,
-            440
+            1676,
+            504
           ]
         ],
         "flag_pos": [
-          1065,
-          440
+          1384,
+          504
         ],
         "especies": "Vapor de extracción (2,0 bar, 125 °C)",
         "fase": "Gas",
@@ -30096,25 +30096,25 @@
         "destino_tag": "C-501",
         "puntos": [
           [
-            945,
-            255
+            1241,
+            290
           ],
           [
-            1025,
-            255
+            1336,
+            290
           ],
           [
-            1025,
-            185
+            1336,
+            209
           ],
           [
-            1125,
-            185
+            1455,
+            209
           ]
         ],
         "flag_pos": [
-          1025,
-          220
+          1336,
+          250
         ],
         "especies": "Vapor expandido al vacío (0,09 bar)",
         "fase": "Gas",
@@ -30137,17 +30137,17 @@
         "destino_tag": "V-501",
         "puntos": [
           [
-            1165,
-            225
+            1503,
+            256
           ],
           [
-            1165,
-            325
+            1503,
+            371
           ]
         ],
         "flag_pos": [
-          1165,
-          275
+          1503,
+          313
         ],
         "especies": "Condensado puro H2O",
         "fase": "Líquido",
@@ -30170,17 +30170,17 @@
         "destino_tag": "P-501",
         "puntos": [
           [
-            1165,
-            405
+            1503,
+            463
           ],
           [
-            1165,
-            480
+            1503,
+            550
           ]
         ],
         "flag_pos": [
-          1165,
-          442
+          1503,
+          506
         ],
         "especies": "Agua alimentación caldera (<7 ppb O2)",
         "fase": "Líquido",
@@ -30203,21 +30203,21 @@
         "destino_tag": "F-201",
         "puntos": [
           [
-            1125,
-            520
+            1455,
+            596
           ],
           [
-            390,
-            520
+            580,
+            596
           ],
           [
-            390,
-            300
+            580,
+            342
           ]
         ],
         "flag_pos": [
-          745,
-          520
+          1003,
+          596
         ],
         "especies": "Agua alimentación presurizada (78 bar)",
         "fase": "Líquido",
@@ -30240,21 +30240,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            905,
-            210
+            1193,
+            238
           ],
           [
-            905,
-            100
+            1193,
+            111
           ],
           [
-            1310,
-            100
+            1676,
+            111
           ]
         ],
         "flag_pos": [
-          1110,
-          100
+          1438,
+          111
         ],
         "especies": "Electricidad renovable CHP (~30 autoconsumo + 75 SADI)",
         "fase": "Gas",
@@ -30276,19 +30276,19 @@
         "equipo_tag": "F-201",
         "etiqueta": "Aire 200 °C",
         "direccion": "entrada",
-        "x": 390,
-        "y": 165,
+        "x": 580,
+        "y": 186,
         "dx": 0,
-        "dy": 45
+        "dy": 52
       },
       {
         "id": "sv-cog-2",
         "equipo_tag": "V-501",
         "etiqueta": "Retorno 1° ef. + RO",
         "direccion": "entrada",
-        "x": 1265,
-        "y": 365,
-        "dx": -55,
+        "x": 1622,
+        "y": 417,
+        "dx": -66,
         "dy": 0
       }
     ],
@@ -30345,7 +30345,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "<15 mg/Nm3 PM",
         "corriente_num": 5,
-        "y": 505,
+        "y": 570,
         "nota": "Control de cenizas volantes por ESP/scrubber",
         "fuente_id": "eu-bref-lcp-2017"
       }
@@ -30359,32 +30359,32 @@
     "base_calculo": "1.000 kg de yerba mate canchada seca (3–5% H2O) a partir de 3.000 kg de hoja verde fresca",
     "resumen_tecnico": "Secuencia continua del NEA: inactivación enzimática instantánea (sapecado 450 °C), secanza en cinta con chips de biomasa implantada (100 °C), estacionamiento controlado y molienda tipificada CAA Art. 1194.",
     "nota_metodologica": "Balances hídricos y energéticos trazados a CAA Cap. XV (ANMAT 2025), INYM Estadísticas 2025 e INTI / FAO PROBIOMASA (~1,9 kg biomasa/kg canchada).",
-    "canvas_width": 1480,
-    "canvas_height": 620,
+    "canvas_width": 1880,
+    "canvas_height": 760,
     "secciones": [
       {
         "area_id": "A100",
         "titulo": "ÁREA 100 · RECEPCIÓN, SAPECADO Y SECANZA A BIOMASA",
-        "x": 25,
-        "y": 40,
-        "width": 675,
-        "height": 530
+        "x": 228,
+        "y": 42,
+        "width": 690,
+        "height": 664
       },
       {
         "area_id": "A200",
         "titulo": "ÁREA 200 · ESTACIONAMIENTO",
-        "x": 720,
-        "y": 40,
-        "width": 230,
-        "height": 530
+        "x": 938,
+        "y": 42,
+        "width": 245,
+        "height": 664
       },
       {
         "area_id": "A300",
         "titulo": "ÁREA 300 · MOLIENDA Y TIPIFICACIÓN CAA",
-        "x": 970,
-        "y": 40,
-        "width": 485,
-        "height": 530
+        "x": 1203,
+        "y": 42,
+        "width": 449,
+        "height": 664
       }
     ],
     "equipos": [
@@ -30393,12 +30393,12 @@
         "nombre": "Tolva de recepción hoja verde",
         "simbolo": "tank",
         "area_id": "A100",
-        "x": 115,
-        "y": 220,
+        "x": 315,
+        "y": 250,
         "temperatura_op": "25 °C",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Procesar dentro de las 24 h de cosecha para evitar ardido y fermentación indeseada",
+        "condicion_critica": "Procesado <= 24 h (65% H2O)",
         "descripcion": "Planchada y tolva dosificadora que recibe hoja verde fresca (~65% H2O) desde yerbales de Misiones y Corrientes.",
         "fuente_id": "inym-estadisticas-2025",
         "cita_ubicacion": "INYM · Recepción de hoja verde en secaderos"
@@ -30408,12 +30408,12 @@
         "nombre": "Quemador de chips forestales",
         "simbolo": "furnace",
         "area_id": "A100",
-        "x": 330,
-        "y": 440,
+        "x": 550,
+        "y": 520,
         "temperatura_op": "650 -> 850 °C (hogar)",
         "presion_op": "1,01 bar",
         "reaccion": "Biomasa forestal + O2 -> CO2 (biogénico) + H2O + Q",
-        "condicion_critica": "Combustión limpia con chips implantados (pino/eucalipto) para evitar HAPs",
+        "condicion_critica": "Chips pino/eucalipto · sin HAP",
         "descripcion": "Horno alimentado automáticamente con chips de madera implantada que suministra gases limpios al sapecador y aire caliente al secadero.",
         "fuente_id": "inti-argentina-portal",
         "cita_ubicacion": "INTI / FAO PROBIOMASA (~1,9 kg biomasa / kg canchada)"
@@ -30423,12 +30423,12 @@
         "nombre": "Tambor sapecador rotativo",
         "simbolo": "reactor",
         "area_id": "A100",
-        "x": 330,
-        "y": 220,
+        "x": 550,
+        "y": 250,
         "temperatura_op": "400 -> 550 °C (20–30 s)",
         "presion_op": "1,01 bar",
         "reaccion": "PPO/POD activa --(450 °C, 25 s)--> PPO/POD inactivada + vapor flash",
-        "condicion_critica": "Choque térmico inmediato para frenar pardeamiento enzimático sin carbonizar la hoja",
+        "condicion_critica": "400–550 °C · 20–30 s (inact. PPO)",
         "descripcion": "Tambor rotativo de contacto directo donde la hoja verde pierde 20–30% de masa como vapor y fija su color verde al desnaturalizar la polifenoloxidasa.",
         "fuente_id": "inti-argentina-portal",
         "cita_ubicacion": "INTI / INYM · Sapecado de Ilex paraguariensis"
@@ -30438,12 +30438,12 @@
         "nombre": "Secadero de cinta continua",
         "simbolo": "dryer_bed",
         "area_id": "A100",
-        "x": 580,
-        "y": 220,
+        "x": 800,
+        "y": 250,
         "temperatura_op": "90 -> 110 °C (3–6 h)",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Humedad final 3–5% b.h. con flujo uniforme de aire caliente",
+        "condicion_critica": "90–110 °C · H2O final 3–5%",
         "descripcion": "Secadero multipiso de cinta metálica donde la hoja sapecada reduce su humedad de ~45% a 3–5%, saliendo lista para canchado.",
         "fuente_id": "inti-argentina-portal",
         "cita_ubicacion": "INTI / INYM · Secanza en cinta continua (rendimiento ~3:1)"
@@ -30453,12 +30453,12 @@
         "nombre": "Cámara de estacionamiento",
         "simbolo": "tank",
         "area_id": "A200",
-        "x": 835,
-        "y": 220,
+        "x": 1060,
+        "y": 250,
         "temperatura_op": "50 -> 60 °C (30–60 d) o amb.",
         "presion_op": "1,01 bar",
         "reaccion": "Clorofilas a/b -> Feofitinas + evolución no enzimática de aroma",
-        "condicion_critica": "Control higroscópico para estabilidad microbiológica (<9,5% H2O)",
+        "condicion_critica": "50–60 °C (30–60 d) o natural",
         "descripcion": "Cámara climatizada (30–60 días) o depósito natural (9–18 meses) donde la yerba canchada madura su perfil sensorial y color verde olivo.",
         "fuente_id": "inym-estadisticas-2025",
         "cita_ubicacion": "INYM / CONICET UNaM · Estacionamiento acelerado y natural"
@@ -30468,12 +30468,12 @@
         "nombre": "Molino y zarandas vibratorias",
         "simbolo": "mill_gin",
         "area_id": "A300",
-        "x": 1090,
-        "y": 220,
+        "x": 1315,
+        "y": 250,
         "temperatura_op": "25 °C",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "CAA Art. 1194: >=65% hoja y <=35% palo en yerba con palo",
+        "condicion_critica": "CAA Art. 1194: >=65% hoja / <=35% palo",
         "descripcion": "Trituración y clasificación granulométrica en fracciones de hoja gruesa, hoja fina, polvo y palo calibrado para formular cada blend.",
         "fuente_id": "anmat-caa-cap15-2025",
         "cita_ubicacion": "CAA Cap. XV Art. 1194 · Tipificación legal yerba mate"
@@ -30483,12 +30483,12 @@
         "nombre": "Envasado y control CAA",
         "simbolo": "granulator",
         "area_id": "A300",
-        "x": 1340,
-        "y": 220,
+        "x": 1550,
+        "y": 250,
         "temperatura_op": "22 °C",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Humedad máx. 9,5% y extracto acuoso >=25% s.s. (CAA Art. 1195)",
+        "condicion_critica": "CAA Art. 1195: H2O <= 9,5%",
         "descripcion": "Mezclado final, control analítico y envasado automático en paquetes de 500 g/1 kg y bolsas de exportación HS 0903.00.",
         "fuente_id": "anmat-caa-cap15-2025",
         "cita_ubicacion": "CAA Cap. XV Art. 1195 · Parámetros analíticos obligatorios"
@@ -30503,17 +30503,17 @@
         "destino_tag": "TK-101",
         "puntos": [
           [
-            35,
-            220
+            208,
+            250
           ],
           [
-            72,
-            220
+            268,
+            250
           ]
         ],
         "flag_pos": [
-          52,
-          198
+          242,
+          224
         ],
         "especies": "Hoja verde + ramas finas (~65% H2O)",
         "fase": "Sólido",
@@ -30536,17 +30536,17 @@
         "destino_tag": "R-101",
         "puntos": [
           [
-            158,
-            220
+            362,
+            250
           ],
           [
-            285,
-            220
+            500,
+            250
           ]
         ],
         "flag_pos": [
-          222,
-          198
+          432,
+          224
         ],
         "especies": "Hoja verde dosificada (~65% H2O)",
         "fase": "Sólido",
@@ -30569,17 +30569,17 @@
         "destino_tag": "F-101",
         "puntos": [
           [
-            120,
-            440
+            208,
+            520
           ],
           [
-            285,
-            440
+            500,
+            520
           ]
         ],
         "flag_pos": [
-          200,
-          418
+          355,
+          494
         ],
         "especies": "Chips pino/eucalipto (biomasa renovable)",
         "fase": "Sólido",
@@ -30602,17 +30602,17 @@
         "destino_tag": "R-101",
         "puntos": [
           [
-            330,
-            395
+            550,
+            468
           ],
           [
-            330,
-            265
+            550,
+            304
           ]
         ],
         "flag_pos": [
-          352,
-          330
+          576,
+          390
         ],
         "especies": "Gases de combustión limpia",
         "fase": "Gas",
@@ -30635,21 +30635,21 @@
         "destino_tag": "D-101",
         "puntos": [
           [
-            375,
-            440
+            598,
+            520
           ],
           [
-            580,
-            440
+            800,
+            520
           ],
           [
-            580,
-            265
+            800,
+            304
           ]
         ],
         "flag_pos": [
-          480,
-          418
+          705,
+          494
         ],
         "especies": "Aire caliente indirecto/diluido",
         "fase": "Gas",
@@ -30672,17 +30672,17 @@
         "destino_tag": "D-101",
         "puntos": [
           [
-            375,
-            220
+            598,
+            250
           ],
           [
-            535,
-            220
+            752,
+            250
           ]
         ],
         "flag_pos": [
-          455,
-          198
+          675,
+          224
         ],
         "especies": "Hoja sapecada (~45% H2O)",
         "fase": "Sólido",
@@ -30705,17 +30705,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            580,
-            175
+            800,
+            198
           ],
           [
-            580,
-            95
+            800,
+            108
+          ],
+          [
+            1672,
+            108
           ]
         ],
         "flag_pos": [
-          604,
-          130
+          828,
+          140
         ],
         "especies": "H2O vapor + aire húmedo + CO2 biogénico",
         "fase": "Gas",
@@ -30738,17 +30742,17 @@
         "destino_tag": "S-201",
         "puntos": [
           [
-            625,
-            220
+            848,
+            250
           ],
           [
-            790,
-            220
+            1012,
+            250
           ]
         ],
         "flag_pos": [
-          708,
-          198
+          930,
+          224
         ],
         "especies": "Yerba canchada (3–5% H2O)",
         "fase": "Sólido",
@@ -30771,17 +30775,17 @@
         "destino_tag": "M-301",
         "puntos": [
           [
-            880,
-            220
+            1108,
+            250
           ],
           [
-            1045,
-            220
+            1268,
+            250
           ]
         ],
         "flag_pos": [
-          962,
-          198
+          1188,
+          224
         ],
         "especies": "Yerba estacionada (6–8% H2O)",
         "fase": "Sólido",
@@ -30804,17 +30808,17 @@
         "destino_tag": "X-301",
         "puntos": [
           [
-            1135,
-            220
+            1362,
+            250
           ],
           [
-            1295,
-            220
+            1502,
+            250
           ]
         ],
         "flag_pos": [
-          1215,
-          198
+          1432,
+          224
         ],
         "especies": "Hoja >=65% + palo <=35% + polvo",
         "fase": "Sólido",
@@ -30837,17 +30841,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            1090,
-            265
+            1315,
+            302
           ],
           [
-            1090,
-            390
+            1315,
+            515
+          ],
+          [
+            1672,
+            515
           ]
         ],
         "flag_pos": [
-          1116,
-          330
+          1345,
+          415
         ],
         "especies": "Palo grueso leñoso y polvillo de aspiración",
         "fase": "Sólido",
@@ -30870,17 +30878,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1385,
-            220
+            1598,
+            250
           ],
           [
-            1455,
-            220
+            1672,
+            250
           ]
         ],
         "flag_pos": [
-          1420,
-          198
+          1634,
+          224
         ],
         "especies": "Yerba mate elaborada (<=9,5% H2O, ext. >=25%)",
         "fase": "Sólido",
@@ -30902,20 +30910,20 @@
         "equipo_tag": "S-201",
         "etiqueta": "Aire 55 °C",
         "direccion": "entrada",
-        "x": 835,
-        "y": 120,
+        "x": 1060,
+        "y": 185,
         "dx": 0,
-        "dy": 55
+        "dy": -48
       },
       {
         "id": "srv-ym-2",
         "equipo_tag": "M-301",
         "etiqueta": "Energía eléctrica",
         "direccion": "entrada",
-        "x": 1090,
-        "y": 120,
+        "x": 1315,
+        "y": 185,
         "dx": 0,
-        "dy": 55
+        "dy": -48
       }
     ],
     "limites_bateria": [
@@ -30929,7 +30937,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "~65% H2O (Misiones ~88% / Corrientes ~12%)",
         "corriente_num": 1,
-        "y": 220,
+        "y": 190,
         "nota": "Cosecha de hoja verde con ramas finas",
         "fuente_id": "inym-estadisticas-2025"
       },
@@ -30943,7 +30951,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "Pino/eucalipto implantado",
         "corriente_num": 3,
-        "y": 440,
+        "y": 460,
         "nota": "Combustible renovable en quemador automatizado",
         "fuente_id": "inti-argentina-portal"
       },
@@ -30957,7 +30965,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "Hoja >=65%, palo <=35%, H2O <=9,5%",
         "corriente_num": 12,
-        "y": 220,
+        "y": 190,
         "nota": "Cumple CAA Art. 1194–1195",
         "fuente_id": "anmat-caa-cap15-2025"
       },
@@ -30971,9 +30979,23 @@
         "cantidad_molar": null,
         "fraccion_pureza": "75 °C aire húmedo",
         "corriente_num": 7,
-        "y": 120,
+        "y": 345,
         "nota": "Evaporación controlada de humedad ligada",
         "fuente_id": "inti-argentina-portal"
+      },
+      {
+        "id": "bl-ym-out3",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Palo grueso y polvillo",
+        "formula": "Lignocelulosa",
+        "cantidad_masa": "20 kg/t canchada",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Compost / biomasa interna",
+        "corriente_num": 11,
+        "y": 500,
+        "nota": "Revalorizado como compost orgánico o combustible de caldera",
+        "fuente_id": "las-marias-web-2026"
       }
     ]
   },
@@ -30985,32 +31007,32 @@
     "base_calculo": "1.000 kg de té negro seco grado exportación (HS 0902.40) a partir de ~4.300 kg de brote tierno de Camellia sinensis",
     "resumen_tecnico": "Elaboración industrial de té negro CTC en Misiones (>95%) y NE de Corrientes: marchitado en artesas, disrupción celular CTC, oxidación enzimática controlada de catequinas a teaflavinas/tearubiginas y frenado en lecho fluidizado (FBD).",
     "nota_metodologica": "Parámetros trazados a CAA Cap. XV Art. 1185–1189, Ministerio del Agro de Misiones, EU FDM BREF y UN Comtrade HS 0902.40 (2025).",
-    "canvas_width": 1480,
-    "canvas_height": 600,
+    "canvas_width": 1880,
+    "canvas_height": 760,
     "secciones": [
       {
         "area_id": "T100",
         "titulo": "ÁREA 100 · RECEPCIÓN, MARCHITADO Y CORTE CTC",
-        "x": 25,
-        "y": 40,
-        "width": 590,
-        "height": 520
+        "x": 228,
+        "y": 42,
+        "width": 650,
+        "height": 664
       },
       {
         "area_id": "T200",
         "titulo": "ÁREA 200 · OXIDACIÓN ENZIMÁTICA Y SECADO FBD",
-        "x": 635,
-        "y": 40,
-        "width": 470,
-        "height": 520
+        "x": 898,
+        "y": 42,
+        "width": 490,
+        "height": 664
       },
       {
         "area_id": "T300",
         "titulo": "ÁREA 300 · CLASIFICACIÓN Y EXPORTACIÓN",
-        "x": 1125,
-        "y": 40,
-        "width": 330,
-        "height": 520
+        "x": 1408,
+        "y": 42,
+        "width": 244,
+        "height": 664
       }
     ],
     "equipos": [
@@ -31019,12 +31041,12 @@
         "nombre": "Tolva aireada de brotes",
         "simbolo": "tank",
         "area_id": "T100",
-        "x": 115,
-        "y": 240,
+        "x": 318,
+        "y": 260,
         "temperatura_op": "24 °C",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Aireación inmediata para evitar calentamiento y oxidación descontrolada previa",
+        "condicion_critica": "Aireación inmediata (~78% H2O)",
         "descripcion": "Recepción de brotes apicales frescos (1 brote + 2 hojas tiernas, ~78% H2O) cosechados en Misiones y NE de Corrientes.",
         "fuente_id": "agro-misiones-portal-2026",
         "cita_ubicacion": "Ministerio del Agro de Misiones · Recepción de brote verde"
@@ -31034,12 +31056,12 @@
         "nombre": "Artesas de marchitado",
         "simbolo": "dryer_bed",
         "area_id": "T100",
-        "x": 315,
-        "y": 240,
+        "x": 550,
+        "y": 260,
         "temperatura_op": "25 -> 35 °C (12–18 h)",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Deshidratación suave de ~78% a ~68% H2O para dar flexibilidad al brote",
+        "condicion_critica": "25–35 °C · H2O 78% -> 68%",
         "descripcion": "Túneles/artesas con aire forzado que reducen la turgencia del brote verde y aumentan la permeabilidad de membranas antes del corte CTC.",
         "fuente_id": "agro-misiones-portal-2026",
         "cita_ubicacion": "Ministerio del Agro de Misiones · Marchitado de té"
@@ -31049,12 +31071,12 @@
         "nombre": "Banco de rodillos CTC",
         "simbolo": "mill_gin",
         "area_id": "T100",
-        "x": 520,
-        "y": 240,
+        "x": 785,
+        "y": 260,
         "temperatura_op": "25 -> 30 °C",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Disrupción celular uniforme (Crush-Tear-Curl) sin sobrecalentamiento",
+        "condicion_critica": "Disrupción celular CTC",
         "descripcion": "Rodillos metálicos dentados contra-rotativos que liberan catequinas y polifenoloxidasa formando una masa homogénea (dhool).",
         "fuente_id": "agro-misiones-portal-2026",
         "cita_ubicacion": "Ministerio del Agro de Misiones · Tecnología CTC de exportación"
@@ -31064,12 +31086,12 @@
         "nombre": "Cámara de oxidación aeróbica",
         "simbolo": "reactor",
         "area_id": "T200",
-        "x": 740,
-        "y": 240,
+        "x": 1020,
+        "y": 260,
         "temperatura_op": "25 -> 30 °C (90–120 min)",
         "presion_op": "1,01 bar",
         "reaccion": "Catequinas + O2 --(PPO)--> o-Quinonas -> Teaflavinas (TF) + Tearubiginas (TR)",
-        "condicion_critica": "95–100% HR constante para evitar desecación superficial del dhool",
+        "condicion_critica": "25–30 °C · 95–100% HR (90–120 m)",
         "descripcion": "Reactor bioquímico aeróbico en banda donde la PPO cataliza la formación controlada de teaflavinas y tearubiginas responsables del color cobrizo y sabor.",
         "fuente_id": "eu-bref-fdm",
         "cita_ubicacion": "EU FDM BREF y protocolos INTA Cerro Azul · Oxidación enzimática"
@@ -31079,12 +31101,12 @@
         "nombre": "Generador aire caliente (biomasa)",
         "simbolo": "furnace",
         "area_id": "T200",
-        "x": 980,
-        "y": 440,
+        "x": 1280,
+        "y": 520,
         "temperatura_op": "110 °C (aire limpio indirecto)",
         "presion_op": "1,01 bar",
         "reaccion": "Biomasa forestal + O2 -> CO2 biogénico + H2O + Q (intercambiador indirecto)",
-        "condicion_critica": "Calentamiento indirecto libre de humo para preservar pureza sensorial del té",
+        "condicion_critica": "Calor indirecto libre de humo",
         "descripcion": "Caldera / intercambiador a chips forestales que entrega aire limpio a 95–115 °C al lecho fluidizado FBD.",
         "fuente_id": "eu-bref-fdm",
         "cita_ubicacion": "EU FDM BREF · Generación térmica limpia para secado alimentario"
@@ -31094,12 +31116,12 @@
         "nombre": "Secador de lecho fluidizado (FBD)",
         "simbolo": "dryer_bed",
         "area_id": "T200",
-        "x": 980,
-        "y": 240,
+        "x": 1280,
+        "y": 260,
         "temperatura_op": "95 -> 115 °C",
         "presion_op": "1,01 bar",
         "reaccion": "PPO activa --(T > 95 °C)--> PPO desnaturalizada + Té negro seco (3–4% H2O)",
-        "condicion_critica": "Frenado térmico instantáneo en la relación óptima TF/TR sin quemar polifenoles",
+        "condicion_critica": "FBD 95–115 °C · H2O final 3–4%",
         "descripcion": "Lecho fluidizado con aire caliente generado con biomasa que detiene la oxidación enzimática y fija la humedad final en 3–4%.",
         "fuente_id": "eu-bref-fdm",
         "cita_ubicacion": "EU FDM BREF · Secado de té en lecho fluidizado"
@@ -31109,12 +31131,12 @@
         "nombre": "Separador electrostático y tamices",
         "simbolo": "separator",
         "area_id": "T300",
-        "x": 1275,
-        "y": 240,
+        "x": 1530,
+        "y": 260,
         "temperatura_op": "22 °C",
         "presion_op": "1,01 bar",
         "reaccion": null,
-        "condicion_critica": "Remoción de fibra y clasificación en BP, PF, Fannings y Dust (CAA Art. 1185)",
+        "condicion_critica": "Grados BP / PF / Dust (CAA 1185)",
         "descripcion": "Rodillos electrostáticos separan fibra celulósica liviana y zarandas clasifican los grados comerciales para bolsas multipliego >3 kg de exportación.",
         "fuente_id": "anmat-caa-cap15-2025",
         "cita_ubicacion": "CAA Cap. XV Art. 1185–1189 y UN Comtrade HS 0902.40"
@@ -31129,17 +31151,17 @@
         "destino_tag": "TK-101",
         "puntos": [
           [
-            35,
-            240
+            208,
+            260
           ],
           [
-            72,
-            240
+            270,
+            260
           ]
         ],
         "flag_pos": [
-          52,
-          218
+          242,
+          234
         ],
         "especies": "1 brote apical + 2 hojas tiernas (~78% H2O)",
         "fase": "Sólido",
@@ -31162,17 +31184,17 @@
         "destino_tag": "D-101",
         "puntos": [
           [
-            158,
-            240
+            366,
+            260
           ],
           [
-            270,
-            240
+            502,
+            260
           ]
         ],
         "flag_pos": [
-          214,
-          218
+          434,
+          234
         ],
         "especies": "Brotes frescos aireados (~78% H2O)",
         "fase": "Sólido",
@@ -31195,17 +31217,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            315,
-            195
+            550,
+            208
           ],
           [
-            315,
-            115
+            550,
+            108
+          ],
+          [
+            1672,
+            108
           ]
         ],
         "flag_pos": [
-          338,
-          152
+          576,
+          150
         ],
         "especies": "Aire húmedo",
         "fase": "Gas",
@@ -31228,17 +31254,17 @@
         "destino_tag": "M-101",
         "puntos": [
           [
-            360,
-            240
+            598,
+            260
           ],
           [
-            475,
-            240
+            738,
+            260
           ]
         ],
         "flag_pos": [
-          418,
-          218
+          668,
+          234
         ],
         "especies": "Camellia sinensis marchitada (~68% H2O)",
         "fase": "Sólido",
@@ -31261,17 +31287,17 @@
         "destino_tag": "R-201",
         "puntos": [
           [
-            565,
-            240
+            832,
+            260
           ],
           [
-            695,
-            240
+            972,
+            260
           ]
         ],
         "flag_pos": [
-          630,
-          218
+          902,
+          234
         ],
         "especies": "Tejido macerado con catequinas + PPO expuesta",
         "fase": "Sólido",
@@ -31294,17 +31320,17 @@
         "destino_tag": "D-201",
         "puntos": [
           [
-            785,
-            240
+            1068,
+            260
           ],
           [
-            935,
-            240
+            1232,
+            260
           ]
         ],
         "flag_pos": [
-          860,
-          218
+          1150,
+          234
         ],
         "especies": "Dhool oxidado rico en teaflavinas y tearubiginas",
         "fase": "Sólido",
@@ -31327,17 +31353,17 @@
         "destino_tag": "F-201",
         "puntos": [
           [
-            740,
-            440
+            208,
+            520
           ],
           [
-            935,
-            440
+            1232,
+            520
           ]
         ],
         "flag_pos": [
-          835,
-          418
+          960,
+          494
         ],
         "especies": "Chips de madera implantada",
         "fase": "Sólido",
@@ -31360,17 +31386,17 @@
         "destino_tag": "D-201",
         "puntos": [
           [
-            980,
-            395
+            1280,
+            468
           ],
           [
-            980,
-            285
+            1280,
+            312
           ]
         ],
         "flag_pos": [
-          1004,
-          340
+          1306,
+          392
         ],
         "especies": "Aire caliente indirecto libre de humo",
         "fase": "Gas",
@@ -31393,17 +31419,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            980,
-            195
+            1280,
+            208
           ],
           [
-            980,
-            115
+            1280,
+            145
+          ],
+          [
+            1672,
+            145
           ]
         ],
         "flag_pos": [
-          1004,
-          152
+          1308,
+          174
         ],
         "especies": "Vapor de agua + aire de escape",
         "fase": "Gas",
@@ -31426,17 +31456,17 @@
         "destino_tag": "X-301",
         "puntos": [
           [
-            1025,
-            240
+            1328,
+            260
           ],
           [
-            1230,
-            240
+            1482,
+            260
           ]
         ],
         "flag_pos": [
-          1128,
-          218
+          1405,
+          234
         ],
         "especies": "Té negro CTC seco (3–4% H2O)",
         "fase": "Sólido",
@@ -31459,17 +31489,21 @@
         "destino_tag": null,
         "puntos": [
           [
-            1275,
-            285
+            1530,
+            312
           ],
           [
-            1275,
-            415
+            1530,
+            520
+          ],
+          [
+            1672,
+            520
           ]
         ],
         "flag_pos": [
-          1302,
-          355
+          1558,
+          420
         ],
         "especies": "Fibra liviana de tallo (rechazo electrostático)",
         "fase": "Sólido",
@@ -31492,17 +31526,17 @@
         "destino_tag": null,
         "puntos": [
           [
-            1320,
-            240
+            1578,
+            260
           ],
           [
-            1448,
-            240
+            1672,
+            260
           ]
         ],
         "flag_pos": [
-          1384,
-          218
+          1626,
+          234
         ],
         "especies": "Grados BP, PF, Fannings y Dust (3–4% H2O)",
         "fase": "Sólido",
@@ -31524,10 +31558,10 @@
         "equipo_tag": "R-201",
         "etiqueta": "Aire 95% HR",
         "direccion": "entrada",
-        "x": 740,
-        "y": 125,
+        "x": 1020,
+        "y": 185,
         "dx": 0,
-        "dy": 70
+        "dy": -48
       }
     ],
     "limites_bateria": [
@@ -31541,7 +31575,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "~78% H2O (Misiones >95%)",
         "corriente_num": 1,
-        "y": 240,
+        "y": 200,
         "nota": "1 brote apical + 2 hojas tiernas",
         "fuente_id": "agro-misiones-portal-2026"
       },
@@ -31555,7 +31589,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "Calefacción indirecta 110 °C",
         "corriente_num": 7,
-        "y": 440,
+        "y": 460,
         "nota": "Libre de humo para calidad sensorial",
         "fuente_id": "eu-bref-fdm"
       },
@@ -31569,7 +31603,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "Grados BP/PF/Fannings/Dust (CAA Art. 1185)",
         "corriente_num": 12,
-        "y": 240,
+        "y": 200,
         "nota": "Exportación a granel (>3 kg) liderada por EE. UU.",
         "fuente_id": "anmat-caa-cap15-2025"
       },
@@ -31583,7 +31617,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "Rechazo electrostático",
         "corriente_num": 11,
-        "y": 380,
+        "y": 495,
         "nota": "Aprovechable como compost o biomasa",
         "fuente_id": "agro-misiones-portal-2026"
       },
@@ -31597,7 +31631,7 @@
         "cantidad_molar": null,
         "fraccion_pureza": "75 °C salida ciclón",
         "corriente_num": 9,
-        "y": 120,
+        "y": 345,
         "nota": "Evaporación de frenado enzimático",
         "fuente_id": "eu-bref-fdm"
       }
