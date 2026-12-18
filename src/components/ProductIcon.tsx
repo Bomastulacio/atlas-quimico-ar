@@ -332,6 +332,16 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Azúcar de caña y cogeneración: cristal romboidal de sacarosa + caña/rayo energético de bagazo
+    case 'azucar-cana-cogeneracion':
+      return (
+        <svg {...common}>
+          <polygon points="10,4.5 15.5,10 10,15.5 4.5,10" />
+          <path d="M10 4.5V15.5M4.5 10H15.5" />
+          <path d="M17.5 8L15 13.5H18.5L16 19.5" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

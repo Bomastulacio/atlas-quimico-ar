@@ -37,6 +37,7 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'rendering-sebo-oleoquimica',
   'malteria-cerveceria',
   'lacteos-leche-polvo',
+  'azucar-cana-cogeneracion',
 ]);
 
 export function getPlantLocalActivity(
@@ -638,6 +639,54 @@ export function getPlantLocalActivity(
         'Pasteurización HTST, evaporación multiefecto al vacío, secado spray de leche en polvo y valorización de lactosuero por membranas.',
       hasExact3D: true,
       preferredProcesoId: 'lacteos-leche-polvo-spray',
+    };
+  }
+
+  // Azúcar de caña y cogeneración con bagazo (Ledesma, Seaboard Tabacal, Arcor La Providencia y Los Balcanes La Florida)
+  const isAzucar = planta.producto_id === 'azucar-cana-cogeneracion';
+  if (id === 'ledesma-libertador-jujuy') {
+    return {
+      badge: 'Ingenio · Ledesma',
+      summary:
+        'Complejo Agroindustrial Ledesma en Libertador General San Martín (Jujuy): mayor ingenio integrado del país con molienda de caña, cristalización al vacío, papel de fibra de caña y cogeneración con biomasa.',
+      hasExact3D: true,
+      preferredProcesoId: 'azucar-cana-cristalizacion',
+    };
+  }
+  if (id === 'seaboard-ingenio-tabacal') {
+    return {
+      badge: 'Ingenio y CHP 48 MW',
+      summary:
+        'Ingenio y Refinería San Martín del Tabacal (Seaboard, RN 50 Km 6,5, Orán): 250.000 t/año de capacidad de azúcar (SEC Form 10-K FY2025) y central de cogeneración a bagazo de 48 MW con inyección al SADI.',
+      hasExact3D: true,
+      preferredProcesoId: 'azucar-cana-cristalizacion',
+    };
+  }
+  if (id === 'arcor-ingenio-la-providencia') {
+    return {
+      badge: 'Ingenio · Arcor',
+      summary:
+        'Ingenio La Providencia de Arcor S.A.I.C. en Río Seco (Monteros, Tucumán): elaboración de azúcar industrial, blanco y orgánico certificado Bonsucro con cogeneración renovable a bagazo.',
+      hasExact3D: true,
+      preferredProcesoId: 'azucar-cana-cristalizacion',
+    };
+  }
+  if (id === 'los-balcanes-ingenio-la-florida') {
+    return {
+      badge: 'Ingenio · La Florida',
+      summary:
+        'Ingenio La Florida de Compañía Azucarera Los Balcanes S.A. en Cruz Alta (Tucumán): molienda de caña y elaboración de azúcar integrada con la destilería de bioetanol Compañía Bioenergética La Florida S.A.',
+      hasExact3D: true,
+      preferredProcesoId: 'azucar-cana-cristalizacion',
+    };
+  }
+  if (isAzucar) {
+    return {
+      badge: 'Azúcar / Bagazo',
+      summary:
+        'Extracción en molinos, clarificación, evaporación múltiple efecto, cristalización al vacío en tachos y cogeneración de vapor y electricidad con bagazo.',
+      hasExact3D: true,
+      preferredProcesoId: 'azucar-cana-cristalizacion',
     };
   }
 

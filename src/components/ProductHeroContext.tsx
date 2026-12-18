@@ -369,6 +369,11 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'lacteos-leche-polvo' &&
         ((pr && pr.proceso_id === 'lacteos-quesos-lactosuero') ||
           (pl && pl.planta_id === 'adecoagro-chivilcoy'))
+      ) &&
+      !(
+        productoId === 'azucar-cana-cogeneracion' &&
+        pr &&
+        pr.proceso_id === 'azucar-cogeneracion-bagazo'
       );
 
     if (allowNationalComex) {

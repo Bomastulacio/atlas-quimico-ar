@@ -161,6 +161,11 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.saputo.com",
         "www.adecoagro.com",
         "www.savencia-fd.com.ar",
+        # Organismos y operadores auditados (Tanda Azúcar de caña y cogeneración)
+        "www.ipaat.gov.ar",
+        "www.seaboard.com.ar",
+        "www.ledesma.com.ar",
+        "www.balcanes.com.ar",
     }
 )
 

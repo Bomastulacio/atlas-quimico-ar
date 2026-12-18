@@ -197,6 +197,12 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina interactiva en 3D del corazón térmico de la industria láctea exportadora: recepción refrigerada (4 °C) y descremadora centrífuga, pasteurizador de placas HTST regenerativo, evaporador de película descendente al vacío (MVR) en corte, torre de secado spray con atomizador rotativo a 190 °C, lecho fluidizado FBD y ciclones con retorno de finos.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'azucar-cana-cogeneracion': {
+    title: 'Circuito 3D de referencia: Ingenio azucarero integrado y caldera de cogeneración a bagazo',
+    description:
+      'Lámina interactiva en 3D del complejo sucroenergético del NOA: tándem de molinos con imbibición, clarificador continuo de jugo a 105 °C, batería de evaporación de múltiple efecto en corte, tachos de cristalización al vacío (65 °C, 0,18 bar), centrífugas con salida de melaza y caldera acuotubular de alta presión (67 bar) con turbogenerador a bagazo.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -351,6 +357,24 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'HS 0406 / 0404 · WPC',
     },
   },
+  'azucar-cana-cogeneracion': {
+    'azucar-cana-cristalizacion': {
+      etiqueta: 'Ingenio azucarero integrado (evaporación y cristalización al vacío)',
+      etiquetaCorta: 'Ingenio azucarero',
+      ubicacion: 'Ledesma (Jujuy), Orán (Salta), Monteros y Cruz Alta (Tucumán)',
+      ubicacionCorta: 'NOA · JUJ / SAL / TUC',
+      categoriaKicker: 'Ingenio azucarero',
+      formulaTag: 'C12H22O11 · HS 1701',
+    },
+    'azucar-cogeneracion-bagazo': {
+      etiqueta: 'Cogeneración térmica y eléctrica de alta presión con bagazo (CHP)',
+      etiquetaCorta: 'Cogeneración bagazo',
+      ubicacion: 'Tabacal (48 MW SADI), Ledesma y polos sucroenergéticos del NOA',
+      ubicacionCorta: 'Caldera HP · 67 bar',
+      categoriaKicker: 'Cogeneración · Bagazo',
+      formulaTag: 'Bagazo -> Vapor + MW',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -369,7 +393,8 @@ const NCM_LABELS: Record<string, string> = {
   '2905.11': 'Metanol / alcohol metílico (HS 2905.11)',
   '3902.10': 'Polipropileno en formas primarias (HS 3902.10)',
   '2207.10': 'Alcohol etílico sin desnaturalizar >=80% vol (HS 2207.10)',
-  '1701.99': 'Azúcar de caña refinada (HS 1701.99)',
+  '1701.14': 'Azúcar de caña en bruto / crudo (HS 1701.14)',
+  '1701.99': 'Azúcar de caña refinado y blanco (HS 1701.99)',
   '2836.20': 'Carbonato de disodio / Soda Solvay (HS 2836.20)',
   '2522.10': 'Cal viva industrial CaO (HS 2522.10)',
   '7108.12': 'Oro en bruto / barras doré (HS 7108.12)',

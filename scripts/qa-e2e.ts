@@ -406,6 +406,26 @@ async function main() {
         },
       },
       {
+        name: 'Azúcar de caña y cogeneración (Vista Nacional + 2 rutas PFD)',
+        url: '/productos/azucar-cana-cogeneracion',
+        verify: (m) => {
+          assert(m.h1?.includes('Azúcar de caña') ?? false, `h1 inesperado: ${m.h1}`);
+          assert(m.heroText.includes('1,87 Mt'), 'Falta producción nacional 1,87 Mt en Azúcar');
+          assert(m.ensayoHidden === false, 'Vista nacional Azúcar ocultó el ensayo MDX');
+          assert(m.anatomiaHidden === false, 'Vista nacional Azúcar ocultó el corte 3D');
+          assert(m.pfdRouteTabTops.length === 2, `Esperadas 2 pestañas PFD en Azúcar, halladas ${m.pfdRouteTabTops.length}`);
+        },
+      },
+      {
+        name: 'Seaboard Ingenio Tabacal (Modo Foco)',
+        url: '/productos/azucar-cana-cogeneracion?planta=seaboard-ingenio-tabacal&ruta=azucar-cana-cristalizacion&empresa=seaboard-energias-renovables-srl',
+        verify: (m) => {
+          assert(m.h1?.includes('Tabacal') ?? false, `h1 inesperado: ${m.h1}`);
+          assert(m.heroText.includes('250.000 t/año'), 'Falta capacidad 250.000 t/año en Seaboard Tabacal');
+          assert(m.firstPlantaCard === 'seaboard-ingenio-tabacal', `1ª tarjeta inesperada: ${m.firstPlantaCard}`);
+        },
+      },
+      {
         name: 'Comparador territorial y cadena de valor (/comparar)',
         url: '/comparar',
         verify: (m) => {
