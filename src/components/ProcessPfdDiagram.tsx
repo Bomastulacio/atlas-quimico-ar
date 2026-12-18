@@ -78,6 +78,39 @@ function wrapSvgLines(text: string, maxChars = 19): string[] {
   return [lines[0]!, lines.slice(1).join(' ')];
 }
 
+function truncateSvgText(text: string, maxChars: number): string {
+  const trimmed = text.trim();
+  if (trimmed.length <= maxChars) return trimmed;
+  return `${trimmed.slice(0, maxChars - 1).trimEnd()}…`;
+}
+
+function resolveBatteryCardPositions(
+  items: PfdLimiteBateria[],
+  minY: number,
+  maxY: number,
+  minStep = 128
+): Array<{ lb: PfdLimiteBateria; y: number }> {
+  const sorted = [...items].sort((a, b) => a.y - b.y);
+  const ys: number[] = [];
+  let cursor = -Infinity;
+  for (const lb of sorted) {
+    const y = Math.max(lb.y, cursor + minStep, minY);
+    ys.push(y);
+    cursor = y;
+  }
+  const overflow = (ys[ys.length - 1] ?? 0) - maxY;
+  if (overflow > 0) {
+    for (let i = 0; i < ys.length; i++) ys[i] = ys[i]! - overflow;
+    for (let i = ys.length - 2; i >= 0; i--) {
+      ys[i] = Math.min(ys[i]!, ys[i + 1]! - minStep);
+    }
+    for (let i = 0; i < ys.length; i++) {
+      ys[i] = Math.max(minY, ys[i]!);
+    }
+  }
+  return sorted.map((lb, idx) => ({ lb, y: ys[idx]! }));
+}
+
 export function ProcessPfdDiagram({
   pfd,
   fuentesMap,
@@ -132,6 +165,9 @@ export function ProcessPfdDiagram({
     [pfd.corrientes]
   );
 
+  const panelHeight = Math.max(460, pfd.canvas_height - 95);
+  const rightPanelX = Math.max(240, pfd.canvas_width - 208);
+
   const entradasBateria = useMemo(
     () => pfd.limites_bateria.filter((l) => l.lado === 'entrada'),
     [pfd.limites_bateria]
@@ -139,6 +175,14 @@ export function ProcessPfdDiagram({
   const salidasBateria = useMemo(
     () => pfd.limites_bateria.filter((l) => l.lado === 'salida'),
     [pfd.limites_bateria]
+  );
+  const entradasBateriaLayout = useMemo(
+    () => resolveBatteryCardPositions(entradasBateria, 78, panelHeight - 90),
+    [entradasBateria, panelHeight]
+  );
+  const salidasBateriaLayout = useMemo(
+    () => resolveBatteryCardPositions(salidasBateria, 78, panelHeight - 90),
+    [salidasBateria, panelHeight]
   );
 
   const selectedEquipo: PfdEquipo | null =
@@ -691,7 +735,7 @@ export function ProcessPfdDiagram({
                   x={14}
                   y={40}
                   width={194}
-                  height={665}
+                  height={panelHeight}
                   fill="#ECECE9"
                   fillOpacity={0.7}
                   stroke="#D2D4D8"
@@ -709,7 +753,7 @@ export function ProcessPfdDiagram({
                   ENTRADAS (LÍMITE BAT.)
                 </text>
 
-                {entradasBateria.map((lb) => {
+                {entradasBateriaLayout.map(({ lb, y: cardY }) => {
                   const accent = LIMITE_ACCENT[lb.categoria];
                   const isLinked =
                     lb.corriente_num !== null &&
@@ -720,7 +764,7 @@ export function ProcessPfdDiagram({
                   return (
                     <g
                       key={lb.id}
-                      transform={`translate(22, ${lb.y})`}
+                      transform={`translate(22, ${cardY})`}
                       data-pfd-interactive="true"
                       className={lb.corriente_num ? 'cursor-pointer' : ''}
                       onClick={() => {
@@ -784,7 +828,7 @@ export function ProcessPfdDiagram({
                         fontFamily="Inter, sans-serif"
                         fontWeight={500}
                       >
-                        {lb.cantidad_masa}
+                        {truncateSvgText(lb.cantidad_masa, 26)}
                       </text>
                       {lb.cantidad_molar && (
                         <text
@@ -794,7 +838,7 @@ export function ProcessPfdDiagram({
                           fontSize={10.5}
                           fontFamily="Inter, sans-serif"
                         >
-                          {lb.cantidad_molar}
+                          {truncateSvgText(lb.cantidad_molar, 28)}
                         </text>
                       )}
                       {lb.fraccion_pureza && (
@@ -805,7 +849,7 @@ export function ProcessPfdDiagram({
                           fontSize={10}
                           fontFamily="Inter, sans-serif"
                         >
-                          {lb.fraccion_pureza}
+                          {truncateSvgText(lb.fraccion_pureza, 29)}
                         </text>
                       )}
                     </g>
@@ -816,18 +860,18 @@ export function ProcessPfdDiagram({
               {/* Columna derecha integrada: SALIDAS, PRODUCTOS Y EMISIONES */}
               <g>
                 <rect
-                  x={1672}
+                  x={rightPanelX}
                   y={40}
                   width={194}
-                  height={665}
+                  height={panelHeight}
                   fill="#ECECE9"
                   fillOpacity={0.7}
                   stroke="#D2D4D8"
                   strokeWidth={1.1}
                 />
-                <rect x={1672} y={40} width={194} height={28} fill="#111214" />
+                <rect x={rightPanelX} y={40} width={194} height={28} fill="#111214" />
                 <text
-                  x={1684}
+                  x={rightPanelX + 12}
                   y={58}
                   fill="#FFFFFF"
                   fontSize={12}
@@ -837,7 +881,7 @@ export function ProcessPfdDiagram({
                   SALIDAS Y PRODUCTOS
                 </text>
 
-                {salidasBateria.map((lb) => {
+                {salidasBateriaLayout.map(({ lb, y: cardY }) => {
                   const accent = LIMITE_ACCENT[lb.categoria];
                   const isLinked =
                     lb.corriente_num !== null &&
@@ -848,7 +892,7 @@ export function ProcessPfdDiagram({
                   return (
                     <g
                       key={lb.id}
-                      transform={`translate(1680, ${lb.y})`}
+                      transform={`translate(${rightPanelX + 8}, ${cardY})`}
                       data-pfd-interactive="true"
                       className={lb.corriente_num ? 'cursor-pointer' : ''}
                       onClick={() => {
@@ -912,7 +956,7 @@ export function ProcessPfdDiagram({
                         fontFamily="Inter, sans-serif"
                         fontWeight={500}
                       >
-                        {lb.cantidad_masa}
+                        {truncateSvgText(lb.cantidad_masa, 26)}
                       </text>
                       {lb.cantidad_molar && (
                         <text
@@ -922,7 +966,7 @@ export function ProcessPfdDiagram({
                           fontSize={10.5}
                           fontFamily="Inter, sans-serif"
                         >
-                          {lb.cantidad_molar}
+                          {truncateSvgText(lb.cantidad_molar, 28)}
                         </text>
                       )}
                       {lb.fraccion_pureza && (
@@ -933,7 +977,7 @@ export function ProcessPfdDiagram({
                           fontSize={10}
                           fontFamily="Inter, sans-serif"
                         >
-                          {lb.fraccion_pureza}
+                          {truncateSvgText(lb.fraccion_pureza, 29)}
                         </text>
                       )}
                     </g>
@@ -1152,30 +1196,34 @@ export function ProcessPfdDiagram({
                     )}
 
                     {/* Bandera de condición crítica T / P */}
-                    {showCritFlags && eq.condicion_critica && (
-                      <g transform={`translate(0, ${52 + boxHeight + 13})`}>
-                        <rect
-                          x={-44}
-                          y={-10}
-                          width={88}
-                          height={17}
-                          fill="#ECECE9"
-                          stroke="#D2D4D8"
-                          strokeWidth={0.9}
-                        />
-                        <text
-                          x={0}
-                          y={2}
-                          textAnchor="middle"
-                          fill="#52555E"
-                          fontSize={10}
-                          fontFamily="Inter, sans-serif"
-                          fontWeight={500}
-                        >
-                          {eq.condicion_critica}
-                        </text>
-                      </g>
-                    )}
+                    {showCritFlags && eq.condicion_critica && (() => {
+                      const condText = truncateSvgText(eq.condicion_critica, 31);
+                      const badgeW = Math.max(88, Math.min(182, Math.round(condText.length * 5.4 + 16)));
+                      return (
+                        <g transform={`translate(0, ${52 + boxHeight + 13})`}>
+                          <rect
+                            x={-badgeW / 2}
+                            y={-10}
+                            width={badgeW}
+                            height={17}
+                            fill="#ECECE9"
+                            stroke="#D2D4D8"
+                            strokeWidth={0.9}
+                          />
+                          <text
+                            x={0}
+                            y={2}
+                            textAnchor="middle"
+                            fill="#52555E"
+                            fontSize={10}
+                            fontFamily="Inter, sans-serif"
+                            fontWeight={500}
+                          >
+                            {condText}
+                          </text>
+                        </g>
+                      );
+                    })()}
                   </g>
                 );
               })}
