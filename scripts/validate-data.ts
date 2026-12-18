@@ -103,6 +103,30 @@ async function main() {
   for (const pfd of pfdParsed.data) {
     if (!procIds.has(pfd.proceso_id)) pfdErrors.push(`PFD proceso_id inexistente: ${pfd.proceso_id}`);
     if (!prodIds.has(pfd.producto_id)) pfdErrors.push(`PFD producto_id inexistente: ${pfd.producto_id}`);
+    if (pfd.canvas_width !== 1880 || pfd.canvas_height !== 760) {
+      pfdErrors.push(
+        `PFD ${pfd.proceso_id}: lienzo ${pfd.canvas_width}x${pfd.canvas_height} fuera del estándar 1880x760`
+      );
+    }
+    for (const sec of pfd.secciones) {
+      if (
+        sec.x < 224 ||
+        sec.x + sec.width > pfd.canvas_width - 224 ||
+        sec.y < 36 ||
+        sec.y + sec.height > pfd.canvas_height - 36
+      ) {
+        pfdErrors.push(
+          `PFD ${pfd.proceso_id} sección "${sec.area_id}" (${sec.x}..${sec.x + sec.width}, ${sec.y}..${sec.y + sec.height}) invade columnas de Límite de Batería o bordes`
+        );
+      }
+    }
+    const lbInCount = pfd.limites_bateria.filter((l) => l.lado === 'entrada').length;
+    const lbOutCount = pfd.limites_bateria.filter((l) => l.lado === 'salida').length;
+    if (lbInCount > 5 || lbOutCount > 5) {
+      pfdErrors.push(
+        `PFD ${pfd.proceso_id}: exceso de tarjetas de Límite de Batería (entradas=${lbInCount}, salidas=${lbOutCount}, máx=5)`
+      );
+    }
     const eqByTag = new Map(pfd.equipos.map((e) => [e.tag, e]));
     const inDeg = new Map(pfd.equipos.map((e) => [e.tag, 0]));
     const outDeg = new Map(pfd.equipos.map((e) => [e.tag, 0]));
@@ -111,6 +135,16 @@ async function main() {
     for (const eq of pfd.equipos) {
       if (!fuenteIds.has(eq.fuente_id)) {
         pfdErrors.push(`PFD ${pfd.proceso_id} equipo ${eq.tag}: fuente_id inexistente "${eq.fuente_id}"`);
+      }
+      if (eq.x < 228 || eq.x > pfd.canvas_width - 228) {
+        pfdErrors.push(
+          `PFD ${pfd.proceso_id} equipo ${eq.tag} (x=${eq.x}) invade columnas de Límite de Batería`
+        );
+      }
+      if (eq.condicion_critica && eq.condicion_critica.length > 56) {
+        pfdErrors.push(
+          `PFD ${pfd.proceso_id} equipo ${eq.tag}: condicion_critica de ${eq.condicion_critica.length} caracteres supera el máximo permitido (56)`
+        );
       }
     }
     for (const cor of pfd.corrientes) {
