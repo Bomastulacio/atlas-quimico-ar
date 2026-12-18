@@ -61,6 +61,7 @@ interface OverlayDescriptor {
   badgeCount?: number;
   clusterCount?: number;
   compactPin?: boolean;
+  compactCluster?: boolean;
   accent: string;
   iconoId?: string;
   isSelected: boolean;
@@ -71,11 +72,9 @@ interface OverlayDescriptor {
   fanTotal?: number;
 }
 
-interface HoverCardMeta {
-  idKey: string;
-  title: string;
-  subtitle: string;
-  accent: string;
+interface GeoBounds2D {
+  centroid: [number, number];
+  bounds: [[number, number], [number, number]];
 }
 
 interface BuiltGeoEntry {
@@ -120,9 +119,66 @@ const H_COLOR_REST = 0.25;
 const H_HOVER_SUBTLE = 0.36;
 const H_CLICK_SELECTED = 0.76;
 
-// Caché en memoria a nivel módulo de geometrías trianguladas para no recalcular ExtrudeGeometry al cambiar de vista
+// Cachés en memoria a nivel módulo para evitar recalcular geometrías y reducir draw calls al entrar a cada provincia
 const provBuiltGeoCache = new Map<string, BuiltGeoEntry>();
 const deptBuiltGeoCache = new Map<string, BuiltGeoEntry>();
+const deptBounds2DCache = new Map<string, GeoBounds2D>();
+const mergedContextLinesCache = new Map<string, THREE.BufferGeometry>();
+
+// Tablas estáticas de candidatos para anticolisión (0 asignaciones por frame en projectOverlaysImperative)
+const COMPACT_PIN_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0],
+  [0, -28],
+  [28, -14],
+  [-28, -14],
+  [28, 16],
+  [-28, 16],
+  [0, 30],
+  [44, 0],
+  [-44, 0],
+  [42, -28],
+  [-42, -28],
+  [42, 30],
+  [-42, 30],
+  [0, -52],
+  [0, 54],
+  [64, -12],
+  [-64, -12],
+  [64, 24],
+  [-64, 24],
+];
+
+const FULL_PIN_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0],
+  [-36, -24],
+  [36, -24],
+  [-64, 8],
+  [64, 8],
+  [-40, 34],
+  [40, 34],
+  [0, -48],
+  [-86, -30],
+  [86, -30],
+  [116, 12],
+  [-116, 12],
+  [-84, 52],
+  [84, 52],
+  [0, 60],
+  [136, -34],
+  [-136, -34],
+  [-136, 44],
+  [136, 44],
+  [0, -84],
+  [0, 92],
+  [-160, -12],
+  [160, -12],
+];
+
+const DEPT_ACTIVE_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [0, 14],
+  [0, -18],
+  [0, 32],
+];
 
 function darkerSideHex(hex: string): string {
   switch (hex.toUpperCase()) {
@@ -228,15 +284,15 @@ function projectRingToShapePts(
     const sx = (p[0] - CENTER_PX) * WORLD_SCALE;
     const sy = -(p[1] - CENTER_PY) * WORLD_SCALE;
     const prev = pts[pts.length - 1];
-    // Simplificación sutil de vértices sub-píxel para aligerar triángulos sin perder fidelidad cartográfica
-    if (!prev || Math.hypot(sx - prev[0], sy - prev[1]) > 0.0016) {
+    // Simplificación sutil de vértices sub-píxel (~0.1px en pantalla) para cortar triángulos sin perder precisión
+    if (!prev || Math.hypot(sx - prev[0], sy - prev[1]) > 0.004) {
       pts.push([sx, sy]);
     }
   }
   if (pts.length > 2) {
     const first = pts[0]!;
     const last = pts[pts.length - 1]!;
-    if (Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.0016) {
+    if (Math.hypot(first[0] - last[0], first[1] - last[1]) < 0.004) {
       pts.pop();
     }
   }
@@ -355,6 +411,119 @@ function buildExtrudedPrismGeometry(
   return entry;
 }
 
+// Cálculo puramente matemático 2D (centroides y bounds sin ExtrudeGeometry) para render React instantáneo
+function computeGeoBounds2D(
+  cacheKey: string,
+  geometry: { type: string; coordinates?: unknown } | null | undefined,
+  proj: (coord: [number, number]) => [number, number] | null
+): GeoBounds2D | null {
+  const cached = deptBounds2DCache.get(cacheKey);
+  if (cached) return cached;
+
+  const builtCached = deptBuiltGeoCache.get(cacheKey);
+  if (builtCached) {
+    const res: GeoBounds2D = { centroid: builtCached.centroid, bounds: builtCached.bounds };
+    deptBounds2DCache.set(cacheKey, res);
+    return res;
+  }
+
+  if (!geometry || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) {
+    return null;
+  }
+  const polys =
+    geometry.type === 'Polygon'
+      ? [geometry.coordinates as number[][][]]
+      : (geometry.coordinates as number[][][][]);
+
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minZ = Infinity;
+  let maxZ = -Infinity;
+  let bestArea = 0;
+  let bestCx = 0;
+  let bestCz = 0;
+
+  for (const poly of polys) {
+    if (!poly[0]) continue;
+    const outerPts = projectRingToShapePts(poly[0], proj);
+    if (outerPts.length < 3) continue;
+    const area = Math.abs(signedRingArea(outerPts));
+    if (area < 0.00008) continue;
+
+    if (area > bestArea) {
+      bestArea = area;
+      let cx = 0;
+      let cy = 0;
+      for (const [x, y] of outerPts) {
+        cx += x;
+        cy += y;
+      }
+      bestCx = cx / outerPts.length;
+      bestCz = -(cy / outerPts.length);
+    }
+
+    for (const [x, y] of outerPts) {
+      const wz = -y;
+      if (x < minX) minX = x;
+      if (x > maxX) maxX = x;
+      if (wz < minZ) minZ = wz;
+      if (wz > maxZ) maxZ = wz;
+    }
+  }
+
+  if (!Number.isFinite(minX)) return null;
+  const res: GeoBounds2D = {
+    centroid: [bestCx, bestCz],
+    bounds: [
+      [minX, minZ],
+      [maxX, maxZ],
+    ],
+  };
+  deptBounds2DCache.set(cacheKey, res);
+  return res;
+}
+
+// Graba los límites de todos los partidos vecinos en 1 solo LineSegments (0 triángulos, 0 ExtrudeGeometry, 1 draw call)
+function buildMergedContextLines(
+  cacheKey: string,
+  items: Array<{ geometry: { type: string; coordinates?: unknown } | null | undefined }>,
+  proj: (coord: [number, number]) => [number, number] | null
+): THREE.BufferGeometry | null {
+  const cached = mergedContextLinesCache.get(cacheKey);
+  if (cached) return cached;
+
+  const edgePositions: number[] = [];
+
+  for (const item of items) {
+    const geometry = item.geometry;
+    if (!geometry || (geometry.type !== 'Polygon' && geometry.type !== 'MultiPolygon')) continue;
+    const polys =
+      geometry.type === 'Polygon'
+        ? [geometry.coordinates as number[][][]]
+        : (geometry.coordinates as number[][][][]);
+
+    for (const poly of polys) {
+      if (!poly[0]) continue;
+      const outerPts = projectRingToShapePts(poly[0], proj);
+      if (outerPts.length < 3) continue;
+      if (Math.abs(signedRingArea(outerPts)) < 0.00008) continue;
+
+      for (let i = 0; i < outerPts.length; i++) {
+        const a = outerPts[i]!;
+        const b = outerPts[(i + 1) % outerPts.length]!;
+        edgePositions.push(a[0], 0, -a[1], b[0], 0, -b[1]);
+      }
+    }
+  }
+
+  if (edgePositions.length === 0) return null;
+
+  const topEdges = new THREE.BufferGeometry();
+  topEdges.setAttribute('position', new THREE.Float32BufferAttribute(edgePositions, 3));
+  mergedContextLinesCache.set(cacheKey, topEdges);
+  return topEdges;
+}
+
 export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   continentalGeo,
   departamentosGeo,
@@ -375,6 +544,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   const labelsOverlayRef = useRef<HTMLDivElement | null>(null);
   const compassIconRef = useRef<SVGSVGElement | null>(null);
   const tooltipElRef = useRef<HTMLDivElement | null>(null);
+  const tooltipDotRef = useRef<HTMLSpanElement | null>(null);
+  const tooltipTitleRef = useRef<HTMLParagraphElement | null>(null);
+  const tooltipSubRef = useRef<HTMLParagraphElement | null>(null);
   const suppressTapUntilRef = useRef<number>(0);
 
   // Mapas imperativos de nodos DOM para proyectar etiquetas a 60 fps SIN disparar renders de React al hacer zoom/pan
@@ -382,7 +554,6 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
   const leaderLineElsRef = useRef(new Map<string, SVGLineElement>());
   const leaderDotElsRef = useRef(new Map<string, SVGCircleElement>());
 
-  const [hoverCard, setHoverCard] = useState<HoverCardMeta | null>(null);
   const [wheelUnlocked, setWheelUnlocked] = useState(false);
   const [wheelHint, setWheelHint] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
@@ -559,6 +730,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     }
 
     const clusteredDepts = new Set<string>();
+    const isDenseProvince = selectedId !== null && plantsByDept.size >= 7 && !showAllPlantLabels;
 
     for (const [deptKey, group] of plantsByDept.entries()) {
       const isFocusedDept = selectedDeptId !== null && deptKey === selectedDeptId;
@@ -566,7 +738,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       const hasDeptId = Boolean(group[0]?.pl.departamento_id);
 
       // En vista provincial (o para partidos vecinos cuando ya hay un partido seleccionado):
-      // renderizar 1 sola píldora limpia por partido con logo(s) y nombre, salvo que el usuario pida "Ver nombres"
+      // renderizar 1 sola píldora limpia por partido con logo(s) y nombre; en provincias densas
+      // (>=7 partidos, ej. Buenos Aires) usar emblemas compactos sin telaraña de carteles gigantes
       const renderAsUnifiedDeptPill =
         hasDeptId &&
         (isNeighborDept ||
@@ -590,7 +763,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const avgWz = sumZ / group.length;
         const deptSummary = deptById.get(deptKey);
         const clusterLabel = deptSummary?.departamento.nombre ?? lead.pl.localidad;
-        const showSecondLogo = !isNeighborDept && Boolean(distinctSecondary);
+        const compactCluster = isCompactStage || isCoarsePointer || isDenseProvince;
+        const showSecondLogo = !compactCluster && !isNeighborDept && Boolean(distinctSecondary);
         const showCountBadge = group.length >= 2;
 
         list.push({
@@ -606,21 +780,19 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           isNeighbor: isNeighborDept,
           title: clusterLabel,
           clusterCount: group.length,
+          compactCluster,
           accent: getCategoryAccent(lead.prod.categoria),
           iconoId: lead.prod.icono_id,
           isSelected: false,
-          estW:
-            isCompactStage || isCoarsePointer
-              ? showCountBadge
-                ? 68
-                : 48
-              : Math.max(
-                  114,
-                  clusterLabel.length * 6.8 +
-                    (showSecondLogo ? 74 : 48) +
-                    (showCountBadge ? 26 : 0)
-                ),
-          estH: 38,
+          estW: compactCluster
+            ? 38
+            : Math.max(
+                114,
+                clusterLabel.length * 6.8 +
+                  (showSecondLogo ? 74 : 48) +
+                  (showCountBadge ? 26 : 0)
+              ),
+          estH: compactCluster ? 38 : 36,
         });
         continue;
       }
@@ -682,7 +854,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     const contextCandidates: OverlayDescriptor[] = [];
 
     for (const f of deptFeatures) {
-      const built = buildExtrudedPrismGeometry(`dept-${f.id}`, deptBuiltGeoCache, f.geometry, projectCoord);
+      const built = computeGeoBounds2D(`dept-${f.id}`, f.geometry, projectCoord);
       if (!built) continue;
       const info = deptById.get(f.id);
 
@@ -802,6 +974,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
   const engineShardRef = useRef(provinceShard);
   engineShardRef.current = provinceShard;
+  const showRealMapRef = useRef(showRealMap);
+  showRealMapRef.current = showRealMap;
 
   const engineRef = useRef<{
     requestRender: () => void;
@@ -953,13 +1127,35 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     const tmpProj = new THREE.Vector3();
     const zoomDir = new THREE.Vector3();
 
+    // Caché de última proyección por etiqueta para evitar mutaciones DOM/SVG redundantes entre frames
+    const lastOverlayState = new Map<
+      string,
+      { v: boolean; x: number; y: number; ax: number; ay: number; stem: boolean }
+    >();
+    let lastCompassDeg = Number.NaN;
+
     // Proyección imperativa directa a nodos DOM (0 llamadas a setState durante el zoom/órbita)
-    const projectOverlaysImperative = () => {
+    const projectOverlaysImperative = (force = false) => {
       if (stageW < 100 || stageH < 100) return;
+      if (force) lastOverlayState.clear();
 
       const camDist = camera.position.distanceTo(controls.target);
       const descriptors = descriptorsRef.current;
       const placedBoxes: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
+
+      const hideOverlay = (
+        key: string,
+        el: HTMLElement,
+        lineEl: SVGLineElement | undefined,
+        dotEl: SVGCircleElement | undefined
+      ) => {
+        const prev = lastOverlayState.get(key);
+        if (prev && !prev.v) return;
+        el.style.visibility = 'hidden';
+        if (lineEl) lineEl.style.display = 'none';
+        if (dotEl) dotEl.style.display = 'none';
+        lastOverlayState.set(key, { v: false, x: 0, y: 0, ax: 0, ay: 0, stem: false });
+      };
 
       for (const desc of descriptors) {
         const el = labelElsRef.current.get(desc.key);
@@ -968,8 +1164,8 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         if (!el) continue;
 
         // Ocultar partidos vecinos de contexto cuando la cámara está lejos para mantener lectura limpia
-        if (desc.kind === 'dept-context' && camDist > 11.5) {
-          el.style.visibility = 'hidden';
+        if (desc.kind === 'dept-context' && camDist > 10.5) {
+          hideOverlay(desc.key, el, lineEl, dotEl);
           continue;
         }
 
@@ -979,9 +1175,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
         tmpProj.set(desc.wx, surfaceY + 0.03, desc.wz).project(camera);
         if (tmpProj.z <= -1 || tmpProj.z >= 1) {
-          el.style.visibility = 'hidden';
-          if (lineEl) lineEl.style.display = 'none';
-          if (dotEl) dotEl.style.display = 'none';
+          hideOverlay(desc.key, el, lineEl, dotEl);
           continue;
         }
 
@@ -989,13 +1183,11 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const ay = (-tmpProj.y * 0.5 + 0.5) * stageH;
 
         if (ax < 18 || ax > stageW - 18 || ay < 34 || ay > stageH - 18) {
-          el.style.visibility = 'hidden';
-          if (lineEl) lineEl.style.display = 'none';
-          if (dotEl) dotEl.style.display = 'none';
+          hideOverlay(desc.key, el, lineEl, dotEl);
           continue;
         }
 
-        // Offset base en píxeles de pantalla (abanico radial limpio cuando coexisten varias fábricas)
+        // Offset base en píxeles de pantalla
         let baseDx = 0;
         let baseDy = 0;
 
@@ -1007,60 +1199,29 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           const idx = desc.fanIndex ?? 0;
           if (total === 1) {
             baseDx = 0;
-            baseDy = desc.compactPin ? -18 : -24;
+            baseDy = desc.compactPin ? -14 : -22;
           } else {
-            const fanRadius = desc.compactPin ? Math.min(48, 30 + total * 5) : Math.min(64, 42 + total * 5);
+            const fanRadius = desc.compactPin ? Math.min(44, 28 + total * 4) : Math.min(60, 40 + total * 5);
             const angle = -Math.PI / 2 + (idx * Math.PI * 2) / total;
             baseDx = Math.cos(angle) * (fanRadius * 1.15);
-            baseDy = Math.sin(angle) * (fanRadius * 0.85) - 8;
+            baseDy = Math.sin(angle) * (fanRadius * 0.85) - 6;
           }
         } else if (desc.kind === 'plant-cluster') {
           baseDx = 0;
-          baseDy = -16;
+          baseDy = desc.compactCluster ? 0 : -16;
         } else if (desc.kind === 'dept-active') {
           baseDy = 14;
         }
 
         const isPlantNode = desc.kind === 'plant' || desc.kind === 'plant-cluster';
-        const candidatesOffsets: Array<[number, number]> = isPlantNode
-          ? [
-            [baseDx, baseDy],
-            [baseDx - 36, baseDy - 24],
-            [baseDx + 36, baseDy - 24],
-            [baseDx - 64, baseDy + 8],
-            [baseDx + 64, baseDy + 8],
-            [baseDx - 40, baseDy + 34],
-            [baseDx + 40, baseDy + 34],
-            [baseDx, baseDy - 48],
-            [baseDx - 86, baseDy - 30],
-            [baseDx + 86, baseDy - 30],
-            [baseDx + 116, baseDy + 12],
-            [baseDx - 116, baseDy + 12],
-            [baseDx - 84, baseDy + 52],
-            [baseDx + 84, baseDy + 52],
-            [baseDx, baseDy + 60],
-            [baseDx + 136, baseDy - 34],
-            [baseDx - 136, baseDy - 34],
-            [baseDx - 136, baseDy + 44],
-            [baseDx + 136, baseDy + 44],
-            [baseDx, baseDy - 84],
-            [baseDx, baseDy + 92],
-            [baseDx - 168, baseDy - 12],
-            [baseDx + 168, baseDy - 12],
-            [baseDx - 156, baseDy - 68],
-            [baseDx + 156, baseDy - 68],
-            [baseDx - 156, baseDy + 76],
-            [baseDx + 156, baseDy + 76],
-            [baseDx - 78, baseDy - 84],
-            [baseDx + 78, baseDy - 84],
-          ]
+        const isCompactNode = Boolean(desc.compactCluster || desc.compactPin);
+        const candidatesOffsets: ReadonlyArray<readonly [number, number]> = isPlantNode
+          ? isCompactNode
+            ? COMPACT_PIN_OFFSETS
+            : FULL_PIN_OFFSETS
           : desc.kind === 'dept-active'
-            ? [
-              [0, baseDy],
-              [0, -18],
-              [0, 32],
-            ]
-            : [[baseDx, baseDy]];
+            ? DEPT_ACTIVE_OFFSETS
+            : [[0, 0]];
 
         let chosenX = ax + baseDx;
         let chosenY = ay + baseDy;
@@ -1075,7 +1236,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         };
         let minOverlapArea = Infinity;
 
-        for (const [ox, oy] of candidatesOffsets) {
+        for (let ci = 0; ci < candidatesOffsets.length; ci++) {
+          const off = candidatesOffsets[ci]!;
+          const ox = baseDx + off[0];
+          const oy = baseDy + off[1];
           const cx = Math.max(desc.estW * 0.5 + 8, Math.min(stageW - desc.estW * 0.5 - 8, ax + ox));
           const cy = Math.max(desc.estH * 0.5 + 38, Math.min(stageH - desc.estH * 0.5 - 14, ay + oy));
           const box = {
@@ -1084,9 +1248,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             x1: cx + desc.estW * 0.5,
             y1: cy + desc.estH * 0.5,
           };
-          const pad = isPlantNode ? 4 : 6;
+          const pad = isCompactNode ? 3 : isPlantNode ? 4 : 6;
           let overlapArea = 0;
-          for (const b of placedBoxes) {
+          for (let bi = 0; bi < placedBoxes.length; bi++) {
+            const b = placedBoxes[bi]!;
             const oxLap = Math.max(0, Math.min(box.x1 + pad, b.x1) - Math.max(box.x0 - pad, b.x0));
             const oyLap = Math.max(0, Math.min(box.y1 + pad, b.y1) - Math.max(box.y0 - pad, b.y0));
             overlapArea += oxLap * oyLap;
@@ -1106,7 +1271,6 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           }
         }
 
-        // En densidad extrema solo forzamos visibilidad usando la posición de menor solapamiento
         if (!accepted && (desc.isSelected || desc.kind === 'plant-cluster' || desc.kind === 'plant')) {
           chosenX = bestFallbackX;
           chosenY = bestFallbackY;
@@ -1115,41 +1279,61 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         }
 
         if (!accepted) {
-          el.style.visibility = 'hidden';
-          if (lineEl) lineEl.style.display = 'none';
-          if (dotEl) dotEl.style.display = 'none';
+          hideOverlay(desc.key, el, lineEl, dotEl);
           continue;
         }
 
-        el.style.visibility = 'visible';
-        el.style.transform = `translate3d(${chosenX.toFixed(1)}px, ${chosenY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+        const displacement = Math.hypot(chosenX - ax, chosenY - ay);
+        // En emblemas compactos solo dibujamos línea guía cuando fue desplazado > 18px del ancla real
+        const showStem =
+          desc.kind === 'caba' ||
+          ((desc.kind === 'plant' || desc.kind === 'plant-cluster') &&
+            (!isCompactNode || displacement > 18));
 
-        const showStem = desc.kind === 'plant' || desc.kind === 'plant-cluster' || desc.kind === 'caba';
-        if (lineEl && dotEl) {
-          if (showStem) {
-            lineEl.style.display = '';
-            lineEl.setAttribute('x1', ax.toFixed(1));
-            lineEl.setAttribute('y1', ay.toFixed(1));
-            lineEl.setAttribute('x2', chosenX.toFixed(1));
-            lineEl.setAttribute('y2', chosenY.toFixed(1));
-            dotEl.style.display = '';
-            dotEl.setAttribute('cx', ax.toFixed(1));
-            dotEl.setAttribute('cy', ay.toFixed(1));
-          } else {
-            lineEl.style.display = 'none';
-            dotEl.style.display = 'none';
+        const prev = lastOverlayState.get(desc.key);
+        const moved =
+          !prev ||
+          !prev.v ||
+          prev.stem !== showStem ||
+          Math.abs(prev.x - chosenX) > 0.35 ||
+          Math.abs(prev.y - chosenY) > 0.35 ||
+          (showStem && (Math.abs(prev.ax - ax) > 0.35 || Math.abs(prev.ay - ay) > 0.35));
+
+        if (moved) {
+          if (!prev || !prev.v) el.style.visibility = 'visible';
+          el.style.transform = `translate3d(${chosenX.toFixed(1)}px, ${chosenY.toFixed(1)}px, 0) translate(-50%, -50%)`;
+
+          if (lineEl && dotEl) {
+            if (showStem) {
+              lineEl.style.display = '';
+              lineEl.setAttribute('x1', ax.toFixed(1));
+              lineEl.setAttribute('y1', ay.toFixed(1));
+              lineEl.setAttribute('x2', chosenX.toFixed(1));
+              lineEl.setAttribute('y2', chosenY.toFixed(1));
+              dotEl.style.display = '';
+              dotEl.setAttribute('cx', ax.toFixed(1));
+              dotEl.setAttribute('cy', ay.toFixed(1));
+            } else {
+              lineEl.style.display = 'none';
+              dotEl.style.display = 'none';
+            }
           }
+          lastOverlayState.set(desc.key, { v: true, x: chosenX, y: chosenY, ax, ay, stem: showStem });
         }
       }
 
       if (compassIconRef.current) {
         const az = Math.round(THREE.MathUtils.radToDeg(controls.getAzimuthalAngle()));
-        compassIconRef.current.style.transform = `rotate(${-az}deg)`;
+        if (az !== lastCompassDeg) {
+          lastCompassDeg = az;
+          compassIconRef.current.style.transform = `rotate(${-az}deg)`;
+        }
       }
     };
 
     const tick = (now: number) => {
       rafId = 0;
+      if (showRealMapRef.current) return;
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
 
@@ -1211,6 +1395,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     };
 
     const requestRender = () => {
+      if (showRealMapRef.current) return;
       if (rafId === 0) {
         lastTime = performance.now();
         rafId = window.requestAnimationFrame(tick);
@@ -1299,7 +1484,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       while (deptosGroup.children.length > 0) {
         const obj = deptosGroup.children[0]!;
         deptosGroup.remove(obj);
-        // No disponemos built.geo ni built.topEdges porque viven en deptBuiltGeoCache; solo materiales por instancia
+        // No disponemos geometrías cacheadas (deptBuiltGeoCache / mergedContextLinesCache); solo materiales por instancia
         const m = obj as THREE.Mesh;
         if (m.material) {
           if (Array.isArray(m.material)) m.material.forEach((mt) => mt.dispose());
@@ -1326,16 +1511,16 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
         const isSel = st.selectedId === pid;
         const isHov = st.hoveredProvId === pid && st.hoveredDeptId === null;
-        const hasChildDeptsRendered = [...deptRecords.values()].some((d) => d.provinciaId === pid);
 
         if (st.selectedId !== null) {
           if (isSel) {
-            rec.mesh.visible = !hasChildDeptsRendered;
+            // La losa provincial base permanece visible a H_STONE_BASE; encima se graban los bordes de partidos vecinos
+            // (1 draw call sin ExtrudeGeometry) y sobresalen los partidos activos con plantas
+            rec.mesh.visible = true;
             rec.edgeLines.visible = true;
-            // Si no tuviera subdivisiones cargadas, ahí sí emerge al seleccionarse
-            rec.targetH = hasChildDeptsRendered ? 0.05 : H_CLICK_SELECTED;
-            rec.topMat.color.set(hasChildDeptsRendered ? '#F4F3EE' : accent);
-            rec.sideMat.color.set(darkerSideHex(accent));
+            rec.targetH = H_STONE_BASE;
+            rec.topMat.color.set('#F2F1EC');
+            rec.sideMat.color.set('#C8CDD6');
             rec.edgeMat.color.set(accent);
             rec.edgeMat.opacity = 0.95;
           } else {
@@ -1527,6 +1712,21 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       tip.style.transform = `translate3d(${tx.toFixed(0)}px, ${ty.toFixed(0)}px, 0)`;
     };
 
+    const showTooltipImperative = (title: string, subtitle: string, accent: string, lx?: number, ly?: number) => {
+      const tip = tooltipElRef.current;
+      if (!tip) return;
+      if (tooltipDotRef.current) tooltipDotRef.current.style.backgroundColor = accent;
+      if (tooltipTitleRef.current) tooltipTitleRef.current.textContent = title;
+      if (tooltipSubRef.current) tooltipSubRef.current.textContent = subtitle;
+      if (lx !== undefined && ly !== undefined) positionTooltipImperative(lx, ly);
+      tip.style.display = 'block';
+    };
+
+    const hideTooltipImperative = () => {
+      const tip = tooltipElRef.current;
+      if (tip) tip.style.display = 'none';
+    };
+
     const processPendingHover = () => {
       hoverRafId = 0;
       const ev = pendingMoveEvent;
@@ -1541,7 +1741,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           st.hoveredProvId = null;
           st.hoveredDeptId = null;
           st.lastHoverKey = '';
-          setHoverCard(null);
+          hideTooltipImperative();
           canvas.style.cursor = 'grab';
           syncStylesAndTargets();
         }
@@ -1560,18 +1760,17 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           syncStylesAndTargets();
 
           const info = deptById.get(hit.id);
-          setHoverCard({
-            idKey: hoverKey,
-            title: hit.nombre,
-            subtitle: info
+          showTooltipImperative(
+            hit.nombre,
+            info
               ? info.plantas.length === 0
                 ? 'Zona productiva registrada · Sin plantas georreferenciadas'
                 : info.plantas.length === 1
                   ? '1 fábrica registrada'
                   : `${info.plantas.length} fábricas registradas · Click para mapa real`
               : 'Partido de referencia territorial · Sin plantas relevadas',
-            accent: info ? getZoneHex(info.departamento.tipo_zona) : '#6B7280',
-          });
+            info ? getZoneHex(info.departamento.tipo_zona) : '#6B7280'
+          );
         }
         return;
       }
@@ -1586,12 +1785,11 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
         const pInfo = dataById.get(hit.id);
         if (pInfo) {
-          setHoverCard({
-            idKey: hoverKey,
-            title: pInfo.provincia.nombre,
-            subtitle: `${pInfo.plantas.length} ${pInfo.plantas.length === 1 ? 'fábrica' : 'fábricas'} · Click para ver partidos`,
-            accent: pInfo.dominante ? getCategoryAccent(pInfo.dominante.categoria) : '#111214',
-          });
+          showTooltipImperative(
+            pInfo.provincia.nombre,
+            `${pInfo.plantas.length} ${pInfo.plantas.length === 1 ? 'fábrica' : 'fábricas'} · Click para ver partidos`,
+            pInfo.dominante ? getCategoryAccent(pInfo.dominante.categoria) : '#111214'
+          );
         }
       }
     };
@@ -1620,12 +1818,6 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
       // Nunca ejecutar raycasting mientras se arrastra/orbita la cámara ni en eventos táctiles
       if (e.pointerType === 'touch' || e.buttons !== 0) return;
-
-      // Actualizar posición de tooltip al instante en GPU aunque siga en el mismo polígono
-      if (tooltipElRef.current && stateRef.current.lastHoverKey !== '') {
-        const rect = canvas.getBoundingClientRect();
-        positionTooltipImperative(e.clientX - rect.left, e.clientY - rect.top);
-      }
 
       pendingMoveEvent = { clientX: e.clientX, clientY: e.clientY };
       if (hoverRafId === 0) {
@@ -1678,7 +1870,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       stateRef.current.hoveredProvId = null;
       stateRef.current.hoveredDeptId = null;
       stateRef.current.lastHoverKey = '';
-      setHoverCard(null);
+      hideTooltipImperative();
       syncStylesAndTargets();
     };
 
@@ -1766,19 +1958,41 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         }
       }
 
+      // Partidos vecinos sin plantas -> 1 solo LineSegments grabado sobre la losa provincial (0 triángulos, 1 draw call)
+      const activeItems: typeof featuresToBuild = [];
+      const inactiveItems: typeof featuresToBuild = [];
       for (const item of featuresToBuild) {
+        if (item.activo) activeItems.push(item);
+        else inactiveItems.push(item);
+      }
+
+      if (inactiveItems.length > 0 && st.selectedId !== null) {
+        const mergedLines = buildMergedContextLines(`ctx-${st.selectedId}`, inactiveItems, projectCoord);
+        if (mergedLines) {
+          const ctxEdgeMat = new THREE.LineBasicMaterial({
+            color: '#9BA3B2',
+            transparent: true,
+            opacity: 0.65,
+          });
+          const ctxLines = new THREE.LineSegments(mergedLines, ctxEdgeMat);
+          ctxLines.position.y = H_STONE_BASE + 0.005;
+          deptosGroup.add(ctxLines);
+        }
+      }
+
+      for (const item of activeItems) {
         const built = buildExtrudedPrismGeometry(`dept-${item.id}`, deptBuiltGeoCache, item.geometry, projectCoord);
         if (!built) continue;
 
-        const initH = item.activo ? H_COLOR_REST : H_STONE_BASE;
+        const initH = H_COLOR_REST;
         const topMat = new THREE.MeshLambertMaterial({
-          color: item.activo ? '#3B6AE6' : '#F2F1EC',
+          color: '#3B6AE6',
           polygonOffset: true,
           polygonOffsetFactor: 1,
           polygonOffsetUnits: 1,
         });
         const sideMat = new THREE.MeshLambertMaterial({
-          color: item.activo ? '#082E9E' : '#C8CDD6',
+          color: '#082E9E',
         });
         const mesh = new THREE.Mesh(built.geo, [topMat, sideMat]);
         mesh.scale.y = initH;
@@ -1787,14 +2001,14 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           id: item.id,
           provinciaId: item.provinciaId,
           nombre: item.nombre,
-          activo: item.activo,
+          activo: true,
         };
         deptosGroup.add(mesh);
 
         const edgeMat = new THREE.LineBasicMaterial({
-          color: item.activo ? '#FFFFFF' : '#A0A7B4',
+          color: '#FFFFFF',
           transparent: true,
-          opacity: item.activo ? 0.88 : 0.64,
+          opacity: 0.88,
         });
         const edgeLines = new THREE.LineSegments(built.topEdges, edgeMat);
         edgeLines.position.y = initH + 0.007;
@@ -1805,7 +2019,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           kind: 'depto',
           provinciaId: item.provinciaId,
           nombre: item.nombre,
-          activo: item.activo,
+          activo: true,
           mesh,
           topMat,
           sideMat,
@@ -1823,7 +2037,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
 
     engineRef.current = {
       requestRender,
-      projectOverlaysNow: projectOverlaysImperative,
+      projectOverlaysNow: () => projectOverlaysImperative(true),
       flyTo,
       zoomSmoothBy,
       pinchZoomAndPan,
@@ -1869,10 +2083,13 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     };
   }, [continentalGeo, departamentosGeo, dataById, deptById, prodById, projectCoord]);
 
-  // Re-proyectar inmediatamente cuando cambia el conjunto de descriptores React
+  // Re-proyectar inmediatamente cuando cambia el conjunto de descriptores React o al volver del Mapa real al 3D
   useEffect(() => {
-    engineRef.current?.projectOverlaysNow();
-  }, [overlayDescriptors]);
+    if (!showRealMap) {
+      engineRef.current?.requestRender();
+      engineRef.current?.projectOverlaysNow();
+    }
+  }, [overlayDescriptors, showRealMap]);
 
   useEffect(() => {
     const eng = engineRef.current as unknown as { controls?: OrbitControls } | null;
@@ -2036,9 +2253,15 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     eng.syncStylesAndTargets();
   }, [selectedDeptId, selectedPlantaId, activeProductId]);
 
+  // Evita reiniciar flyTo cuando llega provinceShard si ya estamos viendo la provincia completa
+  const lastFlyKeyRef = useRef<string>('');
   useEffect(() => {
     const eng = engineRef.current;
     if (!eng) return;
+
+    const flyKey = selectedDeptId ? `d:${selectedDeptId}:${Boolean(eng.deptRecords.has(selectedDeptId))}` : `p:${selectedId ?? 'ar'}`;
+    if (lastFlyKeyRef.current === flyKey) return;
+    lastFlyKeyRef.current = flyKey;
 
     if (selectedDeptId) {
       const deptInfo = deptById.get(selectedDeptId);
@@ -2054,7 +2277,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       }
       const feat = departamentosGeo.features.find((f) => f.properties.id === selectedDeptId);
       if (feat) {
-        const built = buildExtrudedPrismGeometry(`dept-${selectedDeptId}`, deptBuiltGeoCache, feat.geometry, projectCoord);
+        const built = computeGeoBounds2D(`dept-${selectedDeptId}`, feat.geometry, projectCoord);
         if (built) {
           const span = Math.max(built.bounds[1][0] - built.bounds[0][0], built.bounds[1][1] - built.bounds[0][1]);
           eng.flyTo([built.centroid[0], 0.45, built.centroid[1]], THREE.MathUtils.clamp(span * 2.35, 2.2, 5.4), deptPolar, -7);
@@ -2085,7 +2308,32 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     }
 
     eng.flyTo(NATIONAL_TARGET, NATIONAL_DIST, NATIONAL_POLAR_DEG, NATIONAL_AZIM_DEG);
-  }, [selectedId, selectedDeptId, provinceShard, departamentosGeo, projectCoord, projectWorld]);
+  }, [selectedId, selectedDeptId, provinceShard, departamentosGeo, deptById, projectCoord, projectWorld]);
+
+  const showPinTooltip = useCallback(
+    (e: React.MouseEvent, title: string, subtitle: string, accent: string) => {
+      if (isCoarsePointer) return;
+      const tip = tooltipElRef.current;
+      const stage = stageRef.current;
+      if (!tip || !stage) return;
+      const rect = stage.getBoundingClientRect();
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      const tx = Math.min(lx + 16, Math.max(12, rect.width - 252));
+      const ty = Math.max(52, ly - 18);
+      if (tooltipDotRef.current) tooltipDotRef.current.style.backgroundColor = accent;
+      if (tooltipTitleRef.current) tooltipTitleRef.current.textContent = title;
+      if (tooltipSubRef.current) tooltipSubRef.current.textContent = subtitle;
+      tip.style.transform = `translate3d(${tx.toFixed(0)}px, ${ty.toFixed(0)}px, 0)`;
+      tip.style.display = 'block';
+    },
+    [isCoarsePointer]
+  );
+
+  const hidePinTooltip = useCallback(() => {
+    const tip = tooltipElRef.current;
+    if (tip) tip.style.display = 'none';
+  }, []);
 
   const toggleFullscreen = useCallback(() => {
     const el = stageRef.current;
@@ -2196,23 +2444,74 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           if (lbl.kind === 'plant-cluster' && lbl.planta) {
             const count = lbl.clusterCount ?? 1;
             const isMulti = count >= 2;
+            const tipSubtitle = isMulti
+              ? `${count} fábricas registradas · Click para mapa real`
+              : `1 fábrica · ${shortEmpresaOrPlanta(lbl.planta)}`;
+
+            if (lbl.compactCluster) {
+              return (
+                <button
+                  key={lbl.key}
+                  ref={bindLabelRef}
+                  type="button"
+                  aria-label={
+                    isMulti
+                      ? `${lbl.title}, ${count} fábricas`
+                      : `${lbl.title}, ${shortEmpresaOrPlanta(lbl.planta)}`
+                  }
+                  onMouseEnter={(e) => showPinTooltip(e, lbl.title, tipSubtitle, lbl.accent)}
+                  onMouseMove={(e) => showPinTooltip(e, lbl.title, tipSubtitle, lbl.accent)}
+                  onMouseLeave={hidePinTooltip}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    hidePinTooltip();
+                    if (!isMulti && !lbl.isNeighbor) {
+                      onSelectPlanta(lbl.planta!);
+                    } else if (lbl.deptId) {
+                      onSelectDepartamento(lbl.deptId);
+                    } else {
+                      onSelectProvincia(lbl.provId);
+                    }
+                  }}
+                  style={{ visibility: 'hidden', willChange: 'transform' }}
+                  className={`group pointer-events-auto absolute left-0 top-0 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border bg-white/96 p-0.5 transition-colors duration-150 ${
+                    lbl.isNeighbor
+                      ? 'border-rule text-ink/85 shadow-xs hover:z-20 hover:border-cobalt'
+                      : 'border-cobalt/45 text-ink shadow-sm hover:z-20 hover:border-cobalt'
+                  }`}
+                >
+                  <CompanyLogo
+                    empresaId={lbl.planta.empresa_id}
+                    empresaNombre={lbl.planta.empresaNombre}
+                    size="sm"
+                    accentColor={lbl.accent}
+                    fallbackIconId={lbl.iconoId}
+                    eager
+                  />
+                  {isMulti && (
+                    <span className="absolute -right-1.5 -top-1.5 inline-flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-cobalt px-1 text-[10px] font-semibold leading-none text-white ring-2 ring-white tabular-nums">
+                      {count}
+                    </span>
+                  )}
+                </button>
+              );
+            }
+
             return (
               <button
                 key={lbl.key}
                 ref={bindLabelRef}
                 type="button"
-                title={
-                  isMulti
-                    ? `${lbl.title} (${count} fábricas)`
-                    : `${lbl.title} · ${shortEmpresaOrPlanta(lbl.planta)}`
-                }
                 aria-label={
                   isMulti
                     ? `${lbl.title}, ${count} fábricas`
                     : `${lbl.title}, ${shortEmpresaOrPlanta(lbl.planta)}`
                 }
+                onMouseEnter={(e) => showPinTooltip(e, lbl.title, tipSubtitle, lbl.accent)}
+                onMouseLeave={hidePinTooltip}
                 onClick={(e) => {
                   e.stopPropagation();
+                  hidePinTooltip();
                   if (!isMulti && !lbl.isNeighbor) {
                     onSelectPlanta(lbl.planta!);
                   } else if (lbl.deptId) {
@@ -2222,10 +2521,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   }
                 }}
                 style={{ visibility: 'hidden', willChange: 'transform' }}
-                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border p-1 pr-2 text-left backdrop-blur-xs transition-colors duration-150 ${
+                className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border p-1 pr-2 text-left transition-colors duration-150 ${
                   lbl.isNeighbor
-                    ? 'border-rule/90 bg-white/88 text-ink/85 shadow-[0_4px_12px_rgba(12,29,51,0.12)] hover:border-cobalt hover:bg-cobalt hover:text-white'
-                    : 'border-cobalt/35 bg-white/96 text-ink shadow-[0_8px_18px_rgba(12,29,51,0.18)] hover:border-cobalt hover:bg-cobalt hover:text-white'
+                    ? 'border-rule/90 bg-white/94 text-ink/85 shadow-xs hover:border-cobalt hover:bg-cobalt hover:text-white'
+                    : 'border-cobalt/35 bg-white/98 text-ink shadow-sm hover:border-cobalt hover:bg-cobalt hover:text-white'
                 }`}
               >
                 <span className="flex items-center -space-x-1">
@@ -2250,11 +2549,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                     </span>
                   )}
                 </span>
-                {!isCompactStage && !isCoarsePointer && (
-                  <span className="max-w-[104px] truncate text-[11px] font-medium leading-none">
-                    {lbl.title}
-                  </span>
-                )}
+                <span className="max-w-[104px] truncate text-[11px] font-medium leading-none">
+                  {lbl.title}
+                </span>
                 {isMulti && (
                   <span className="rounded-sm bg-cobalt px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-white tabular-nums group-hover:bg-white group-hover:text-cobalt">
                     {count}
@@ -2517,7 +2814,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                   : 'border-rule bg-white/95 text-ink hover:border-cobalt hover:text-cobalt'
               }`}
             >
-              {showAllPlantLabels ? 'Agrupar polos' : 'Ver nombres'}
+              {showAllPlantLabels ? 'Solo logos' : 'Ver nombres'}
             </button>
           )}
           {selectedDeptInfo && selectedDeptInfo.plantas.length > 0 && (
@@ -2538,31 +2835,26 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         </div>
       )}
 
-      {/* Tooltip posicionado imperativamente con translate3d (0 re-renders al mover el puntero) */}
+      {/* Tooltip 100% imperativo con translate3d (0 re-renders React al mover o cruzar partidos) */}
       <div
         ref={tooltipElRef}
         style={{
           left: 0,
           top: 0,
           willChange: 'transform',
-          display: hoverCard && !isCoarsePointer ? undefined : 'none',
+          display: 'none',
         }}
-        className="pointer-events-none absolute z-30 hidden w-60 rounded-md border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-2.5 text-white shadow-lg sm:block"
+        className="pointer-events-none absolute z-30 w-60 rounded-md border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-2.5 text-white shadow-lg"
       >
-        {hoverCard && (
-          <>
-            <div className="flex items-center gap-2">
-              <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full"
-                style={{ backgroundColor: hoverCard.accent }}
-              />
-              <p className="truncate text-[13px] font-medium text-white">{hoverCard.title}</p>
-            </div>
-            <p className="mt-1 text-[12px] leading-snug text-white/80 tabular-nums">
-              {hoverCard.subtitle}
-            </p>
-          </>
-        )}
+        <div className="flex items-center gap-2">
+          <span
+            ref={tooltipDotRef}
+            className="h-2.5 w-2.5 shrink-0 rounded-full"
+            style={{ backgroundColor: '#0E6BA8' }}
+          />
+          <p ref={tooltipTitleRef} className="truncate text-[13px] font-medium text-white" />
+        </div>
+        <p ref={tooltipSubRef} className="mt-1 text-[12px] leading-snug text-white/80 tabular-nums" />
       </div>
 
       {contextLost && (
