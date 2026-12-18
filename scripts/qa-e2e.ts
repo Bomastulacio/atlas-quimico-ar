@@ -426,6 +426,22 @@ async function main() {
         },
       },
       {
+        name: 'Yerba mate y té industrial (Vista Nacional + 2 rutas PFD)',
+        url: '/productos/yerba-mate-te',
+        verify: (m) => {
+          assert(m.h1 === 'Yerba mate y té industrial', `h1 inesperado: ${m.h1}`);
+          assert(m.pfdRouteTabTops.length === 2, `Esperadas 2 pestañas PFD en yerba-mate-te, halladas ${m.pfdRouteTabTops.length}`);
+        },
+      },
+      {
+        name: 'Klimiuk Campo Viera Té Negro CTC (Modo Foco)',
+        url: '/productos/yerba-mate-te?planta=klimiuk-campo-viera-te&ruta=te-negro-marchitado-oxidacion&empresa=klimiuk-hermanos-sa',
+        verify: (m) => {
+          assert(m.h1?.includes('Klimiuk') ?? false, `h1 inesperado: ${m.h1}`);
+          assert(m.firstPlantaCard === 'klimiuk-campo-viera-te', `1ª tarjeta inesperada: ${m.firstPlantaCard}`);
+        },
+      },
+      {
         name: 'Comparador territorial y cadena de valor (/comparar)',
         url: '/comparar',
         verify: (m) => {

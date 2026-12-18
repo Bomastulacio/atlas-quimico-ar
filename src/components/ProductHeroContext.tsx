@@ -351,6 +351,11 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         pr.proceso_id === 'cerveceria-fermentacion-co2'
       ) &&
       !(
+        productoId === 'yerba-mate-te' &&
+        pr &&
+        pr.proceso_id === 'te-negro-marchitado-oxidacion'
+      ) &&
+      !(
         productoId === 'cemento-clinker' &&
         pr &&
         pr.proceso_id === 'cemento-molienda-escoria-ramallo'

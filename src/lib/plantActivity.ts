@@ -38,6 +38,7 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'malteria-cerveceria',
   'lacteos-leche-polvo',
   'azucar-cana-cogeneracion',
+  'yerba-mate-te',
 ]);
 
 export function getPlantLocalActivity(
@@ -687,6 +688,63 @@ export function getPlantLocalActivity(
         'Extracción en molinos, clarificación, evaporación múltiple efecto, cristalización al vacío en tachos y cogeneración de vapor y electricidad con bagazo.',
       hasExact3D: true,
       preferredProcesoId: 'azucar-cana-cristalizacion',
+    };
+  }
+
+  // Yerba mate y té industrial (Las Marías, Cooperativa Colonia Liebig, Molinos, Piporé y Klimiuk Infusiones)
+  const isYerbaTe = planta.producto_id === 'yerba-mate-te';
+  if (id === 'las-marias-virasoro') {
+    return {
+      badge: 'Yerba y té · Virasoro',
+      summary:
+        'Complejo agroindustrial integrado de Establecimiento Las Marías S.A.C.I.F.A. en Gobernador Virasoro (RN 14 Km 739): sapecado y secanza a chips de biomasa forestal, estacionamiento y molienda de yerba mate (Taragüi, Unión, Mañanita, La Merced) junto a elaboración de té negro y verde.',
+      hasExact3D: true,
+      preferredProcesoId: 'yerba-mate-sapecado-molienda',
+    };
+  }
+  if (id === 'colonia-liebig-playadito') {
+    return {
+      badge: 'Yerba mate · Playadito',
+      summary:
+        'Planta industrial de Cooperativa Agrícola de la Colonia Liebig Ltda. en Colonia Liebig (Ituzaingó, Corrientes): secanza, estacionamiento controlado, molienda, tipificación CAA Art. 1194 y envasado automático de Playadito y Liebig Original.',
+      hasExact3D: true,
+      preferredProcesoId: 'yerba-mate-sapecado-molienda',
+    };
+  }
+  if (id === 'molinos-san-jose-yerba') {
+    return {
+      badge: 'Yerba mate · Molinos',
+      summary:
+        'Operación yerbatera de Molinos Río de la Plata S.A. (BYMA: MOLI) en el polo de San José / Apóstoles (Misiones): estacionamiento, molienda y envasado de las marcas Nobleza Gaucha, Cruz de Malta y Chamigo.',
+      hasExact3D: true,
+      preferredProcesoId: 'yerba-mate-sapecado-molienda',
+    };
+  }
+  if (id === 'santo-pipo-pipore') {
+    return {
+      badge: 'Yerba mate · Piporé',
+      summary:
+        'Planta cooperativa de Productores de Yerba Mate de Santo Pipó S.C.L. (San Ignacio, Misiones): elaboración, molienda y exportación de yerba mate Piporé (>5.000 t exportadas hacia 17 países).',
+      hasExact3D: true,
+      preferredProcesoId: 'yerba-mate-sapecado-molienda',
+    };
+  }
+  if (id === 'klimiuk-campo-viera-te') {
+    return {
+      badge: 'Té negro CTC · Oberá',
+      summary:
+        'Complejo tealero y yerbatero de Klimiuk Hermanos S.A. (Klimiuk Infusiones) en Campo Viera (Depto. Oberá, Capital Nacional del Té): marchitado, corte CTC, oxidación enzimática y secado FBD de té negro/verde de exportación (FSSC 22000, Rainforest Alliance) más línea de yerba mate.',
+      hasExact3D: false,
+      preferredProcesoId: 'te-negro-marchitado-oxidacion',
+    };
+  }
+  if (isYerbaTe) {
+    return {
+      badge: 'Yerba y té · NEA',
+      summary:
+        'Sapecado térmico a 450 °C, secanza continua a chips de biomasa forestal, estacionamiento y molienda de yerba mate junto a oxidación enzimática y secado FBD de té negro CTC.',
+      hasExact3D: true,
+      preferredProcesoId: 'yerba-mate-sapecado-molienda',
     };
   }
 

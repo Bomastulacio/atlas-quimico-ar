@@ -203,6 +203,12 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina interactiva en 3D del complejo sucroenergético del NOA: tándem de molinos con imbibición, clarificador continuo de jugo a 105 °C, batería de evaporación de múltiple efecto en corte, tachos de cristalización al vacío (65 °C, 0,18 bar), centrífugas con salida de melaza y caldera acuotubular de alta presión (67 bar) con turbogenerador a bagazo.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'yerba-mate-te': {
+    title: 'Circuito 3D de referencia: Secadero a biomasa, estacionamiento y molino de yerba mate',
+    description:
+      'Lámina interactiva en 3D de la industrialización de yerba mate en Misiones y Corrientes: recepción de hoja verde, tambor sapecador rotativo (450 °C, 25 s) alimentado por quemador de chips forestales, secadero de cinta multipiso en corte (90-110 °C), cámara de estacionamiento acelerado (50-60 °C), zarandas vibratorias CAA Art. 1194 y envasado.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -375,6 +381,24 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'Bagazo -> Vapor + MW',
     },
   },
+  'yerba-mate-te': {
+    'yerba-mate-sapecado-molienda': {
+      etiqueta: 'Yerba mate: sapecado térmico, secanza a biomasa, estacionamiento y molienda',
+      etiquetaCorta: 'Yerba mate (Sapecado)',
+      ubicacion: 'Virasoro, Colonia Liebig, San José/Apóstoles y Santo Pipó (NEA)',
+      ubicacionCorta: 'NEA · COR / MIS',
+      categoriaKicker: 'Yerba mate · Sapecado y molino',
+      formulaTag: 'HS 0903.00 · CAA 1194',
+    },
+    'te-negro-marchitado-oxidacion': {
+      etiqueta: 'Té negro industrial CTC: marchitado, oxidación enzimática y secado FBD',
+      etiquetaCorta: 'Té negro CTC',
+      ubicacion: 'Campo Viera / Oberá (Misiones) y Virasoro (Corrientes)',
+      ubicacionCorta: 'Oberá y Virasoro · CTC',
+      categoriaKicker: 'Té negro industrial · CTC',
+      formulaTag: 'HS 0902.40 · TF/TR',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -395,6 +419,8 @@ const NCM_LABELS: Record<string, string> = {
   '2207.10': 'Alcohol etílico sin desnaturalizar >=80% vol (HS 2207.10)',
   '1701.14': 'Azúcar de caña en bruto / crudo (HS 1701.14)',
   '1701.99': 'Azúcar de caña refinado y blanco (HS 1701.99)',
+  '0903.00': 'Yerba mate elaborada y canchada (HS 0903.00)',
+  '0902.40': 'Té negro fermentado en envases > 3 kg (HS 0902.40)',
   '2836.20': 'Carbonato de disodio / Soda Solvay (HS 2836.20)',
   '2522.10': 'Cal viva industrial CaO (HS 2522.10)',
   '7108.12': 'Oro en bruto / barras doré (HS 7108.12)',

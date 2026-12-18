@@ -27,6 +27,7 @@ import { RenderingSeboProcessAnatomy } from "@/components/RenderingSeboProcessAn
 import { MalteriaCerveceriaProcessAnatomy } from "@/components/MalteriaCerveceriaProcessAnatomy";
 import { LacteosLechePolvoProcessAnatomy } from "@/components/LacteosLechePolvoProcessAnatomy";
 import { AzucarCanaCogeneracionProcessAnatomy } from "@/components/AzucarCanaCogeneracionProcessAnatomy";
+import { YerbaMateTeProcessAnatomy } from "@/components/YerbaMateTeProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -439,6 +440,13 @@ const expAzucarRef2025UsdM = (() => {
 const pasosAzucarIngenio =
   ficha.procesos.find((p) => p.proceso.proceso_id === "azucar-cana-cristalizacion")?.pasos ??
   procesoPrincipal.pasos;
+const expYerba2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "0903.00" && x.anio === 2025);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosYerbaSapecado =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "yerba-mate-sapecado-molienda")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -682,6 +690,14 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosAzucarIngenio}
             azucarPaisT={cebadaPais2025T}
             expAzucarRefUsdM={expAzucarRef2025UsdM}
+          />
+        )}
+        {slug === "yerba-mate-te" && (
+          <YerbaMateTeProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosYerbaSapecado}
+            yerbaPaisT={cebadaPais2025T}
+            expYerbaUsdM={expYerba2025UsdM}
           />
         )}
       </section>
