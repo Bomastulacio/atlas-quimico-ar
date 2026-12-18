@@ -321,6 +321,17 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Lácteos industriales, leche en polvo y lactosuero: cámara torre de secado spray con atomizador superior y ciclón
+    case 'lacteos-leche-polvo':
+      return (
+        <svg {...common}>
+          <path d="M6.5 6H15.5V13.5L11 19.5L6.5 13.5V6Z" />
+          <path d="M9 3.5H13M11 3.5V8.5" />
+          <path d="M9.5 10.5L11 8.5L12.5 10.5" />
+          <path d="M15.5 9H19V14.5L17.25 17.5L15.5 14.5" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

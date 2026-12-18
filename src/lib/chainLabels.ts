@@ -78,6 +78,8 @@ export function shortChainLabel(prod: Producto): string {
       return 'Rendering / Sebo';
     case 'malteria-cerveceria':
       return 'Maltería / Cerveza';
+    case 'lacteos-leche-polvo':
+      return 'Lácteos / Polvo';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

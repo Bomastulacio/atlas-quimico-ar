@@ -25,6 +25,7 @@ import { AcidoSulfuricoProcessAnatomy } from "@/components/AcidoSulfuricoProcess
 import { VidrioIndustrialProcessAnatomy } from "@/components/VidrioIndustrialProcessAnatomy";
 import { RenderingSeboProcessAnatomy } from "@/components/RenderingSeboProcessAnatomy";
 import { MalteriaCerveceriaProcessAnatomy } from "@/components/MalteriaCerveceriaProcessAnatomy";
+import { LacteosLechePolvoProcessAnatomy } from "@/components/LacteosLechePolvoProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -423,6 +424,13 @@ const cebadaPais2025T = (() => {
 const pasosCerveceria =
   ficha.procesos.find((p) => p.proceso.proceso_id === "cerveceria-fermentacion-co2")?.pasos ??
   procesoPrincipal.pasos;
+const expLechePolvo2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "0402.21" && x.anio === 2025);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosLacteosSpray =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "lacteos-leche-polvo-spray")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -650,6 +658,14 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosCerveceria}
             expMaltaUsdM={expMalta2024UsdM}
             cebadaPaisT={cebadaPais2025T}
+          />
+        )}
+        {slug === "lacteos-leche-polvo" && (
+          <LacteosLechePolvoProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosLacteosSpray}
+            lechePaisM3={etanolNacionalM3}
+            expPolvoUsdM={expLechePolvo2025UsdM}
           />
         )}
       </section>

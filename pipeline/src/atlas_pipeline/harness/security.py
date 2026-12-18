@@ -154,6 +154,13 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.ccu.com.ar",
         "www.ccu.cl",
         "www.boortmalt.com",
+        # Operadores y bibliografía auditada (Tanda Lácteos industriales, leche en polvo y lactosuero)
+        "www.ocla.org.ar",
+        "dairyprocessinghandbook.tetrapak.com",
+        "www.mastellone.com.ar",
+        "www.saputo.com",
+        "www.adecoagro.com",
+        "www.savencia-fd.com.ar",
     }
 )
 

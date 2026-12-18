@@ -191,6 +191,12 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina interactiva en 3D del proceso cervecero industrial: maceración enzimática (65-75 °C) y cuba filtro lauter tun, paila de cocción con lúpulo (100 °C) y enfriador de placas, batería de fermentadores cilindro-cónicos CCT en corte, planta recuperadora y licuefacción de CO2 alimenticio (-20 °C, 17 bar), filtración y pasteurización.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'lacteos-leche-polvo': {
+    title: 'Circuito 3D de referencia: Evaporación MVR al vacío y torre de secado spray lácteo',
+    description:
+      'Lámina interactiva en 3D del corazón térmico de la industria láctea exportadora: recepción refrigerada (4 °C) y descremadora centrífuga, pasteurizador de placas HTST regenerativo, evaporador de película descendente al vacío (MVR) en corte, torre de secado spray con atomizador rotativo a 190 °C, lecho fluidizado FBD y ciclones con retorno de finos.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -327,6 +333,24 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'C2H5OH / CO2',
     },
   },
+  'lacteos-leche-polvo': {
+    'lacteos-leche-polvo-spray': {
+      etiqueta: 'Evaporación al vacío (MVR/TVR) y secado spray de leche en polvo',
+      etiquetaCorta: 'Leche en polvo (Spray)',
+      ubicacion: 'General Rodríguez, Morteros, Tío Pujio y Chivilcoy',
+      ubicacionCorta: 'Secado · BA y CBA',
+      categoriaKicker: 'Leche en polvo · Spray',
+      formulaTag: 'HS 0402 · LPE/LPD',
+    },
+    'lacteos-quesos-lactosuero': {
+      etiqueta: 'Quesería industrial y fraccionamiento de lactosuero por membranas (UF/RO)',
+      etiquetaCorta: 'Quesos y Lactosuero',
+      ubicacion: 'Rafaela, Bella Italia y Trenque Lauquen',
+      ubicacionCorta: 'Cuenca central · SF/BA',
+      categoriaKicker: 'Quesos y Lactosuero · UF/RO',
+      formulaTag: 'HS 0406 / 0404 · WPC',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -379,6 +403,9 @@ const NCM_LABELS: Record<string, string> = {
   '2301.10': 'Harinas y pellets de carne, hueso y despojos (HS 2301.10)',
   '1107.10': 'Malta de cebada sin tostar (HS 1107.10)',
   '2203.00': 'Cerveza de malta envasada y a granel (HS 2203.00)',
+  '0402.21': 'Leche en polvo entera y descremada (HS 0402)',
+  '0406.90': 'Quesos blandos, semiduros y duros (HS 0406)',
+  '0404.10': 'Lactosuero, WPC y permeado en polvo (HS 0404)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -435,6 +462,9 @@ function fmtCompactMass(valor: number, unidad: string): string {
       .replace(/\btotal pa[ií]s\b/gi, '')
       .trim();
     return rest ? `${fmtNum(valor / 1_000_000, 2)} Mt ${rest}` : `${fmtNum(valor / 1_000_000, 2)} Mt`;
+  }
+  if ((cleanUnit === 'm3' || cleanUnit === 'm³') && valor >= 1_000_000) {
+    return `${fmtNum(valor / 1_000_000, 2)} M m³`;
   }
   if (valor > 0 && valor < 1) {
     return `${fmtNum(valor, 1)} ${cleanUnit}`;

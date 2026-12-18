@@ -385,6 +385,27 @@ async function main() {
         },
       },
       {
+        name: 'Lácteos industriales (Vista Nacional + 2 rutas PFD)',
+        url: '/productos/lacteos-leche-polvo',
+        verify: (m) => {
+          assert(m.h1?.includes('Lácteos industriales') ?? false, `h1 inesperado: ${m.h1}`);
+          assert(m.heroText.includes('11,62 M m³'), 'Falta producción nacional 11,62 M m³ en Lácteos');
+          assert(m.ensayoHidden === false, 'Vista nacional Lácteos ocultó el ensayo MDX');
+          assert(m.anatomiaHidden === false, 'Vista nacional Lácteos ocultó el corte 3D');
+          assert(m.pfdRouteTabTops.length === 2, `Esperadas 2 pestañas PFD en Lácteos, halladas ${m.pfdRouteTabTops.length}`);
+        },
+      },
+      {
+        name: 'Williner Bella Italia Quesos/Suero (Modo Foco)',
+        url: '/productos/lacteos-leche-polvo?planta=williner-bella-italia&ruta=lacteos-quesos-lactosuero&empresa=sucesores-williner-sa',
+        verify: (m) => {
+          assert(m.h1?.includes('Bella Italia') ?? false, `h1 inesperado: ${m.h1}`);
+          assert(!m.heroText.includes('HS 0402'), 'Fuga de HS 0402 leche en polvo en planta quesera Williner');
+          assert(m.anatomiaHidden === true, 'Williner Bella Italia no ocultó el corte 3D de torre spray');
+          assert(m.firstPlantaCard === 'williner-bella-italia', `1ª tarjeta inesperada: ${m.firstPlantaCard}`);
+        },
+      },
+      {
         name: 'Comparador territorial y cadena de valor (/comparar)',
         url: '/comparar',
         verify: (m) => {

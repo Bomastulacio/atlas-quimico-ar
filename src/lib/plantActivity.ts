@@ -36,6 +36,7 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'vidrio-industrial',
   'rendering-sebo-oleoquimica',
   'malteria-cerveceria',
+  'lacteos-leche-polvo',
 ]);
 
 export function getPlantLocalActivity(
@@ -562,6 +563,81 @@ export function getPlantLocalActivity(
         'Malteado industrial de cebada y elaboración de cerveza con recuperación de CO2 biogénico.',
       hasExact3D: true,
       preferredProcesoId: 'cerveceria-fermentacion-co2',
+    };
+  }
+
+  // Lácteos industriales, leche en polvo y lactosuero (Mastellone, Saputo/Molfino, Adecoagro/L3N y Williner/Savencia)
+  const isLacteos = planta.producto_id === 'lacteos-leche-polvo';
+  if (id === 'mastellone-general-rodriguez') {
+    return {
+      badge: 'Lácteos · La Serenísima',
+      summary:
+        'Complejo Industrial Pascual Mastellone en General Rodríguez (sede central desde 1929): pasteurización HTST, evaporación multiefecto al vacío y torres de secado spray para leche en polvo entera y descremada.',
+      hasExact3D: true,
+      preferredProcesoId: 'lacteos-leche-polvo-spray',
+    };
+  }
+  if (id === 'mastellone-trenque-lauquen') {
+    return {
+      badge: 'Secado y lactosuero',
+      summary:
+        'Complejo Industrial Victorio Mastellone en Trenque Lauquen (cuenca Oeste bonaerense): elaboración de quesos, valorización por membranas de lactosuero y secado spray de leche y suero en polvo.',
+      hasExact3D: false,
+      preferredProcesoId: 'lacteos-quesos-lactosuero',
+    };
+  }
+  if (id === 'adecoagro-morteros') {
+    return {
+      badge: 'Polvo y quesos · Morteros',
+      summary:
+        'Complejo industrial de L3N S.A. (Adecoagro / Las Tres Niñas) en Morteros (Depto. San Justo): 980.000 L/día de capacidad (650.000 L/día en torre spray de leche en polvo y 330.000 L/día en línea de quesos).',
+      hasExact3D: true,
+      preferredProcesoId: 'lacteos-leche-polvo-spray',
+    };
+  }
+  if (id === 'adecoagro-chivilcoy') {
+    return {
+      badge: 'Leche UHT y crema',
+      summary:
+        'Planta procesadora de L3N S.A. (Adecoagro / Las Tres Niñas) en Chivilcoy (Buenos Aires): 700.000 L/día de capacidad (600.000 L/día de leche fluida UHT y 100.000 L/día de crema y fórmulas).',
+      hasExact3D: false,
+      preferredProcesoId: 'lacteos-leche-polvo-spray',
+    };
+  }
+  if (id === 'molfino-rafaela') {
+    return {
+      badge: 'Quesos y WPC · Saputo',
+      summary:
+        'Complejo industrial de Molfino Hnos. S.A. (Saputo Argentina) en Rafaela (cuenca central santafesina): elaboración de quesos y fraccionamiento por membranas UF/RO de lactosuero hacia concentrados proteicos (WPC).',
+      hasExact3D: false,
+      preferredProcesoId: 'lacteos-quesos-lactosuero',
+    };
+  }
+  if (id === 'molfino-tio-pujio') {
+    return {
+      badge: 'Leche en polvo · Saputo',
+      summary:
+        'Planta de Molfino Hnos. S.A. (Saputo Argentina) en Tío Pujio (Depto. General San Martín, Córdoba): evaporación al vacío y secado por aspersión (spray) orientado a exportación de leche en polvo.',
+      hasExact3D: true,
+      preferredProcesoId: 'lacteos-leche-polvo-spray',
+    };
+  }
+  if (id === 'williner-bella-italia') {
+    return {
+      badge: 'Quesos y suero · ilolay',
+      summary:
+        'Complejo industrial de Sucesores de Alfredo Williner S.A. (Savencia Argentina / ilolay) en Bella Italia (Depto. Castellanos): quesería industrial, ultrafiltración de lactosuero y lácteos refrigerados.',
+      hasExact3D: false,
+      preferredProcesoId: 'lacteos-quesos-lactosuero',
+    };
+  }
+  if (isLacteos) {
+    return {
+      badge: 'Lácteos / Polvo',
+      summary:
+        'Pasteurización HTST, evaporación multiefecto al vacío, secado spray de leche en polvo y valorización de lactosuero por membranas.',
+      hasExact3D: true,
+      preferredProcesoId: 'lacteos-leche-polvo-spray',
     };
   }
 

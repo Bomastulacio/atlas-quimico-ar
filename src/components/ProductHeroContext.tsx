@@ -364,6 +364,11 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'acido-sulfurico-fosfatados' &&
         pl &&
         pl.planta_id === 'bunge-complejo-ramallo'
+      ) &&
+      !(
+        productoId === 'lacteos-leche-polvo' &&
+        ((pr && pr.proceso_id === 'lacteos-quesos-lactosuero') ||
+          (pl && pl.planta_id === 'adecoagro-chivilcoy'))
       );
 
     if (allowNationalComex) {
