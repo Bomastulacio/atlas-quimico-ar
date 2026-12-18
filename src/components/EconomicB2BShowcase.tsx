@@ -537,27 +537,27 @@ export function EconomicB2BShowcase({
           </div>
 
           <dl className="grid grid-cols-2 divide-y divide-rule border-y border-rule sm:grid-cols-4 sm:divide-x sm:divide-y-0 lg:col-span-5">
-            <div className="px-3.5 py-2.5 tabular-nums">
+            <div className="px-3 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">CUITs BCRA</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-normal text-ink">
+              <dd className="mt-0.5 whitespace-nowrap font-display text-[18px] font-normal text-ink xl:text-[19px]">
                 {redData.resumen.cuitsBcraCount} / {redData.resumen.totalEmpresas}
               </dd>
             </div>
-            <div className="px-3.5 py-2.5 tabular-nums">
+            <div className="px-3 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Cotizantes</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-normal text-cobalt">
+              <dd className="mt-0.5 whitespace-nowrap font-display text-[18px] font-normal text-cobalt xl:text-[19px]">
                 {redData.resumen.cotizantesCount} empresas
               </dd>
             </div>
-            <div className="px-3.5 py-2.5 tabular-nums">
+            <div className="px-3 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Cruces B2B</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-normal text-ochre-metal">
+              <dd className="mt-0.5 whitespace-nowrap font-display text-[18px] font-normal text-ochre-metal xl:text-[19px]">
                 {redData.resumen.vinculosB2BCount} redes
               </dd>
             </div>
-            <div className="px-3.5 py-2.5 tabular-nums">
+            <div className="px-3 py-2.5 tabular-nums">
               <dt className="text-[11.5px] text-ink-muted">Multi-CUIT</dt>
-              <dd className="mt-0.5 font-display text-[20px] font-normal text-emerald-react">
+              <dd className="mt-0.5 whitespace-nowrap font-display text-[18px] font-normal text-emerald-react xl:text-[19px]">
                 {redData.resumen.gruposMultiCuitCount} grupos
               </dd>
             </div>

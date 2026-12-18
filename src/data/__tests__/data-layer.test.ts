@@ -289,7 +289,13 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(provComp.every((p) => p.provincia.cobertura_datos === 'completa')).toBe(true);
 
     const cadena = getCadenaValorTransversalData();
-    expect(cadena.troncos).toHaveLength(5);
+    expect(cadena.troncos).toHaveLength(6);
+    const agroTronco = cadena.troncos.find((t) => t.troncoId === 'agroalimentario-sucroalcoholero')!;
+    expect(agroTronco.productoIds).toContain('azucar-cana-cogeneracion');
+    expect(agroTronco.productoIds).toContain('bioetanol-cana');
+    expect(agroTronco.productoIds).toContain('lacteos-leche-polvo');
+    const neaTronco = cadena.troncos.find((t) => t.troncoId === 'celulosa-nea')!;
+    expect(neaTronco.productoIds).toContain('yerba-mate-te');
     const upRiver = cadena.troncos.find((t) => t.troncoId === 'oleaginoso-up-river')!;
     expect(upRiver.productoIds).toEqual(['soja', 'rendering-sebo-oleoquimica', 'biodiesel']);
     expect(

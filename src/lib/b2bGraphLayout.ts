@@ -12,7 +12,12 @@ import type {
 } from '@/data';
 import type { Empresa, VinculoB2B } from '@/schemas';
 
-export type B2BClusterId = 'vaca_muerta' | 'petroquimica_refinacion' | 'metales_cemento_litio' | 'nacional';
+export type B2BClusterId =
+  | 'vaca_muerta'
+  | 'petroquimica_refinacion'
+  | 'metales_cemento_litio'
+  | 'agroindustria_alimentos'
+  | 'nacional';
 
 export type B2BVisualEdgeKind =
   | 'energia_electrica'
@@ -108,10 +113,23 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Ferrosur Roca/i, 'Ferrosur Roca'],
   [/^Air Liquide Argentina/i, 'Air Liquide'],
   [/^Rio Tinto Litio/i, 'Rio Tinto Litio'],
+  [/^Rio Tinto Lithium/i, 'Rio Tinto Litio'],
   [/^Minera del Altiplano/i, 'Minera del Altiplano'],
   [/^Sales de Jujuy/i, 'Sales de Jujuy'],
   [/^Rincón Mining/i, 'Rincón Mining (RIGI)'],
   [/^Papel Misionero/i, 'Papel Misionero'],
+  [/^Cervecería y Maltería Quilmes/i, 'Quilmes'],
+  [/^Compañía Industrial Cervecera/i, 'CCU Argentina'],
+  [/^Compañía Azucarera Los Balcanes/i, 'Los Balcanes'],
+  [/^Compañía Bioenergética La Florida/i, 'Bioenergética La Florida'],
+  [/^Molinos Río de la Plata/i, 'Molinos Río de la Plata'],
+  [/^Establecimiento Las Marías/i, 'Las Marías'],
+  [/^Cooperativa Agrícola de la Colonia Liebig/i, 'Colonia Liebig'],
+  [/^Productores de Yerba Mate de Santo Pipó/i, 'Santo Pipó (Piporé)'],
+  [/^Mastellone Hnos/i, 'Mastellone'],
+  [/^Sucesores de Alfredo Williner/i, 'Williner (Ilolay)'],
+  [/^Seaboard Energías Renovables/i, 'Seaboard (Tabacal)'],
+  [/^Ledesma S\.A\.A\.I/i, 'Ledesma'],
 ];
 
 /**
@@ -540,6 +558,11 @@ export const B2B_CLUSTER_TABS: Array<{
     subtitulo: 'Acero, aluminio, cemento y Puna',
   },
   {
+    id: 'agroindustria_alimentos',
+    etiquetaCorta: 'Agroindustria y Alimentos',
+    subtitulo: 'Maltería, azúcar, yerba y rendering',
+  },
+  {
     id: 'nacional',
     etiquetaCorta: 'Red nacional completa',
     subtitulo: 'Todos los vínculos verificados',
@@ -547,6 +570,23 @@ export const B2B_CLUSTER_TABS: Array<{
 ];
 
 const METALS_PRODUCTS = new Set(['aluminio', 'siderurgia-acero', 'cemento-clinker', 'litio']);
+const AGRO_PRODUCTS = new Set([
+  'soja',
+  'biodiesel',
+  'bioetanol-maiz',
+  'bioetanol-cana',
+  'celulosa-kraft',
+  'citricos-limoneno',
+  'algodon',
+  'resina-colofonia',
+  'tanino-quebracho',
+  'aceite-oliva',
+  'rendering-sebo-oleoquimica',
+  'malteria-cerveceria',
+  'lacteos-leche-polvo',
+  'azucar-cana-cogeneracion',
+  'yerba-mate-te',
+]);
 
 function isMetalsNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {
   if (node.productoPrincipalId && METALS_PRODUCTS.has(node.productoPrincipalId)) return true;
@@ -561,6 +601,17 @@ function isMetalsNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {
   return false;
 }
 
+function isAgroNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {
+  if (node.productoPrincipalId && AGRO_PRODUCTS.has(node.productoPrincipalId)) return true;
+  const relatedB2B = graph.edges.filter(
+    (e) => e.proveedor_empresa_id === node.empresa_id || e.cliente_empresa_id === node.empresa_id
+  );
+  if (relatedB2B.length > 0 && relatedB2B.every((e) => e.producto_id && AGRO_PRODUCTS.has(e.producto_id))) {
+    return true;
+  }
+  return false;
+}
+
 export function filterGraphByCluster(
   graph: B2BNetworkGraphData,
   clusterId: B2BClusterId
@@ -569,6 +620,33 @@ export function filterGraphByCluster(
 
   const nodeById = new Map(graph.nodes.map((n) => [n.empresa_id, n]));
   const metalsIds = new Set(graph.nodes.filter((n) => isMetalsNode(n, graph)).map((n) => n.empresa_id));
+  const agroIds = new Set(graph.nodes.filter((n) => isAgroNode(n, graph)).map((n) => n.empresa_id));
+
+  if (clusterId === 'agroindustria_alimentos') {
+    const edges = graph.edges.filter(
+      (e) =>
+        agroIds.has(e.proveedor_empresa_id) ||
+        agroIds.has(e.cliente_empresa_id) ||
+        (e.producto_id !== null && AGRO_PRODUCTS.has(e.producto_id))
+    );
+    const corporateEdges = graph.corporateEdges.filter(
+      (c) => agroIds.has(c.matriz_empresa_id) || agroIds.has(c.filial_empresa_id)
+    );
+    const ids = new Set<string>();
+    edges.forEach((e) => {
+      ids.add(e.proveedor_empresa_id);
+      ids.add(e.cliente_empresa_id);
+    });
+    corporateEdges.forEach((c) => {
+      ids.add(c.matriz_empresa_id);
+      ids.add(c.filial_empresa_id);
+    });
+    return {
+      nodes: graph.nodes.filter((n) => ids.has(n.empresa_id) && nodeById.has(n.empresa_id)),
+      edges,
+      corporateEdges,
+    };
+  }
 
   if (clusterId === 'metales_cemento_litio') {
     const edges = graph.edges.filter(
@@ -598,6 +676,8 @@ export function filterGraphByCluster(
       (e) =>
         !metalsIds.has(e.proveedor_empresa_id) &&
         !metalsIds.has(e.cliente_empresa_id) &&
+        !agroIds.has(e.proveedor_empresa_id) &&
+        !agroIds.has(e.cliente_empresa_id) &&
         (e.tipo_vinculo === 'logistica_ducto' || e.tipo_vinculo === 'logistica_puerto')
     );
     const ids = new Set<string>();
@@ -616,12 +696,13 @@ export function filterGraphByCluster(
   }
 
   // petroquimica_refinacion: energía, insumos químicos, comercialización y polos industriales (sin metales/litio ni agro/alimentos)
-  const NON_PETRO_PRODUCTS = new Set(['malteria-cerveceria', 'rendering-sebo-oleoquimica']);
   const petroEdges = graph.edges.filter(
     (e) =>
       !metalsIds.has(e.proveedor_empresa_id) &&
       !metalsIds.has(e.cliente_empresa_id) &&
-      !(e.producto_id && NON_PETRO_PRODUCTS.has(e.producto_id)) &&
+      !agroIds.has(e.proveedor_empresa_id) &&
+      !agroIds.has(e.cliente_empresa_id) &&
+      !(e.producto_id && AGRO_PRODUCTS.has(e.producto_id)) &&
       (e.tipo_vinculo === 'suministro_insumo' ||
         e.tipo_vinculo === 'energia_electrica' ||
         e.tipo_vinculo === 'comercializacion_producto' ||
@@ -646,7 +727,8 @@ function assignNodeColumn(
   node: B2BGraphNode,
   inCount: number,
   outCount: number,
-  clusterId: B2BClusterId
+  clusterId: B2BClusterId,
+  corpContext?: { isParent: boolean; isChild: boolean; parentHasIncoming: boolean }
 ): number {
   if (clusterId === 'vaca_muerta') {
     // Col 0: Ductos, oleoductos y terminales -> Col 1: Operadoras upstream y refinerías integradas
@@ -663,6 +745,22 @@ function assignNodeColumn(
       (outCount > 0 && inCount === 0)
     ) {
       return 0;
+    }
+    return 1;
+  }
+  if (clusterId === 'agroindustria_alimentos') {
+    // Col 0: Energía renovable, proveedores de insumos y matrices sin proveedor aguas arriba
+    // Col 1: Operadoras alimentarias y plantas receptoras
+    // Col 2: Filiales integradas de una operadora que ya recibe insumos/energía en Col 1
+    if (
+      node.rol_societario === 'energia_utilidades' ||
+      (outCount > 0 && inCount === 0) ||
+      (corpContext?.isParent && inCount === 0 && !corpContext.isChild)
+    ) {
+      return 0;
+    }
+    if (corpContext?.isChild && corpContext.parentHasIncoming && inCount === 0 && outCount === 0) {
+      return 2;
     }
     return 1;
   }
@@ -706,9 +804,22 @@ export function computeClusterLayout(
   }
 
   // Agrupar nodos en columnas activas
+  const parentIds = new Set(sub.corporateEdges.map((ce) => ce.matriz_empresa_id));
+  const parentByChild = new Map(sub.corporateEdges.map((ce) => [ce.filial_empresa_id, ce.matriz_empresa_id]));
   const buckets = new Map<number, B2BGraphNode[]>();
   for (const n of sub.nodes) {
-    const col = assignNodeColumn(n, inDeg.get(n.empresa_id) ?? 0, outDeg.get(n.empresa_id) ?? 0, clusterId);
+    const parentId = parentByChild.get(n.empresa_id);
+    const col = assignNodeColumn(
+      n,
+      inDeg.get(n.empresa_id) ?? 0,
+      outDeg.get(n.empresa_id) ?? 0,
+      clusterId,
+      {
+        isParent: parentIds.has(n.empresa_id),
+        isChild: parentId !== undefined,
+        parentHasIncoming: parentId !== undefined && (inDeg.get(parentId) ?? 0) > 0,
+      }
+    );
     const list = buckets.get(col) ?? [];
     list.push(n);
     buckets.set(col, list);
@@ -765,6 +876,7 @@ export function computeClusterLayout(
     vaca_muerta: ['Ductos, transporte y terminales', 'Operadoras y refinerías'],
     petroquimica_refinacion: ['Energía, gas e insumos', 'Polos integradores', 'Complejos y clientes'],
     metales_cemento_litio: ['Energía, logística y holdings', 'Complejos industriales y minas'],
+    agroindustria_alimentos: ['Energía, insumos y matrices', 'Operadoras y plantas', 'Filiales integradas'],
     nacional: ['Energía, ductos e insumos', 'Operadoras integradoras', 'Complejos industriales'],
   };
 

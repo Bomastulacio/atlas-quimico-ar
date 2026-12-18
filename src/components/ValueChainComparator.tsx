@@ -107,6 +107,7 @@ const PRODUCT_PRESETS: Array<{ label: string; ids: string[] }> = [
   { label: 'Up-River: Soja · Biodiésel', ids: ['soja', 'biodiesel'] },
   { label: 'Acero · Galvanizado · Aluminio', ids: ['siderurgia-acero', 'galvanizado-caliente', 'aluminio'] },
   { label: 'Salares: Sal · Soda Solvay · Litio', ids: ['sal-industrial', 'soda-solvay', 'litio'] },
+  { label: 'Alimentos: Lácteos · Azúcar · Yerba y té', ids: ['lacteos-leche-polvo', 'azucar-cana-cogeneracion', 'yerba-mate-te'] },
 ];
 
 const PROVINCE_PRESETS: Array<{ label: string; ids: string[] }> = [

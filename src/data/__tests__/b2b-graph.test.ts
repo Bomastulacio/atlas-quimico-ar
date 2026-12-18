@@ -35,7 +35,8 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
     }
   });
 
-  it('genera layouts sin solapamiento de cajas en los 4 ecosistemas', () => {
+  it('genera layouts sin solapamiento de cajas en los 5 ecosistemas y evita fugas agroalimentarias en petroquímica', () => {
+    expect(B2B_CLUSTER_TABS.length).toBe(5);
     for (const tab of B2B_CLUSTER_TABS) {
       const layout = computeClusterLayout(graph, tab.id, { includeCorporate: true });
       expect(layout.nodes.length).toBeGreaterThanOrEqual(4);
@@ -52,6 +53,32 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
         }
       }
     }
+
+    const petroIds = new Set(
+      computeClusterLayout(graph, 'petroquimica_refinacion', { includeCorporate: true }).nodes.map(
+        (n) => n.node.empresa_id
+      )
+    );
+    for (const agroId of [
+      'molinos-rio-de-la-plata-sa',
+      'los-balcanes-sa',
+      'bioenergetica-la-florida',
+      'quilmes-saicag',
+      'insuga-sa',
+    ]) {
+      expect(petroIds.has(agroId)).toBe(false);
+    }
+
+    const agroLayout = computeClusterLayout(graph, 'agroindustria_alimentos', {
+      includeCorporate: true,
+    });
+    const agroIds = new Set(agroLayout.nodes.map((n) => n.node.empresa_id));
+    expect(agroIds.has('quilmes-saicag')).toBe(true);
+    expect(agroIds.has('malteria-pampa-sa')).toBe(true);
+    expect(agroIds.has('los-balcanes-sa')).toBe(true);
+    expect(agroIds.has('bioenergetica-la-florida')).toBe(true);
+    expect(agroIds.has('molinos-rio-de-la-plata-sa')).toBe(true);
+    expect(agroIds.has('insuga-sa')).toBe(true);
   });
 
   it('genera diagramas de ecosistema sin solapes para hubs críticos (YPF, Aluar, Rio Tinto, Loma Negra)', () => {

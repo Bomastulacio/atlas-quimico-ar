@@ -1817,10 +1817,14 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
       formulaInsumo: '(C6H10O5)n · Resinas · Taninos',
       acento: 'ochre',
       resumen:
-        'Aprovechamiento químico integral de biomasa del noreste argentino: digestión Kraft y destilación de oleorresina en la Mesopotamia, más extracción de taninos vegetales y desmote/blanqueo textil en el Chaco.',
-      productoIds: ['celulosa-kraft', 'resina-colofonia', 'tanino-quebracho', 'algodon'].filter((id) =>
-        validIds.has(id)
-      ),
+        'Aprovechamiento químico integral de biomasa del noreste argentino: digestión Kraft, destilación de oleorresina y secanza a chips implantados de yerba mate y té en la Mesopotamia, más extracción de taninos vegetales y desmote textil en el Chaco.',
+      productoIds: [
+        'celulosa-kraft',
+        'resina-colofonia',
+        'tanino-quebracho',
+        'algodon',
+        'yerba-mate-te',
+      ].filter((id) => validIds.has(id)),
       vinculos: [
         {
           id: 'pino-a-celulosa',
@@ -1856,6 +1860,57 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'algodon',
           flujoQuimico: 'Desmote industrial, deslintado y blanqueo -> fibra textil de celulosa',
           nodoTerritorial: 'Las Breñas, Sáenz Peña y Villa Ángela (Chaco) · Bandera (Sgo. del Estero)',
+          tipo: 'insumo_primario',
+        },
+        {
+          id: 'biomasa-a-yerba-te',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Hoja verde Ilex / Camellia + chips forestales implantados NEA',
+          haciaProductoId: 'yerba-mate-te',
+          flujoQuimico: 'Sapecado (400-550 °C) / marchitado CTC y secanza limpia a biomasa -> yerba canchada y té negro',
+          nodoTerritorial: 'Virasoro y Colonia Liebig (Corrientes) · Oberá, Apóstoles y Campo Viera (Misiones)',
+          tipo: 'insumo_primario',
+        },
+      ],
+    },
+    {
+      troncoId: 'agroalimentario-sucroalcoholero',
+      titulo: 'Tronco Agroalimentario, Sucroalcoholero y Lácteo',
+      regionClave: 'Tucumán, Jujuy, Salta, Santa Fe, Córdoba y Buenos Aires',
+      insumoBase: 'Caña de azúcar y leche cruda refrigerada',
+      formulaInsumo: 'C12H22O11 · C2H5OH · Proteínas lácteas',
+      acento: 'emerald',
+      resumen:
+        'Procesos agroindustriales de alta integración térmica y fermentativa: el complejo sucroalcoholero del NOA transforma caña en azúcar, cogeneración con bagazo y melaza para bioetanol anhidro, mientras la cuenca lechera central concentra leche cruda hacia polvo spray, quesos y lactosuero.',
+      productoIds: ['azucar-cana-cogeneracion', 'bioetanol-cana', 'lacteos-leche-polvo'].filter((id) =>
+        validIds.has(id)
+      ),
+      vinculos: [
+        {
+          id: 'cana-a-azucar',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Caña de azúcar fresca (Saccharum officinarum)',
+          haciaProductoId: 'azucar-cana-cogeneracion',
+          flujoQuimico: 'Molienda + evaporación quíntuple efecto + cristalización al vacío -> azúcar y bagazo CHP',
+          nodoTerritorial: 'Ledesma (Jujuy), Orán (Salta), Cruz Alta y Famaillá (Tucumán)',
+          tipo: 'insumo_primario',
+        },
+        {
+          id: 'azucar-a-bioetanol-cana',
+          desdeProductoId: 'azucar-cana-cogeneracion',
+          desdeEtiqueta: 'Melaza agotada, jugo de caña y vapor de proceso',
+          haciaProductoId: 'bioetanol-cana',
+          flujoQuimico: 'Fermentación S. cerevisiae + destilación + tamices moleculares -> bioetanol anhidro (99,5%)',
+          nodoTerritorial: 'Complejos sucroalcoholeros de Tucumán, Jujuy y Salta',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'leche-cruda-a-lacteos',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Leche cruda refrigerada (~12,5% sólidos totales)',
+          haciaProductoId: 'lacteos-leche-polvo',
+          flujoQuimico: 'Pasteurización HTST + evaporación MVR + secado spray / quesería -> LPE, quesos y WPC',
+          nodoTerritorial: 'Gral. Rodríguez y Trenque Lauquen (BA) · Rafaela y Totoras (SF) · Villa María (CBA)',
           tipo: 'insumo_primario',
         },
       ],

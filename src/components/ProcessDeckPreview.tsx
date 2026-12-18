@@ -51,23 +51,23 @@ const CATEGORIA_META: Record<
 > = {
   metalurgia: {
     label: CATEGORIA_LABEL.metalurgia,
-    subtitle: 'Electrólisis de aluminio, oro-plata doré y galvanizado industrial',
+    subtitle: 'Aluminio primario, siderurgia de acero integrado, oro-plata doré y galvanizado',
   },
   mineria_quimica: {
     label: CATEGORIA_LABEL.mineria_quimica,
-    subtitle: 'Litio en salares, soda Solvay, cal industrial, cemento y sal refinada',
+    subtitle: 'Litio en salares, soda Solvay, cal industrial, cemento, sal refinada y vidrio',
   },
   fertilizantes: {
     label: CATEGORIA_LABEL.fertilizantes,
-    subtitle: 'Síntesis Haber-Bosch de amoníaco y granulación de urea en Bahía Blanca',
+    subtitle: 'Síntesis Haber-Bosch de urea, ácido sulfúrico y fertilizantes fosfatados',
   },
   agroindustria: {
     label: CATEGORIA_LABEL.agroindustria,
-    subtitle: 'Up-River oleaginoso, celulosa Kraft, algodón, taninos y bioactivos',
+    subtitle: 'Soja, lácteos, azúcar, yerba mate y té, maltería/cerveza, rendering y celulosa',
   },
   petroquimica: {
     label: CATEGORIA_LABEL.petroquimica,
-    subtitle: 'Steam cracking, etileno, polietilenos, PVC, metanol, polipropileno y GLP',
+    subtitle: 'Refinación, steam cracking, etileno, polietilenos, PVC, metanol, polipropileno y GLP',
   },
   bioenergia: {
     label: CATEGORIA_LABEL.bioenergia,

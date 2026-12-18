@@ -158,7 +158,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -4 }}
               transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className="atlas-surface-panel absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2.5rem),680px)] origin-top-left rounded-lg bg-white p-4"
+              className="atlas-surface-panel absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2rem),820px)] origin-top-left rounded-lg bg-white p-4"
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
                 <div className="flex items-center gap-2">
@@ -185,45 +185,63 @@ export const ChainFilterBar = memo(function ChainFilterBar({
                 </button>
               </div>
 
-              <div className="grid max-h-[55dvh] gap-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
-                {groupedByCat.map((grp) => (
-                  <div key={grp.categoria} className="space-y-1.5">
-                    <p className="text-[12px] font-medium text-ink-muted">{grp.label}</p>
-                    <div className="flex flex-col gap-1">
-                      {grp.items.map((prod) => {
-                        const active = selectedProductId === prod.producto_id;
-                        return (
-                          <button
-                            key={prod.producto_id}
-                            type="button"
-                            onClick={() =>
-                              handlePickFromCatalog(active ? null : prod.producto_id)
-                            }
-                            className={`flex cursor-pointer items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left text-[12.5px] transition-colors duration-150 ${
-                              active
-                                ? 'border-cobalt bg-cobalt font-medium text-white'
-                                : 'border-rule/75 bg-[#F8FBFE] text-ink hover:border-cobalt/50 hover:bg-white'
-                            }`}
-                          >
-                            <span className="inline-flex min-w-0 items-center gap-1.5">
-                              <ProductIcon iconId={prod.icono_id} size={13} />
-                              <span className="truncate">{shortChainLabel(prod)}</span>
-                            </span>
-                            {prod.formula_quimica && (
-                              <span
-                                className={`shrink-0 text-[11px] tabular-nums ${
-                                  active ? 'text-white/80' : 'text-ink-muted'
-                                }`}
-                              >
-                                {prod.formula_quimica}
+              <div className="grid max-h-[70dvh] gap-x-4 gap-y-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
+                {groupedByCat.map((grp) => {
+                  const isWide = grp.items.length >= 8;
+                  return (
+                    <div
+                      key={grp.categoria}
+                      className={`space-y-1.5 ${isWide ? 'sm:col-span-2' : ''}`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <p className="text-[12px] font-medium text-ink-muted">{grp.label}</p>
+                        <span className="text-[11px] text-ink-muted/75 tabular-nums">
+                          {grp.items.length}
+                        </span>
+                      </div>
+                      <div
+                        className={
+                          isWide
+                            ? 'grid gap-1 sm:grid-cols-2'
+                            : 'flex flex-col gap-1'
+                        }
+                      >
+                        {grp.items.map((prod) => {
+                          const active = selectedProductId === prod.producto_id;
+                          return (
+                            <button
+                              key={prod.producto_id}
+                              type="button"
+                              onClick={() =>
+                                handlePickFromCatalog(active ? null : prod.producto_id)
+                              }
+                              className={`flex cursor-pointer items-center justify-between gap-2 rounded-md border px-2.5 py-1.5 text-left text-[12.5px] transition-colors duration-150 ${
+                                active
+                                  ? 'border-cobalt bg-cobalt font-medium text-white'
+                                  : 'border-rule/75 bg-[#F8FBFE] text-ink hover:border-cobalt/50 hover:bg-white'
+                              }`}
+                            >
+                              <span className="inline-flex min-w-0 shrink items-center gap-1.5">
+                                <ProductIcon iconId={prod.icono_id} size={13} />
+                                <span className="truncate">{shortChainLabel(prod)}</span>
                               </span>
-                            )}
-                          </button>
-                        );
-                      })}
+                              {prod.formula_quimica && (
+                                <span
+                                  title={prod.formula_quimica}
+                                  className={`max-w-[82px] shrink-0 truncate text-[10.5px] tabular-nums ${
+                                    active ? 'text-white/80' : 'text-ink-muted'
+                                  }`}
+                                >
+                                  {prod.formula_quimica}
+                                </span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </motion.div>
           )}
