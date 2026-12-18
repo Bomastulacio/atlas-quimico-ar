@@ -1615,5 +1615,89 @@
       "cita_ubicacion": "BCRA Central de Deudores CUIT 30-71615850-7 (BOORTMALT ARGENTINA S. A. U.) + boortmalt.com",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "mastellone-hnos-sa",
+    "razon_social": "Mastellone Hermanos S.A.",
+    "cuit": "30-54724233-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.mastellone.com.ar/",
+    "hechos_verificables": "Mayor empresa láctea de capital argentino (marca La Serenísima; CUIT 30-54724233-1 verificado en BCRA: MASTELLONE HNOS S A). Opera el Complejo Industrial Pascual Mastellone en General Rodríguez y el Complejo Victorio Mastellone en Trenque Lauquen (torre dual de leche en polvo y lactosuero + quesos blandos), con capacidad corporativa de recibo de ~6 millones L/día y ~1.400 millones L/año procesados. Emite Obligaciones Negociables bajo CNV con participación accionaria estratégica de Grupo Arcor/Bagley (~49%).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-mastellone-hnos-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-54724233-1 (Mastellone Hermanos S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30547242331",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:d5f660f0428a310caaa69a8df451ccba79703ac4af37814a39601a918ecdce09",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30547242331 (MASTELLONE HNOS S A) + mastellone.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "molfino-hnos-sa",
+    "razon_social": "Molfino Hermanos S.A.",
+    "cuit": "30-50076826-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.saputo.com/",
+    "hechos_verificables": "Principal procesadora industrial de exportación del centro del país (marcas La Paulina, Ricrem y Molfino; CUIT 30-50076826-2 verificado en BCRA: MOLFINO HNOS SOCIEDAD ANONIMA). Opera dos complejos mayores en Rafaela (Santa Fe) y Tío Pujio (Córdoba) elaborando leche en polvo, quesos industriales y derivados de lactosuero. Filial argentina de Saputo Inc. (TSX: SAP), con acuerdo anunciado de transferencia del 80% a Grupo Gloria reteniendo Saputo el 20%.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-molfino-hnos-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-50076826-2 (Molfino Hermanos S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500768262",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:ac5dd6dac2c0244ff70699f71e7c84b331e2d600096e02e83e3298906eea36c7",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30500768262 (MOLFINO HNOS SOCIEDAD ANONIMA) + saputo.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "l3n-sa",
+    "razon_social": "L3N S.A. (Adecoagro Lácteos)",
+    "cuit": "30-71619898-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://adecoagro.com/",
+    "hechos_verificables": "Brazo industrial lácteo en Argentina del Grupo Adecoagro S.A. (NYSE: AGRO; CUIT 30-71619898-3 verificado en BCRA: L3N S.A.; marcas Las Tres Niñas y Angelita). Según Form 20-F FY2025 ante SEC EDGAR, opera Morteros (Córdoba, 980.000 L/día para leche en polvo y quesos semiduros; 206,5 M L procesados en 2025) y Chivilcoy (Buenos Aires, 700.000 L/día de leche UHT y cremas; 201,7 M L en 2025). Desde dic. 2025 Grupo Adecoagro controla además el 90% de Profertil S.A.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) + BCRA CUIT 30716198983 (L3N S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "sucesores-williner-sa",
+    "razon_social": "Sucesores de Alfredo Williner S.A.",
+    "cuit": "30-50160121-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.savencia-fd.com.ar/",
+    "hechos_verificables": "Histórica industria láctea santafesina (marca Ilolay; CUIT 30-50160121-3 verificado en BCRA: SUCESORES DE ALFREDO WILLINER S. A.), integrada desde 2023 al grupo francés Savencia Fromage & Dairy (Euronext Paris: SAVE). Su planta industrial principal en Bella Italia (Depto. Castellanos, Santa Fe) elabora quesos blandos y rallados, leches UHT, yogures, cremas y derivados.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-sucesores-williner-sa",
+      "fuente": "BCRA Central de Deudores: padrón fiscal CUIT 30-50160121-3 (Sucesores de Alfredo Williner S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30501601213",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:d713b03394607818c0a60d50a6af6c3925dd4bbc8bf44a5d51f19c63ba8f6d4f",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30501601213 (SUCESORES DE ALFREDO WILLINER S. A.) + savencia-fd.com.ar",
+      "confianza": "alta"
+    }
   }
 ]

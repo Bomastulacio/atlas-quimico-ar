@@ -393,6 +393,19 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "sha256": "sha256:feb942e4fd7b19112dc45553a1b3bbafbaba4096c0f5dacef345df16fef5a997",
     "sourceLabel": "Estudio Atlas Químico",
     "sourceUrl": "local://studio/malteria-cerveceria"
+  },
+  "lacteos-leche-polvo": {
+    "productoId": "lacteos-leche-polvo",
+    "nombre": "Lácteos industriales, leche en polvo y lactosuero",
+    "webp": "/images/productos/lacteos-leche-polvo.webp",
+    "png": "/images/productos/lacteos-leche-polvo.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Leche entera en polvo secada por aspersión junto a vaso de borosilicato con leche fluida fresca",
+    "sha256": "sha256:cbfb78a305ade7122338e511ea52051e1544b2d831572252b9554a0873e088f7",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/lacteos-leche-polvo"
   }
 };
 

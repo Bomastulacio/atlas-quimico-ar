@@ -27397,5 +27397,1446 @@
         "fuente_id": "eu-bref-fdm"
       }
     ]
+  },
+  {
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "titulo": "PFD — Leche en polvo industrial (Evaporación al vacío MVR/TVR y Secado Spray)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t Leche en Polvo Entera (8,755 t leche cruda · DNL/OCLA)",
+    "resumen_tecnico": "Línea continua de estandarización centrífuga, pasteurización HTST regenerativa, evaporación de película descendente en múltiple efecto al vacío (12,5% a 50% sólidos totales) y secado spray con lecho fluidizado (FBD) y recuperación de finos.",
+    "nota_metodologica": "Parámetros térmicos y rendimientos verificados en Tetra Pak Dairy Processing Handbook (Milk & Whey Powder / Evaporators), EU FDM BREF (JRC 2019) y coeficientes oficiales DNL-SAGyP / OCLA.",
+    "canvas_width": 1380,
+    "canvas_height": 680,
+    "secciones": [
+      {
+        "area_id": "A100",
+        "titulo": "Área 100 · Recepción y Estandarización",
+        "x": 185,
+        "y": 78,
+        "width": 295,
+        "height": 520
+      },
+      {
+        "area_id": "A200",
+        "titulo": "Área 200 · Pasteurización y Evaporación Vacío",
+        "x": 495,
+        "y": 78,
+        "width": 350,
+        "height": 520
+      },
+      {
+        "area_id": "A300",
+        "titulo": "Área 300 · Secado Spray, FBD y Ciclones",
+        "x": 860,
+        "y": 78,
+        "width": 355,
+        "height": 520
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "T-101",
+        "nombre": "Silo Isotérmico Leche Cruda",
+        "simbolo": "tank",
+        "area_id": "A100",
+        "x": 250,
+        "y": 250,
+        "temperatura_op": "4 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "4 °C · 12,5% ST",
+        "descripcion": "Recepción filtrada y desaireada desde cisternas refrigeradas de cuenca lechera.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Reception & Cold Storage"
+      },
+      {
+        "tag": "S-102",
+        "nombre": "Descremadora Centrífuga",
+        "simbolo": "centrifuge",
+        "area_id": "A100",
+        "x": 415,
+        "y": 250,
+        "temperatura_op": "50-55 °C",
+        "presion_op": "2-3 bar",
+        "reaccion": null,
+        "condicion_critica": "50 °C · Ajuste grasa",
+        "descripcion": "Separadora hermética de discos que ajusta relación grasa/sólidos no grasos y separa crema excedente.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Centrifugal Standardization"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Pasteurizador HTST Placas",
+        "simbolo": "heat_exchanger",
+        "area_id": "A200",
+        "x": 575,
+        "y": 250,
+        "temperatura_op": "72-75 °C (15 s)",
+        "presion_op": "3 bar",
+        "reaccion": null,
+        "condicion_critica": "HTST 72-75 °C",
+        "descripcion": "Tratamiento térmico regenerativo (>85% recuperación) e inactivación enzimática.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Heat Treatment HTST"
+      },
+      {
+        "tag": "EV-202",
+        "nombre": "Evaporador Película Descendente",
+        "simbolo": "column",
+        "area_id": "A200",
+        "x": 755,
+        "y": 250,
+        "temperatura_op": "65 -> 40 °C",
+        "presion_op": "0,08-0,30 bar abs",
+        "reaccion": null,
+        "condicion_critica": "Vacío · 48-50% ST",
+        "descripcion": "Evaporación multiefecto con recompresión mecánica/térmica de vapor (MVR: 80-100 kg agua/kWh).",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Falling-Film Evaporators (MVR/TVR)"
+      },
+      {
+        "tag": "K-203",
+        "nombre": "Recompresor MVR / Condensador",
+        "simbolo": "compressor",
+        "area_id": "A200",
+        "x": 755,
+        "y": 455,
+        "temperatura_op": "55-70 °C",
+        "presion_op": "ΔT 3-7 °C",
+        "reaccion": null,
+        "condicion_critica": "80-100 kg H2O/kWh",
+        "descripcion": "Recomprime el vapor secundario elevando su saturación 3-7 °C para recalentar el evaporador y recuperar agua condensada.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — MVR (~10 kWh/t agua evaporada)"
+      },
+      {
+        "tag": "SD-301",
+        "nombre": "Torre Secado Spray",
+        "simbolo": "dryer_bed",
+        "area_id": "A300",
+        "x": 945,
+        "y": 250,
+        "temperatura_op": "180-200 -> 85 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Atomización 190 °C",
+        "descripcion": "Atomización del concentrado (50% ST) en corriente de aire caliente filtrado hasta ~6% humedad.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — Spray Drying (27-55% energía planta)"
+      },
+      {
+        "tag": "FB-302",
+        "nombre": "Lecho Fluidizado FBD",
+        "simbolo": "granulator",
+        "area_id": "A300",
+        "x": 1130,
+        "y": 250,
+        "temperatura_op": "60 -> 25 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "< 3,5% H2O final",
+        "descripcion": "Secado final suave, aglomeración instantánea y enfriamiento antes del embolsado.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Fluidized Bed Drying & Cooling"
+      },
+      {
+        "tag": "CY-303",
+        "nombre": "Ciclones y Filtros de Mangas",
+        "simbolo": "filter_baghouse",
+        "area_id": "A300",
+        "x": 1040,
+        "y": 455,
+        "temperatura_op": "80-85 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Retorno de finos",
+        "descripcion": "Separa finos arrastrados por el aire de escape y los recicla a la cámara spray para aglomeración.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — Dust abatement cyclones & bag filters"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Leche cruda fría",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "T-101",
+        "puntos": [
+          [
+            120,
+            250
+          ],
+          [
+            214,
+            250
+          ]
+        ],
+        "flag_pos": [
+          168,
+          232
+        ],
+        "especies": "H2O (87,5%), grasa, caseína, lactosa",
+        "fase": "Líquido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 8.755,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Coeficiente oficial DNL/OCLA (8,755 L/kg LPE).",
+        "fuente_id": "ocla-produccion-2025",
+        "cita_ubicacion": "OCLA / DNL Factores de conversión"
+      },
+      {
+        "numero": 2,
+        "nombre": "Leche precalentada",
+        "tipo": "proceso",
+        "origen_tag": "T-101",
+        "destino_tag": "S-102",
+        "puntos": [
+          [
+            286,
+            250
+          ],
+          [
+            379,
+            250
+          ]
+        ],
+        "flag_pos": [
+          332,
+          232
+        ],
+        "especies": "Leche cruda filtrada",
+        "fase": "Líquido",
+        "temperatura_c": "50 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 8.755,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Precalentamiento previo a centrifugación.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Standardization"
+      },
+      {
+        "numero": 3,
+        "nombre": "Crema excedente",
+        "tipo": "subproducto",
+        "origen_tag": "S-102",
+        "destino_tag": null,
+        "puntos": [
+          [
+            415,
+            290
+          ],
+          [
+            415,
+            555
+          ],
+          [
+            1255,
+            555
+          ]
+        ],
+        "flag_pos": [
+          495,
+          538
+        ],
+        "especies": "Crema láctea (~40% grasa)",
+        "fase": "Líquido",
+        "temperatura_c": "50 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Derivada a manteca o crema UHT según estandarización.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Cream surplus"
+      },
+      {
+        "numero": 4,
+        "nombre": "Leche estandarizada",
+        "tipo": "proceso",
+        "origen_tag": "S-102",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            451,
+            250
+          ],
+          [
+            539,
+            250
+          ]
+        ],
+        "flag_pos": [
+          495,
+          232
+        ],
+        "especies": "Leche estandarizada (~12,5% ST)",
+        "fase": "Líquido",
+        "temperatura_c": "52 °C",
+        "presion_bar": "3 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Alimentación al pasteurizador regenerativo.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — HTST feed"
+      },
+      {
+        "numero": 5,
+        "nombre": "Leche pasteurizada HTST",
+        "tipo": "proceso",
+        "origen_tag": "E-201",
+        "destino_tag": "EV-202",
+        "puntos": [
+          [
+            611,
+            250
+          ],
+          [
+            719,
+            250
+          ]
+        ],
+        "flag_pos": [
+          665,
+          232
+        ],
+        "especies": "Leche pasteurizada (~12,5% ST)",
+        "fase": "Líquido",
+        "temperatura_c": "72-75 °C",
+        "presion_bar": "2,5 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Ingreso al primer efecto de película descendente.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Evaporator feed"
+      },
+      {
+        "numero": 6,
+        "nombre": "Vapor secundario al MVR",
+        "tipo": "reciclo",
+        "origen_tag": "EV-202",
+        "destino_tag": "K-203",
+        "puntos": [
+          [
+            735,
+            290
+          ],
+          [
+            735,
+            415
+          ]
+        ],
+        "flag_pos": [
+          712,
+          355
+        ],
+        "especies": "Vapor de agua de leche (vacío)",
+        "fase": "Gas",
+        "temperatura_c": "45-60 °C",
+        "presion_bar": "0,12 bar abs",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Vapor extraído por evaporación al vacío.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — MVR vapor loop"
+      },
+      {
+        "numero": 7,
+        "nombre": "Vapor recomprimido",
+        "tipo": "reciclo",
+        "origen_tag": "K-203",
+        "destino_tag": "EV-202",
+        "puntos": [
+          [
+            775,
+            415
+          ],
+          [
+            775,
+            290
+          ]
+        ],
+        "flag_pos": [
+          798,
+          355
+        ],
+        "especies": "Vapor calefactor recomprimido",
+        "fase": "Gas",
+        "temperatura_c": "55-70 °C",
+        "presion_bar": "0,22 bar abs",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Cede calor latente en la calandria y condensa como agua de vaca.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — MVR recompression"
+      },
+      {
+        "numero": 8,
+        "nombre": "Condensado recuperado",
+        "tipo": "subproducto",
+        "origen_tag": "K-203",
+        "destino_tag": null,
+        "puntos": [
+          [
+            795,
+            475
+          ],
+          [
+            840,
+            475
+          ],
+          [
+            840,
+            520
+          ],
+          [
+            1255,
+            520
+          ]
+        ],
+        "flag_pos": [
+          920,
+          504
+        ],
+        "especies": "Agua condensada desmineralizada",
+        "fase": "Líquido",
+        "temperatura_c": "55 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Reutilizada en lavados CIP y reposición térmica (EU BREF).",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — Condensate reuse"
+      },
+      {
+        "numero": 9,
+        "nombre": "Leche concentrada (50% ST)",
+        "tipo": "proceso",
+        "origen_tag": "EV-202",
+        "destino_tag": "SD-301",
+        "puntos": [
+          [
+            791,
+            250
+          ],
+          [
+            909,
+            250
+          ]
+        ],
+        "flag_pos": [
+          850,
+          232
+        ],
+        "especies": "Concentrado lácteo (~48-50% ST)",
+        "fase": "Líquido",
+        "temperatura_c": "55-65 °C",
+        "presion_bar": "180-220 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Alimentación de alta presión hacia toberas/disco atomizador.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Spray Dryer feed"
+      },
+      {
+        "numero": 10,
+        "nombre": "Polvo semi-seco",
+        "tipo": "proceso",
+        "origen_tag": "SD-301",
+        "destino_tag": "FB-302",
+        "puntos": [
+          [
+            981,
+            250
+          ],
+          [
+            1094,
+            250
+          ]
+        ],
+        "flag_pos": [
+          1038,
+          232
+        ],
+        "especies": "Leche en polvo (~6% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "75 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Descarga cónica hacia lecho fluidizado vibrante.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Two-stage drying"
+      },
+      {
+        "numero": 11,
+        "nombre": "Aire húmedo + finos",
+        "tipo": "proceso",
+        "origen_tag": "SD-301",
+        "destino_tag": "CY-303",
+        "puntos": [
+          [
+            945,
+            290
+          ],
+          [
+            945,
+            455
+          ],
+          [
+            1004,
+            455
+          ]
+        ],
+        "flag_pos": [
+          945,
+          375
+        ],
+        "especies": "Aire húmedo + finos lácteos",
+        "fase": "Bifásico",
+        "temperatura_c": "85 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t LPE"
+        },
+        "nota_tecnica": "Separación ciclónica y filtración final por mangas.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — Exhaust air dedusting"
+      },
+      {
+        "numero": 12,
+        "nombre": "Reciclo de finos",
+        "tipo": "reciclo",
+        "origen_tag": "CY-303",
+        "destino_tag": "SD-301",
+        "puntos": [
+          [
+            1040,
+            415
+          ],
+          [
+            1040,
+            355
+          ],
+          [
+            965,
+            355
+          ],
+          [
+            965,
+            290
+          ]
+        ],
+        "flag_pos": [
+          1005,
+          338
+        ],
+        "especies": "Finos secos de leche en polvo",
+        "fase": "Sólido",
+        "temperatura_c": "65 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Retorno neumático a zona de atomización para polvo instantáneo.",
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "cita_ubicacion": "Tetra Pak DPH — Fines return"
+      },
+      {
+        "numero": 13,
+        "nombre": "Aire limpio a atmósfera",
+        "tipo": "emision",
+        "origen_tag": "CY-303",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1076,
+            455
+          ],
+          [
+            1255,
+            455
+          ]
+        ],
+        "flag_pos": [
+          1165,
+          438
+        ],
+        "especies": "Aire húmedo filtrado (< 10 mg/Nm3 polvo)",
+        "fase": "Gas",
+        "temperatura_c": "80 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t LPE"
+        },
+        "nota_tecnica": "Emisión controlada por filtros de mangas según MTD FDM.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — BAT dust emissions"
+      },
+      {
+        "numero": 14,
+        "nombre": "Leche en polvo terminada",
+        "tipo": "proceso",
+        "origen_tag": "FB-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1166,
+            250
+          ],
+          [
+            1255,
+            250
+          ]
+        ],
+        "flag_pos": [
+          1212,
+          232
+        ],
+        "especies": "Leche en polvo (< 3,5% H2O, HS 0402)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t LPE"
+        },
+        "nota_tecnica": "Producto comercial en bolsas multicapa 25 kg o big-bags.",
+        "fuente_id": "ocla-produccion-2025",
+        "cita_ubicacion": "Base de cálculo 1 t LPE"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-lac-1",
+        "equipo_tag": "E-201",
+        "etiqueta": "Vapor HTST",
+        "direccion": "entrada",
+        "x": 575,
+        "y": 175,
+        "dx": 0,
+        "dy": 38
+      },
+      {
+        "id": "u-lac-2",
+        "equipo_tag": "K-203",
+        "etiqueta": "Electricidad MVR",
+        "direccion": "entrada",
+        "x": 675,
+        "y": 455,
+        "dx": 42,
+        "dy": 0
+      },
+      {
+        "id": "u-lac-3",
+        "equipo_tag": "SD-301",
+        "etiqueta": "Aire 190 °C (Gas nat.)",
+        "direccion": "entrada",
+        "x": 945,
+        "y": 175,
+        "dx": 0,
+        "dy": 38
+      },
+      {
+        "id": "u-lac-4",
+        "equipo_tag": "FB-302",
+        "etiqueta": "Aire frío seco",
+        "direccion": "entrada",
+        "x": 1130,
+        "y": 175,
+        "dx": 0,
+        "dy": 38
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-lac-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Leche cruda refrigerada",
+        "formula": "~12,5% ST",
+        "cantidad_masa": "8,755 t/t LPE",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "87,5% H2O · 12,5% ST",
+        "corriente_num": 1,
+        "y": 250,
+        "nota": "Coeficiente oficial DNL-SAGyP / OCLA",
+        "fuente_id": "ocla-produccion-2025"
+      },
+      {
+        "id": "bl-lac-in-2",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Energía MVR + Gas natural",
+        "formula": "kWh + CH4",
+        "cantidad_masa": "MVR ~10 kWh/t H2O",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "27-55% en Spray Dryer",
+        "corriente_num": null,
+        "y": 380,
+        "nota": "EU BREF FDM 2019 / Tetra Pak DPH",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "bl-lac-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Leche en polvo entera/descremada",
+        "formula": "HS 0402",
+        "cantidad_masa": "1,00 t/t LPE",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "< 3,5% humedad",
+        "corriente_num": 14,
+        "y": 250,
+        "nota": "Exportación 2025: 166.864 t (USD 635,45 M)",
+        "fuente_id": "uncomtrade-lacteos-2025"
+      },
+      {
+        "id": "bl-lac-out-2",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Aire húmedo filtrado",
+        "formula": "N2 / O2 / H2O(v)",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "Filtrado por mangas",
+        "corriente_num": 13,
+        "y": 455,
+        "nota": "Abatimiento de material particulado EU BREF",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "bl-lac-out-3",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Condensado de vaca + Crema",
+        "formula": "H2O + grasa",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "Reúso CIP / manteca",
+        "corriente_num": 8,
+        "y": 538,
+        "nota": "Integración hídrica y láctea",
+        "fuente_id": "eu-bref-fdm"
+      }
+    ]
+  },
+  {
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "producto_id": "lacteos-leche-polvo",
+    "titulo": "PFD — Quesería industrial y valorización de lactosuero por membranas (RO / UF → WPC)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "10 t leche estandarizada (~1 t queso + 8,5 t lactosuero líquido)",
+    "resumen_tecnico": "Coagulación enzimática de κ-caseína con quimosina, desuerado mecánico hacia quesería industrial y fraccionamiento del lactosuero (80-90% vol.) mediante clarificación, ultrafiltración/diafiltración (WPC 35-80), ósmosis inversa (RO) y secado spray.",
+    "nota_metodologica": "Esquema basado en Tetra Pak Dairy Processing Handbook (Capítulos Cheese & Whey Processing) y EU FDM BREF (JRC 2019).",
+    "canvas_width": 1380,
+    "canvas_height": 680,
+    "secciones": [
+      {
+        "area_id": "B100",
+        "titulo": "Área 100 · Coagulación y Quesería",
+        "x": 185,
+        "y": 78,
+        "width": 320,
+        "height": 520
+      },
+      {
+        "area_id": "B200",
+        "titulo": "Área 200 · Clarificación y Membranas UF / RO",
+        "x": 520,
+        "y": 78,
+        "width": 365,
+        "height": 520
+      },
+      {
+        "area_id": "B300",
+        "titulo": "Área 300 · Evaporación, Cristalización y Spray",
+        "x": 900,
+        "y": 78,
+        "width": 325,
+        "height": 520
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "R-101",
+        "nombre": "Tina de Coagulación Enzimática",
+        "simbolo": "reactor",
+        "area_id": "B100",
+        "x": 260,
+        "y": 260,
+        "temperatura_op": "32-35 °C",
+        "presion_op": "1 bar",
+        "reaccion": "κ-caseína + quimosina -> gel proteico + suero",
+        "condicion_critica": "32-35 °C · Cuajo",
+        "descripcion": "Coagulación enzimática controlada con fermentos lácticos, CaCl2 y quimosina; corte automatizado con liras.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Cheese Coagulation"
+      },
+      {
+        "tag": "S-102",
+        "nombre": "Desuerador y Prensa de Quesos",
+        "simbolo": "extractor",
+        "area_id": "B100",
+        "x": 435,
+        "y": 260,
+        "temperatura_op": "35-42 °C",
+        "presion_op": "1-4 bar",
+        "reaccion": null,
+        "condicion_critica": "80-90% vol. suero",
+        "descripcion": "Separa la cuajada prensada (queso hacia salado/maduración) del lactosuero dulce líquido.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Whey Drainage (80-90% vol.)"
+      },
+      {
+        "tag": "S-201",
+        "nombre": "Clarificadora Centrífuga de Suero",
+        "simbolo": "centrifuge",
+        "area_id": "B200",
+        "x": 600,
+        "y": 260,
+        "temperatura_op": "45-55 °C",
+        "presion_op": "3 bar",
+        "reaccion": null,
+        "condicion_critica": "Remoción grasa/finos",
+        "descripcion": "Elimina finos de caseína y recupera crema de suero para proteger las membranas.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Whey Clarification & Skimming"
+      },
+      {
+        "tag": "M-202",
+        "nombre": "Módulo Ultrafiltración (UF + DF)",
+        "simbolo": "separator",
+        "area_id": "B200",
+        "x": 790,
+        "y": 260,
+        "temperatura_op": "10-50 °C",
+        "presion_op": "3-8 bar",
+        "reaccion": null,
+        "condicion_critica": "Retenido WPC 35-80",
+        "descripcion": "Membranas espiraladas UF con diafiltración que concentran proteínas séricas y dejan pasar lactosa/sales.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Ultrafiltration WPC 35-80%"
+      },
+      {
+        "tag": "M-203",
+        "nombre": "Ósmosis Inversa (RO) Permeado",
+        "simbolo": "filter_baghouse",
+        "area_id": "B200",
+        "x": 790,
+        "y": 460,
+        "temperatura_op": "15-35 °C",
+        "presion_op": "25-40 bar",
+        "reaccion": null,
+        "condicion_critica": "25-40 bar · Agua RO",
+        "descripcion": "Preconcentra el permeado de lactosa removiendo agua pura reciclable a CIP y diafiltración.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Reverse Osmosis Whey Permeate"
+      },
+      {
+        "tag": "EV-301",
+        "nombre": "Evaporador y Cristalizador Lactosa",
+        "simbolo": "column",
+        "area_id": "B300",
+        "x": 980,
+        "y": 260,
+        "temperatura_op": "55 -> 18 °C",
+        "presion_op": "0,15 bar abs",
+        "reaccion": null,
+        "condicion_critica": "Cristalización α-lactosa",
+        "descripcion": "Concentra al vacío a ~45-55% ST y cristaliza α-lactosa monohidrato para evitar higroscopicidad.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Whey Evaporation & Lactose Crystallization"
+      },
+      {
+        "tag": "SD-302",
+        "nombre": "Torre Spray WPC / Permeado",
+        "simbolo": "dryer_bed",
+        "area_id": "B300",
+        "x": 1150,
+        "y": 260,
+        "temperatura_op": "175-185 -> 80 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "WPC / Permeado seco",
+        "descripcion": "Secado por aspersión y enfriamiento en lecho fluidizado para exportación industrial (HS 0404).",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Whey Powder Spray Drying"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Leche pasteurizada estandarizada",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            120,
+            260
+          ],
+          [
+            224,
+            260
+          ]
+        ],
+        "flag_pos": [
+          172,
+          242
+        ],
+        "especies": "Leche pasteurizada (~12,5% ST)",
+        "fase": "Líquido",
+        "temperatura_c": "32 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 10,
+          "unidad": "t/lote base"
+        },
+        "nota_tecnica": "Alimentación estandarizada para quesería.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Cheese milk"
+      },
+      {
+        "numero": 2,
+        "nombre": "Cuajada y suero",
+        "tipo": "proceso",
+        "origen_tag": "R-101",
+        "destino_tag": "S-102",
+        "puntos": [
+          [
+            296,
+            260
+          ],
+          [
+            399,
+            260
+          ]
+        ],
+        "flag_pos": [
+          348,
+          242
+        ],
+        "especies": "Granos de cuajada + lactosuero",
+        "fase": "Bifásico",
+        "temperatura_c": "35-40 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 10,
+          "unidad": "t/lote base"
+        },
+        "nota_tecnica": "Transferencia a mesa de desuerado y moldes.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Curd/whey transfer"
+      },
+      {
+        "numero": 3,
+        "nombre": "Quesos industriales",
+        "tipo": "subproducto",
+        "origen_tag": "S-102",
+        "destino_tag": null,
+        "puntos": [
+          [
+            435,
+            220
+          ],
+          [
+            435,
+            130
+          ],
+          [
+            1260,
+            130
+          ]
+        ],
+        "flag_pos": [
+          850,
+          114
+        ],
+        "especies": "Quesos blandos, semiduros y duros (HS 0406)",
+        "fase": "Sólido",
+        "temperatura_c": "12 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Exportación 2025: 76.443 t (USD 360,95 M).",
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "cita_ubicacion": "UN Comtrade 2025 HS 0406"
+      },
+      {
+        "numero": 4,
+        "nombre": "Lactosuero dulce líquido",
+        "tipo": "proceso",
+        "origen_tag": "S-102",
+        "destino_tag": "S-201",
+        "puntos": [
+          [
+            471,
+            260
+          ],
+          [
+            564,
+            260
+          ]
+        ],
+        "flag_pos": [
+          518,
+          242
+        ],
+        "especies": "Lactosuero (~6,5% ST: lactosa, proteínas séricas)",
+        "fase": "Líquido",
+        "temperatura_c": "38 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Representa 80-90% del volumen lácteo procesado.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Whey volume 80-90%"
+      },
+      {
+        "numero": 5,
+        "nombre": "Crema de suero",
+        "tipo": "subproducto",
+        "origen_tag": "S-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            600,
+            300
+          ],
+          [
+            600,
+            560
+          ],
+          [
+            1260,
+            560
+          ]
+        ],
+        "flag_pos": [
+          940,
+          544
+        ],
+        "especies": "Crema de suero (~35-40% grasa)",
+        "fase": "Líquido",
+        "temperatura_c": "50 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Recuperada hacia elaboración de manteca.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Whey cream recovery"
+      },
+      {
+        "numero": 6,
+        "nombre": "Suero clarificado",
+        "tipo": "proceso",
+        "origen_tag": "S-201",
+        "destino_tag": "M-202",
+        "puntos": [
+          [
+            636,
+            260
+          ],
+          [
+            754,
+            260
+          ]
+        ],
+        "flag_pos": [
+          695,
+          242
+        ],
+        "especies": "Lactosuero desnatado sin finos",
+        "fase": "Líquido",
+        "temperatura_c": "50 °C",
+        "presion_bar": "5 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Alimentación presurizada a racks UF.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — UF feed"
+      },
+      {
+        "numero": 7,
+        "nombre": "Permeado UF a RO",
+        "tipo": "proceso",
+        "origen_tag": "M-202",
+        "destino_tag": "M-203",
+        "puntos": [
+          [
+            790,
+            300
+          ],
+          [
+            790,
+            420
+          ]
+        ],
+        "flag_pos": [
+          814,
+          360
+        ],
+        "especies": "Lactosa (~4,8%), sales minerales, agua",
+        "fase": "Líquido",
+        "temperatura_c": "30 °C",
+        "presion_bar": "30 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Corriente libre de proteínas enviada a RO.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — UF permeate to RO"
+      },
+      {
+        "numero": 8,
+        "nombre": "Agua RO reciclada (CIP/DF)",
+        "tipo": "reciclo",
+        "origen_tag": "M-203",
+        "destino_tag": "S-201",
+        "puntos": [
+          [
+            754,
+            460
+          ],
+          [
+            665,
+            460
+          ],
+          [
+            665,
+            315
+          ],
+          [
+            625,
+            315
+          ],
+          [
+            625,
+            300
+          ]
+        ],
+        "flag_pos": [
+          708,
+          444
+        ],
+        "especies": "Agua permeada RO (reúso CIP y diafiltración)",
+        "fase": "Líquido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/10 t leche"
+        },
+        "nota_tecnica": "Reduce consumo de agua fresca de red en planta.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019 — RO water reuse"
+      },
+      {
+        "numero": 9,
+        "nombre": "Permeado RO concentrado",
+        "tipo": "subproducto",
+        "origen_tag": "M-203",
+        "destino_tag": "EV-301",
+        "puntos": [
+          [
+            826,
+            460
+          ],
+          [
+            980,
+            460
+          ],
+          [
+            980,
+            300
+          ]
+        ],
+        "flag_pos": [
+          905,
+          444
+        ],
+        "especies": "Permeado concentrado (~18-22% ST lactosa)",
+        "fase": "Líquido",
+        "temperatura_c": "30 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Hacia evaporación y cristalización de permeado.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — RO retentate"
+      },
+      {
+        "numero": 10,
+        "nombre": "Retenido proteico WPC",
+        "tipo": "proceso",
+        "origen_tag": "M-202",
+        "destino_tag": "EV-301",
+        "puntos": [
+          [
+            826,
+            260
+          ],
+          [
+            944,
+            260
+          ]
+        ],
+        "flag_pos": [
+          885,
+          242
+        ],
+        "especies": "Proteínas de suero (WPC 35 a WPC 80)",
+        "fase": "Líquido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "2 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Concentrado proteico listo para evaporación y spray.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — WPC retentate"
+      },
+      {
+        "numero": 11,
+        "nombre": "Concentrado cristalizado",
+        "tipo": "proceso",
+        "origen_tag": "EV-301",
+        "destino_tag": "SD-302",
+        "puntos": [
+          [
+            1016,
+            260
+          ],
+          [
+            1114,
+            260
+          ]
+        ],
+        "flag_pos": [
+          1065,
+          242
+        ],
+        "especies": "WPC / Permeado 45-55% ST precristalizado",
+        "fase": "Líquido",
+        "temperatura_c": "25-40 °C",
+        "presion_bar": "180 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Evita pegado y apelmazamiento en cámara spray.",
+        "fuente_id": "tetrapak-dph-whey",
+        "cita_ubicacion": "Tetra Pak DPH — Crystallized feed"
+      },
+      {
+        "numero": 12,
+        "nombre": "WPC / Lactosuero en polvo",
+        "tipo": "proceso",
+        "origen_tag": "SD-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1186,
+            260
+          ],
+          [
+            1260,
+            260
+          ]
+        ],
+        "flag_pos": [
+          1222,
+          242
+        ],
+        "especies": "WPC 35-80 y permeado de suero (HS 0404)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1 bar",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/10 t leche"
+        },
+        "nota_tecnica": "Exportación 2025: 45.998 t (USD 76,76 M).",
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "cita_ubicacion": "UN Comtrade 2025 HS 0404"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "u-sue-1",
+        "equipo_tag": "R-101",
+        "etiqueta": "Quimosina + Fermentos",
+        "direccion": "entrada",
+        "x": 260,
+        "y": 185,
+        "dx": 0,
+        "dy": 38
+      },
+      {
+        "id": "u-sue-2",
+        "equipo_tag": "M-202",
+        "etiqueta": "Agua diafiltración",
+        "direccion": "entrada",
+        "x": 790,
+        "y": 185,
+        "dx": 0,
+        "dy": 38
+      },
+      {
+        "id": "u-sue-3",
+        "equipo_tag": "EV-301",
+        "etiqueta": "Vapor vacío / Frío",
+        "direccion": "entrada",
+        "x": 980,
+        "y": 185,
+        "dx": 0,
+        "dy": 38
+      },
+      {
+        "id": "u-sue-4",
+        "equipo_tag": "SD-302",
+        "etiqueta": "Aire 180 °C",
+        "direccion": "entrada",
+        "x": 1150,
+        "y": 185,
+        "dx": 0,
+        "dy": 38
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-sue-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Leche pasteurizada estandarizada",
+        "formula": "~12,5% ST",
+        "cantidad_masa": "10,0 t base",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "Caseína + lactosa + grasa",
+        "corriente_num": 1,
+        "y": 260,
+        "nota": "Alimentación de tinas queseras",
+        "fuente_id": "tetrapak-dph-whey"
+      },
+      {
+        "id": "bl-sue-in-2",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Cuajo (quimosina) y fermentos",
+        "formula": "Enzima + CaCl2",
+        "cantidad_masa": "Dosificación micro",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "Grado alimenticio",
+        "corriente_num": null,
+        "y": 380,
+        "nota": "Coagulación específica de κ-caseína",
+        "fuente_id": "tetrapak-dph-whey"
+      },
+      {
+        "id": "bl-sue-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Quesos industriales (blandos/semiduros/duros)",
+        "formula": "HS 0406",
+        "cantidad_masa": "~1,0 t/10 t leche",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "Export. 2025: 76.443 t",
+        "corriente_num": 3,
+        "y": 130,
+        "nota": "USD 360,95 M exportados en 2025",
+        "fuente_id": "uncomtrade-lacteos-2025"
+      },
+      {
+        "id": "bl-sue-out-2",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "WPC 35-80 y lactosuero en polvo",
+        "formula": "HS 0404",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "35-80% proteína base seca",
+        "corriente_num": 12,
+        "y": 260,
+        "nota": "Export. 2025: 45.998 t (USD 76,76 M)",
+        "fuente_id": "uncomtrade-lacteos-2025"
+      },
+      {
+        "id": "bl-sue-out-3",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Crema de suero recuperada",
+        "formula": "~40% grasa",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": "Sin dato público",
+        "fraccion_pureza": "A elaboración de manteca",
+        "corriente_num": 5,
+        "y": 560,
+        "nota": "Valorización integral del suero",
+        "fuente_id": "tetrapak-dph-whey"
+      }
+    ]
   }
 ]

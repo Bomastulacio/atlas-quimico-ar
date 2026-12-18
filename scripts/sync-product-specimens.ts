@@ -228,6 +228,13 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/malteria-cerveceria',
   },
+  'lacteos-leche-polvo': {
+    framing: 'cutout',
+    alt: 'Leche entera en polvo secada por aspersión junto a vaso de borosilicato con leche fluida fresca',
+    localPath: `${WAVE_B_DIR}/dairy_milk_powder_specimen_purewhite_1797560356346.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/lacteos-leche-polvo',
+  },
 };
 
 interface SpecimenEntry {

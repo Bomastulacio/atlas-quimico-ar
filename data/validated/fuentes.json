@@ -2440,5 +2440,170 @@
     "hash": "sha256:e314cd517ec686757001df7527ba245e615a7577b8dec4830708cbd8de0faa98",
     "archivo_raw": null,
     "notas": "Subpartidas limpias de 6 dígitos (excluye cebada en grano sin industrializar HS 1003)."
+  },
+  {
+    "fuente_id": "sagyp-dnl-lecheria-2025",
+    "nombre": "Dirección Nacional de Lechería (SAGyP): estadísticas oficiales del sector lácteo argentino",
+    "organismo": "Secretaría de Agricultura, Ganadería y Pesca (SAGyP)",
+    "tipo": "oficial",
+    "url": "https://www.magyp.gob.ar/sitio/areas/ss_lecheria/",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:c1a00be7febdc62fe224cc62be733015cbb1a9062f2eeaa95cfe43d68d5de4ad",
+    "archivo_raw": null,
+    "notas": "Portal oficial de la Dirección Nacional de Lechería (Res. 230/16): producción nacional de leche cruda 2023-2025 (11.617.591.887 L en 2025) y estadísticas industriales."
+  },
+  {
+    "fuente_id": "ocla-produccion-2025",
+    "nombre": "OCLA: serie anual de producción de leche en Argentina (base DNL-SAGyP)",
+    "organismo": "Observatorio de la Cadena Láctea Argentina (OCLA)",
+    "tipo": "tecnica",
+    "url": "https://www.ocla.org.ar/contents/newschart/portfolio/?categoryid=2",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:d2c24bca54080977f4168d76a5d69e01acd364ed3e3445a8dac6528f96f998fc",
+    "archivo_raw": null,
+    "notas": "Serie compilada sobre base DNL-SAGyP: 11.325,6 M L (2023), 10.585 M L (2024) y 11.617,6 M L (2025); coeficientes de conversión LPE (8,755 L/kg) y LPD (12,25 L/kg)."
+  },
+  {
+    "fuente_id": "uncomtrade-lacteos-2025",
+    "nombre": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+    "organismo": "UN Comtrade (Naciones Unidas)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+    "archivo_raw": null,
+    "notas": "Comercio exterior argentino 2025 en USD y peso neto (kg): HS 0402, HS 0404 y HS 0406."
+  },
+  {
+    "fuente_id": "uncomtrade-lacteos-2024",
+    "nombre": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+    "organismo": "UN Comtrade (Naciones Unidas)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+    "archivo_raw": null,
+    "notas": "Comercio exterior argentino 2024 en USD y peso neto (kg): HS 0402, HS 0404 y HS 0406."
+  },
+  {
+    "fuente_id": "uncomtrade-lacteos-2023",
+    "nombre": "UN Comtrade API v1 (Argentina, 2023): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+    "organismo": "UN Comtrade (Naciones Unidas)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:18394079144cb9808a1c1f76371adf9556d84c552946e114c3f13e898aed5028",
+    "archivo_raw": null,
+    "notas": "Comercio exterior argentino 2023 en USD y peso neto (kg): HS 0402, HS 0404 y HS 0406."
+  },
+  {
+    "fuente_id": "adecoagro-sec-20f-2025",
+    "nombre": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+    "organismo": "SEC EDGAR (U.S. Securities and Exchange Commission)",
+    "tipo": "oficial",
+    "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+    "archivo_raw": null,
+    "notas": "Audita capacidades instaladas exactas de Morteros (980.000 L/día; 206,5 M L en 2025) y Chivilcoy (700.000 L/día; 201,7 M L en 2025), subsidiaria L3N S.A. y control de Profertil S.A."
+  },
+  {
+    "fuente_id": "mastellone-oficial-2025",
+    "nombre": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+    "organismo": "Mastellone Hermanos S.A.",
+    "tipo": "empresa",
+    "url": "https://www.mastellone.com.ar/",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+    "archivo_raw": null,
+    "notas": "Portal institucional Mastellone Hermanos S.A. (CUIT 30-54724233-1): complejos Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)."
+  },
+  {
+    "fuente_id": "saputo-molfino-oficial",
+    "nombre": "Saputo Inc. (Molfino Hermanos S.A.): operaciones lácteas en Argentina (Rafaela y Tío Pujio)",
+    "organismo": "Saputo Inc. / Molfino Hermanos S.A.",
+    "tipo": "empresa",
+    "url": "https://www.saputo.com/",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:dd66ea48d6f01f455ee815c92cfbae3bde1ca7b92171c9b819a7243a141745a8",
+    "archivo_raw": null,
+    "notas": "Operación industrial de Molfino Hnos. S.A. (plantas Rafaela y Tío Pujio; marcas La Paulina, Ricrem, Molfino) y acuerdo de transferencia del 80% a Grupo Gloria."
+  },
+  {
+    "fuente_id": "savencia-williner-oficial",
+    "nombre": "Savencia Fromage & Dairy Argentina (Sucesores de Alfredo Williner S.A. / Ilolay): planta industrial Bella Italia",
+    "organismo": "Savencia Fromage & Dairy / Sucesores de Alfredo Williner S.A.",
+    "tipo": "empresa",
+    "url": "https://www.savencia-fd.com.ar/",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:332d73a7948831b36fb4fba6cf70aca3f395db98613906d90235c1fd34d98c81",
+    "archivo_raw": null,
+    "notas": "Portal oficial Savencia Argentina / Williner: especialidad industrial de planta Bella Italia (Castellanos, Santa Fe)."
+  },
+  {
+    "fuente_id": "tetrapak-dph-milk-powder",
+    "nombre": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+    "organismo": "Tetra Pak Processing Systems",
+    "tipo": "tecnica",
+    "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+    "archivo_raw": null,
+    "notas": "Referencia de ingeniería de procesos lácteos: estandarización, HTST, evaporación película descendente MVR/TVR y secado spray con lecho fluidizado."
+  },
+  {
+    "fuente_id": "tetrapak-dph-whey",
+    "nombre": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+    "organismo": "Tetra Pak Processing Systems",
+    "tipo": "tecnica",
+    "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+    "archivo_raw": null,
+    "notas": "Referencia técnica de coagulación enzimática (quimosina/κ-caseína), desuerado (80-90% vol.) y fraccionamiento por membranas RO/UF hacia WPC 35-80 y permeado."
+  },
+  {
+    "fuente_id": "bcra-cuit-mastellone-hnos-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-54724233-1 (Mastellone Hermanos S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30547242331",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:d5f660f0428a310caaa69a8df451ccba79703ac4af37814a39601a918ecdce09",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: MASTELLONE HNOS S A."
+  },
+  {
+    "fuente_id": "bcra-cuit-molfino-hnos-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50076826-2 (Molfino Hermanos S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500768262",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:ac5dd6dac2c0244ff70699f71e7c84b331e2d600096e02e83e3298906eea36c7",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: MOLFINO HNOS SOCIEDAD ANONIMA."
+  },
+  {
+    "fuente_id": "bcra-cuit-l3n-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-71619898-3 (L3N S.A. / Adecoagro Lácteos)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30716198983",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:53232157fe1c0b4e40b285980053f5e14633971a76a149f383f5de5bcc613e2a",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: L3N S.A.."
+  },
+  {
+    "fuente_id": "bcra-cuit-sucesores-williner-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50160121-3 (Sucesores de Alfredo Williner S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30501601213",
+    "fecha_descarga": "2026-12-17",
+    "hash": "sha256:d713b03394607818c0a60d50a6af6c3925dd4bbc8bf44a5d51f19c63ba8f6d4f",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: SUCESORES DE ALFREDO WILLINER S. A.."
   }
 ]

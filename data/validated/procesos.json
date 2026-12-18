@@ -1285,5 +1285,71 @@
       "cita_ubicacion": "Decisión (UE) 2019/2031 (FDM BAT Tabla 5: 0,02-0,05 MWh/hL; efluentes 0,15-0,50 m3/hL) + EPA AP-42 Sec. 9.12.1",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre": "Leche en polvo industrial (evaporación MVR/TVR y secado spray)",
+    "ruta_tecnologica": "Recepción y descremado centrífugo (4 -> 50 °C) -> pasteurización HTST (72-75 °C, 15 s) -> evaporación película descendente al vacío MVR/TVR (65 -> 40 °C, 50% ST) -> secado spray + lecho fluidizado FBD (< 3,5% H2O)",
+    "reaccion_global": "Leche cruda (~87,5% H2O, 12,5% ST) + Q_vacío + Q_aire -> Leche en polvo (~96,5% ST, 3,5% H2O) + ~7,75 t H2O(v)/t LPE (relación DNL: 8,755 L/kg LPE)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t LPE",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso continuo de deshidratación controlada de leche entera o descremada: la evaporación al vacío en película descendente con recompresión mecánica/térmica de vapor (MVR: 80-100 kg agua/kWh; TVR 5 efectos: ~0,09 kg vapor/kg agua) remueve ~85% del agua gastando 10-12% de la energía del secador, y la torre spray con lecho fluidizado (FBD) completa el secado preservando solubilidad y valor nutricional.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre": "Quesería industrial y valorización de lactosuero por membranas (RO/UF)",
+    "ruta_tecnologica": "Estandarización y coagulación enzimática (quimosina sobre κ-caseína, 32-35 °C) -> desuerado (80-90% vol. suero) y prensado -> clarificación de suero -> ultrafiltración UF + diafiltración (WPC 35-80) y RO del permeado -> evaporación y secado spray",
+    "reaccion_global": "Leche estandarizada + quimosina (32-35 °C) -> Cuajada proteica (queso) + Lactosuero líquido (80-90% vol.) -> [UF/RO + Spray] WPC 35-80% proteína + Permeado de lactosa",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t producto",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Integración entre elaboración industrial de quesos y biorrefinería de lactosuero: el suero líquido (80-90% del volumen lácteo ingresado) se clarifica y fracciona mediante membranas de ultrafiltración (UF) con diafiltración para recuperar concentrados proteicos de alto valor (WPC 35 a WPC 80), mientras el permeado rico en lactosa se preconcentra por ósmosis inversa (RO) y se seca en torre spray.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
   }
 ]

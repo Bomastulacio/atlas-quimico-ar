@@ -3385,5 +3385,302 @@
       "cita_ubicacion": "boortmalt.com — Planta Punta Alvear (RP 21 Km 287)",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-mastellone-gral-rod-polvo",
+    "planta_id": "mastellone-general-rodriguez",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Plantas de leche en polvo, fluidas UHT, manteca y crema (ISO 50001)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "mastellone-oficial-2025",
+        "fuente": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+        "url": "https://www.mastellone.com.ar/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+        "cita_ubicacion": "mastellone.com.ar — Complejos Industriales Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "mastellone-oficial-2025",
+      "fuente": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+      "url": "https://www.mastellone.com.ar/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+      "cita_ubicacion": "mastellone.com.ar — Complejos Industriales Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-mastellone-trenque-suero",
+    "planta_id": "mastellone-trenque-lauquen",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Quesería industrial y planta de procesamiento de lactosuero",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "mastellone-oficial-2025",
+        "fuente": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+        "url": "https://www.mastellone.com.ar/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+        "cita_ubicacion": "mastellone.com.ar — Complejos Industriales Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "mastellone-oficial-2025",
+      "fuente": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+      "url": "https://www.mastellone.com.ar/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+      "cita_ubicacion": "mastellone.com.ar — Complejos Industriales Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-mastellone-trenque-polvo",
+    "planta_id": "mastellone-trenque-lauquen",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Torre de secado dual (leche en polvo y lactosuero en polvo)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "mastellone-oficial-2025",
+        "fuente": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+        "url": "https://www.mastellone.com.ar/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+        "cita_ubicacion": "mastellone.com.ar — Complejos Industriales Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "mastellone-oficial-2025",
+      "fuente": "Mastellone Hermanos S.A. (La Serenísima): complejos industriales General Rodríguez y Trenque Lauquen",
+      "url": "https://www.mastellone.com.ar/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:aeb646aef9fa97f804bdfa038f67a092fc02210b8267a93e9794ba1c3a0f7d37",
+      "cita_ubicacion": "mastellone.com.ar — Complejos Industriales Pascual Mastellone (Gral. Rodríguez) y Victorio Mastellone (Trenque Lauquen)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-adecoagro-morteros-polvo",
+    "planta_id": "adecoagro-morteros",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Línea de evaporación y secado spray de leche en polvo de exportación",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 650000,
+      "unidad": "L/día leche a polvo",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-adecoagro-morteros-queso",
+    "planta_id": "adecoagro-morteros",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Línea industrial de quesos semiduros de exportación",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 330000,
+      "unidad": "L/día leche a quesos",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-adecoagro-chivilcoy-uht",
+    "planta_id": "adecoagro-chivilcoy",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Líneas HTST/UHT de leche fluida (600k L/día) y cremas/fórmulas (100k L/día)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 700000,
+      "unidad": "L/día procesamiento",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-molfino-rafaela-queso-suero",
+    "planta_id": "molfino-rafaela",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Complejo de quesería industrial y valorización de lactosuero",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "saputo-molfino-oficial",
+        "fuente": "Saputo Inc. (Molfino Hermanos S.A.): operaciones lácteas en Argentina (Rafaela y Tío Pujio)",
+        "url": "https://www.saputo.com/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:dd66ea48d6f01f455ee815c92cfbae3bde1ca7b92171c9b819a7243a141745a8",
+        "cita_ubicacion": "saputo.com — Operación industrial Molfino Hnos. S.A. (Rafaela y Tío Pujio)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "saputo-molfino-oficial",
+      "fuente": "Saputo Inc. (Molfino Hermanos S.A.): operaciones lácteas en Argentina (Rafaela y Tío Pujio)",
+      "url": "https://www.saputo.com/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:dd66ea48d6f01f455ee815c92cfbae3bde1ca7b92171c9b819a7243a141745a8",
+      "cita_ubicacion": "saputo.com — Operación industrial Molfino Hnos. S.A. (Rafaela y Tío Pujio)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-molfino-tio-pujio-polvo",
+    "planta_id": "molfino-tio-pujio",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Planta de evaporación, secado spray de leche en polvo y derivados de suero",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "saputo-molfino-oficial",
+        "fuente": "Saputo Inc. (Molfino Hermanos S.A.): operaciones lácteas en Argentina (Rafaela y Tío Pujio)",
+        "url": "https://www.saputo.com/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:dd66ea48d6f01f455ee815c92cfbae3bde1ca7b92171c9b819a7243a141745a8",
+        "cita_ubicacion": "saputo.com — Operación industrial Molfino Hnos. S.A. (Rafaela y Tío Pujio)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "saputo-molfino-oficial",
+      "fuente": "Saputo Inc. (Molfino Hermanos S.A.): operaciones lácteas en Argentina (Rafaela y Tío Pujio)",
+      "url": "https://www.saputo.com/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:dd66ea48d6f01f455ee815c92cfbae3bde1ca7b92171c9b819a7243a141745a8",
+      "cita_ubicacion": "saputo.com — Operación industrial Molfino Hnos. S.A. (Rafaela y Tío Pujio)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-williner-bella-italia-queso",
+    "planta_id": "williner-bella-italia",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "producto_id": "lacteos-leche-polvo",
+    "nombre_unidad": "Complejo industrial de quesos blandos/rallados, UHT, yogures y cremas",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "savencia-williner-oficial",
+        "fuente": "Savencia Fromage & Dairy Argentina (Sucesores de Alfredo Williner S.A. / Ilolay): planta industrial Bella Italia",
+        "url": "https://www.savencia-fd.com.ar/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:332d73a7948831b36fb4fba6cf70aca3f395db98613906d90235c1fd34d98c81",
+        "cita_ubicacion": "savencia-fd.com.ar — Planta Industrial Bella Italia (Sucesores de Alfredo Williner S.A. / Ilolay)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "savencia-williner-oficial",
+      "fuente": "Savencia Fromage & Dairy Argentina (Sucesores de Alfredo Williner S.A. / Ilolay): planta industrial Bella Italia",
+      "url": "https://www.savencia-fd.com.ar/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:332d73a7948831b36fb4fba6cf70aca3f395db98613906d90235c1fd34d98c81",
+      "cita_ubicacion": "savencia-fd.com.ar — Planta Industrial Bella Italia (Sucesores de Alfredo Williner S.A. / Ilolay)",
+      "confianza": "alta"
+    }
   }
 ]

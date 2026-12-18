@@ -36,11 +36,11 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "empresaId": "molinos-agro-sa",
     "src": "/logos/empresas/molinos-agro-sa.png",
     "width": 160,
-    "height": 160,
-    "surface": "dark",
-    "sha256": "sha256:ce1ef93c05deeabb0a5fcb3a6afe56530b7b0b70b77d5349d68585b93c300538",
-    "sourceUrl": "https://www.google.com/s2/favicons?domain=molinosagro.com.ar&sz=256",
-    "originKind": "domain_favicon"
+    "height": 89,
+    "surface": "light",
+    "sha256": "sha256:838681f03a8938aaba4c271f3cd2cb0ec5ba4e9213cea711d7ea6edfd2b3cce5",
+    "sourceUrl": "https://molinosagro.com.ar/wp-content/uploads/2025/11/logo-navbar-nuevo.svg",
+    "originKind": "official_site"
   },
   "dow-pbbpolisur": {
     "empresaId": "dow-pbbpolisur",
@@ -292,17 +292,6 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://www.druetta.com.ar/images/logo.png",
     "originKind": "official_site"
   },
-  "sales-de-jujuy-sa": {
-    "empresaId": "sales-de-jujuy-sa",
-    "src": "/logos/empresas/rio-tinto-litio-ar.png",
-    "width": 160,
-    "height": 34,
-    "surface": "light",
-    "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
-    "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
-    "originKind": "group_alias",
-    "aliasTo": "rio-tinto-litio-ar"
-  },
   "hidroelectrica-futaleufu-sa": {
     "empresaId": "hidroelectrica-futaleufu-sa",
     "src": "/logos/empresas/hidroelectrica-futaleufu-sa.png",
@@ -346,11 +335,11 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   "oldelval-sa": {
     "empresaId": "oldelval-sa",
     "src": "/logos/empresas/oldelval-sa.png",
-    "width": 160,
-    "height": 35,
-    "surface": "dark",
-    "sha256": "sha256:390c714aca888cd8a34b7e1f43aa1f34f0644e58a2d488d154288d537aca3d11",
-    "sourceUrl": "https://www.oldelval.com/wp-content/uploads/2020/02/isologo.png",
+    "width": 99,
+    "height": 99,
+    "surface": "light",
+    "sha256": "sha256:bdc05457e1eceff0b1ae9212a17d4cc440de5123923f0c5a90e3bff1b139dd72",
+    "sourceUrl": "https://www.oldelval.com/wp-content/uploads/2020/02/favicon-oldelval.png",
     "originKind": "official_site"
   },
   "termap-sa": {
@@ -386,12 +375,12 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   "transener-sa": {
     "empresaId": "transener-sa",
     "src": "/logos/empresas/transener-sa.png",
-    "width": 160,
-    "height": 37,
+    "width": 78,
+    "height": 78,
     "surface": "light",
-    "sha256": "sha256:66c3b82698298def4e7a5dfce753c19da4effd9c47e5d26dd6b151f91f647d34",
-    "sourceUrl": "https://www.transener.com.ar/wp-content/uploads/2018/06/Transener-logo-1.png",
-    "originKind": "official_site"
+    "sha256": "sha256:aaf1da5c486bbf674deecffc4d793c7a8281dd03e7f36fbe4383c5d51df0d1e3",
+    "sourceUrl": "https://www.google.com/s2/favicons?domain=transener.com.ar&sz=256",
+    "originKind": "domain_favicon"
   },
   "loma-negra-ciasa": {
     "empresaId": "loma-negra-ciasa",
@@ -506,10 +495,10 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   "gyp-neuquen-sa": {
     "empresaId": "gyp-neuquen-sa",
     "src": "/logos/empresas/gyp-neuquen-sa.png",
-    "width": 79,
-    "height": 35,
+    "width": 85,
+    "height": 25,
     "surface": "light",
-    "sha256": "sha256:d0ab016c6cfdb2218d790c179f0b13e0008789a4888792043afd7d455349af3d",
+    "sha256": "sha256:c12af160869d59dcec299a5caea0020066cc55d9f74e0bf5553e8182eef1bb86",
     "sourceUrl": "https://www.gypnqn.com.ar/img/logo2023.png",
     "originKind": "official_site"
   },
@@ -683,8 +672,59 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/59/Boortmalt.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "originKind": "wikimedia"
   },
+  "mastellone-hnos-sa": {
+    "empresaId": "mastellone-hnos-sa",
+    "src": "/logos/empresas/mastellone-hnos-sa.png",
+    "width": 160,
+    "height": 56,
+    "surface": "light",
+    "sha256": "sha256:b7794c0b367def41927b0baa38b95e2fb8aba3548e01fe6adba63757f3298a39",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/61/La_Serenisma_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "molfino-hnos-sa": {
+    "empresaId": "molfino-hnos-sa",
+    "src": "/logos/empresas/molfino-hnos-sa.png",
+    "width": 160,
+    "height": 47,
+    "surface": "light",
+    "sha256": "sha256:8e3d5ffbb2c9c6485cecacd232075994f66e0d35a7493e09351fb4f2fbeafdee",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Saputo_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "l3n-sa": {
+    "empresaId": "l3n-sa",
+    "src": "/logos/empresas/l3n-sa.png",
+    "width": 160,
+    "height": 32,
+    "surface": "light",
+    "sha256": "sha256:1caba1428071c0b18c48431eb2034799111a023ab28f200d87ebcadb130d792b",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Logo_Adecoagro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "sucesores-williner-sa": {
+    "empresaId": "sucesores-williner-sa",
+    "src": "/logos/empresas/sucesores-williner-sa.png",
+    "width": 160,
+    "height": 76,
+    "surface": "light",
+    "sha256": "sha256:c89e808857f2dd74fd924720a6e16f23e695345a648848c3cc4df56de900e98d",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Ilolay_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
+    "src": "/logos/empresas/rio-tinto-litio-ar.png",
+    "width": 160,
+    "height": 34,
+    "surface": "light",
+    "sha256": "sha256:f84ce3896f95b7a1a7ec172610d78288fc409197a54d2043cbd94f6390d35190",
+    "sourceUrl": "https://cdn-rio.dataweavers.io/-/media/project/riotinto/shared/riologo.svg?rev=-1",
+    "originKind": "group_alias",
+    "aliasTo": "rio-tinto-litio-ar"
+  },
+  "sales-de-jujuy-sa": {
+    "empresaId": "sales-de-jujuy-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",
     "width": 160,
     "height": 34,

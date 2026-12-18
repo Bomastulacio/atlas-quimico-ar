@@ -511,5 +511,41 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Partido de Luján (RP 6 y RN 34, Buenos Aires): sede de Cervecería Luján de CCU Argentina (Compañía Industrial Cervecera S.A., >3.000.000 hl/año y planta de recuperación de CO2 biogénico)."
+  },
+  {
+    "departamento_id": "06826",
+    "provincia_id": "06",
+    "nombre": "Trenque Lauquen",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo lácteo del oeste bonaerense: Complejo Industrial Victorio Mastellone (secado dual de leche en polvo y lactosuero + quesos blandos)."
+  },
+  {
+    "departamento_id": "06224",
+    "provincia_id": "06",
+    "nombre": "Chivilcoy",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Planta Láctea Chivilcoy (Adecoagro / L3N S.A., 700.000 L/día auditados en SEC Form 20-F)."
+  },
+  {
+    "departamento_id": "82021",
+    "provincia_id": "82",
+    "nombre": "Castellanos",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Corazón de la cuenca lechera central santafesina: polo multi-planta con Molfino Hermanos (Rafaela) y Sucesores de Alfredo Williner / Ilolay (Bella Italia)."
+  },
+  {
+    "departamento_id": "14140",
+    "provincia_id": "14",
+    "nombre": "San Justo",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Cuenca lechera del noreste cordobés: Planta Láctea Morteros (Adecoagro / L3N S.A., 980.000 L/día auditados en SEC Form 20-F para leche en polvo y quesos)."
   }
 ]

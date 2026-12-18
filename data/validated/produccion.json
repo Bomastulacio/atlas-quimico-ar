@@ -2137,5 +2137,98 @@
       "cita_ubicacion": "estimaciones-agricolas-2026-03.csv — provincia_id=\"06\" (Buenos Aires, 94,8% del país), campania=\"2023/2024\" = 4.831.380 t",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-leche-ar-2025",
+    "producto_id": "lacteos-leche-polvo",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 11617592,
+      "unidad": "m3",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-dnl-lecheria-2025",
+        "fuente": "Dirección Nacional de Lechería (SAGyP): estadísticas oficiales del sector lácteo argentino",
+        "url": "https://www.magyp.gob.ar/sitio/areas/ss_lecheria/",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:c1a00be7febdc62fe224cc62be733015cbb1a9062f2eeaa95cfe43d68d5de4ad",
+        "cita_ubicacion": "Dirección Nacional de Lechería (SAGyP) / OCLA — Producción nacional 2025: 11.617.591.887 litros (11.617.592 m3)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-dnl-lecheria-2025",
+      "fuente": "Dirección Nacional de Lechería (SAGyP): estadísticas oficiales del sector lácteo argentino",
+      "url": "https://www.magyp.gob.ar/sitio/areas/ss_lecheria/",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c1a00be7febdc62fe224cc62be733015cbb1a9062f2eeaa95cfe43d68d5de4ad",
+      "cita_ubicacion": "Dirección Nacional de Lechería (SAGyP) / OCLA — Producción nacional 2025: 11.617.591.887 litros",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-leche-ar-2024",
+    "producto_id": "lacteos-leche-polvo",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 10585000,
+      "unidad": "m3",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "ocla-produccion-2025",
+        "fuente": "OCLA: serie anual de producción de leche en Argentina (base DNL-SAGyP)",
+        "url": "https://www.ocla.org.ar/contents/newschart/portfolio/?categoryid=2",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:d2c24bca54080977f4168d76a5d69e01acd364ed3e3445a8dac6528f96f998fc",
+        "cita_ubicacion": "OCLA sobre base DNL-SAGyP — Producción nacional 2024: 10.585 millones de litros (10.585.000 m3)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "ocla-produccion-2025",
+      "fuente": "OCLA: serie anual de producción de leche en Argentina (base DNL-SAGyP)",
+      "url": "https://www.ocla.org.ar/contents/newschart/portfolio/?categoryid=2",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:d2c24bca54080977f4168d76a5d69e01acd364ed3e3445a8dac6528f96f998fc",
+      "cita_ubicacion": "OCLA sobre base DNL-SAGyP — Producción nacional 2024: 10.585 millones de litros",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-leche-ar-2023",
+    "producto_id": "lacteos-leche-polvo",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 11325600,
+      "unidad": "m3",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "ocla-produccion-2025",
+        "fuente": "OCLA: serie anual de producción de leche en Argentina (base DNL-SAGyP)",
+        "url": "https://www.ocla.org.ar/contents/newschart/portfolio/?categoryid=2",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:d2c24bca54080977f4168d76a5d69e01acd364ed3e3445a8dac6528f96f998fc",
+        "cita_ubicacion": "OCLA sobre base DNL-SAGyP — Producción nacional 2023: 11.325,6 millones de litros (11.325.600 m3)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "ocla-produccion-2025",
+      "fuente": "OCLA: serie anual de producción de leche en Argentina (base DNL-SAGyP)",
+      "url": "https://www.ocla.org.ar/contents/newschart/portfolio/?categoryid=2",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:d2c24bca54080977f4168d76a5d69e01acd364ed3e3445a8dac6528f96f998fc",
+      "cita_ubicacion": "OCLA sobre base DNL-SAGyP — Producción nacional 2023: 11.325,6 millones de litros",
+      "confianza": "alta"
+    }
   }
 ]

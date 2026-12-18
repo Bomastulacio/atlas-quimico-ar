@@ -12840,5 +12840,653 @@
       "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 7 & BAT-AEPLs Brewing (0,02-0,05 MWh/hL; 0,15-0,50 m3/hL)",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "lac-p1",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "orden": 1,
+    "nombre": "Recepción refrigerada, filtración y estandarización centrífuga",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "4 -> 50",
+    "presion_bar": "1-3",
+    "reactivos": [
+      {
+        "especie": "Leche cruda refrigerada (~87,5% H2O, 12,5% ST)",
+        "cantidad": 8.755,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Leche estandarizada (entera o descremada)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de limpieza CIP y frío",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Crema de leche excedente (~40% grasa)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Recepción filtrada y desaireada a <= 4 °C desde cisternas isotérmicas, precalentamiento a ~50 °C y ajuste de relación grasa/sólidos no grasos en descremadora centrífuga de discos.",
+    "pos_x": 100,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lac-p2",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "orden": 2,
+    "nombre": "Pasteurización HTST y tratamiento térmico regenerativo",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "72-75 (15 s)",
+    "presion_bar": "2-4",
+    "reactivos": [
+      {
+        "especie": "Leche estandarizada (~12,5% ST)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Leche pasteurizada HTST precalentada",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor saturado de calefacción",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Intercambiador de placas HTST (72-75 °C, 15 s) con >85% de regeneración térmica que inactiva patógenos y enzimas (lipasa/fosfatasa) definiendo el perfil low/medium/high heat.",
+    "pos_x": 340,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lac-p3",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "orden": 3,
+    "nombre": "Evaporación de película descendente al vacío (MVR / TVR)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Leche (12,5% ST) + Q_MVR/TVR -> Concentrado (48-50% ST) + H2O(v) condensada (~85% del agua total)",
+    "temperatura_c": "65-70 -> 40",
+    "presion_bar": "0.08-0.30",
+    "reactivos": [
+      {
+        "especie": "Leche pasteurizada (~12,5% ST)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Leche concentrada (48-50% ST)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Electricidad MVR (~10 kWh/t H2O) o vapor TVR",
+        "cantidad": null,
+        "unidad": "kWh/t H2O"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Condensado de vaca (agua recuperada para CIP)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Concentración multiefecto al vacío con recompresión mecánica (MVR: 80-100 kg agua/kWh) o térmica (TVR 5 efectos: ~0,09 kg vapor/kg agua), removiendo ~85% del agua con 10-12% de la energía del secador spray.",
+    "pos_x": 580,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lac-p4",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "orden": 4,
+    "nombre": "Atomización y secado por aspersión (Spray Dryer)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Concentrado (48-50% ST) + Aire (180-200 °C) -> Polvo (~6% H2O) + Aire húmedo (80-90 °C)",
+    "temperatura_c": "180-200 -> 85",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Concentrado lácteo (48-50% ST)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Polvo lácteo semi-seco (~6% H2O)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire filtrado y calentado por gas natural",
+        "cantidad": null,
+        "unidad": "Nm3/t LPE"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Aire húmedo con finos hacia ciclones",
+        "cantidad": null,
+        "unidad": "Nm3/t LPE"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Atomización por disco rotativo o toberas de alta presión (180-220 bar) en cámara vertical; la evaporación instantánea protege proteínas y lactosa por enfriamiento evaporativo.",
+    "pos_x": 820,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lac-p5",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "orden": 5,
+    "nombre": "Lecho fluidizado (FBD), ciclones/filtros y envasado",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "60 -> 25",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Polvo lácteo semi-seco (~6% H2O)",
+        "cantidad": null,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Leche en polvo entera/descremada (< 3,5% H2O, HS 0402)",
+        "cantidad": 1,
+        "unidad": "t/t LPE"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire seco climatizado + envase multicapa",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Finos reciclados a aglomeración + aire limpio filtrado",
+        "cantidad": null,
+        "unidad": "Nm3/t LPE"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Post-secado suave y enfriamiento en lecho fluidizado hasta <3,5% humedad, con retorno de finos desde ciclones/mangas para lograr aglomeración instantánea y máxima recuperación.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "suero-p1",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "orden": 1,
+    "nombre": "Coagulación enzimática de κ-caseína en tinas cerradas",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "κ-caseína + quimosina (32-35 °C, Ca2+) -> Gel de para-κ-caseína (cuajada) + Lactosuero ocluido",
+    "temperatura_c": "32-35",
+    "presion_bar": "1.0",
+    "reactivos": [
+      {
+        "especie": "Leche pasteurizada estandarizada (~12,5% ST)",
+        "cantidad": 10,
+        "unidad": "t/lote base"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cuajada proteica + suero ocluido",
+        "cantidad": 10,
+        "unidad": "t/lote base"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Fermentos lácticos, quimosina (cuajo) y CaCl2",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La quimosina hidroliza selectivamente el enlace Phe105-Met106 de la κ-caseína desestabilizando las micelas y formando la red tridimensional de cuajada quesera.",
+    "pos_x": 100,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "suero-p2",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "orden": 2,
+    "nombre": "Corte, desuerado, prensado y maduración de quesos",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "35-42 -> 12",
+    "presion_bar": "1-4",
+    "reactivos": [
+      {
+        "especie": "Cuajada cortada con liras",
+        "cantidad": 10,
+        "unidad": "t/lote base"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Quesos blandos, semiduros y duros (HS 0406)",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Salmuera (NaCl) y cámaras de maduración",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Lactosuero dulce líquido (80-90% vol. lácteo)",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La sinéresis mecánica y térmica libera 80-90% del volumen lácteo original como lactosuero dulce (~6,5% sólidos totales) mientras la cuajada se moldea, prensa y sala.",
+    "pos_x": 340,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "suero-p3",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "orden": 3,
+    "nombre": "Clarificación centrífuga y desnatado de lactosuero",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "45-55",
+    "presion_bar": "2-4",
+    "reactivos": [
+      {
+        "especie": "Lactosuero dulce crudo (~6,5% ST)",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Lactosuero clarificado y desnatado",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Energía eléctrica centrífuga + agua CIP",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Crema de suero (~40% grasa a manteca)",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Remoción centrífuga de finos de caseína y grasa residual para proteger los módulos de membranas UF/RO contra incrustaciones y recuperar crema de suero.",
+    "pos_x": 580,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "suero-p4",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "orden": 4,
+    "nombre": "Ultrafiltración (UF + diafiltración) y ósmosis inversa (RO)",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "Suero clarificado -> [UF 3-8 bar] Retenido WPC (35-80% prot.) + [RO 25-40 bar] Permeado lactosa + Agua RO",
+    "temperatura_c": "10-50",
+    "presion_bar": "UF 3-8 / RO 25-40",
+    "reactivos": [
+      {
+        "especie": "Suero clarificado y desnatado",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Retenido proteico WPC 35-80 + Permeado RO",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua desmineralizada de diafiltración + bombeo alta P",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Agua permeada RO reciclada a CIP",
+        "cantidad": null,
+        "unidad": "m3/10 t leche"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Fraccionamiento molecular por membranas espiraladas: UF retiene β-lactoglobulina y α-lactoalbúmina (WPC 35-80) y RO concentra el permeado rico en lactosa recuperando agua pura.",
+    "pos_x": 820,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "suero-p5",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "orden": 5,
+    "nombre": "Evaporación al vacío, cristalización de lactosa y secado spray",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "55 -> 18 -> 180",
+    "presion_bar": "0.15 -> 1.0",
+    "reactivos": [
+      {
+        "especie": "Retenido WPC / Permeado RO concentrado",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "WPC 35-80 y permeado de suero en polvo (HS 0404)",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor vacío, frío de cristalización y aire caliente",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Condensado de evaporación recuperado",
+        "cantidad": null,
+        "unidad": "t/10 t leche"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Evaporación a 45-55% ST, precristalización de α-lactosa monohidrato (evita higroscopicidad/caking) y secado spray para exportación industrial de proteínas y permeado.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
   }
 ]

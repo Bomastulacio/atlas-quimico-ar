@@ -288,5 +288,15 @@
     "descripcion_corta": "Transformación bioquímica de cebada cervecera en malta de exportación (HS 1107.10) y fermentación anaerobia industrial hacia cerveza (HS 2203.00) con recuperación de CO2 biogénico alimenticio.",
     "mdx_slug": null,
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "lacteos-leche-polvo",
+    "nombre": "Lácteos industriales, leche en polvo y lactosuero",
+    "categoria": "agroindustria",
+    "formula_quimica": "C12H22O11 · Caseína",
+    "icono_id": "lacteos-leche-polvo",
+    "descripcion_corta": "Industrialización de leche cruda mediante pasteurización HTST, evaporación multiefecto MVR/TVR al vacío, secado spray de leche en polvo y fraccionamiento por membranas RO/UF de lactosuero hacia concentrados proteicos (WPC).",
+    "mdx_slug": "lacteos-leche-polvo",
+    "estado_mvp": "validado"
   }
 ]

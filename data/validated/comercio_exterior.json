@@ -9174,5 +9174,625 @@
       "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 220300 (Cerveza de malta)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-lacteos-0402-2025-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2025,
+    "ncm_codigo": "0402.21",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 635.45,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.98,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 633.47,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-lacteos-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0402-2025-vol",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2025,
+    "ncm_codigo": "0402.21",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 166864,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 835,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 166029,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-lacteos-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0402 (Leche y nata concentradas o en polvo)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0402-2024-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2024,
+    "ncm_codigo": "0402.21",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 468.11,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.25,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 466.86,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-lacteos-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0402 (Leche y nata concentradas o en polvo)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0402-2023-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2023,
+    "ncm_codigo": "0402.21",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 442.58,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-lacteos-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:18394079144cb9808a1c1f76371adf9556d84c552946e114c3f13e898aed5028",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 2.4,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-lacteos-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:18394079144cb9808a1c1f76371adf9556d84c552946e114c3f13e898aed5028",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 440.18,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-lacteos-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:18394079144cb9808a1c1f76371adf9556d84c552946e114c3f13e898aed5028",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 0402 (Leche y nata concentradas o en polvo)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-lacteos-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:18394079144cb9808a1c1f76371adf9556d84c552946e114c3f13e898aed5028",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2023 HS 0402 (Leche y nata concentradas o en polvo)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0406-2025-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2025,
+    "ncm_codigo": "0406.90",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 360.95,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 12.37,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 348.58,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-lacteos-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0406-2025-vol",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2025,
+    "ncm_codigo": "0406.90",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 76443,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1974,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 74469,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-lacteos-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0406 (Quesos y requesón)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0406-2024-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2024,
+    "ncm_codigo": "0406.90",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 373.87,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 8.16,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 365.71,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0406 (Quesos y requesón)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-lacteos-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0406 (Quesos y requesón)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0404-2025-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2025,
+    "ncm_codigo": "0404.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 76.76,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 8.83,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 67.93,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-lacteos-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0404-2025-vol",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2025,
+    "ncm_codigo": "0404.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 45998,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 2769,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 43229,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-lacteos-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-lacteos-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:6bb56a3644381d3cad93111eaf7b3dc3d520f89d7109b2936d7ec24e0dde9251",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2025 HS 0404 (Lactosuero, WPC y permeado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-lacteos-0404-2024-usd",
+    "producto_id": "lacteos-leche-polvo",
+    "anio": 2024,
+    "ncm_codigo": "0404.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 74.68,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 6.99,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 67.69,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-lacteos-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+        "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0404 (Lactosuero, WPC y permeado)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-lacteos-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): leche en polvo (HS 0402), lactosuero (HS 0404) y quesos (HS 0406)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=0402,0404,0406",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:943212ba118f274b422224f93f4f67d58f0857950c079abe7cfb161ef331abe4",
+      "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0404 (Lactosuero, WPC y permeado)",
+      "confianza": "alta"
+    }
   }
 ]

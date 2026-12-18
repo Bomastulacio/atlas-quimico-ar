@@ -6400,5 +6400,335 @@
       "cita_ubicacion": "US EPA AP-42 Sec. 9.12.1",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "c-lac-1",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "origen_paso_id": "lac-p1",
+    "destino_paso_id": "lac-p2",
+    "corriente_nombre": "Leche estandarizada",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t LPE",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-lac-2",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "origen_paso_id": "lac-p2",
+    "destino_paso_id": "lac-p3",
+    "corriente_nombre": "Leche pasteurizada HTST",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t LPE",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-lac-3",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "origen_paso_id": "lac-p3",
+    "destino_paso_id": "lac-p4",
+    "corriente_nombre": "Concentrado 48-50% ST",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t LPE",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-milk-powder",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-milk-powder",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Milk and Whey Powder & Evaporators",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/milk-and-whey-powder",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:c2c8dd7001071d27f69c1f4df95a2923941c61d1fedc54237903e6684bac2e76",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Milk and Whey Powder y Evaporators",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-lac-4",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "origen_paso_id": "lac-p4",
+    "destino_paso_id": "lac-p5",
+    "corriente_nombre": "Polvo semi-seco + finos",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t LPE",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-lac-5",
+    "proceso_id": "lacteos-leche-polvo-spray",
+    "origen_paso_id": "lac-p5",
+    "destino_paso_id": "lac-p4",
+    "corriente_nombre": "Reciclo de finos (aglomeración)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t LPE",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-suero-1",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "origen_paso_id": "suero-p1",
+    "destino_paso_id": "suero-p2",
+    "corriente_nombre": "Cuajada + suero ocluido",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/10 t leche",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-suero-2",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "origen_paso_id": "suero-p2",
+    "destino_paso_id": "suero-p3",
+    "corriente_nombre": "Lactosuero dulce (80-90% vol.)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/10 t leche",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-suero-3",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "origen_paso_id": "suero-p3",
+    "destino_paso_id": "suero-p4",
+    "corriente_nombre": "Suero clarificado y desnatado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/10 t leche",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-suero-4",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "origen_paso_id": "suero-p4",
+    "destino_paso_id": "suero-p5",
+    "corriente_nombre": "Retenido WPC + permeado RO",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/10 t leche",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "tetrapak-dph-whey",
+        "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+        "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+        "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "tetrapak-dph-whey",
+      "fuente": "Tetra Pak Dairy Processing Handbook: Whey Processing & Cheese",
+      "url": "https://dairyprocessinghandbook.tetrapak.com/chapter/whey-processing",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:df534df0b1bed1ee80b424c00f29f9d9d3aeed122a378df110fba86ee4ca2f34",
+      "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "c-suero-5",
+    "proceso_id": "lacteos-quesos-lactosuero",
+    "origen_paso_id": "suero-p4",
+    "destino_paso_id": "suero-p3",
+    "corriente_nombre": "Agua RO recuperada (CIP/DF)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/10 t leche",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
+      "confianza": "alta"
+    }
   }
 ]

@@ -400,6 +400,26 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.boortmalt.com/'],
     domain: 'boortmalt.com',
   },
+  'mastellone-hnos-sa': {
+    wikimediaFiles: ['File:La_Serenisma_Logo.svg', 'File:La_Serenisima_logo.png'],
+    webPages: ['https://www.mastellone.com.ar/', 'https://www.laserenisima.com.ar/'],
+    domain: 'mastellone.com.ar',
+  },
+  'molfino-hnos-sa': {
+    wikimediaFiles: ['File:Saputo_Logo.svg'],
+    webPages: ['https://www.saputo.com/'],
+    domain: 'saputo.com',
+  },
+  'l3n-sa': {
+    wikimediaFiles: ['File:Logo_Adecoagro.jpg'],
+    webPages: ['https://adecoagro.com/'],
+    domain: 'adecoagro.com',
+  },
+  'sucesores-williner-sa': {
+    wikimediaFiles: ['File:Ilolay_logo.png', 'File:Savencia_Fromage_%26_Dairy_logo.svg'],
+    webPages: ['https://www.ilolay.com.ar/', 'https://www.savencia-fd.com.ar/'],
+    domain: 'ilolay.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {
