@@ -318,5 +318,25 @@
     "descripcion_corta": "Industrialización térmica y bioquímica de infusiones del NEA: sapecado de choque térmico (450 °C), secanza con chips de biomasa forestal, estacionamiento controlado y molienda de yerba mate (CAA Art. 1194), junto al marchitado, corte CTC, oxidación enzimática de catequinas a teaflavinas y secado en lecho fluidizado de té negro de exportación.",
     "mdx_slug": "yerba-mate-te",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "bebidas-analcoholicas",
+    "nombre": "Bebidas analcohólicas y embotellado industrial",
+    "categoria": "agroindustria",
+    "formula_quimica": "H2O · CO2(ac) / H2CO3",
+    "icono_id": "bebidas-analcoholicas",
+    "descripcion_corta": "Elaboración y embotellado industrial de bebidas carbonatadas y sin alcohol: purificación de agua, jarabería, carbonatación isobárica con CO2 grado alimenticio, soplado PET y limpieza CIP.",
+    "mdx_slug": "bebidas-analcoholicas",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "generacion-termoelectrica",
+    "nombre": "Generación termoeléctrica en ciclo combinado",
+    "categoria": "petroquimica",
+    "formula_quimica": "CH4 + 2 O2 -> CO2 + 2 H2O (CCGT)",
+    "icono_id": "generacion-termoelectrica",
+    "descripcion_corta": "Generación termoeléctrica de base en ciclo combinado Brayton-Rankine y turbinas de vapor: combustión de gas natural con quemadores Dry Low NOx, recuperación en calderas HRSG y despacho al SADI.",
+    "mdx_slug": "generacion-termoelectrica",
+    "estado_mvp": "validado"
   }
 ]

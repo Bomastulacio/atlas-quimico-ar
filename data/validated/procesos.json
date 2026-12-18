@@ -1483,5 +1483,71 @@
       "cita_ubicacion": "CAA Cap. XV Art. 1185–1189 y Ministerio del Agro de Misiones",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "producto_id": "bebidas-analcoholicas",
+    "nombre": "Embotellado industrial de bebidas carbonatadas (jarabería, carbonatación y soplado PET)",
+    "ruta_tecnologica": "Purificación de agua + jarabería + carbonatación isobárica + estirado-soplado PET + CIP",
+    "reaccion_global": "CO2(g) + H2O(l) <-> H2CO3(ac) (carbonatación isobárica a 2-4 °C y 3,5-5,0 bar)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 0.022,
+      "unidad": "MWh/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU JRC FDM BREF 2019 / Decisión (UE) 2019/2031 Sec. 11 BAT 33 Tabla 23 (rango BAT-AEPL 0,01-0,035 MWh/hL)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso continuo de elaboración y envasado de bebidas sin alcohol: el agua de red atraviesa coagulación, filtración por carbón activado y desinfección UV; en paralelo se prepara jarabe simple con sacarosa o JMAF y se dosifican concentrados y acidulantes. El enfriador-carbonatador disuelve CO2 grado alimenticio en frío bajo presión, alimentando llenadoras isobáricas acopladas a sopladoras de preformas PET y sistemas automáticos CIP.",
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019 (EUR 29978 EN), Cap. Soft drinks & Decisión (UE) 2019/2031 BAT 33 Tablas 23-24",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "producto_id": "generacion-termoelectrica",
+    "nombre": "Generación termoeléctrica en ciclo combinado Brayton-Rankine (CCGT)",
+    "ruta_tecnologica": "Turbina de gas Dry Low NOx (Brayton) + caldera HRSG multipresión + turbina de vapor (Rankine)",
+    "reaccion_global": "CH4 + 2 O2 -> CO2 + 2 H2O (PCI gas natural; 56,1 t CO2/TJ; eficiencia neta BAT-AEEL 57-60,5% LHV)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 58.5,
+      "unidad": "% eficiencia neta LHV",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU JRC LCP BREF 2017 / Decisión (UE) 2021/2326 BAT 40 Tabla 23 (BAT-AEEL 57-60,5% LHV para CCGT >= 600 MWth)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ciclo combinado de alta eficiencia que integra dos ciclos termodinámicos en serie: la turbina de gas comprime aire y quema gas natural (o gasoil de respaldo) con quemadores Dry Low NOx para generar electricidad en ciclo Brayton; sus gases de escape calientes ingresan a la caldera recuperadora HRSG alimentada con agua desmineralizada, produciendo vapor sobrecalentado que expande en la turbina de vapor (ciclo Rankine) y condensa con agua del Río de la Plata antes de inyectar potencia al SADI en 132/220 kV.",
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU JRC LCP BREF 2017 (EUR 28836 EN) / Decisión (UE) 2021/2326 BAT 40-44 + US EPA AP-42 Sec. 3.1",
+      "confianza": "alta"
+    }
   }
 ]

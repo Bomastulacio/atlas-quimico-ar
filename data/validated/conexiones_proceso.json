@@ -7324,5 +7324,368 @@
       "cita_ubicacion": "EU FDM BREF",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "con-beb-1-2",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "origen_paso_id": "beb-p1-agua",
+    "destino_paso_id": "beb-p2-jarabe",
+    "corriente_nombre": "Agua tratada para jarabería",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-beb-1-3",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "origen_paso_id": "beb-p1-agua",
+    "destino_paso_id": "beb-p3-carbonatacion",
+    "corriente_nombre": "Agua purificada para dilución",
+    "tipo_corriente": "insumo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-beb-2-3",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "origen_paso_id": "beb-p2-jarabe",
+    "destino_paso_id": "beb-p3-carbonatacion",
+    "corriente_nombre": "Jarabe terminado estandarizado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-beb-3-4",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "origen_paso_id": "beb-p3-carbonatacion",
+    "destino_paso_id": "beb-p4-soplado-llenado",
+    "corriente_nombre": "Bebida carbonatada fría (2-4 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "hL/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Base de cálculo 1 hL de bebida terminada",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-beb-4-5",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "origen_paso_id": "beb-p4-soplado-llenado",
+    "destino_paso_id": "beb-p5-empaque-cip",
+    "corriente_nombre": "Envases llenos y tapados",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "hL/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Base de cálculo 1 hL de bebida envasada",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 Cap. Soft drinks",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-beb-5-2-cip",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "origen_paso_id": "beb-p5-empaque-cip",
+    "destino_paso_id": "beb-p2-jarabe",
+    "corriente_nombre": "Circuito de limpieza CIP recuperada",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019: recuperación CIP en jarabería y llenado",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 Cap. 2 CIP",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-term-1-2",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "origen_paso_id": "term-p1-gas",
+    "destino_paso_id": "term-p2-turbina-gas",
+    "corriente_nombre": "Gas natural filtrado a alta presión",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm³/MWh",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-term-2-3",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "origen_paso_id": "term-p2-turbina-gas",
+    "destino_paso_id": "term-p3-hrsg",
+    "corriente_nombre": "Gases de escape de turbina de gas (~580 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-term-3-4",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "origen_paso_id": "term-p3-hrsg",
+    "destino_paso_id": "term-p4-turbina-vapor",
+    "corriente_nombre": "Vapor sobrecalentado multipresión (AP/MP/BP)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-term-4-5",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "origen_paso_id": "term-p4-turbina-vapor",
+    "destino_paso_id": "term-p5-condensacion-sadi",
+    "corriente_nombre": "Vapor de escape BP y potencia acoplada",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "MWh/MWh",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "Base de cálculo 1 MWh neto despachado al SADI",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-term-5-3-cond",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "origen_paso_id": "term-p5-condensacion-sadi",
+    "destino_paso_id": "term-p3-hrsg",
+    "corriente_nombre": "Retorno de agua condensada desgasificada",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "Ciclo agua-vapor cerrado HRSG-Rankine-Condensador",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF 2017 Cap. 7",
+      "confianza": "alta"
+    }
   }
 ]

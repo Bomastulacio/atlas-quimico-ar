@@ -14766,5 +14766,670 @@
       "cita_ubicacion": "CAA Cap. XV Art. 1185 y UN Comtrade 2025",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "beb-p1-agua",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "orden": 1,
+    "nombre": "Tratamiento y purificación de agua de proceso",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "15-22 °C",
+    "presion_bar": "3,0-4,5 bar",
+    "reactivos": [
+      {
+        "especie": "Agua de red municipal (AySA en Alcorta)",
+        "cantidad": null,
+        "unidad": "m³/hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Agua tratada desclorada grado bebida",
+        "cantidad": 0.9,
+        "unidad": "m³/m³ bebida"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Carbón activado, membranas OI y radiación UV",
+        "cantidad": null,
+        "unidad": "lote"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Rechazo de lavado de filtros",
+        "cantidad": null,
+        "unidad": "m³/hL"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019: consumo agregado en BAT-AEPL de planta 0,01-0,035 MWh/hL",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Acondicionamiento físico-químico del agua de red mediante coagulación, filtración multimedia, adsorción en carbón activado (eliminación de cloro libre y compuestos orgánicos), pulido por ósmosis inversa y desinfección UV para garantizar neutralidad sensorial y estabilidad microbiológica.",
+    "pos_x": 0,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019, sección tratamiento de agua en plantas de bebidas + KOF Form 20-F FY2025 (agua de red en Alcorta)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "beb-p2-jarabe",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "orden": 2,
+    "nombre": "Elaboración de jarabe simple y jarabe terminado",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "20-85 °C",
+    "presion_bar": "1,0-2,0 bar",
+    "reactivos": [
+      {
+        "especie": "Agua tratada",
+        "cantidad": null,
+        "unidad": "L/hL"
+      },
+      {
+        "especie": "Azúcar refinado / JMAF o edulcorantes no calóricos",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Jarabe terminado estandarizado (°Brix controlado)",
+        "cantidad": null,
+        "unidad": "L/hL"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Concentrados, saborizantes y acidulantes (H3PO4 / ácido cítrico)",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MJ/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019: energía térmica de disolución/pasteurización incluida en BAT-AEPL 0,01-0,035 MWh/hL",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Disolución de edulcorantes en tanques agitados de acero inoxidable 316L, filtración de pulido y pasteurización rápida en intercambiador de placas; luego se incorporan los concentrados y acidulantes en sala de jarabe terminado bajo estricta trazabilidad de °Brix y pH.",
+    "pos_x": 320,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019, Cap. Soft drinks: preparación de jarabería y pasteurización",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "beb-p3-carbonatacion",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "orden": 3,
+    "nombre": "Enfriamiento, desaireación y carbonatación isobárica",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "CO2(g) + H2O(l) <-> H2CO3(ac)",
+    "temperatura_c": "2-4 °C",
+    "presion_bar": "3,5-5,0 bar",
+    "reactivos": [
+      {
+        "especie": "Jarabe terminado + agua desaireada",
+        "cantidad": null,
+        "unidad": "hL/hL"
+      },
+      {
+        "especie": "CO2 grado alimenticio (> 99,9%)",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Bebida carbonatada fría presurizada",
+        "cantidad": 1,
+        "unidad": "hL"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Frío industrial (glicol / amoníaco)",
+        "cantidad": null,
+        "unidad": "kWh/hL"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019: refrigeración incluida en BAT-AEPL 0,01-0,035 MWh/hL",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Dosificación proporcional en línea de agua purificada y jarabe terminado, desaireación al vacío para remover oxígeno disuelto, enfriamiento rápido en intercambiador de placas y disolución isobárica de CO2 grado alimenticio para estabilizar la carbonatación antes del llenado.",
+    "pos_x": 640,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019, Cap. Soft drinks: mezcla, enfriamiento y carbonatación",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "beb-p4-soplado-llenado",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "orden": 4,
+    "nombre": "Soplado PET, llenado isobárico y tapado",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "4 °C (llenado) / 105 °C (preforma)",
+    "presion_bar": "4,5 bar (llenado) / 35 bar (soplado)",
+    "reactivos": [
+      {
+        "especie": "Bebida carbonatada fría",
+        "cantidad": 1,
+        "unidad": "hL"
+      },
+      {
+        "especie": "Preformas PET / envases retornables lavados",
+        "cantidad": null,
+        "unidad": "u/hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Envases llenos, tapados y codificados",
+        "cantidad": 1,
+        "unidad": "hL"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire comprimido libre de aceite (alta presión) y tapas",
+        "cantidad": null,
+        "unidad": "Nm³/hL"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Mermas PET reciclables",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019: aire comprimido y líneas de envasado dentro del BAT-AEPL de planta",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En líneas monobloque de alta cadencia las preformas PET se acondicionan por infrarrojo y se moldean por estirado-soplado con aire a alta presión; de inmediato ingresan a la llenadora rotativa isobárica (contrapresión de CO2 para evitar espuma), taponadora e inspector electrónico de nivel.",
+    "pos_x": 960,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019, Cap. Soft drinks: envasado, aire comprimido y manejo de envases",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "beb-p5-empaque-cip",
+    "proceso_id": "bebidas-embotellado-carbonatado",
+    "orden": 5,
+    "nombre": "Empaque, limpieza CIP y tratamiento de efluentes",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "20-80 °C (CIP)",
+    "presion_bar": "1,0-3,0 bar",
+    "reactivos": [
+      {
+        "especie": "Envases llenos + corrientes de enjuague CIP",
+        "cantidad": 1,
+        "unidad": "hL"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Bebida analcohólica paletizada para despacho",
+        "cantidad": 1,
+        "unidad": "hL"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Soluciones CIP (NaOH / ácido) con recuperación interna",
+        "cantidad": null,
+        "unidad": "kg/hL"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Efluente tratado (BAT-AEPL 0,08-0,20 m³/hL)",
+        "cantidad": 0.14,
+        "unidad": "m³/hL"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 0.022,
+      "unidad": "MWh/hL",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "Decisión (UE) 2019/2031 Sec. 11 BAT 33 Tablas 23-24: energía 0,01-0,035 MWh/hL y efluente 0,08-0,20 m³/hL",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Etiquetado, agrupado termocontraíble y paletizado automático para logística urbana. En paralelo, las estaciones CIP higienizan tanques y cañerías con recuperación de soda cáustica, y la planta de efluentes abate la carga orgánica (DQO de azúcares y jarabes) dentro de los niveles BAT-AEPL del FDM BREF.",
+    "pos_x": 1280,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "EU JRC BAT Reference Document for Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU JRC FDM BREF 2019 / Decisión (UE) 2019/2031 Sec. 11 BAT 33 Tablas 23-24 + KOF Form 20-F FY2025 (plantas propias de efluentes)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "term-p1-gas",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "orden": 1,
+    "nombre": "Acondicionamiento de gas natural y respaldo líquido",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": null,
+    "temperatura_c": "20-45 °C",
+    "presion_bar": "25-35 bar",
+    "reactivos": [
+      {
+        "especie": "Gas natural de gasoducto troncal (96% matriz térmica AR)",
+        "cantidad": null,
+        "unidad": "Nm³/MWh"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Gas combustible filtrado, seco y regulado",
+        "cantidad": null,
+        "unidad": "Nm³/MWh"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Gasoil N° 2 / Fuel oil de respaldo portuario (invierno)",
+        "cantidad": null,
+        "unidad": "L/MWh"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/MWh",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU JRC LCP BREF 2017 Cap. 7: estación de regulación y compresión de gas combustible",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Recepción de gas natural desde la red troncal (con filtrado coalescente, separación de condensados, medición fiscal y regulación a presión de inyección de turbina) y tanques de respaldo de gasoil/fuel oil abastecidos por vía portuaria en Dársena E y Costanera Sur para picos invernales.",
+    "pos_x": 0,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (96% generación térmica AR a gas natural; respaldo GO/FO en Puerto y Costanera) + US EPA AP-42 Sec. 3.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "term-p2-turbina-gas",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "orden": 2,
+    "nombre": "Compresión y combustión en Turbina de Gas (Ciclo Brayton)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "CH4 + 2 O2 -> CO2 + 2 H2O",
+    "temperatura_c": "1.250-1.400 °C (TIT) / 580 °C (escape)",
+    "presion_bar": "15-20 bar (compresor)",
+    "reactivos": [
+      {
+        "especie": "Gas natural acondicionado (CH4)",
+        "cantidad": null,
+        "unidad": "kg/MWh"
+      },
+      {
+        "especie": "Aire atmosférico filtrado y comprimido",
+        "cantidad": null,
+        "unidad": "kg/MWh"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Potencia eléctrica de turbina de gas (~2/3 del CCGT)",
+        "cantidad": null,
+        "unidad": "MW"
+      },
+      {
+        "especie": "Gases de escape calientes a HRSG (~550-620 °C)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Quemadores Dry Low NOx (premezcla pobre)",
+        "cantidad": null,
+        "unidad": "sistema"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "NOx controlado (< 5-30 mg/Nm³ al 15% O2 BAT-AEL)",
+        "cantidad": null,
+        "unidad": "mg/Nm³"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "Decisión (UE) 2021/2326 BAT 44 Tabla 24 (NOx < 5-30 mg/Nm³ diario al 15% O2) + US EPA AP-42 Sec. 3.1",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El compresor axial eleva la presión del aire ambiente antes de la cámara de combustión con quemadores Dry Low NOx (baja formación de NOx térmico). La expansión en la turbina de gas acciona el generador síncrono principal y descarga gases a 550-620 °C hacia la caldera de recuperación.",
+    "pos_x": 320,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2000,
+      "fuente_id": "epa-ap42-ch3-gas-turbines",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 3, Sec. 3.1: Stationary Gas Turbines",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c03s01.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:f637c092a04944834b98fd5680d1229b7381b13bb673ce6d748b2c2bc30c148b",
+      "cita_ubicacion": "US EPA AP-42 Sec. 3.1 (Stationary Gas Turbines) + EU LCP BREF 2017 / Decisión (UE) 2021/2326 BAT 44 Tabla 24",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "term-p3-hrsg",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "orden": 3,
+    "nombre": "Caldera recuperadora HRSG y planta de agua desmineralizada",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "540-565 °C (vapor AP) / 95 °C (chimenea)",
+    "presion_bar": "100-130 bar (vapor AP)",
+    "reactivos": [
+      {
+        "especie": "Gases de escape de turbina de gas (~580 °C)",
+        "cantidad": null,
+        "unidad": "t/h"
+      },
+      {
+        "especie": "Agua desmineralizada de reposición (OI + lecho mixto)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vapor sobrecalentado multipresión (AP/MP/BP)",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Químicos de acondicionamiento de caldera (control pH/O2)",
+        "cantidad": null,
+        "unidad": "kg/MWh"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gases de chimenea enfriados (~334-367 kg CO2/MWh)",
+        "cantidad": 345,
+        "unidad": "kg CO2/MWh"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MJ/MWh",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU JRC LCP BREF 2017 Cap. 7: caldera recuperadora HRSG sin fuego suplementario e intensidad CO2 derivada de IPCC 56,1 kg/GJ y eficiencia 57-60,5%",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La caldera HRSG aprovecha la entalpía residual de los gases de escape en economizadores, evaporadores y sobrecalentadores de tres niveles de presión, enfriando los gases antes de chimenea. La planta química prepara agua ultrapura por ósmosis inversa e intercambio iónico para evitar incrustaciones y corrosión.",
+    "pos_x": 640,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU JRC LCP BREF 2017 Cap. 7 (HRSG y química de agua/vapor) + IPCC 2006 Vol. 2 Cap. 2 (56,1 t CO2/TJ gas natural)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "term-p4-turbina-vapor",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "orden": 4,
+    "nombre": "Expansión en Turbina de Vapor (Ciclo Rankine) y generador",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "540-565 °C -> 35 °C",
+    "presion_bar": "110 bar -> 0,05 bar (vacío)",
+    "reactivos": [
+      {
+        "especie": "Vapor sobrecalentado AP/MP/BP desde HRSG",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Potencia eléctrica adicional (~1/3 del CCGT)",
+        "cantidad": null,
+        "unidad": "MW"
+      },
+      {
+        "especie": "Vapor húmedo de escape hacia condensador",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "dato",
+      "valor": 58.5,
+      "unidad": "% eficiencia neta LHV",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "Decisión (UE) 2021/2326 BAT 40 Tabla 23: eficiencia eléctrica neta CCGT >= 600 MWth de 57-60,5% LHV",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El vapor sobrecalentado se expande secuencialmente por los cuerpos de alta, media y baja presión de la turbina de vapor (ciclo Rankine), sumando cerca de un tercio de la potencia total sin consumo adicional de combustible y elevando la eficiencia térmica neta del complejo al rango de 57-60,5% LHV.",
+    "pos_x": 960,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC BAT Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU JRC LCP BREF 2017 / Decisión (UE) 2021/2326 BAT 40 Tabla 23 + Central Puerto Form 20-F FY2025 (CC Puerto 798 MW, CC Costanera 851 y 277 MW)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "term-p5-condensacion-sadi",
+    "proceso_id": "termoelectrica-ciclo-combinado",
+    "orden": 5,
+    "nombre": "Condensación por Río de la Plata y despacho al SADI",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-35 °C (condensado)",
+    "presion_bar": "0,05 bar (condensador) / 132-220 kV",
+    "reactivos": [
+      {
+        "especie": "Vapor de escape BP + potencia de generadores síncronos",
+        "cantidad": null,
+        "unidad": "MW"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Energía eléctrica despachada al SADI (132 / 220 kV)",
+        "cantidad": 1,
+        "unidad": "MWh"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de refrigeración del Río de la Plata (circuito abierto)",
+        "cantidad": null,
+        "unidad": "m³/MWh"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Condensado recuperado en ciclo cerrado hacia HRSG",
+        "cantidad": null,
+        "unidad": "t/h"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 58.5,
+      "unidad": "% eficiencia neta LHV",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4: despacho 132/220 kV vía Edenor (Puerto) y Edesur (Costanera); 8.883 GWh conjuntos en CABA en 2025",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El condensador superficial refrigerado por agua captada del Río de la Plata cierra el ciclo de agua-vapor en vacío profundo, devolviendo el condensado desgasificado a la HRSG. Los transformadores elevadores inyectan la energía a 132 y 220 kV en las subestaciones de Edenor (Puerto Nuevo) y Edesur (Costanera) dentro del SADI.",
+    "pos_x": 1280,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (orillas Río de la Plata; inyección 132/220 kV vía Edenor y Edesur; 4.936 + 3.947 GWh en 2025)",
+      "confianza": "alta"
+    }
   }
 ]

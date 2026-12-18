@@ -1538,5 +1538,75 @@
       "cita_ubicacion": "molinos.com.ar · Molinos Río de la Plata abastecerá nueve de sus plantas industriales con energía renovable de YPF Luz",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-tgs-cepu-gas-transporte",
+    "proveedor_empresa_id": "tgs-sa",
+    "cliente_empresa_id": "central-puerto-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Transporte firme de gas natural por gasoductos troncales (contrato vigente desde 2018 con TGS)",
+    "producto_id": "generacion-termoelectrica",
+    "planta_cliente_id": "central-puerto-complejo-puerto-caba",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm³/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 p. 46: contrato vigente desde 2018 con TGS sin volumen diario publicado en el resumen",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 p. 46 (\"Gas Transportation: A contract between us and Transportadora de Gas del Sur (TGS) ... has remained effective since 2018\")",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-cepu-ypfluz-reventa-gas",
+    "proveedor_empresa_id": "central-puerto-sa",
+    "cliente_empresa_id": "ypf-energia-electrica-sa",
+    "tipo_vinculo": "logistica_ducto",
+    "insumo_o_servicio": "Reventa regulada de capacidad de transporte de gas natural TGS (mecanismo Res. ENARGAS 419/97)",
+    "producto_id": "generacion-termoelectrica",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MMm³/día",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 p. 46: reventa de capacidad TGS a YPF EE bajo Res. ENARGAS 419/97",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 p. 46 (\"Resale of natural gas transportation capacity ... to YPF EE through Resolution ENARGAS 419/97\")",
+      "confianza": "alta"
+    }
   }
 ]

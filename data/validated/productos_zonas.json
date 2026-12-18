@@ -1600,5 +1600,59 @@
       "cita_ubicacion": "montpellier.com.ar · Polo Farmacéutico Sur, Av. F. Fernández de la Cruz 4365 (Comuna 8, CABA)",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-bebidas-caba-comuna4",
+    "producto_id": "bebidas-analcoholicas",
+    "provincia_id": "02",
+    "departamento_id": "02028",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "kof-sec-20f-2025",
+      "fuente": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+      "cita_ubicacion": "KOF Form 20-F FY2025 (Planta Alcorta, Av. Amancio Alcorta 3570, Comuna 4, CABA) + Georef IGN",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-termo-caba-comuna2",
+    "producto_id": "generacion-termoelectrica",
+    "provincia_id": "02",
+    "departamento_id": "02014",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (Complejo Puerto 1.747 MW) + SE CKAN Comuna 2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-termo-caba-comuna4",
+    "producto_id": "generacion-termoelectrica",
+    "provincia_id": "02",
+    "departamento_id": "02028",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (Central Costanera 1.789 MW) + SE CKAN Comuna 4",
+      "confianza": "alta"
+    }
   }
 ]

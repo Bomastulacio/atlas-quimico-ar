@@ -10786,5 +10786,935 @@
       "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 0902.40",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-beb-220210-usd-2023",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2023,
+    "ncm_codigo": "2202.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 3.83,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.78,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 3.05,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-bebidas-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220210-t-2023",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2023,
+    "ncm_codigo": "2202.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 7082.8,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 582.64,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 6500.16,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-bebidas-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220210-usd-2024",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2024,
+    "ncm_codigo": "2202.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 10.74,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.94,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 9.8,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-bebidas-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220210-t-2024",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2024,
+    "ncm_codigo": "2202.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 30266.3,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 837.7,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 29428.6,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-bebidas-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220210-usd-2025",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2025,
+    "ncm_codigo": "2202.10",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 3.82,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1.6,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 2.22,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-bebidas-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220210-t-2025",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2025,
+    "ncm_codigo": "2202.10",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 7329.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 1605.66,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 5723.44,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-bebidas-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220299-usd-2023",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2023,
+    "ncm_codigo": "2202.99",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 11.07,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 21.59,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -10.52,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-bebidas-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220299-t-2023",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2023,
+    "ncm_codigo": "2202.99",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 16837.69,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 11966.76,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 4870.93,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-bebidas-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-bebidas-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220299-usd-2024",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2024,
+    "ncm_codigo": "2202.99",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 13.79,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 19.64,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -5.85,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-bebidas-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220299-t-2024",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2024,
+    "ncm_codigo": "2202.99",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 20260.55,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 11553.94,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 8706.61,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-bebidas-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-bebidas-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220299-usd-2025",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2025,
+    "ncm_codigo": "2202.99",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 13.54,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 27.91,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -14.37,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-bebidas-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-beb-220299-t-2025",
+    "producto_id": "bebidas-analcoholicas",
+    "anio": 2025,
+    "ncm_codigo": "2202.99",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 19756.22,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 10563.21,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 9193.01,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-bebidas-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+        "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-bebidas-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+      "cita_ubicacion": "UN Comtrade Public API Argentina (2202.99)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-elec-271600-usd-2023",
+    "producto_id": "generacion-termoelectrica",
+    "anio": 2023,
+    "ncm_codigo": "2716.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-electricidad-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4a3a06344b0fcd0f1a47f56a2480e39b90f70e67507d8c58d1c44d18b6b1f886",
+        "cita_ubicacion": "Sin fila de exportación reportada por Argentina en UN Comtrade HS 271600 (2023)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 835.86,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-electricidad-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4a3a06344b0fcd0f1a47f56a2480e39b90f70e67507d8c58d1c44d18b6b1f886",
+        "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2023, CIF: USD 835.858.615)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-electricidad-2023",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2023)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4a3a06344b0fcd0f1a47f56a2480e39b90f70e67507d8c58d1c44d18b6b1f886",
+        "cita_ubicacion": "Saldo no calculable sin exportación declarada en Comtrade HS 271600",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-electricidad-2023",
+      "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2023)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4a3a06344b0fcd0f1a47f56a2480e39b90f70e67507d8c58d1c44d18b6b1f886",
+      "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2023)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-elec-271600-usd-2024",
+    "producto_id": "generacion-termoelectrica",
+    "anio": 2024,
+    "ncm_codigo": "2716.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-electricidad-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:07f870ff0b27add807941a6d38e8c2b6a4719e1c7761fb3b5c53b88bbc7a393c",
+        "cita_ubicacion": "Sin fila de exportación reportada por Argentina en UN Comtrade HS 271600 (2024)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 520.65,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-electricidad-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:07f870ff0b27add807941a6d38e8c2b6a4719e1c7761fb3b5c53b88bbc7a393c",
+        "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2024, CIF: USD 520.652.337)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-electricidad-2024",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2024)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:07f870ff0b27add807941a6d38e8c2b6a4719e1c7761fb3b5c53b88bbc7a393c",
+        "cita_ubicacion": "Saldo no calculable sin exportación declarada en Comtrade HS 271600",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-electricidad-2024",
+      "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2024)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:07f870ff0b27add807941a6d38e8c2b6a4719e1c7761fb3b5c53b88bbc7a393c",
+      "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2024)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-elec-271600-usd-2025",
+    "producto_id": "generacion-termoelectrica",
+    "anio": 2025,
+    "ncm_codigo": "2716.00",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-electricidad-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:83e6a9b2b09593cd019aee269d667690b85e1b699818fc8496e7d4c48afdd790",
+        "cita_ubicacion": "Sin fila de exportación reportada por Argentina en UN Comtrade HS 271600 (2025)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 543.64,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-electricidad-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:83e6a9b2b09593cd019aee269d667690b85e1b699818fc8496e7d4c48afdd790",
+        "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2025, CIF: USD 543.642.235)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-electricidad-2025",
+        "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2025)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:83e6a9b2b09593cd019aee269d667690b85e1b699818fc8496e7d4c48afdd790",
+        "cita_ubicacion": "Saldo no calculable sin exportación declarada en Comtrade HS 271600",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-electricidad-2025",
+      "fuente": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2025)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:83e6a9b2b09593cd019aee269d667690b85e1b699818fc8496e7d4c48afdd790",
+      "cita_ubicacion": "UN Comtrade Public API Argentina HS 271600 (2025)",
+      "confianza": "alta"
+    }
   }
 ]

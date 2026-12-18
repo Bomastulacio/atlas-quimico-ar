@@ -615,10 +615,10 @@
     "departamento_id": "02028",
     "provincia_id": "02",
     "nombre": "Comuna 4",
-    "tipo_zona": "polo_industrial",
+    "tipo_zona": "mixto",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Barrio de Barracas (Dr. Juan F. Salom 651/657): sede de la planta industrial farmacéutica y dermocosmética de Biosintex S.A."
+    "nota_cobertura": "Polo industrial mixto en Barracas, Nueva Pompeya y Costanera Sur: Biosintex S.A. (farma), Coca-Cola FEMSA de Buenos Aires S.A. (Planta Alcorta) y Central Costanera S.A. (1.789 MW térmicos), verificados con BCRA, cartografía oficial IGN y SEC Form 20-F FY2025."
   },
   {
     "departamento_id": "02049",
@@ -637,5 +637,14 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Barrio de Villa Soldati (Av. F. Fernández de la Cruz 4365, Polo Farmacéutico Sur): planta industrial GMP de Química Montpellier S.A. (Grupo Bagó)."
+  },
+  {
+    "departamento_id": "02014",
+    "provincia_id": "02",
+    "nombre": "Comuna 2",
+    "tipo_zona": "energetico",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Complejo termoeléctrico Puerto (Puerto Nuevo y Nuevo Puerto, 1.747 MW en ciclo combinado y turbinas de vapor) de Central Puerto S.A. en Av. Tomás A. Edison 2701, verificado con Form 20-F FY2025 ante SEC EDGAR y padrón Secretaría de Energía CKAN."
   }
 ]

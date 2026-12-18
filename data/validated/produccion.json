@@ -2416,5 +2416,67 @@
       "cita_ubicacion": "INYM Estadísticas cierre anual 2024",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-bebidas-nac-2025",
+    "producto_id": "bebidas-analcoholicas",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "kof-sec-20f-2025",
+        "fuente": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+        "cita_ubicacion": "Sin serie nacional pública conciliada en m³; como referencia auditada, solo Coca-Cola FEMSA Argentina vendió 178,8 M cajas unidad (~1.015.226 m³) en 2025 según Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "kof-sec-20f-2025",
+      "fuente": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+      "cita_ubicacion": "KOF Form 20-F FY2025 (operaciones Argentina 178,8 M cajas unidad; sin serie nacional unificada INDEC EPI en m³)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-termo-nac-2025",
+    "producto_id": "generacion-termoelectrica",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 75239,
+      "unidad": "GWh",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4B pp. 115-118 (citando CAMMESA): 75.239 GWh generación térmica nacional en 2025 (52,7% de la oferta SADI, 96% a gas natural)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4B pp. 115-118 (fuente primaria CAMMESA 2025: 75.239 GWh térmicos sobre 141.249 GWh demanda SADI)",
+      "confianza": "alta"
+    }
   }
 ]

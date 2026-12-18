@@ -3056,5 +3056,159 @@
     "hash": "sha256:a78e4f52baaf8112c23d88f2f3bd8e41400c01ade4bcb54a8f3df2852f58b9c8",
     "archivo_raw": null,
     "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"BIOSINTEX S.A.\", CUIT 30-70841203-8."
+  },
+  {
+    "fuente_id": "bcra-cuit-coca-cola-femsa-ba",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: COCA COLA FEMSA DE BUENOS AIRES S A (CUIT 30-52539008-6)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30525390086",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:22d4ad5350a3aa3c6456b3e0c239ce931b2b307026c8c7b8cb4afa6d60578dda",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"COCA COLA FEMSA DE BUENOS AIRES S A\", CUIT 30-52539008-6."
+  },
+  {
+    "fuente_id": "bcra-cuit-central-costanera-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: CENTRAL COSTANERA S.A. (CUIT 30-65225424-8)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30652254248",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:73fe8abeeb95fc889da315aaa781513b835030e1ab88b5bc0f58175328013c68",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista en API oficial BCRA (HTTP 200, módulo-11 válido): denominacion=\"CENTRAL COSTANERA S.A.\", CUIT 30-65225424-8."
+  },
+  {
+    "fuente_id": "kof-sec-20f-2025",
+    "nombre": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+    "organismo": "U.S. SEC EDGAR / Coca-Cola FEMSA, S.A.B. de C.V. (NYSE: KOF)",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+    "archivo_raw": null,
+    "notas": "Reporte anual auditado FY2025 (presentado 16/04/2026): 2 plantas en Argentina (Alcorta en CABA y Monte Grande en PBA), 318.210 miles de cajas unidad/año de capacidad instalada país (46,2% utilización) y 178,8 millones de cajas unidad vendidas en 2025 (168,3 M en 2024)."
+  },
+  {
+    "fuente_id": "kof-web-2026",
+    "nombre": "Portal corporativo oficial Coca-Cola FEMSA",
+    "organismo": "Coca-Cola FEMSA, S.A.B. de C.V.",
+    "tipo": "empresa",
+    "url": "https://coca-colafemsa.com/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:69e458679b55f3b110b16969312cc8fc5d7ba9828bebba342109c0ede49b197d",
+    "archivo_raw": null,
+    "notas": "Sitio corporativo oficial de Coca-Cola FEMSA (operaciones Argentina y logotipo oficial)."
+  },
+  {
+    "fuente_id": "central-costanera-web-2026",
+    "nombre": "Portal corporativo oficial Central Costanera S.A.",
+    "organismo": "Central Costanera S.A. (Grupo Central Puerto)",
+    "tipo": "empresa",
+    "url": "https://www.centralcostanera.com/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:5334c20fe3bd08844b47c8e5200e44c7dfef5d9aa521c12d688c73b21f3a20bc",
+    "archivo_raw": null,
+    "notas": "Sitio institucional oficial de Central Costanera S.A. (1.789 MW instalados, 3.947 GWh generados en 2025, Av. España 3301, Costanera Sur, Comuna 4, CABA)."
+  },
+  {
+    "fuente_id": "se-ckan-centrales-generacion-2026",
+    "nombre": "Padrón georreferenciado de Centrales de Generación Eléctrica (Secretaría de Energía CKAN)",
+    "organismo": "Secretaría de Energía de la Nación (datos.energia.gob.ar)",
+    "tipo": "oficial",
+    "url": "https://datos.energia.gob.ar/dataset/9e32300b-343f-41ac-adce-2566c62721ae/resource/f397bbf6-989e-4688-988f-f0d8ea6a9317/download/generacion_electrica_centrales_de_generacion.csv",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:83c21eb3085137fde9457576cce35048311f9b50304971f067717616ff36e35d",
+    "archivo_raw": null,
+    "notas": "CSV oficial de centrales conectadas al MEM/SADI (fuente CAMMESA): confirma Nuevo Puerto/Puerto Nuevo en Comuna 2 (-34.57171, -58.38211) y Central Costanera en Comuna 4 (-34.62485, -58.33971)."
+  },
+  {
+    "fuente_id": "georef-ign-alcorta-2026",
+    "nombre": "Normalización Georef IGN: Av. Amancio Alcorta 3570 (Comuna 4, CABA)",
+    "organismo": "Instituto Geográfico Nacional (IGN · API Georef v2.0)",
+    "tipo": "oficial",
+    "url": "https://apis.datos.gob.ar/georef/api/direcciones?direccion=Av.%20Amancio%20Alcorta%203570&provincia=02",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:7ff32d5486496e7de4a3a71e5523c248c006d1d0fa342979c1283ed464ec07fe",
+    "archivo_raw": null,
+    "notas": "Georreferenciación oficial IGN para Planta Alcorta de Coca-Cola FEMSA: Comuna 4 (02028), lat -34.65344, lon -58.40974."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-bebidas-2023",
+    "nombre": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2023)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:9a5c351944e74161a6f30433f6464f46c658497370b6f4292d8aa20e68c78d67",
+    "archivo_raw": null,
+    "notas": "Comercio exterior anual oficial de Argentina para aguas azucaradas/gaseosas (HS 2202.10) y demás bebidas analcohólicas (HS 2202.99) en 2023."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-bebidas-2024",
+    "nombre": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2024)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:ba2de204feab9fe84af5c12a8082ad217b89b525eeb8dec94bad53f677abe339",
+    "archivo_raw": null,
+    "notas": "Comercio exterior anual oficial de Argentina para aguas azucaradas/gaseosas (HS 2202.10) y demás bebidas analcohólicas (HS 2202.99) en 2024."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-bebidas-2025",
+    "nombre": "UN Comtrade Public API: Argentina HS 220210 y 220299 (2025)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=220210,220299",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:7b9908c06cb75e48f72d3cbc726afc51818e152d6bfa088a8713bb012e92f6a8",
+    "archivo_raw": null,
+    "notas": "Comercio exterior anual oficial de Argentina para aguas azucaradas/gaseosas (HS 2202.10) y demás bebidas analcohólicas (HS 2202.99) en 2025."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-electricidad-2023",
+    "nombre": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2023)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:4a3a06344b0fcd0f1a47f56a2480e39b90f70e67507d8c58d1c44d18b6b1f886",
+    "archivo_raw": null,
+    "notas": "Comercio exterior anual oficial de Argentina para energía eléctrica (HS 2716.00) en 2023 (importaciones CIF USD 835,86 M)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-electricidad-2024",
+    "nombre": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2024)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:07f870ff0b27add807941a6d38e8c2b6a4719e1c7761fb3b5c53b88bbc7a393c",
+    "archivo_raw": null,
+    "notas": "Comercio exterior anual oficial de Argentina para energía eléctrica (HS 2716.00) en 2024 (importaciones CIF USD 520,65 M)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-electricidad-2025",
+    "nombre": "UN Comtrade Public API: Argentina HS 271600 Energía Eléctrica (2025)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=271600",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:83e6a9b2b09593cd019aee269d667690b85e1b699818fc8496e7d4c48afdd790",
+    "archivo_raw": null,
+    "notas": "Comercio exterior anual oficial de Argentina para energía eléctrica (HS 2716.00) en 2025 (importaciones CIF USD 543,64 M)."
+  },
+  {
+    "fuente_id": "epa-ap42-ch3-gas-turbines",
+    "nombre": "US EPA AP-42 Vol. I, Cap. 3, Sec. 3.1: Stationary Gas Turbines",
+    "organismo": "U.S. Environmental Protection Agency (US EPA)",
+    "tipo": "tecnica",
+    "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c03s01.pdf",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:f637c092a04944834b98fd5680d1229b7381b13bb673ce6d748b2c2bc30c148b",
+    "archivo_raw": null,
+    "notas": "Guía técnica US EPA AP-42 Sección 3.1 para turbinas de gas estacionarias a gas natural y gasoil N° 2 (quemadores Dry Low NOx, factores de emisión y ciclo combinado)."
   }
 ]

@@ -1972,5 +1972,47 @@
       "cita_ubicacion": "biosintex.com.ar (planta Salom 651/657, Barracas, Comuna 4, CABA) · Verificación CUIT 30-70841203-8 vía API oficial BCRA (bcra-cuit-biosintex-sa)",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "coca-cola-femsa-ba",
+    "razon_social": "Coca-Cola FEMSA de Buenos Aires S.A.",
+    "cuit": "30-52539008-6",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://coca-colafemsa.com/",
+    "hechos_verificables": "Subsidiaria embotelladora argentina de Coca-Cola FEMSA, S.A.B. de C.V. (NYSE: KOF). Opera dos plantas en el AMBA (Planta Alcorta en Nueva Pompeya, Comuna 4, CABA, y Planta Monte Grande en PBA) con una capacidad instalada auditada total en Argentina de 318,21 millones de cajas unidad/año (~1,807 millones de m³/año, utilización anual 46,2%) y ventas de 178,8 millones de cajas unidad (~1,015 millones de m³) en 2025 según Form 20-F FY2025 ante SEC EDGAR.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "kof-sec-20f-2025",
+      "fuente": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+      "cita_ubicacion": "KOF Form 20-F FY2025 (capacidad 318.210 miles cajas unidad, ventas 178,8 M cajas unidad, Planta Alcorta CABA) + padrón BCRA CUIT 30-52539008-6",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "central-costanera-sa",
+    "razon_social": "Central Costanera S.A.",
+    "cuit": "30-65225424-8",
+    "empresa_matriz_id": "central-puerto-sa",
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": 71.94,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.centralcostanera.com/",
+    "hechos_verificables": "Generadora termoeléctrica controlada en un 71,94% por Central Puerto S.A. (vía Proener S.A.U. al 31/12/2025; adquirida a Enel Argentina en febrero de 2023; cotizante BYMA: CECO2). Opera el Complejo Costanera en Costanera Sur (Comuna 4, CABA) con 1.789 MW instalados (ciclos combinados Mitsubishi 851 MW y Siemens 277 MW más 4 turbogrupos a vapor de 661 MW) y una generación auditada de 3.947 GWh en 2025 (4.638 GWh en 2024) según Form 20-F FY2025 de Central Puerto.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Items 4 y 5 (71,94% vía Proener S.A.U., 1.789 MW, 3.947 GWh en 2025) + centralcostanera.com + padrón BCRA CUIT 30-65225424-8",
+      "confianza": "alta"
+    }
   }
 ]

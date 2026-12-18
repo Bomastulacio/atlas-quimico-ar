@@ -3653,5 +3653,116 @@
       "cita_ubicacion": "Georef IGN SALOM 651, Comuna 4 (-34.6505, -58.3812) · biosintex.com.ar",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "kof-alcorta-caba",
+    "empresa_id": "coca-cola-femsa-ba",
+    "producto_id": "bebidas-analcoholicas",
+    "provincia_id": "02",
+    "departamento_id": "02028",
+    "nombre": "Planta Alcorta (Coca-Cola FEMSA)",
+    "localidad": "Nueva Pompeya, Comuna 4 (Av. Amancio Alcorta 3570)",
+    "lat": -34.65344,
+    "lon": -58.40974,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "kof-sec-20f-2025",
+        "fuente": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+        "cita_ubicacion": "KOF Form 20-F FY2025 publica la capacidad agregada país de sus 2 plantas (318,21 M cajas unidad/año = 1,807 M m³/año) sin desglosar Alcorta individualmente",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "kof-sec-20f-2025",
+      "fuente": "Coca-Cola FEMSA, S.A.B. de C.V. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/910631/000162828026025313/kof-20251231.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:67ca6f56b2e7793630ec71d4bd960a551a86386950dd2b4145df61e46252d7ae",
+      "cita_ubicacion": "KOF Form 20-F FY2025 (Alcorta bottling plant, agua de red municipal) + Georef IGN AV AMANCIO ALCORTA 3570, Comuna 4 (-34.65344, -58.40974)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "central-puerto-complejo-puerto-caba",
+    "empresa_id": "central-puerto-sa",
+    "producto_id": "generacion-termoelectrica",
+    "provincia_id": "02",
+    "departamento_id": "02014",
+    "nombre": "Complejo Puerto (Puerto Nuevo y Nuevo Puerto)",
+    "localidad": "Puerto Nuevo, Comuna 2 (Av. Tomás A. Edison 2701)",
+    "lat": -34.57171,
+    "lon": -58.38211,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1747,
+      "unidad": "MW",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (Puerto Nuevo 589 MW + Nuevo Puerto 360 MW + CC Puerto GE 798 MW = 1.747 MW; generación 4.936 GWh en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (1.747 MW, 246.475 m², Dársena E) + SE CKAN CSV NPUE Comuna 2 (-34.57171, -58.38211)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "central-costanera-caba",
+    "empresa_id": "central-costanera-sa",
+    "producto_id": "generacion-termoelectrica",
+    "provincia_id": "02",
+    "departamento_id": "02028",
+    "nombre": "Complejo Termoeléctrico Central Costanera",
+    "localidad": "Costanera Sur, Comuna 4 (Av. España 3301)",
+    "lat": -34.62485,
+    "lon": -58.33971,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1789,
+      "unidad": "MW",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "cepu-sec-20f-2025",
+        "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+        "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+        "fecha_descarga": "2026-12-02",
+        "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+        "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 & centralcostanera.com (CC Mitsubishi 851 MW + CC Siemens 277 MW + 4 TV 661 MW = 1.789 MW; generación 3.947 GWh en 2025)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "cepu-sec-20f-2025",
+      "fuente": "Central Puerto S.A. Form 20-F Annual Report (FY2025)",
+      "url": "https://www.sec.gov/Archives/edgar/data/1717161/000129281426002446/cepuform20f_2025.htm",
+      "fecha_descarga": "2026-12-02",
+      "hash": "sha256:85172894a58f935fc6025bd112d9c6ddbd1cf1d8878581da0507e429e60d0c4e",
+      "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 (1.789 MW, Av. España 3301) + SE CKAN CSV COST Comuna 4 (-34.62485, -58.33971)",
+      "confianza": "alta"
+    }
   }
 ]
