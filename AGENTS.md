@@ -21,6 +21,7 @@ Este archivo define las reglas operativas obligatorias para cualquier agente o c
 - **Checklist territorial y de ingesta (preferir `npm run data:ingest`):**
   1. Usar `npm run data:ingest -- <spec.json> --dry-run --emit-sql <sql>` para validar atómicamente las 14 tablas, `productos_zonas` 1:1, `unidades_planta`, shards IGN (`activo`) y `CACHE_VERSION` en `src/lib/useProvinceDeptGeo.ts`.
   2. Registrar especialidad y proceso preferido en `src/lib/plantActivity.ts` y logo PNG oficial vía `npm run data:logos`.
+  3. Integrar cada nueva cadena en la navegación y grafos transversales: clasificarla en `AGRO_PRODUCTS` / `DISPLAY_ALIASES` (`src/lib/b2bGraphLayout.ts`) para evitar fugas entre ecosistemas B2B o nombres truncados, sumarla a los troncos de `/comparar` (`getCadenaValorTransversalData` en `src/data/index.ts`) y actualizar el subtítulo de su rubro en `CATEGORIA_META` (`src/components/ProcessDeckPreview.tsx`).
 - **Conversión desde otros formatos (sin llenar el disco local):** si una fuente oficial se obtiene en **CSV, Excel, PDF, API JSON o texto de una página web**, el flujo obligatorio es:
   1. Descargar en memoria, calcular su hash `sha256:<64 hex>` y archivar el crudo en el **bucket privado de Supabase Storage** (`storage://atlas-raw-sources/<fuente_id>/<archivo>`) sin acumular PDFs/Excels pesados en `data/raw/` local.
   2. Extraer y normalizar las filas al esquema relacional (validando con Pydantic + los 6 verificadores químicos + Agente 3).
