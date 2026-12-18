@@ -1351,5 +1351,71 @@
       "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "azucar-cana-cristalizacion",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre": "Ingenio azucarero integrado (evaporación y cristalización al vacío)",
+    "ruta_tecnologica": "Extracción en tándem de molinos + clarificación cal/SO2 + evaporación 5 efectos + cristalización al vacío (3 masas A/B/C) + centrifugación",
+    "reaccion_global": "Caña (1.000 kg) + Agua imbib. (280 kg) -> Azúcar C12H22O11 (108 kg) + Bagazo (280 kg) + Melaza (38 kg) + Cachaza (31,5 kg) + Condensados (824 kg)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 0.34,
+      "unidad": "t vapor/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Sugar manufacturing: vapor específico 300-420 kg/t caña",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Extracción de sacarosa desde caña fresca (14 °Brix), purificación térmico-química a pH 7,0-7,2, concentración multiefecto hasta 65 °Brix, cristalización al vacío en tachos (65 °C, 0,18 bar) y centrifugación de cristales separando melaza final hacia bioetanol.",
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Section 9.10.1.1 Sugarcane Processing (pp. 9.10.1.1-1 to 9.10.1.1-5)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre": "Cogeneración térmica y eléctrica de alta presión con bagazo (CHP)",
+    "ruta_tecnologica": "Caldera acuotubular de alta presión (67 bar, 490 °C) + depuración BAT 26 + turbogenerador CEST extracción-condensación",
+    "reaccion_global": "(C6H10O5)n + 6n O2 -> 6n CO2 (biogénico) + 5n H2O + Vapor (67 bar, 490 °C) -> 340 kg vapor proceso + 90-120 kWh/t caña",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 7.7,
+      "unidad": "MJ/kg bagazo PCI",
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-bagasse-18",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+        "cita_ubicacion": "US EPA AP-42 Section 1.8 Bagasse Combustion in Sugar Mills: 45-55% moisture, 3.000-4.000 Btu/lb (7,0-9,3 MJ/kg)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Aprovechamiento energético del bagazo residual (50% humedad, PCI 7,7 MJ/kg) en calderas acuotubulares de alta presión para suministrar vapor de proceso a 2,0 bar al ingenio e inyectar electricidad renovable excedente al SADI.",
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-bagasse-18",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+      "cita_ubicacion": "US EPA AP-42 Section 1.8 & EU LCP BREF BAT 26 (calderas de biomasa)",
+      "confianza": "alta"
+    }
   }
 ]

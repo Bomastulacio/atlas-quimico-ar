@@ -406,6 +406,19 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "sha256": "sha256:cbfb78a305ade7122338e511ea52051e1544b2d831572252b9554a0873e088f7",
     "sourceLabel": "Estudio Atlas Químico",
     "sourceUrl": "local://studio/lacteos-leche-polvo"
+  },
+  "azucar-cana-cogeneracion": {
+    "productoId": "azucar-cana-cogeneracion",
+    "nombre": "Azúcar de caña y cogeneración con bagazo",
+    "webp": "/images/productos/azucar-cana-cogeneracion.webp",
+    "png": "/images/productos/azucar-cana-cogeneracion.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Cristales de azúcar blanco refinado y demerara junto a bagazo fibroso seco y segmento de caña de azúcar",
+    "sha256": "sha256:8728e2b35a690e9776e417723c8977722d10ada79fd95e6b756a181660dc54ce",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/azucar-cana-cogeneracion"
   }
 };
 

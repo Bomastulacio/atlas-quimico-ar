@@ -1384,5 +1384,77 @@
       "cita_ubicacion": "Adecoagro Form 20-F FY2025 (agro-20251231.htm) — Item 4.B Dairy Business: Morteros & Chivilcoy",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-azucar-jujuy-ledesma",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "38",
+    "departamento_id": "38035",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ledesma-web-2026",
+      "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+      "url": "https://www.ledesma.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+      "cita_ubicacion": "ledesma.com.ar — Complejo Agroindustrial Ledesma, Libertador Gral. San Martín, Jujuy",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-azucar-salta-oran",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "66",
+    "departamento_id": "66126",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "seaboard-sec-10k-2025",
+      "fuente": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+      "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+      "cita_ubicacion": "SEC Form 10-K FY2025 Seaboard Corp (Item 1, Other Business — SERA Argentina)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-azucar-tucuman-monteros",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "departamento_id": "90070",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "arcor-web-2026",
+      "fuente": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+      "url": "https://www.arcor.com/ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+      "cita_ubicacion": "arcor.com/ar — División Agronegocios, Ingenio La Providencia (Río Seco, Tucumán)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-azucar-tucuman-cruz-alta",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "departamento_id": "90014",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "balcanes-web-2026",
+      "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+      "url": "https://www.balcanes.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+      "cita_ubicacion": "balcanes.com.ar — Complejo Industrial La Florida, Depto. Cruz Alta, Tucumán",
+      "confianza": "alta"
+    }
   }
 ]

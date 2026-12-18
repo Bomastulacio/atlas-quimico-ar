@@ -21,9 +21,9 @@
       "hash": "sha256:fc8120130c0a3468a6a573c4c16ed11dd28c6f22292c9993627b25ba068d0860"
     },
     "departamentos_activos.geojson": {
-      "departamentos": 61,
-      "bytes": 60282,
-      "hash": "sha256:5021997ac7e61265f73d9aaedbcad57530a7ab1051fa2fd6abe1c5350b93a64d"
+      "departamentos": 64,
+      "bytes": 65477,
+      "hash": "sha256:43af50bb5ccc02f5ef0713a95ffef8d4232117ed7f34a462677bfe2744448806"
     }
   },
   "departamentos_oficial": {

@@ -3209,5 +3209,153 @@
       "cita_ubicacion": "savencia-fd.com.ar — Planta Industrial Bella Italia (Sucesores de Alfredo Williner S.A. / Ilolay)",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "ledesma-libertador-jujuy",
+    "empresa_id": "ledesma-saai",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "38",
+    "departamento_id": "38035",
+    "nombre": "Complejo Agroindustrial Ledesma (Ingenio Ledesma)",
+    "localidad": "Libertador General San Martín",
+    "lat": -23.8275,
+    "lon": -64.79,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ledesma-web-2026",
+        "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+        "url": "https://www.ledesma.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+        "cita_ubicacion": "ledesma.com.ar — Capacidad nominal exacta de diseño no publicada en web abierta; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ledesma-web-2026",
+      "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+      "url": "https://www.ledesma.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+      "cita_ubicacion": "ledesma.com.ar — Complejo Agroindustrial Ledesma, Libertador Gral. San Martín, Jujuy",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "seaboard-ingenio-tabacal",
+    "empresa_id": "seaboard-energias-renovables-srl",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "66",
+    "departamento_id": "66126",
+    "nombre": "Ingenio y Refinería San Martín del Tabacal (Seaboard)",
+    "localidad": "El Tabacal, Hipólito Yrigoyen",
+    "lat": -23.2536,
+    "lon": -64.2442,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 250000,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "seaboard-sec-10k-2025",
+        "fuente": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+        "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+        "cita_ubicacion": "SEC Form 10-K FY2025 Seaboard Corp: annual production capacity ~250,000 metric tons of sugar (3 Mt/yr cane crush)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "seaboard-sec-10k-2025",
+      "fuente": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+      "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+      "cita_ubicacion": "SEC Form 10-K FY2025 Seaboard Corp y seaboard.com.ar (RN 50 Km 6,5, Orán, Salta)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "arcor-ingenio-la-providencia",
+    "empresa_id": "arcor-saic",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "departamento_id": "90070",
+    "nombre": "Ingenio La Providencia (Arcor Agronegocios)",
+    "localidad": "Río Seco, Monteros",
+    "lat": -27.2725,
+    "lon": -65.5578,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "arcor-web-2026",
+        "fuente": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+        "url": "https://www.arcor.com/ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+        "cita_ubicacion": "arcor.com/ar — Sin capacidad nominal anual explícita en home corporativa descargada; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "arcor-web-2026",
+      "fuente": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+      "url": "https://www.arcor.com/ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+      "cita_ubicacion": "arcor.com/ar — Ingenio La Providencia, Río Seco, Depto. Monteros, Tucumán",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "los-balcanes-ingenio-la-florida",
+    "empresa_id": "los-balcanes-sa",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "departamento_id": "90014",
+    "nombre": "Ingenio La Florida (Compañía Azucarera Los Balcanes)",
+    "localidad": "La Florida, Cruz Alta",
+    "lat": -26.814,
+    "lon": -65.084,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "balcanes-web-2026",
+        "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+        "url": "https://www.balcanes.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+        "cita_ubicacion": "balcanes.com.ar — Capacidad nominal exacta no publicada en web abierta; declarado sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "balcanes-web-2026",
+      "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+      "url": "https://www.balcanes.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+      "cita_ubicacion": "balcanes.com.ar — Complejo Industrial La Florida, Depto. Cruz Alta, Tucumán",
+      "confianza": "alta"
+    }
   }
 ]

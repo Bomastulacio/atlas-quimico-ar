@@ -6730,5 +6730,335 @@
       "cita_ubicacion": "EU FDM BREF (EUR 29978 EN, 2019) — Capítulo Dairies: evaporación MVR/TVR, secado spray y suero",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "azu-c1",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "origen_paso_id": "azu-p1",
+    "destino_paso_id": "azu-p2",
+    "corriente_nombre": "Jugo mezclado (14 °Brix)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1000,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "azu-c2",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "origen_paso_id": "azu-p2",
+    "destino_paso_id": "azu-p3",
+    "corriente_nombre": "Jugo clarificado (pH 7,0)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 970,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "azu-c3",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "origen_paso_id": "azu-p3",
+    "destino_paso_id": "azu-p4",
+    "corriente_nombre": "Meladura concentrada (65 °Brix)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 209,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "azu-c4",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "origen_paso_id": "azu-p4",
+    "destino_paso_id": "azu-p5",
+    "corriente_nombre": "Masa cocida cristalina (92-95 °Brix)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 147,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "azu-c5",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "origen_paso_id": "azu-p3",
+    "destino_paso_id": "azu-p1",
+    "corriente_nombre": "Condensado caliente a imbibición",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "dato",
+      "valor": 280,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cog-c1",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "origen_paso_id": "cog-p1",
+    "destino_paso_id": "cog-p2",
+    "corriente_nombre": "Bagazo húmedo dosificado (50% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 280,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-bagasse-18",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-bagasse-18",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+      "cita_ubicacion": "US EPA AP-42 Sec. 1.8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cog-c2",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "origen_paso_id": "cog-p2",
+    "destino_paso_id": "cog-p3",
+    "corriente_nombre": "Gases de combustión con cenizas",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1323,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC Best Available Techniques Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU LCP BREF BAT 26",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC Best Available Techniques Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF BAT 26",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cog-c3",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "origen_paso_id": "cog-p2",
+    "destino_paso_id": "cog-p4",
+    "corriente_nombre": "Vapor sobrecalentado (67 bar, 490 °C)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 619,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-bagasse-18",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-bagasse-18",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+      "cita_ubicacion": "US EPA AP-42 Sec. 1.8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cog-c4",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "origen_paso_id": "cog-p4",
+    "destino_paso_id": "cog-p5",
+    "corriente_nombre": "Vapor a condensador (0,09 bar)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 279,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "cog-c5",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "origen_paso_id": "cog-p5",
+    "destino_paso_id": "cog-p2",
+    "corriente_nombre": "Agua de alimentación desaireada (78 bar)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "dato",
+      "valor": 638,
+      "unidad": "kg/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF",
+      "confianza": "alta"
+    }
   }
 ]

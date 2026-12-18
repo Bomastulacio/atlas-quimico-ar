@@ -9794,5 +9794,625 @@
       "cita_ubicacion": "UN Comtrade API v1 — Argentina 2024 HS 0404 (Lactosuero, WPC y permeado)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-azucar-170199-2025-usd",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2025,
+    "ncm_codigo": "1701.99",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 140.76,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170199 flow=X primaryValue=140.755.790 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.15,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170199 flow=M primaryValue=149.011 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 140.61,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170199 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-azucar-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 1701.99",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170199-2025-vol",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2025,
+    "ncm_codigo": "1701.99",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 290621,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170199 flow=X netWgt=290.620.531 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 164,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170199 flow=M netWgt=164.201 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 290457,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170199 saldo físico X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-azucar-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 1701.99",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170199-2024-usd",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2024,
+    "ncm_codigo": "1701.99",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 110.44,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170199 flow=X primaryValue=110.435.787 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.27,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170199 flow=M primaryValue=274.506 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 110.17,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170199 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-azucar-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 1701.99",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170199-2024-vol",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2024,
+    "ncm_codigo": "1701.99",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 199546,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170199 flow=X netWgt=199.545.588 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170199 flow=M netWgt nulo",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170199 saldo físico omitido por imp netWgt nulo",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-azucar-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 1701.99",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170199-2023-usd",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2023,
+    "ncm_codigo": "1701.99",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 23.14,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-azucar-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+        "cita_ubicacion": "UN Comtrade AR 2023 HS 170199 flow=X primaryValue=23.140.191 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.58,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-azucar-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+        "cita_ubicacion": "UN Comtrade AR 2023 HS 170199 flow=M primaryValue=581.074 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 22.56,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-azucar-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+        "cita_ubicacion": "UN Comtrade AR 2023 HS 170199 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-azucar-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2023 HS 1701.99",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170114-2025-usd",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2025,
+    "ncm_codigo": "1701.14",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 20.36,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170114 flow=X primaryValue=20.359.500 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.18,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170114 flow=M primaryValue=179.610 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 20.18,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170114 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-azucar-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 1701.14",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170114-2025-vol",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2025,
+    "ncm_codigo": "1701.14",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 31553,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170114 flow=X netWgt=31.553.150 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 132,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170114 flow=M netWgt=132.275 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 31421,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-azucar-2025",
+        "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+        "cita_ubicacion": "UN Comtrade AR 2025 HS 170114 saldo físico X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-azucar-2025",
+      "fuente": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2025 HS 1701.14",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170114-2024-usd",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2024,
+    "ncm_codigo": "1701.14",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 49.37,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170114 flow=X primaryValue=49.368.349 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.24,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170114 flow=M primaryValue=237.148 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 49.13,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170114 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-azucar-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 1701.14",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170114-2024-vol",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2024,
+    "ncm_codigo": "1701.14",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 78412,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170114 flow=X netWgt=78.411.500 kg",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 190,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170114 flow=M netWgt=190.230 kg",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 78222,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-azucar-2024",
+        "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+        "cita_ubicacion": "UN Comtrade AR 2024 HS 170114 saldo físico X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-azucar-2024",
+      "fuente": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2024 HS 1701.14",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-azucar-170114-2023-usd",
+    "producto_id": "azucar-cana-cogeneracion",
+    "anio": 2023,
+    "ncm_codigo": "1701.14",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 11.08,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-azucar-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+        "cita_ubicacion": "UN Comtrade AR 2023 HS 170114 flow=X primaryValue=11.080.466 USD",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 0.25,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-azucar-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+        "cita_ubicacion": "UN Comtrade AR 2023 HS 170114 flow=M primaryValue=253.348 USD",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": 10.83,
+      "unidad": "M USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-azucar-2023",
+        "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+        "cita_ubicacion": "UN Comtrade AR 2023 HS 170114 saldo X-M",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-azucar-2023",
+      "fuente": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+      "cita_ubicacion": "UN Comtrade API v1 Argentina 2023 HS 1701.14",
+      "confianza": "alta"
+    }
   }
 ]

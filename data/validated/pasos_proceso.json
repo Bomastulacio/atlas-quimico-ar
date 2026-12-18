@@ -13488,5 +13488,659 @@
       "cita_ubicacion": "Tetra Pak Dairy Processing Handbook — Capítulos Whey Processing y Cheese",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "azu-p1",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "orden": 1,
+    "nombre": "Preparación y extracción en tándem de molinos con imbibición",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "30-35 (agua 75)",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Caña de azúcar fresca (~13,2% sacarosa)",
+        "cantidad": 1000,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Jugo mezclado (~14 °Brix, pH 5,2)",
+        "cantidad": 1000,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de imbibición caliente (75 °C)",
+        "cantidad": 280,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Bagazo húmedo (50% H2O hacia caldera)",
+        "cantidad": 280,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Milling & imbibition",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Picadoras rotativas y desfibradora rompen las celdas de la caña; el tándem de 5-6 molinos extrae >95% de la sacarosa con imbibición en contracorriente y descarga bagazo fibroso hacia cogeneración.",
+    "pos_x": 100,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Milling & imbibition",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "azu-p2",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "orden": 2,
+    "nombre": "Sulfitación, encalado, calentamiento y clarificación continua",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "SO2 + H2O + Ca(OH)2 -> CaSO3(s) + 2 H2O · 3 Ca(OH)2 + 2 H3PO4 -> Ca3(PO4)2(s) + 6 H2O",
+    "temperatura_c": "103-105 -> 96",
+    "presion_bar": "1,0-1,5",
+    "reactivos": [
+      {
+        "especie": "Jugo mezclado (~14 °Brix)",
+        "cantidad": 1000,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Jugo clarificado (14 °Brix, pH 7,0)",
+        "cantidad": 970,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Lechada de cal Ca(OH)2 y SO2 (blanco directo)",
+        "cantidad": 1.5,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Cachaza filtrada al vacío (enmienda agrícola)",
+        "cantidad": 31.5,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Juice clarification & rotary vacuum filter",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La neutralización a pH 7,0-7,2 y calentamiento a 105 °C precipita fosfatos/sulfitos cálcicos que arrastran coloides e impiden la inversión ácida de sacarosa; el filtro rotativo separa la cachaza.",
+    "pos_x": 340,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Juice clarification & rotary vacuum filter",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "azu-p3",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "orden": 3,
+    "nombre": "Evaporación de múltiple efecto en cascada (14 -> 65 °Brix)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Jugo clarificado (970 kg, 14 °Brix) + Q_vapor -> Meladura (209 kg, 65 °Brix) + Condensados vegetales (761 kg)",
+    "temperatura_c": "120 -> 56",
+    "presion_bar": "2,0 -> 0,18",
+    "reactivos": [
+      {
+        "especie": "Jugo clarificado (14 °Brix)",
+        "cantidad": 970,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Meladura / jarabe concentrado (65 °Brix)",
+        "cantidad": 209,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor de escape turbina (2,0 bar, 120 °C)",
+        "cantidad": 340,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Condensados vegetales recuperados a caldera/imbibición",
+        "cantidad": 761,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 0.34,
+      "unidad": "t vapor/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF — Multiple-effect evaporation and vapour bleeding",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tren de 4 a 5 efectos Roberts o película descendente en vacío creciente que remueve ~78,5% del agua aprovechando el calor latente de cada efecto y extrayendo vapor vegetal hacia calentadores y tachos.",
+    "pos_x": 580,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF — Multiple-effect evaporation and vapour bleeding",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "azu-p4",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "orden": 4,
+    "nombre": "Cristalización al vacío en tachos (3 masas A / B / C)",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "Meladura (65 °Brix) -> Masa cocida cristalina (92-95 °Brix) + Vapor al condensador barométrico",
+    "temperatura_c": "62-68",
+    "presion_bar": "0,15-0,20",
+    "reactivos": [
+      {
+        "especie": "Meladura concentrada (65 °Brix)",
+        "cantidad": 209,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Masa cocida cristalina equivalente (92-95 °Brix)",
+        "cantidad": 147,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor vegetal de extracción + semilla cristalina",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de tachos al condensador barométrico",
+        "cantidad": 62,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Vacuum pan crystallization",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cocimiento al vacío a baja temperatura (~65 °C) en zona metaestable de sobresaturación (S = 1,10-1,25) para hacer crecer cristales uniformes de sacarosa sin caramelización térmica.",
+    "pos_x": 820,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Vacuum pan crystallization",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "azu-p5",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "orden": 5,
+    "nombre": "Centrifugación, secado-enfriado y separación de melaza final",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "60 -> 38",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Masa cocida A / B / C (~92-95 °Brix)",
+        "cantidad": 147,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Azúcar comercial (99,5-99,8 °Pol, HS 1701)",
+        "cantidad": 108,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire de secado/enfriado + agua de lavado",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Melaza final agotada (80 °Brix hacia bioetanol)",
+        "cantidad": 38,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1997,
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Centrifugation, drying & blackstrap molasses",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Centrífugas batch automáticas (1.000-1.200 rpm) separan cristales de azúcar blanco/crudo de la miel; el secador rotativo estabiliza la humedad (<0,08%) y la melaza agotada alimenta destilerías de bioetanol.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1997,
+      "fuente_id": "epa-ap42-sugarcane-91011",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+      "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1 — Centrifugation, drying & blackstrap molasses",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cog-p1",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "orden": 1,
+    "nombre": "Almacenamiento y alimentación dosificada de bagazo",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-35",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Bagazo húmedo de molinos (50% H2O, PCI 7,7 MJ/kg)",
+        "cantidad": 280,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Bagazo dosificado a alimentadores neumáticos",
+        "cantidad": 280,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Cintas y playa de reserva interzafra",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "dato",
+      "valor": 7.7,
+      "unidad": "MJ/kg bagazo PCI",
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-bagasse-18",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8 — Bagasse moisture 45-55%, 3.000-4.000 Btu/lb",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Transporte mecánico desde el último molino hacia tolvas dosificadoras y alimentadores neumáticos (spreader stokers), con playa de acopio para continuidad térmica durante paradas.",
+    "pos_x": 100,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-bagasse-18",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+      "cita_ubicacion": "US EPA AP-42 Sec. 1.8 — Bagasse fuel properties & spreader stokers",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cog-p2",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "orden": 2,
+    "nombre": "Combustión en caldera acuotubular de alta presión (67 bar)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "(C6H10O5)n + 6n O2 -> 6n CO2 (biogénico) + 5n H2O + ΔH (eficiencia 83% PCI)",
+    "temperatura_c": "950 -> 490 (vapor)",
+    "presion_bar": "67,0",
+    "reactivos": [
+      {
+        "especie": "Bagazo (280 kg) + aire precalentado (1.050 kg)",
+        "cantidad": 1330,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vapor vivo sobrecalentado (67 bar, 490 °C)",
+        "cantidad": 619,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de alimentación desaireada (120 °C)",
+        "cantidad": 638,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Gases de combustión + cenizas de fondo/volantes",
+        "cantidad": 1330,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 1993,
+        "fuente_id": "epa-ap42-bagasse-18",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+        "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8 — Watertube bagasse boilers",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Combustión en parrilla viajera/vibratoria con economizador y precalentador de aire (180-230 °C), generando ~2,21 kg de vapor sobrecalentado por kg de bagazo húmedo.",
+    "pos_x": 340,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 1993,
+      "fuente_id": "epa-ap42-bagasse-18",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+      "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+      "cita_ubicacion": "US EPA AP-42 Sec. 1.8 — Watertube bagasse boilers",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cog-p3",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "orden": 3,
+    "nombre": "Depuración de humos y captura de cenizas volantes (BAT 26)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "160 -> 70",
+    "presion_bar": "1,0",
+    "reactivos": [
+      {
+        "especie": "Gases húmedos cargados de ceniza volante",
+        "cantidad": 1323,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Gases depurados a chimenea (<15 mg/Nm3 PM)",
+        "cantidad": 1318,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de lavado / alta tensión ESP",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Ceniza volante y de fondo capturada (enmienda)",
+        "cantidad": 7,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2017,
+        "fuente_id": "eu-bref-lcp-2017",
+        "fuente": "EU JRC Best Available Techniques Reference Document for Large Combustion Plants (LCP BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+        "cita_ubicacion": "EU LCP BREF BAT 26 — Biomass dust BAT-AEL 2-15 mg/Nm3 at 6% O2",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tren de multiciclón mecánico seguido de precipitador electrostático (ESP) o lavador húmedo Venturi conforme a EU LCP BREF BAT 26 para controlar material particulado.",
+    "pos_x": 580,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2017,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC Best Available Techniques Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU LCP BREF BAT 26 — Biomass dust BAT-AEL 2-15 mg/Nm3 at 6% O2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cog-p4",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "orden": 4,
+    "nombre": "Expansión en turbogenerador CEST (extracción-condensación)",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": "Vapor 67 bar/490 °C (619 kg) -> Vapor proceso 2,0 bar (340 kg) + Condensación (279 kg) + 90-120 kWh",
+    "temperatura_c": "490 -> 125 / 45",
+    "presion_bar": "67 -> 2,0 / 0,09",
+    "reactivos": [
+      {
+        "especie": "Vapor vivo sobrecalentado (67 bar, 490 °C)",
+        "cantidad": 619,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Electricidad renovable (autoconsumo + SADI)",
+        "cantidad": 105,
+        "unidad": "kWh/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Subestación elevadora de vinculación SADI",
+        "cantidad": null,
+        "unidad": "servicio"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapor de extracción (2,0 bar) hacia evaporadores",
+        "cantidad": 340,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 0.105,
+      "unidad": "MWh/t caña",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF — Combined Heat and Power (CHP) in sugar manufacturing",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Turbina de extracción-condensación que alimenta vapor de baja presión (2,0 bar) al ingenio azucarero y genera energía eléctrica renovable con eficiencia térmica global CHP superior al 70%.",
+    "pos_x": 820,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "seaboard-ar-web-2026",
+      "fuente": "Seaboard Energías Renovables y Alimentos S.R.L.: Complejo El Tabacal y Central de Cogeneración",
+      "url": "https://www.seaboard.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4e98f507343748c6e3cd4238b7531c79d563b697cafd44ba519806a785930a4c",
+      "cita_ubicacion": "seaboard.com.ar — Central de cogeneración a bagazo 48 MW (16 MW consumo interno + excedente SADI)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cog-p5",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "orden": 5,
+    "nombre": "Condensación, desaireación y ciclo cerrado de agua de caldera",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "45 -> 110",
+    "presion_bar": "0,09 -> 78",
+    "reactivos": [
+      {
+        "especie": "Condensado turbina (279 kg) + retorno 1° efecto (325 kg)",
+        "cantidad": 604,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Agua desaireada a caldera (<7 ppb O2, 78 bar)",
+        "cantidad": 638,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Reposición desmineralizada RO (<0,2 uS/cm)",
+        "cantidad": 34,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Purga continua de caldera (3%)",
+        "cantidad": 19,
+        "unidad": "kg/t caña"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF — Condensate recovery from first evaporation effect to boilers",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El condensador de superficie, la recuperación de condensado vegetal del 1° efecto y el desaireador térmico cierran el ciclo agua-vapor minimizando el consumo de agua cruda.",
+    "pos_x": 1060,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF — Condensate recovery from first evaporation effect to boilers",
+      "confianza": "alta"
+    }
   }
 ]

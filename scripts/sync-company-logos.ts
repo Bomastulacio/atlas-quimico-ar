@@ -420,6 +420,26 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.ilolay.com.ar/', 'https://www.savencia-fd.com.ar/'],
     domain: 'ilolay.com.ar',
   },
+  'ledesma-saai': {
+    wikimediaFiles: ['File:Ledesma_argentina_textlogo.svg', 'File:Ledesma_logo.svg'],
+    webPages: ['https://www.ledesma.com.ar/'],
+    domain: 'ledesma.com.ar',
+  },
+  'seaboard-energias-renovables-srl': {
+    directUrls: [
+      'https://www.seaboardcorp.com/wp-content/uploads/2020/08/seaboard-corp-logo-dark-correct.svg',
+      'https://wordpress-341525-1053703.cloudwaysapps.com/wp-content/uploads/2020/08/seaboard-corp-logo-dark-correct.svg',
+      'https://i0.wp.com/www.seaboardcorp.com/wp-content/uploads/2015/06/sbd-globe-5577697cv1_site_icon.png?fit=270%2C270&ssl=1',
+    ],
+    webPages: ['https://www.seaboard.com.ar/', 'https://www.seaboardcorp.com/'],
+    domain: 'seaboard.com.ar',
+  },
+  'arcor-saic': {
+    aliasTo: 'papel-misionero-saifc',
+  },
+  'los-balcanes-sa': {
+    aliasTo: 'bioenergetica-la-florida',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

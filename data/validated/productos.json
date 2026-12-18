@@ -298,5 +298,15 @@
     "descripcion_corta": "Industrialización de leche cruda mediante pasteurización HTST, evaporación multiefecto MVR/TVR al vacío, secado spray de leche en polvo y fraccionamiento por membranas RO/UF de lactosuero hacia concentrados proteicos (WPC).",
     "mdx_slug": "lacteos-leche-polvo",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre": "Azúcar de caña y cogeneración con bagazo",
+    "categoria": "agroindustria",
+    "formula_quimica": "C12H22O11 · Bagazo",
+    "icono_id": "azucar-cana-cogeneracion",
+    "descripcion_corta": "Industrialización sucroenergética de caña de azúcar mediante extracción, clarificación, evaporación quíntuple efecto, cristalización al vacío en tachos y cogeneración de vapor y electricidad de alta presión con bagazo.",
+    "mdx_slug": "azucar-cana-cogeneracion",
+    "estado_mvp": "validado"
   }
 ]

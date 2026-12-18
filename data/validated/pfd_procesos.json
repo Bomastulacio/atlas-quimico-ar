@@ -28838,5 +28838,1517 @@
         "fuente_id": "tetrapak-dph-whey"
       }
     ]
+  },
+  {
+    "proceso_id": "azucar-cana-cristalizacion",
+    "producto_id": "azucar-cana-cogeneracion",
+    "titulo": "PFD ISO 10628: Ingenio azucarero integrado (evaporación y cristalización al vacío)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1.000 kg caña molida (108 kg azúcar + 280 kg bagazo + 38 kg melaza)",
+    "resumen_tecnico": "Extracción de sacarosa en tándem de molinos con imbibición, clarificación cal/SO2 a 105 °C, evaporación quíntuple efecto (14 a 65 °Brix), cristalización al vacío en tachos (3 masas A/B/C) y centrifugación separando azúcar comercial y melaza hacia bioetanol.",
+    "nota_metodologica": "Balance másico cerrado (1.281,5 kg entrada = 1.281,5 kg salida) basado en US EPA AP-42 Sección 9.10.1.1 y EU FDM BREF (2019).",
+    "canvas_width": 1400,
+    "canvas_height": 680,
+    "secciones": [
+      {
+        "area_id": "A100",
+        "titulo": "Área 100 · Extracción",
+        "x": 100,
+        "y": 40,
+        "width": 220,
+        "height": 590
+      },
+      {
+        "area_id": "A200",
+        "titulo": "Área 200 · Clarificación",
+        "x": 340,
+        "y": 40,
+        "width": 350,
+        "height": 590
+      },
+      {
+        "area_id": "A300",
+        "titulo": "Área 300 · Evaporación y Tachos",
+        "x": 710,
+        "y": 40,
+        "width": 340,
+        "height": 590
+      },
+      {
+        "area_id": "A400",
+        "titulo": "Área 400 · Centrifugado y Secado",
+        "x": 1070,
+        "y": 40,
+        "width": 240,
+        "height": 590
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "M-101",
+        "nombre": "Tándem de molinos",
+        "simbolo": "mill_gin",
+        "area_id": "A100",
+        "x": 210,
+        "y": 240,
+        "temperatura_op": "30-35 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Extracción Pol >95%",
+        "descripcion": "Picadoras, desfibradora y tren de 5-6 molinos con imbibición caliente a 75 °C.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Sulfitación y encalado",
+        "simbolo": "reactor",
+        "area_id": "A200",
+        "x": 430,
+        "y": 240,
+        "temperatura_op": "40-50 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "SO2 + H2O + Ca(OH)2 -> CaSO3 + 2 H2O",
+        "condicion_critica": "pH 7,0-7,2",
+        "descripcion": "Dosificación de SO2 (blanco directo) y lechada de cal para coagular impurezas y evitar inversión de sacarosa.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Calentadores de jugo",
+        "simbolo": "heat_exchanger",
+        "area_id": "A200",
+        "x": 600,
+        "y": 175,
+        "temperatura_op": "105 °C",
+        "presion_op": "1,5 bar",
+        "reaccion": null,
+        "condicion_critica": "Vapor vegetal 1°-2° ef.",
+        "descripcion": "Calentamiento tubular hasta ebullición flash (105 °C) aprovechando vapor vegetal extraído de evaporación.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Sugar"
+      },
+      {
+        "tag": "S-201",
+        "nombre": "Clarificador y filtro vacío",
+        "simbolo": "separator",
+        "area_id": "A200",
+        "x": 600,
+        "y": 380,
+        "temperatura_op": "96 °C",
+        "presion_op": "1,0 / 0,4 bar",
+        "reaccion": "3 Ca(OH)2 + 2 H3PO4 -> Ca3(PO4)2(s)",
+        "condicion_critica": "Cachaza 31,5 kg/t",
+        "descripcion": "Decantador rápido de jugo claro y filtro rotativo al vacío que lava lodos descargando cachaza.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "tag": "E-301",
+        "nombre": "Evaporador 5 efectos",
+        "simbolo": "column",
+        "area_id": "A300",
+        "x": 800,
+        "y": 240,
+        "temperatura_op": "120 -> 56 °C",
+        "presion_op": "2,0 -> 0,18 bar",
+        "reaccion": null,
+        "condicion_critica": "14 -> 65 °Brix",
+        "descripcion": "Concentración multiefecto en vacío progresivo removiendo 761 kg/t de agua en condensados recuperables.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Sugar"
+      },
+      {
+        "tag": "R-401",
+        "nombre": "Tachos cristalización vacío",
+        "simbolo": "reactor",
+        "area_id": "A300",
+        "x": 970,
+        "y": 240,
+        "temperatura_op": "65 °C",
+        "presion_op": "0,18 bar abs",
+        "reaccion": "Siembra y crecimiento cristalino C12H22O11",
+        "condicion_critica": "3 masas A/B/C · 94 °Brix",
+        "descripcion": "Cocimiento al vacío sin caramelización térmica para formar cristales de sacarosa en zona metaestable.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "tag": "C-401",
+        "nombre": "Condensador barométrico",
+        "simbolo": "condenser",
+        "area_id": "A300",
+        "x": 970,
+        "y": 455,
+        "temperatura_op": "48 °C",
+        "presion_op": "0,15 bar abs",
+        "reaccion": null,
+        "condicion_critica": "Vacío 620 mmHg",
+        "descripcion": "Condensa vapores del último efecto y de los tachos manteniendo el vacío estable del circuito.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "tag": "S-501",
+        "nombre": "Centrífugas A / B / C",
+        "simbolo": "centrifuge",
+        "area_id": "A400",
+        "x": 1185,
+        "y": 205,
+        "temperatura_op": "60 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "1.100 rpm · Melaza 38 kg/t",
+        "descripcion": "Separa los cristales de sacarosa de la melaza final agotada (derivada a fermentación de bioetanol).",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "tag": "D-501",
+        "nombre": "Secador-enfriador rotativo",
+        "simbolo": "dryer_bed",
+        "area_id": "A400",
+        "x": 1185,
+        "y": 425,
+        "temperatura_op": "80 -> 38 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Humedad < 0,08%",
+        "descripcion": "Acondiciona y enfría el azúcar comercial (99,5-99,8 °Pol) antes de silos y embolsado.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Caña de azúcar fresca",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            45,
+            240
+          ],
+          [
+            170,
+            240
+          ]
+        ],
+        "flag_pos": [
+          108,
+          240
+        ],
+        "especies": "Caña (~13,2% sacarosa, 13,5% fibra)",
+        "fase": "Sólido",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Alimentación base de cálculo en mesa lavadora y picadoras.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 2,
+        "nombre": "Bagazo húmedo a caldera",
+        "tipo": "subproducto",
+        "origen_tag": "M-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            210,
+            285
+          ],
+          [
+            210,
+            560
+          ],
+          [
+            1345,
+            560
+          ]
+        ],
+        "flag_pos": [
+          510,
+          560
+        ],
+        "especies": "Bagazo fibroso (50% H2O, PCI 7,7 MJ/kg)",
+        "fase": "Sólido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 280,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Alimentación directa a Ruta 2 (cogeneración CHP).",
+        "fuente_id": "epa-ap42-bagasse-18",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8"
+      },
+      {
+        "numero": 3,
+        "nombre": "Jugo mezclado crudo",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            250,
+            240
+          ],
+          [
+            390,
+            240
+          ]
+        ],
+        "flag_pos": [
+          320,
+          240
+        ],
+        "especies": "Jugo de caña (14 °Brix, pH 5,2)",
+        "fase": "Líquido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Jugo tamizado desde tándem de molinos.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 4,
+        "nombre": "Jugo encalado a calentadores",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            470,
+            240
+          ],
+          [
+            520,
+            240
+          ],
+          [
+            520,
+            175
+          ],
+          [
+            560,
+            175
+          ]
+        ],
+        "flag_pos": [
+          520,
+          208
+        ],
+        "especies": "Jugo tratado pH 7,1 (Ca(OH)2/SO2)",
+        "fase": "Líquido",
+        "temperatura_c": "48 °C",
+        "presion_bar": "1,5 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1001.5,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Reactivos añadidos: ~1,5 kg/t caña.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 5,
+        "nombre": "Jugo calentado flash",
+        "tipo": "proceso",
+        "origen_tag": "E-201",
+        "destino_tag": "S-201",
+        "puntos": [
+          [
+            600,
+            215
+          ],
+          [
+            600,
+            340
+          ]
+        ],
+        "flag_pos": [
+          600,
+          278
+        ],
+        "especies": "Jugo 105 °C con flóculos cálcicos",
+        "fase": "Líquido",
+        "temperatura_c": "105 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1001.5,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Ingreso al clarificador continuo rápido.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 6,
+        "nombre": "Cachaza (torta de filtro)",
+        "tipo": "subproducto",
+        "origen_tag": "S-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            600,
+            425
+          ],
+          [
+            600,
+            515
+          ],
+          [
+            1345,
+            515
+          ]
+        ],
+        "flag_pos": [
+          760,
+          515
+        ],
+        "especies": "Cachaza (~72% H2O, fosfatos, ceras)",
+        "fase": "Sólido",
+        "temperatura_c": "75 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 31.5,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Subproducto orgánico usado como enmienda agrícola en cañaverales.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 7,
+        "nombre": "Jugo clarificado claro",
+        "tipo": "proceso",
+        "origen_tag": "S-201",
+        "destino_tag": "E-301",
+        "puntos": [
+          [
+            640,
+            380
+          ],
+          [
+            725,
+            380
+          ],
+          [
+            725,
+            240
+          ],
+          [
+            760,
+            240
+          ]
+        ],
+        "flag_pos": [
+          725,
+          310
+        ],
+        "especies": "Jugo claro (14 °Brix, pH 7,0)",
+        "fase": "Líquido",
+        "temperatura_c": "96 °C",
+        "presion_bar": "1,2 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 970,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Alimentación al primer efecto de evaporación.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Sugar"
+      },
+      {
+        "numero": 8,
+        "nombre": "Condensado a imbibición",
+        "tipo": "reciclo",
+        "origen_tag": "E-301",
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            800,
+            195
+          ],
+          [
+            800,
+            88
+          ],
+          [
+            210,
+            88
+          ],
+          [
+            210,
+            195
+          ]
+        ],
+        "flag_pos": [
+          505,
+          88
+        ],
+        "especies": "Agua condensada vegetal caliente",
+        "fase": "Líquido",
+        "temperatura_c": "75 °C",
+        "presion_bar": "1,5 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 280,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Reciclo térmico hacia el tándem de molinos (el resto de condensados retorna a caldera).",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Sugar"
+      },
+      {
+        "numero": 9,
+        "nombre": "Meladura (jarabe 65 °Brix)",
+        "tipo": "proceso",
+        "origen_tag": "E-301",
+        "destino_tag": "R-401",
+        "puntos": [
+          [
+            840,
+            240
+          ],
+          [
+            930,
+            240
+          ]
+        ],
+        "flag_pos": [
+          885,
+          240
+        ],
+        "especies": "Meladura concentrada (65 °Brix)",
+        "fase": "Líquido",
+        "temperatura_c": "58 °C",
+        "presion_bar": "0,2 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 209,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Alimentación a tachos de cristalización al vacío.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Sugar"
+      },
+      {
+        "numero": 10,
+        "nombre": "Vapor al condensador vacío",
+        "tipo": "emision",
+        "origen_tag": "R-401",
+        "destino_tag": "C-401",
+        "puntos": [
+          [
+            970,
+            285
+          ],
+          [
+            970,
+            415
+          ]
+        ],
+        "flag_pos": [
+          970,
+          350
+        ],
+        "especies": "Vapor de agua saturado (vacío)",
+        "fase": "Gas",
+        "temperatura_c": "65 °C",
+        "presion_bar": "0,18 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 62,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Condensado en torre barométrica.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 11,
+        "nombre": "Masa cocida cristalina",
+        "tipo": "proceso",
+        "origen_tag": "R-401",
+        "destino_tag": "S-501",
+        "puntos": [
+          [
+            1010,
+            240
+          ],
+          [
+            1085,
+            240
+          ],
+          [
+            1085,
+            205
+          ],
+          [
+            1145,
+            205
+          ]
+        ],
+        "flag_pos": [
+          1085,
+          222
+        ],
+        "especies": "Cristales C12H22O11 + miel madre (94 °Brix)",
+        "fase": "Bifásico",
+        "temperatura_c": "62 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 147,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Flujo neto equivalente de masas A/B/C hacia centrífugas.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 12,
+        "nombre": "Melaza final a destilería",
+        "tipo": "subproducto",
+        "origen_tag": "S-501",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1225,
+            205
+          ],
+          [
+            1345,
+            205
+          ]
+        ],
+        "flag_pos": [
+          1285,
+          205
+        ],
+        "especies": "Melaza agotada (~80 °Brix, azúcares fermentables)",
+        "fase": "Líquido",
+        "temperatura_c": "50 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 38,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Materia prima directa para la fermentación de bioetanol de caña.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 13,
+        "nombre": "Azúcar húmedo a secador",
+        "tipo": "proceso",
+        "origen_tag": "S-501",
+        "destino_tag": "D-501",
+        "puntos": [
+          [
+            1185,
+            250
+          ],
+          [
+            1185,
+            385
+          ]
+        ],
+        "flag_pos": [
+          1185,
+          318
+        ],
+        "especies": "Cristales de sacarosa (~1% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "55 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 109,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Ingreso al secador-enfriador rotativo.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 14,
+        "nombre": "Azúcar comercial seco (HS 1701)",
+        "tipo": "proceso",
+        "origen_tag": "D-501",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1225,
+            425
+          ],
+          [
+            1345,
+            425
+          ]
+        ],
+        "flag_pos": [
+          1285,
+          425
+        ],
+        "especies": "Sacarosa C12H22O11 (99,5-99,8 °Pol)",
+        "fase": "Sólido",
+        "temperatura_c": "38 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 108,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Azúcar blanco directo, refinado o crudo de exportación.",
+        "fuente_id": "epa-ap42-sugarcane-91011",
+        "cita_ubicacion": "US EPA AP-42 Sec. 9.10.1.1"
+      },
+      {
+        "numero": 15,
+        "nombre": "Condensado barométrico",
+        "tipo": "emision",
+        "origen_tag": "C-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1010,
+            455
+          ],
+          [
+            1085,
+            455
+          ],
+          [
+            1085,
+            495
+          ],
+          [
+            1345,
+            495
+          ]
+        ],
+        "flag_pos": [
+          1185,
+          495
+        ],
+        "especies": "Agua tibia a torre de enfriamiento",
+        "fase": "Líquido",
+        "temperatura_c": "48 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 62,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Circuito de enfriamiento barométrico.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Sugar"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "sv-azu-1",
+        "equipo_tag": "R-201",
+        "etiqueta": "Ca(OH)2 + SO2",
+        "direccion": "entrada",
+        "x": 430,
+        "y": 155,
+        "dx": 0,
+        "dy": 45
+      },
+      {
+        "id": "sv-azu-2",
+        "equipo_tag": "E-301",
+        "etiqueta": "Vapor 2,0 bar",
+        "direccion": "entrada",
+        "x": 800,
+        "y": 345,
+        "dx": 0,
+        "dy": -55
+      },
+      {
+        "id": "sv-azu-3",
+        "equipo_tag": "D-501",
+        "etiqueta": "Aire seco",
+        "direccion": "entrada",
+        "x": 1120,
+        "y": 425,
+        "dx": 35,
+        "dy": 0
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-azu-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Caña de azúcar fresca",
+        "formula": "C12H22O11 + Fibra",
+        "cantidad_masa": "1.000 kg/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "~13,2% sacarosa",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": "Base de cálculo del ingenio integrado",
+        "fuente_id": "epa-ap42-sugarcane-91011"
+      },
+      {
+        "id": "bl-azu-in-2",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Vapor de escape CHP",
+        "formula": "H2O (v) 2,0 bar",
+        "cantidad_masa": "340 kg/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "120 °C",
+        "corriente_num": null,
+        "y": 350,
+        "nota": "Proveniente de Ruta 2 (turbina CEST)",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "bl-azu-out-1",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Melaza final a bioetanol",
+        "formula": "Azúcares red./sac.",
+        "cantidad_masa": "38 kg/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "80 °Brix",
+        "corriente_num": 12,
+        "y": 205,
+        "nota": "Enlace directo con destilerías de bioetanol",
+        "fuente_id": "epa-ap42-sugarcane-91011"
+      },
+      {
+        "id": "bl-azu-out-2",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Azúcar comercial (HS 1701)",
+        "formula": "C12H22O11",
+        "cantidad_masa": "108 kg/t",
+        "cantidad_molar": "0,315 kmol/t",
+        "fraccion_pureza": "99,5-99,8 °Pol",
+        "corriente_num": 14,
+        "y": 425,
+        "nota": "Blanco directo, refinado o crudo",
+        "fuente_id": "epa-ap42-sugarcane-91011"
+      },
+      {
+        "id": "bl-azu-out-3",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Bagazo húmedo a caldera",
+        "formula": "(C6H10O5)n",
+        "cantidad_masa": "280 kg/t",
+        "cantidad_molar": null,
+        "fraccion_pureza": "50% H2O · 7,7 MJ/kg",
+        "corriente_num": 2,
+        "y": 560,
+        "nota": "Combustible renovable de Ruta 2 (CHP)",
+        "fuente_id": "epa-ap42-bagasse-18"
+      }
+    ]
+  },
+  {
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "producto_id": "azucar-cana-cogeneracion",
+    "titulo": "PFD ISO 10628: Cogeneración térmica y eléctrica de alta presión con bagazo (CHP)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "280 kg bagazo húmedo / t caña (PCI 7,7 MJ/kg -> 619 kg vapor 67 bar -> 105 kWh)",
+    "resumen_tecnico": "Ciclo Rankine regenerativo con cogeneración CHP en caldera acuotubular a 67 bar y 490 °C, depuración de cenizas volantes BAT 26, turbina CEST de extracción-condensación (2,0 bar al ingenio + excedente eléctrico al SADI) y retorno cerrado de condensados.",
+    "nota_metodologica": "Parámetros térmicos y emisiones conforme a US EPA AP-42 Sec. 1.8, EU LCP BREF (BAT 26) y EU FDM BREF (CHP azucarero).",
+    "canvas_width": 1360,
+    "canvas_height": 660,
+    "secciones": [
+      {
+        "area_id": "B100",
+        "titulo": "Área 100 · Bagazo y Caldera",
+        "x": 95,
+        "y": 40,
+        "width": 395,
+        "height": 575
+      },
+      {
+        "area_id": "B200",
+        "titulo": "Área 200 · Humos BAT 26",
+        "x": 510,
+        "y": 40,
+        "width": 255,
+        "height": 575
+      },
+      {
+        "area_id": "B300",
+        "titulo": "Área 300 · Turbogenerador CEST",
+        "x": 785,
+        "y": 40,
+        "width": 240,
+        "height": 575
+      },
+      {
+        "area_id": "B400",
+        "titulo": "Área 400 · Ciclo Agua-Vapor",
+        "x": 1045,
+        "y": 40,
+        "width": 245,
+        "height": 575
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "T-101",
+        "nombre": "Tolva dosificadora bagazo",
+        "simbolo": "tank",
+        "area_id": "B100",
+        "x": 185,
+        "y": 255,
+        "temperatura_op": "30 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "50% H2O · 7,7 MJ/kg",
+        "descripcion": "Almacenamiento pulmón y alimentadores neumáticos hacia el hogar de caldera.",
+        "fuente_id": "epa-ap42-bagasse-18",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8"
+      },
+      {
+        "tag": "F-201",
+        "nombre": "Caldera acuotubular HP",
+        "simbolo": "furnace",
+        "area_id": "B100",
+        "x": 390,
+        "y": 255,
+        "temperatura_op": "950 -> 490 °C",
+        "presion_op": "67 bar abs",
+        "reaccion": "(C6H10O5)n + 6n O2 -> 6n CO2 + 5n H2O",
+        "condicion_critica": "Eficiencia 83% PCI",
+        "descripcion": "Hogar con parrilla viajera y sobrecalentador produciendo 619 kg vapor vivo/t caña.",
+        "fuente_id": "epa-ap42-bagasse-18",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Economizador y precal. aire",
+        "simbolo": "heat_exchanger",
+        "area_id": "B200",
+        "x": 635,
+        "y": 175,
+        "temperatura_op": "350 -> 160 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Aire combustión 200 °C",
+        "descripcion": "Recupera calor sensible de humos precalentando el agua de alimentación y el aire de combustión.",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU LCP BREF Biomass"
+      },
+      {
+        "tag": "S-301",
+        "nombre": "ESP / Scrubber cenizas",
+        "simbolo": "filter_baghouse",
+        "area_id": "B200",
+        "x": 635,
+        "y": 380,
+        "temperatura_op": "160 -> 70 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "BAT 26: <15 mg/Nm3",
+        "descripcion": "Multiciclón + precipitador electrostático o lavador húmedo para captura de material particulado.",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU LCP BREF BAT 26"
+      },
+      {
+        "tag": "K-401",
+        "nombre": "Turbogenerador CEST",
+        "simbolo": "compressor",
+        "area_id": "B300",
+        "x": 905,
+        "y": 255,
+        "temperatura_op": "490 -> 125 / 45 °C",
+        "presion_op": "67 -> 2,0 / 0,09 bar",
+        "reaccion": null,
+        "condicion_critica": "90-120 kWh/t caña",
+        "descripcion": "Turbina de extracción-condensación acoplada a generador síncrono hacia ingenio y SADI.",
+        "fuente_id": "seaboard-ar-web-2026",
+        "cita_ubicacion": "seaboard.com.ar (48 MW CHP)"
+      },
+      {
+        "tag": "C-501",
+        "nombre": "Condensador de superficie",
+        "simbolo": "condenser",
+        "area_id": "B400",
+        "x": 1165,
+        "y": 185,
+        "temperatura_op": "45 °C",
+        "presion_op": "0,09 bar abs",
+        "reaccion": null,
+        "condicion_critica": "Vacío de turbina",
+        "descripcion": "Condensa el vapor de baja presión de la etapa condensante en circuito cerrado con torre de frío.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "tag": "V-501",
+        "nombre": "Desaireador y agua RO",
+        "simbolo": "tank",
+        "area_id": "B400",
+        "x": 1165,
+        "y": 365,
+        "temperatura_op": "110 °C",
+        "presion_op": "1,4 bar abs",
+        "reaccion": null,
+        "condicion_critica": "O2 < 7 ppb · <0,2 uS/cm",
+        "descripcion": "Mezcla condensado de turbina, retorno del 1° efecto y reposición RO eliminando gases disueltos.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF Condensate recovery"
+      },
+      {
+        "tag": "P-501",
+        "nombre": "Bombas alimentación HP",
+        "simbolo": "pump",
+        "area_id": "B400",
+        "x": 1165,
+        "y": 520,
+        "temperatura_op": "112 °C",
+        "presion_op": "78 bar",
+        "reaccion": null,
+        "condicion_critica": "638 kg/t a caldera",
+        "descripcion": "Impulsan el agua de alimentación desaireada hacia el economizador y domo de la caldera.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Bagazo húmedo (desde molinos)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "T-101",
+        "puntos": [
+          [
+            40,
+            255
+          ],
+          [
+            145,
+            255
+          ]
+        ],
+        "flag_pos": [
+          92,
+          255
+        ],
+        "especies": "Bagazo fibroso (50% H2O, 2.156 MJ)",
+        "fase": "Sólido",
+        "temperatura_c": "35 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 280,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Combustible biomásico renovable proveniente de Ruta 1.",
+        "fuente_id": "epa-ap42-bagasse-18",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8"
+      },
+      {
+        "numero": 2,
+        "nombre": "Bagazo a parrilla caldera",
+        "tipo": "proceso",
+        "origen_tag": "T-101",
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            225,
+            255
+          ],
+          [
+            350,
+            255
+          ]
+        ],
+        "flag_pos": [
+          288,
+          255
+        ],
+        "especies": "Bagazo dosificado",
+        "fase": "Sólido",
+        "temperatura_c": "30 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 280,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Inyección neumática (spreader stokers).",
+        "fuente_id": "epa-ap42-bagasse-18",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8"
+      },
+      {
+        "numero": 3,
+        "nombre": "Gases calientes a economizador",
+        "tipo": "emision",
+        "origen_tag": "F-201",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            430,
+            215
+          ],
+          [
+            430,
+            175
+          ],
+          [
+            595,
+            175
+          ]
+        ],
+        "flag_pos": [
+          515,
+          175
+        ],
+        "especies": "CO2 biogénico + H2O + N2 + ceniza",
+        "fase": "Gas",
+        "temperatura_c": "350 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1323,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Salida de banco convectivo de caldera.",
+        "fuente_id": "epa-ap42-bagasse-18",
+        "cita_ubicacion": "US EPA AP-42 Sec. 1.8"
+      },
+      {
+        "numero": 4,
+        "nombre": "Gases enfriados a depurador",
+        "tipo": "emision",
+        "origen_tag": "E-201",
+        "destino_tag": "S-301",
+        "puntos": [
+          [
+            635,
+            215
+          ],
+          [
+            635,
+            340
+          ]
+        ],
+        "flag_pos": [
+          635,
+          278
+        ],
+        "especies": "Humos 160 °C con ceniza volante",
+        "fase": "Gas",
+        "temperatura_c": "160 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1323,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Ingreso a ESP / lavador húmedo.",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU LCP BREF BAT 26"
+      },
+      {
+        "numero": 5,
+        "nombre": "Gases depurados a chimenea",
+        "tipo": "emision",
+        "origen_tag": "S-301",
+        "destino_tag": null,
+        "puntos": [
+          [
+            635,
+            425
+          ],
+          [
+            635,
+            475
+          ],
+          [
+            1310,
+            475
+          ]
+        ],
+        "flag_pos": [
+          835,
+          475
+        ],
+        "especies": "Gases limpios (<15 mg/Nm3 PM)",
+        "fase": "Gas",
+        "temperatura_c": "70 °C",
+        "presion_bar": "1,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1318,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "CO2 de origen biogénico (ciclo caña).",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU LCP BREF BAT 26"
+      },
+      {
+        "numero": 6,
+        "nombre": "Vapor sobrecalentado HP",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "K-401",
+        "puntos": [
+          [
+            430,
+            255
+          ],
+          [
+            865,
+            255
+          ]
+        ],
+        "flag_pos": [
+          745,
+          255
+        ],
+        "especies": "Vapor vivo H2O (67 bar, 490 °C)",
+        "fase": "Gas",
+        "temperatura_c": "490 °C",
+        "presion_bar": "67 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 619,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Admisión principal al turbogenerador CEST.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "numero": 7,
+        "nombre": "Vapor proceso a evaporadores",
+        "tipo": "subproducto",
+        "origen_tag": "K-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            905,
+            300
+          ],
+          [
+            905,
+            345
+          ],
+          [
+            1020,
+            345
+          ],
+          [
+            1020,
+            440
+          ],
+          [
+            1310,
+            440
+          ]
+        ],
+        "flag_pos": [
+          1065,
+          440
+        ],
+        "especies": "Vapor de extracción (2,0 bar, 125 °C)",
+        "fase": "Gas",
+        "temperatura_c": "125 °C",
+        "presion_bar": "2,0 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 340,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Suministro térmico directo al 1° efecto del ingenio (Ruta 1).",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "numero": 8,
+        "nombre": "Vapor a condensador superficie",
+        "tipo": "proceso",
+        "origen_tag": "K-401",
+        "destino_tag": "C-501",
+        "puntos": [
+          [
+            945,
+            255
+          ],
+          [
+            1025,
+            255
+          ],
+          [
+            1025,
+            185
+          ],
+          [
+            1125,
+            185
+          ]
+        ],
+        "flag_pos": [
+          1025,
+          220
+        ],
+        "especies": "Vapor expandido al vacío (0,09 bar)",
+        "fase": "Gas",
+        "temperatura_c": "45 °C",
+        "presion_bar": "0,09 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 279,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Generación eléctrica adicional para excedentes SADI.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "numero": 9,
+        "nombre": "Condensado turbina a desaireador",
+        "tipo": "proceso",
+        "origen_tag": "C-501",
+        "destino_tag": "V-501",
+        "puntos": [
+          [
+            1165,
+            225
+          ],
+          [
+            1165,
+            325
+          ]
+        ],
+        "flag_pos": [
+          1165,
+          275
+        ],
+        "especies": "Condensado puro H2O",
+        "fase": "Líquido",
+        "temperatura_c": "45 °C",
+        "presion_bar": "1,5 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 279,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Retorno de etapa condensante.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "numero": 10,
+        "nombre": "Agua desaireada a bombas HP",
+        "tipo": "proceso",
+        "origen_tag": "V-501",
+        "destino_tag": "P-501",
+        "puntos": [
+          [
+            1165,
+            405
+          ],
+          [
+            1165,
+            480
+          ]
+        ],
+        "flag_pos": [
+          1165,
+          442
+        ],
+        "especies": "Agua alimentación caldera (<7 ppb O2)",
+        "fase": "Líquido",
+        "temperatura_c": "110 °C",
+        "presion_bar": "1,4 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 638,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Suma condensado turbina (279) + retorno 1° efecto (325) + RO (34).",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "numero": 11,
+        "nombre": "Agua alimentación HP a caldera",
+        "tipo": "reciclo",
+        "origen_tag": "P-501",
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            1125,
+            520
+          ],
+          [
+            390,
+            520
+          ],
+          [
+            390,
+            300
+          ]
+        ],
+        "flag_pos": [
+          745,
+          520
+        ],
+        "especies": "Agua alimentación presurizada (78 bar)",
+        "fase": "Líquido",
+        "temperatura_c": "112 °C",
+        "presion_bar": "78 bar",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 638,
+          "unidad": "kg/t caña"
+        },
+        "nota_tecnica": "Cierre del ciclo agua-vapor de alta presión.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF CHP"
+      },
+      {
+        "numero": 12,
+        "nombre": "Energía eléctrica renovable (SADI)",
+        "tipo": "proceso",
+        "origen_tag": "K-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            905,
+            210
+          ],
+          [
+            905,
+            100
+          ],
+          [
+            1310,
+            100
+          ]
+        ],
+        "flag_pos": [
+          1110,
+          100
+        ],
+        "especies": "Electricidad renovable CHP (~30 autoconsumo + 75 SADI)",
+        "fase": "Gas",
+        "temperatura_c": "Ambiente",
+        "presion_bar": "132 kV / MT",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 105,
+          "unidad": "kWh/t caña"
+        },
+        "nota_tecnica": "Rango industrial 90-120 kWh/t caña en calderas 67 bar CEST.",
+        "fuente_id": "seaboard-ar-web-2026",
+        "cita_ubicacion": "seaboard.com.ar (48 MW CHP)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "sv-cog-1",
+        "equipo_tag": "F-201",
+        "etiqueta": "Aire 200 °C",
+        "direccion": "entrada",
+        "x": 390,
+        "y": 165,
+        "dx": 0,
+        "dy": 45
+      },
+      {
+        "id": "sv-cog-2",
+        "equipo_tag": "V-501",
+        "etiqueta": "Retorno 1° ef. + RO",
+        "direccion": "entrada",
+        "x": 1265,
+        "y": 365,
+        "dx": -55,
+        "dy": 0
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bl-cog-in-1",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Bagazo húmedo de caña",
+        "formula": "(C6H10O5)n",
+        "cantidad_masa": "280 kg/t caña",
+        "cantidad_molar": null,
+        "fraccion_pureza": "50% H2O · 7,7 MJ/kg",
+        "corriente_num": 1,
+        "y": 255,
+        "nota": "Subproducto fibroso del tándem de molinos",
+        "fuente_id": "epa-ap42-bagasse-18"
+      },
+      {
+        "id": "bl-cog-out-1",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Electricidad renovable CHP",
+        "formula": "SADI + Autoconsumo",
+        "cantidad_masa": "105 kWh/t caña",
+        "cantidad_molar": null,
+        "fraccion_pureza": "CHP >70% ef.",
+        "corriente_num": 12,
+        "y": 100,
+        "nota": "Inyección excedente al sistema interconectado",
+        "fuente_id": "seaboard-ar-web-2026"
+      },
+      {
+        "id": "bl-cog-out-2",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Vapor proceso al ingenio",
+        "formula": "H2O (v) 2,0 bar",
+        "cantidad_masa": "340 kg/t caña",
+        "cantidad_molar": null,
+        "fraccion_pureza": "125 °C",
+        "corriente_num": 7,
+        "y": 440,
+        "nota": "Alimentación térmica a evaporadores y tachos",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "bl-cog-out-3",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Humos depurados (BAT 26)",
+        "formula": "CO2 biogénico + H2O",
+        "cantidad_masa": "1.318 kg/t caña",
+        "cantidad_molar": null,
+        "fraccion_pureza": "<15 mg/Nm3 PM",
+        "corriente_num": 5,
+        "y": 505,
+        "nota": "Control de cenizas volantes por ESP/scrubber",
+        "fuente_id": "eu-bref-lcp-2017"
+      }
+    ]
   }
 ]

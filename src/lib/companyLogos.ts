@@ -335,11 +335,11 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   "oldelval-sa": {
     "empresaId": "oldelval-sa",
     "src": "/logos/empresas/oldelval-sa.png",
-    "width": 99,
-    "height": 99,
-    "surface": "light",
-    "sha256": "sha256:bdc05457e1eceff0b1ae9212a17d4cc440de5123923f0c5a90e3bff1b139dd72",
-    "sourceUrl": "https://www.oldelval.com/wp-content/uploads/2020/02/favicon-oldelval.png",
+    "width": 160,
+    "height": 35,
+    "surface": "dark",
+    "sha256": "sha256:390c714aca888cd8a34b7e1f43aa1f34f0644e58a2d488d154288d537aca3d11",
+    "sourceUrl": "https://www.oldelval.com/wp-content/uploads/2020/02/isologo.png",
     "originKind": "official_site"
   },
   "termap-sa": {
@@ -375,12 +375,12 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
   "transener-sa": {
     "empresaId": "transener-sa",
     "src": "/logos/empresas/transener-sa.png",
-    "width": 78,
-    "height": 78,
+    "width": 160,
+    "height": 37,
     "surface": "light",
-    "sha256": "sha256:aaf1da5c486bbf674deecffc4d793c7a8281dd03e7f36fbe4383c5d51df0d1e3",
-    "sourceUrl": "https://www.google.com/s2/favicons?domain=transener.com.ar&sz=256",
-    "originKind": "domain_favicon"
+    "sha256": "sha256:66c3b82698298def4e7a5dfce753c19da4effd9c47e5d26dd6b151f91f647d34",
+    "sourceUrl": "https://www.transener.com.ar/wp-content/uploads/2018/06/Transener-logo-1.png",
+    "originKind": "official_site"
   },
   "loma-negra-ciasa": {
     "empresaId": "loma-negra-ciasa",
@@ -712,6 +712,26 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/56/Ilolay_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "originKind": "wikimedia"
   },
+  "ledesma-saai": {
+    "empresaId": "ledesma-saai",
+    "src": "/logos/empresas/ledesma-saai.png",
+    "width": 160,
+    "height": 31,
+    "surface": "light",
+    "sha256": "sha256:f7897acd2aa409cb33ae45bd41433604a6bc799644ba107980f8753918254ed5",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/50/Ledesma_argentina_textlogo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
+  "seaboard-energias-renovables-srl": {
+    "empresaId": "seaboard-energias-renovables-srl",
+    "src": "/logos/empresas/seaboard-energias-renovables-srl.png",
+    "width": 160,
+    "height": 34,
+    "surface": "light",
+    "sha256": "sha256:9c3268e30db562a99727534ff1c7f010bc43193df3fb0d1c9311eef17d68141e",
+    "sourceUrl": "https://wordpress-341525-1053703.cloudwaysapps.com/wp-content/uploads/2020/08/seaboard-corp-logo-dark-correct.svg",
+    "originKind": "official_site"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",
@@ -810,6 +830,28 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Quilmes_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
     "originKind": "group_alias",
     "aliasTo": "quilmes-saicag"
+  },
+  "arcor-saic": {
+    "empresaId": "arcor-saic",
+    "src": "/logos/empresas/papel-misionero-saifc.png",
+    "width": 160,
+    "height": 112,
+    "surface": "light",
+    "sha256": "sha256:b61a459114528217a991a0baad7153f007fd47d9cb85744582a09e69c26565c5",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/66/Arcor_logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "group_alias",
+    "aliasTo": "papel-misionero-saifc"
+  },
+  "los-balcanes-sa": {
+    "empresaId": "los-balcanes-sa",
+    "src": "/logos/empresas/bioenergetica-la-florida.png",
+    "width": 139,
+    "height": 160,
+    "surface": "light",
+    "sha256": "sha256:038f67f4d1e799c437cdee0aa838f2c2654045ee3eb0b93d6a8a76ff1e3dde6f",
+    "sourceUrl": "https://balcanes.com.ar/icon.png",
+    "originKind": "group_alias",
+    "aliasTo": "bioenergetica-la-florida"
   }
 };
 

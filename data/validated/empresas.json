@@ -1699,5 +1699,89 @@
       "cita_ubicacion": "BCRA Central de Deudores CUIT 30501601213 (SUCESORES DE ALFREDO WILLINER S. A.) + savencia-fd.com.ar",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "ledesma-saai",
+    "razon_social": "Ledesma S.A.A.I.",
+    "cuit": "30-50125030-5",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.ledesma.com.ar/",
+    "hechos_verificables": "Complejo Agroindustrial Ledesma en Libertador General San Martín (Depto. Ledesma, Jujuy). Mayor ingenio integrado de la Argentina (azúcar, papel de fibra de caña de azúcar, bioetanol y cogeneración de energía renovable con biomasa de caña). Cotiza en BYMA bajo ticker LEDE. Razón social verificada en padrón BCRA: LEDESMA SOCIEDAD ANONIMA AGRICOLA INDUSTRIAL.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ledesma-web-2026",
+      "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+      "url": "https://www.ledesma.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+      "cita_ubicacion": "ledesma.com.ar y padrón fiscal BCRA CUIT 30-50125030-5",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "seaboard-energias-renovables-srl",
+    "razon_social": "Seaboard Energías Renovables y Alimentos S.R.L.",
+    "cuit": "30-50109122-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.seaboard.com.ar/",
+    "hechos_verificables": "Filial argentina de Seaboard Corporation (NYSE American: SEB). Opera el Ingenio y Refinería San Martín del Tabacal (RN 50 Km 6,5, Orán, Salta) con capacidad declarada en Form 10-K FY2025 SEC de 3 millones de t/año de molienda de caña, 250.000 t/año de azúcar y 33 millones de galones/año de alcohol, más central de cogeneración a bagazo de 48 MW (16 MW consumo interno + excedente al SADI, seaboard.com.ar).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "seaboard-sec-10k-2025",
+      "fuente": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+      "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+      "cita_ubicacion": "SEC Form 10-K FY2025 Seaboard Corp (Item 1) y padrón fiscal BCRA CUIT 30-50109122-3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "arcor-saic",
+    "razon_social": "Arcor S.A.I.C.",
+    "cuit": "30-50279317-5",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.arcor.com/ar/",
+    "hechos_verificables": "Opera el Ingenio La Providencia en Río Seco (Depto. Monteros, Tucumán) dentro de su División Agronegocios, elaborando azúcar industrial, azúcar blanco y azúcar orgánico certificado Bonsucro con cogeneración eléctrica a partir de bagazo. Sociedad matriz del Grupo Arcor (controlante de Papel Misionero S.A.I.F.C.). Denominación oficial verificada en BCRA: ARCOR S A I C.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "arcor-web-2026",
+      "fuente": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+      "url": "https://www.arcor.com/ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+      "cita_ubicacion": "arcor.com/ar (División Agronegocios) y padrón fiscal BCRA CUIT 30-50279317-5",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "los-balcanes-sa",
+    "razon_social": "Compañía Azucarera Los Balcanes S.A.",
+    "cuit": "30-67541508-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.balcanes.com.ar/",
+    "hechos_verificables": "Operadora azucarera del Grupo Los Balcanes en Tucumán (Ingenios La Florida, Cruz Alta y Aguilares). Su complejo principal en La Florida (Depto. Cruz Alta) integra la producción de azúcar con la destilería de bioetanol de la sociedad vinculada Compañía Bioenergética La Florida S.A. (CUIT 30-71095985-0). Denominación verificada en BCRA: COMPAÑIA AZUCARERA LOS BALCANES SA.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "balcanes-web-2026",
+      "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+      "url": "https://www.balcanes.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+      "cita_ubicacion": "balcanes.com.ar y padrón fiscal BCRA CUIT 30-67541508-7",
+      "confianza": "alta"
+    }
   }
 ]

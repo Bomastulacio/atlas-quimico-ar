@@ -2605,5 +2605,192 @@
     "hash": "sha256:d713b03394607818c0a60d50a6af6c3925dd4bbc8bf44a5d51f19c63ba8f6d4f",
     "archivo_raw": null,
     "notas": "Denominación oficial verificada en BCRA: SUCESORES DE ALFREDO WILLINER S. A.."
+  },
+  {
+    "fuente_id": "ipaat-zafra-2026-cierre",
+    "nombre": "IPAAT: Cierre oficial de la zafra argentina 2026 (Tucumán, Salta y Jujuy)",
+    "organismo": "Instituto de Promoción del Azúcar y Alcohol de Tucumán (IPAAT)",
+    "tipo": "oficial",
+    "url": "https://www.ipaat.gov.ar/nota/835/con-la-finalizacion-del-ingenio-seaboard-salta-concluyo-la-zafra-argentina-2026",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:ab447a0176375eec21748905cdaa9e98365547379e6ae8faa21f28a5f47d982c",
+    "archivo_raw": null,
+    "notas": "Consolidado oficial zafra 2026 (14/12/2026): 25.902.095 t caña bruta y 1.871.065 t azúcar físico en Argentina (1.417.726 t Tucumán + 453.339 t Salta y Jujuy)."
+  },
+  {
+    "fuente_id": "ipaat-portal-2026",
+    "nombre": "IPAAT: Portal estadístico oficial de zafras sucroalcoholeras (Tucumán y NOA)",
+    "organismo": "Instituto de Promoción del Azúcar y Alcohol de Tucumán (IPAAT)",
+    "tipo": "oficial",
+    "url": "https://www.ipaat.gov.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:8bae715ea997b203057a58cbd5ec1d0da40d4ab269e7534e2373cf3e5df26238",
+    "archivo_raw": null,
+    "notas": "Reportes oficiales de zafra 2024 (1.197.431 t azúcar físico Tucumán) y 2025 (1.305.695 t azúcar físico Tucumán)."
+  },
+  {
+    "fuente_id": "uncomtrade-azucar-2025",
+    "nombre": "UN Comtrade API v1 (Argentina, 2025): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:9559e107c4e890573fe9e4fdbb413968a74c53fa25301099a1ab22fc81239f12",
+    "archivo_raw": null,
+    "notas": "Serie anual oficial 2025 para Argentina (reporterCode=32): HS 1701.99, HS 1701.14 y HS 1703.10."
+  },
+  {
+    "fuente_id": "uncomtrade-azucar-2024",
+    "nombre": "UN Comtrade API v1 (Argentina, 2024): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:47b9b2877c1a426f194101764791bd6b443900d3aa2e45be4be1a8ec67a5487e",
+    "archivo_raw": null,
+    "notas": "Serie anual oficial 2024 para Argentina (reporterCode=32): HS 1701.99, HS 1701.14 y HS 1703.10."
+  },
+  {
+    "fuente_id": "uncomtrade-azucar-2023",
+    "nombre": "UN Comtrade API v1 (Argentina, 2023): azúcar refinado (HS 1701.99) y crudo (HS 1701.14)",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=170114,170199,170310",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:276bf03b1e3715fcad65a86c69a55f33e3886999c0a21faec83c2466d0a24134",
+    "archivo_raw": null,
+    "notas": "Serie anual oficial 2023 para Argentina (reporterCode=32): HS 1701.99, HS 1701.14 y HS 1703.10."
+  },
+  {
+    "fuente_id": "seaboard-sec-10k-2025",
+    "nombre": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+    "organismo": "U.S. Securities and Exchange Commission (SEC EDGAR)",
+    "tipo": "empresa",
+    "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+    "archivo_raw": null,
+    "notas": "Presentación anual auditada FY2025 (12/02/2026): SERA opera ingenio integrado en Argentina con capacidad de 3 Mt/año caña, 250.000 t/año azúcar y 33 M gal/año alcohol."
+  },
+  {
+    "fuente_id": "seaboard-ar-web-2026",
+    "nombre": "Seaboard Energías Renovables y Alimentos S.R.L.: Complejo El Tabacal y Central de Cogeneración",
+    "organismo": "Seaboard Energías Renovables y Alimentos S.R.L.",
+    "tipo": "empresa",
+    "url": "https://www.seaboard.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:4e98f507343748c6e3cd4238b7531c79d563b697cafd44ba519806a785930a4c",
+    "archivo_raw": null,
+    "notas": "Planta RN 50 Km 6,5 (El Tabacal, Orán, Salta); central de cogeneración a bagazo de 48 MW (16 MW consumo interno + excedente al SADI)."
+  },
+  {
+    "fuente_id": "ledesma-web-2026",
+    "nombre": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+    "organismo": "Ledesma S.A.A.I.",
+    "tipo": "empresa",
+    "url": "https://www.ledesma.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+    "archivo_raw": null,
+    "notas": "Complejo agroindustrial integrado en Libertador General San Martín (Jujuy): azúcar de caña, papel de fibra de caña y autogeneración de energía renovable con biomasa."
+  },
+  {
+    "fuente_id": "arcor-web-2026",
+    "nombre": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+    "organismo": "Arcor S.A.I.C.",
+    "tipo": "empresa",
+    "url": "https://www.arcor.com/ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+    "archivo_raw": null,
+    "notas": "Ingenio La Providencia operado por Arcor S.A.I.C. en Río Seco (Monteros, Tucumán): azúcar industrial, azúcar orgánico certificado Bonsucro y cogeneración con bagazo."
+  },
+  {
+    "fuente_id": "balcanes-web-2026",
+    "nombre": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+    "organismo": "Compañía Azucarera Los Balcanes S.A.",
+    "tipo": "empresa",
+    "url": "https://www.balcanes.com.ar/",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+    "archivo_raw": null,
+    "notas": "Complejo sucroalcoholero La Florida (Cruz Alta, Tucumán): integración entre Ingenio La Florida (azúcar/melaza/vapor) y división Bioenergía (Compañía Bioenergética La Florida S.A.)."
+  },
+  {
+    "fuente_id": "epa-ap42-sugarcane-91011",
+    "nombre": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.10.1.1: Sugarcane Processing",
+    "organismo": "U.S. Environmental Protection Agency (US EPA)",
+    "tipo": "tecnica",
+    "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-1a.pdf",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:7f505eb03087f8d794f36356ca60d86c42dfb38b0fd383ba8bac507b9a073d66",
+    "archivo_raw": null,
+    "notas": "Referencia de ingeniería de procesos azucareros: molienda con imbibición, clarificación con cal y filtro vacío de cachaza, evaporación múltiple efecto, tachos al vacío (A/B/C) y centrifugación."
+  },
+  {
+    "fuente_id": "epa-ap42-bagasse-18",
+    "nombre": "US EPA AP-42 Vol. I, Cap. 1, Sec. 1.8: Bagasse Combustion in Sugar Mills",
+    "organismo": "U.S. Environmental Protection Agency (US EPA)",
+    "tipo": "tecnica",
+    "url": "https://www.epa.gov/sites/default/files/2020-09/documents/1.8_bagasse_combustion_in_sugar_mills.pdf",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:e558dd6847cb5d6005d65b87530c50308a8e315ab5587f84b0506c61ba710404",
+    "archivo_raw": null,
+    "notas": "Parámetros de combustión de bagazo (45-55% humedad, PCI 7,0-9,3 MJ/kg, calderas spreader stoker y depuración de cenizas volantes con multiciclones y scrubbers/ESP)."
+  },
+  {
+    "fuente_id": "eu-bref-lcp-2017",
+    "nombre": "EU JRC Best Available Techniques Reference Document for Large Combustion Plants (LCP BREF)",
+    "organismo": "European Commission Joint Research Centre (JRC)",
+    "tipo": "tecnica",
+    "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+    "archivo_raw": null,
+    "notas": "BAT 26 para calderas de biomasa sólida: ESP/filtros de mangas y BAT-AEL de material particulado (2-15 mg/Nm3 al 6% O2 seco)."
+  },
+  {
+    "fuente_id": "bcra-cuit-ledesma-saai",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50125030-5 (Ledesma S.A.A.I.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30501250305",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:d5143b09cebc5f86a20046badcce890f8cb7b1750c0db09e665311c26945228d",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: LEDESMA SOCIEDAD ANONIMA AGRICOLA INDUSTRIAL."
+  },
+  {
+    "fuente_id": "bcra-cuit-seaboard-energias-renovables-srl",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50109122-3 (Seaboard Energías Renovables y Alimentos S.R.L.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30501091223",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:c3a9ef099f9cd8653a31d1ef368737d564cffaa9b1a03494f9c15815fb316636",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: SEABOARD ENERGIAS RENOVABLES Y ALIMENTOS S. R. L.."
+  },
+  {
+    "fuente_id": "bcra-cuit-arcor-saic",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-50279317-5 (Arcor S.A.I.C.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30502793175",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:b6b9c13099f488978fd59b68ec218c46a154307305bfc3cca23a8874ded41164",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: ARCOR S A I C."
+  },
+  {
+    "fuente_id": "bcra-cuit-los-balcanes-sa",
+    "nombre": "BCRA Central de Deudores: padrón fiscal CUIT 30-67541508-7 (Compañía Azucarera Los Balcanes S.A.)",
+    "organismo": "Banco Central de la República Argentina (BCRA)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30675415087",
+    "fecha_descarga": "2026-12-18",
+    "hash": "sha256:8dc1e496628b9cf320859ed277bb5e2a05b7542a72fe2f324f29a02a592e1609",
+    "archivo_raw": null,
+    "notas": "Denominación oficial verificada en BCRA: COMPAÑIA AZUCARERA LOS BALCANES SA."
   }
 ]

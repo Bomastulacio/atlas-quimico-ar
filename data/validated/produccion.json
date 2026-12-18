@@ -2230,5 +2230,129 @@
       "cita_ubicacion": "OCLA sobre base DNL-SAGyP — Producción nacional 2023: 11.325,6 millones de litros",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-azucar-ar-2026",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": null,
+    "anio": 2026,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1871065,
+      "unidad": "t azúcar físico",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipaat-zafra-2026-cierre",
+        "fuente": "IPAAT: Cierre oficial de la zafra argentina 2026 (Tucumán, Salta y Jujuy)",
+        "url": "https://www.ipaat.gov.ar/nota/835/con-la-finalizacion-del-ingenio-seaboard-salta-concluyo-la-zafra-argentina-2026",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ab447a0176375eec21748905cdaa9e98365547379e6ae8faa21f28a5f47d982c",
+        "cita_ubicacion": "IPAAT Nota 835 (14/12/2026): consolidado zafra argentina 2026 = 1.871.065 t azúcar físico (25.902.095 t caña bruta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipaat-zafra-2026-cierre",
+      "fuente": "IPAAT: Cierre oficial de la zafra argentina 2026 (Tucumán, Salta y Jujuy)",
+      "url": "https://www.ipaat.gov.ar/nota/835/con-la-finalizacion-del-ingenio-seaboard-salta-concluyo-la-zafra-argentina-2026",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ab447a0176375eec21748905cdaa9e98365547379e6ae8faa21f28a5f47d982c",
+      "cita_ubicacion": "IPAAT Nota 835 (14/12/2026): cierre oficial de la zafra argentina 2026",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-azucar-tucuman-2026",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "anio": 2026,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1417726,
+      "unidad": "t azúcar físico",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipaat-zafra-2026-cierre",
+        "fuente": "IPAAT: Cierre oficial de la zafra argentina 2026 (Tucumán, Salta y Jujuy)",
+        "url": "https://www.ipaat.gov.ar/nota/835/con-la-finalizacion-del-ingenio-seaboard-salta-concluyo-la-zafra-argentina-2026",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:ab447a0176375eec21748905cdaa9e98365547379e6ae8faa21f28a5f47d982c",
+        "cita_ubicacion": "IPAAT Nota 835 (14/12/2026): Tucumán zafra 2026 = 1.417.726 t azúcar físico (18.151.396 t caña bruta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipaat-zafra-2026-cierre",
+      "fuente": "IPAAT: Cierre oficial de la zafra argentina 2026 (Tucumán, Salta y Jujuy)",
+      "url": "https://www.ipaat.gov.ar/nota/835/con-la-finalizacion-del-ingenio-seaboard-salta-concluyo-la-zafra-argentina-2026",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:ab447a0176375eec21748905cdaa9e98365547379e6ae8faa21f28a5f47d982c",
+      "cita_ubicacion": "IPAAT Nota 835 (14/12/2026): Tucumán zafra 2026",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-azucar-tucuman-2025",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1305695,
+      "unidad": "t azúcar físico",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "ipaat-portal-2026",
+        "fuente": "IPAAT: Portal estadístico oficial de zafras sucroalcoholeras (Tucumán y NOA)",
+        "url": "https://www.ipaat.gov.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:8bae715ea997b203057a58cbd5ec1d0da40d4ab269e7534e2373cf3e5df26238",
+        "cita_ubicacion": "IPAAT Balance Zafra 2025 Tucumán = 1.305.695 t azúcar físico (17.670.258 t caña bruta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "ipaat-portal-2026",
+      "fuente": "IPAAT: Portal estadístico oficial de zafras sucroalcoholeras (Tucumán y NOA)",
+      "url": "https://www.ipaat.gov.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:8bae715ea997b203057a58cbd5ec1d0da40d4ab269e7534e2373cf3e5df26238",
+      "cita_ubicacion": "IPAAT Balance Zafra 2025 Tucumán",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-azucar-tucuman-2024",
+    "producto_id": "azucar-cana-cogeneracion",
+    "provincia_id": "90",
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1197431,
+      "unidad": "t azúcar físico",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "ipaat-portal-2026",
+        "fuente": "IPAAT: Portal estadístico oficial de zafras sucroalcoholeras (Tucumán y NOA)",
+        "url": "https://www.ipaat.gov.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:8bae715ea997b203057a58cbd5ec1d0da40d4ab269e7534e2373cf3e5df26238",
+        "cita_ubicacion": "IPAAT Reporte Final Zafra 2024 Tucumán = 1.197.431 t azúcar físico (17.062.495 t caña bruta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "ipaat-portal-2026",
+      "fuente": "IPAAT: Portal estadístico oficial de zafras sucroalcoholeras (Tucumán y NOA)",
+      "url": "https://www.ipaat.gov.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:8bae715ea997b203057a58cbd5ec1d0da40d4ab269e7534e2373cf3e5df26238",
+      "cita_ubicacion": "IPAAT Reporte Final Zafra 2024 Tucumán",
+      "confianza": "alta"
+    }
   }
 ]

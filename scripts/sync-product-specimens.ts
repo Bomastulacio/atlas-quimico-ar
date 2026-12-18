@@ -235,6 +235,13 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/lacteos-leche-polvo',
   },
+  'azucar-cana-cogeneracion': {
+    framing: 'cutout',
+    alt: 'Cristales de azúcar blanco refinado y demerara junto a bagazo fibroso seco y segmento de caña de azúcar',
+    localPath: `${WAVE_B_DIR}/azucar_cana_cogeneracion_whitebg_1797594542433.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/azucar-cana-cogeneracion',
+  },
 };
 
 interface SpecimenEntry {

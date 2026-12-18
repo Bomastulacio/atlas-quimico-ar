@@ -1468,5 +1468,40 @@
       "cita_ubicacion": "Central Puerto S.A. SEC Form 20-F FY2025: \"Cervecería y Maltería Quilmes S.A.I.C.A. y G., for a 20-year term and an approximate volume of 235 GWh per year\" (MATER sales under contracts)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-balcanes-laflorida-melaza",
+    "proveedor_empresa_id": "los-balcanes-sa",
+    "cliente_empresa_id": "bioenergetica-la-florida",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Melaza, jugo de caña y vapor de proceso para destilería de bioetanol (Complejo La Florida)",
+    "producto_id": "bioetanol-cana",
+    "planta_cliente_id": "la-florida-cruz-alta",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año melaza",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "balcanes-web-2026",
+        "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+        "url": "https://www.balcanes.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+        "cita_ubicacion": "balcanes.com.ar — Integración intra-grupo Complejo La Florida (Ingenio + Bioenergía); volumen físico transferido sin_datos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "balcanes-web-2026",
+      "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+      "url": "https://www.balcanes.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+      "cita_ubicacion": "balcanes.com.ar — Integración Grupo Los Balcanes entre Ingenio La Florida y división Bioenergía",
+      "confianza": "alta"
+    }
   }
 ]

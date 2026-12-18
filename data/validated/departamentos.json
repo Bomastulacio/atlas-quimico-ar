@@ -547,5 +547,32 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Cuenca lechera del noreste cordobés: Planta Láctea Morteros (Adecoagro / L3N S.A., 980.000 L/día auditados en SEC Form 20-F para leche en polvo y quesos)."
+  },
+  {
+    "departamento_id": "38035",
+    "provincia_id": "38",
+    "nombre": "Ledesma",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Libertador General San Martín (Jujuy): sede del Complejo Agroindustrial Ledesma (azúcar de caña, papel de fibra de caña y cogeneración renovable con bagazo)."
+  },
+  {
+    "departamento_id": "66126",
+    "provincia_id": "66",
+    "nombre": "Orán",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "El Tabacal / Hipólito Yrigoyen (RN 50 Km 6,5, Salta): sede del Ingenio Tabacal de Seaboard Energías Renovables y Alimentos S.R.L. (250.000 t/año de azúcar y central de cogeneración a bagazo de 48 MW)."
+  },
+  {
+    "departamento_id": "90070",
+    "provincia_id": "90",
+    "nombre": "Monteros",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Río Seco (Tucumán): sede del Ingenio La Providencia operado por Arcor S.A.I.C. (azúcar industrial/orgánico certificado Bonsucro y cogeneración con bagazo)."
   }
 ]

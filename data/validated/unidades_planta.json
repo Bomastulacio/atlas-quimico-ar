@@ -3682,5 +3682,203 @@
       "cita_ubicacion": "savencia-fd.com.ar — Planta Industrial Bella Italia (Sucesores de Alfredo Williner S.A. / Ilolay)",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-ledesma-ingenio-azucar",
+    "planta_id": "ledesma-libertador-jujuy",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre_unidad": "Ingenio azucarero integrado (molienda, evaporación y tachos)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ledesma-web-2026",
+        "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+        "url": "https://www.ledesma.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+        "cita_ubicacion": "ledesma.com.ar — Complejo Agroindustrial Ledesma",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ledesma-web-2026",
+      "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+      "url": "https://www.ledesma.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+      "cita_ubicacion": "ledesma.com.ar — Complejo Agroindustrial Ledesma",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ledesma-cogeneracion-bagazo",
+    "planta_id": "ledesma-libertador-jujuy",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre_unidad": "Central térmica de cogeneración con biomasa de caña",
+    "rol_unidad": "servicios",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MW",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ledesma-web-2026",
+        "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+        "url": "https://www.ledesma.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+        "cita_ubicacion": "ledesma.com.ar — Autogeneración renovable con biomasa de caña",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ledesma-web-2026",
+      "fuente": "Ledesma S.A.A.I.: Complejo Agroindustrial Ledesma (Azúcar, Papel y Bioenergía)",
+      "url": "https://www.ledesma.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:d9d90f4e3730538dc59a0c13bc04cd4a3a94488e7531bd36c04b385fd78cae77",
+      "cita_ubicacion": "ledesma.com.ar — Autogeneración renovable con biomasa de caña",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-seaboard-tabacal-azucar",
+    "planta_id": "seaboard-ingenio-tabacal",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre_unidad": "Ingenio y refinería de azúcar de caña (3 Mt/año molienda)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 250000,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "seaboard-sec-10k-2025",
+        "fuente": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+        "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+        "cita_ubicacion": "SEC Form 10-K FY2025 Seaboard Corp — 250,000 metric tons/yr sugar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "seaboard-sec-10k-2025",
+      "fuente": "Seaboard Corporation Form 10-K FY2025 (SEC EDGAR): Sugar and Alcohol / SERA Argentina",
+      "url": "https://www.sec.gov/Archives/edgar/data/88121/000008812126000012/seb-20251231x10k.htm",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:cc84ab678a61b09dc6c9a777021cd453ec4860e374bede1bbef3fafae28653c7",
+      "cita_ubicacion": "SEC Form 10-K FY2025 Seaboard Corp — SERA Argentina",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-seaboard-tabacal-cogeneracion",
+    "planta_id": "seaboard-ingenio-tabacal",
+    "proceso_id": "azucar-cogeneracion-bagazo",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre_unidad": "Central de Cogeneración Eléctrica a Bagazo (SADI)",
+    "rol_unidad": "servicios",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 48,
+      "unidad": "MW",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "seaboard-ar-web-2026",
+        "fuente": "Seaboard Energías Renovables y Alimentos S.R.L.: Complejo El Tabacal y Central de Cogeneración",
+        "url": "https://www.seaboard.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4e98f507343748c6e3cd4238b7531c79d563b697cafd44ba519806a785930a4c",
+        "cita_ubicacion": "seaboard.com.ar — Planta de Cogeneración de 48 MW (16 MW autoconsumo + excedente SADI)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "seaboard-ar-web-2026",
+      "fuente": "Seaboard Energías Renovables y Alimentos S.R.L.: Complejo El Tabacal y Central de Cogeneración",
+      "url": "https://www.seaboard.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4e98f507343748c6e3cd4238b7531c79d563b697cafd44ba519806a785930a4c",
+      "cita_ubicacion": "seaboard.com.ar — Planta de Cogeneración a bagazo",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-arcor-providencia-azucar",
+    "planta_id": "arcor-ingenio-la-providencia",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre_unidad": "Ingenio azucarero industrial y orgánico (Bonsucro)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "arcor-web-2026",
+        "fuente": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+        "url": "https://www.arcor.com/ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+        "cita_ubicacion": "arcor.com/ar — Ingenio La Providencia",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "arcor-web-2026",
+      "fuente": "Arcor S.A.I.C.: División Agronegocios e Ingenio La Providencia (Río Seco, Tucumán)",
+      "url": "https://www.arcor.com/ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:01530706c377587f5b52c27f7b789c9c3389ca1a3aaf04a61c9fadfc920c06ab",
+      "cita_ubicacion": "arcor.com/ar — Ingenio La Providencia",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-balcanes-la-florida-azucar",
+    "planta_id": "los-balcanes-ingenio-la-florida",
+    "proceso_id": "azucar-cana-cristalizacion",
+    "producto_id": "azucar-cana-cogeneracion",
+    "nombre_unidad": "Ingenio La Florida (molienda, evaporación y cristalización)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año azúcar",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "balcanes-web-2026",
+        "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+        "url": "https://www.balcanes.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+        "cita_ubicacion": "balcanes.com.ar — Ingenio La Florida",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "balcanes-web-2026",
+      "fuente": "Grupo Los Balcanes: Compañía Azucarera Los Balcanes S.A. y Bioenergía La Florida",
+      "url": "https://www.balcanes.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:4bd9b7b5e814c8c9b0087d6de2814f638367fcc261b1c50f23dc948721962d15",
+      "cita_ubicacion": "balcanes.com.ar — Ingenio La Florida",
+      "confianza": "alta"
+    }
   }
 ]
