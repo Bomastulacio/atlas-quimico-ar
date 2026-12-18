@@ -117,8 +117,8 @@ export const ChainFilterBar = memo(function ChainFilterBar({
 
   return (
     <div ref={popoverRef} className="relative flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
-      {/* Selector rápido desplegable con las 24 cadenas por rubro */}
-      <div className="relative shrink-0">
+      {/* Selector rápido desplegable con las cadenas por rubro + botón fijo Limpiar */}
+      <div className="relative flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={() => setCatalogOpen((prev) => !prev)}
@@ -137,6 +137,19 @@ export const ChainFilterBar = memo(function ChainFilterBar({
             }`}
           />
         </button>
+
+        {selectedProduct && (
+          <button
+            type="button"
+            onClick={() => handlePickFromCatalog(null)}
+            aria-label="Quitar filtro de cadena y ver todas"
+            title="Ver todas las cadenas"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-cobalt/35 bg-white px-2.5 py-2 text-[12.5px] font-medium text-cobalt transition-colors duration-150 hover:bg-cobalt hover:text-white"
+          >
+            <X className="h-3.5 w-3.5" />
+            <span>Limpiar</span>
+          </button>
+        )}
 
         <AnimatePresence>
           {catalogOpen && (
@@ -172,7 +185,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
                 </button>
               </div>
 
-              <div className="grid max-h-[55vh] gap-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid max-h-[55dvh] gap-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
                 {groupedByCat.map((grp) => (
                   <div key={grp.categoria} className="space-y-1.5">
                     <p className="text-[12px] font-medium text-ink-muted">{grp.label}</p>

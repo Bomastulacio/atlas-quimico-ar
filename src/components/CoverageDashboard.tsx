@@ -212,7 +212,7 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
           </div>
         </section>
 
-        {/* 2. Tabla filtrable de las 24 jurisdicciones oficiales Georef */}
+        {/* 2. Tabla filtrable de las 24 jurisdicciones oficiales IGN */}
         <section
           ref={jurisdictionsRef}
           aria-labelledby="tabla-jurisdicciones-heading"
@@ -483,7 +483,11 @@ export function CoverageDashboard({ cobertura }: CoverageDashboardProps) {
                 ) : (
                   <tr>
                     <td colSpan={7} className="px-4 py-10 text-center text-[14px] text-ink-muted">
-                      No hay jurisdicciones con nivel "{selectedNivel}" en este filtro.
+                      No hay jurisdicciones con cobertura «
+                      {selectedNivel === 'todas'
+                        ? 'Todas'
+                        : NIVEL_META[selectedNivel]?.label ?? selectedNivel}
+                      » en este filtro.
                     </td>
                   </tr>
                 )}

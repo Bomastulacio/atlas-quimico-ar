@@ -296,6 +296,8 @@ export const CompanyRelationGraph = memo(function CompanyRelationGraph({
                 hoveredId === edge.id;
               if (!showPill || !edge.label) return null;
               const meta = B2B_EDGE_META[edge.kind];
+              const isCorporate = edge.kind === 'societaria';
+              const labelX = isCorporate ? edge.midX : edge.midX + 22;
               return (
                 <button
                   key={`lbl-${edge.id}`}
@@ -303,9 +305,9 @@ export const CompanyRelationGraph = memo(function CompanyRelationGraph({
                   onClick={() => handleSelectEdge(edge.id)}
                   onMouseEnter={() => setHoveredId(edge.id)}
                   onMouseLeave={() => setHoveredId(null)}
-                  className="absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer whitespace-nowrap rounded-[4px] border bg-white px-1.5 py-0.5 text-[10.5px] font-medium tabular-nums shadow-xs"
+                  className="absolute z-20 max-w-[180px] -translate-x-1/2 -translate-y-1/2 cursor-pointer truncate whitespace-nowrap rounded-[4px] border bg-white/96 px-1.5 py-0.5 text-[10.5px] font-medium tabular-nums shadow-xs"
                   style={{
-                    left: `${edge.midX}px`,
+                    left: `${labelX}px`,
                     top: `${edge.midY}px`,
                     borderColor: meta.color,
                     color: meta.color,

@@ -14,6 +14,7 @@ import {
   getSearchIndex,
 } from "@/data";
 import { getCategoryAccent } from "@/lib/categoryAccent";
+import { shortChainLabel } from "@/lib/chainLabels";
 import { buildProductPlantUrl, buildProductRouteUrl } from "@/lib/productLinks";
 import type { Empresa, Planta, UnidadPlanta, VinculoB2B } from "@/schemas";
 
@@ -222,6 +223,7 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                 size="lg"
                 accentColor={primaryAccent}
                 fallbackIconId={productos[0]?.icono_id}
+                eager
               />
               <h1 class="font-display text-[clamp(1.75rem,3vw,2.5rem)] font-normal leading-[1.08] tracking-[-0.03em] text-ink">
                 {empresa.razon_social}
@@ -303,7 +305,7 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
               {productos.length}
             </dd>
             <p class="mt-0.5 text-[12.5px] text-ink-muted">
-              {productos.map((p) => p.nombre.split(" ")[0]).join(" · ")}
+              {productos.map((p) => shortChainLabel(p)).join(" · ")}
             </p>
           </div>
         </dl>
@@ -808,6 +810,11 @@ const ROL_UNIDAD_LABEL: Record<UnidadPlanta["rol_unidad"], string> = {
                 {f.organismo} · Descarga {f.fecha_descarga}
               </span>
             </div>
+            {f.notas && (
+              <p class="mt-1 text-[12px] leading-relaxed text-ink-muted">
+                {f.notas}
+              </p>
+            )}
           </li>
         ))}
       </ul>

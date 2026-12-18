@@ -14,6 +14,9 @@ interface ProvinceSidePanelProps {
   selected: MapaProvinciaResumen | null;
   selectedDepartamento: MapaDepartamentoResumen | null;
   selectedPlantaId?: string | null;
+  activeProductId?: string | null;
+  activeProductName?: string | null;
+  onClearProductFilter?: () => void;
   allProvincias: MapaProvinciaResumen[];
   onSelectProvincia: (provinciaId: string | null) => void;
   onSelectDepartamento: (departamentoId: string | null) => void;
@@ -200,6 +203,9 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
   selected,
   selectedDepartamento,
   selectedPlantaId = null,
+  activeProductId = null,
+  activeProductName = null,
+  onClearProductFilter,
   allProvincias,
   onSelectProvincia,
   onSelectDepartamento,
@@ -279,12 +285,18 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
 
   const filteredActivas = useMemo(() => {
     const q = normalizeSearchText(query.trim());
-    return indexedActivas.filter(({ item, haystack }) => {
+    return indexedActivas.filter(({ item, allProds, haystack }) => {
+      if (activeProductId) {
+        const matchesChain =
+          allProds.some((p) => p.producto_id === activeProductId) ||
+          item.plantas.some((pl) => pl.producto_id === activeProductId);
+        if (!matchesChain) return false;
+      }
       if (selectedRegion !== 'Todas' && item.provincia.region !== selectedRegion) return false;
       if (q && !haystack.includes(q)) return false;
       return true;
     });
-  }, [indexedActivas, query, selectedRegion]);
+  }, [indexedActivas, activeProductId, query, selectedRegion]);
 
   return (
     <aside
@@ -295,10 +307,10 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
         {selectedDepartamento ? (
           <motion.div
             key={`dept-${selectedDepartamento.departamento.departamento_id}`}
-            initial={{ opacity: 0, y: 4, filter: 'blur(2px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
-            transition={{ duration: 0.17, ease: PANEL_EASE }}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={{ duration: 0.14, ease: PANEL_EASE }}
             className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">
@@ -543,17 +555,17 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
               </div>
 
             <div className="shrink-0 border-t border-rule px-6 py-3 text-[12.5px] text-ink-muted tabular-nums">
-              Límites departamentales: IGN / API Georef v2.0 (
+              Límites departamentales oficiales · IGN (
               {geoManifest.departamentos_oficial?.fecha_descarga ?? geoManifest.fecha_descarga})
             </div>
           </motion.div>
         ) : selected ? (
           <motion.div
             key={selected.provincia.provincia_id}
-            initial={{ opacity: 0, y: 4, filter: 'blur(2px)' }}
-            animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-            exit={{ opacity: 0, y: -4, filter: 'blur(2px)' }}
-            transition={{ duration: 0.17, ease: PANEL_EASE }}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -3 }}
+            transition={{ duration: 0.14, ease: PANEL_EASE }}
             className={`flex h-full min-h-0 flex-col ${compactMobileTabs ? '' : 'max-h-[620px] lg:max-h-none'}`}
           >
             <div className="shrink-0">
@@ -853,7 +865,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
               </div>
 
             <div className="shrink-0 border-t border-rule px-5 py-3 text-[12.5px] text-ink-muted tabular-nums sm:px-6">
-              Límites oficiales IGN / API Georef v2.0 ({geoManifest.fecha_descarga})
+              Límites oficiales · IGN ({geoManifest.fecha_descarga})
             </div>
           </motion.div>
         ) : (
@@ -888,6 +900,24 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                   <ArrowRight className="h-3 w-3" />
                 </a>
               </div>
+
+              {activeProductId && (
+                <div className="flex items-center justify-between gap-2 rounded-md border border-cobalt/30 bg-[#EBF4FC] px-3 py-1.5 text-[12px] text-cobalt">
+                  <span className="truncate font-medium">
+                    Filtro: {activeProductName ?? activeProductId} ({filteredActivas.length}{' '}
+                    {filteredActivas.length === 1 ? 'jurisdicción' : 'jurisdicciones'})
+                  </span>
+                  {onClearProductFilter && (
+                    <button
+                      type="button"
+                      onClick={onClearProductFilter}
+                      className="shrink-0 cursor-pointer font-semibold hover:underline"
+                    >
+                      Ver todas
+                    </button>
+                  )}
+                </div>
+              )}
 
               {activas.length < allProvincias.length && (
                 <div className="h-1.5 w-full overflow-hidden rounded-sm bg-stone-subtle">

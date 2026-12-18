@@ -1,4 +1,4 @@
-import { lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import type { ProcesoCompleto } from '@/data';
 import type { ProcesoRouteMeta } from '@/data/productPageConfig';
@@ -35,6 +35,17 @@ export function ProcessFlowDiagram({
   const [activeProcesoId, setActiveProcesoId] = useState<string>(
     () => routes[0]?.proceso.proceso_id ?? ''
   );
+  const routeTabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  // Centrar automáticamente la pestaña activa en mobile cuando la barra de rutas tiene scroll horizontal
+  useEffect(() => {
+    if (routes.length <= 1 || !activeProcesoId) return;
+    const el = routeTabRefs.current[activeProcesoId];
+    if (!el) return;
+    const parent = el.parentElement;
+    if (!parent || parent.scrollWidth <= parent.clientWidth + 4) return;
+    el.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+  }, [activeProcesoId, routes.length]);
 
   const activeProceso = useMemo(
     () => routes.find((r) => r.proceso.proceso_id === activeProcesoId) ?? routes[0] ?? null,
@@ -167,6 +178,9 @@ export function ProcessFlowDiagram({
               return (
                 <button
                   key={r.proceso.proceso_id}
+                  ref={(node) => {
+                    routeTabRefs.current[r.proceso.proceso_id] = node;
+                  }}
                   type="button"
                   role="tab"
                   aria-selected={isActive}

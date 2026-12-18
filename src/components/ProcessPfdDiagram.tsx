@@ -524,7 +524,7 @@ export function ProcessPfdDiagram({
             aria-pressed={wheelZoomEnabled}
             onClick={() => setWheelZoomEnabled((v) => !v)}
             title="Si está activo, la rueda del mouse hace zoom directo sobre el plano sin apretar Ctrl"
-            className={`bencho-press cursor-pointer rounded-md border px-2.5 py-1 font-medium transition-colors ${
+            className={`bencho-press hidden min-w-[92px] cursor-pointer items-center justify-center rounded-md border px-2.5 py-1 font-medium transition-colors sm:inline-flex ${
               wheelZoomEnabled
                 ? 'border-ochre-metal bg-ochre-metal/10 text-ochre-metal'
                 : 'border-rule bg-white text-ink-muted hover:border-ink/40 hover:text-ink'
@@ -563,7 +563,7 @@ export function ProcessPfdDiagram({
           <button
             type="button"
             onClick={() => setExpanded((v) => !v)}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-rule bg-white px-2.5 py-1 font-medium text-ink hover:border-ink/40"
+            className="bencho-press inline-flex min-w-[106px] cursor-pointer items-center justify-center gap-1 rounded-md border border-rule bg-white px-2.5 py-1 font-medium text-ink hover:border-ink/40"
           >
             {expanded ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
             <span>{expanded ? 'Panel lateral' : 'Ampliar'}</span>

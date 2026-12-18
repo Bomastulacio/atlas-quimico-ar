@@ -789,6 +789,14 @@ export function ArgentinaMapExplorer({
     [selectedDeptId, zoomToDepartamento]
   );
 
+  const handleClearProductFilter = useCallback(() => {
+    setActiveProductId(null);
+  }, []);
+
+  const handleCloseMobileSheet = useCallback(() => {
+    setMobileSheetOpen(false);
+  }, []);
+
   const handleProvincePointerMove = (
     e: React.PointerEvent,
     provinciaId: string,
@@ -1317,7 +1325,7 @@ export function ArgentinaMapExplorer({
             {is3D ? (
               <Suspense
                 fallback={
-                  <div className="flex h-[430px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[600px] lg:h-[720px]">
+                  <div className="flex h-[370px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]">
                     Iniciando relieve cartográfico 3D...
                   </div>
                 }
@@ -2118,11 +2126,13 @@ export function ArgentinaMapExplorer({
                   ) : hoveredDeptData ? (
                     <div className="mt-1.5 space-y-1 text-[13px] text-white/80">
                       <p className="font-medium text-white/95">
-                        {TIPO_ZONA_LABEL[hoveredDeptData.departamento.tipo_zona]} · Georef{' '}
+                        {TIPO_ZONA_LABEL[hoveredDeptData.departamento.tipo_zona]} · Cód.{' '}
                         {hoveredDeptData.departamento.departamento_id}
                       </p>
                       <p className="truncate text-white/75">
-                        Click para acercar y ver modelo 3D
+                        {hoveredDeptData.plantas.length > 0
+                          ? `${hoveredDeptData.plantas.length} ${hoveredDeptData.plantas.length === 1 ? 'planta registrada' : 'plantas registradas'}`
+                          : 'Sin plantas georreferenciadas'}
                       </p>
                     </div>
                   ) : hoveredData.dominante ? (
@@ -2186,6 +2196,16 @@ export function ArgentinaMapExplorer({
                 selected={selectedData}
                 selectedDepartamento={selectedDeptData}
                 selectedPlantaId={selectedPlantaId}
+                activeProductId={activeProductId}
+                activeProductName={
+                  activeProductId
+                    ? (() => {
+                        const pr = prodById.get(activeProductId);
+                        return pr ? shortChainLabel(pr) : activeProductId;
+                      })()
+                    : null
+                }
+                onClearProductFilter={handleClearProductFilter}
                 allProvincias={provinciasData}
                 onSelectProvincia={handleSelectProvincia}
                 onSelectDepartamento={handleSelectDepartamento}
@@ -2239,7 +2259,6 @@ export function ArgentinaMapExplorer({
                 role="button"
                 tabIndex={0}
                 onPointerDown={(e) => drawerDragControls.start(e)}
-                onClick={() => setMobileSheetOpen(false)}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault();
@@ -2257,6 +2276,16 @@ export function ArgentinaMapExplorer({
                   selected={selectedData}
                   selectedDepartamento={selectedDeptData}
                   selectedPlantaId={selectedPlantaId}
+                  activeProductId={activeProductId}
+                  activeProductName={
+                    activeProductId
+                      ? (() => {
+                          const pr = prodById.get(activeProductId);
+                          return pr ? shortChainLabel(pr) : activeProductId;
+                        })()
+                      : null
+                  }
+                  onClearProductFilter={handleClearProductFilter}
                   allProvincias={provinciasData}
                   onSelectProvincia={handleSelectProvincia}
                   onSelectDepartamento={handleSelectDepartamento}
@@ -2267,7 +2296,7 @@ export function ArgentinaMapExplorer({
                   geoManifest={geoManifest}
                   categoryAccent={getCategoryAccent}
                   compactMobileTabs
-                  onCloseDrawer={() => setMobileSheetOpen(false)}
+                  onCloseDrawer={handleCloseMobileSheet}
                 />
               </div>
             </motion.div>

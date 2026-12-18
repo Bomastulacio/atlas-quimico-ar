@@ -820,14 +820,24 @@ export function getSearchIndex(): SearchIndexItem[] {
     });
   }
 
+  const TIPO_ZONA_SEARCH_LABEL: Record<string, string> = {
+    polo_industrial: 'Polo industrial',
+    minero: 'Polo minero',
+    energetico: 'Polo energético',
+    agro: 'Polo agroindustrial',
+    salina: 'Salina / evaporación',
+    mixto: 'Polo mixto',
+  };
+
   for (const deptItem of getMapaDepartamentosData()) {
     const { departamento, provincia, productos } = deptItem;
     const cadenas = productos.map((p) => p.nombre).join(', ');
+    const zonaLabel = TIPO_ZONA_SEARCH_LABEL[departamento.tipo_zona] ?? departamento.tipo_zona.replace('_', ' ');
     items.push({
       id: `dept-${departamento.departamento_id}`,
       kind: 'departamento',
       title: `${departamento.nombre} (${provincia.nombre})`,
-      subtitle: `${departamento.tipo_zona.replace('_', ' ')} · ${cadenas || 'Con datos verificados'}`,
+      subtitle: `${zonaLabel} · ${cadenas || 'Con datos verificados'}`,
       href: `/?provincia=${provincia.provincia_id}&departamento=${departamento.departamento_id}#mapa`,
       keywords: `${departamento.nombre} ${provincia.nombre} ${departamento.departamento_id} ${departamento.nota_cobertura ?? ''} ${cadenas}`,
       provinciaId: provincia.provincia_id,

@@ -62,7 +62,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
   preloadImage={{ href: '/images/hero-atlas-industria.webp', type: 'image/webp' }}
 >
   {/* Encabezado a ancho completo: transparente sobre el hero y piedra frosted al hacer scroll */}
-  <SiteHeader client:idle variant="hero" searchItems={searchItems} currentPath="/" />
+  <SiteHeader client:load variant="hero" searchItems={searchItems} currentPath="/" />
 
   {/* Portada editorial a pantalla completa edge-to-edge (100svh en mobile iOS, 100dvh en desktop) */}
   <section
@@ -170,11 +170,10 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
     >
       <ProcessDeckPreview
-        client:idle
+        client:visible={{ rootMargin: "250px" }}
         productos={productos}
         procesosVerificados={procesosVerificados}
         chainSummaries={chainSummaries}
-        esEjemplo={esEjemplo}
       />
     </section>
 
@@ -185,7 +184,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
     >
       <EconomicB2BShowcase
-        client:idle
+        client:visible={{ rootMargin: "250px" }}
         empresas={todasEmpresas}
         mercadoSnapshot={mercadoSnapshot}
         redData={redIndustrial}
@@ -199,7 +198,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
     >
       <CompaniesCoverageSplit
-        client:idle
+        client:visible={{ rootMargin: "250px" }}
         empresas={empresasConPlantas}
         cobertura={cobertura}
         argentinaSilhouettePath={argentinaSilhouettePath}

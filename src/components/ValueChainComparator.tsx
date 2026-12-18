@@ -380,7 +380,10 @@ export function ValueChainComparator({
       const leader = sorted[0];
       const runner = sorted[1];
       if (leader.saldo !== null) {
-        comexTitle = `${leader.item.producto.nombre} lidera el saldo (${leader.saldo >= 0 ? '+' : ''}${formatUsdMillion(leader.saldo)})`;
+        comexTitle =
+          leader.saldo >= 0
+            ? `${leader.item.producto.nombre} lidera el saldo (+${formatUsdMillion(leader.saldo)})`
+            : `${leader.item.producto.nombre} registra el menor déficit (${formatUsdMillion(leader.saldo)})`;
         comexPositive = leader.saldo >= 0;
         if (runner && runner.saldo !== null) {
           const diff = leader.saldo - runner.saldo;
@@ -505,31 +508,55 @@ export function ValueChainComparator({
     };
   }, [selectedProvinces]);
 
-  // Catálogo filtrado dentro del selector desplegable
+  // Catálogo pre-normalizado una sola vez para filtrar sin recomputar NFD en cada tecla
+  const normalizedPickerProducts = useMemo(
+    () =>
+      productosWithLiveMarket.map((item) => ({
+        item,
+        haystack: normalizeText(
+          `${item.producto.nombre} ${item.producto.formula_quimica ?? ''} ${item.provincias
+            .map((p) => p.nombre)
+            .join(' ')}`
+        ),
+      })),
+    [productosWithLiveMarket]
+  );
+
+  const normalizedPickerProvinces = useMemo(
+    () =>
+      provinciasWithLiveMarket.map((item) => {
+        const chains = item.dominante ? [item.dominante, ...item.secundarios] : [];
+        return {
+          item,
+          haystack: normalizeText(
+            `${item.provincia.nombre} ${item.provincia.region} ${chains.map((c) => c.nombre).join(' ')}`
+          ),
+        };
+      }),
+    [provinciasWithLiveMarket]
+  );
+
   const filteredPickerProducts = useMemo(() => {
     const q = normalizeText(pickerQuery.trim());
-    return productosWithLiveMarket.filter((item) => {
-      if (pickerCategory !== 'todas' && item.producto.categoria !== pickerCategory) return false;
-      if (!q) return true;
-      return normalizeText(
-        `${item.producto.nombre} ${item.producto.formula_quimica ?? ''} ${item.provincias
-          .map((p) => p.nombre)
-          .join(' ')}`
-      ).includes(q);
-    });
-  }, [productosWithLiveMarket, pickerCategory, pickerQuery]);
+    return normalizedPickerProducts
+      .filter(({ item, haystack }) => {
+        if (pickerCategory !== 'todas' && item.producto.categoria !== pickerCategory) return false;
+        if (!q) return true;
+        return haystack.includes(q);
+      })
+      .map(({ item }) => item);
+  }, [normalizedPickerProducts, pickerCategory, pickerQuery]);
 
   const filteredPickerProvinces = useMemo(() => {
     const q = normalizeText(pickerQuery.trim());
-    return provinciasWithLiveMarket.filter((item) => {
-      if (pickerRegion !== 'Todas' && item.provincia.region !== pickerRegion) return false;
-      if (!q) return true;
-      const chains = item.dominante ? [item.dominante, ...item.secundarios] : [];
-      return normalizeText(
-        `${item.provincia.nombre} ${item.provincia.region} ${chains.map((c) => c.nombre).join(' ')}`
-      ).includes(q);
-    });
-  }, [provinciasWithLiveMarket, pickerRegion, pickerQuery]);
+    return normalizedPickerProvinces
+      .filter(({ item, haystack }) => {
+        if (pickerRegion !== 'Todas' && item.provincia.region !== pickerRegion) return false;
+        if (!q) return true;
+        return haystack.includes(q);
+      })
+      .map(({ item }) => item);
+  }, [normalizedPickerProvinces, pickerRegion, pickerQuery]);
 
   const toggleProduct = (id: string) => {
     setSelectedProductIds((prev) => {
@@ -660,9 +687,9 @@ export function ValueChainComparator({
                                 type="button"
                                 onClick={() => toggleProduct(item.producto.producto_id)}
                                 aria-label={`Quitar ${item.producto.nombre} del comparador`}
-                                className="ml-0.5 cursor-pointer rounded-xs p-0.5 text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
+                                className="-mr-1 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
                               >
-                                <X className="h-3 w-3" />
+                                <X className="h-3.5 w-3.5" />
                               </button>
                             )}
                           </span>
@@ -691,9 +718,9 @@ export function ValueChainComparator({
                                 type="button"
                                 onClick={() => toggleProvince(item.provincia.provincia_id)}
                                 aria-label={`Quitar ${item.provincia.nombre} del comparador`}
-                                className="ml-0.5 cursor-pointer rounded-xs p-0.5 text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
+                                className="-mr-1 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
                               >
-                                <X className="h-3 w-3" />
+                                <X className="h-3.5 w-3.5" />
                               </button>
                             )}
                           </span>
@@ -1710,7 +1737,10 @@ export function ValueChainComparator({
                         key={item.provincia.provincia_id}
                         className="flex items-center justify-between gap-2 p-4 text-[12px] text-ink-muted tabular-nums"
                       >
-                        <span>{item.fuentesCount} fuentes públicas</span>
+                        <span>
+                          {item.fuentesCount}{' '}
+                          {item.fuentesCount === 1 ? 'fuente pública' : 'fuentes públicas'}
+                        </span>
                         <span>
                           Último registro: {item.ultimoAnioDato ? item.ultimoAnioDato : 'Sin datos'}
                         </span>

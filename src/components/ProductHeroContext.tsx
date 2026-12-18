@@ -283,7 +283,7 @@ export const ProductHeroContext = memo(function ProductHeroContext({
           const parenIdx = rawBase.indexOf('(');
           let baseValue = rawBase;
           let baseSub = pr.meta?.etiquetaCorta ?? 'Balance de masa ISO 10628';
-          if (dotIdx > 0) {
+          if (dotIdx > 0 && (parenIdx < 0 || dotIdx < parenIdx)) {
             baseValue = rawBase.slice(0, dotIdx).trim();
             baseSub = rawBase.slice(dotIdx + 3).trim();
           } else if (

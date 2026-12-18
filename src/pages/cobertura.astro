@@ -2,9 +2,11 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SiteHeader } from '@/components/SiteHeader';
 import { CoverageDashboard } from '@/components/CoverageDashboard';
-import { getCoberturaDetallada, getManifest, getSearchIndex } from '@/data';
+import { SourcesCatalog } from '@/components/SourcesCatalog';
+import { getCoberturaDetallada, getFuentes, getManifest, getSearchIndex } from '@/data';
 
 const cobertura = getCoberturaDetallada();
+const fuentes = getFuentes();
 const manifest = getManifest();
 const searchItems = getSearchIndex();
 
@@ -100,10 +102,14 @@ const pctNacional = Math.round(
         <div class="min-w-0">
           <dt class="text-[12px] text-ink-muted sm:text-[13px]">Fuentes públicas</dt>
           <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
-            {cobertura.totales.fuentesVerificadas}
+            <a href="#catalogo-fuentes" class="transition-colors hover:text-cobalt">
+              {cobertura.totales.fuentesVerificadas}
+            </a>
           </dd>
           <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Con organismo, fecha y enlace directo
+            <a href="#catalogo-fuentes" class="hover:text-cobalt hover:underline">
+              Con organismo, fecha y enlace directo ↓
+            </a>
           </p>
         </div>
       </dl>
@@ -112,6 +118,8 @@ const pctNacional = Math.round(
     <section class="pt-14">
       <CoverageDashboard client:load cobertura={cobertura} />
     </section>
+
+    <SourcesCatalog client:visible={{ rootMargin: '250px' }} fuentes={fuentes} />
   </main>
 
   <footer class="border-t border-rule bg-stone-surface">

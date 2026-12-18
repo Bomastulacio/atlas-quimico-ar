@@ -103,7 +103,7 @@ export function SiteHeader({
     }
     const onScroll = () => {
       const y = window.scrollY;
-      const heroThreshold = Math.max(window.innerHeight - 92, 420);
+      const heroThreshold = Math.max(window.innerHeight - 150, 380);
       const next: 'top' | 'hero-glass' | 'solid' =
         y >= heroThreshold ? 'solid' : y > 36 ? 'hero-glass' : 'top';
       setHeaderTone((prev) => (prev === next ? prev : next));
@@ -129,7 +129,9 @@ export function SiteHeader({
         e.key === '/' &&
         !searchOpenRef.current &&
         document.activeElement?.tagName !== 'INPUT' &&
-        document.activeElement?.tagName !== 'TEXTAREA'
+        document.activeElement?.tagName !== 'TEXTAREA' &&
+        document.activeElement?.tagName !== 'SELECT' &&
+        !(document.activeElement as HTMLElement | null)?.isContentEditable
       ) {
         e.preventDefault();
         setInstantPalette(true);
@@ -157,7 +159,9 @@ export function SiteHeader({
     () =>
       searchItems.map((item) => ({
         item,
-        haystack: normalizeText(`${item.title} ${item.subtitle} ${item.keywords}`),
+        titleNorm: normalizeText(item.title),
+        subtitleNorm: normalizeText(item.subtitle),
+        keywordsNorm: normalizeText(item.keywords),
       })),
     [searchItems]
   );
@@ -176,15 +180,19 @@ export function SiteHeader({
   const filteredItems = useMemo(() => {
     const q = normalizeText(query.trim());
     if (!q) return defaultSuggestions;
-    const matches: SearchIndexItem[] = [];
+    const scored: Array<{ item: SearchIndexItem; score: number }> = [];
     for (const entry of indexedSearchItems) {
       if (!matchesFilterKind(entry.item, filterKind)) continue;
-      if (entry.haystack.includes(q)) {
-        matches.push(entry.item);
-        if (matches.length >= 14) break;
-      }
+      let score = 0;
+      if (entry.titleNorm === q) score = 100;
+      else if (entry.titleNorm.startsWith(q)) score = 80;
+      else if (entry.titleNorm.includes(q)) score = 60;
+      else if (entry.subtitleNorm.includes(q)) score = 35;
+      else if (entry.keywordsNorm.includes(q)) score = 15;
+      if (score > 0) scored.push({ item: entry.item, score });
     }
-    return matches;
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, 14).map((s) => s.item);
   }, [query, filterKind, defaultSuggestions, indexedSearchItems]);
 
   const navigateToItem = (item: SearchIndexItem) => {
@@ -551,6 +559,8 @@ export function SiteHeader({
                 <input
                   ref={inputRef}
                   type="search"
+                  enterKeyHint="search"
+                  aria-label="Buscar cadena, empresa, CUIT, ticker, provincia o planta"
                   value={query}
                   onChange={(e) => {
                     setQuery(e.target.value);
@@ -641,7 +651,7 @@ export function SiteHeader({
               </div>
 
               {/* Lista de resultados */}
-              <div className="atlas-no-scrollbar max-h-[56vh] space-y-1 overflow-y-auto p-2.5">
+              <div className="atlas-no-scrollbar max-h-[56dvh] space-y-1 overflow-y-auto p-2.5">
                 {filteredItems.length > 0 ? (
                   filteredItems.map((item, idx) => {
                     const isSelected = idx === activeIdx;
@@ -664,7 +674,7 @@ export function SiteHeader({
                               <p className="truncate text-[14px] font-medium text-ink">
                                 {item.title}
                               </p>
-                              {item.metaBadge && (
+                              {item.metaBadge && item.metaBadge !== KIND_LABEL[item.kind] && (
                                 <span className="shrink-0 rounded-md border border-rule bg-white px-1.5 py-0.5 text-[11px] font-medium text-ink-muted tabular-nums">
                                   {item.metaBadge}
                                 </span>
@@ -723,7 +733,7 @@ export function SiteHeader({
 
               {/* Pie técnico de Command Palette */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule/80 bg-[#F3F8FD] px-4 py-2.5 text-[12px] text-ink-muted tabular-nums sm:px-5">
-                <div className="flex items-center gap-3">
+                <div className="hidden items-center gap-3 sm:flex">
                   <span>Usá ↑ ↓ para navegar</span>
                   <span>Enter para abrir</span>
                   <span>Esc para cerrar</span>

@@ -184,9 +184,10 @@ export const PfdEquipmentSymbol = memo(function PfdEquipmentSymbol({
       );
 
     case 'dryer_bed':
-      // Secadores gemelos de tamiz molecular / adsorción
+      // Secadores gemelos de tamiz molecular / adsorción (con hitbox transparente central)
       return (
         <g>
+          <rect x={-36} y={-34} width={72} height={68} fill="transparent" />
           <path
             d="M -32 -28 A 14 8 0 0 1 -4 -28 L -4 28 A 14 8 0 0 1 -32 28 Z"
             fill={fill}

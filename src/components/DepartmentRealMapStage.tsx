@@ -102,18 +102,43 @@ function invertPerspective(
   return { dx: ux / s, dy };
 }
 
+const SHORT_EMPRESA_OVERRIDES: Record<string, string> = {
+  'tgs-sa': 'TGS',
+  'pan-american-energy': 'Pan American Energy',
+  'quilmes-saicag': 'Quilmes',
+  'dow-pbbpolisur': 'Dow Argentina',
+  'unipar-indupa': 'Unipar Indupa',
+  'boortmalt-argentina-sau': 'Boortmalt',
+  'ccu-cicsa-sa': 'CCU Argentina',
+  'malteria-pampa-sa': 'Maltería Pampa',
+  'ternium-argentina-sa': 'Ternium Argentina',
+  'signar-energy-sau': 'Signar Energy',
+  'bioenergetica-la-florida': 'La Florida',
+  'central-puerto-sa': 'Central Puerto',
+  'pampa-energia-sa': 'Pampa Energía',
+  'ldc-argentina-sa': 'LDC Argentina',
+  'bunge-argentina-sa': 'Bunge Argentina',
+  'fabricaciones-militares-sau': 'Fabricaciones Militares',
+  'rayen-cura-verallia-saic': 'Verallia Argentina',
+};
+
 function shortEmpresa(pl: PlantaConEmpresaReal): string {
+  if (pl.empresa_id && SHORT_EMPRESA_OVERRIDES[pl.empresa_id]) {
+    return SHORT_EMPRESA_OVERRIDES[pl.empresa_id]!;
+  }
   if (pl.empresaNombre) {
-    return pl.empresaNombre
+    const cleaned = pl.empresaNombre
       .replace(
-        /\s*S\.A\.I\.C\.A\.?|\s*S\.A\.I\.C\.?|\s*C\.I\.A\.S\.A\.?|\s*S\.A\.U\.?|\s*S\.A\.?|\s*S\.R\.L\.?|\s*Pty\.?\s*Limited\.?/gi,
+        /,?\s*(?:S\.A\.I\.C\.A\.?\s*y\s*G\.?|S\.A\.I\.F\.C\.?|S\.A\.I\.C\.?|C\.I\.A\.S\.A\.?|S\.A\.U\.?|S\.A\.?|S\.R\.L\.?|S\.L\.?|Pty\.?\s*Limited\.?|Sucursal\s+Argentina)/gi,
         ''
       )
       .replace(/\s*\([^)]*\)/g, '')
-      .trim()
-      .slice(0, 24);
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 24 ? `${cleaned.slice(0, 22).trimEnd()}…` : cleaned;
   }
-  return pl.nombre.split('(')[0]!.trim().slice(0, 24);
+  const base = pl.nombre.split('(')[0]!.trim();
+  return base.length > 24 ? `${base.slice(0, 22).trimEnd()}…` : base;
 }
 
 function shortSpecialty(pl: PlantaConEmpresaReal, prod?: Producto): string {
@@ -154,15 +179,18 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   onSwitchTo3DRelief,
 }: DepartmentRealMapStageProps) {
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const initialMeasuredRef = useRef(false);
 
   const [stageSize, setStageSize] = useState({ w: 920, h: 680 });
+  const [isCoarsePointer, setIsCoarsePointer] = useState(false);
   const [layer, setLayer] = useState<BaseMapLayer>('mapa');
   const [isTilted3D, setIsTilted3D] = useState(true);
   const [tiltDeg, setTiltDeg] = useState(TILT_3D_DEG);
   const [wheelUnlocked, setWheelUnlocked] = useState(false);
   const [wheelHint, setWheelHint] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const [failedTiles, setFailedTiles] = useState(0);
+  const [failedTileKeys, setFailedTileKeys] = useState<Set<string>>(() => new Set());
+  const failedTiles = failedTileKeys.size;
 
   const prodById = useMemo(
     () => new Map(productos.map((p) => [p.producto_id, p])),
@@ -215,12 +243,38 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   );
 
   const deptId = departamento.departamento.departamento_id;
+  const activeListRef = useRef(activeList);
+  activeListRef.current = activeList;
+
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
+    const mq = window.matchMedia('(pointer: coarse)');
+    const sync = () => setIsCoarsePointer(mq.matches);
+    sync();
+    mq.addEventListener?.('change', sync);
+    return () => mq.removeEventListener?.('change', sync);
+  }, []);
 
   // Re-encuadrar automáticamente al cambiar de departamento o filtro activo
   useEffect(() => {
     setCam(computeFitView(activeList, stageSize.w, stageSize.h));
-    setFailedTiles(0);
+    setFailedTileKeys(new Set());
   }, [deptId, activeProductId, computeFitView]);
+
+  // Limpiar errores de tiles al alternar Mapa <-> Satélite
+  useEffect(() => {
+    setFailedTileKeys(new Set());
+  }, [layer]);
+
+  // Liberar Rueda libre con Escape (AGENTS.md §5)
+  useEffect(() => {
+    if (!wheelUnlocked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setWheelUnlocked(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [wheelUnlocked]);
 
   // Centrar suavemente si se selecciona una planta puntual desde el panel lateral cuando estaba fuera de cuadro
   useEffect(() => {
@@ -244,21 +298,24 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
     });
   }, [selectedPlantaId]);
 
-  // Medición responsiva del viewport
+  // Medición responsiva del viewport (re-encuadra al recibir la primera medición real en mobile)
   useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
     const update = () => {
-      setStageSize({
-        w: Math.max(280, el.clientWidth),
-        h: Math.max(360, el.clientHeight),
-      });
+      const nextW = Math.max(280, el.clientWidth);
+      const nextH = Math.max(340, el.clientHeight);
+      setStageSize((prev) => (prev.w === nextW && prev.h === nextH ? prev : { w: nextW, h: nextH }));
+      if (!initialMeasuredRef.current && nextW > 0 && nextH > 0) {
+        initialMeasuredRef.current = true;
+        setCam(computeFitView(activeListRef.current, nextW, nextH));
+      }
     };
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [computeFitView]);
 
   useEffect(() => {
     const onFs = () => setIsFullscreen(Boolean(document.fullscreenElement));
@@ -300,7 +357,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
       const rect = el.getBoundingClientRect();
       const ux = e.clientX - rect.left - rect.width * 0.5;
       const uy = e.clientY - rect.top - rect.height * 0.5;
-      const { dx, dy } = invertPerspective(ux, uy, tiltDeg);
+      const { dx, dy } = invertPerspective(ux, uy, tiltDegRef.current);
 
       const deltaZ = -e.deltaY * 0.0022;
       setCam((prev) => {
@@ -323,7 +380,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
       window.clearTimeout(hintTimer);
       el.removeEventListener('wheel', onWheel);
     };
-  }, [wheelUnlocked, isFullscreen, tiltDeg]);
+  }, [wheelUnlocked, isFullscreen]);
 
   // Arrastre 1:1 respetando perspectiva + pellizco multitáctil 2 dedos
   const markersOverlayRef = useRef<HTMLDivElement | null>(null);
@@ -433,6 +490,8 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   }, []);
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    // En pantallas táctiles reservamos 1 dedo para scroll vertical fluido de la página (pan/zoom con 2 dedos)
+    if (e.pointerType === 'touch') return;
     activePointersRef.current.add(e.pointerId);
     if (activePointersRef.current.size >= 2) {
       dragRef.current.active = false;
@@ -607,7 +666,10 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
       const ay = stageSize.h * 0.5 + sy;
       const empresaLabel = shortEmpresa(pl);
       const specLabel = shortSpecialty(pl, prod);
-      const estW = clamp(Math.max(150, (empresaLabel.length + specLabel.length) * 6.4 + 62), 150, 260);
+      const isCompact = stageSize.w < 540;
+      const estW = isCompact
+        ? clamp(Math.max(122, Math.max(empresaLabel.length, specLabel.length) * 6.5 + 48), 122, 184)
+        : clamp(Math.max(150, Math.max(empresaLabel.length, specLabel.length) * 7.1 + 60), 150, 240);
       return {
         pl,
         prod,
@@ -618,7 +680,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
         specLabel,
         isSelected: selectedPlantaId === pl.planta_id,
         estW,
-        estH: 46,
+        estH: isCompact ? 42 : 46,
       };
     });
 
@@ -627,6 +689,10 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
 
     const cxAvg = raw.reduce((s, m) => s + m.ax, 0) / Math.max(1, raw.length);
     const cyAvg = raw.reduce((s, m) => s + m.ay, 0) / Math.max(1, raw.length);
+    const isCompactStage = stageSize.w < 540;
+    const minY = isCompactStage ? 36 : 92;
+    const maxY = stageSize.h - (isCompactStage ? 74 : 64);
+    const rightGutter = isCompactStage ? 48 : 56;
 
     const placedBoxes: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
 
@@ -639,48 +705,64 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
           ? Math.atan2(outDy, outDx)
           : -Math.PI / 2 + (idx * Math.PI * 2) / Math.max(1, raw.length);
 
-      const radial = raw.length > 1 ? 48 : 38;
+      const radial = raw.length > 1 ? (isCompactStage ? 42 : 52) : 38;
       const baseDx = Math.cos(angle) * radial * 1.15;
-      const baseDy = Math.sin(angle) * radial * 0.85 - 24;
+      const baseDy = Math.sin(angle) * radial * 0.85 - 22;
 
       const candidates: Array<[number, number]> = [
         [baseDx, baseDy],
-        [0, -44],
-        [baseDx * 1.45, baseDy - 22],
-        [-baseDx * 1.2, baseDy - 22],
-        [0, 44],
-        [-78, -32],
-        [78, -32],
-        [-78, 34],
-        [78, 34],
-        [0, -86],
-        [0, 86],
+        [0, -48],
+        [baseDx * 1.55, baseDy - 24],
+        [-baseDx * 1.3, baseDy - 24],
+        [0, 48],
+        [-84, -34],
+        [84, -34],
+        [-84, 38],
+        [84, 38],
+        [0, -96],
+        [0, 96],
+        [-112, -72],
+        [112, -72],
+        [-112, 72],
+        [112, 72],
       ];
 
-      let chosenX = clamp(m.ax + baseDx, m.estW * 0.5 + 12, stageSize.w - m.estW * 0.5 - 12);
-      let chosenY = clamp(m.ay + baseDy, 74, stageSize.h - 56);
+      let bestX = clamp(m.ax + baseDx, m.estW * 0.5 + 10, stageSize.w - m.estW * 0.5 - rightGutter);
+      let bestY = clamp(m.ay + baseDy, minY, maxY);
+      let bestBox = {
+        x0: bestX - m.estW * 0.5,
+        y0: bestY - m.estH * 0.5,
+        x1: bestX + m.estW * 0.5,
+        y1: bestY + m.estH * 0.5,
+      };
+      let bestOverlapArea = Infinity;
 
       for (const [ox, oy] of candidates) {
-        const cx = clamp(m.ax + ox, m.estW * 0.5 + 12, stageSize.w - m.estW * 0.5 - 12);
-        const cy = clamp(m.ay + oy, 74, stageSize.h - 56);
+        const cx = clamp(m.ax + ox, m.estW * 0.5 + 10, stageSize.w - m.estW * 0.5 - rightGutter);
+        const cy = clamp(m.ay + oy, minY, maxY);
         const box = {
           x0: cx - m.estW * 0.5,
           y0: cy - m.estH * 0.5,
           x1: cx + m.estW * 0.5,
           y1: cy + m.estH * 0.5,
         };
-        const overlaps = placedBoxes.some(
-          (b) => !(box.x1 + 8 < b.x0 || box.x0 - 8 > b.x1 || box.y1 + 8 < b.y0 || box.y0 - 8 > b.y1)
-        );
-        if (!overlaps) {
-          chosenX = cx;
-          chosenY = cy;
-          placedBoxes.push(box);
-          break;
+        let overlapArea = 0;
+        for (const b of placedBoxes) {
+          const ix = Math.max(0, Math.min(box.x1 + 6, b.x1) - Math.max(box.x0 - 6, b.x0));
+          const iy = Math.max(0, Math.min(box.y1 + 6, b.y1) - Math.max(box.y0 - 6, b.y0));
+          overlapArea += ix * iy;
+        }
+        if (overlapArea < bestOverlapArea) {
+          bestOverlapArea = overlapArea;
+          bestX = cx;
+          bestY = cy;
+          bestBox = box;
+          if (overlapArea === 0) break;
         }
       }
 
-      return { ...m, cardX: chosenX, cardY: chosenY };
+      placedBoxes.push(bestBox);
+      return { ...m, cardX: bestX, cardY: bestY };
     });
   }, [activeList, prodById, cam.centerNx, cam.centerNy, worldSize, tiltDeg, stageSize.w, stageSize.h, selectedPlantaId]);
 
@@ -706,47 +788,138 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
   };
 
   return (
-    <div
-      ref={stageRef}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      className={`relative w-full overflow-hidden select-none ${
-        layer === 'satelite' ? 'bg-[#161B22]' : 'bg-[#DFE4EA]'
-      } ${isFullscreen ? 'h-screen' : 'h-[520px] sm:h-[640px] lg:h-[720px]'} ${
-        isDragging ? 'cursor-grabbing' : 'cursor-grab'
-      }`}
-      style={{ touchAction: 'none' }}
-    >
-      {/* Capa cartográfica real + límite oficial IGN Georef en perspectiva 3D/2D */}
+    <div className="flex w-full flex-col">
+      {/* Barra superior estática en móvil (< sm): elimina cualquier colisión entre botones HUD y pines */}
+      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-rule bg-stone-surface px-2.5 py-2 sm:hidden">
+        <div className="flex flex-wrap items-center gap-1.5">
+          <button
+            type="button"
+            onClick={onBackToNacional}
+            className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-2 py-1 text-[11.5px] font-medium text-white shadow-2xs"
+          >
+            ← País
+          </button>
+          <button
+            type="button"
+            onClick={onBackToProvincia}
+            className="bencho-press cursor-pointer rounded-sm border border-rule bg-white px-2 py-1 text-[11.5px] font-medium text-ink shadow-2xs"
+          >
+            ← {departamento.provincia.nombre}
+          </button>
+          <button
+            type="button"
+            onClick={onSwitchTo3DRelief}
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-sm border border-rule bg-white px-2 py-1 text-[11.5px] font-medium text-ink shadow-2xs"
+          >
+            <Box className="h-3 w-3" />
+            <span>Relieve 3D</span>
+          </button>
+        </div>
+
+        <div className="flex items-center gap-1.5">
+          <div
+            role="group"
+            aria-label="Capa de mapa base móvil"
+            className="inline-flex rounded-sm border border-rule bg-white p-0.5 text-[11px] font-medium"
+          >
+            <button
+              type="button"
+              onClick={() => setLayer('mapa')}
+              className={`cursor-pointer rounded-[2px] px-2 py-0.5 ${
+                layer === 'mapa' ? 'bg-ink text-white' : 'text-ink-muted'
+              }`}
+            >
+              Mapa
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayer('satelite')}
+              className={`cursor-pointer rounded-[2px] px-2 py-0.5 ${
+                layer === 'satelite' ? 'bg-ink text-white' : 'text-ink-muted'
+              }`}
+            >
+              Satélite
+            </button>
+          </div>
+          <div
+            role="group"
+            aria-label="Inclinación del mapa real móvil"
+            className="inline-flex rounded-sm border border-rule bg-white p-0.5 text-[11px] font-medium"
+          >
+            <button
+              type="button"
+              onClick={() => setIsTilted3D(true)}
+              className={`cursor-pointer rounded-[2px] px-2 py-0.5 ${
+                isTilted3D ? 'bg-cobalt text-white' : 'text-ink-muted'
+              }`}
+            >
+              3D
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsTilted3D(false)}
+              className={`cursor-pointer rounded-[2px] px-2 py-0.5 ${
+                !isTilted3D ? 'bg-cobalt text-white' : 'text-ink-muted'
+              }`}
+            >
+              2D
+            </button>
+          </div>
+        </div>
+      </div>
+
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0"
-        style={{
-          transform: `perspective(${PERSPECTIVE_PX}px) rotateX(${tiltDeg.toFixed(2)}deg)`,
-          transformOrigin: '0px 0px',
-        }}
+        ref={stageRef}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        className={`relative w-full overflow-hidden select-none ${
+          layer === 'satelite' ? 'bg-[#161B22]' : 'bg-[#DFE4EA]'
+        } ${isFullscreen ? 'h-[100dvh]' : 'h-[420px] sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'} ${
+          isDragging ? 'cursor-grabbing' : 'cursor-grab'
+        }`}
+        style={{ touchAction: isCoarsePointer ? 'pan-y' : 'none' }}
       >
-        {tiles.map((t) => (
-          <img
-            key={t.key}
-            src={t.url}
-            alt=""
-            draggable={false}
-            loading="eager"
-            decoding="async"
-            onError={() => setFailedTiles((c) => c + 1)}
-            style={{
-              position: 'absolute',
-              left: `${t.left.toFixed(2)}px`,
-              top: `${t.top.toFixed(2)}px`,
-              width: `${t.size.toFixed(2)}px`,
-              height: `${t.size.toFixed(2)}px`,
-              maxWidth: 'none',
-            }}
-          />
-        ))}
+        {/* Capa cartográfica real + límite oficial IGN en perspectiva 3D/2D */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0"
+          style={{
+            transform: `perspective(${PERSPECTIVE_PX}px) rotateX(${tiltDeg.toFixed(2)}deg)`,
+            transformOrigin: '0px 0px',
+          }}
+        >
+          {tiles.map((t) =>
+            failedTileKeys.has(t.key) ? null : (
+              <img
+                key={t.key}
+                src={t.url}
+                alt=""
+                width={TILE_SIZE}
+                height={TILE_SIZE}
+                draggable={false}
+                loading="eager"
+                decoding="async"
+                onError={() =>
+                  setFailedTileKeys((prev) => {
+                    if (prev.has(t.key)) return prev;
+                    const next = new Set(prev);
+                    next.add(t.key);
+                    return next;
+                  })
+                }
+                style={{
+                  position: 'absolute',
+                  left: `${t.left.toFixed(2)}px`,
+                  top: `${t.top.toFixed(2)}px`,
+                  width: `${t.size.toFixed(2)}px`,
+                  height: `${t.size.toFixed(2)}px`,
+                  maxWidth: 'none',
+                }}
+              />
+            )
+          )}
 
         {deptBoundaryPath && (
           <svg
@@ -773,8 +946,11 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
 
       {/* Respaldo discreto si el usuario está sin conexión */}
       {failedTiles > 6 && (
-        <div className="pointer-events-none absolute left-1/2 top-1/2 z-10 -translate-x-1/2 -translate-y-1/2 border border-rule bg-stone-surface/92 px-3 py-1.5 text-[12px] text-ink-muted shadow-xs">
-          Cartografía base externa sin conexión · Mostrando límites IGN y coordenadas WGS84
+        <div className="pointer-events-none absolute left-2.5 top-2.5 z-20 max-w-[calc(100%-64px)] rounded-sm border border-rule bg-stone-surface/94 px-2.5 py-1 text-[10.5px] text-ink-muted shadow-xs sm:bottom-12 sm:left-3.5 sm:top-auto sm:text-[11px]">
+          <span className="sm:hidden">Mapa base sin conexión · Límites IGN</span>
+          <span className="hidden sm:inline">
+            Mapa base externo sin conexión · Mostrando límites IGN y coordenadas WGS84
+          </span>
         </div>
       )}
 
@@ -848,6 +1024,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
               size="sm"
               accentColor={m.accent}
               fallbackIconId={m.prod?.icono_id}
+              eager
             />
             <span className="flex flex-col leading-tight">
               <span className="flex items-center gap-1.5 whitespace-nowrap">
@@ -871,105 +1048,114 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
         ))}
       </div>
 
-      {/* Navegación superior izquierda (compatible con breadcrumb de ArgentinaMapExplorer) */}
+      {/* Cabecera flotante unificada en desktop (sm+): contexto + navegación + capas sin solaparse */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute left-4 top-13 z-20 flex flex-wrap items-center gap-1.5"
+        className="pointer-events-none absolute inset-x-4 top-3.5 z-20 hidden items-start justify-between gap-3 sm:flex"
       >
-        <button
-          type="button"
-          onClick={onBackToNacional}
-          className="bencho-press cursor-pointer border border-ink bg-ink px-2.5 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
-        >
-          ← Volver al país
-        </button>
-        <button
-          type="button"
-          onClick={onBackToProvincia}
-          className="bencho-press cursor-pointer border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
-        >
-          ← {departamento.provincia.nombre}
-        </button>
-        <button
-          type="button"
-          onClick={onSwitchTo3DRelief}
-          className="bencho-press inline-flex cursor-pointer items-center gap-1.5 border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:text-cobalt"
-        >
-          <Box className="h-3.5 w-3.5" />
-          <span>Ver relieve 3D</span>
-        </button>
-      </div>
-
-      {/* Conmutadores arriba a la derecha: Mapa real / Satélite + 3D inclinado / 2D plano */}
-      <div
-        onPointerDown={(e) => e.stopPropagation()}
-        className="absolute right-4 top-4 z-20 flex flex-wrap items-center gap-2"
-      >
-        <div
-          role="group"
-          aria-label="Capa de mapa base"
-          className="inline-flex border border-rule bg-stone-surface/95 p-0.5 text-[12px] font-medium shadow-xs"
-        >
-          <button
-            type="button"
-            onClick={() => setLayer('mapa')}
-            className={`inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 transition-colors duration-150 ${
-              layer === 'mapa' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
-            }`}
-          >
-            <MapIcon className="h-3.5 w-3.5" />
-            <span>Mapa</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setLayer('satelite')}
-            className={`inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 transition-colors duration-150 ${
-              layer === 'satelite' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
-            }`}
-          >
-            <Satellite className="h-3.5 w-3.5" />
-            <span>Satélite</span>
-          </button>
+        <div className="pointer-events-auto flex flex-col items-start gap-1.5">
+          <div className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] text-ink shadow-xs">
+            <span className="font-medium text-ink">{departamento.provincia.nombre}</span>
+            <span className="text-ink-muted">·</span>
+            <span className="font-semibold text-ink">{departamento.departamento.nombre}</span>
+            <span className="text-ink-muted">·</span>
+            <span className="font-medium text-cobalt tabular-nums">
+              {activeList.length} {activeList.length === 1 ? 'fábrica' : 'fábricas'}
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onBackToNacional}
+              className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-2.5 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-ink"
+            >
+              ← Volver al país
+            </button>
+            <button
+              type="button"
+              onClick={onBackToProvincia}
+              className="bencho-press cursor-pointer rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+            >
+              ← {departamento.provincia.nombre}
+            </button>
+            <button
+              type="button"
+              onClick={onSwitchTo3DRelief}
+              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:text-cobalt"
+            >
+              <Box className="h-3.5 w-3.5" />
+              <span>Ver relieve 3D</span>
+            </button>
+          </div>
         </div>
 
-        <div
-          role="group"
-          aria-label="Inclinación del mapa real"
-          className="inline-flex border border-rule bg-stone-surface/95 p-0.5 text-[12px] font-medium shadow-xs"
-        >
-          <button
-            type="button"
-            onClick={() => setIsTilted3D(true)}
-            className={`inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 transition-colors duration-150 ${
-              isTilted3D ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
-            }`}
+        <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
+          <div
+            role="group"
+            aria-label="Capa de mapa base"
+            className="inline-flex rounded-sm border border-rule bg-stone-surface/95 p-0.5 text-[12px] font-medium shadow-xs"
           >
-            <Layers className="h-3.5 w-3.5" />
-            <span>3D inclinado</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => setIsTilted3D(false)}
-            className={`inline-flex cursor-pointer items-center gap-1 px-2.5 py-1 transition-colors duration-150 ${
-              !isTilted3D ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
-            }`}
+            <button
+              type="button"
+              onClick={() => setLayer('mapa')}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[2px] px-2.5 py-1 transition-colors duration-150 ${
+                layer === 'mapa' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <MapIcon className="h-3.5 w-3.5" />
+              <span>Mapa</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setLayer('satelite')}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[2px] px-2.5 py-1 transition-colors duration-150 ${
+                layer === 'satelite' ? 'bg-ink text-white' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <Satellite className="h-3.5 w-3.5" />
+              <span>Satélite</span>
+            </button>
+          </div>
+
+          <div
+            role="group"
+            aria-label="Inclinación del mapa real"
+            className="inline-flex rounded-sm border border-rule bg-stone-surface/95 p-0.5 text-[12px] font-medium shadow-xs"
           >
-            <span>2D plano</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setIsTilted3D(true)}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[2px] px-2.5 py-1 transition-colors duration-150 ${
+                isTilted3D ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5" />
+              <span>3D inclinado</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsTilted3D(false)}
+              className={`inline-flex cursor-pointer items-center gap-1 rounded-[2px] px-2.5 py-1 transition-colors duration-150 ${
+                !isTilted3D ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
+              }`}
+            >
+              <span>2D plano</span>
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Controles laterales derechos */}
+      {/* Controles laterales derechos compactos (caben siempre en h-[420px] sin recortes) */}
       <div
         onPointerDown={(e) => e.stopPropagation()}
-        className="absolute right-3.5 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1.5"
+        className="absolute right-2.5 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 sm:right-3.5 sm:gap-1.5"
       >
         <button
           type="button"
           onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom + 0.85, MIN_ZOOM, MAX_ZOOM) }))}
           aria-label="Acercar mapa real"
           title="Acercar"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
         >
           <Plus className="h-4 w-4" />
         </button>
@@ -978,7 +1164,7 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
           onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom - 0.85, MIN_ZOOM, MAX_ZOOM) }))}
           aria-label="Alejar mapa real"
           title="Alejar"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -987,29 +1173,32 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
           onClick={() => setCam(computeFitView(activeList, stageSize.w, stageSize.h))}
           aria-label="Encuadrar todas las fábricas del departamento"
           title="Encuadrar fábricas"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
         >
           <Crosshair className="h-4 w-4" />
         </button>
-        <button
-          type="button"
-          aria-pressed={wheelUnlocked}
-          onClick={() => setWheelUnlocked((v) => !v)}
-          title={wheelUnlocked ? 'Rueda libre activa' : 'Activar zoom directo con rueda'}
-          className={`bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border text-[10px] font-semibold shadow-xs transition-colors duration-150 ${
-            wheelUnlocked
-              ? 'border-cobalt bg-cobalt text-white'
-              : 'border-rule bg-stone-surface/95 text-ink hover:bg-ink hover:text-white'
-          }`}
-        >
-          Z
-        </button>
+        {!isCoarsePointer && (
+          <button
+            type="button"
+            aria-label={wheelUnlocked ? 'Desactivar zoom directo con rueda' : 'Activar zoom directo con rueda'}
+            aria-pressed={wheelUnlocked}
+            onClick={() => setWheelUnlocked((v) => !v)}
+            title={wheelUnlocked ? 'Rueda libre activa (Esc libera)' : 'Activar zoom directo con rueda'}
+            className={`bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border text-[10px] font-semibold shadow-xs transition-colors duration-150 sm:h-9 sm:w-9 ${
+              wheelUnlocked
+                ? 'border-cobalt bg-cobalt text-white'
+                : 'border-rule bg-stone-surface/95 text-ink hover:bg-ink hover:text-white'
+            }`}
+          >
+            Z
+          </button>
+        )}
         <button
           type="button"
           onClick={toggleFullscreen}
           aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Ver mapa en pantalla completa'}
           title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
         >
           {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
         </button>
@@ -1018,21 +1207,21 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
           onClick={onBackToProvincia}
           aria-label="Volver al relieve provincial"
           title="Volver a la provincia"
-          className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border border-ink bg-ink text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
+          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-ink bg-ink text-white shadow-xs transition-colors duration-150 hover:bg-cobalt sm:h-9 sm:w-9"
         >
           <RotateCcw className="h-4 w-4" />
         </button>
       </div>
 
-      {wheelHint && (
+      {wheelHint && !isCoarsePointer && (
         <div className="pointer-events-none absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded-md border border-ink bg-ink/94 px-3 py-1.5 text-[12px] font-medium text-white shadow-md">
           Usá Ctrl + rueda para acercar o activá Rueda libre (Z) a la derecha
         </div>
       )}
 
-      {/* Telemetría inferior: escala métrica + WGS84 + atribución cartográfica */}
-      <div className="pointer-events-none absolute bottom-3 left-3.5 right-3.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums">
-        <div className="inline-flex items-center gap-3 border border-rule bg-stone-surface/94 px-2.5 py-1 text-ink shadow-2xs">
+      {/* Telemetría inferior: escala métrica + coordenadas + atribución cartográfica */}
+      <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums sm:bottom-3 sm:left-3.5 sm:right-3.5">
+        <div className="inline-flex items-center gap-2.5 rounded-sm border border-rule bg-stone-surface/94 px-2 py-1 text-ink shadow-2xs sm:gap-3 sm:px-2.5">
           <span className="inline-flex items-center gap-1.5 font-medium">
             <span
               className="inline-block h-1.5 border-b-2 border-l border-r border-ink"
@@ -1040,17 +1229,24 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
             />
             <span>{scaleBar.label}</span>
           </span>
-          <span className="text-rule-strong/35">|</span>
-          <span className="text-ink-muted">
+          <span className="hidden text-rule-strong/35 sm:inline">|</span>
+          <span className="hidden text-ink-muted sm:inline">
             {selectedPlant
               ? `${shortEmpresa(selectedPlant)}: ${selectedPlant.lat.toFixed(4)}, ${selectedPlant.lon.toFixed(4)}`
-              : `WGS84 ${centerLat.toFixed(4)}, ${centerLon.toFixed(4)}`}
+              : `Coord. ${centerLat.toFixed(4)}, ${centerLon.toFixed(4)}`}
           </span>
+          {isCoarsePointer && (
+            <>
+              <span className="text-rule-strong/35">|</span>
+              <span className="text-[10.5px] text-ink-muted">2 dedos: mover y zoom</span>
+            </>
+          )}
         </div>
 
-        <div className="border border-rule bg-stone-surface/94 px-2.5 py-1 text-ink-muted shadow-2xs">
-          {layer === 'satelite' ? '© Esri World Imagery' : '© Esri · OpenStreetMap'} · IGN Georef
+        <div className="hidden rounded-sm border border-rule bg-stone-surface/94 px-2 py-1 text-[10.5px] text-ink-muted shadow-2xs sm:block sm:px-2.5 sm:text-[11px]">
+          {layer === 'satelite' ? '© Esri World Imagery' : '© Esri · OpenStreetMap'} · IGN
         </div>
+      </div>
       </div>
     </div>
   );

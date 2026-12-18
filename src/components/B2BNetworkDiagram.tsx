@@ -71,13 +71,25 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
     [visibleEdges]
   );
 
+  // Auto-ajustar escala inicial en pantallas angostas (< 640px) para ver todas las columnas sin perder conexiones
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el || typeof window === 'undefined') return;
+    if (window.innerWidth < 640) {
+      const fit = Math.max(0.5, Math.min(0.85, Number(((el.clientWidth - 16) / Math.max(1, layout.width)).toFixed(2))));
+      setZoom(fit);
+    }
+  }, [activeCluster, layout.width]);
+
   // Al cambiar de ecosistema, limpiar selección previa y resetear zoom sin animaciones lentas
   const handleChangeCluster = useCallback((next: B2BClusterId) => {
     setActiveCluster(next);
     setSelectedNodeId(null);
     setSelectedEdgeId(null);
     setHoveredId(null);
-    setZoom(1);
+    if (typeof window !== 'undefined' && window.innerWidth >= 640) {
+      setZoom(1);
+    }
   }, []);
 
   // Atajo Esc libera Rueda libre o selección activa
@@ -238,8 +250,9 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
             </span>
             <button
               type="button"
+              aria-pressed={freeWheel}
               onClick={() => setFreeWheel((v) => !v)}
-              className={`bencho-press min-w-[84px] cursor-pointer rounded-[4px] border px-2 py-1 text-[11.5px] font-medium transition-colors duration-150 ${
+              className={`bencho-press hidden min-w-[84px] cursor-pointer items-center justify-center rounded-[4px] border px-2 py-1 text-[11.5px] font-medium transition-colors duration-150 sm:inline-flex ${
                 freeWheel
                   ? 'border-cobalt bg-stone-subtle text-cobalt'
                   : 'border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink'
@@ -250,9 +263,9 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
             </button>
             <button
               type="button"
-              onClick={() => setZoom((z) => Math.max(0.65, Number((z - 0.15).toFixed(2))))}
+              onClick={() => setZoom((z) => Math.max(0.45, Number((z - 0.15).toFixed(2))))}
               aria-label="Alejar diagrama"
-              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink"
+              className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
@@ -263,19 +276,23 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
               type="button"
               onClick={() => setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))))}
               aria-label="Acercar diagrama"
-              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink"
+              className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
             <button
               type="button"
               onClick={() => {
-                setZoom(1);
+                setZoom(
+                  typeof window !== 'undefined' && window.innerWidth < 640 && stageRef.current
+                    ? Math.max(0.5, Math.min(0.85, Number(((stageRef.current.clientWidth - 16) / Math.max(1, layout.width)).toFixed(2))))
+                    : 1
+                );
                 setSelectedNodeId(null);
                 setSelectedEdgeId(null);
               }}
               aria-label="Restablecer vista"
-              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink"
+              className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -286,8 +303,22 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
         <div className="grid lg:grid-cols-12">
           <div
             ref={stageRef}
-            className="atlas-drafting-grid relative max-h-[680px] overflow-auto border-b border-rule lg:col-span-8 lg:border-b-0 lg:border-r"
+            style={{ touchAction: 'pan-y' }}
+            className="atlas-drafting-grid relative overflow-x-auto overflow-y-visible border-b border-rule sm:max-h-[680px] sm:overflow-auto lg:col-span-8 lg:border-b-0 lg:border-r"
           >
+            {/* Aviso cuando el filtro de tipo arroja 0 conexiones en el ecosistema activo */}
+            {visibleEdges.length === 0 && (
+              <div className="sticky left-3 top-3 z-20 m-3 inline-flex items-center gap-2 rounded-md border border-cobalt/30 bg-white/95 px-3 py-1.5 text-[12px] text-ink shadow-xs">
+                <span>Este ecosistema no registra vínculos en este filtro.</span>
+                <button
+                  type="button"
+                  onClick={() => setKindFilter('todos')}
+                  className="cursor-pointer font-medium text-cobalt hover:underline"
+                >
+                  Ver todos
+                </button>
+              </div>
+            )}
             {/* Aviso discreto no invasivo de Ctrl+rueda */}
             <div
               className={`pointer-events-none sticky left-3 top-3 z-20 inline-block rounded-[4px] border border-rule bg-white/95 px-2.5 py-1 text-[11.5px] text-ink shadow-xs transition-opacity duration-200 ${
@@ -457,7 +488,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
           {/* Inspector derecho */}
           <aside className="flex flex-col justify-between bg-white p-5 lg:col-span-4">
             {selectedEdge ? (
-              <div className="space-y-4">
+              <div key={`edge-panel-${selectedEdge.id}`} className="space-y-4">
                 <div>
                   <p
                     className="text-[12px] font-medium"

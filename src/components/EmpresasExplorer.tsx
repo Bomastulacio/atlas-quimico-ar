@@ -317,7 +317,10 @@ export function EmpresasExplorer({
                         : 'border-rule bg-stone-bg text-ink hover:border-cobalt'
                     }`}
                   >
-                    {CAPITAL_LABEL[cap].replace('Capital ', '')}
+                    {(() => {
+                      const raw = CAPITAL_LABEL[cap].replace('Capital ', '');
+                      return raw.charAt(0).toUpperCase() + raw.slice(1);
+                    })()}
                   </button>
                 ))}
               </div>
@@ -522,7 +525,7 @@ export function EmpresasExplorer({
                               <span>Plantas e instalaciones verificadas ({plantas.length})</span>
                             </div>
                             <span className="text-[13px] text-ink-muted">
-                              Click en ubicación para ver modelo 3D en mapa
+                              Ubicación georreferenciada oficial
                             </span>
                           </div>
 

@@ -1025,22 +1025,34 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const candidatesOffsets: Array<[number, number]> = isPlantNode
           ? [
             [baseDx, baseDy],
-            [baseDx - 32, baseDy - 20],
-            [baseDx + 32, baseDy - 20],
-            [baseDx - 56, baseDy + 6],
-            [baseDx + 56, baseDy + 6],
-            [baseDx - 34, baseDy + 28],
-            [baseDx + 34, baseDy + 28],
-            [baseDx, baseDy - 42],
-            [baseDx - 78, baseDy - 24],
-            [baseDx + 78, baseDy - 24],
-            [baseDx + 108, baseDy + 10],
-            [baseDx - 108, baseDy + 10],
-            [baseDx - 76, baseDy + 44],
-            [baseDx + 76, baseDy + 44],
-            [baseDx, baseDy + 52],
-            [baseDx + 126, baseDy - 26],
-            [baseDx - 126, baseDy + 36],
+            [baseDx - 36, baseDy - 24],
+            [baseDx + 36, baseDy - 24],
+            [baseDx - 64, baseDy + 8],
+            [baseDx + 64, baseDy + 8],
+            [baseDx - 40, baseDy + 34],
+            [baseDx + 40, baseDy + 34],
+            [baseDx, baseDy - 48],
+            [baseDx - 86, baseDy - 30],
+            [baseDx + 86, baseDy - 30],
+            [baseDx + 116, baseDy + 12],
+            [baseDx - 116, baseDy + 12],
+            [baseDx - 84, baseDy + 52],
+            [baseDx + 84, baseDy + 52],
+            [baseDx, baseDy + 60],
+            [baseDx + 136, baseDy - 34],
+            [baseDx - 136, baseDy - 34],
+            [baseDx - 136, baseDy + 44],
+            [baseDx + 136, baseDy + 44],
+            [baseDx, baseDy - 84],
+            [baseDx, baseDy + 92],
+            [baseDx - 168, baseDy - 12],
+            [baseDx + 168, baseDy - 12],
+            [baseDx - 156, baseDy - 68],
+            [baseDx + 156, baseDy - 68],
+            [baseDx - 156, baseDy + 76],
+            [baseDx + 156, baseDy + 76],
+            [baseDx - 78, baseDy - 84],
+            [baseDx + 78, baseDy - 84],
           ]
           : desc.kind === 'dept-active'
             ? [
@@ -2085,11 +2097,29 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
     }
   }, []);
 
+  const handleRealBackToProvincia = useCallback(() => onSelectDepartamento(null), [onSelectDepartamento]);
+  const handleRealBackToNacional = useCallback(() => onSelectProvincia(null), [onSelectProvincia]);
+  const handleSwitchTo3DRelief = useCallback(() => setRealMapOverride('force-3d'), []);
+
+  // Liberar Rueda libre con Escape (AGENTS.md §5)
+  useEffect(() => {
+    if (!wheelUnlocked) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setWheelUnlocked(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [wheelUnlocked]);
+
   return (
     <div
       ref={stageRef}
       className={`relative flex w-full items-center justify-center overflow-hidden bg-sea-basin ${
-        isFullscreen ? 'h-screen' : 'h-[370px] sm:h-[600px] lg:h-[720px]'
+        isFullscreen
+          ? 'h-[100dvh]'
+          : showRealMap
+            ? 'h-auto sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'
+            : 'h-[370px] sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'
       }`}
     >
       <div className={showRealMap ? 'pointer-events-none invisible absolute inset-0' : 'relative h-full w-full'}>
@@ -2423,9 +2453,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         {!isCoarsePointer && (
           <button
             type="button"
+            aria-label={wheelUnlocked ? 'Desactivar zoom directo con rueda' : 'Activar zoom directo con rueda'}
             aria-pressed={wheelUnlocked}
             onClick={() => setWheelUnlocked((v) => !v)}
-            title={wheelUnlocked ? 'Rueda libre activa (click para liberar scroll)' : 'Activar zoom directo con rueda'}
+            title={wheelUnlocked ? 'Rueda libre activa (Esc libera)' : 'Activar zoom directo con rueda'}
             className={`bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border text-[10px] font-semibold shadow-xs transition-colors duration-150 ${
               wheelUnlocked
                 ? 'border-cobalt bg-cobalt text-white'
@@ -2551,10 +2582,10 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
       </div>
 
       {showRealMap && selectedDeptInfo && (
-        <div className="relative z-20 h-full w-full">
+        <div className="relative z-30 w-full sm:h-full">
           <Suspense
             fallback={
-              <div className="flex h-full w-full items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted">
+              <div className="flex h-[420px] w-full items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-full">
                 Cargando mapa real del partido...
               </div>
             }
@@ -2568,9 +2599,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
               selectedPlantaId={selectedPlantaId}
               activeProductId={activeProductId}
               onSelectPlanta={onSelectPlanta}
-              onBackToProvincia={() => onSelectDepartamento(null)}
-              onBackToNacional={() => onSelectProvincia(null)}
-              onSwitchTo3DRelief={() => setRealMapOverride('force-3d')}
+              onBackToProvincia={handleRealBackToProvincia}
+              onBackToNacional={handleRealBackToNacional}
+              onSwitchTo3DRelief={handleSwitchTo3DRelief}
             />
           </Suspense>
         </div>
