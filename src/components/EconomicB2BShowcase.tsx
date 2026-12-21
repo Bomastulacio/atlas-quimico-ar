@@ -2,7 +2,6 @@ import { memo, useCallback, useMemo, useState } from 'react';
 import {
   motion,
   MotionConfig,
-  useReducedMotion,
 } from 'motion/react';
 import {
   ArrowLeft,
@@ -23,12 +22,12 @@ import {
 } from '@/schemas';
 import type {
   EmpresaConPlantas,
-  GrupoSocietarioResumen,
   RedIndustrialHomeData,
   VinculoB2BDetalle,
 } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { B2B_EDGE_META, shortCompanyLabel } from '@/lib/b2bGraphLayout';
+import { CardSwap, type CardSwapItem } from './CardSwap';
 import { CompanyLogo } from './CompanyLogo';
 import { CompaniesMarketTicker } from './CompaniesMarketTicker';
 import { InteractiveCardCarousel } from './InteractiveCardCarousel';
@@ -46,12 +45,6 @@ const SPRING_TAB = {
   stiffness: 420,
   damping: 34,
   mass: 0.85,
-};
-
-const SPRING_CARD = {
-  type: 'spring' as const,
-  stiffness: 350,
-  damping: 30,
 };
 
 const DOLAR_OPTIONS: Array<{ casa: DolarSelector; label: string }> = [
@@ -354,7 +347,6 @@ export function EconomicB2BShowcase({
   mercadoSnapshot,
   redData,
 }: EconomicB2BShowcaseProps) {
-  const prefersReduced = useReducedMotion() ?? false;
   const [b2bFilter, setB2bFilter] = useState<B2BFilter>('todos');
   const [b2bPage, setB2bPage] = useState(0);
   const [activeVinculoId, setActiveVinculoId] = useState<string | null>(null);
@@ -425,21 +417,109 @@ export function EconomicB2BShowcase({
   }, []);
 
   const grupos = redData.gruposMultiCuit;
-  const stackedGrupos = useMemo(() => {
-    if (grupos.length === 0) return [];
-    const ordered: Array<{ grupo: GrupoSocietarioResumen; depth: number; index: number }> = [];
-    const maxVisible = Math.min(4, grupos.length);
-    for (let d = 0; d < maxVisible; d++) {
-      const idx = (activeGrupoIdx + d) % grupos.length;
-      ordered.push({ grupo: grupos[idx]!, depth: d, index: idx });
-    }
-    return ordered;
-  }, [grupos, activeGrupoIdx]);
+  const activeGrupoId = grupos[activeGrupoIdx]?.matriz.empresa_id;
 
-  const handleRotateGrupo = useCallback(() => {
-    if (grupos.length <= 1) return;
-    setActiveGrupoIdx((prev) => (prev + 1) % grupos.length);
-  }, [grupos.length]);
+  const handleCardSwapChange = useCallback(
+    (id: string) => {
+      const idx = grupos.findIndex((g) => g.matriz.empresa_id === id);
+      if (idx !== -1) setActiveGrupoIdx(idx);
+    },
+    [grupos]
+  );
+
+  const cardSwapItems = useMemo<CardSwapItem[]>(
+    () =>
+      grupos.map((grupo) => ({
+        id: grupo.matriz.empresa_id,
+        ariaLabel: `${grupo.matriz.razon_social} — ${grupo.cuitsVerificados} CUITs verificados`,
+        content: (
+          <div className="flex h-full flex-col justify-between gap-4 p-5">
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                  <CompanyLogo
+                    empresaId={grupo.matriz.empresa_id}
+                    empresaNombre={grupo.matriz.razon_social}
+                    size="md"
+                  />
+                  <div className="min-w-0">
+                    <span className="inline-flex items-center rounded-sm bg-[#EBF4FC] px-2 py-0.5 text-[11px] font-medium text-cobalt">
+                      {grupo.cuitsVerificados} CUITs verificados
+                    </span>
+                    <h4 className="mt-1 truncate font-display text-[17px] font-normal text-ink">
+                      {grupo.matriz.razon_social}
+                    </h4>
+                  </div>
+                </div>
+              </div>
+
+              <dl className="grid grid-cols-3 gap-2 rounded-md border border-rule/80 bg-[#F6FAFE] p-3 text-center tabular-nums">
+                <div>
+                  <dt className="text-[11px] text-ink-muted">Sociedades</dt>
+                  <dd className="font-display text-[17px] font-normal text-ink">
+                    {grupo.entidadesTotales}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] text-ink-muted">Plantas</dt>
+                  <dd className="font-display text-[17px] font-normal text-cobalt">
+                    {grupo.plantasTotales}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-[11px] text-ink-muted">Cruces B2B</dt>
+                  <dd className="font-display text-[17px] font-normal text-ochre-metal">
+                    {grupo.vinculosGrupoCount}
+                  </dd>
+                </div>
+              </dl>
+
+              <div>
+                <p className="text-[11.5px] font-medium text-ink-muted">
+                  Sociedades operativas, logística y vehículos vinculados
+                </p>
+                <ul className="mt-2 space-y-1.5">
+                  {grupo.filiales.slice(0, 4).map((f) => (
+                    <li key={f.empresa_id}>
+                      <a
+                        href={`/empresas/${f.empresa_id}`}
+                        className="flex items-center justify-between gap-2 rounded-lg border border-rule/75 bg-stone-bg/70 px-3 py-1.5 text-[12.5px] transition-colors hover:border-cobalt hover:bg-white"
+                      >
+                        <span className="truncate font-medium text-ink">
+                          {f.razon_social}
+                        </span>
+                        <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
+                          {f.cuit ?? f.rol_societario.replace('_', ' ')}
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                  {grupo.filiales.length > 4 && (
+                    <li className="px-1 text-[11.5px] text-ink-muted tabular-nums">
+                      +{grupo.filiales.length - 4} sociedades adicionales en la ficha
+                    </li>
+                  )}
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-2 border-t border-rule/80 pt-3">
+              <span className="truncate text-[12px] text-ink-muted">
+                {grupo.provinciasNombres.slice(0, 3).join(', ') || 'Alcance nacional'}
+              </span>
+              <a
+                href={`/empresas/${grupo.matriz.empresa_id}`}
+                className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-ochre-metal px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#B84C1C]"
+              >
+                <span>Abrir ficha</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        ),
+      })),
+    [grupos]
+  );
 
   return (
     <MotionConfig reducedMotion="user">
@@ -767,26 +847,15 @@ export function EconomicB2BShowcase({
           </div>
 
           {/* Derecha: Bencho Card Swap 3D de Grupos Societarios Multi-CUIT */}
-          <div className="atlas-topo-bg min-w-0 rounded-lg border border-rule p-5 shadow-[0_6px_16px_-8px_rgba(12,29,51,0.12)] sm:p-6 lg:col-span-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h3 className="font-display text-[19px] font-normal tracking-[-0.015em] text-ink">
-                  Arquitectura Multi-CUIT
-                </h3>
-                <p className="mt-1 text-[13px] text-ink-muted">
-                  Un mismo grupo económico opera distintas razones sociales en logística, energía o
-                  VPU RIGI sin perder trazabilidad por planta.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={handleRotateGrupo}
-                disabled={grupos.length <= 1}
-                className="bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-white px-3 py-1 text-[12px] font-medium text-cobalt shadow-2xs hover:border-cobalt"
-              >
-                <RefreshCw className="h-3 w-3" />
-                <span>Rotar</span>
-              </button>
+          <div className="atlas-topo-bg min-w-0 overflow-hidden rounded-lg border border-rule p-5 shadow-[0_6px_16px_-8px_rgba(12,29,51,0.12)] sm:p-6 lg:col-span-5">
+            <div>
+              <h3 className="font-display text-[19px] font-normal tracking-[-0.015em] text-ink">
+                Arquitectura Multi-CUIT
+              </h3>
+              <p className="mt-1 text-[13px] text-ink-muted">
+                Un mismo grupo económico opera distintas razones sociales en logística, energía o
+                VPU RIGI sin perder trazabilidad por planta. Arrastrá o tocá la tarjeta frontal.
+              </p>
             </div>
 
             {/* Selector rápido de grupo */}
@@ -810,130 +879,13 @@ export function EconomicB2BShowcase({
               })}
             </div>
 
-            {/* Mazo apilado estilo Card Swap */}
-            <div className="relative mt-2 pt-12 pb-2">
-              {stackedGrupos
-                .slice()
-                .reverse()
-                .map(({ grupo, depth, index }) => {
-                  const isFront = depth === 0;
-                  return (
-                    <motion.div
-                      key={grupo.matriz.empresa_id}
-                      layout
-                      animate={
-                        prefersReduced
-                          ? { opacity: isFront ? 1 : 0 }
-                          : {
-                              y: -depth * 15,
-                              scale: 1 - depth * 0.04,
-                              opacity: isFront ? 1 : Math.max(0.6, 1 - depth * 0.18),
-                            }
-                      }
-                      transition={SPRING_CARD}
-                      style={{ zIndex: 30 - depth }}
-                      onClick={!isFront ? () => setActiveGrupoIdx(index) : undefined}
-                      className={`rounded-md border p-5 transition-colors ${
-                        isFront
-                          ? 'relative border-cobalt/35 bg-white shadow-[0_10px_24px_-10px_rgba(12,29,51,0.18)]'
-                          : 'absolute inset-x-0 top-12 cursor-pointer border-rule bg-[#E8F2FC] shadow-xs hover:border-cobalt/50'
-                      }`}
-                    >
-                      {isFront ? (
-                        <div className="space-y-4">
-                          <div className="flex items-start justify-between gap-3">
-                            <div className="flex min-w-0 items-center gap-3">
-                              <CompanyLogo
-                                empresaId={grupo.matriz.empresa_id}
-                                empresaNombre={grupo.matriz.razon_social}
-                                size="md"
-                              />
-                              <div className="min-w-0">
-                                <span className="inline-flex items-center rounded-sm bg-[#EBF4FC] px-2 py-0.5 text-[11px] font-medium text-cobalt">
-                                  {grupo.cuitsVerificados} CUITs verificados
-                                </span>
-                                <h4 className="mt-1 truncate font-display text-[17px] font-normal text-ink">
-                                  {grupo.matriz.razon_social}
-                                </h4>
-                              </div>
-                            </div>
-                          </div>
-
-                          <dl className="grid grid-cols-3 gap-2 rounded-md border border-rule/80 bg-[#F6FAFE] p-3 text-center tabular-nums">
-                            <div>
-                              <dt className="text-[11px] text-ink-muted">Sociedades</dt>
-                              <dd className="font-display text-[17px] font-normal text-ink">
-                                {grupo.entidadesTotales}
-                              </dd>
-                            </div>
-                            <div>
-                              <dt className="text-[11px] text-ink-muted">Plantas</dt>
-                              <dd className="font-display text-[17px] font-normal text-cobalt">
-                                {grupo.plantasTotales}
-                              </dd>
-                            </div>
-                            <div>
-                              <dt className="text-[11px] text-ink-muted">Cruces B2B</dt>
-                              <dd className="font-display text-[17px] font-normal text-ochre-metal">
-                                {grupo.vinculosGrupoCount}
-                              </dd>
-                            </div>
-                          </dl>
-
-                          <div>
-                            <p className="text-[11.5px] font-medium text-ink-muted">
-                              Sociedades operativas, logística y vehículos vinculados
-                            </p>
-                            <ul className="mt-2 space-y-1.5">
-                              {grupo.filiales.slice(0, 4).map((f) => (
-                                <li key={f.empresa_id}>
-                                  <a
-                                    href={`/empresas/${f.empresa_id}`}
-                                    className="flex items-center justify-between gap-2 rounded-lg border border-rule/75 bg-stone-bg/70 px-3 py-1.5 text-[12.5px] transition-colors hover:border-cobalt hover:bg-white"
-                                  >
-                                    <span className="truncate font-medium text-ink">
-                                      {f.razon_social}
-                                    </span>
-                                    <span className="shrink-0 text-[11px] text-ink-muted tabular-nums">
-                                      {f.cuit ?? f.rol_societario.replace('_', ' ')}
-                                    </span>
-                                  </a>
-                                </li>
-                              ))}
-                              {grupo.filiales.length > 4 && (
-                                <li className="px-1 text-[11.5px] text-ink-muted tabular-nums">
-                                  +{grupo.filiales.length - 4} sociedades adicionales en la ficha
-                                </li>
-                              )}
-                            </ul>
-                          </div>
-
-                          <div className="flex items-center justify-between gap-2 border-t border-rule/80 pt-3">
-                            <span className="truncate text-[12px] text-ink-muted">
-                              {grupo.provinciasNombres.slice(0, 3).join(', ') || 'Alcance nacional'}
-                            </span>
-                            <a
-                              href={`/empresas/${grupo.matriz.empresa_id}`}
-                              className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-sm bg-ochre-metal px-3.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#B84C1C]"
-                            >
-                              <span>Abrir ficha</span>
-                              <ArrowRight className="h-3.5 w-3.5" />
-                            </a>
-                          </div>
-                        </div>
-                      ) : (
-                        <div className="flex items-center justify-between text-[12.5px] text-ink-muted">
-                          <span className="truncate font-medium text-ink">
-                            {grupo.matriz.razon_social}
-                          </span>
-                          <span className="shrink-0 tabular-nums">
-                            {grupo.cuitsVerificados} CUITs · {grupo.entidadesTotales} ent.
-                          </span>
-                        </div>
-                      )}
-                    </motion.div>
-                  );
-                })}
+            {/* Mazo apilado con física real CardSwap (Bencho MIT) */}
+            <div className="mt-3 pb-2">
+              <CardSwap
+                items={cardSwapItems}
+                activeId={activeGrupoId}
+                onActiveChange={handleCardSwapChange}
+              />
             </div>
           </div>
         </div>
