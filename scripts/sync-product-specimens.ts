@@ -14,6 +14,8 @@ const WAVE_B_DIR =
   'C:/Users/Agostina Verri/.gemini/antigravity/brain/fce04fa6-29fd-4f7a-86e4-2945e1fccdd3';
 const CABA_SPECIMENS_DIR =
   'C:/Users/Agostina Verri/.gemini/antigravity/brain/970c065a-4cb4-48fa-8f4e-14224b4e811e';
+const PINTURAS_SPECIMENS_DIR =
+  'C:/Users/Agostina Verri/.gemini/antigravity/brain/0584df44-b0e4-4d25-9587-384df29cb703';
 
 type Framing = 'cutout' | 'photo';
 
@@ -272,6 +274,13 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/frigorificos-carnes',
   },
+  'pinturas-recubrimientos': {
+    framing: 'cutout',
+    alt: 'Lata abierta de pintura azul cobalto junto a polvo de dióxido de titanio (TiO2), disco dispersor dentado Cowles y resina alquídica ámbar',
+    localPath: `${PINTURAS_SPECIMENS_DIR}/pinturas_recubrimientos_specimen_whitebg_1798431773478.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/pinturas-recubrimientos',
+  },
 };
 
 interface SpecimenEntry {
@@ -502,7 +511,7 @@ export function getProductSpecimen(productoId: string | null | undefined): Produ
   })
     .composite([...composites, { input: overlay, left: 0, top: 0 }])
     .png()
-    .toFile(`${CABA_SPECIMENS_DIR}/scratch/specimens_contact_sheet.png`);
+    .toFile(`${PINTURAS_SPECIMENS_DIR}/scratch/specimens_contact_sheet.png`);
 
   console.log(`\n[data:specimens] Listo: ${Object.keys(entries).length}/${productosData.length} muestras generadas + hoja de contacto.`);
 }

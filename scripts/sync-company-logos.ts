@@ -579,6 +579,55 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.paladini.com/'],
     domain: 'paladini.com',
   },
+  'sinteplast-sa': {
+    directUrls: [
+      'https://www.sinteplast.com.ar/images/lg_sinteplast_RGB.png',
+    ],
+    webPages: ['https://www.sinteplast.com.ar/'],
+    domain: 'sinteplast.com.ar',
+  },
+  'akzo-nobel-argentina-sa': {
+    wikimediaFiles: ['File:AkzoNobel logo.svg'],
+    directUrls: [
+      'https://images.akzonobel.com/akzonobel-corporate/global/en/admin/logo-akzonobel.png?impolicy=.auto',
+      'https://www.alba.com.ar/assets/images/logos/flourish/alba-light.svg',
+    ],
+    webPages: ['https://www.alba.com.ar/es', 'https://www.akzonobel.com/en'],
+    domain: 'alba.com.ar',
+  },
+  'sherwin-williams-argentina-sa': {
+    directUrls: [
+      'https://sherwin.com.ar/wp-content/themes/sherwinwilliams/assets/images/logo-sherin-blue.svg',
+      'https://sherwin.com.ar/wp-content/uploads/2023/02/logo-loader.png',
+    ],
+    wikimediaFiles: ['File:Sherwin-Williams logo.svg'],
+    webPages: ['https://sherwin.com.ar/'],
+    domain: 'sherwin.com.ar',
+  },
+  'disal-sa': {
+    directUrls: [
+      'https://tersuave.com.ar/wp-content/themes/tersuave/assets/images/logo.png',
+      'https://tersuave.com.ar/wp-content/themes/tersuave/assets/images/logo-grupo-disal.webp',
+    ],
+    webPages: ['https://tersuave.com.ar/'],
+    domain: 'tersuave.com.ar',
+  },
+  'fadepa-sa': {
+    directUrls: [
+      'http://www.pinturasfadepa.com.ar/latex/images/Fadepa.jpg',
+    ],
+    webPages: ['http://www.pinturasfadepa.com.ar/'],
+    domain: 'pinturasfadepa.com.ar',
+  },
+  'ppg-industries-argentina-sa': {
+    directUrls: [
+      'https://assets-eu-01.kc-usercontent.com/cce44467-0106-013b-6c0b-26132a361492/330b9fb6-e1aa-4f5b-a448-bf83f86cc942/ppg-logo.svg',
+      'https://www.ppg.com/assets/img/ppg-footer-logo.png',
+    ],
+    wikimediaFiles: ['File:PPG Logo.svg', 'File:PPG_Industries_logo.svg'],
+    webPages: ['https://www.ppg.com/es-AR'],
+    domain: 'ppg.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {
@@ -875,6 +924,18 @@ async function acquireLogoForCompany(spec: LogoSourceSpec): Promise<{
 
 async function main() {
   await fs.mkdir(OUT_DIR, { recursive: true });
+  const onlyMissing = process.argv.includes('--only-missing');
+  let prevLogos: Record<string, any> = {};
+  if (onlyMissing) {
+    try {
+      const prevRaw = JSON.parse(await fs.readFile(MANIFEST_PATH, 'utf8')) as {
+        logos?: Record<string, any>;
+      };
+      prevLogos = prevRaw.logos ?? {};
+    } catch {
+      prevLogos = {};
+    }
+  }
 
   const fechaHoy = new Date().toISOString().slice(0, 10);
   const resolved: Record<
@@ -908,6 +969,10 @@ async function main() {
     }
 
     const outPath = path.join(OUT_DIR, `${id}.png`);
+    if (onlyMissing && prevLogos[id] && (await fs.stat(outPath).catch(() => null))) {
+      resolved[id] = prevLogos[id];
+      continue;
+    }
     console.log(`[logos] Resolviendo ${id}...`);
     const acquired = await acquireLogoForCompany(spec);
 

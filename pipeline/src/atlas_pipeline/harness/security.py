@@ -191,6 +191,12 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.lascamelias.com.ar",
         "www.paladini.com",
         "www.argentinebeef.org.ar",
+        # Operadores auditados (Tanda Pinturas, barnices y recubrimientos)
+        "www.sinteplast.com.ar",
+        "www.alba.com.ar",
+        "sherwin.com.ar",
+        "tersuave.com.ar",
+        "www.ppg.com",
     }
 )
 

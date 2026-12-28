@@ -56,10 +56,10 @@ const CATEGORIA_META: Record<
   },
   petroquimica: {
     label: CATEGORIA_LABEL.petroquimica,
-    subtitle: 'Refinación, steam cracking, etileno, PVC, metanol, GLP y ciclo combinado a gas',
-    shortSummary: 'Refinación, polímeros, gas y energía',
-    naturalHeading: 'Destilerías, polímeros, gas y energía térmica',
-    naturalLead: 'Conversión de crudo, separación criogénica de gas natural, plásticos básicos y generación eléctrica.',
+    subtitle: 'Refinación, etileno, PVC, metanol, GLP, ciclo combinado, farma y pinturas',
+    shortSummary: 'Refinación, polímeros, pinturas y gas',
+    naturalHeading: 'Destilerías, polímeros, pinturas y energía térmica',
+    naturalLead: 'Conversión de crudo, separación criogénica de gas, plásticos básicos, pinturas y generación eléctrica.',
   },
   bioenergia: {
     label: CATEGORIA_LABEL.bioenergia,

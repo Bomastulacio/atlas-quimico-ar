@@ -375,6 +375,17 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Pinturas, barnices y recubrimientos: cuba cilíndrica + disco dispersor Cowles + gota de esmalte
+    case 'pinturas-recubrimientos':
+      return (
+        <svg {...common}>
+          <ellipse cx="12" cy="7" rx="6.5" ry="2.2" />
+          <path d="M5.5 7V17.5C5.5 18.8 8.4 19.8 12 19.8C15.6 19.8 18.5 18.8 18.5 17.5V7" />
+          <path d="M12 3.5V14.5M9.2 14.5H14.8" />
+          <path d="M8.5 11.5C9.8 12.6 11.2 11.2 12 11.8C12.8 12.4 14.2 11.2 15.5 11.9" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

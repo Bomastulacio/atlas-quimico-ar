@@ -227,6 +227,12 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina técnica interactiva en 3D de un frigorífico bovino exportador: playa de faena higiénica con riel aéreo (Ciclo I), cámara de oreo alimentada por central de amoníaco NH3 (<= 7 °C), sala climatizada de desposte y envasado al vacío (Ciclo II), túnel de congelación rápida a -35 °C y tren DAF + digestor anaerobio de biogás.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'pinturas-recubrimientos': {
+    title: 'Circuito 3D de referencia: Formulación batch, dispersor Cowles y control COV',
+    description:
+      'Lámina técnica interactiva en 3D de una planta de pinturas arquitectónicas e industriales: tolva de TiO2 y CaCO3 con filtro de mangas (90% abatimiento MP), dispersor de alto cizallamiento Cowles (20-25 m/s) y molino de perlas, tanque cerrado let-down con condensador de COV, ajuste tintométrico IRAM 1109 y línea gravimétrica de envasado.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -500,6 +506,9 @@ const NCM_LABELS: Record<string, string> = {
   '0202.30': 'Carne bovina deshuesada congelada (HS 0202.30)',
   '0207.14': 'Trozos y despojos de pollo congelados (HS 0207.14)',
   '1601.00': 'Embutidos, chacinados y productos cárnicos curados (HS 1601.00)',
+  '3208': 'Pinturas y barnices en medio no acuoso / base solvente (HS 3208)',
+  '3209': 'Pinturas y barnices en medio acuoso / látex (HS 3209)',
+  '3206.11': 'Pigmentos a base de dióxido de titanio TiO2 >= 80% (HS 3206.11)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -541,6 +550,8 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'No existe serie estadística pública abierta desagregada por planta para toneladas procesadas de subproductos cárnicos y avícolas en Argentina. El campo de producción física permanece declarado sin datos y se consignan las exportaciones aduaneras verificadas de sebo bovino (HS 1502.10) y harinas de carne y hueso (HS 2301.10) en UN Comtrade.',
   'bebidas-analcoholicas':
     'Las series públicas abiertas de despachos de gaseosas en datos.gob.ar presentaron divergencias de escala sin conciliación en m³. Como referencia primaria auditada, solo Coca-Cola FEMSA Argentina vendió 178,8 millones de cajas unidad (~1,015 millones de m³) en 2025 (Form 20-F FY2025) y se consignan los flujos aduaneros verificados UN Comtrade HS 2202.10 y 2202.99.',
+  'pinturas-recubrimientos':
+    'Las series abiertas de producción de pinturas en datos.gob.ar presentaron inconsistencias de escala y el relevamiento INDEC EPI separa construcción (miles de litros) de otros usos (toneladas) sin tabla cruda descargable unificada. Como referencia primaria verificada, solo la planta Alba Garín (AkzoNobel) declara 5.000.000 L/mes de látex y sintéticos, 250.000 L/mes de pintura industrial y 1.600 t/mes de resinas, junto con los flujos aduaneros auditados UN Comtrade 2023-2025 (HS 3208, 3209 y pigmento TiO2 3206.11).',
 };
 
 function fmtNum(v: number, decimals = 0): string {

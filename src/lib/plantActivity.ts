@@ -42,6 +42,7 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'bebidas-analcoholicas',
   'generacion-termoelectrica',
   'frigorificos-carnes',
+  'pinturas-recubrimientos',
 ]);
 
 export function getPlantLocalActivity(
@@ -922,6 +923,81 @@ export function getPlantLocalActivity(
         'Faena bovina y aviar, refrigeración industrial por amoníaco (NH3), desposte al vacío, chacinados y recuperación anaerobia de biogás.',
       hasExact3D: true,
       preferredProcesoId: 'frigorifico-bovino-frio-nh3',
+    };
+  }
+
+  // Pinturas, barnices y recubrimientos (dispersión coloidal y formulación batch)
+  const isPinturas = planta.producto_id === 'pinturas-recubrimientos';
+  if (id === 'sinteplast-complejo-ezeiza') {
+    return {
+      badge: 'Pinturas · Sinteplast',
+      summary:
+        'Complejo industrial central de Sinteplast S.A. en Carlos Spegazzini (Ezeiza): formulación y dispersión de látex arquitectónicos, esmaltes, recubrimientos industriales, automotores y productos para construcción.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (id === 'sinteplast-planta-san-luis') {
+    return {
+      badge: 'Pinturas y resinas · San Luis',
+      summary:
+        'Planta industrial de Sinteplast S.A. en el Parque Industrial de Ciudad de San Luis orientada a elaboración de pinturas líquidas y síntesis de resinas.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (id === 'alba-akzonobel-garin') {
+    return {
+      badge: 'Pinturas y resinas · Alba',
+      summary:
+        'Planta industrial de 55.000 m² de Akzo Nobel Argentina S.A. (Alba / Cetol) en Garín (Escobar): capacidad declarada de 5.000.000 L/mes de látex y sintéticos, 250.000 L/mes de pintura industrial y 1.600 t/mes de resinas.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (id === 'sherwin-williams-ciudadela') {
+    return {
+      badge: 'Pinturas · Sherwin-Williams',
+      summary:
+        'Planta histórica de Sherwin-Williams Argentina en Ciudadela (Tres de Febrero, en operación desde 1939): elaboración de pinturas arquitectónicas (Loxon, Kem, Z-10, Rexpar) y recubrimientos.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (id === 'disal-tersuave-villa-mercedes') {
+    return {
+      badge: 'Pinturas y resinas · Tersuave',
+      summary:
+        'Complejo industrial de Disal S.A. (Tersuave / Colorín) en Parque Industrial Sur de Villa Mercedes (San Luis): pinturas líquidas, barnices y resinas alquídicas certificadas ISO 9001, 14001 y 45001.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (id === 'fadepa-villa-nueva') {
+    return {
+      badge: 'Pinturas · Fadepa',
+      summary:
+        'Fábrica Argentina de Pinturas y Afines (Fadepa S.A.) en Villa Nueva (Córdoba): látex arquitectónicos, esmaltes sintéticos, impermeabilizantes, recubrimientos epoxi/poliuretánicos y sistema tintométrico.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (id === 'ppg-parque-industrial-pilar') {
+    return {
+      badge: 'Recubrimientos OEM · PPG',
+      summary:
+        'Planta de PPG Industries Argentina S.A. en Parque Industrial Pilar: fabricación y formulación de recubrimientos automotrices OEM, repintado automotor, envases metálicos e industria general.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+  if (isPinturas) {
+    return {
+      badge: 'Pinturas y recubrimientos',
+      summary:
+        'Dispersión físico-coloidal de pigmentos TiO2/CaCO3 y formulación batch de pinturas arquitectónicas, barnices y recubrimientos industriales.',
+      hasExact3D: true,
+      preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
     };
   }
 

@@ -31,6 +31,7 @@ import { YerbaMateTeProcessAnatomy } from "@/components/YerbaMateTeProcessAnatom
 import { BebidasAnalcoholicasProcessAnatomy } from "@/components/BebidasAnalcoholicasProcessAnatomy";
 import { GeneracionTermoelectricaProcessAnatomy } from "@/components/GeneracionTermoelectricaProcessAnatomy";
 import { FrigorificosCarnesProcessAnatomy } from "@/components/FrigorificosCarnesProcessAnatomy";
+import { PinturasRecubrimientosProcessAnatomy } from "@/components/PinturasRecubrimientosProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -477,6 +478,22 @@ const expBovina2025UsdM = (() => {
 const pasosFrigBovino =
   ficha.procesos.find((p) => p.proceso.proceso_id === "frigorifico-bovino-frio-nh3")?.pasos ??
   procesoPrincipal.pasos;
+const impPinturas2025UsdM = (() => {
+  const rows = comexUsd.filter((x) => x.anio === 2025 && (x.ncm_codigo === "3208" || x.ncm_codigo === "3209"));
+  if (rows.length === 0) return null;
+  let sum = 0;
+  for (const r of rows) {
+    if (r.importacion.estado === "dato") sum += r.importacion.valor;
+  }
+  return sum > 0 ? Number(sum.toFixed(2)) : null;
+})();
+const impTio22025Ton = (() => {
+  const r = comexVol.find((x) => x.anio === 2025 && x.ncm_codigo === "3206.11");
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const pasosPinturas =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "pinturas-dispersion-formulacion-batch")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -750,6 +767,14 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosFrigBovino}
             faenaBovina2025Cab={etanolNacionalM3}
             expBovina2025UsdM={expBovina2025UsdM}
+          />
+        )}
+        {slug === "pinturas-recubrimientos" && (
+          <PinturasRecubrimientosProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosPinturas}
+            impPinturas2025UsdM={impPinturas2025UsdM}
+            impTio22025Ton={impTio22025Ton}
           />
         )}
       </section>

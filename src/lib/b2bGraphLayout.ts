@@ -143,6 +143,12 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Granja Tres Arroyos/i, 'Granja Tres Arroyos'],
   [/^Las Camelias/i, 'Las Camelias'],
   [/^Paladini/i, 'Paladini'],
+  [/^Sinteplast/i, 'Sinteplast'],
+  [/^Akzo Nobel Argentina/i, 'AkzoNobel (Alba)'],
+  [/^Sherwin-Williams Argentina/i, 'Sherwin-Williams'],
+  [/^Disal S\.A\./i, 'Disal (Tersuave)'],
+  [/^Fadepa/i, 'Fadepa'],
+  [/^PPG Industries Argentina/i, 'PPG Industries'],
 ];
 
 /**

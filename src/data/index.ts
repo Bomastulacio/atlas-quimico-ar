@@ -1601,6 +1601,7 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
         'metanol',
         'polipropileno',
         'acido-sulfurico-fosfatados',
+        'pinturas-recubrimientos',
       ].filter((id) => validIds.has(id)),
       vinculos: [
         {
@@ -1664,6 +1665,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'generacion-termoelectrica',
           flujoQuimico: 'Combustión Dry Low NOx (Brayton) + caldera HRSG + turbina de vapor (Rankine) -> electricidad SADI',
           nodoTerritorial: 'Puerto Nuevo (Comuna 2) y Costanera Sur (Comuna 4), CABA',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'petroquimica-a-pinturas',
+          desdeProductoId: 'petroquimica',
+          desdeEtiqueta: 'Solventes aromáticos/alifáticos, estireno y resinas acrílicas/alquídicas + TiO2 (HS 3206.11)',
+          haciaProductoId: 'pinturas-recubrimientos',
+          flujoQuimico: 'Dispersión de alto cizallamiento Cowles (20-25 m/s) y completado let-down -> látex (HS 3209) y esmaltes (HS 3208)',
+          nodoTerritorial: 'Ezeiza, Garín, Ciudadela, Pilar (BA), Villa Mercedes / San Luis (SL) y Villa Nueva (CBA)',
           tipo: 'encadenamiento_aguas_abajo',
         },
       ],
