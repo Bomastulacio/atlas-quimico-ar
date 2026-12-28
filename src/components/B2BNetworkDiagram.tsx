@@ -12,7 +12,7 @@ import {
 } from '@/lib/b2bGraphLayout';
 import { buildProductPlantUrl } from '@/lib/productLinks';
 import { CompanyLogo } from './CompanyLogo';
-import { ArrowRight, RotateCcw, ZoomIn, ZoomOut } from './AtlasIcons';
+import { RotateCcw, ZoomIn, ZoomOut } from './AtlasIcons';
 
 interface B2BNetworkDiagramProps {
   graph: B2BNetworkGraphData;
@@ -71,25 +71,43 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
     [visibleEdges]
   );
 
-  // Auto-ajustar escala inicial en pantallas angostas (< 640px) para ver todas las columnas sin perder conexiones
+  const computeFitZoom = useCallback(() => {
+    const el = stageRef.current;
+    if (!el) return 1;
+    const availW = Math.max(280, el.clientWidth - 40);
+    const fitW = availW / Math.max(1, layout.width + 24);
+    const isNarrow = typeof window !== 'undefined' && window.innerWidth < 640;
+    if (isNarrow) {
+      return Math.max(0.46, Math.min(0.88, Number(fitW.toFixed(2))));
+    }
+    const fitH = 676 / Math.max(1, layout.height);
+    return Math.max(0.66, Math.min(1, Number(Math.min(fitW, fitH).toFixed(2))));
+  }, [layout.width, layout.height]);
+
+  // Auto-encuadrar ancho completo en desktop y móvil para que nunca se corte una columna lateral
   useEffect(() => {
     const el = stageRef.current;
     if (!el || typeof window === 'undefined') return;
-    if (window.innerWidth < 640) {
-      const fit = Math.max(0.5, Math.min(0.85, Number(((el.clientWidth - 16) / Math.max(1, layout.width)).toFixed(2))));
-      setZoom(fit);
-    }
-  }, [activeCluster, layout.width]);
+    const applyFit = () => setZoom(computeFitZoom());
+    applyFit();
+    if (typeof ResizeObserver === 'undefined') return;
+    let lastW = el.clientWidth;
+    const ro = new ResizeObserver(() => {
+      if (Math.abs(el.clientWidth - lastW) > 24) {
+        lastW = el.clientWidth;
+        applyFit();
+      }
+    });
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [activeCluster, computeFitZoom]);
 
-  // Al cambiar de ecosistema, limpiar selección previa y resetear zoom sin animaciones lentas
+  // Al cambiar de ecosistema, limpiar selección previa (el efecto ajusta el encuadre)
   const handleChangeCluster = useCallback((next: B2BClusterId) => {
     setActiveCluster(next);
     setSelectedNodeId(null);
     setSelectedEdgeId(null);
     setHoveredId(null);
-    if (typeof window !== 'undefined' && window.innerWidth >= 640) {
-      setZoom(1);
-    }
   }, []);
 
   // Atajo Esc libera Rueda libre o selección activa
@@ -283,14 +301,11 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
             <button
               type="button"
               onClick={() => {
-                setZoom(
-                  typeof window !== 'undefined' && window.innerWidth < 640 && stageRef.current
-                    ? Math.max(0.5, Math.min(0.85, Number(((stageRef.current.clientWidth - 16) / Math.max(1, layout.width)).toFixed(2))))
-                    : 1
-                );
+                setZoom(computeFitZoom());
                 setSelectedNodeId(null);
                 setSelectedEdgeId(null);
               }}
+              title="Ajustar diagrama al ancho disponible"
               aria-label="Restablecer vista"
               className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
@@ -299,12 +314,12 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
           </div>
         </div>
 
-        {/* Vista dividida 8+4 */}
+        {/* Vista dividida 9+3 en pantallas amplias para enmarcar todas las columnas sin recortes */}
         <div className="grid lg:grid-cols-12">
           <div
             ref={stageRef}
             style={{ touchAction: 'pan-y' }}
-            className="atlas-drafting-grid relative overflow-x-auto overflow-y-visible border-b border-rule sm:max-h-[680px] sm:overflow-auto lg:col-span-8 lg:border-b-0 lg:border-r"
+            className="atlas-glass-scroll relative overflow-x-auto overflow-y-visible border-b border-rule bg-[#F7FBFF] sm:max-h-[700px] sm:overflow-auto lg:col-span-8 lg:border-b-0 lg:border-r xl:col-span-9"
           >
             {/* Aviso cuando el filtro de tipo arroja 0 conexiones en el ecosistema activo */}
             {visibleEdges.length === 0 && (
@@ -360,7 +375,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
                   width={layout.width}
                   height={layout.height}
                   viewBox={`0 0 ${layout.width} ${layout.height}`}
-                  className="pointer-events-none absolute inset-0"
+                  className="pointer-events-none absolute inset-0 overflow-visible"
                   aria-hidden="true"
                 >
                   {visibleEdges.map((edge) => {
@@ -486,7 +501,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
           </div>
 
           {/* Inspector derecho */}
-          <aside className="flex flex-col justify-between bg-white p-5 lg:col-span-4">
+          <aside className="flex flex-col justify-between bg-white p-5 lg:col-span-4 xl:col-span-3">
             {selectedEdge ? (
               <div key={`edge-panel-${selectedEdge.id}`} className="space-y-4">
                 <div>
@@ -570,10 +585,9 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
                   </a>
                   <a
                     href={`/empresas/${selectedEdge.targetId}`}
-                    className="bencho-press inline-flex items-center gap-1 rounded-[4px] bg-cobalt px-2.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#0B5688]"
+                    className="bencho-press inline-flex items-center rounded-[4px] bg-cobalt px-2.5 py-1.5 text-[12px] font-medium text-white hover:bg-[#0B5688]"
                   >
-                    <span>{shortCompanyLabel(nodesById.get(selectedEdge.targetId)?.razon_social ?? '')}</span>
-                    <ArrowRight className="h-3 w-3" />
+                    {shortCompanyLabel(nodesById.get(selectedEdge.targetId)?.razon_social ?? '')}
                   </a>
                   {selectedEdge.b2bEdge?.producto_id && selectedEdge.b2bEdge.planta_cliente_id && (
                     <a
@@ -658,10 +672,9 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
                 <div className="border-t border-rule pt-3.5">
                   <a
                     href={`/empresas/${selectedNode.empresa_id}`}
-                    className="bencho-press inline-flex items-center gap-1.5 rounded-[4px] bg-cobalt px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                    className="bencho-press inline-flex items-center rounded-[4px] bg-cobalt px-3.5 py-1.5 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                   >
-                    <span>Abrir ficha completa</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    Abrir ficha completa
                   </a>
                 </div>
               </div>

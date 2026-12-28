@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
-import { ArrowRight, ArrowUpRight, Check, GitBranch, Layers, Plus } from './AtlasIcons';
+import { Check, GitBranch, Layers, Plus } from './AtlasIcons';
 import type { CadenaValorTransversalData, ComparadorProductoItem, TroncoCadenaValor } from '@/data';
 import { showAtlasToast } from '@/lib/atlasToast';
 import { ProductSpecimen } from './ProductSpecimen';
@@ -21,13 +21,6 @@ const SPRING_PILL = {
 };
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
-
-const ACCENT_HEX: Record<TroncoCadenaValor['acento'], string> = {
-  cobalt: '#0E6BA8',
-  emerald: '#0D8A6A',
-  ochre: '#D95D24',
-  red: '#C23B22',
-};
 
 const ACCENT_TEXT: Record<TroncoCadenaValor['acento'], string> = {
   cobalt: 'text-cobalt',
@@ -99,7 +92,9 @@ export function ValueChainFlowMap({
   onCompareProducts,
   onToggleProductInComparator,
 }: ValueChainFlowMapProps) {
-  const [activeTroncoId, setActiveTroncoId] = useState<string>('todos');
+  const [activeTroncoId, setActiveTroncoId] = useState<string>(
+    data.troncos[0]?.troncoId ?? 'todos'
+  );
   const [hoveredLinkId, setHoveredLinkId] = useState<string | null>(null);
 
   const productMap = useMemo(
@@ -118,19 +113,27 @@ export function ValueChainFlowMap({
   return (
     <MotionConfig reducedMotion="user">
       <div className="space-y-6">
-        {/* Filtro de troncos productivos con indicador animado + leyenda de flujo */}
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-rule pb-4">
+        {/* Filtro de troncos productivos en una sola fila glass + leyenda limpia */}
+        <div className="atlas-map-glass-pill flex flex-col gap-3 rounded-[16px] p-3.5 sm:p-4">
           <div
-            className="flex flex-wrap items-center gap-1.5"
+            className="atlas-no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5"
             role="tablist"
             aria-label="Filtrar por tronco de insumos"
           >
             {[
-              { id: 'todos', label: `Todos (${data.troncos.length})` },
               ...data.troncos.map((t) => ({
                 id: t.troncoId,
-                label: t.titulo.replace('Tronco ', '').split(' · ')[0],
+                label: t.titulo
+                  .replace('Tronco ', '')
+                  .split(' · ')[0]
+                  .replace('Proteína Cárnica, Oleaginoso y Lipídico', 'Proteínas y Oleaginosas')
+                  .replace('Agroalimentario, Sucroalcoholero y Lácteo', 'Alimentos y Lácteos')
+                  .replace('Salares, Álcalis, Litio y Vidrio', 'Salares, Litio y Vidrio')
+                  .replace('Foresto-Industrial y Fibra', 'Forestal y Fibra')
+                  .replace('Metalúrgico y Siderúrgico', 'Metales y Acero')
+                  .replace('Gas Natural e Hidrocarburos', 'Gas e Hidrocarburos'),
               })),
+              { id: 'todos', label: `Todos (${data.troncos.length})` },
             ].map((tab) => {
               const active = activeTroncoId === tab.id;
               return (
@@ -140,8 +143,9 @@ export function ValueChainFlowMap({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActiveTroncoId(tab.id)}
-                  className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${active ? 'text-white' : 'text-ink-muted hover:text-ink'
-                    }`}
+                  className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors duration-150 ${
+                    active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                  }`}
                 >
                   {active && (
                     <motion.span
@@ -156,13 +160,13 @@ export function ValueChainFlowMap({
             })}
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-[12px] text-ink-muted">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-cobalt" />
-              Insumo primario → proceso
+          <div className="flex flex-wrap items-center gap-4 border-t border-ink/8 pt-2.5 text-[12px] text-ink-muted">
+            <span className="inline-flex items-center gap-2">
+              <span className="h-[2px] w-4 rounded-full bg-cobalt" />
+              Insumo primario a proceso
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-ochre-metal" />
+            <span className="inline-flex items-center gap-2">
+              <span className="h-[2px] w-4 rounded-full bg-ochre-metal" />
               Encadenamiento aguas abajo
             </span>
           </div>
@@ -176,7 +180,6 @@ export function ValueChainFlowMap({
               const downstreamCount = tronco.vinculos.filter(
                 (v) => v.tipo === 'encadenamiento_aguas_abajo'
               ).length;
-              const accentHex = ACCENT_HEX[tronco.acento];
               const isTroncoHovered = tronco.vinculos.some((v) => v.id === hoveredLinkId);
 
               return (
@@ -187,18 +190,13 @@ export function ValueChainFlowMap({
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -6 }}
                   transition={{ duration: 0.2, ease: EASE_OUT }}
-                  className="overflow-hidden rounded-lg border border-rule bg-white shadow-[0_1px_2px_rgba(12,29,51,0.04),0_10px_24px_-16px_rgba(14,107,168,0.14)]"
+                  className="overflow-hidden rounded-[18px] border border-white/85 bg-white/90 shadow-[0_0_0_1px_rgba(12,29,51,0.07),0_16px_40px_-24px_rgba(12,29,51,0.16)]"
                 >
                   {/* Encabezado del tronco */}
-                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule bg-gradient-to-r from-[#F2F8FD] via-[#F7FBFE] to-white px-5 py-4 sm:px-6">
+                  <div className="flex flex-wrap items-start justify-between gap-4 border-b border-rule/80 bg-[#F4F9FD]/85 px-5 py-4 sm:px-6">
                     <div className="max-w-3xl">
                       <div className="flex flex-wrap items-center gap-2.5">
-                        <span
-                          aria-hidden="true"
-                          className="h-2.5 w-2.5 rounded-full"
-                          style={{ backgroundColor: accentHex }}
-                        />
-                        <h3 className="font-display text-[18px] font-normal leading-snug tracking-[-0.015em] text-ink">
+                        <h3 className="font-display text-[19px] font-normal leading-snug tracking-[-0.015em] text-ink">
                           {tronco.titulo}
                         </h3>
                         {downstreamCount > 0 && (
@@ -225,7 +223,7 @@ export function ValueChainFlowMap({
                             `Cargamos ${Math.min(3, tronco.productoIds.length)} cadenas del ${tronco.titulo.split(' · ')[0]} en el comparador`
                           );
                         }}
-                        className="bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-md bg-cobalt px-3.5 py-2 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
+                        className="bencho-press inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-lg bg-cobalt px-3.5 py-2 text-[12.5px] font-medium text-white transition-colors duration-150 hover:bg-[#0B5688]"
                       >
                         <Layers className="h-3.5 w-3.5" />
                         <span>
@@ -236,15 +234,16 @@ export function ValueChainFlowMap({
                   </div>
 
                   {/* Escenario técnico de flujo en 3 columnas */}
-                  <div className="grid divide-y divide-rule lg:grid-cols-12 lg:divide-x lg:divide-y-0">
-                    {/* Columna 1: Insumo primario y nodo territorial */}
+                  <div className="grid divide-y divide-rule/80 lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+                    {/* Columna 1: Insumo primario y nodo territorial (sin papel tapiz de puntitos ni 01) */}
                     <div
-                      className={`atlas-drafting-grid flex flex-col justify-between p-5 transition-colors duration-150 lg:col-span-3 ${isTroncoHovered ? 'bg-[#F4F9FE]' : 'bg-[#FAFBFD]'
-                        }`}
+                      className={`flex flex-col justify-between p-5 transition-colors duration-150 lg:col-span-3 ${
+                        isTroncoHovered ? 'bg-[#EEF6FD]/90' : 'bg-[#F7FBFF]'
+                      }`}
                     >
                       <div>
-                        <span className="text-[11px] font-medium uppercase tracking-[0.06em] text-ink-muted">
-                          01 · Insumo base
+                        <span className="text-[12px] font-medium text-ink-muted">
+                          Insumo base
                         </span>
                         <p className="mt-2 font-display text-[16px] font-normal leading-snug text-ink">
                           {tronco.insumoBase}
@@ -288,9 +287,9 @@ export function ValueChainFlowMap({
                             className={`grid gap-4 p-5 transition-colors duration-150 md:grid-cols-12 md:items-center ${isHovered ? 'bg-[#F6FAFE]/85' : 'bg-white'
                               }`}
                           >
-                            {/* Etapa 02: Flujo químico y conector direccional SVG */}
+                            {/* Transformación química y conector SVG */}
                             <div className="md:col-span-5">
-                              <div className="flex items-center gap-1.5 text-[11.5px] font-medium">
+                              <div className="flex items-center gap-1.5 text-[12px] font-medium">
                                 {isDownstream ? (
                                   <span className="inline-flex items-center gap-1 text-ochre-metal">
                                     <GitBranch className="h-3.5 w-3.5" />
@@ -300,9 +299,7 @@ export function ValueChainFlowMap({
                                     </span>
                                   </span>
                                 ) : (
-                                  <span className="uppercase tracking-[0.05em] text-ink-muted">
-                                    02 · Transformación química
-                                  </span>
+                                  <span className="text-ink-muted">Transformación química</span>
                                 )}
                               </div>
 
@@ -342,27 +339,23 @@ export function ValueChainFlowMap({
                               </div>
 
                               <div
-                                className={`flex items-start gap-2 rounded-md border px-3 py-2 text-[12px] leading-snug ${isDownstream
+                                className={`rounded-lg border px-3 py-2 text-[12px] leading-snug ${isDownstream
                                   ? 'border-ochre-metal/25 bg-[#FFF9F5] text-ink'
-                                  : 'border-rule bg-[#F6FAFE] text-ink-muted'
+                                  : 'border-rule/80 bg-[#F6FAFE] text-ink-muted'
                                   }`}
                               >
-                                <ArrowRight
-                                  className={`mt-0.5 h-3.5 w-3.5 shrink-0 ${isDownstream ? 'text-ochre-metal' : 'text-cobalt'
-                                    }`}
-                                />
-                                <span>{link.flujoQuimico}</span>
+                                {link.flujoQuimico}
                               </div>
                               <p className="mt-1.5 text-[11.5px] text-ink-muted">
                                 {link.nodoTerritorial}
                               </p>
                             </div>
 
-                            {/* Etapa 03: Producto final con espécimen fotográfico y banderas */}
+                            {/* Producto final con espécimen fotográfico y banderas */}
                             <div
-                              className={`rounded-md border p-4 transition-colors duration-150 md:col-span-7 ${isSelected
+                              className={`rounded-[13px] border p-4 transition-colors duration-150 md:col-span-7 ${isSelected
                                 ? 'border-cobalt/55 bg-[#F2F8FD]/70'
-                                : 'border-rule bg-[#FAFBFD] hover:border-cobalt/40 hover:bg-white'
+                                : 'border-rule/80 bg-[#FAFBFD] hover:border-cobalt/40 hover:bg-white'
                                 }`}
                             >
                               <div className="flex items-start justify-between gap-3">
@@ -375,10 +368,9 @@ export function ValueChainFlowMap({
                                   <div className="min-w-0 flex-1">
                                     <a
                                       href={`/productos/${item.producto.producto_id}`}
-                                      className="group/link inline-flex max-w-full items-center gap-1 font-display text-[15.5px] font-normal leading-tight tracking-[-0.015em] text-ink hover:text-cobalt"
+                                      className="block truncate font-display text-[16px] font-normal leading-tight tracking-[-0.015em] text-ink hover:text-cobalt hover:underline"
                                     >
-                                      <span className="truncate">{item.producto.nombre}</span>
-                                      <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-ink-muted transition-transform duration-150 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5 group-hover/link:text-cobalt" />
+                                      {item.producto.nombre}
                                     </a>
                                     <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-ink-muted tabular-nums">
                                       {item.producto.formula_quimica && (

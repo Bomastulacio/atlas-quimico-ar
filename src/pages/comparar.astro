@@ -31,87 +31,42 @@ const encadenamientosDirectos = cadenaValor.troncos.reduce(
 >
   <SiteHeader client:idle variant="solid" searchItems={searchItems} currentPath="/comparar" />
 
-  <main class="mx-auto max-w-[1600px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-10">
-    {/* Navegación contextual */}
-    <nav
-      aria-label="Ruta de navegación"
-      class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3 text-[13px] text-ink-muted"
-    >
-      <a href="/#mapa" class="font-medium text-ink transition-colors duration-150 hover:text-cobalt">
-        ← Volver al mapa territorial
-      </a>
-      <div class="flex flex-wrap items-center gap-4">
-        <a href="#cadena-de-valor" class="transition-colors duration-150 hover:text-ink">
-          Mapa de encadenamientos
+  <div class="atlas-paper-canvas">
+    <main class="relative z-10 mx-auto max-w-[1280px] px-4 pb-24 pt-6 sm:px-8 sm:pt-9 lg:px-10">
+      {/* Navegación contextual sobria sin flechas decorativas */}
+      <nav
+        aria-label="Ruta de navegación"
+        class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-rule/80 pb-3.5 text-[13px] text-ink-muted"
+      >
+        <a href="/#mapa" class="font-medium text-ink transition-colors duration-150 hover:text-cobalt">
+          Mapa territorial
         </a>
-        <a href="/empresas" class="transition-colors duration-150 hover:text-ink">
-          Empresas ({cobertura.totales.empresasVerificadas})
-        </a>
-        <a href="/cobertura" class="transition-colors duration-150 hover:text-ink">
-          Cobertura ({cobertura.totales.provinciasConDatos} jurisdicciones)
-        </a>
-      </div>
-    </nav>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="/empresas" class="transition-colors duration-150 hover:text-ink">
+            Empresas ({cobertura.totales.empresasVerificadas})
+          </a>
+          <a href="/cobertura" class="transition-colors duration-150 hover:text-ink">
+            Cobertura ({cobertura.totales.provinciasConDatos})
+          </a>
+        </div>
+      </nav>
 
-    {/* Cabecera editorial */}
-    <section class="border-b border-rule pb-8">
-      <div class="max-w-3xl">
-        <h1 class="font-display text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.06] tracking-[-0.032em] text-ink">
-          Cadena de valor y comparador territorial
+      {/* Cabecera editorial: cifras integradas en prosa (cero tira de 4 numeritos sueltos) */}
+      <header class="max-w-3xl pb-8 sm:pb-10">
+        <h1 class="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-normal leading-[1.06] tracking-[-0.028em] text-ink">
+          Cadena de valor y comparador
         </h1>
-        <p class="mt-3 text-[15px] font-normal leading-relaxed text-ink-muted">
-          Contrastá entre 2 y 3 cadenas productivas o provincias lado a lado para leer diferencias
-          de balanza comercial, huella industrial y valuación, y seguí cómo los insumos primarios
-          se transforman aguas abajo entre regiones.
+        <p class="mt-4 text-[15.5px] font-normal leading-[1.65] text-ink-muted tabular-nums">
+          Contrastá entre 2 y 3 cadenas o provincias en paralelo a partir de{' '}
+          <strong class="font-medium text-ink">{productos.length} cadenas industriales</strong>,{' '}
+          <strong class="font-medium text-ink">{cadenaValor.troncos.length} troncos productivos</strong>{' '}
+          con <strong class="font-medium text-ink">{encadenamientosDirectos} encadenamientos aguas abajo</strong>{' '}
+          y <strong class="font-medium text-ink">{cobertura.totales.plantasGeorreferenciadas} plantas</strong>{' '}
+          distribuidas en las {cobertura.totales.provinciasConDatos} jurisdicciones.
         </p>
-      </div>
+      </header>
 
-      {/* 4 indicadores resumen sin redundancias */}
-      <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-rule pt-5 sm:mt-7 sm:gap-6 sm:pt-6 lg:grid-cols-4 tabular-nums">
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Cadenas comparables</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
-            {productos.length}
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Con proceso balanceado y comercio exterior
-          </p>
-        </div>
-
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Troncos y encadenamientos</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-cobalt sm:text-[24px]">
-            {cadenaValor.troncos.length} · {encadenamientosDirectos} saltos
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Gas, soja, metalurgia, salares, forestal y agroalimentario
-          </p>
-        </div>
-
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Alcance territorial</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-emerald-react sm:text-[24px]">
-            {cobertura.totales.provinciasConDatos} jurisdicciones
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            {cobertura.totales.departamentosConDatos} departamentos y {cobertura.totales.plantasGeorreferenciadas} plantas relevadas
-          </p>
-        </div>
-
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Empresas y cotización</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
-            {cobertura.totales.empresasVerificadas} operadoras
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Valuación ARS/USD en vivo o declaración sin cotización
-          </p>
-        </div>
-      </dl>
-    </section>
-
-    {/* Comparador interactivo + Mapa transversal de cadenas */}
-    <section class="pt-14">
+      {/* Comparador lado a lado + Mapa interactivo de encadenamientos en vistas enfocadas */}
       <ValueChainComparator
         client:load
         productos={productos}
@@ -119,19 +74,18 @@ const encadenamientosDirectos = cadenaValor.troncos.reduce(
         cadenaValor={cadenaValor}
         mercadoSnapshot={mercadoSnapshot}
       />
-    </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="border-t border-rule bg-stone-surface">
-    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[13px] text-ink-muted sm:px-8 lg:px-10">
+    <div class="mx-auto flex max-w-[1280px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[13px] text-ink-muted sm:px-8 lg:px-10">
       <p>
-        Atlas Químico Argentino. Comparaciones basadas en datos oficiales verificados; los faltantes
-        figuran explícitamente como sin datos.
+        Atlas Químico Argentino. Comparaciones basadas en datos oficiales verificados.
       </p>
       <div class="flex items-center gap-5">
-        <a href="/empresas" class="hover:text-cobalt">Empresas</a>
-        <a href="/cobertura" class="hover:text-cobalt">Cobertura</a>
-        <a href="/" class="font-medium text-ink hover:text-cobalt">← Volver al mapa</a>
+        <a href="/empresas" class="transition-colors hover:text-cobalt">Empresas</a>
+        <a href="/cobertura" class="transition-colors hover:text-cobalt">Cobertura</a>
+        <a href="/#mapa" class="font-medium text-ink transition-colors hover:text-cobalt">Volver al mapa</a>
       </div>
     </div>
   </footer>

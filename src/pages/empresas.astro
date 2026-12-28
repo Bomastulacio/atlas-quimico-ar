@@ -2,7 +2,6 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SiteHeader } from '@/components/SiteHeader';
 import { EmpresasExplorer } from '@/components/EmpresasExplorer';
-import { B2BNetworkDiagram } from '@/components/B2BNetworkDiagram';
 import {
   getB2BNetworkGraphData,
   getCoberturaDetallada,
@@ -18,135 +17,69 @@ const cobertura = getCoberturaDetallada();
 const mercadoSnapshot = getMercadoSnapshot();
 const searchItems = getSearchIndex();
 const b2bGraph = getB2BNetworkGraphData();
-
-const plantasConCapacidad =
-  cobertura.totales.plantasGeorreferenciadas - cobertura.totales.plantasSinCapacidadPublica;
 ---
 
 <BaseLayout
-  title="Empresas y plantas verificadas | Atlas Químico Argentino"
-  description="Directorio de empresas predominantes y plantas industriales en Argentina con hechos verificables, coordenadas, capacidad nominal declarada y fuentes primarias auditadas."
+  title="Empresas y red industrial | Atlas Químico Argentino"
+  description="Red interactiva de relaciones empresarias B2B y directorio de operadoras y plantas industriales verificadas en Argentina."
 >
   <SiteHeader client:idle variant="solid" searchItems={searchItems} currentPath="/empresas" />
 
-  <main class="mx-auto max-w-[1600px] px-4 pb-20 pt-6 sm:px-8 sm:pt-8 lg:px-10">
-    {/* Navegación contextual */}
-    <nav
-      aria-label="Ruta de navegación"
-      class="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-rule pb-3 text-[13px] text-ink-muted"
-    >
-      <a href="/#mapa" class="font-medium text-ink transition-colors duration-150 hover:text-cobalt">
-        ← Volver al mapa territorial
-      </a>
-      <div class="flex items-center gap-4">
-        <a href="/comparar" class="transition-colors duration-150 hover:text-ink">
-          Comparar cadenas y provincias
+  <div class="atlas-paper-canvas">
+    <main class="relative z-10 mx-auto max-w-[1360px] px-4 pb-24 pt-6 sm:px-8 sm:pt-9 lg:px-10">
+      {/* Navegación contextual sobria sin flechas decorativas */}
+      <nav
+        aria-label="Ruta de navegación"
+        class="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-rule/80 pb-3.5 text-[13px] text-ink-muted"
+      >
+        <a href="/#mapa" class="font-medium text-ink transition-colors duration-150 hover:text-cobalt">
+          Mapa territorial
         </a>
-        <a href="/cobertura" class="transition-colors duration-150 hover:text-ink">
-          Ver cobertura de datos ({cobertura.totales.provinciasConDatos}/24)
-        </a>
-      </div>
-    </nav>
+        <div class="flex items-center gap-5">
+          <a href="/comparar" class="transition-colors duration-150 hover:text-ink">
+            Comparar
+          </a>
+          <a href="/cobertura" class="transition-colors duration-150 hover:text-ink">
+            Cobertura ({cobertura.totales.provinciasConDatos})
+          </a>
+        </div>
+      </nav>
 
-    {/* Cabecera editorial y regla metodológica explícita */}
-    <section class="border-b border-rule pb-10">
-      <div class="max-w-3xl">
-        <h1 class="font-display text-[clamp(1.85rem,3vw,2.6rem)] font-normal leading-[1.06] tracking-[-0.032em] text-ink">
-          Empresas predominantes y plantas verificadas
+      {/* Cabecera editorial: cifras reales integradas en prosa (cero tira de 4 numeritos sueltos) */}
+      <header class="max-w-3xl pb-8 sm:pb-9">
+        <h1 class="font-display text-[clamp(2rem,3.4vw,2.85rem)] font-normal leading-[1.06] tracking-[-0.028em] text-ink">
+          Empresas predominantes y red industrial
         </h1>
-        <p class="mt-3 text-[15px] font-normal leading-relaxed text-ink-muted">
-          Registro exclusivo de hechos verificables (razón social, planta, localidad, coordenadas,
-          producto, capacidad nominal declarada y año) respaldados por memorias ante CNV, fichas
-          operativas oficiales y organismos públicos. Nunca se publican estimaciones de facturación
-          ni cuotas de mercado inventadas.
+        <p class="mt-4 text-[15.5px] font-normal leading-[1.65] text-ink-muted tabular-nums">
+          El registro reúne{' '}
+          <strong class="font-medium text-ink">{cobertura.totales.empresasVerificadas} empresas</strong>{' '}
+          y{' '}
+          <strong class="font-medium text-ink">{cobertura.totales.plantasGeorreferenciadas} plantas</strong>{' '}
+          distribuidas en {cobertura.totales.cadenasVerificadas} cadenas productivas, junto a{' '}
+          <strong class="font-medium text-ink">{b2bGraph.edges.length} vínculos B2B</strong>{' '}
+          y {b2bGraph.corporateEdges.length} participaciones societarias respaldadas en memorias
+          auditadas y organismos oficiales.
         </p>
-      </div>
+      </header>
 
-      {/* 4 métricas verificadas reales desde Supabase */}
-      <dl class="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 border-t border-rule pt-5 sm:mt-8 sm:gap-6 sm:pt-6 lg:grid-cols-4 tabular-nums">
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Empresas relevadas</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[24px]">
-            {cobertura.totales.empresasVerificadas}
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            En {cobertura.totales.cadenasVerificadas} cadenas industriales verificadas
-          </p>
-        </div>
-
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Plantas georreferenciadas</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-cobalt sm:text-[24px]">
-            {cobertura.totales.plantasGeorreferenciadas}
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Con coordenadas WGS84 y límites oficiales IGN
-          </p>
-        </div>
-
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Capacidad publicada</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-emerald-react sm:text-[24px]">
-            {plantasConCapacidad} de {cobertura.totales.plantasGeorreferenciadas}
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Cifras extraídas directo de fuente primaria
-          </p>
-        </div>
-
-        <div class="min-w-0">
-          <dt class="text-[12px] text-ink-muted sm:text-[13px]">Capacidad sin datos</dt>
-          <dd class="mt-1 font-display text-[20px] font-normal leading-tight tracking-[-0.02em] text-ink-muted sm:text-[24px]">
-            {cobertura.totales.plantasSinCapacidadPublica}
-          </dd>
-          <p class="mt-1 text-[12px] text-ink-muted sm:text-[13px]">
-            Sin cifra pública auditada (no se estima)
-          </p>
-        </div>
-      </dl>
-    </section>
-
-    {/* Mapa interactivo de relaciones empresarias B2B */}
-    <section id="red-b2b" class="scroll-mt-20 border-b border-rule py-12">
-      <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div class="max-w-3xl">
-          <h2 class="font-display text-[24px] font-normal leading-[1.14] tracking-[-0.022em] text-ink">
-            Diagrama interactivo de relaciones empresarias
-          </h2>
-          <p class="mt-1.5 text-[14.5px] leading-relaxed text-ink-muted">
-            Explorá los vínculos verificados entre operadoras, ductos, generadoras de energía,
-            proveedores de insumos y estructuras societarias. Hacé clic en cualquier empresa o flujo
-            para inspeccionar volúmenes y fuentes primarias.
-          </p>
-        </div>
-        <p class="text-[12.5px] text-ink-muted tabular-nums">
-          {b2bGraph.nodes.length} empresas conectadas · {b2bGraph.edges.length} vínculos B2B · {b2bGraph.corporateEdges.length} participaciones societarias
-        </p>
-      </div>
-
-      <B2BNetworkDiagram client:visible={{ rootMargin: '250px' }} graph={b2bGraph} />
-    </section>
-
-    {/* Explorador interactivo */}
-    <section class="pt-12">
+      {/* Espacio enfocado en 2 pestañas: Red interactiva B2B protagonista | Directorio limpio */}
       <EmpresasExplorer
         client:load
         empresas={empresas}
         productos={productos}
         mercadoSnapshot={mercadoSnapshot}
+        b2bGraph={b2bGraph}
       />
-    </section>
-  </main>
+    </main>
+  </div>
 
   <footer class="border-t border-rule bg-stone-surface">
-    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[13px] text-ink-muted sm:px-8 lg:px-10">
-      <p>
-        Atlas Químico Argentino. Apartado de empresas con fuentes oficiales verificables; toda cifra
-        sin fuente pública figura como sin datos.
-      </p>
+    <div class="mx-auto flex max-w-[1360px] flex-wrap items-center justify-between gap-4 px-4 py-6 text-[13px] text-ink-muted sm:px-8 lg:px-10">
+      <p>Atlas Químico Argentino. Registro empresario respaldado en fuentes públicas.</p>
       <div class="flex items-center gap-5">
-        <a href="/cobertura" class="hover:text-cobalt">Cobertura territorial</a>
-        <a href="/" class="font-medium text-ink hover:text-cobalt">← Volver al mapa</a>
+        <a href="/comparar" class="transition-colors hover:text-cobalt">Comparar</a>
+        <a href="/cobertura" class="transition-colors hover:text-cobalt">Cobertura</a>
+        <a href="/#mapa" class="font-medium text-ink transition-colors hover:text-cobalt">Volver al mapa</a>
       </div>
     </div>
   </footer>

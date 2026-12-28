@@ -1,18 +1,12 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import {
-  ArrowUpRight,
   ChevronDown,
-  GitBranch,
   Globe,
   Lock,
-  MapPin,
   RefreshCw,
-  Scale,
   Search,
   SlidersHorizontal,
-  TrendingDown,
-  TrendingUp,
   X,
 } from './AtlasIcons';
 import type {
@@ -44,12 +38,12 @@ interface ValueChainComparatorProps {
 }
 
 type CompareMode = 'productos' | 'provincias';
+type ComparatorView = 'comparador' | 'encadenamientos';
 
 const SPRING_TAB = {
   type: 'spring' as const,
-  stiffness: 420,
-  damping: 34,
-  mass: 0.85,
+  bounce: 0,
+  duration: 0.28,
 };
 
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
@@ -269,6 +263,7 @@ export function ValueChainComparator({
   cadenaValor,
   mercadoSnapshot,
 }: ValueChainComparatorProps) {
+  const [activeView, setActiveView] = useState<ComparatorView>('comparador');
   const [mode, setMode] = useState<CompareMode>('productos');
   const [selectedProductIds, setSelectedProductIds] = useState<string[]>([
     'aluminio',
@@ -280,6 +275,18 @@ export function ValueChainComparator({
   const [pickerQuery, setPickerQuery] = useState('');
   const [pickerCategory, setPickerCategory] = useState<string>('todas');
   const [pickerRegion, setPickerRegion] = useState<string>('Todas');
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const syncHash = () => {
+      if (window.location.hash === '#cadena-de-valor') {
+        setActiveView('encadenamientos');
+      }
+    };
+    syncHash();
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  }, []);
 
   const comparatorSectionRef = useRef<HTMLDivElement | null>(null);
   const {
@@ -587,10 +594,13 @@ export function ValueChainComparator({
 
   const handleCompareTronco = (ids: string[]) => {
     if (ids.length >= 2) {
+      setActiveView('comparador');
       setMode('productos');
       setSelectedProductIds(ids.slice(0, 3));
       setPickerOpen(false);
-      comparatorSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      requestAnimationFrame(() => {
+        comparatorSectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
     }
   };
 
@@ -600,34 +610,73 @@ export function ValueChainComparator({
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="space-y-16">
-        {/* BLOQUE 1: Comparador lado a lado */}
-        <section ref={comparatorSectionRef} id="comparador" className="scroll-mt-24 space-y-6">
-          {/* Cabecera + selector de modo animado */}
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-rule pb-5">
-            <div className="max-w-2xl">
-              <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
-                Comparador lado a lado
-              </h2>
-              <p className="mt-1.5 text-[14px] leading-relaxed text-ink-muted">
-                Elegí 2 o 3 {mode === 'productos' ? 'cadenas industriales' : 'provincias'} para ver
-                en paralelo sus diferencias, puntos en común y balanza económica.
-              </p>
-            </div>
+      <div ref={comparatorSectionRef} className="scroll-mt-24 space-y-6">
+        {/* Selector principal estilo glass: una sola herramienta enfocada por vez */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Secciones del comparador"
+            className="atlas-glass-track grid w-full grid-cols-2 gap-1 rounded-[13px] p-1 sm:inline-flex sm:w-auto"
+          >
+            {(
+              [
+                { id: 'comparador', label: 'Comparador lado a lado', mobileLabel: 'Comparador' },
+                {
+                  id: 'encadenamientos',
+                  label: 'Mapa de encadenamientos',
+                  mobileLabel: 'Encadenamientos',
+                  count: cadenaValor.troncos.length,
+                },
+              ] as const
+            ).map((tab) => {
+              const active = activeView === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setActiveView(tab.id)}
+                  className={`relative flex shrink-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-[10px] px-3 py-2 text-[13px] font-medium transition-colors duration-150 tabular-nums sm:px-4 sm:text-[13.5px] ${
+                    active ? 'text-ink' : 'text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="comparar-workspace-tab"
+                      transition={SPRING_TAB}
+                      className="absolute inset-0 rounded-[10px] bg-white shadow-[0_2px_10px_-3px_rgba(12,29,51,0.18),0_0_0_1px_rgba(12,29,51,0.06)]"
+                    />
+                  )}
+                  <span className="relative z-10 sm:hidden">{tab.mobileLabel}</span>
+                  <span className="relative z-10 hidden sm:inline">{tab.label}</span>
+                  {'count' in tab && (
+                    <span
+                      className={`relative z-10 text-[12px] ${
+                        active ? 'text-cobalt' : 'text-ink-muted/80'
+                      }`}
+                    >
+                      {tab.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
 
+          {activeView === 'comparador' && (
             <div
               role="tablist"
               aria-label="Modo de comparación"
-              className="inline-flex rounded-full border border-rule bg-white p-1 text-[13px] shadow-2xs"
+              className="atlas-glass-track inline-flex rounded-[11px] p-0.5 text-[12.5px]"
             >
               {(
                 [
-                  { id: 'productos', label: 'Comparar productos', icon: Scale },
-                  { id: 'provincias', label: 'Comparar provincias', icon: MapPin },
+                  { id: 'productos', label: 'Productos' },
+                  { id: 'provincias', label: 'Provincias' },
                 ] as const
               ).map((tab) => {
                 const active = mode === tab.id;
-                const Icon = tab.icon;
                 return (
                   <button
                     key={tab.id}
@@ -638,27 +687,30 @@ export function ValueChainComparator({
                       setMode(tab.id);
                       setPickerQuery('');
                     }}
-                    className={`relative inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 font-medium transition-colors duration-150 ${
-                      active ? 'text-white' : 'text-ink-muted hover:text-ink'
+                    className={`relative cursor-pointer rounded-[9px] px-3.5 py-1.5 font-medium transition-colors duration-150 ${
+                      active ? 'text-ink' : 'text-ink-muted hover:text-ink'
                     }`}
                   >
                     {active && (
                       <motion.span
                         layoutId="compare-mode-pill"
                         transition={SPRING_TAB}
-                        className="absolute inset-0 rounded-full bg-cobalt"
+                        className="absolute inset-0 rounded-[9px] bg-white shadow-2xs"
                       />
                     )}
-                    <Icon className="relative z-10 h-3.5 w-3.5" />
                     <span className="relative z-10">{tab.label}</span>
                   </button>
                 );
               })}
             </div>
-          </div>
+          )}
+        </div>
 
-          {/* Mesa de comparación: Slots A / B / C con color constante + Presets + Selector desplegable */}
-          <div className="rounded-lg border border-rule bg-white shadow-[0_1px_2px_rgba(12,29,51,0.04)]">
+        {/* BLOQUE 1: Comparador lado a lado */}
+        {activeView === 'comparador' && (
+        <section id="comparador" className="space-y-6">
+          {/* Mesa de comparación glass: Slots A / B / C + Presets + Selector desplegable */}
+          <div className="atlas-map-glass-pill overflow-hidden rounded-[18px]">
             <div className="p-4 sm:p-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap items-center gap-2">
@@ -956,18 +1008,17 @@ export function ValueChainComparator({
                 transition={{ duration: 0.18, ease: EASE_OUT }}
                 className="space-y-6"
               >
-                {/* 1. Síntesis automática del cruce (qué revela esta comparación) */}
-                <div className="grid gap-4 lg:grid-cols-3">
-                  <div className="rounded-lg border border-rule bg-gradient-to-br from-[#F3F8FD] via-white to-white p-4">
-                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-cobalt">
-                      {productCrossInsights.comexPositive === false ? (
-                        <TrendingDown className="h-3.5 w-3.5 text-signal-red" />
-                      ) : (
-                        <TrendingUp className="h-3.5 w-3.5 text-emerald-react" />
-                      )}
-                      <span>Balanza exterior USD</span>
-                    </div>
-                    <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink tabular-nums">
+                {/* 1. Síntesis editorial unificada del cruce (sin 3 cajas con eyebrows en mayúsculas) */}
+                <div className="grid divide-y divide-rule/75 rounded-[18px] border border-white/85 bg-white/85 shadow-[0_0_0_1px_rgba(12,29,51,0.07)] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+                  <div className="p-4 sm:px-5">
+                    <p className="text-[12px] font-medium text-ink-muted">Balanza exterior</p>
+                    <p
+                      className={`mt-1 text-[14px] font-medium leading-snug tabular-nums ${
+                        productCrossInsights.comexPositive === false
+                          ? 'text-signal-red'
+                          : 'text-ink'
+                      }`}
+                    >
                       {productCrossInsights.comexTitle}
                     </p>
                     <p className="mt-1 text-[12.5px] text-ink-muted tabular-nums">
@@ -975,14 +1026,11 @@ export function ValueChainComparator({
                     </p>
                   </div>
 
-                  <div className="rounded-lg border border-rule bg-white p-4">
-                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-muted">
-                      <MapPin className="h-3.5 w-3.5 text-cobalt" />
-                      <span>Cruce territorial</span>
-                    </div>
+                  <div className="p-4 sm:px-5">
+                    <p className="text-[12px] font-medium text-ink-muted">Cruce territorial</p>
                     {productCrossInsights.sharedProvs.length > 0 ? (
                       <>
-                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                        <p className="mt-1 text-[14px] font-medium leading-snug text-ink">
                           Coinciden en{' '}
                           {productCrossInsights.sharedProvs.map((p) => p.nombre).join(' y ')}
                         </p>
@@ -998,7 +1046,7 @@ export function ValueChainComparator({
                       </>
                     ) : (
                       <>
-                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                        <p className="mt-1 text-[14px] font-medium leading-snug text-ink">
                           Operan en jurisdicciones distintas
                         </p>
                         <p className="mt-1 text-[12.5px] text-ink-muted tabular-nums">
@@ -1009,45 +1057,42 @@ export function ValueChainComparator({
                     )}
                   </div>
 
-                  <div className="rounded-lg border border-rule bg-white p-4">
-                    <div className="flex items-center gap-1.5 text-[11.5px] font-medium uppercase tracking-[0.05em] text-ink-muted">
-                      <GitBranch className="h-3.5 w-3.5 text-ochre-metal" />
-                      <span>Vínculo en cadena de valor</span>
-                    </div>
+                  <div className="p-4 sm:px-5">
+                    <p className="text-[12px] font-medium text-ink-muted">Relación productiva</p>
                     {productCrossInsights.directLink ? (
                       <>
-                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
-                          Encadenamiento directo: {productCrossInsights.directLink.fromName} →{' '}
+                        <p className="mt-1 text-[14px] font-medium leading-snug text-ink">
+                          {productCrossInsights.directLink.fromName} abastece a{' '}
                           {productCrossInsights.directLink.toName}
                         </p>
-                        <a
-                          href="#cadena-de-valor"
-                          className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-medium text-cobalt hover:underline"
+                        <button
+                          type="button"
+                          onClick={() => setActiveView('encadenamientos')}
+                          className="mt-1 cursor-pointer text-[12.5px] font-medium text-cobalt hover:underline"
                         >
-                          <span>Ver flujo en {productCrossInsights.directLink.troncoTitulo}</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
+                          Ver en {productCrossInsights.directLink.troncoTitulo}
+                        </button>
                       </>
                     ) : productCrossInsights.sharedTronco ? (
                       <>
-                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                        <p className="mt-1 text-[14px] font-medium leading-snug text-ink">
                           Comparten insumo en {productCrossInsights.sharedTronco.troncoTitulo}
                         </p>
-                        <a
-                          href="#cadena-de-valor"
-                          className="mt-1 inline-flex items-center gap-1 text-[12.5px] font-medium text-cobalt hover:underline"
+                        <button
+                          type="button"
+                          onClick={() => setActiveView('encadenamientos')}
+                          className="mt-1 cursor-pointer text-[12.5px] font-medium text-cobalt hover:underline"
                         >
-                          <span>Explorar tronco común</span>
-                          <ArrowUpRight className="h-3 w-3" />
-                        </a>
+                          Explorar tronco común
+                        </button>
                       </>
                     ) : (
                       <>
-                        <p className="mt-1.5 text-[14px] font-medium leading-snug text-ink">
+                        <p className="mt-1 text-[14px] font-medium leading-snug text-ink">
                           Cadenas de troncos independientes
                         </p>
                         <p className="mt-1 text-[12.5px] text-ink-muted">
-                          Útil para contrastar intensidad energética, balanza USD y escala.
+                          Contraste directo de balanza comercial, energía y escala.
                         </p>
                       </>
                     )}
@@ -1055,24 +1100,23 @@ export function ValueChainComparator({
                 </div>
 
                 {/* 2. Gráfico comparado directo de Balanza Comercial en USD */}
-                <div className="rounded-lg border border-rule bg-white p-5">
+                <div className="rounded-[18px] border border-white/85 bg-white/85 p-5 shadow-[0_0_0_1px_rgba(12,29,51,0.07)]">
                   <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-rule/80 pb-3">
                     <div>
                       <h3 className="font-display text-[17px] font-normal text-ink">
-                        Comercio exterior comparado en una misma escala
+                        Comercio exterior en una misma escala
                       </h3>
                       <p className="mt-0.5 text-[12.5px] text-ink-muted">
-                        Exportación e importación anual en millones de USD según posición NCM de
-                        cada cadena.
+                        Exportación e importación anual en millones de USD según partida NCM.
                       </p>
                     </div>
                     <div className="flex items-center gap-4 text-[12px] text-ink-muted">
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-emerald-react" />
+                        <span className="h-2 w-4 rounded-full bg-emerald-react" />
                         Exportación
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <span className="h-2 w-2 rounded-full bg-signal-red" />
+                        <span className="h-2 w-4 rounded-full bg-signal-red/85" />
                         Importación
                       </span>
                     </div>
@@ -1180,56 +1224,11 @@ export function ValueChainComparator({
                   </div>
                 </div>
 
-                {/* 3. Barra compacta de tipo de cambio para la fila de bolsa */}
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-rule bg-white px-4 py-2.5 text-[12px]">
-                  <div className="flex flex-wrap items-center gap-2.5 tabular-nums">
-                    <span className="font-medium text-ink">Tipo de cambio bursátil:</span>
-                    <div className="inline-flex overflow-hidden rounded-full border border-rule bg-[#F6FAFE] p-0.5">
-                      {(['contadoconliqui', 'bolsa', 'oficial'] as DolarSelector[]).map((casa) => {
-                        const tc = tiposCambio.find((item) => item.casa === casa);
-                        const active = dolarCasa === casa;
-                        return (
-                          <button
-                            key={casa}
-                            type="button"
-                            onClick={() => setDolarCasa(casa)}
-                            className={`cursor-pointer rounded-full px-2.5 py-0.5 font-medium transition-colors duration-150 ${
-                              active ? 'bg-cobalt text-white' : 'text-ink-muted hover:text-ink'
-                            }`}
-                          >
-                            {DOLAR_LABELS[casa]}
-                            {tc ? ` $${Math.round(tc.venta).toLocaleString('es-AR')}` : ''}
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-
-                  <div className="flex items-center gap-3 text-ink-muted">
-                    <span className="min-w-[144px] tabular-nums sm:text-right">
-                      {marketMode === 'live_edge'
-                        ? 'Bolsa y dólar en vivo'
-                        : marketMode === 'live_dolarapi'
-                          ? 'Dólar en vivo'
-                          : `Cierre ${(activeTc?.fecha_actualizacion ?? lastUpdatedIso).slice(0, 10)}`}
-                    </span>
-                    <button
-                      type="button"
-                      onClick={() => void refreshNow()}
-                      disabled={isRefreshing}
-                      className="bencho-press inline-flex min-w-[100px] shrink-0 cursor-pointer items-center justify-center gap-1 rounded-md border border-rule bg-[#FAFBFD] px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt disabled:opacity-50"
-                    >
-                      <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
-                      <span>Actualizar</span>
-                    </button>
-                  </div>
-                </div>
-
-                {/* 4. Matriz comparativa alineada fila por fila (MODO PRODUCTOS) */}
-                <div className="overflow-hidden rounded-lg border border-rule bg-white shadow-[0_1px_2px_rgba(12,29,51,0.04)]">
+                {/* 3. Matriz comparativa alineada fila por fila (MODO PRODUCTOS) con tipo de cambio integrado */}
+                <div className="overflow-hidden rounded-[18px] border border-white/85 bg-white/88 shadow-[0_0_0_1px_rgba(12,29,51,0.07),0_16px_40px_-24px_rgba(12,29,51,0.16)]">
                   {/* Cabecera de columnas */}
                   <div
-                    className={`hidden border-b border-rule bg-[#F6FAFE] md:grid md:divide-x md:divide-rule ${matrixColsClass}`}
+                    className={`hidden border-b border-rule/80 bg-[#F4F9FD]/90 md:grid md:divide-x md:divide-rule/80 ${matrixColsClass}`}
                   >
                     <div className="flex items-end p-4 text-[12px] font-medium text-ink-muted">
                       Dimensión
@@ -1266,10 +1265,9 @@ export function ValueChainComparator({
                             </div>
                             <a
                               href={`/productos/${item.producto.producto_id}`}
-                              className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-medium text-cobalt hover:underline"
+                              className="shrink-0 text-[12px] font-medium text-cobalt hover:underline"
                             >
-                              <span>Ficha</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              Ficha
                             </a>
                           </div>
                         </div>
@@ -1369,8 +1367,9 @@ export function ValueChainComparator({
                             ))}
                           </div>
                           <p className="mt-1.5 text-[12px] text-ink-muted tabular-nums">
-                            {item.plantasCount} {item.plantasCount === 1 ? 'planta' : 'plantas'}{' '}
-                            relevadas ({item.plantasConCapacidad} con capacidad pública)
+                            {item.plantasCount}{' '}
+                            {item.plantasCount === 1 ? 'planta relevada' : 'plantas relevadas'} (
+                            {item.plantasConCapacidad} con capacidad pública)
                           </p>
                           {item.departamentos.length > 0 && (
                             <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -1390,10 +1389,44 @@ export function ValueChainComparator({
                     })}
                   </div>
 
-                  {/* Fila 4: Empresas y valuación bursátil */}
+                  {/* Fila 4: Empresas y valuación bursátil con selector compacto de dólar */}
                   <div className={`grid md:divide-x md:divide-rule ${matrixColsClass}`}>
-                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] font-medium text-ink-muted md:border-b-0 md:p-4">
-                      Empresas y bolsa
+                    <div className="border-b border-rule/70 bg-[#FAFBFD] px-4 py-3 text-[12px] text-ink-muted md:border-b-0 md:p-4">
+                      <p className="font-medium">Empresas y bolsa</p>
+                      <div className="mt-2.5 flex flex-wrap gap-1 tabular-nums">
+                        {(['contadoconliqui', 'bolsa', 'oficial'] as DolarSelector[]).map((casa) => {
+                          const tc = tiposCambio.find((item) => item.casa === casa);
+                          const active = dolarCasa === casa;
+                          return (
+                            <button
+                              key={casa}
+                              type="button"
+                              onClick={() => setDolarCasa(casa)}
+                              className={`cursor-pointer rounded-full px-2 py-0.5 text-[11px] font-medium transition-colors duration-150 ${
+                                active
+                                  ? 'bg-cobalt text-white'
+                                  : 'border border-rule bg-white text-ink-muted hover:text-ink'
+                              }`}
+                            >
+                              {DOLAR_LABELS[casa]}
+                              {tc ? ` $${Math.round(tc.venta).toLocaleString('es-AR')}` : ''}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => void refreshNow()}
+                        disabled={isRefreshing}
+                        className="mt-2 inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium text-cobalt hover:underline disabled:opacity-50"
+                      >
+                        <RefreshCw className={`h-3 w-3 ${isRefreshing ? 'animate-spin' : ''}`} />
+                        <span>
+                          {marketMode === 'live_edge'
+                            ? 'En vivo · actualizar'
+                            : `Cierre ${(activeTc?.fecha_actualizacion ?? lastUpdatedIso).slice(0, 10)}`}
+                        </span>
+                      </button>
                     </div>
                     {selectedProducts.map((item, idx) => {
                       const slot = SLOT_THEMES[idx] ?? SLOT_THEMES[0];
@@ -1604,10 +1637,9 @@ export function ValueChainComparator({
                             </div>
                             <a
                               href={`/?provincia=${item.provincia.provincia_id}#mapa`}
-                              className="inline-flex shrink-0 items-center gap-0.5 text-[12px] font-medium text-cobalt hover:underline"
+                              className="shrink-0 text-[12px] font-medium text-cobalt hover:underline"
                             >
-                              <span>Mapa</span>
-                              <ArrowUpRight className="h-3.5 w-3.5" />
+                              Mapa
                             </a>
                           </div>
                         </div>
@@ -1694,10 +1726,9 @@ export function ValueChainComparator({
                           {item.plantas.length > 6 && (
                             <a
                               href={`/?provincia=${item.provincia.provincia_id}#mapa`}
-                              className="mt-2.5 inline-flex items-center gap-1 text-[12px] font-medium text-cobalt hover:underline tabular-nums"
+                              className="mt-2.5 inline-block text-[12px] font-medium text-cobalt hover:underline tabular-nums"
                             >
-                              <span>Ver las {item.plantas.length} plantas en el mapa</span>
-                              <ArrowUpRight className="h-3 w-3" />
+                              Ver las {item.plantas.length} plantas en el mapa
                             </a>
                           )}
                         </div>
@@ -1753,20 +1784,11 @@ export function ValueChainComparator({
             )}
           </AnimatePresence>
         </section>
+        )}
 
-        {/* BLOQUE 2: Mapa de cadena de valor transversal */}
-        <section id="cadena-de-valor" className="scroll-mt-24 border-t border-rule pt-14">
-          <div className="mb-6 max-w-3xl">
-            <h2 className="font-display text-[22px] font-normal leading-tight tracking-[-0.02em] text-ink sm:text-[26px]">
-              Mapa transversal de cadenas de valor
-            </h2>
-            <p className="mt-2 text-[14px] leading-relaxed text-ink-muted">
-              Cómo se conectan las materias primas, la energía y las transformaciones químicas entre
-              regiones: del gas natural a fertilizantes y polímeros, de la sal y soda Solvay al
-              litio de la Puna, y del acero al galvanizado industrial.
-            </p>
-          </div>
-
+        {/* BLOQUE 2: Mapa interactivo de cadena de valor transversal */}
+        {activeView === 'encadenamientos' && (
+        <section id="cadena-de-valor" className="scroll-mt-24">
           <ValueChainFlowMap
             data={cadenaValor}
             selectedProductIds={selectedProductIds}
@@ -1777,6 +1799,7 @@ export function ValueChainComparator({
             }}
           />
         </section>
+        )}
       </div>
     </MotionConfig>
   );
