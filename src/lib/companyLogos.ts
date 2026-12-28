@@ -912,6 +912,66 @@ export const COMPANY_LOGOS: Record<string, CompanyLogoEntry> = {
     "sourceUrl": "https://www.paladini.com/assets/images/logo-paladini-nZMplrz.svg",
     "originKind": "official_site"
   },
+  "sinteplast-sa": {
+    "empresaId": "sinteplast-sa",
+    "src": "/logos/empresas/sinteplast-sa.png",
+    "width": 113,
+    "height": 27,
+    "surface": "light",
+    "sha256": "sha256:dea81f316560d9b89f4b891413b02d0939833ef3c967a7fec5f5fffb4cb2f0b8",
+    "sourceUrl": "https://www.sinteplast.com.ar/images/lg_sinteplast_RGB.png",
+    "originKind": "official_site"
+  },
+  "akzo-nobel-argentina-sa": {
+    "empresaId": "akzo-nobel-argentina-sa",
+    "src": "/logos/empresas/akzo-nobel-argentina-sa.png",
+    "width": 160,
+    "height": 23,
+    "surface": "light",
+    "sha256": "sha256:e6331e0973d30fd1f14860a9659f3a3b24396a97a38174664215199930621f2e",
+    "sourceUrl": "https://images.akzonobel.com/akzonobel-corporate/global/en/admin/logo-akzonobel.png?impolicy=.auto",
+    "originKind": "official_site"
+  },
+  "sherwin-williams-argentina-sa": {
+    "empresaId": "sherwin-williams-argentina-sa",
+    "src": "/logos/empresas/sherwin-williams-argentina-sa.png",
+    "width": 160,
+    "height": 46,
+    "surface": "light",
+    "sha256": "sha256:111f17eb249debcd96483f132295858b907b2f92beb7a5a715238fb002bb07a0",
+    "sourceUrl": "https://sherwin.com.ar/wp-content/themes/sherwinwilliams/assets/images/logo-sherin-blue.svg",
+    "originKind": "official_site"
+  },
+  "disal-sa": {
+    "empresaId": "disal-sa",
+    "src": "/logos/empresas/disal-sa.png",
+    "width": 160,
+    "height": 54,
+    "surface": "light",
+    "sha256": "sha256:daf8db83f5333b30af1c6b3f89559fc0efd22a0447d5f43d9aeaa3d836668a50",
+    "sourceUrl": "https://tersuave.com.ar/wp-content/themes/tersuave/assets/images/logo.png",
+    "originKind": "official_site"
+  },
+  "fadepa-sa": {
+    "empresaId": "fadepa-sa",
+    "src": "/logos/empresas/fadepa-sa.png",
+    "width": 67,
+    "height": 21,
+    "surface": "light",
+    "sha256": "sha256:8c1ae8cd65a46845f4541437dbb541c6f396ff1d4e284ff12155aa79c4abd498",
+    "sourceUrl": "http://www.pinturasfadepa.com.ar/latex/images/Fadepa.jpg",
+    "originKind": "official_site"
+  },
+  "ppg-industries-argentina-sa": {
+    "empresaId": "ppg-industries-argentina-sa",
+    "src": "/logos/empresas/ppg-industries-argentina-sa.png",
+    "width": 160,
+    "height": 124,
+    "surface": "light",
+    "sha256": "sha256:407d8c0dcb66595266abb672b153a000a913eab94534a1b4ca90c8097a23d645",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/PPG_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "originKind": "wikimedia"
+  },
   "minera-del-altiplano-sa": {
     "empresaId": "minera-del-altiplano-sa",
     "src": "/logos/empresas/rio-tinto-litio-ar.png",

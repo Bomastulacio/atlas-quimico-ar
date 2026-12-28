@@ -2161,5 +2161,131 @@
       "cita_ubicacion": "paladini.com + padrón BCRA CUIT 30-50334872-8 (\"PALADINI S.A.\")",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "sinteplast-sa",
+    "razon_social": "Sinteplast S.A.",
+    "cuit": "30-56406678-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.sinteplast.com.ar/",
+    "hechos_verificables": "Empresa argentina de capitales 100% nacionales con 67 años de trayectoria y 13 plantas en Sudamérica (7 en Argentina: complejo central en Carlos Spegazzini/Ezeiza, planta de pinturas y resinas en San Luis y unidades en Córdoba), operadora de marcas como Sinteplast, Casablanca y Polacrín.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (7 plantas en Argentina) · Verificación CUIT 30-56406678-4 vía API oficial BCRA (bcra-cuit-sinteplast-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "akzo-nobel-argentina-sa",
+    "razon_social": "Akzo Nobel Argentina S.A. (Alba / Cetol)",
+    "cuit": "30-50052945-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.alba.com.ar/",
+    "hechos_verificables": "Filial argentina del grupo neerlandés Akzo Nobel N.V. (Euronext: AKZA) que opera las marcas Alba (fundada en 1925 en Pompeya) y Cetol. Su planta industrial de 55.000 m² cubiertos en Garín (Escobar) declara capacidad mensual de 5.000.000 L de látex y sintéticos, 250.000 L de pintura industrial y 1.600.000 kg de resinas.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (Planta Garín 55.000 m², 5 M L/mes látex/sintéticos y 1,6 M kg/mes resinas) · Verificación CUIT 30-50052945-4 vía API oficial BCRA (bcra-cuit-akzo-nobel-argentina-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "sherwin-williams-argentina-sa",
+    "razon_social": "Sherwin-Williams Argentina I. y C. S.A.",
+    "cuit": "30-50071968-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://sherwin.com.ar/",
+    "hechos_verificables": "Subsidiaria argentina de The Sherwin-Williams Company (NYSE: SHW). Opera desde 1939 su planta industrial histórica en Ciudadela (Partido de Tres de Febrero, Buenos Aires), fabricando líneas arquitectónicas (Loxon, Kem, Z-10, Rexpar) y recubrimientos protectores.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sherwin-williams-web-2026",
+      "fuente": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+      "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+      "cita_ubicacion": "sherwin.com.ar/conozca-sherwin/nuestra-historia/ (inauguración planta Ciudadela 1939) · Verificación CUIT 30-50071968-7 vía API oficial BCRA (bcra-cuit-sherwin-williams-argentina-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "disal-sa",
+    "razon_social": "Disal S.A. (Tersuave / Colorín)",
+    "cuit": "30-62118183-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://tersuave.com.ar/",
+    "hechos_verificables": "Fabricante argentino de capitales 100% nacionales nacido en 1959 en Córdoba; opera complejos industriales certificados ISO 9001, 14001 y 45001 en Villa Mercedes (San Luis) para pinturas líquidas, barnices y resinas alquídicas, y absorbió legalmente a Colorín I.M.S.S.A. en 2020.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tersuave-disal-web-2026",
+      "fuente": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+      "url": "https://tersuave.com.ar/nosotros/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+      "cita_ubicacion": "tersuave.com.ar/nosotros/ (plantas Villa Mercedes/San Luis, ISO 9001/14001/45001) · Verificación CUIT 30-62118183-8 vía API oficial BCRA (bcra-cuit-disal-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "fadepa-sa",
+    "razon_social": "Fadepa S.A.",
+    "cuit": "30-70888971-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": null,
+    "hechos_verificables": "Fábrica Argentina de Pinturas y Afines radicada en Villa Nueva (Depto. General San Martín, Córdoba; RP 4 esq. Bv. Cárcano), elaboradora de látex arquitectónicos, esmaltes sintéticos, impermeabilizantes, recubrimientos epoxi, poliuretánicos y sistemas tintométricos.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-fadepa-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+      "cita_ubicacion": "Verificación CUIT 30-70888971-3 vía API oficial BCRA (FADEPA S A) + domicilio y GPS oficiales en pinturasfadepa.com.ar (Villa Nueva, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ppg-industries-argentina-sa",
+    "razon_social": "PPG Industries Argentina S.A.",
+    "cuit": "30-68651307-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.ppg.com/es-AR",
+    "hechos_verificables": "Filial argentina de PPG Industries, Inc. (NYSE: PPG) con planta productiva en el Parque Industrial Pilar (Buenos Aires) orientada a recubrimientos automotrices OEM, repintado automotor, recubrimientos para envases metálicos y pintura industrial de alto desempeño.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ppg-argentina-web-2026",
+      "fuente": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+      "url": "https://www.ppg.com/es-AR",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+      "cita_ubicacion": "ppg.com/es-AR (recubrimientos automotrices OEM, repintado e industriales) · Verificación CUIT 30-68651307-2 vía API oficial BCRA Historicas (bcra-cuit-ppg-industries-argentina-sa)",
+      "confianza": "alta"
+    }
   }
 ]

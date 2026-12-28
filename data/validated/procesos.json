@@ -1615,5 +1615,38 @@
       "cita_ubicacion": "EU JRC SA BREF 2023 / Decisión (UE) 2023/2749 (aviar 170-490 kWh/t, 1,45-6,30 m³/t) + EU FDM BREF 2019 (chacinados BAT 29)",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre": "Dispersión coloidal y formulación batch de pinturas y recubrimientos",
+    "ruta_tecnologica": "Dosificación de vehículo y aditivos + carga seca de pigmentos (TiO2/CaCO3) con filtro de mangas -> Dispersión de alto cizallamiento (Cowles 20-25 m/s) y molino de perlas (Hegman 6-7+) -> Completado let-down con emulsión acrílica o resina alquídica y control de COV -> Ajuste reológico y colorimétrico (IRAM 1109) -> Filtración de seguridad y envasado",
+    "reaccion_global": "TiO2(s) + CaCO3(s) + Polímero(emulsión/resina) + Vehículo(H2O/COV) -> Dispersión coloidal estable (sin reacción química en mezcla, EPA AP-42 §6.4.1) | Curado: coalescencia (látex) / autoxidación + O2 (alquídico)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t pintura",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (sin consumo eléctrico específico único publicado en fuente primaria; depende de viscosidad y tiempo de dispersión)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta batch industrial a temperatura ambiente (20-30 °C) que integra las líneas arquitectónicas base acuosa (látex acrílico/estireno-acrílico) y los recubrimientos industriales y automotrices base solvente (esmaltes alquídicos, epoxi y poliuretánicos). Según US EPA AP-42 §6.4.1 la fabricación de pinturas es un proceso estrictamente físico-coloidal sin reacciones químicas; la síntesis polimérica ocurre aguas arriba en reactores de resinas/barnices (93-340 °C, 4-16 h) y la formación de película ocurre durante el curado.",
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4 (págs. 6.4-1 y 6.4-2, Tabla 6.4-1)",
+      "confianza": "alta"
+    }
   }
 ]

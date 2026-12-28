@@ -348,5 +348,15 @@
     "descripcion_corta": "Faena bovina y aviar, refrigeración industrial por amoníaco (NH3), desposte al vacío, elaboración de chacinados y valorización anaerobia de efluentes con biogás; eslabón aguas arriba del rendering.",
     "mdx_slug": "frigorificos-carnes",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "pinturas-recubrimientos",
+    "nombre": "Pinturas, barnices y recubrimientos",
+    "categoria": "petroquimica",
+    "formula_quimica": null,
+    "icono_id": "pinturas-recubrimientos",
+    "descripcion_corta": "Formulación y dispersión físico-coloidal de pinturas arquitectónicas (látex acrílico) y recubrimientos industriales y automotrices (esmaltes alquídicos, epoxi y poliuretánicos) a partir de dióxido de titanio (TiO2), cargas minerales y resinas sintéticas en Buenos Aires, San Luis y Córdoba.",
+    "mdx_slug": "pinturas-recubrimientos",
+    "estado_mvp": "validado"
   }
 ]

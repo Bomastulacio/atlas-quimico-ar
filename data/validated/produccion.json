@@ -2571,5 +2571,36 @@
       "cita_ubicacion": "apis.datos.gob.ar serie 41.1_FCV_0_M_18 (2023)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-pinturas-nacional-2025",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "alba-akzonobel-web-2026",
+        "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+        "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+        "cita_ubicacion": "Sin serie física anual descargable conciliada en m³ sin ruptura de escala (INDEC EPI publica construcción en miles de L y otros usos en t; como referencia verificada, solo Alba Garín declara 5.000 m³/mes de látex/sintéticos + 250 m³/mes industrial)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "Declaración explícita sin_datos para volumen nacional unificado; referencia verificada de planta líder Alba Garín (5.000.000 L/mes látex y sintéticos)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -691,5 +691,59 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Complejo frigorífico bovino y planta de hamburguesas de Quickfood S.A. (Marfrig Global Foods) en San Jorge, verificado con BCRA y cartografía oficial IGN."
+  },
+  {
+    "departamento_id": "06270",
+    "provincia_id": "06",
+    "nombre": "Ezeiza",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Carlos Spegazzini (Ezeiza): complejo industrial central de pinturas, recubrimientos y productos para la construcción de Sinteplast S.A."
+  },
+  {
+    "departamento_id": "06252",
+    "provincia_id": "06",
+    "nombre": "Escobar",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Garín (Escobar): planta industrial de pinturas decorativas, recubrimientos industriales y resinas de Akzo Nobel Argentina S.A. (Alba / Cetol, 55.000 m² cubiertos)."
+  },
+  {
+    "departamento_id": "06840",
+    "provincia_id": "06",
+    "nombre": "Tres de Febrero",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Ciudadela (Tres de Febrero): planta histórica de fabricación de pinturas arquitectónicas e industriales de Sherwin-Williams Argentina I. y C. S.A. (en operación desde 1939)."
+  },
+  {
+    "departamento_id": "06638",
+    "provincia_id": "06",
+    "nombre": "Pilar",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Parque Industrial Pilar: planta de recubrimientos automotrices OEM, repintado e industria general de PPG Industries Argentina S.A."
+  },
+  {
+    "departamento_id": "74035",
+    "provincia_id": "74",
+    "nombre": "General Pedernera",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Villa Mercedes (General Pedernera): polo industrial de pinturas, barnices y resinas alquídicas de Disal S.A. (Tersuave / Colorín) en el Parque Industrial Sur."
+  },
+  {
+    "departamento_id": "74056",
+    "provincia_id": "74",
+    "nombre": "Juan Martín de Pueyrredón",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Parque Industrial Ciudad de San Luis (Juan Martín de Pueyrredón): planta industrial de pinturas y resinas de Sinteplast S.A."
   }
 ]

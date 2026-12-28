@@ -1762,5 +1762,131 @@
       "cita_ubicacion": "San José, Depto. Colón: Las Camelias S.A. (Ruta 26 Km 5)",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-pinturas-ezeiza",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06270",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (Complejo Ezeiza, Carlos Spegazzini, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pinturas-escobar",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06252",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (Planta Garín, Partido de Escobar, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pinturas-tres-de-febrero",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06840",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sherwin-williams-web-2026",
+      "fuente": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+      "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+      "cita_ubicacion": "sherwin.com.ar/conozca-sherwin/nuestra-historia/ (Planta Ciudadela, Tres de Febrero, desde 1939)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pinturas-pilar",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06638",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ppg-argentina-web-2026",
+      "fuente": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+      "url": "https://www.ppg.com/es-AR",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+      "cita_ubicacion": "ppg.com/es-AR + verificación fiscal BCRA 30-68651307-2 (Planta Parque Industrial Pilar)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pinturas-pedernera",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "74",
+    "departamento_id": "74035",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tersuave-disal-web-2026",
+      "fuente": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+      "url": "https://tersuave.com.ar/nosotros/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+      "cita_ubicacion": "tersuave.com.ar/nosotros/ (Planta Villa Mercedes, Depto. General Pedernera, San Luis)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pinturas-pueyrredon",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "74",
+    "departamento_id": "74056",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (Planta San Luis, Depto. Juan Martín de Pueyrredón)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pinturas-gral-san-martin-cba",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "14",
+    "departamento_id": "14042",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-fadepa-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+      "cita_ubicacion": "Padrón BCRA CUIT 30-70888971-3 + ficha pinturasfadepa.com.ar (RP 4 esq. Cárcano, Villa Nueva, Depto. General San Martín)",
+      "confianza": "alta"
+    }
   }
 ]

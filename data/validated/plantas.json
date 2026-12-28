@@ -4023,5 +4023,264 @@
       "cita_ubicacion": "paladini.com · Av. Juan Piazza 63, Villa Gobernador Gálvez, Depto. Rosario (82084)",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "sinteplast-complejo-ezeiza",
+    "empresa_id": "sinteplast-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06270",
+    "nombre": "Complejo Industrial Sinteplast (Carlos Spegazzini)",
+    "localidad": "Carlos Spegazzini (Ezeiza)",
+    "lat": -34.901937,
+    "lon": -58.621968,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año pinturas",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sinteplast-web-2026",
+        "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+        "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+        "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (sin desglose público oficial de capacidad anual por planta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (Complejo Ezeiza, San Salvador de Jujuy 2001, Carlos Spegazzini; POI verificado OSM)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "sinteplast-planta-san-luis",
+    "empresa_id": "sinteplast-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "74",
+    "departamento_id": "74056",
+    "nombre": "Planta Sinteplast San Luis (Pinturas y Resinas)",
+    "localidad": "San Luis",
+    "lat": -33.317509,
+    "lon": -66.371061,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año pinturas y resinas",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sinteplast-web-2026",
+        "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+        "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+        "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (1 planta industrial en San Luis; sin capacidad oficial publicada por sitio)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/ (Planta industrial Parque Industrial Ciudad de San Luis, Depto. Juan Martín de Pueyrredón)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "alba-akzonobel-garin",
+    "empresa_id": "akzo-nobel-argentina-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06252",
+    "nombre": "Planta Industrial Alba / AkzoNobel (Garín)",
+    "localidad": "Garín (Escobar)",
+    "lat": -34.421573,
+    "lon": -58.736652,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 5000000,
+      "unidad": "L/mes látex y sintéticos",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "alba-akzonobel-web-2026",
+        "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+        "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+        "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (5.000.000 L/mes látex y sintéticos, 250.000 L/mes industrial y 1.600.000 kg/mes resinas)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (Planta Garín de 55.000 m² en predio de 30 ha, Partido de Escobar, Buenos Aires)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "sherwin-williams-ciudadela",
+    "empresa_id": "sherwin-williams-argentina-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06840",
+    "nombre": "Planta Industrial Sherwin-Williams (Ciudadela)",
+    "localidad": "Ciudadela (Tres de Febrero)",
+    "lat": -34.6243,
+    "lon": -58.558106,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año pinturas",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sherwin-williams-web-2026",
+        "fuente": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+        "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+        "cita_ubicacion": "sherwin.com.ar/conozca-sherwin/nuestra-historia/ (sin capacidad nominal pública publicada)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sherwin-williams-web-2026",
+      "fuente": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+      "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+      "cita_ubicacion": "sherwin.com.ar/conozca-sherwin/nuestra-historia/ (Hipólito Yrigoyen 1579, Ciudadela, Tres de Febrero, inaugurada en 1939)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "disal-tersuave-villa-mercedes",
+    "empresa_id": "disal-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "74",
+    "departamento_id": "74035",
+    "nombre": "Planta Industrial Tersuave / Disal (Villa Mercedes)",
+    "localidad": "Villa Mercedes",
+    "lat": -33.711828,
+    "lon": -65.475143,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año pinturas y resinas",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "tersuave-disal-web-2026",
+        "fuente": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+        "url": "https://tersuave.com.ar/nosotros/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+        "cita_ubicacion": "tersuave.com.ar/nosotros/ (sin cifra nominal oficial publicada en el portal corporativo)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tersuave-disal-web-2026",
+      "fuente": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+      "url": "https://tersuave.com.ar/nosotros/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+      "cita_ubicacion": "tersuave.com.ar/nosotros/ (Plantas de pinturas, barnices y resinas alquídicas en Parque Industrial Sur, Villa Mercedes; POI verificado OSM Disal Tersuave Colorín)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "fadepa-villa-nueva",
+    "empresa_id": "fadepa-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "14",
+    "departamento_id": "14042",
+    "nombre": "Planta Industrial Fadepa (Villa Nueva)",
+    "localidad": "Villa Nueva",
+    "lat": -32.442771,
+    "lon": -63.243195,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año pinturas",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-fadepa-sa",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+        "cita_ubicacion": "Sin capacidad nominal publicada en portal oficial pinturasfadepa.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-fadepa-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+      "cita_ubicacion": "Padrón BCRA CUIT 30-70888971-3 + coordenadas GPS oficiales S 32°26'33.9756\" / W 63°14'35.502\" en pinturasfadepa.com.ar (RP 4 esq. Cárcano, Villa Nueva, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "ppg-parque-industrial-pilar",
+    "empresa_id": "ppg-industries-argentina-sa",
+    "producto_id": "pinturas-recubrimientos",
+    "provincia_id": "06",
+    "departamento_id": "06638",
+    "nombre": "Planta PPG Industries (Parque Industrial Pilar)",
+    "localidad": "Pilar",
+    "lat": -34.410195,
+    "lon": -58.973567,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año recubrimientos",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ppg-argentina-web-2026",
+        "fuente": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+        "url": "https://www.ppg.com/es-AR",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+        "cita_ubicacion": "ppg.com/es-AR (sin capacidad nominal desagregada por planta en Argentina)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ppg-argentina-web-2026",
+      "fuente": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+      "url": "https://www.ppg.com/es-AR",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+      "cita_ubicacion": "ppg.com/es-AR + verificación BCRA Historicas CUIT 30-68651307-2 (Calle 9, Parque Industrial Pilar, Buenos Aires)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -16078,5 +16078,338 @@
       "cita_ubicacion": "Decisión (UE) 2019/2031 BAT 29 + Decisión (UE) 2023/2749 Tabla 1.1 + paladini.com / lascamelias.com.ar",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "pin-p1-dosificacion-empaste",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "orden": 1,
+    "nombre": "Dosificación de vehículo y empaste de pigmentos (TiO2 / CaCO3)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Vehículo(H2O o solvente) + Dispersantes + TiO2(s) + CaCO3(s) -> Pasta mill-base (proceso físico, sin reacción química)",
+    "temperatura_c": "20-25 °C",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Dióxido de titanio (TiO2 rutilo, HS 3206.11)",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      },
+      {
+        "especie": "Cargas minerales (CaCO3 / talco / caolín)",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      },
+      {
+        "especie": "Vehículo (agua desmineralizada o solvente)",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Pasta de empaste (mill-base)",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Humectantes, dispersantes y antiespumantes",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Polvo recuperado en filtro de mangas (90% abatimiento PM)",
+        "cantidad": null,
+        "unidad": "kg/Mg pigmento"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (dosificación, pesaje y premezcla a temperatura ambiente)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Pesaje gravimétrico de agua desmineralizada (en látex) o solventes orgánicos (en esmaltes sintéticos) junto con agentes humectantes y dispersantes. Luego se incorporan pigmentos secos (TiO2 y carbonato de calcio) bajo campana aspirada conectada a filtro de mangas que abate hasta 90% del material particulado (emisión sin control: 0,5-1,0% del pigmento seco manipulado, 10 kg/Mg).",
+    "pos_x": 0,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 y Tabla 6.4-1 (0,5-1,0% MP pigmento seco; 90% abatimiento)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pin-p2-dispersion-cowles",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "orden": 2,
+    "nombre": "Dispersión de alto cizallamiento (Cowles) y molienda fina",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Aglomerados TiO2/CaCO3 -> Partículas primarias estabilizadas (<= 12,5-25 µm · Hegman 6-7+)",
+    "temperatura_c": "25-45 °C (camisa fría)",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Pasta mill-base de alta viscosidad",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Pasta pigmentaria dispersa (Hegman 6-7+)",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de enfriamiento en camisa del dispersor",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (etapa de molienda y dispersión mecánica en tanques agitados)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Un disco dentado Cowles gira a velocidad periférica de 20-25 m/s creando flujo laminar de alto cizallamiento que rompe aglomerados de TiO2 y humecta cada partícula en la pasta viscosa. En esmaltes sintéticos, automotrices o industriales de alto brillo la pasta pasa además por molino cerrado de microesferas (perlas de zirconio/vidrio) refrigerado por camisa hasta alcanzar finura Hegman 6-7+.",
+    "pos_x": 280,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (grinding and pigment dispersion)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pin-p3-completado-letdown",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "orden": 3,
+    "nombre": "Completado (let-down) con emulsión acrílica o resina alquídica",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Pasta dispersa + Emulsión acrílica / Resina alquídica + Coalescentes -> Pintura base formulada",
+    "temperatura_c": "20-30 °C",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Pasta pigmentaria dispersa",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      },
+      {
+        "especie": "Emulsión acrílica / estireno-acrílica o resina alquídica",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Pintura base completada (látex o esmalte)",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Coalescentes, espesantes, secantes y biocidas",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Vapores COV captados a condensador/adsorbedor (1-2% solvente)",
+        "cantidad": 15,
+        "unidad": "kg COV/Mg sin control"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (thinning and let-down en tanques cerrados)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En tanque cerrado de agitación suave (para evitar coagulación por cizalla de las emulsiones poliméricas) se incorpora la resina ligante —emulsión acrílica/estireno-acrílica en pinturas al agua o resina alquídica/poliuretánica en recubrimientos base solvente— junto con coalescentes, biocidas y solventes de dilución. En líneas solvente los tanques cerrados conducen los vapores de COV (1-2% pérdida típica, 15 kg/Mg sin control) hacia condensadores, carbón activado u oxidación térmica (hasta 99% de destrucción).",
+    "pos_x": 560,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 y Tabla 6.4-1 (1-2% pérdida solvente; 15 kg COV/Mg; hasta 99% abatimiento)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pin-p4-ajuste-qc-iram",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "orden": 4,
+    "nombre": "Ajuste reológico, colorimétrico y control de calidad (IRAM 1109)",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "Lote base + Espesantes / Bases tintométricas -> Pintura en especificación (90-100 KU · IRAM 1109)",
+    "temperatura_c": "20-25 °C",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Pintura base completada",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Lote aprobado en viscosidad, color y poder cubritivo",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Modificadores reológicos y concentrados tintométricos",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (tinting and viscosity adjustment)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El laboratorio de control verifica viscosidad Stormer (90-100 unidades Krebs KU en látex arquitectónicos), finura Hegman, densidad, pH, porcentaje de sólidos no volátiles, brillo y colorimetría espectrofotométrica bajo la norma argentina IRAM 1109 antes de liberar el lote a envasado.",
+    "pos_x": 840,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (tinting, viscosity adjustment) + sistemas tintométricos y calidad ISO 9001 declarados en alba.com.ar / tersuave.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pin-p5-filtracion-envasado",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "orden": 5,
+    "nombre": "Filtración de seguridad (100-150 µm) y envasado gravimétrico",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": "Lote aprobado -> Pintura filtrada y envasada (HS 3209 látex / HS 3208 base solvente)",
+    "temperatura_c": "20-25 °C",
+    "presion_bar": "1,5-3,0 bar",
+    "reactivos": [
+      {
+        "especie": "Lote aprobado QC IRAM 1109",
+        "cantidad": null,
+        "unidad": "kg/t pintura"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Pintura arquitectónica o industrial envasada (1-20 L / tambores)",
+        "cantidad": 1000,
+        "unidad": "kg/t producto"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Envases metálicos/plásticos y mallas filtrantes 100-150 µm",
+        "cantidad": null,
+        "unidad": "unidades/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Aguas de lavado de tanques a recirculación o planta de efluentes",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (packaging)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Bombeo a través de filtros bolsa o autolimpiantes (100-150 µm) para retener pieles o aglomerados residuales hacia líneas automatizadas de llenado gravimétrico y tapado en latas y baldes de 1, 4, 10 y 20 litros o tambores industriales. Las aguas de lavado de cubas móviles se segregan para reutilización en lotes compatibles o tratamiento fisicoquímico de efluentes.",
+    "pos_x": 1120,
+    "pos_y": 0,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (packaging y gestión controlada en tanques cerrados)",
+      "confianza": "alta"
+    }
   }
 ]

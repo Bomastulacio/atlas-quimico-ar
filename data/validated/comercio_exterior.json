@@ -13204,5 +13204,1059 @@
       "cita_ubicacion": "UN Comtrade Public API Argentina (1601.00)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3208-2025-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2025,
+    "ncm_codigo": "3208",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 10.26,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 117.18,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -106.92,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-pinturas-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3208-2025-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2025,
+    "ncm_codigo": "3208",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 2907.4,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 17903.21,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -14995.81,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-pinturas-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3208 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3209-2025-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2025,
+    "ncm_codigo": "3209",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 5.63,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 25.46,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -19.83,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-pinturas-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3209-2025-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2025,
+    "ncm_codigo": "3209",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 2658.01,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 7496.29,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -4838.28,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-pinturas-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=3209 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs320611-2025-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2025,
+    "ncm_codigo": "3206.11",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 0.01,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 85.94,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -85.93,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-pinturas-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs320611-2025-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2025,
+    "ncm_codigo": "3206.11",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 5.1,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 31246.94,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -31241.84,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-pinturas-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2025 cmdCode=320611 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3208-2024-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2024,
+    "ncm_codigo": "3208",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 9.46,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 93.15,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -83.69,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-pinturas-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3208-2024-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2024,
+    "ncm_codigo": "3208",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 2666.11,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 15757.27,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -13091.16,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-pinturas-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3208 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3209-2024-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2024,
+    "ncm_codigo": "3209",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 6.22,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 17.8,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -11.58,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-pinturas-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3209-2024-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2024,
+    "ncm_codigo": "3209",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 3137.19,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 5218.25,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -2081.06,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-pinturas-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=3209 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs320611-2024-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2024,
+    "ncm_codigo": "3206.11",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 90.18,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "uncomtrade-ar-pinturas-2024",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "uncomtrade-ar-pinturas-2024",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2024 cmdCode=320611 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3208-2023-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2023,
+    "ncm_codigo": "3208",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 9.68,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 102.03,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -92.35,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-pinturas-2023",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3208-2023-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2023,
+    "ncm_codigo": "3208",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 2548.46,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 18916.75,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -16368.29,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-pinturas-2023",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3208 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3209-2023-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2023,
+    "ncm_codigo": "3209",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 5.76,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 19.74,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -13.98,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-pinturas-2023",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs3209-2023-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2023,
+    "ncm_codigo": "3209",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 2742.58,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 6025.06,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -3282.48,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-pinturas-2023",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=3209 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs320611-2023-usd",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2023,
+    "ncm_codigo": "3206.11",
+    "metrica": "valor_usd",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 0.03,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 124.32,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -124.29,
+      "unidad": "millones USD",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-pinturas-2023",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "comex-pinturas-hs320611-2023-t",
+    "producto_id": "pinturas-recubrimientos",
+    "anio": 2023,
+    "ncm_codigo": "3206.11",
+    "metrica": "volumen_t",
+    "exportacion": {
+      "estado": "dato",
+      "valor": 16.51,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "importacion": {
+      "estado": "dato",
+      "valor": 37470.63,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "saldo_comercial": {
+      "estado": "dato",
+      "valor": -37454.12,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "uncomtrade-ar-pinturas-2023",
+        "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+        "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+        "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "uncomtrade-ar-pinturas-2023",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+      "cita_ubicacion": "UN Comtrade API v1 reporter=32 (Argentina) period=2023 cmdCode=320611 partner=0 (World)",
+      "confianza": "alta"
+    }
   }
 ]

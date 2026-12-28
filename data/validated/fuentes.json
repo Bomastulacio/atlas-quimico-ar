@@ -3430,5 +3430,170 @@
     "hash": "sha256:837e354511e4ac2c7de631dfab7a17808f34f3a1cb8b2c906fc46c923f15ad1f",
     "archivo_raw": null,
     "notas": "Comercio exterior anual oficial 2025 de Argentina: exportaciones bovinas deshuesadas USD 3.397 M (0201.30 + 0202.30), pollo congelado USD 114,69 M (0207.14) y embutidos USD 0,36 M (1601.00)."
+  },
+  {
+    "fuente_id": "bcra-cuit-sinteplast-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: SINTEPLAST SOCIEDAD ANONIMA (CUIT 30-56406678-4)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30564066784",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:22730a01e5baa696f8fe9f37f7447e07be217e3f6fb275c3dfce1217bf239afc",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista BCRA (HTTP 200, módulo-11 válido): denominacion=\"SINTEPLAST SOCIEDAD ANONIMA\", CUIT 30-56406678-4."
+  },
+  {
+    "fuente_id": "bcra-cuit-akzo-nobel-argentina-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: AKZO NOBEL ARGENTINA S. A. (CUIT 30-50052945-4)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500529454",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:9280c2df3bc39977459c9b0fa728ef3239bf48dae0dbe77a1b1fc03b979fc3ce",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista BCRA (HTTP 200, módulo-11 válido): denominacion=\"AKZO NOBEL ARGENTINA S. A.\", CUIT 30-50052945-4."
+  },
+  {
+    "fuente_id": "bcra-cuit-sherwin-williams-argentina-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: SHERWIN WILLIAMS ARGENTINA I C S A (CUIT 30-50071968-7)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500719687",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:92c0518700a841993d1f6ac8635df64f29e5b3450858c29eaf21d94bf52e6ea6",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista BCRA (HTTP 200, módulo-11 válido): denominacion=\"SHERWIN WILLIAMS ARGENTINA I C S A\", CUIT 30-50071968-7."
+  },
+  {
+    "fuente_id": "bcra-cuit-disal-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: DISAL S. A. (CUIT 30-62118183-8)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30621181838",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:fcdd83a775ac2a9719e261a13fa12e2c3d228b81c298e912942d2ff7dee04bab",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista BCRA (HTTP 200, módulo-11 válido): denominacion=\"DISAL S. A.\", CUIT 30-62118183-8 (operadora de Tersuave y Colorín)."
+  },
+  {
+    "fuente_id": "bcra-cuit-fadepa-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista BCRA (HTTP 200, módulo-11 válido): denominacion=\"FADEPA S A\", CUIT 30-70888971-3 (Fábrica Argentina de Pinturas, Villa Nueva, Córdoba)."
+  },
+  {
+    "fuente_id": "bcra-cuit-ppg-industries-argentina-sa",
+    "nombre": "Padrón fiscal BCRA Central de Deudores (Históricas): PPG Industries Argentina S.A. (CUIT 30-68651307-2)",
+    "organismo": "Banco Central de la República Argentina (BCRA · API Central de Deudores / Padrón AFIP)",
+    "tipo": "oficial",
+    "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/Historicas/30686513072",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:28b2ced802a265bd9105a3cd5b9b639527be2ecb55b8e7112a7346c1e2b29762",
+    "archivo_raw": null,
+    "notas": "Verificación fiscal determinista BCRA (HTTP 200 en Deudas/Historicas, módulo-11 válido, situación 0): identificacion=30686513072 (PPG Industries Argentina S.A., Parque Industrial Pilar)."
+  },
+  {
+    "fuente_id": "sinteplast-web-2026",
+    "nombre": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+    "organismo": "Sinteplast S.A.",
+    "tipo": "empresa",
+    "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+    "archivo_raw": null,
+    "notas": "Declara capitales 100% nacionales y 13 plantas regionales, 7 de ellas en Argentina (4 en Buenos Aires/Ezeiza, 1 en San Luis y 2 en Córdoba)."
+  },
+  {
+    "fuente_id": "alba-akzonobel-web-2026",
+    "nombre": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+    "organismo": "Akzo Nobel Argentina S.A. (Akzo Nobel N.V.)",
+    "tipo": "empresa",
+    "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+    "archivo_raw": null,
+    "notas": "Declara planta industrial de 55.000 m² en Garín (Escobar) con capacidad mensual de 5.000.000 L de látex y sintéticos, 250.000 L de pintura industrial y 1.600.000 kg de resinas."
+  },
+  {
+    "fuente_id": "sherwin-williams-web-2026",
+    "nombre": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+    "organismo": "Sherwin-Williams Argentina I. y C. S.A. (The Sherwin-Williams Company)",
+    "tipo": "empresa",
+    "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+    "archivo_raw": null,
+    "notas": "Documenta la inauguración en 1939 de la planta industrial de Ciudadela (Tres de Febrero, Bs. As.) y el desarrollo de líneas arquitectónicas e industriales."
+  },
+  {
+    "fuente_id": "tersuave-disal-web-2026",
+    "nombre": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+    "organismo": "Disal S.A. (Tersuave / Colorín)",
+    "tipo": "empresa",
+    "url": "https://tersuave.com.ar/nosotros/",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+    "archivo_raw": null,
+    "notas": "Declara empresa 100% nacional fundada en 1959, plantas productivas de pinturas, barnices y resinas en Villa Mercedes (San Luis) certificadas ISO 9001, 14001 y 45001, y absorción societaria de Colorín (2020)."
+  },
+  {
+    "fuente_id": "ppg-argentina-web-2026",
+    "nombre": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+    "organismo": "PPG Industries Argentina S.A. (PPG Industries, Inc.)",
+    "tipo": "empresa",
+    "url": "https://www.ppg.com/es-AR",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+    "archivo_raw": null,
+    "notas": "Sitio oficial de PPG en Argentina para recubrimientos automotrices OEM, repintado, envases metálicos e industria general (planta en Parque Industrial Pilar)."
+  },
+  {
+    "fuente_id": "epa-ap42-ch6-paint-varnish",
+    "nombre": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+    "organismo": "U.S. Environmental Protection Agency (US EPA)",
+    "tipo": "tecnica",
+    "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+    "archivo_raw": null,
+    "notas": "PDF oficial verificado (págs. 6.4-1 y 6.4-2): fabricación de pinturas por procesos físicos sin reacción química, pérdidas COV 1-2% (15 kg/Mg), MP pigmentos 0,5-1,0% (10 kg/Mg), abatimiento 90% MP / 99% COV; cocción de barnices 93-340 °C (4-16 h)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-pinturas-2023",
+    "nombre": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2023",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2023&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:3164e7ab4316aebb8edfc6640dcaaa9e8f43a2e6e24ffc9a75f9c40046fa6dd9",
+    "archivo_raw": null,
+    "notas": "Flujos anuales oficiales 2023 de Argentina: HS 3208 (M USD 102,03 M / X USD 9,68 M), HS 3209 (M USD 19,74 M / X USD 5,76 M) y pigmento TiO2 HS 3206.11 (M USD 124,32 M / 37.471 t)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-pinturas-2024",
+    "nombre": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2024",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2024&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:eb97a555fd63d9e3facb1a7c57d0ca5e7749cff907b9faf2262fbb3f59467f88",
+    "archivo_raw": null,
+    "notas": "Flujos anuales oficiales 2024 de Argentina: HS 3208 (M USD 93,15 M / X USD 9,46 M), HS 3209 (M USD 17,80 M / X USD 6,22 M) y pigmento TiO2 HS 3206.11 (M USD 90,18 M)."
+  },
+  {
+    "fuente_id": "uncomtrade-ar-pinturas-2025",
+    "nombre": "UN Comtrade: comercio exterior de Argentina HS 3208, 3209 y 3206.11 (Pinturas y TiO2) 2025",
+    "organismo": "United Nations Statistics Division (UN Comtrade)",
+    "tipo": "oficial",
+    "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=3208,3209,320611",
+    "fecha_descarga": "2026-12-28",
+    "hash": "sha256:b3dbcf3298a3ab4282546aabb3beb099557420cbfac794fc6c7eaf2665e04fef",
+    "archivo_raw": null,
+    "notas": "Flujos anuales oficiales 2025 de Argentina: HS 3208 (M USD 117,18 M / X USD 10,26 M), HS 3209 (M USD 25,46 M / X USD 5,63 M) y pigmento TiO2 HS 3206.11 (M USD 85,94 M / 31.247 t)."
   }
 ]

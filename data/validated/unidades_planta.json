@@ -4606,5 +4606,302 @@
       "cita_ubicacion": "paladini.com",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-sinteplast-ezeiza-pinturas",
+    "planta_id": "sinteplast-complejo-ezeiza",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Complejo de formulación y dispersión (látex, esmaltes, industria y construcción)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sinteplast-web-2026",
+        "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+        "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+        "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-sinteplast-san-luis-pinturas",
+    "planta_id": "sinteplast-planta-san-luis",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Líneas de pinturas líquidas y síntesis de resinas (San Luis)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sinteplast-web-2026",
+        "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+        "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+        "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sinteplast-web-2026",
+      "fuente": "Portal institucional Sinteplast S.A.: Quiénes somos y red de plantas productivas en Argentina",
+      "url": "https://www.sinteplast.com.ar/institucional-quienes-somos/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:9ea8799b67ddcf6e00df504f27389e4d795055fa1aea8e3d6b5e735d62ccdd00",
+      "cita_ubicacion": "sinteplast.com.ar/institucional-quienes-somos/",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-alba-garin-latex-sinteticos",
+    "planta_id": "alba-akzonobel-garin",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Planta de pinturas decorativas (látex y sintéticos Alba / Cetol)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 5000000,
+      "unidad": "L/mes",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "alba-akzonobel-web-2026",
+        "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+        "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+        "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (5.000.000 L/mes de látex y sintéticos)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-alba-garin-pintura-industrial",
+    "planta_id": "alba-akzonobel-garin",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Línea de recubrimientos y pintura industrial (Garín)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 250000,
+      "unidad": "L/mes",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "alba-akzonobel-web-2026",
+        "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+        "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+        "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (250.000 L/mes de pintura industrial)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-alba-garin-resinas",
+    "planta_id": "alba-akzonobel-garin",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Planta integrada de resinas para recubrimientos (Garín)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1600,
+      "unidad": "t/mes resinas",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "alba-akzonobel-web-2026",
+        "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+        "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+        "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (1.600.000 kg/mes de resinas)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "alba-akzonobel-web-2026",
+      "fuente": "Portal institucional Alba / Akzo Nobel Argentina S.A.: Historia, planta Garín y capacidad mensual",
+      "url": "https://www.alba.com.ar/es/acerca-de-nosotros",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:418d81960d0516d959a0f3cb741cbaefe52ca4e1f99cbae705e9b0f6fb9bbaca",
+      "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-sherwin-ciudadela-pinturas",
+    "planta_id": "sherwin-williams-ciudadela",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Planta de pinturas arquitectónicas y recubrimientos (Ciudadela)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sherwin-williams-web-2026",
+        "fuente": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+        "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+        "cita_ubicacion": "sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sherwin-williams-web-2026",
+      "fuente": "Portal institucional Sherwin-Williams Argentina: Historia y planta industrial Ciudadela (desde 1939)",
+      "url": "https://sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:3b6fe6646058913be93cf9c695af335a090e3409505ff2b3ce30083e2ead0edc",
+      "cita_ubicacion": "sherwin.com.ar/conozca-sherwin/nuestra-historia/",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-disal-villa-mercedes-pinturas",
+    "planta_id": "disal-tersuave-villa-mercedes",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Plantas de pinturas líquidas, barnices y resinas alquídicas (Tersuave / Colorín)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "tersuave-disal-web-2026",
+        "fuente": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+        "url": "https://tersuave.com.ar/nosotros/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+        "cita_ubicacion": "tersuave.com.ar/nosotros/",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tersuave-disal-web-2026",
+      "fuente": "Portal institucional Tersuave / Disal S.A.: Plantas industriales de San Luis y Villa Mercedes",
+      "url": "https://tersuave.com.ar/nosotros/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:1fe418255cdc5d0647915c254cb1fece72998b690d2fd534fbe8f4cf60986eb6",
+      "cita_ubicacion": "tersuave.com.ar/nosotros/",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-fadepa-villa-nueva-pinturas",
+    "planta_id": "fadepa-villa-nueva",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Líneas de látex, esmaltes, impermeabilizantes y epoxi/poliuretánicos",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-fadepa-sa",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+        "cita_ubicacion": "Padrón BCRA CUIT 30-70888971-3 + líneas declaradas en pinturasfadepa.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-fadepa-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: FADEPA S A (CUIT 30-70888971-3)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30708889713",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:484eca89d3da65fc93ac014fae4ed82e59719a70d1b6a73c586000b0d1d4583e",
+      "cita_ubicacion": "Padrón BCRA CUIT 30-70888971-3 + pinturasfadepa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ppg-pilar-recubrimientos",
+    "planta_id": "ppg-parque-industrial-pilar",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "nombre_unidad": "Planta de recubrimientos automotrices OEM, repintado e industriales (Pilar)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ppg-argentina-web-2026",
+        "fuente": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+        "url": "https://www.ppg.com/es-AR",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+        "cita_ubicacion": "ppg.com/es-AR",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ppg-argentina-web-2026",
+      "fuente": "Portal institucional PPG Argentina: Recubrimientos automotrices OEM, repintado e industriales",
+      "url": "https://www.ppg.com/es-AR",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:f36aac063ca962c49d619e278545ef47389f23763d824aebfc2c5b59c8ae84f5",
+      "cita_ubicacion": "ppg.com/es-AR",
+      "confianza": "alta"
+    }
   }
 ]

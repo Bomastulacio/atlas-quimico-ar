@@ -34765,5 +34765,1007 @@
         "fuente_id": "paladini-web-2026"
       }
     ]
+  },
+  {
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "producto_id": "pinturas-recubrimientos",
+    "titulo": "PFD · Formulación y dispersión batch de pinturas arquitectónicas e industriales (base acuosa y solvente)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1.000 kg (1 t) de pintura formulada lista para envasar",
+    "resumen_tecnico": "Proceso discontinuo (batch) a temperatura ambiente sin reacciones químicas en planta de pintura (US EPA AP-42 §6.4.1): carga controlada de pigmentos TiO2/CaCO3 con filtro de mangas (90% abatimiento PM), dispersión de alto cizallamiento Cowles (20-25 m/s) y molino de perlas opcional (Hegman 6-7+), completado en tanque cerrado con emulsión acrílica o resina alquídica y control de COV (1-2% pérdida solvente), ajuste reológico IRAM 1109 y filtración 100-150 µm.",
+    "nota_metodologica": "Las proporciones exactas pigmento/resina/vehículo varían según formulación (látex mate vs. esmalte sintético brillante vs. recubrimiento automotriz OEM) y no se inventan cifras fijas. Los factores de emisión no controlados y eficiencias de abatimiento provienen directamente de US EPA AP-42 §6.4 Tabla 6.4-1.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "ÁREA 100 · PREMEZCLA Y EMPASTE",
+        "x": 230,
+        "y": 44,
+        "width": 330,
+        "height": 666
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "ÁREA 200 · DISPERSIÓN Y MOLIENDA",
+        "x": 580,
+        "y": 44,
+        "width": 340,
+        "height": 666
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "ÁREA 300 · COMPLETADO (LET-DOWN)",
+        "x": 940,
+        "y": 44,
+        "width": 340,
+        "height": 666
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "ÁREA 400 · AJUSTE QC Y ENVASADO",
+        "x": 1300,
+        "y": 44,
+        "width": 350,
+        "height": 666
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "V-101",
+        "nombre": "Tolva pesadora de pigmentos",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 320,
+        "y": 205,
+        "temperatura_op": "20-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "0,5-1,0% PM sin control",
+        "descripcion": "Descarga y pesaje gravimétrico de bolsas/big-bags de TiO2 rutilo y cargas minerales (CaCO3) con campana de extracción localizada.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 y Tabla 6.4-1 (10 kg PM/Mg pigmento sin control)"
+      },
+      {
+        "tag": "F-101",
+        "nombre": "Filtro de mangas (Baghouse)",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-100",
+        "x": 480,
+        "y": 165,
+        "temperatura_op": "20-25 °C",
+        "presion_op": "0,98 bar",
+        "reaccion": null,
+        "condicion_critica": "90% abatimiento PM",
+        "descripcion": "Captación seca de polvo fino de TiO2 y carbonato de calcio generado en la tolva de carga con retorno de pigmento al empaste.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 y nota b Tabla 6.4-1 (~90% reducción MP)"
+      },
+      {
+        "tag": "T-102",
+        "nombre": "Tanque de empaste (Mill-base)",
+        "simbolo": "reactor",
+        "area_id": "area-100",
+        "x": 410,
+        "y": 465,
+        "temperatura_op": "20-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Mezcla física sin reacción química",
+        "condicion_critica": "20-25 °C · Pasta alta visc.",
+        "descripcion": "Premezcla de agua desmineralizada o solvente orgánico, humectantes, dispersantes y pigmentos secos formando la pasta de empaste.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (weighing and mixing at room temperature)"
+      },
+      {
+        "tag": "M-201",
+        "nombre": "Dispersor de alto cizallamiento Cowles",
+        "simbolo": "mill_gin",
+        "area_id": "area-200",
+        "x": 675,
+        "y": 310,
+        "temperatura_op": "25-45 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Desaglomeración coloidal mecánica",
+        "condicion_critica": "20-25 m/s · Camisa fría",
+        "descripcion": "Disco dentado de alta velocidad periférica en cuba encamisada con agua de enfriamiento para romper aglomerados de TiO2 y estabilizar la dispersión.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (pigment dispersion and grinding)"
+      },
+      {
+        "tag": "M-202",
+        "nombre": "Molino horizontal de perlas",
+        "simbolo": "mill_gin",
+        "area_id": "area-200",
+        "x": 845,
+        "y": 470,
+        "temperatura_op": "30-45 °C",
+        "presion_op": "1,5 bar",
+        "reaccion": "Molienda húmeda (esmaltes brillo)",
+        "condicion_critica": "Hegman 6-7+ (<= 25 µm)",
+        "descripcion": "Etapa de molienda fina con microesferas de zirconio/vidrio empleada en esmaltes sintéticos, industriales y automotrices OEM de alto brillo.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (grinding for industrial/enamel grades)"
+      },
+      {
+        "tag": "T-301",
+        "nombre": "Tanque cerrado de completado (Let-down)",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1035,
+        "y": 310,
+        "temperatura_op": "20-30 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Estabilización coloidal (sin reacción)",
+        "condicion_critica": "Agitación suave · 20-30 °C",
+        "descripcion": "Incorporación a bajo cizallamiento de emulsión acrílica/estireno-acrílica (látex) o resina alquídica/poliuretánica, coalescentes y solventes.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (thinning and let-down in closed mixing tanks)"
+      },
+      {
+        "tag": "C-302",
+        "nombre": "Condensador / control de vapores COV",
+        "simbolo": "condenser",
+        "area_id": "area-300",
+        "x": 1195,
+        "y": 165,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Condensación / adsorción COV",
+        "condicion_critica": "1-2% COV · 99% abatimiento",
+        "descripcion": "Sistema de captación de vapores orgánicos (condensador, carbón activado u oxidación térmica) sobre líneas base solvente y resinas.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 y Tabla 6.4-1 (15 kg COV/Mg sin control; hasta 99% destrucción)"
+      },
+      {
+        "tag": "T-401",
+        "nombre": "Tanque de ajuste reológico y QC",
+        "simbolo": "tank",
+        "area_id": "area-400",
+        "x": 1390,
+        "y": 355,
+        "temperatura_op": "20-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Ajuste reológico y tintométrico",
+        "condicion_critica": "90-100 KU · Norma IRAM 1109",
+        "descripcion": "Corrección de viscosidad Stormer (KU), pH, densidad y tono espectrofotométrico con control de calidad de lote según IRAM 1109.",
+        "fuente_id": "alba-akzonobel-web-2026",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 (tinting/thinning) + gestión de calidad ISO 9001 y tintometría (alba.com.ar / tersuave.com.ar)"
+      },
+      {
+        "tag": "S-402",
+        "nombre": "Filtración 100-150 µm y envasado",
+        "simbolo": "separator",
+        "area_id": "area-400",
+        "x": 1565,
+        "y": 355,
+        "temperatura_op": "20-25 °C",
+        "presion_op": "2,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Malla 100-150 µm · 1-20 L",
+        "descripcion": "Filtración de seguridad en bolsas/mallas calibradas y dosificación gravimétrica automatizada en envases de 1 a 20 litros o tambores.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (packaging)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Pigmentos secos (TiO2 rutilo y CaCO3)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "V-101",
+        "puntos": [
+          [
+            208,
+            205
+          ],
+          [
+            275,
+            205
+          ]
+        ],
+        "flag_pos": [
+          242,
+          205
+        ],
+        "especies": "TiO2 (HS 3206.11) + CaCO3 + talco",
+        "fase": "Sólido",
+        "temperatura_c": "20 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "El TiO2 (opacidad/blancura) se importa casi en su totalidad (31.247 t / USD 85,94 M en 2025, UN Comtrade).",
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "cita_ubicacion": "UN Comtrade 2025 HS 320611 (importación Argentina 31.246,94 t / USD 85,94 M)"
+      },
+      {
+        "numero": 2,
+        "nombre": "Vehículo (agua desmineralizada / solvente) y aditivos",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            208,
+            465
+          ],
+          [
+            365,
+            465
+          ]
+        ],
+        "flag_pos": [
+          285,
+          465
+        ],
+        "especies": "H2O desmineralizada o aguarrás/xileno + dispersantes",
+        "fase": "Líquido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Vehículo líquido que humecta la superficie del pigmento junto con agentes dispersantes y antiespumantes.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 3,
+        "nombre": "Aire cargado con polvo de pigmentos",
+        "tipo": "emision",
+        "origen_tag": "V-101",
+        "destino_tag": "F-101",
+        "puntos": [
+          [
+            360,
+            195
+          ],
+          [
+            415,
+            195
+          ],
+          [
+            415,
+            165
+          ],
+          [
+            440,
+            165
+          ]
+        ],
+        "flag_pos": [
+          415,
+          180
+        ],
+        "especies": "Aire + MP fino TiO2 / CaCO3 (0,5-1,0% sin control)",
+        "fase": "Gas",
+        "temperatura_c": "22 °C",
+        "presion_bar": "0,98",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 10,
+          "unidad": "kg MP/Mg pigmento sin ctrl"
+        },
+        "nota_tecnica": "Aspiración localizada en bocas de carga seca hacia el filtro de mangas.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4 Tabla 6.4-1 (10 kg MP/Mg pigmento)"
+      },
+      {
+        "numero": 4,
+        "nombre": "Pigmento recuperado en filtro de mangas",
+        "tipo": "reciclo",
+        "origen_tag": "F-101",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            480,
+            210
+          ],
+          [
+            480,
+            340
+          ],
+          [
+            435,
+            340
+          ],
+          [
+            435,
+            420
+          ]
+        ],
+        "flag_pos": [
+          480,
+          285
+        ],
+        "especies": "TiO2 / CaCO3 recuperado (~90%)",
+        "fase": "Sólido",
+        "temperatura_c": "22 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Retorno de finos retenidos en el filtro de mangas hacia el proceso de empaste.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (~90% eficiencia de captura de partículas)"
+      },
+      {
+        "numero": 5,
+        "nombre": "Aire depurado de aspiración a chimenea",
+        "tipo": "emision",
+        "origen_tag": "F-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            480,
+            120
+          ],
+          [
+            480,
+            75
+          ],
+          [
+            1672,
+            75
+          ]
+        ],
+        "flag_pos": [
+          1060,
+          75
+        ],
+        "especies": "Aire filtrado (<= 10% del MP sin control)",
+        "fase": "Gas",
+        "temperatura_c": "22 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Descarga atmosférica limpia tras retención en mangas.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 6,
+        "nombre": "Pigmentos dosificados a tanque de empaste",
+        "tipo": "proceso",
+        "origen_tag": "V-101",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            320,
+            250
+          ],
+          [
+            320,
+            420
+          ],
+          [
+            385,
+            420
+          ]
+        ],
+        "flag_pos": [
+          320,
+          340
+        ],
+        "especies": "TiO2 + cargas minerales pesadas",
+        "fase": "Sólido",
+        "temperatura_c": "22 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Alimentación dosificada sobre el vórtice líquido para evitar formación de grumos.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 7,
+        "nombre": "Pasta de empaste (mill-base)",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "M-201",
+        "puntos": [
+          [
+            455,
+            465
+          ],
+          [
+            565,
+            465
+          ],
+          [
+            565,
+            310
+          ],
+          [
+            630,
+            310
+          ]
+        ],
+        "flag_pos": [
+          565,
+          390
+        ],
+        "especies": "Suspensión concentrada de pigmentos y vehículo",
+        "fase": "Bifásico",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Alta concentración de sólidos necesaria para transmitir esfuerzo de corte durante la dispersión.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 8,
+        "nombre": "Pasta a molienda de perlas (esmaltes alto brillo)",
+        "tipo": "proceso",
+        "origen_tag": "M-201",
+        "destino_tag": "M-202",
+        "puntos": [
+          [
+            675,
+            355
+          ],
+          [
+            675,
+            470
+          ],
+          [
+            800,
+            470
+          ]
+        ],
+        "flag_pos": [
+          735,
+          470
+        ],
+        "especies": "Pasta pre-dispersa para molienda húmeda",
+        "fase": "Bifásico",
+        "temperatura_c": "35-40 °C",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Ramal empleado en esmaltes sintéticos, industriales y automotrices para bajar tamaño de partícula por debajo de 12,5 µm.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 9,
+        "nombre": "Dispersión látex directa a let-down",
+        "tipo": "proceso",
+        "origen_tag": "M-201",
+        "destino_tag": "T-301",
+        "puntos": [
+          [
+            720,
+            310
+          ],
+          [
+            990,
+            310
+          ]
+        ],
+        "flag_pos": [
+          855,
+          310
+        ],
+        "especies": "Dispersión coloidal acuosa (Hegman 6+)",
+        "fase": "Bifásico",
+        "temperatura_c": "30-40 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "En pinturas látex arquitectónicas la dispersión Cowles alcanza la finura objetivo y pasa directo a completado.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 10,
+        "nombre": "Pasta molida extrafina (Hegman 7+)",
+        "tipo": "proceso",
+        "origen_tag": "M-202",
+        "destino_tag": "T-301",
+        "puntos": [
+          [
+            890,
+            470
+          ],
+          [
+            1035,
+            470
+          ],
+          [
+            1035,
+            355
+          ]
+        ],
+        "flag_pos": [
+          965,
+          470
+        ],
+        "especies": "Pasta pigmentaria fina <= 12,5 µm",
+        "fase": "Bifásico",
+        "temperatura_c": "35-42 °C",
+        "presion_bar": "1,2",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Aporte de alta fineza y brillo a la etapa cerrada de completado.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 11,
+        "nombre": "Emulsión acrílica o resina alquídica + aditivos",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "T-301",
+        "puntos": [
+          [
+            208,
+            605
+          ],
+          [
+            970,
+            605
+          ],
+          [
+            970,
+            340
+          ],
+          [
+            995,
+            340
+          ]
+        ],
+        "flag_pos": [
+          600,
+          605
+        ],
+        "especies": "Emulsión acrílica/estireno-acrílica o resina alquídica + coalescentes",
+        "fase": "Líquido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Ligante polimérico formador de película (en plantas integradas como Alba Garín, Sinteplast San Luis y Disal Villa Mercedes las resinas alquídicas se cocinan in situ).",
+        "fuente_id": "alba-akzonobel-web-2026",
+        "cita_ubicacion": "alba.com.ar/es/acerca-de-nosotros (1.600.000 kg/mes de resinas) + EPA AP-42 §6.4.2"
+      },
+      {
+        "numero": 12,
+        "nombre": "Vapores COV de tanques cerrados (línea solvente)",
+        "tipo": "emision",
+        "origen_tag": "T-301",
+        "destino_tag": "C-302",
+        "puntos": [
+          [
+            1035,
+            265
+          ],
+          [
+            1035,
+            165
+          ],
+          [
+            1155,
+            165
+          ]
+        ],
+        "flag_pos": [
+          1095,
+          165
+        ],
+        "especies": "Vapores de solventes orgánicos (1-2% solvente usado)",
+        "fase": "Gas",
+        "temperatura_c": "25-30 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 15,
+          "unidad": "kg COV/Mg pintura sin ctrl"
+        },
+        "nota_tecnica": "Conducción cerrada de vapores orgánicos en formulaciones alquídicas e industriales hacia condensación/abatimiento.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4 Tabla 6.4-1 (15 kg NMVOC/Mg de pintura sin control)"
+      },
+      {
+        "numero": 13,
+        "nombre": "Solvente condensado recuperado",
+        "tipo": "reciclo",
+        "origen_tag": "C-302",
+        "destino_tag": "T-301",
+        "puntos": [
+          [
+            1195,
+            210
+          ],
+          [
+            1195,
+            285
+          ],
+          [
+            1075,
+            285
+          ]
+        ],
+        "flag_pos": [
+          1155,
+          285
+        ],
+        "especies": "Solvente condensado reciclado",
+        "fase": "Líquido",
+        "temperatura_c": "20 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Retorno de fracción condensada al proceso o circuito de lavado de tanques.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (condensers/adsorbers on solvent handling)"
+      },
+      {
+        "numero": 14,
+        "nombre": "Venteo abatido de gases orgánicos",
+        "tipo": "emision",
+        "origen_tag": "C-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1235,
+            165
+          ],
+          [
+            1672,
+            165
+          ]
+        ],
+        "flag_pos": [
+          1455,
+          165
+        ],
+        "especies": "Aire depurado (hasta 99% destrucción COV en oxidación térmica)",
+        "fase": "Gas",
+        "temperatura_c": "25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg COV/t"
+        },
+        "nota_tecnica": "Descarga controlada bajo estándar ambiental.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (afterburners reduce VOC by 99%)"
+      },
+      {
+        "numero": 15,
+        "nombre": "Pintura formulada a ajuste final y QC",
+        "tipo": "proceso",
+        "origen_tag": "T-301",
+        "destino_tag": "T-401",
+        "puntos": [
+          [
+            1080,
+            325
+          ],
+          [
+            1265,
+            325
+          ],
+          [
+            1265,
+            355
+          ],
+          [
+            1345,
+            355
+          ]
+        ],
+        "flag_pos": [
+          1225,
+          325
+        ],
+        "especies": "Dispersión polimérica pigmentada",
+        "fase": "Líquido",
+        "temperatura_c": "22-25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Transferencia a tanque de verificación de viscosidad, pH y tono.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 16,
+        "nombre": "Lote aprobado IRAM 1109 (90-100 KU)",
+        "tipo": "proceso",
+        "origen_tag": "T-401",
+        "destino_tag": "S-402",
+        "puntos": [
+          [
+            1435,
+            355
+          ],
+          [
+            1520,
+            355
+          ]
+        ],
+        "flag_pos": [
+          1478,
+          355
+        ],
+        "especies": "Pintura certificada en especificación",
+        "fase": "Líquido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t pintura"
+        },
+        "nota_tecnica": "Bombeo hacia batería de filtros bolsa y llenadora gravimétrica.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1"
+      },
+      {
+        "numero": 17,
+        "nombre": "Pinturas y recubrimientos envasados (HS 3209 / HS 3208)",
+        "tipo": "proceso",
+        "origen_tag": "S-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1610,
+            355
+          ],
+          [
+            1672,
+            355
+          ]
+        ],
+        "flag_pos": [
+          1642,
+          355
+        ],
+        "especies": "Látex arquitectónico (HS 3209) / Esmaltes e industrial (HS 3208)",
+        "fase": "Líquido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t producto"
+        },
+        "nota_tecnica": "Envases de 1, 4, 10 y 20 litros y tambores industriales listos para despacho logístico.",
+        "fuente_id": "uncomtrade-ar-pinturas-2025",
+        "cita_ubicacion": "UN Comtrade 2025 HS 3208 y HS 3209 + Alba/Sinteplast/Tersuave"
+      },
+      {
+        "numero": 18,
+        "nombre": "Aguas de lavado y rechazos de filtración",
+        "tipo": "subproducto",
+        "origen_tag": "S-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1565,
+            400
+          ],
+          [
+            1565,
+            555
+          ],
+          [
+            1672,
+            555
+          ]
+        ],
+        "flag_pos": [
+          1615,
+          555
+        ],
+        "especies": "Agua de lavado de cubas + lodos poliméricos/pigmento",
+        "fase": "Bifásico",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Efluente derivado a reutilización en lotes oscuros o coagulación-floculación fisicoquímica.",
+        "fuente_id": "tersuave-disal-web-2026",
+        "cita_ubicacion": "Gestión ambiental ISO 14001 en plantas argentinas (tersuave.com.ar / alba.com.ar)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-pin-elec-cowles",
+        "equipo_tag": "M-201",
+        "etiqueta": "Energía motriz + agua fría",
+        "direccion": "entrada",
+        "x": 675,
+        "y": 215,
+        "dx": 0,
+        "dy": 45
+      },
+      {
+        "id": "srv-pin-cw-perlas",
+        "equipo_tag": "M-202",
+        "etiqueta": "Agua fría camisa",
+        "direccion": "entrada",
+        "x": 845,
+        "y": 565,
+        "dx": 0,
+        "dy": -45
+      },
+      {
+        "id": "srv-pin-cw-cond",
+        "equipo_tag": "C-302",
+        "etiqueta": "Agua helada / carbón",
+        "direccion": "entrada",
+        "x": 1270,
+        "y": 122,
+        "dx": -35,
+        "dy": 22
+      },
+      {
+        "id": "srv-pin-tint",
+        "equipo_tag": "T-401",
+        "etiqueta": "Bases tintométricas",
+        "direccion": "entrada",
+        "x": 1390,
+        "y": 255,
+        "dx": 0,
+        "dy": 45
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-in-pigmentos",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Pigmentos y cargas minerales",
+        "formula": "TiO2 · CaCO3",
+        "cantidad_masa": "Según formulación (TiO2 importado)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "TiO2 >= 80% (HS 3206.11)",
+        "corriente_num": 1,
+        "y": 205,
+        "nota": "Argentina importó 31.247 t (USD 85,94 M) de pigmentos de dióxido de titanio en 2025.",
+        "fuente_id": "uncomtrade-ar-pinturas-2025"
+      },
+      {
+        "id": "lb-in-vehiculo",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Vehículo y aditivos dispersantes",
+        "formula": "H2O / Solvente",
+        "cantidad_masa": "Según grado (látex vs. sintético)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Agua desmineralizada o COV",
+        "corriente_num": 2,
+        "y": 465,
+        "nota": "Agua desmineralizada en pinturas base acuosa (HS 3209) o solventes orgánicos en esmaltes (HS 3208).",
+        "fuente_id": "epa-ap42-ch6-paint-varnish"
+      },
+      {
+        "id": "lb-in-resinas",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Emulsiones acrílicas y resinas",
+        "formula": "Acrílica / Alquídica",
+        "cantidad_masa": "Ligante formador de película",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Emulsión 50% / Resina alquídica",
+        "corriente_num": 11,
+        "y": 605,
+        "nota": "Alba Garín declara 1.600 t/mes de capacidad propia de resinas; Sinteplast San Luis y Disal Villa Mercedes también elaboran resinas.",
+        "fuente_id": "alba-akzonobel-web-2026"
+      },
+      {
+        "id": "lb-in-servicios",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Energía eléctrica y refrigeración",
+        "formula": "kWh + Agua fría",
+        "cantidad_masa": "Sin dato público único",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Red eléctrica + torre fría",
+        "corriente_num": null,
+        "y": 335,
+        "nota": "Accionamiento de dispersores Cowles, molinos de perlas y enfriamiento de camisas.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish"
+      },
+      {
+        "id": "lb-out-aire-pm",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Aire depurado de filtro de mangas",
+        "formula": "MP <= 10% base",
+        "cantidad_masa": "90% abatimiento sobre 10 kg/Mg pigm.",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Aire filtrado",
+        "corriente_num": 5,
+        "y": 85,
+        "nota": "Emisión no controlada de pigmentos secos: 0,5-1,0% (EPA AP-42 Tabla 6.4-1), reducida 90% por filtración.",
+        "fuente_id": "epa-ap42-ch6-paint-varnish"
+      },
+      {
+        "id": "lb-out-cov",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Venteo abatido de COV (solvente)",
+        "formula": "NMVOC controlado",
+        "cantidad_masa": "15 kg/Mg sin ctrl (99% abatimiento)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "1-2% pérdida solvente",
+        "corriente_num": 14,
+        "y": 205,
+        "nota": "Pérdida evaporativa acotada en tanques cerrados con condensador/oxidación térmica (EPA AP-42 §6.4.1).",
+        "fuente_id": "epa-ap42-ch6-paint-varnish"
+      },
+      {
+        "id": "lb-out-pintura",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Pinturas y recubrimientos",
+        "formula": "HS 3209 / HS 3208",
+        "cantidad_masa": "1.000 kg/t producto",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Calidad IRAM 1109",
+        "corriente_num": 17,
+        "y": 355,
+        "nota": "Exportación argentina 2025: USD 15,89 M combinados (5.565 t) frente a USD 142,65 M importados.",
+        "fuente_id": "uncomtrade-ar-pinturas-2025"
+      },
+      {
+        "id": "lb-out-lavado",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Agua de lavado y lodos de malla",
+        "formula": "Efluente tratado",
+        "cantidad_masa": "Sin dato público único",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Reciclo / planta efluentes",
+        "corriente_num": 18,
+        "y": 555,
+        "nota": "Lavado de tanques móviles y filtros bolsa segregado para reutilización o tratamiento fisicoquímico.",
+        "fuente_id": "tersuave-disal-web-2026"
+      }
+    ]
   }
 ]

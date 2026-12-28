@@ -8017,5 +8017,137 @@
       "cita_ubicacion": "EU SA BREF 2023",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "pin-c1-empaste-cowles",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "origen_paso_id": "pin-p1-dosificacion-empaste",
+    "destino_paso_id": "pin-p2-dispersion-cowles",
+    "corriente_nombre": "Pasta de empaste (mill-base) de TiO2 y cargas",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "pin-c2-cowles-letdown",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "origen_paso_id": "pin-p2-dispersion-cowles",
+    "destino_paso_id": "pin-p3-completado-letdown",
+    "corriente_nombre": "Pasta pigmentaria dispersa (Hegman 6-7+)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "pin-c3-letdown-qc",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "origen_paso_id": "pin-p3-completado-letdown",
+    "destino_paso_id": "pin-p4-ajuste-qc-iram",
+    "corriente_nombre": "Pintura base completada con ligante polimérico",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kg/t",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "pin-c4-qc-envasado",
+    "proceso_id": "pinturas-dispersion-formulacion-batch",
+    "origen_paso_id": "pin-p4-ajuste-qc-iram",
+    "destino_paso_id": "pin-p5-filtracion-envasado",
+    "corriente_nombre": "Lote aprobado en viscosidad (90-100 KU) y color",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1000,
+      "unidad": "kg/t producto",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-ch6-paint-varnish",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+        "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-ch6-paint-varnish",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4: Paint and Varnish (operaciones unitarias y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c06s04.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ab35d650746783e89fd8523c326a26953bd52c2883470fec108a8db6defa43e6",
+      "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1",
+      "confianza": "alta"
+    }
   }
 ]
