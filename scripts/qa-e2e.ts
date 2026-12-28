@@ -510,12 +510,17 @@ async function main() {
         await sleep(150);
       }
       await sleep(250);
-      const mob = await cdp.eval<{ overflow: number; brokenImgs: string[] }>(
+      const mob = await cdp.eval<{ overflow: number; brokenImgs: string[]; heroHeight: number | null; vh: number }>(
         `({
           overflow: Math.max(0, document.documentElement.scrollWidth - window.innerWidth),
           brokenImgs: [...document.querySelectorAll('img')]
             .filter(img => img.complete && img.naturalWidth === 0 && img.offsetParent !== null)
-            .map(img => img.getAttribute('src') || 'unknown')
+            .map(img => img.getAttribute('src') || 'unknown'),
+          heroHeight: (() => {
+            const el = document.querySelector('section[aria-label*="Presentación"]');
+            return el ? Math.round(el.getBoundingClientRect().height) : null;
+          })(),
+          vh: window.innerHeight,
         })`
       );
       assert(
@@ -524,6 +529,12 @@ async function main() {
       );
       assert(mob.overflow === 0, `[Mobile ${mUrl}] Desborde horizontal: ${mob.overflow}px`);
       assert(mob.brokenImgs.length === 0, `[Mobile ${mUrl}] Imágenes rotas: ${mob.brokenImgs.join(', ')}`);
+      if (mUrl === '/') {
+        assert(
+          mob.heroHeight !== null && mob.heroHeight >= mob.vh,
+          `[Mobile /] Hero no cubre el alto completo (${mob.heroHeight}px < ${mob.vh}px)`
+        );
+      }
       console.log(`  ✓ Mobile 390px ${mUrl}`);
     }
 

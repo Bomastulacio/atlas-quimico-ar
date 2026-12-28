@@ -520,9 +520,9 @@ export function ProcessPfdDiagram({
           attachedToTabs ? 'rounded-b-lg rounded-tr-lg' : 'rounded-lg'
         }`}
       >
-        <div className="flex flex-wrap items-center gap-2.5 text-ink-muted">
+        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-ink-muted">
           <span className="font-medium text-ink">{pfd.norma_simbologia}</span>
-          <span aria-hidden="true">·</span>
+          <span aria-hidden="true" className="hidden sm:inline">·</span>
           <span>
             Base: <strong className="font-medium text-ink">{pfd.base_calculo}</strong>
           </span>
@@ -582,7 +582,7 @@ export function ProcessPfdDiagram({
               type="button"
               onClick={() => setZoom((z) => Math.min(3.2, Number((z + 0.25).toFixed(2))))}
               aria-label="Acercar PFD"
-              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center text-ink hover:bg-stone-subtle"
+              className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center text-ink hover:bg-stone-subtle sm:h-7 sm:w-7"
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
@@ -590,7 +590,7 @@ export function ProcessPfdDiagram({
               type="button"
               onClick={() => setZoom((z) => Math.max(0.85, Number((z - 0.25).toFixed(2))))}
               aria-label="Alejar PFD"
-              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center border-x border-rule text-ink hover:bg-stone-subtle"
+              className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center border-x border-rule text-ink hover:bg-stone-subtle sm:h-7 sm:w-7"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
@@ -598,7 +598,7 @@ export function ProcessPfdDiagram({
               type="button"
               onClick={handleResetView}
               aria-label="Restablecer vista PFD"
-              className="bencho-press inline-flex h-7 w-7 cursor-pointer items-center justify-center text-ink hover:bg-stone-subtle"
+              className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center text-ink hover:bg-stone-subtle sm:h-7 sm:w-7"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>
@@ -633,7 +633,7 @@ export function ProcessPfdDiagram({
           <div
             ref={viewportRef}
             onMouseLeave={() => setShowWheelHint(false)}
-            className={`relative w-full overflow-hidden ${expanded ? 'h-[660px]' : 'h-[270px] sm:h-[460px] lg:h-[540px]'
+            className={`relative w-full overflow-hidden ${expanded ? 'h-[420px] sm:h-[660px]' : 'h-[225px] sm:h-[460px] lg:h-[540px]'
               }`}
           >
             <svg
@@ -1287,7 +1287,13 @@ export function ProcessPfdDiagram({
 
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-rule bg-stone-bg px-4 py-2 text-[12px] text-ink-muted">
             <span>
-              Arrastrá para mover el plano · {wheelZoomEnabled ? 'Rueda del mouse: zoom directo (Esc para salir)' : 'Ctrl + rueda para zoom al cursor'}
+              <span className="sm:hidden">Arrastrá para mover · Pellizcá para zoom</span>
+              <span className="hidden sm:inline">
+                Arrastrá para mover el plano ·{' '}
+                {wheelZoomEnabled
+                  ? 'Rueda del mouse: zoom directo (Esc para salir)'
+                  : 'Ctrl + rueda para zoom al cursor'}
+              </span>
             </span>
             <span className="tabular-nums">
               {pfd.equipos.length} equipos ISO · {pfd.corrientes.length} corrientes · Zoom{' '}

@@ -239,7 +239,11 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
       <div className="atlas-surface overflow-hidden rounded-b-[8px] rounded-tr-[8px] border-t-0">
         {/* Barra interna neutra de 40px */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-rule bg-white px-3.5 py-2 text-[12px]">
-          <div className="flex flex-wrap items-center gap-1" role="group" aria-label="Filtrar tipo de vínculo">
+          <div
+            className="atlas-no-scrollbar flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto pb-0.5 sm:flex-wrap sm:pb-0"
+            role="group"
+            aria-label="Filtrar tipo de vínculo"
+          >
             {KIND_FILTERS.map((f) => {
               const active = kindFilter === f.id;
               return (
@@ -250,7 +254,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
                     setKindFilter(f.id);
                     setSelectedEdgeId(null);
                   }}
-                  className={`bencho-press cursor-pointer rounded-[4px] border px-2.5 py-1 text-[12px] font-medium transition-colors duration-150 ${
+                  className={`bencho-press inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-[4px] border px-2.5 py-1 text-[12px] font-medium transition-colors duration-150 sm:min-h-0 ${
                     active
                       ? 'border-ink/25 bg-stone-subtle text-ink'
                       : 'border-transparent bg-transparent text-ink-muted hover:bg-stone-tint hover:text-ink'
@@ -283,7 +287,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
               type="button"
               onClick={() => setZoom((z) => Math.max(0.45, Number((z - 0.15).toFixed(2))))}
               aria-label="Alejar diagrama"
-              className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
+              className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
               <ZoomOut className="h-3.5 w-3.5" />
             </button>
@@ -294,7 +298,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
               type="button"
               onClick={() => setZoom((z) => Math.min(2.2, Number((z + 0.15).toFixed(2))))}
               aria-label="Acercar diagrama"
-              className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
+              className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
               <ZoomIn className="h-3.5 w-3.5" />
             </button>
@@ -307,7 +311,7 @@ export const B2BNetworkDiagram = memo(function B2BNetworkDiagram({
               }}
               title="Ajustar diagrama al ancho disponible"
               aria-label="Restablecer vista"
-              className="bencho-press inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
+              className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-[4px] border border-rule bg-white text-ink-muted hover:border-ink/30 hover:text-ink sm:h-7 sm:w-7"
             >
               <RotateCcw className="h-3.5 w-3.5" />
             </button>

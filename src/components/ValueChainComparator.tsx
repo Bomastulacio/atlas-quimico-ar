@@ -740,7 +740,7 @@ export function ValueChainComparator({
                                 type="button"
                                 onClick={() => toggleProduct(item.producto.producto_id)}
                                 aria-label={`Quitar ${item.producto.nombre} del comparador`}
-                                className="-mr-1 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
+                                className="-mr-1 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-white/70 hover:text-ink sm:h-7 sm:w-7"
                               >
                                 <X className="h-3.5 w-3.5" />
                               </button>
@@ -771,7 +771,7 @@ export function ValueChainComparator({
                                 type="button"
                                 onClick={() => toggleProvince(item.provincia.provincia_id)}
                                 aria-label={`Quitar ${item.provincia.nombre} del comparador`}
-                                className="-mr-1 inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-white/70 hover:text-ink"
+                                className="-mr-1 inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-white/70 hover:text-ink sm:h-7 sm:w-7"
                               >
                                 <X className="h-3.5 w-3.5" />
                               </button>
@@ -807,9 +807,9 @@ export function ValueChainComparator({
                 </button>
               </div>
 
-              {/* Presets rápidos en 1 click */}
-              <div className="mt-3.5 flex flex-wrap items-center gap-1.5 border-t border-rule/75 pt-3 text-[12px]">
-                <span className="mr-1 text-ink-muted">Cruces sugeridos:</span>
+              {/* Presets rápidos en 1 click (fila deslizable en móvil para mostrar la tabla sin apilar 4 filas) */}
+              <div className="atlas-no-scrollbar mt-3.5 flex flex-nowrap items-center gap-1.5 overflow-x-auto border-t border-rule/75 pb-0.5 pt-3 text-[12px] sm:flex-wrap sm:overflow-visible sm:pb-0">
+                <span className="mr-1 shrink-0 text-ink-muted">Cruces sugeridos:</span>
                 {(mode === 'productos' ? PRODUCT_PRESETS : PROVINCE_PRESETS).map((preset) => {
                   const currentIds =
                     mode === 'productos' ? selectedProductIds : selectedProvinceIds;
@@ -824,7 +824,7 @@ export function ValueChainComparator({
                         if (mode === 'productos') setSelectedProductIds(preset.ids);
                         else setSelectedProvinceIds(preset.ids);
                       }}
-                      className={`bencho-press cursor-pointer rounded-full border px-2.5 py-0.5 transition-colors duration-150 ${
+                      className={`bencho-press inline-flex min-h-[34px] shrink-0 cursor-pointer items-center rounded-full border px-3 py-1 transition-colors duration-150 sm:min-h-0 sm:px-2.5 sm:py-0.5 ${
                         isActivePreset
                           ? 'border-cobalt/45 bg-[#EBF4FC] font-medium text-cobalt'
                           : 'border-rule bg-[#FAFBFD] text-ink-muted hover:border-cobalt/50 hover:text-ink'

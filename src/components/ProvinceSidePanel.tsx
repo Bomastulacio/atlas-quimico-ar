@@ -718,7 +718,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       onClick={onZoomToDepartamento}
                       title="Acercar a este departamento"
                       aria-label="Acercar a este departamento"
-                      className="bencho-press cursor-pointer rounded-full p-1.5 text-ink-muted transition-colors duration-150 hover:bg-white/80 hover:text-cobalt"
+                      className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-white/80 hover:text-cobalt sm:h-8 sm:w-8"
                     >
                       <Crosshair className="h-4 w-4" />
                     </button>
@@ -727,7 +727,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     type="button"
                     onClick={() => (onCloseDrawer ? onCloseDrawer() : onSelectProvincia(null))}
                     aria-label={onCloseDrawer ? 'Cerrar ficha' : 'Volver al resumen nacional'}
-                    className="bencho-press cursor-pointer rounded-full p-1.5 text-ink-muted transition-colors duration-150 hover:bg-cobalt hover:text-white"
+                    className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-cobalt hover:text-white sm:h-8 sm:w-8"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -786,7 +786,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
 
             <div
               ref={deptScrollRef}
-              className="atlas-glass-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4"
+              className="atlas-glass-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-4"
             >
               {activeTab === 'plantas' && (
                 <div className="space-y-3">
@@ -935,7 +935,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                       onClick={onZoomToSelected}
                       title="Acercar a esta provincia"
                       aria-label="Acercar a esta provincia"
-                      className="bencho-press cursor-pointer rounded-full p-1.5 text-ink-muted transition-colors duration-150 hover:bg-white/80 hover:text-cobalt"
+                      className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-white/80 hover:text-cobalt sm:h-8 sm:w-8"
                     >
                       <Crosshair className="h-4 w-4" />
                     </button>
@@ -944,7 +944,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
                     type="button"
                     onClick={() => (onCloseDrawer ? onCloseDrawer() : onSelectProvincia(null))}
                     aria-label={onCloseDrawer ? 'Cerrar ficha' : 'Volver al resumen nacional'}
-                    className="bencho-press cursor-pointer rounded-full p-1.5 text-ink-muted transition-colors duration-150 hover:bg-cobalt hover:text-white"
+                    className="bencho-press inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full text-ink-muted transition-colors duration-150 hover:bg-cobalt hover:text-white sm:h-8 sm:w-8"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -973,7 +973,7 @@ export const ProvinceSidePanel = memo(function ProvinceSidePanel({
 
             <div
               ref={provScrollRef}
-              className="atlas-glass-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4"
+              className="atlas-glass-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-4"
             >
               {/* TAB 1: PLANTAS Y EMPRESAS (Quién · Qué fabrica · Dónde) */}
               {activeTab === 'plantas' && (

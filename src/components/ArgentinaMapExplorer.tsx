@@ -1215,7 +1215,7 @@ export function ArgentinaMapExplorer({
       >
         {/* Encabezado y controles flotantes sobre el lienzo sin encuadrar el mapa */}
         <div
-          className={`pointer-events-none z-20 flex flex-col items-center gap-3 px-4 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:px-8 lg:px-10 ${
+          className={`pointer-events-none z-30 flex flex-col items-center gap-3 px-4 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:px-8 lg:px-10 ${
             fullBleed
               ? 'pt-5 pb-2 md:absolute md:inset-x-0 md:top-16 md:pt-5'
               : 'pt-6 pb-3'
@@ -1270,7 +1270,7 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(true);
                   }}
                   aria-pressed={!is3D}
-                  className={`cursor-pointer rounded-sm px-2.5 py-1 font-medium transition-colors duration-150 ${
+                  className={`min-h-[34px] cursor-pointer rounded-sm px-3 py-1 font-medium transition-colors duration-150 sm:min-h-0 sm:px-2.5 ${
                     !is3D ? 'bg-ink text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
@@ -1283,7 +1283,7 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(false);
                   }}
                   aria-pressed={is3D}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 font-medium transition-colors duration-150 ${
+                  className={`inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-sm px-3 py-1 font-medium transition-colors duration-150 sm:min-h-0 sm:px-2.5 ${
                     is3D ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
                   }`}
                 >
@@ -1958,7 +1958,7 @@ export function ArgentinaMapExplorer({
                   : null;
 
               return (
-                <div className="border-t border-rule bg-white px-4 py-3.5 shadow-[0_-10px_24px_-16px_rgba(12,29,51,0.18)] lg:hidden">
+                <div className="border-t border-rule bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-3.5 shadow-[0_-10px_24px_-16px_rgba(12,29,51,0.18)] lg:hidden">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate font-display text-[16px] font-normal text-ink">
@@ -1980,7 +1980,7 @@ export function ArgentinaMapExplorer({
                       type="button"
                       onClick={resetView}
                       aria-label="Cerrar selección móvil"
-                      className="shrink-0 cursor-pointer rounded-sm p-1.5 text-ink-muted transition-colors hover:bg-stone-subtle hover:text-ink"
+                      className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-sm text-ink-muted transition-colors hover:bg-stone-subtle hover:text-ink"
                     >
                       <X className="h-4 w-4" />
                     </button>
@@ -2024,7 +2024,7 @@ export function ArgentinaMapExplorer({
                     <button
                       type="button"
                       onClick={() => setMobileSheetOpen(true)}
-                      className="bencho-press inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
+                      className="bencho-press inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
                     >
                       <Layers className="h-3.5 w-3.5" />
                       <span>Ver ficha completa</span>
@@ -2032,7 +2032,7 @@ export function ArgentinaMapExplorer({
                     {productHref && (
                       <a
                         href={productHref}
-                        className="bencho-press inline-flex shrink-0 items-center rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+                        className="bencho-press inline-flex min-h-[44px] shrink-0 items-center rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                       >
                         3D y PFD
                       </a>

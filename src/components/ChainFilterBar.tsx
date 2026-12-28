@@ -135,7 +135,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
           type="button"
           onClick={() => setCatalogOpen((prev) => !prev)}
           aria-expanded={catalogOpen}
-          className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+          className={`bencho-press inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 sm:min-h-0 ${
             catalogOpen || selectedProduct
               ? 'border border-cobalt/50 bg-[#EBF4FC]/95 text-cobalt shadow-2xs'
               : compact
@@ -178,12 +178,12 @@ export const ChainFilterBar = memo(function ChainFilterBar({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -4 }}
               transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className={`absolute top-full z-40 mt-2 w-[min(calc(100vw-2rem),820px)] rounded-[18px] p-4 ${
+              className={`fixed inset-x-4 top-[calc(5.25rem+env(safe-area-inset-top,0px))] z-50 rounded-[18px] p-4 sm:absolute sm:inset-x-auto sm:top-full sm:z-40 sm:mt-2 sm:w-[min(calc(100vw-2rem),820px)] ${
                 compact ? 'atlas-map-glass' : 'atlas-surface-panel bg-white'
               } ${
                 alignPopover === 'right'
-                  ? 'right-0 origin-top-right'
-                  : 'left-0 origin-top-left'
+                  ? 'origin-top sm:right-0 sm:origin-top-right'
+                  : 'origin-top sm:left-0 sm:origin-top-left'
               }`}
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
@@ -211,7 +211,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
                 </button>
               </div>
 
-              <div className="grid max-h-[70dvh] gap-x-4 gap-y-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 lg:grid-cols-3">
+              <div className="grid max-h-[58dvh] gap-x-4 gap-y-4 overflow-y-auto overscroll-contain pr-1 sm:grid-cols-2 sm:max-h-[70dvh] lg:grid-cols-3">
                 {groupedByCat.map((grp) => {
                   const isWide = grp.items.length >= 8;
                   return (

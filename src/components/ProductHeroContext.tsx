@@ -484,22 +484,22 @@ export const ProductHeroContext = memo(function ProductHeroContext({
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="atlas-no-scrollbar flex max-w-full flex-nowrap items-center gap-4 overflow-x-auto py-0.5 sm:flex-wrap">
           {hasAnatomy && (
-            <a href="#anatomia" className="transition-colors duration-150 hover:text-ink">
+            <a href="#anatomia" className="shrink-0 py-1 transition-colors duration-150 hover:text-ink">
               Planta 3D
             </a>
           )}
-          <a href="#diagrama" className="transition-colors duration-150 hover:text-ink">
+          <a href="#diagrama" className="shrink-0 py-1 transition-colors duration-150 hover:text-ink">
             Diagrama PFD
           </a>
-          <a href="#datos" className="transition-colors duration-150 hover:text-ink">
+          <a href="#datos" className="shrink-0 py-1 transition-colors duration-150 hover:text-ink">
             Datos
           </a>
-          <a href="#empresas" className="transition-colors duration-150 hover:text-ink tabular-nums">
+          <a href="#empresas" className="shrink-0 py-1 transition-colors duration-150 hover:text-ink tabular-nums">
             Plantas ({plantas.length})
           </a>
-          <a href="#fuentes" className="transition-colors duration-150 hover:text-ink tabular-nums">
+          <a href="#fuentes" className="shrink-0 py-1 transition-colors duration-150 hover:text-ink tabular-nums">
             Fuentes ({visibleFuentesCount})
           </a>
         </div>

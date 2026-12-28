@@ -451,6 +451,19 @@
       transparent 72px);
 }
 
+/* En móvil el Hero cubre 100% del viewport real (incluyendo detrás de la barra flotante de iOS Safari)
+   con unidad estática para no producir saltos al scrollear; en md+ gobierna el portal sticky. */
+.atlas-hero-mobile-full {
+  min-height: 100svh;
+  min-height: 100lvh;
+}
+
+@media (min-width: 768px) {
+  .atlas-hero-mobile-full {
+    min-height: 0;
+  }
+}
+
 /* Entrada editorial de la portada: alzado letra por letra desde línea base (< 1 s) */
 @keyframes atlas-hero-char-rise {
   from {
@@ -791,7 +804,8 @@
 
 .csw-card[data-front] {
   cursor: grab;
-  touch-action: none;
+  /* Permite el scroll vertical nativo sobre el mazo en pantallas táctiles sin atrapar el dedo */
+  touch-action: pan-y;
 }
 
 .csw-card[data-front]:active {

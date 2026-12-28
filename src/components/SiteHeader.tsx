@@ -90,12 +90,17 @@ export function SiteHeader({
   const isHeroGlass = variant === 'hero' && headerTone === 'hero-glass' && !mobileMenuOpen;
   const isLightTop = variant === 'hero-light' && headerTone === 'top' && !mobileMenuOpen;
 
-  // Sincroniza la barra de estado de iOS Safari / Android Chrome con la superficie superior activa
+  // Sincroniza la barra de estado de iOS Safari (theme-color + fondo raíz html en iOS 26) y Android Chrome
   useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (!meta) return;
-    meta.content = isDarkSurface ? '#0d1117' : isLightTop ? '#f5f9fd' : '#ffffff';
-  }, [isDarkSurface, isLightTop]);
+    const surfaceColor = isDarkSurface ? '#0d1117' : isLightTop ? '#f5f9fd' : '#ffffff';
+    if (meta) {
+      meta.content = surfaceColor;
+    }
+    if (variant === 'hero') {
+      document.documentElement.style.backgroundColor = isDarkSurface ? '#0d1117' : '#eef5fb';
+    }
+  }, [isDarkSurface, isLightTop, variant]);
 
   useEffect(() => {
     if (variant === 'solid') {
@@ -119,7 +124,7 @@ export function SiteHeader({
         setHeaderTone((prev) => (prev === next ? prev : next));
         return;
       }
-      const heroThreshold = Math.max(window.innerHeight * 0.56, 360);
+      const heroThreshold = Math.max(window.innerHeight * 0.84, 480);
       const next: 'top' | 'hero-glass' | 'solid' =
         y >= heroThreshold ? 'solid' : y > 36 ? 'hero-glass' : 'top';
       setHeaderTone((prev) => (prev === next ? prev : next));
@@ -302,8 +307,8 @@ export function SiteHeader({
         className={`${positionClass} z-40 pt-[env(safe-area-inset-top,0px)] transition-[background-color,border-color,color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] ${
           isDarkSurface
             ? isHeroGlass
-              ? 'border-b border-white/10 bg-[#0D1117]/65 text-white backdrop-blur-md'
-              : 'border-b border-transparent bg-transparent text-white'
+              ? 'border-b border-white/10 bg-[#0D1117]/75 text-white backdrop-blur-md'
+              : 'border-b border-transparent bg-gradient-to-b from-[#0D1117]/88 via-[#0D1117]/40 to-transparent text-white md:bg-none'
             : isLightTop
               ? 'border-b border-transparent bg-transparent text-ink'
               : 'border-b border-rule/90 bg-white/92 text-ink backdrop-blur-md shadow-[0_4px_20px_-6px_rgba(12,29,51,0.08)]'
@@ -424,8 +429,8 @@ export function SiteHeader({
             </kbd>
           </button>
 
-          {/* Controles mobile compactos */}
-          <div className="flex min-w-[132px] items-center justify-end gap-2 md:hidden">
+          {/* Controles mobile compactos (área táctil >= 40-44 px) */}
+          <div className="flex min-w-[138px] items-center justify-end gap-1.5 md:hidden">
             <button
               type="button"
               onClick={() => {
@@ -434,7 +439,7 @@ export function SiteHeader({
                 setSearchOpen(true);
               }}
               aria-label="Abrir buscador"
-              className={`inline-flex min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
+              className={`bencho-press inline-flex min-h-[40px] min-w-[88px] cursor-pointer items-center justify-center gap-1.5 rounded-sm border px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
                 isDarkSurface
                   ? 'border-white/25 bg-white/15 text-white backdrop-blur-md'
                   : 'border-rule bg-stone-bg text-ink'
@@ -448,7 +453,7 @@ export function SiteHeader({
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-label={mobileMenuOpen ? 'Cerrar menú' : 'Abrir menú'}
               aria-expanded={mobileMenuOpen}
-              className={`inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 ${
+              className={`bencho-press inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg transition-colors duration-150 ${
                 isDarkSurface ? 'text-white hover:bg-white/10' : 'text-ink hover:bg-stone-subtle'
               }`}
             >
@@ -467,8 +472,8 @@ export function SiteHeader({
               transition={{ duration: 0.17, ease: EASE_OUT }}
               className="atlas-surface-panel absolute inset-x-0 top-full z-40 origin-top bg-white text-ink md:hidden"
             >
-              <div className="space-y-4 px-5 py-5">
-                <div className="flex flex-col gap-2 border-b border-rule pb-4 text-[15px] font-medium">
+              <div className="space-y-4 px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-4">
+                <div className="flex flex-col gap-0.5 border-b border-rule pb-3 text-[15px] font-medium">
                   <a
                     href={currentPath === '/' ? '#mapa' : '/#mapa'}
                     onClick={(e) => {
@@ -480,14 +485,14 @@ export function SiteHeader({
                         );
                       }
                     }}
-                    className="py-1 text-ink hover:text-cobalt"
+                    className="flex min-h-[44px] items-center text-ink hover:text-cobalt"
                   >
                     Mapa
                   </a>
                   <a
                     href="/comparar"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-1 ${
+                    className={`flex min-h-[44px] items-center ${
                       currentPath === '/comparar'
                         ? 'font-medium text-cobalt'
                         : 'text-ink hover:text-cobalt'
@@ -498,7 +503,7 @@ export function SiteHeader({
                   <a
                     href="/empresas"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-1 ${
+                    className={`flex min-h-[44px] items-center ${
                       currentPath.startsWith('/empresas')
                         ? 'font-medium text-cobalt'
                         : 'text-ink hover:text-cobalt'
@@ -509,7 +514,7 @@ export function SiteHeader({
                   <a
                     href="/cobertura"
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`py-1 ${
+                    className={`flex min-h-[44px] items-center ${
                       currentPath === '/cobertura'
                         ? 'font-medium text-cobalt'
                         : 'text-ink hover:text-cobalt'
@@ -526,7 +531,7 @@ export function SiteHeader({
                     setMobileMenuOpen(false);
                     setSearchOpen(true);
                   }}
-                  className="bencho-press flex w-full cursor-pointer items-center justify-between rounded-md border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
+                  className="bencho-press flex min-h-[44px] w-full cursor-pointer items-center justify-between rounded-md border border-rule bg-stone-bg px-4 py-2.5 text-[14px] font-medium text-ink"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Search className="h-4 w-4 text-cobalt" />
@@ -550,7 +555,7 @@ export function SiteHeader({
             exit={{ opacity: 0 }}
             transition={{ duration: instantPalette ? 0 : 0.14, ease: EASE_OUT }}
             onClick={() => setSearchOpen(false)}
-            className="fixed inset-0 z-50 flex items-start justify-center bg-[#071626]/55 px-4 pt-14 backdrop-blur-md sm:pt-20"
+            className="fixed inset-0 z-50 flex items-start justify-center bg-[#071626]/55 px-4 pb-[env(safe-area-inset-bottom,0px)] pt-[calc(1.25rem+env(safe-area-inset-top,0px))] backdrop-blur-md sm:pt-20"
             role="dialog"
             aria-modal="true"
             aria-label="Buscador del Atlas Químico Argentino"
@@ -608,7 +613,7 @@ export function SiteHeader({
                   type="button"
                   onClick={() => setSearchOpen(false)}
                   aria-label="Cerrar buscador"
-                  className="cursor-pointer rounded-lg border border-rule bg-white p-1.5 text-ink-muted transition-colors duration-150 hover:border-cobalt/40 hover:text-ink"
+                  className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-rule bg-white text-ink-muted transition-colors duration-150 hover:border-cobalt/40 hover:text-ink sm:h-8 sm:w-8"
                 >
                   <X className="h-4 w-4" />
                 </button>

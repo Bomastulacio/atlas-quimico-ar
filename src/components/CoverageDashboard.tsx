@@ -225,7 +225,7 @@ export function CoverageDashboard({ cobertura, fuentes }: CoverageDashboardProps
                   type="button"
                   aria-pressed={selectedRegion === 'todas'}
                   onClick={() => setSelectedRegion('todas')}
-                  className={`bencho-press shrink-0 cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-medium tabular-nums transition-colors duration-150 ${
+                  className={`bencho-press inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-full px-3 py-1 text-[12.5px] font-medium tabular-nums transition-colors duration-150 sm:min-h-0 ${
                     selectedRegion === 'todas'
                       ? 'bg-cobalt text-white shadow-2xs'
                       : 'border border-white/80 bg-white/70 text-ink-muted shadow-[0_0_0_1px_rgba(12,29,51,0.07)] hover:bg-white hover:text-ink'
@@ -243,7 +243,7 @@ export function CoverageDashboard({ cobertura, fuentes }: CoverageDashboardProps
                       onClick={() =>
                         setSelectedRegion((curr) => (curr === reg.region ? 'todas' : reg.region))
                       }
-                      className={`bencho-press shrink-0 cursor-pointer rounded-full px-3 py-1 text-[12.5px] font-medium tabular-nums transition-colors duration-150 ${
+                      className={`bencho-press inline-flex min-h-[36px] shrink-0 cursor-pointer items-center rounded-full px-3 py-1 text-[12.5px] font-medium tabular-nums transition-colors duration-150 sm:min-h-0 ${
                         active
                           ? 'bg-cobalt text-white shadow-2xs'
                           : 'border border-white/80 bg-white/70 text-ink-muted shadow-[0_0_0_1px_rgba(12,29,51,0.07)] hover:bg-white hover:text-ink'

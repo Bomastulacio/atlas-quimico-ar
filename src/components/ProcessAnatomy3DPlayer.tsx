@@ -993,7 +993,7 @@ export function ProcessAnatomy3DPlayer({
           <span className="rounded-sm bg-cobalt px-2.5 py-0.5 font-medium text-white tabular-nums">
             Paso {activePhase.code} / {String(phases.length).padStart(2, '0')}
           </span>
-          <span className="min-w-[205px] text-ink-muted">
+          <span className="text-ink-muted sm:min-w-[205px]">
             {playbackMode === 'step_loop'
               ? 'Viendo esta máquina en bucle'
               : 'Recorrido automático completo'}
@@ -1006,7 +1006,7 @@ export function ProcessAnatomy3DPlayer({
             onClick={() =>
               cameraView === 'focused' ? aimCameraOverview() : aimCameraAtPhase(activePhaseIdx)
             }
-            className={`bencho-press inline-flex min-w-[168px] cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 sm:min-h-0 sm:min-w-[168px] ${
               cameraView === 'overview'
                 ? 'border-cobalt bg-cobalt text-white'
                 : 'border-rule bg-white text-ink hover:border-cobalt'
@@ -1029,7 +1029,7 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showCallouts}
             onClick={() => setShowCallouts((v) => !v)}
-            className={`bencho-press min-w-[106px] cursor-pointer rounded-lg border px-2.5 py-1 text-center font-medium transition-colors duration-150 tabular-nums ${
+            className={`bencho-press min-h-[34px] cursor-pointer rounded-lg border px-2.5 py-1 text-center font-medium transition-colors duration-150 tabular-nums sm:min-h-0 sm:min-w-[106px] ${
               showCallouts
                 ? 'border-cobalt bg-cobalt text-white'
                 : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
@@ -1042,7 +1042,7 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showCasings}
             onClick={() => setShowCasings((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${showCasings
+            className={`bencho-press min-h-[34px] cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 sm:min-h-0 ${showCasings
               ? 'border-cobalt bg-cobalt text-white'
               : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
               }`}
@@ -1054,7 +1054,7 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             aria-pressed={showFlows}
             onClick={() => setShowFlows((v) => !v)}
-            className={`bencho-press cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${showFlows
+            className={`bencho-press min-h-[34px] cursor-pointer rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 sm:min-h-0 ${showFlows
               ? 'border-cobalt bg-cobalt text-white'
               : 'border-rule bg-white text-ink-muted hover:border-cobalt hover:text-ink'
               }`}
@@ -1066,7 +1066,7 @@ export function ProcessAnatomy3DPlayer({
             type="button"
             onClick={handleDownloadPng}
             title="Guardar captura PNG"
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-lg border border-rule bg-white px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+            className="bencho-press inline-flex min-h-[34px] cursor-pointer items-center gap-1 rounded-lg border border-rule bg-white px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-cobalt hover:text-cobalt sm:min-h-0"
           >
             <Camera className="h-3.5 w-3.5" />
             <span>PNG</span>
@@ -1077,7 +1077,7 @@ export function ProcessAnatomy3DPlayer({
             onClick={handleRecordVideoClip}
             disabled={isRecording}
             title="Grabar video recorrido de las 5 etapas (18 segundos, WebM 60 fps)"
-            className={`bencho-press inline-flex min-w-[116px] cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 ${
+            className={`bencho-press inline-flex min-h-[34px] cursor-pointer items-center justify-center gap-1 rounded-lg border px-2.5 py-1 font-medium transition-colors duration-150 sm:min-h-0 sm:min-w-[116px] ${
               isRecording
                 ? 'border-signal-red bg-signal-red text-white'
                 : 'border-rule bg-white text-ink hover:border-ochre-metal hover:text-ochre-metal'
@@ -1200,15 +1200,16 @@ export function ProcessAnatomy3DPlayer({
               })}
             </div>
 
-            <div className="pointer-events-none absolute bottom-3 left-3 z-20 flex items-center gap-2 text-[12px]">
-              <span className="border border-rule bg-[#F7F8FA] px-2.5 py-1 text-ink-muted">
-                Arrastrá para girar · Ctrl + rueda para acercar
+            <div className="pointer-events-none absolute inset-x-2.5 bottom-2.5 z-20 flex items-center justify-between gap-2 text-[11px] sm:inset-x-auto sm:bottom-3 sm:left-3 sm:justify-start sm:text-[12px]">
+              <span className="truncate rounded-xs border border-rule bg-[#F7F8FA]/95 px-2 py-1 text-ink-muted sm:px-2.5">
+                <span className="sm:hidden">Arrastrá para girar · 2 dedos: zoom</span>
+                <span className="hidden sm:inline">Arrastrá para girar · Ctrl + rueda para acercar</span>
               </span>
               {cameraView === 'focused' && (
                 <button
                   type="button"
                   onClick={() => aimCameraAtPhase(activePhaseIdx)}
-                  className="bencho-press pointer-events-auto inline-flex cursor-pointer items-center gap-1 border border-rule bg-stone-surface/95 px-2.5 py-1 font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt"
+                  className="bencho-press pointer-events-auto inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-xs border border-rule bg-stone-surface/95 px-2 py-1 font-medium text-ink transition-colors duration-150 hover:border-ink hover:text-cobalt sm:px-2.5"
                 >
                   <RotateCcw className="h-3 w-3" />
                   <span>Reencuadrar</span>

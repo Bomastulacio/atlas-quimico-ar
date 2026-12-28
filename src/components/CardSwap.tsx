@@ -21,6 +21,8 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const STEP_X = 20;
 const STEP_Y = 20;
+const STEP_X_MOBILE = 11;
+const STEP_Y_MOBILE = 13;
 const STEP_Z = 65;
 const MAX_VISIBLE = 4;
 
@@ -30,8 +32,8 @@ export interface CardSwapItem {
   ariaLabel?: string;
 }
 
-const slot = (k: number, skewDeg: number) =>
-  `translate3d(${k * STEP_X}px, ${-k * STEP_Y}px, ${-k * STEP_Z}px) skewY(${skewDeg}deg)`;
+const slot = (k: number, skewDeg: number, stepX: number, stepY: number) =>
+  `translate3d(${k * stepX}px, ${-k * stepY}px, ${-k * STEP_Z}px) skewY(${skewDeg}deg)`;
 
 export function CardSwap({
   items,
@@ -55,7 +57,21 @@ export function CardSwap({
   className?: string;
 }) {
   const [order, setOrder] = useState<string[]>(() => items.map((c) => c.id));
+  const [compactStack, setCompactStack] = useState(false);
   const els = useRef<Record<string, HTMLDivElement | null>>({});
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const mq = window.matchMedia("(max-width: 639px)");
+    const sync = () => setCompactStack(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  const stepX = compactStack ? STEP_X_MOBILE : STEP_X;
+  const stepY = compactStack ? STEP_Y_MOBILE : STEP_Y;
+  const effectiveSkew = compactStack ? Math.min(skewDeg, 1.8) : skewDeg;
   const st = useRef({
     hover: false,
     drag: null as null | {
@@ -176,7 +192,7 @@ export function CardSwap({
       d.dy = ev.clientY - d.y;
       const x = rub(d.dx);
       const y = rub(d.dy);
-      el.style.transform = `${slot(0, skewDeg)} translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(x * 0.05).toFixed(2)}deg)`;
+      el.style.transform = `${slot(0, effectiveSkew, stepX, stepY)} translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${(x * 0.05).toFixed(2)}deg)`;
     };
     const up = (ev: PointerEvent) => {
       if (!mine(ev) || !s.drag) return;
@@ -219,8 +235,8 @@ export function CardSwap({
 
   const itemCount = items.length;
   const visibleSlots = Math.min(MAX_VISIBLE, itemCount);
-  const stackPadTop = (visibleSlots - 1) * STEP_Y + Math.round(skewDeg * 5) + 12;
-  const stackPadRight = (visibleSlots - 1) * STEP_X;
+  const stackPadTop = (visibleSlots - 1) * stepY + Math.round(effectiveSkew * 5) + 12;
+  const stackPadRight = (visibleSlots - 1) * stepX;
 
   return (
     <div
@@ -269,7 +285,7 @@ export function CardSwap({
                 right: stackPadRight,
                 top: stackPadTop,
                 opacity: isHidden ? 0 : Math.max(0.72, 1 - safeK * 0.1),
-                ["--t" as string]: slot(clampedK, skewDeg),
+                ["--t" as string]: slot(clampedK, effectiveSkew, stepX, stepY),
               }}
               onPointerDown={(e) => grab(e, c.id, front)}
             >

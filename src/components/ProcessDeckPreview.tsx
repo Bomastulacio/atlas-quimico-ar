@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { MotionConfig } from 'motion/react';
+import { AnimatePresence, motion, MotionConfig } from 'motion/react';
 import { ArrowLeft, ArrowRight } from './AtlasIcons';
 import type { Producto } from '@/schemas';
 import type { ChainCardSummary, ProcesoCompleto } from '@/data';
@@ -150,6 +150,9 @@ export function ProcessDeckPreview({
 }: ProcessDeckPreviewProps) {
   const [selectedCategory, setSelectedCategory] = useState<Producto['categoria']>('petroquimica');
   const chainsTrackRef = useRef<HTMLDivElement | null>(null);
+  const mobileTabRailRef = useRef<HTMLDivElement | null>(null);
+  const mobileTabBtnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+  const mobileTabMountedRef = useRef(false);
   const [chainsNav, setChainsNav] = useState({ canPrev: false, canNext: true });
 
   const accordionItems = useMemo<ImageAccordionShot[]>(
@@ -177,6 +180,35 @@ export function ProcessDeckPreview({
   );
 
   const activeMeta = CATEGORIA_META[selectedCategory];
+  const activeShot = useMemo(
+    () => accordionItems.find((item) => item.id === selectedCategory) ?? accordionItems[0]!,
+    [accordionItems, selectedCategory]
+  );
+
+  // Centra la pestaña del sector activo solo en el riel horizontal móvil (nunca mueve el scroll vertical)
+  useEffect(() => {
+    const rail = mobileTabRailRef.current;
+    const btn = mobileTabBtnRefs.current[selectedCategory];
+    if (!rail || !btn || rail.scrollWidth <= rail.clientWidth + 4) {
+      mobileTabMountedRef.current = true;
+      return;
+    }
+    const targetLeft = Math.max(
+      0,
+      Math.min(
+        rail.scrollWidth - rail.clientWidth,
+        btn.offsetLeft - (rail.clientWidth - btn.offsetWidth) / 2
+      )
+    );
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    rail.scrollTo({
+      left: targetLeft,
+      behavior: mobileTabMountedRef.current && !reduced ? 'smooth' : 'auto',
+    });
+    mobileTabMountedRef.current = true;
+  }, [selectedCategory]);
 
   const syncTrackBounds = useCallback((el: HTMLElement | null) => {
     if (!el) return;
@@ -247,51 +279,105 @@ export function ProcessDeckPreview({
           </a>
         </div>
 
-        {/* Selector compacto sin íconos solo en móvil muy angosto para que todos los nombres sean legibles */}
-        <div
-          role="tablist"
-          aria-label="Elegir sector industrial en móvil"
-          className="atlas-no-scrollbar flex gap-1.5 overflow-x-auto pb-0.5 md:hidden"
-        >
-          {CATEGORIA_ORDER.map((cat) => {
-            const meta = CATEGORIA_META[cat];
-            const isSelected = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setSelectedCategory(cat)}
-                className={`bencho-press inline-flex min-h-[44px] shrink-0 cursor-pointer items-center rounded-sm border px-3 text-[13px] font-medium transition-colors duration-150 ${
-                  isSelected
-                    ? 'border-cobalt bg-cobalt text-white'
-                    : 'border-ink/14 bg-white/85 text-ink-muted hover:text-ink'
-                }`}
+        {/* Vista móvil (< md): pestañas horizontales auto-centradas + fotografía apaisada 16:10 (sin tiras angostas) */}
+        <div className="space-y-3.5 md:hidden">
+          <div
+            ref={mobileTabRailRef}
+            role="tablist"
+            aria-label="Elegir sector industrial"
+            className="atlas-no-scrollbar -mx-1 flex gap-1.5 overflow-x-auto overscroll-x-contain px-1 pb-0.5"
+          >
+            {CATEGORIA_ORDER.map((cat) => {
+              const meta = CATEGORIA_META[cat];
+              const isSelected = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  ref={(el) => {
+                    mobileTabBtnRefs.current[cat] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setSelectedCategory(cat)}
+                  className={`bencho-press inline-flex min-h-[44px] shrink-0 cursor-pointer items-center rounded-full border px-3.5 text-[13px] font-medium transition-colors duration-150 ${
+                    isSelected
+                      ? 'border-cobalt bg-cobalt text-white shadow-2xs'
+                      : 'border-ink/14 bg-white/90 text-ink-muted hover:text-ink'
+                  }`}
+                >
+                  {meta.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-[#0C1D33] shadow-[0_14px_32px_-20px_rgba(12,29,51,0.45)]">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeShot.id}
+                initial={{ opacity: 0.35, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.35 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                className="absolute inset-0"
               >
-                {meta.label}
-              </button>
-            );
-          })}
+                <picture className="block h-full w-full">
+                  {activeShot.webp && <source srcSet={activeShot.webp} type="image/webp" />}
+                  <img
+                    src={activeShot.src}
+                    alt={activeShot.alt}
+                    width={activeShot.width}
+                    height={activeShot.height}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover"
+                  />
+                </picture>
+              </motion.div>
+            </AnimatePresence>
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#081526]/88 via-[#081526]/42 to-transparent"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-3 px-4 pb-3.5 text-white">
+              <div className="min-w-0">
+                <p className="font-display text-[22px] font-normal leading-[1.08] tracking-[-0.02em] text-white">
+                  {activeShot.name}
+                </p>
+                {activeShot.subtitle && (
+                  <p className="mt-1 line-clamp-1 text-[12.5px] leading-snug text-white/85">
+                    {activeShot.subtitle}
+                  </p>
+                )}
+              </div>
+              <span className="shrink-0 rounded-full border border-white/20 bg-[#081526]/55 px-2.5 py-1 text-[11.5px] font-medium text-white/92 tabular-nums">
+                {activeChains.length} {activeChains.length === 1 ? 'cadena' : 'cadenas'}
+              </span>
+            </div>
+          </div>
         </div>
 
-        {/* Bencho ImageAccordion: una sola banda de alto fijo con resortes acoplados y rebote gaussiano */}
-        <ImageAccordion
-          items={accordionItems}
-          selectedId={selectedCategory}
-          onSelect={handleSelectAccordion}
-          open={58}
-          reach={35}
-          bounce={14}
-          gap={10}
-          className="h-[310px] w-full sm:h-[376px] lg:h-[410px]"
-          ariaLabel="Complejos industriales de Argentina"
-        />
+        {/* Vista desktop (md+): Bencho ImageAccordion en una sola banda de alto fijo con resortes acoplados */}
+        <div className="hidden md:block">
+          <ImageAccordion
+            items={accordionItems}
+            selectedId={selectedCategory}
+            onSelect={handleSelectAccordion}
+            open={58}
+            reach={35}
+            bounce={14}
+            gap={10}
+            className="h-[376px] w-full lg:h-[410px]"
+            ariaLabel="Complejos industriales de Argentina"
+          />
+        </div>
 
         {/* Fila scroll-snap de procesos del sector elegido con altura reservada constante (0 salto) */}
         <div className="min-h-[244px] pt-1">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-            <div>
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div className="min-w-0 flex-1">
               <h3 className="font-display text-[21px] font-normal leading-snug tracking-[-0.016em] text-ink">
                 {activeMeta.naturalHeading}
               </h3>
@@ -301,7 +387,7 @@ export function ProcessDeckPreview({
             </div>
 
             <div
-              className={`flex shrink-0 items-center gap-2 transition-opacity duration-150 ${
+              className={`flex shrink-0 items-center gap-2 pt-0.5 transition-opacity duration-150 ${
                 chainsNav.canPrev || chainsNav.canNext ? 'opacity-100' : 'pointer-events-none opacity-0'
               }`}
               aria-hidden={!(chainsNav.canPrev || chainsNav.canNext) || undefined}

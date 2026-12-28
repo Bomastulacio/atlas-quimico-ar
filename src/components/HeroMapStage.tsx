@@ -505,14 +505,14 @@ export function HeroMapStage({
       <div
         id="mapa"
         aria-hidden="true"
-        className="pointer-events-none invisible absolute left-0 top-[calc(92svh-64px)] h-px w-px md:top-[102dvh]"
+        className="pointer-events-none invisible absolute left-0 top-[calc(100lvh-64px)] h-px w-px md:top-[102dvh]"
       />
 
       <div className="relative w-full md:sticky md:top-0 md:h-[100dvh] md:overflow-hidden">
         {/* CAPA HERO OSCURA (sin z-index en el wrapper para que heroOverlayRef en z-30 flote sobre el portal z-20) */}
         <section
           aria-label="Presentación del Atlas Químico Argentino"
-          className="relative flex min-h-[92svh] w-full flex-col items-center justify-center overflow-hidden bg-hero-dark text-white md:absolute md:inset-0 md:h-full md:min-h-0 md:overflow-visible"
+          className="atlas-hero-mobile-full relative flex w-full flex-col items-center justify-start overflow-hidden bg-hero-dark text-white md:absolute md:inset-0 md:h-full md:justify-center md:overflow-visible"
         >
           <div ref={heroBgRef} className="pointer-events-none absolute inset-0 z-10 h-full w-full overflow-hidden">
             <picture className="block h-full w-full">
@@ -561,10 +561,10 @@ export function HeroMapStage({
             />
           </div>
 
-          {/* Titular y bajada centrados (z-30 sobre el portal z-20 en desktop, flujo normal en mobile) */}
+          {/* Titular y bajada centrados en el marco visible 100svh en mobile y centrados en el portal desktop */}
           <div
             ref={heroOverlayRef}
-            className="relative z-30 mx-auto flex w-full max-w-[1100px] flex-col items-center px-5 pb-12 pt-20 text-center sm:px-8 md:pb-8 md:pt-14"
+            className="relative z-30 mx-auto flex min-h-[100svh] w-full max-w-[1100px] flex-col items-center justify-center px-5 pb-[calc(3.5rem+env(safe-area-inset-bottom,0px))] pt-[calc(5rem+env(safe-area-inset-top,0px))] text-center sm:px-8 md:min-h-0 md:pb-8 md:pt-14"
           >
             <h1
               ref={headingRef}

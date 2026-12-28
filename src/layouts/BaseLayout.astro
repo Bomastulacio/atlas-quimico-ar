@@ -25,21 +25,23 @@ const {
 const siteBase = Astro.site ?? new URL('https://atlas-quimico-ar.vercel.app');
 const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
 const ogImageUrl = new URL(ogImage, siteBase).toString();
+const isDarkHeroTop = themeColor.toLowerCase() === '#0d1117';
 ---
 
 <!doctype html>
-<html lang="es-AR">
+<html lang="es-AR" style={isDarkHeroTop ? 'background-color: #0d1117;' : undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
+    <meta name="color-scheme" content="light" />
     <meta name="theme-color" content={themeColor} />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta
       name="apple-mobile-web-app-status-bar-style"
-      content={themeColor.toLowerCase() === '#0d1117' ? 'black-translucent' : 'default'}
+      content={isDarkHeroTop ? 'black-translucent' : 'default'}
     />
     <meta name="description" content={description} />
     <title>{title}</title>

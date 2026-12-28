@@ -210,7 +210,7 @@ export function ManifestoScrollReveal({
     <div ref={trackRef} className="atlas-manifesto-track relative md:h-[132vh]">
       <div
         ref={stageRef}
-        className="atlas-manifesto-stage relative mx-auto max-w-[1060px] py-12 sm:py-16 md:sticky md:top-[120px] md:py-10"
+        className="atlas-manifesto-stage relative mx-auto max-w-[1060px] pb-10 pt-14 sm:py-16 md:sticky md:top-[120px] md:py-10"
       >
         <p
           aria-label={statement}
