@@ -90,15 +90,18 @@ export function SiteHeader({
   const isHeroGlass = variant === 'hero' && headerTone === 'hero-glass' && !mobileMenuOpen;
   const isLightTop = variant === 'hero-light' && headerTone === 'top' && !mobileMenuOpen;
 
-  // Sincroniza la barra de estado de iOS Safari (theme-color + fondo raíz html en iOS 26) y Android Chrome
+  // Sincroniza la barra de estado de iOS Safari (reemplazando meta theme-color + fondo raíz html) y Android Chrome
   useEffect(() => {
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     const surfaceColor = isDarkSurface ? '#0d1117' : isLightTop ? '#f5f9fd' : '#ffffff';
-    if (meta) {
-      meta.content = surfaceColor;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (meta && meta.content !== surfaceColor) {
+      const next = document.createElement('meta');
+      next.name = 'theme-color';
+      next.content = surfaceColor;
+      meta.replaceWith(next);
     }
     if (variant === 'hero') {
-      document.documentElement.style.backgroundColor = isDarkSurface ? '#0d1117' : '#eef5fb';
+      document.documentElement.style.backgroundColor = isDarkSurface ? '#0d1117' : '#ffffff';
     }
   }, [isDarkSurface, isLightTop, variant]);
 

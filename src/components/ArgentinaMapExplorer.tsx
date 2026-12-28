@@ -11,6 +11,7 @@ import type {
   ProvinciasFeatureCollection,
 } from '@/data';
 import { getCategoryAccent } from '@/lib/categoryAccent';
+import { getPlantLocalActivity } from '@/lib/plantActivity';
 import { buildProductPlantUrl, buildProductRouteUrl } from '@/lib/productLinks';
 import { shortChainLabel } from '@/lib/chainLabels';
 import { createScrollPassthroughController, getTouchPairMetrics, type TouchPairMetrics } from '@/lib/touchPinch';
@@ -18,7 +19,8 @@ import { prefetchProvinceGeo } from '@/lib/useProvinceDeptGeo';
 import { ChainFilterBar } from './ChainFilterBar';
 import { CompanyLogo } from './CompanyLogo';
 import { MapProductTotem3D } from './MapProductTotem3D';
-import { NationalMapGlassRail } from './NationalMapGlassRail';
+import { MobileNationalMapDock, NationalMapGlassRail } from './NationalMapGlassRail';
+import { ProvinceFlag } from './ProvinceFlag';
 import { ProvinceSidePanel } from './ProvinceSidePanel';
 
 const LazyArgentinaMap3DStage = lazy(() => import('./ArgentinaMap3DStage'));
@@ -1209,30 +1211,42 @@ export function ArgentinaMapExplorer({
       <div
         className={
           fullBleed
-            ? 'relative flex h-full min-h-[580px] w-full flex-col overflow-hidden bg-[#EEF5FC]'
+            ? 'relative flex h-full w-full flex-col overflow-hidden bg-[#EEF5FC] md:min-h-[580px]'
             : 'relative flex w-full flex-col overflow-hidden bg-[#EEF5FC]'
         }
       >
         {/* Encabezado y controles flotantes sobre el lienzo sin encuadrar el mapa */}
         <div
-          className={`pointer-events-none z-30 flex flex-col items-center gap-3 px-4 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:px-8 lg:px-10 ${
+          className={`pointer-events-none z-30 flex flex-col items-center gap-2.5 px-4 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:gap-3 sm:px-8 lg:px-10 ${
             fullBleed
-              ? 'pt-5 pb-2 md:absolute md:inset-x-0 md:top-16 md:pt-5'
-              : 'pt-6 pb-3'
+              ? selectedData
+                ? 'pb-1.5 pt-3 sm:pb-2 sm:pt-5 md:absolute md:inset-x-0 md:top-16 md:pt-5'
+                : 'pb-2 pt-4 sm:pt-5 md:absolute md:inset-x-0 md:top-16 md:pt-5'
+              : 'pb-3 pt-6'
           } ${selectedData ? 'lg:pr-[452px] xl:pr-[480px]' : ''}`}
         >
           <div
-            className={`mx-auto flex w-full max-w-[1600px] flex-col gap-3 ${
+            className={`mx-auto flex w-full max-w-[1600px] flex-col gap-2 sm:gap-3 ${
               selectedData
                 ? 'items-center lg:flex-row lg:items-start lg:justify-between'
                 : 'items-center md:relative'
             }`}
           >
             <div className={selectedData ? 'text-center lg:text-left' : 'text-center'}>
-              <h2 className="font-display text-[clamp(1.85rem,3vw,2.55rem)] font-normal leading-[1.06] tracking-[-0.024em] text-ink">
+              <h2
+                className={`font-display font-normal leading-[1.06] tracking-[-0.024em] text-ink ${
+                  selectedData
+                    ? 'text-[1.45rem] sm:text-[clamp(1.85rem,3vw,2.55rem)]'
+                    : 'text-[clamp(1.85rem,3vw,2.55rem)]'
+                }`}
+              >
                 Mapa productivo
               </h2>
-              <p className="mt-1 text-[14.5px] text-ink-muted">
+              <p
+                className={`mt-1 text-[14px] text-ink-muted sm:text-[14.5px] ${
+                  selectedData ? 'hidden md:block' : ''
+                }`}
+              >
                 {selectedDeptData
                   ? `${selectedDeptData.departamento.nombre}, ${selectedDeptData.provincia.nombre} · ${selectedDeptData.plantas.length} ${selectedDeptData.plantas.length === 1 ? 'planta verificada' : 'plantas verificadas'}`
                   : selectedData
@@ -1298,7 +1312,7 @@ export function ArgentinaMapExplorer({
         {/* Lienzo protagonista full-bleed edge-to-edge + Drawer lateral deslizable bajo demanda */}
         <div
           className={`relative w-full flex-1 overflow-hidden ${
-            fullBleed ? 'min-h-[470px] md:h-full' : 'min-h-[540px]'
+            fullBleed ? 'min-h-0 md:h-full' : 'min-h-[540px]'
           }`}
         >
           <div
@@ -1349,7 +1363,11 @@ export function ArgentinaMapExplorer({
             ) : (
               <div
                 className={`relative flex items-center justify-center overflow-hidden ${
-                  fullBleed ? 'h-[490px] md:h-full md:pt-28' : 'h-[490px] sm:h-[600px] lg:h-[680px]'
+                  fullBleed
+                    ? selectedData
+                      ? 'h-[330px] sm:h-[480px] md:h-full md:pt-28'
+                      : 'h-[385px] sm:h-[520px] md:h-full md:pt-28'
+                    : 'h-[380px] sm:h-[600px] lg:h-[680px]'
                 }`}
               >
                 <div className="h-full w-full">
@@ -1942,7 +1960,19 @@ export function ArgentinaMapExplorer({
               </div>
             )}
 
-            {/* Barra inferior compacta para celular (< lg) con acceso directo a Bottom Sheet y 3D/PFD */}
+            {/* Guía rápida móvil «Qué se produce» + selector de provincias cuando no hay provincia abierta */}
+            {!selectedData && (
+              <MobileNationalMapDock
+                provinciasData={provinciasData}
+                productos={productos}
+                activeProductId={activeProductId}
+                onSelectProduct={setActiveProductId}
+                onSelectProvincia={(pid) => handleSelectProvincia(pid)}
+                onSelectPlanta={handleSelectPlanta3D}
+              />
+            )}
+
+            {/* Barra inferior compacta para celular (< lg) con orientación por partido/polo y acceso directo al Sheet */}
             {selectedData && (() => {
               const activePlanta = selectedPlantaId
                 ? selectedData.plantas.find((p) => p.planta_id === selectedPlantaId) ?? null
@@ -1957,24 +1987,51 @@ export function ArgentinaMapExplorer({
                   ? buildProductRouteUrl(activeProd.producto_id)
                   : null;
 
+              // En vista provincial multi-partido mostramos polos/partidos ordenados por plantas
+              // para ubicarse geográficamente en 1 toque; al entrar a un partido mostramos sus fábricas.
+              const showDeptsRail =
+                !selectedDeptData && selectedData.departamentosConfiables.length > 1;
+              const sortedDepts = showDeptsRail
+                ? selectedData.departamentosConfiables
+                    .map((dept) => {
+                      const deptPlantas = selectedData.plantas.filter(
+                        (pl) => pl.departamento_id === dept.departamento_id
+                      );
+                      return { dept, plantas: deptPlantas };
+                    })
+                    .sort(
+                      (a, b) =>
+                        b.plantas.length - a.plantas.length ||
+                        a.dept.nombre.localeCompare(b.dept.nombre, 'es')
+                    )
+                : [];
+
               return (
-                <div className="border-t border-rule bg-white px-4 pb-[calc(1rem+env(safe-area-inset-bottom,0px))] pt-3.5 shadow-[0_-10px_24px_-16px_rgba(12,29,51,0.18)] lg:hidden">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <p className="truncate font-display text-[16px] font-normal text-ink">
-                        {activePlanta
-                          ? activePlanta.nombre
-                          : selectedDeptData
-                            ? `${selectedDeptData.departamento.nombre} (${selectedData.provincia.nombre})`
-                            : selectedData.provincia.nombre}
-                      </p>
-                      <p className="mt-0.5 truncate text-[12.5px] text-ink-muted tabular-nums">
-                        {activePlanta
-                          ? `${activePlanta.localidad} · ${activePlanta.empresaNombre ?? 'Operador verificado'}`
-                          : selectedDeptData
-                            ? `${TIPO_ZONA_LABEL[selectedDeptData.departamento.tipo_zona]} · ${selectedDeptData.plantas.length} ${selectedDeptData.plantas.length === 1 ? 'fábrica' : 'fábricas'}`
-                            : `${selectedData.departamentosConfiables.length} ${selectedData.departamentosConfiables.length === 1 ? 'localidad activa' : 'localidades activas'} · ${selectedData.plantas.length} ${selectedData.plantas.length === 1 ? 'fábrica' : 'fábricas'}`}
-                      </p>
+                <div className="border-t border-rule bg-white px-4 pb-4 pt-3 shadow-[0_-10px_24px_-16px_rgba(12,29,51,0.18)] lg:hidden">
+                  <div className="flex items-start justify-between gap-2.5">
+                    <div className="flex min-w-0 items-start gap-2.5">
+                      <ProvinceFlag
+                        provinciaId={selectedData.provincia.provincia_id}
+                        size="sm"
+                        decorative
+                        className="mt-0.5 shrink-0"
+                      />
+                      <div className="min-w-0">
+                        <p className="truncate font-display text-[17px] font-normal leading-tight text-ink">
+                          {activePlanta
+                            ? activePlanta.nombre
+                            : selectedDeptData
+                              ? `${selectedDeptData.departamento.nombre} (${selectedData.provincia.nombre})`
+                              : selectedData.provincia.nombre}
+                        </p>
+                        <p className="mt-0.5 truncate text-[12px] text-ink-muted tabular-nums">
+                          {activePlanta
+                            ? `${activePlanta.localidad} · ${activePlanta.empresaNombre ?? 'Operador verificado'}`
+                            : selectedDeptData
+                              ? `${TIPO_ZONA_LABEL[selectedDeptData.departamento.tipo_zona]} · ${selectedDeptData.plantas.length} ${selectedDeptData.plantas.length === 1 ? 'planta' : 'plantas'}`
+                              : `${selectedData.plantas.length} ${selectedData.plantas.length === 1 ? 'planta' : 'plantas'} en ${selectedData.departamentosConfiables.length} ${selectedData.departamentosConfiables.length === 1 ? 'partido' : 'partidos'} · tocá un polo para acercar`}
+                        </p>
+                      </div>
                     </div>
                     <button
                       type="button"
@@ -1986,53 +2043,90 @@ export function ArgentinaMapExplorer({
                     </button>
                   </div>
 
-                  {/* Selector horizontal táctil de fábricas con su logo PNG */}
-                  {targetPlantas.length > 0 && (
+                  {/* Carril horizontal: polos/partidos en vista provincial o fábricas dentro de un partido */}
+                  {showDeptsRail ? (
                     <div className="atlas-no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5">
-                      {targetPlantas.map((pl) => {
-                        const isSel = selectedPlantaId === pl.planta_id;
-                        const pObj = prodById.get(pl.producto_id);
-                        const plAccent = pObj ? getCategoryAccent(pObj.categoria) : '#0E6BA8';
+                      {sortedDepts.map(({ dept, plantas: deptPlantas }) => {
+                        const lead = deptPlantas[0];
+                        const leadProd = lead ? prodById.get(lead.producto_id) : undefined;
+                        const leadAccent = leadProd
+                          ? getCategoryAccent(leadProd.categoria)
+                          : '#0E6BA8';
                         return (
                           <button
-                            key={pl.planta_id}
+                            key={dept.departamento_id}
                             type="button"
-                            onClick={() => handleSelectPlanta3D(pl)}
-                            className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${
-                              isSel
-                                ? 'border-cobalt bg-cobalt text-white shadow-2xs'
-                                : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
-                            }`}
+                            onClick={() => handleSelectDepartamento(dept.departamento_id)}
+                            className="bencho-press inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-2 rounded-full border border-rule bg-[#F6FAFE] py-1 pl-1.5 pr-3 text-[12px] font-medium text-ink transition-colors hover:border-cobalt/55 hover:bg-white"
                           >
-                            <CompanyLogo
-                              empresaId={pl.empresa_id}
-                              empresaNombre={pl.empresaNombre}
-                              size="sm"
-                              accentColor={plAccent}
-                              fallbackIconId={pObj?.icono_id}
-                            />
-                            <span className="whitespace-nowrap">
-                              {pl.localidad} · {pObj ? shortChainLabel(pObj) : pl.producto_id}
-                            </span>
+                            {lead && (
+                              <CompanyLogo
+                                empresaId={lead.empresa_id}
+                                empresaNombre={lead.empresaNombre}
+                                size="xs"
+                                accentColor={leadAccent}
+                                fallbackIconId={leadProd?.icono_id}
+                              />
+                            )}
+                            <span className="whitespace-nowrap">{dept.nombre}</span>
+                            {deptPlantas.length > 0 && (
+                              <span className="rounded-full bg-cobalt/12 px-1.5 py-0.5 text-[10.5px] font-semibold leading-none text-cobalt tabular-nums">
+                                {deptPlantas.length}
+                              </span>
+                            )}
                           </button>
                         );
                       })}
                     </div>
+                  ) : (
+                    targetPlantas.length > 0 && (
+                      <div className="atlas-no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto pb-0.5">
+                        {targetPlantas.map((pl) => {
+                          const isSel = selectedPlantaId === pl.planta_id;
+                          const pObj = prodById.get(pl.producto_id);
+                          const plAccent = pObj ? getCategoryAccent(pObj.categoria) : '#0E6BA8';
+                          const activity = getPlantLocalActivity(pl, pObj);
+                          return (
+                            <button
+                              key={pl.planta_id}
+                              type="button"
+                              onClick={() => handleSelectPlanta3D(pl)}
+                              className={`bencho-press inline-flex min-h-[38px] shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${
+                                isSel
+                                  ? 'border-cobalt bg-cobalt text-white shadow-2xs'
+                                  : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
+                              }`}
+                            >
+                              <CompanyLogo
+                                empresaId={pl.empresa_id}
+                                empresaNombre={pl.empresaNombre}
+                                size="xs"
+                                accentColor={plAccent}
+                                fallbackIconId={pObj?.icono_id}
+                              />
+                              <span className="whitespace-nowrap">
+                                {pl.localidad} · {activity.badge}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )
                   )}
 
-                  <div className="mt-3 flex items-center gap-2">
+                  <div className="mt-2.5 flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setMobileSheetOpen(true)}
-                      className="bencho-press inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-cobalt px-4 py-2.5 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
+                      className="bencho-press inline-flex min-h-[44px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-sm bg-cobalt px-4 py-2 text-[13px] font-medium text-white shadow-xs transition-colors hover:bg-[#0B5688]"
                     >
                       <Layers className="h-3.5 w-3.5" />
-                      <span>Ver ficha completa</span>
+                      <span>Ver plantas y productos</span>
                     </button>
                     {productHref && (
                       <a
                         href={productHref}
-                        className="bencho-press inline-flex min-h-[44px] shrink-0 items-center rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+                        className="bencho-press inline-flex min-h-[44px] shrink-0 items-center rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                       >
                         3D y PFD
                       </a>

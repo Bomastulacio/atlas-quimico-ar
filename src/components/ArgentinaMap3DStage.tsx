@@ -204,6 +204,18 @@ const FULL_PIN_OFFSETS: ReadonlyArray<readonly [number, number]> = [
   [160, -12],
 ];
 
+// En móvil (< 640px) desplazamientos cortos (<= 24 px) para que ningún polo
+// se teletransporte a otra zona de la provincia ni cruce líneas guía.
+const MOBILE_NAMED_PIN_OFFSETS: ReadonlyArray<readonly [number, number]> = [
+  [0, 0],
+  [0, -18],
+  [20, -10],
+  [-20, -10],
+  [0, 18],
+  [24, 12],
+  [-24, 12],
+];
+
 const DEPT_ACTIVE_OFFSETS: ReadonlyArray<readonly [number, number]> = [
   [0, 14],
   [0, -18],
@@ -757,8 +769,14 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const avgWz = sumZ / group.length;
         const deptSummary = deptById.get(deptKey);
         const clusterLabel = deptSummary?.departamento.nombre ?? lead.pl.localidad;
-        const compactCluster = isCompactStage || isCoarsePointer || isDenseProvince;
-        const showSecondLogo = !compactCluster && !isNeighborDept && Boolean(distinctSecondary);
+        // En pantallas angostas (< 640px) preferimos píldoras nombradas de los polos principales
+        // (sin forzar solapamiento) para que el usuario pueda ubicarse en la provincia; en desktop
+        // denso (>= 7 partidos) se mantienen emblemas compactos con hover.
+        const useMobileNamedPill = isCompactStage && !isNeighborDept;
+        const compactCluster = useMobileNamedPill
+          ? false
+          : isCompactStage || isCoarsePointer || isDenseProvince;
+        const showSecondLogo = !isCompactStage && !compactCluster && !isNeighborDept && Boolean(distinctSecondary);
         const showCountBadge = group.length >= 2;
 
         list.push({
@@ -780,13 +798,15 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           isSelected: false,
           estW: compactCluster
             ? 38
-            : Math.max(
-              114,
-              clusterLabel.length * 6.8 +
-              (showSecondLogo ? 74 : 48) +
-              (showCountBadge ? 26 : 0)
-            ),
-          estH: compactCluster ? 38 : 36,
+            : useMobileNamedPill
+              ? Math.max(92, Math.min(144, clusterLabel.length * 6.3 + (showCountBadge ? 50 : 36)))
+              : Math.max(
+                114,
+                clusterLabel.length * 6.8 +
+                (showSecondLogo ? 74 : 48) +
+                (showCountBadge ? 26 : 0)
+              ),
+          estH: compactCluster ? 38 : useMobileNamedPill ? 30 : 36,
         });
         continue;
       }
@@ -1297,7 +1317,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const candidatesOffsets: ReadonlyArray<readonly [number, number]> = isPlantNode
           ? isCompactNode
             ? COMPACT_PIN_OFFSETS
-            : FULL_PIN_OFFSETS
+            : stageW < 640
+              ? MOBILE_NAMED_PIN_OFFSETS
+              : FULL_PIN_OFFSETS
           : desc.kind === 'dept-active'
             ? DEPT_ACTIVE_OFFSETS
             : [[0, 0]];
@@ -1327,7 +1349,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
             x1: cx + desc.estW * 0.5,
             y1: cy + desc.estH * 0.5,
           };
-          const pad = isCompactNode ? 3 : isPlantNode ? 4 : 6;
+          const pad = stageW < 640 ? 8 : isCompactNode ? 3 : isPlantNode ? 4 : 6;
           let overlapArea = 0;
           for (let bi = 0; bi < placedBoxes.length; bi++) {
             const b = placedBoxes[bi]!;
@@ -1350,7 +1372,15 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           }
         }
 
-        if (!accepted && (desc.isSelected || desc.kind === 'plant-cluster' || desc.kind === 'plant')) {
+        // En móvil (< 640px) jamás forzar etiquetas encima de otras: prioriza los polos mayores
+        // sin amontonamiento y deja que los partidos vecinos aparezcan al acercar con pellizco.
+        const allowForcedOverlap =
+          desc.isSelected ||
+          (stageW >= 640
+            ? desc.kind === 'plant-cluster' || desc.kind === 'plant'
+            : desc.kind === 'plant' && stateRef.current.selectedDeptId !== null);
+
+        if (!accepted && allowForcedOverlap) {
           chosenX = bestFallbackX;
           chosenY = bestFallbackY;
           placedBoxes.push(bestFallbackBox);
@@ -2422,8 +2452,11 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         const cx = (rec.bounds[0][0] + rec.bounds[1][0]) * 0.5;
         const cz = (rec.bounds[0][1] + rec.bounds[1][1]) * 0.5;
         const span = Math.max(bw, bz);
-        const dist = THREE.MathUtils.clamp(span * 2.45, 5.0, 17.5);
-        eng.flyTo([cx + drawerShiftX(dist), 0.25, cz], dist, 41, -6);
+        const isNarrow = typeof window !== 'undefined' && window.innerWidth < 640;
+        const dist = isNarrow
+          ? THREE.MathUtils.clamp(span * 2.15, 4.6, 15.5)
+          : THREE.MathUtils.clamp(span * 2.45, 5.0, 17.5);
+        eng.flyTo([cx + drawerShiftX(dist), 0.25, cz], dist, isNarrow ? 36 : 41, -6);
         return;
       }
     }
@@ -2500,11 +2533,13 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         ? 'h-[100dvh]'
         : fullBleed
           ? showRealMap
-            ? 'h-auto min-h-[520px] md:h-full'
-            : 'h-[500px] sm:h-[600px] md:h-full'
+            ? 'h-auto min-h-[460px] md:h-full'
+            : selectedId !== null
+              ? 'h-[330px] sm:h-[480px] md:h-full'
+              : 'h-[385px] sm:h-[520px] md:h-full'
           : showRealMap
             ? 'h-auto sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'
-            : 'h-[420px] sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'
+            : 'h-[380px] sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'
         }`}
     >
       <div className={showRealMap ? 'pointer-events-none invisible absolute inset-0' : 'relative h-full w-full'}>
@@ -2657,7 +2692,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                     }
                   }}
                   style={{ visibility: 'hidden', willChange: 'transform' }}
-                  className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border p-1 pr-2 text-left transition-colors duration-150 ${lbl.isNeighbor
+                  className={`group pointer-events-auto absolute left-0 top-0 inline-flex cursor-pointer items-center gap-1.5 rounded-sm border text-left transition-colors duration-150 ${
+                    isCompactStage ? 'px-1.5 py-0.5 pr-2' : 'p-1 pr-2'
+                  } ${lbl.isNeighbor
                     ? 'border-rule/90 bg-white/94 text-ink/85 shadow-xs hover:border-cobalt hover:bg-cobalt hover:text-white'
                     : 'border-cobalt/35 bg-white/98 text-ink shadow-sm hover:border-cobalt hover:bg-cobalt hover:text-white'
                     }`}
@@ -2666,7 +2703,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
                     <CompanyLogo
                       empresaId={lbl.planta.empresa_id}
                       empresaNombre={lbl.planta.empresaNombre}
-                      size="sm"
+                      size={isCompactStage ? 'xs' : 'sm'}
                       accentColor={lbl.accent}
                       fallbackIconId={lbl.iconoId}
                       eager
@@ -2840,13 +2877,13 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
           <button
             type="button"
             onClick={() => setTouchFreeOrbit((v) => !v)}
-            className={`bencho-press absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-medium shadow-xs ${touchFreeOrbit
+            className={`bencho-press absolute bottom-3 left-3 z-20 inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11.5px] font-medium shadow-xs ${touchFreeOrbit
               ? 'border-cobalt bg-cobalt text-white'
               : 'border-rule bg-white/95 text-ink'
               }`}
           >
             <MousePointerClick className="h-3.5 w-3.5" />
-            <span>{touchFreeOrbit ? 'Órbita 3D libre (1 dedo gira)' : '2 dedos: zoom · activar giro 3D'}</span>
+            <span>{touchFreeOrbit ? 'Giro 3D libre (1 dedo)' : '2 dedos: zoom · giro 3D'}</span>
           </button>
         )}
 
@@ -2882,9 +2919,9 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         )}
 
         <div
-          className={`absolute bottom-5 z-20 flex flex-col gap-1.5 transition-[right] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${selectedId !== null
-            ? 'right-4 lg:right-[442px] xl:right-[470px]'
-            : 'right-4 sm:right-6'
+          className={`absolute bottom-3 z-20 flex flex-col gap-1.5 transition-[right] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:bottom-5 ${selectedId !== null
+            ? 'right-3 sm:right-4 lg:right-[442px] xl:right-[470px]'
+            : 'right-3 sm:right-6'
             }`}
         >
           <button
@@ -2944,7 +2981,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
               onClick={() => onSelectProvincia(null)}
               aria-label="Volver al mapa completo de Argentina"
               title="Volver al país completo"
-              className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-cobalt bg-cobalt text-white shadow-xs transition-colors duration-150 hover:bg-[#0B5688]"
+              className="bencho-press hidden h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-cobalt bg-cobalt text-white shadow-xs transition-colors duration-150 hover:bg-[#0B5688] sm:flex"
             >
               <RotateCcw className="h-4 w-4" />
             </button>
@@ -2952,7 +2989,7 @@ export const ArgentinaMap3DStage = memo(function ArgentinaMap3DStage({
         </div>
 
         {selectedId !== null && (
-          <div className="absolute bottom-5 left-5 z-20 flex flex-wrap items-center gap-1.5">
+          <div className="absolute bottom-3 left-3 z-20 flex flex-wrap items-center gap-1.5 sm:bottom-5 sm:left-5">
             <button
               type="button"
               onClick={() => onSelectProvincia(null)}
