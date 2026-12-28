@@ -2,7 +2,7 @@ import { memo } from 'react';
 import { getProductSpecimen } from '@/lib/productSpecimens';
 import { ProductIcon } from './ProductIcon';
 
-export type ProductSpecimenSize = 'sm' | 'md' | 'lg';
+export type ProductSpecimenSize = 'xs' | 'sm' | 'md' | 'lg';
 
 interface ProductSpecimenProps {
   productoId: string;
@@ -15,6 +15,7 @@ interface ProductSpecimenProps {
 }
 
 const SIZE_MAP: Record<ProductSpecimenSize, { px: number; cls: string; iconPx: number }> = {
+  xs: { px: 24, cls: 'h-6 w-6 rounded-[7px]', iconPx: 13 },
   sm: { px: 36, cls: 'h-9 w-9', iconPx: 17 },
   md: { px: 44, cls: 'h-11 w-11', iconPx: 19 },
   lg: { px: 64, cls: 'h-16 w-16', iconPx: 26 },

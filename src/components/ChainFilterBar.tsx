@@ -12,6 +12,9 @@ interface ChainFilterBarProps {
   onSelectProduct: (productoId: string | null) => void;
   layoutId: string;
   ariaLabel: string;
+  /** En modo compacto muestra solo el selector desplegable limpio (sin el riel horizontal de 35 chips) */
+  compact?: boolean;
+  alignPopover?: 'left' | 'right';
 }
 
 const SPRING_TAB = {
@@ -27,6 +30,8 @@ export const ChainFilterBar = memo(function ChainFilterBar({
   onSelectProduct,
   layoutId,
   ariaLabel,
+  compact = false,
+  alignPopover = 'left',
 }: ChainFilterBarProps) {
   const railRef = useRef<HTMLDivElement | null>(null);
   const popoverRef = useRef<HTMLDivElement | null>(null);
@@ -116,21 +121,36 @@ export const ChainFilterBar = memo(function ChainFilterBar({
   );
 
   return (
-    <div ref={popoverRef} className="relative flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center">
+    <div
+      ref={popoverRef}
+      className={
+        compact
+          ? 'relative inline-flex items-center gap-1.5'
+          : 'relative flex min-w-0 flex-1 flex-col items-stretch gap-2 sm:flex-row sm:items-center'
+      }
+    >
       {/* Selector rápido desplegable con las cadenas por rubro + botón fijo Limpiar */}
       <div className="relative flex shrink-0 items-center gap-1.5">
         <button
           type="button"
           onClick={() => setCatalogOpen((prev) => !prev)}
           aria-expanded={catalogOpen}
-          className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
+          className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1.5 text-[13px] font-medium transition-colors duration-150 ${
             catalogOpen || selectedProduct
-              ? 'border-cobalt/50 bg-[#EBF4FC] text-cobalt'
-              : 'border-rule bg-white text-ink hover:border-cobalt/50 hover:text-cobalt'
+              ? 'border border-cobalt/50 bg-[#EBF4FC]/95 text-cobalt shadow-2xs'
+              : compact
+                ? 'atlas-map-glass-pill text-ink hover:text-cobalt'
+                : 'border border-rule bg-white text-ink hover:border-cobalt/50 hover:text-cobalt'
           }`}
         >
-          <Grid2X2 className="h-3.5 w-3.5 shrink-0" />
-          <span>{selectedProduct ? shortChainLabel(selectedProduct) : `Las ${productos.length} cadenas`}</span>
+          {!compact && <Grid2X2 className="h-3.5 w-3.5 shrink-0" />}
+          <span>
+            {selectedProduct
+              ? shortChainLabel(selectedProduct)
+              : compact
+                ? `Cadenas (${productos.length})`
+                : `Las ${productos.length} cadenas`}
+          </span>
           <ChevronDown
             className={`h-3.5 w-3.5 transition-transform duration-150 ${
               catalogOpen ? 'rotate-180' : ''
@@ -144,7 +164,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
             onClick={() => handlePickFromCatalog(null)}
             aria-label="Quitar filtro de cadena y ver todas"
             title="Ver todas las cadenas"
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-cobalt/35 bg-white px-2.5 py-2 text-[12.5px] font-medium text-cobalt transition-colors duration-150 hover:bg-cobalt hover:text-white"
+            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-md border border-cobalt/35 bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-cobalt transition-colors duration-150 hover:bg-cobalt hover:text-white"
           >
             <X className="h-3.5 w-3.5" />
             <span>Limpiar</span>
@@ -158,7 +178,13 @@ export const ChainFilterBar = memo(function ChainFilterBar({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: -4 }}
               transition={{ duration: 0.16, ease: [0.23, 1, 0.32, 1] }}
-              className="atlas-surface-panel absolute left-0 top-full z-40 mt-2 w-[min(calc(100vw-2rem),820px)] origin-top-left rounded-lg bg-white p-4"
+              className={`absolute top-full z-40 mt-2 w-[min(calc(100vw-2rem),820px)] rounded-[18px] p-4 ${
+                compact ? 'atlas-map-glass' : 'atlas-surface-panel bg-white'
+              } ${
+                alignPopover === 'right'
+                  ? 'right-0 origin-top-right'
+                  : 'left-0 origin-top-left'
+              }`}
             >
               <div className="mb-3 flex items-center justify-between gap-2 border-b border-rule pb-2.5">
                 <div className="flex items-center gap-2">
@@ -249,7 +275,8 @@ export const ChainFilterBar = memo(function ChainFilterBar({
       </div>
 
       {/* Rail horizontal navegable con flechas y rueda sin bloqueo */}
-      <div className="relative flex min-w-0 flex-1 items-center rounded-md border border-rule/80 bg-stone-subtle/80 p-1">
+      {!compact && (
+        <div className="relative flex min-w-0 flex-1 items-center rounded-md border border-rule/80 bg-stone-subtle/80 p-1">
         <button
           type="button"
           onClick={() => scrollRailBy(-260)}
@@ -353,6 +380,7 @@ export const ChainFilterBar = memo(function ChainFilterBar({
           <ChevronRight className="h-3.5 w-3.5" />
         </button>
       </div>
+      )}
     </div>
   );
 });

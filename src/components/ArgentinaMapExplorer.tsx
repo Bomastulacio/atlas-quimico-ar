@@ -1,7 +1,7 @@
 import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { geoGraticule, geoPath, geoStereographic, geoTransverseMercator } from 'd3-geo';
 import { AnimatePresence, motion, MotionConfig, useDragControls } from 'motion/react';
-import { ArrowRight, Box, Layers, MapPin, Minus, Move, Plus, RotateCcw, X } from './AtlasIcons';
+import { ArrowDown, Box, Layers, Minus, Plus, RotateCcw, X } from './AtlasIcons';
 import type { Departamento, Planta, Producto } from '@/schemas';
 import type {
   DepartamentosFeatureCollection,
@@ -18,7 +18,7 @@ import { prefetchProvinceGeo } from '@/lib/useProvinceDeptGeo';
 import { ChainFilterBar } from './ChainFilterBar';
 import { CompanyLogo } from './CompanyLogo';
 import { MapProductTotem3D } from './MapProductTotem3D';
-import { ProductIcon } from './ProductIcon';
+import { NationalMapGlassRail } from './NationalMapGlassRail';
 import { ProvinceSidePanel } from './ProvinceSidePanel';
 
 const LazyArgentinaMap3DStage = lazy(() => import('./ArgentinaMap3DStage'));
@@ -34,15 +34,19 @@ interface ArgentinaMapExplorerProps {
   productos: Producto[];
   geoManifest: GeoManifest;
   esEjemplo: boolean;
+  /** Modo protagónico a sangre (100% viewport sin recuadro contenedor) */
+  fullBleed?: boolean;
+  /** Notifica al escenario padre si hay una provincia o departamento abierto */
+  onSelectionChange?: (hasSelection: boolean) => void;
 }
 
-const VIEW_WIDTH = 640;
-const VIEW_HEIGHT = 760;
+const VIEW_WIDTH = 1120;
+const VIEW_HEIGHT = 680;
 
-const INSET_X = 432;
-const INSET_Y = 532;
-const INSET_W = 188;
-const INSET_H = 206;
+const INSET_X = 638;
+const INSET_Y = 500;
+const INSET_W = 152;
+const INSET_H = 160;
 
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 18;
@@ -153,9 +157,11 @@ export function ArgentinaMapExplorer({
   productos,
   geoManifest,
   esEjemplo,
+  fullBleed = false,
+  onSelectionChange,
 }: ArgentinaMapExplorerProps) {
   const mapViewportRef = useRef<HTMLDivElement | null>(null);
-  const sidePanelAnchorRef = useRef<HTMLDivElement | null>(null);
+  const sidePanelAnchorRef = useRef<HTMLElement | null>(null);
   const svgRef = useRef<SVGSVGElement | null>(null);
 
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -164,13 +170,14 @@ export function ArgentinaMapExplorer({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [hoveredDeptId, setHoveredDeptId] = useState<string | null>(null);
   const [activeProductId, setActiveProductId] = useState<string | null>(null);
-  const [showAllDeptos, setShowAllDeptos] = useState(false);
+  const showAllDeptos = false;
   const [tooltip, setTooltip] = useState<TooltipState | null>(null);
 
   const [view, setView] = useState<ViewportTransform>({ zoom: 1, x: 0, y: 0 });
   const [isDragging, setIsDragging] = useState(false);
   const [is3D, setIs3D] = useState(true);
   const [userLocked2D, setUserLocked2D] = useState(false);
+  const [isNarrowViewport, setIsNarrowViewport] = useState(false);
   const [mobileSheetOpen, setMobileSheetOpen] = useState(false);
   const drawerDragControls = useDragControls();
   const activePointers2DRef = useRef(new Set<number>());
@@ -211,7 +218,25 @@ export function ArgentinaMapExplorer({
     [productos]
   );
 
-  // Proyección Gauss-Krüger / Transverse Mercator + cajas envolventes exactas para auto-fit por provincia y departamento
+  const maxPlantsProv = useMemo(
+    () => Math.max(1, ...provinciasData.map((p) => p.plantas.length)),
+    [provinciasData]
+  );
+
+  const getChoroplethFill = useCallback(
+    (plantCount: number) => {
+      if (plantCount <= 0) return '#F3F7FB';
+      const ratio = Math.sqrt(plantCount / maxPlantsProv);
+      if (ratio >= 0.8) return '#275A91';
+      if (ratio >= 0.52) return '#6799CA';
+      if (ratio >= 0.34) return '#9AC0E2';
+      if (ratio >= 0.22) return '#BED8EE';
+      return '#DCEAF7';
+    },
+    [maxPlantsProv]
+  );
+
+  // Proyección Gauss-Krüger / Transverse Mercator centrada en lienzo panorámico
   const {
     pathContinental,
     pathAntartida,
@@ -227,8 +252,8 @@ export function ArgentinaMapExplorer({
       .rotate([64, 0, 0])
       .fitExtent(
         [
-          [38, 22],
-          [532, 734],
+          [340, 22],
+          [780, 652],
         ],
         continentalGeo
       );
@@ -237,8 +262,8 @@ export function ArgentinaMapExplorer({
     const graticule = geoGraticule()
       .step([5, 5])
       .extent([
-        [-78, -58],
-        [-48, -20],
+        [-88, -58],
+        [-38, -18],
       ]);
     const gPath = pCont(graticule()) ?? '';
 
@@ -246,8 +271,8 @@ export function ArgentinaMapExplorer({
       .rotate([50, 90, 0])
       .fitExtent(
         [
-          [16, 28],
-          [INSET_W - 16, INSET_H - 26],
+          [14, 24],
+          [INSET_W - 14, INSET_H - 22],
         ],
         antartidaIslasGeo
       );
@@ -310,7 +335,10 @@ export function ArgentinaMapExplorer({
     if (!container) return [VIEW_WIDTH / 2, VIEW_HEIGHT / 2];
     const rect = container.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) return [VIEW_WIDTH / 2, VIEW_HEIGHT / 2];
-    const scale = Math.min(rect.width / VIEW_WIDTH, rect.height / VIEW_HEIGHT);
+    const useSlice = rect.width < 640;
+    const scale = useSlice
+      ? Math.max(rect.width / VIEW_WIDTH, rect.height / VIEW_HEIGHT)
+      : Math.min(rect.width / VIEW_WIDTH, rect.height / VIEW_HEIGHT);
     const renderedW = VIEW_WIDTH * scale;
     const renderedH = VIEW_HEIGHT * scale;
     const offsetX = rect.left + (rect.width - renderedW) / 2;
@@ -448,6 +476,15 @@ export function ArgentinaMapExplorer({
   }, [clientToSvgCoords, is3D]);
 
   useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const sync = () => setIsNarrowViewport(mq.matches);
+    sync();
+    mq.addEventListener('change', sync);
+    return () => mq.removeEventListener('change', sync);
+  }, []);
+
+  useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setSelectedPlantaId(null);
@@ -460,21 +497,25 @@ export function ArgentinaMapExplorer({
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
-  // Auto-fit cartográfico preciso según el tamaño real de cada provincia o departamento
+  // Auto-fit cartográfico preciso que deja aire a la derecha para el drawer lateral en desktop
   const fitBoundsView = useCallback(
     (bounds: BoundsBox | undefined, fallbackPt: [number, number] | undefined, fillRatio: number, minZ: number, maxZ: number) => {
+      const isDesktopDrawer = typeof window !== 'undefined' && window.innerWidth >= 1024;
+      const targetCenterX = isDesktopDrawer ? VIEW_WIDTH * 0.34 : VIEW_WIDTH * 0.5;
+      const effectiveW = isDesktopDrawer ? VIEW_WIDTH * 0.62 : VIEW_WIDTH;
+
       if (bounds) {
         const bw = Math.max(4, bounds[1][0] - bounds[0][0]);
         const bh = Math.max(4, bounds[1][1] - bounds[0][1]);
         const cx = (bounds[0][0] + bounds[1][0]) / 2;
         const cy = (bounds[0][1] + bounds[1][1]) / 2;
-        const rawZ = Math.min((VIEW_WIDTH * fillRatio) / bw, (VIEW_HEIGHT * fillRatio) / bh);
+        const rawZ = Math.min((effectiveW * fillRatio) / bw, (VIEW_HEIGHT * fillRatio) / bh);
         const z = Math.max(minZ, Math.min(maxZ, rawZ));
         setView(
           clampTransform({
             zoom: z,
-            x: VIEW_WIDTH / 2 - cx * z,
-            y: VIEW_HEIGHT * 0.52 - cy * z,
+            x: targetCenterX - cx * z,
+            y: VIEW_HEIGHT * 0.51 - cy * z,
           })
         );
         return;
@@ -483,8 +524,8 @@ export function ArgentinaMapExplorer({
         setView(
           clampTransform({
             zoom: minZ,
-            x: VIEW_WIDTH / 2 - fallbackPt[0] * minZ,
-            y: VIEW_HEIGHT * 0.52 - fallbackPt[1] * minZ,
+            x: targetCenterX - fallbackPt[0] * minZ,
+            y: VIEW_HEIGHT * 0.51 - fallbackPt[1] * minZ,
           })
         );
       }
@@ -586,6 +627,18 @@ export function ArgentinaMapExplorer({
     setSelectedId(null);
     setMobileSheetOpen(false);
   }, []);
+
+  useEffect(() => {
+    onSelectionChange?.(selectedId !== null);
+  }, [onSelectionChange, selectedId]);
+
+  useEffect(() => {
+    const onRecenter = () => {
+      resetView();
+    };
+    window.addEventListener('atlas:recenter-map', onRecenter);
+    return () => window.removeEventListener('atlas:recenter-map', onRecenter);
+  }, [resetView]);
 
   const handleStepZoom = (factor: number) => {
     setView((prev) => {
@@ -846,6 +899,7 @@ export function ArgentinaMapExplorer({
     const isSelected = selectedId === provinciaId;
     const isHovered = hoveredId === provinciaId && hoveredDeptId === null;
     const hasReliableDepts = (info?.departamentosConfiables.length ?? 0) > 0;
+    const plantCount = info?.plantas.length ?? 0;
     const allProds = info?.dominante ? [info.dominante, ...info.secundarios] : [];
 
     const matchesFilter =
@@ -855,50 +909,40 @@ export function ArgentinaMapExplorer({
     const activeAccent =
       matchesFilter && filteredProduct
         ? getCategoryAccent(filteredProduct.categoria)
-        : info?.dominante
-          ? getCategoryAccent(info.dominante.categoria)
-          : '#2B2E36';
+        : '#1B437E';
 
-    let fill = 'url(#stone-sin-datos)';
-    let stroke = '#A5ABB5';
+    let fill = getChoroplethFill(plantCount);
+    let stroke = plantCount > 0 ? '#698CAE' : '#B7CAE0';
     let strokeWidth = 0.85;
 
-    if (info?.dominante) {
-      fill = '#F8F8F5';
-      stroke = '#1C1E22';
-      strokeWidth = 1.05;
-    }
-
-    // Atenuar suavemente provincias vecinas cuando hay una provincia enfocada (evita ruido visual al hacer zoom)
+    // Atenuar suavemente provincias vecinas cuando hay una provincia enfocada
     if (selectedId !== null && !isSelected) {
-      fill = info?.dominante ? '#EAEAE5' : 'url(#stone-sin-datos)';
-      stroke = '#B7BCC6';
+      fill = plantCount > 0 ? '#EEF4FA' : '#F6F9FC';
+      stroke = '#C3D5E8';
       strokeWidth = 0.7;
     }
 
     if (activeProductId !== null && selectedId === null) {
       if (matchesFilter) {
         fill = activeAccent;
-        stroke = '#111214';
-        strokeWidth = 1.3;
+        stroke = '#FFFFFF';
+        strokeWidth = 1.25;
       } else {
-        fill = info?.dominante ? '#EEEEEC' : 'url(#stone-sin-datos)';
-        stroke = '#B9BEC7';
+        fill = '#F2F6FA';
+        stroke = '#C5D6E8';
         strokeWidth = 0.7;
       }
     }
 
     if (isHovered && !isSelected) {
-      fill = info?.dominante ? activeAccent : '#CFD4DC';
-      stroke = '#111214';
-      strokeWidth = 1.35;
+      fill = '#1B437E';
+      stroke = '#FFFFFF';
+      strokeWidth = 1.45;
     }
 
     if (isSelected) {
-      // Si la provincia tiene departamentos con datos, usamos superficie piedra luminosa
-      // con borde cromático fuerte para que sus departamentos resalten con nitidez total!
-      fill = hasReliableDepts ? '#F6F5F0' : activeAccent;
-      stroke = hasReliableDepts ? activeAccent : '#F7F7F5';
+      fill = hasReliableDepts ? '#EDF5FD' : '#1B437E';
+      stroke = hasReliableDepts ? '#1B437E' : '#FFFFFF';
       strokeWidth = 1.9;
     }
 
@@ -910,9 +954,6 @@ export function ArgentinaMapExplorer({
   const hoveredData = tooltip && !isDragging ? (dataById.get(tooltip.provinciaId) ?? null) : null;
   const hoveredDeptData =
     tooltip?.departamentoId && !isDragging ? (deptById.get(tooltip.departamentoId) ?? null) : null;
-  const selectedFeature = selectedId
-    ? continentalGeo.features.find((f) => f.properties.id === selectedId) ?? null
-    : null;
   const selectedDeptFeature = selectedDeptId
     ? departamentosGeo.features.find((f) => f.properties.id === selectedDeptId) ?? null
     : null;
@@ -1158,46 +1199,69 @@ export function ArgentinaMapExplorer({
     deptCentroids,
   ]);
 
+  const hoveredFeature =
+    hoveredId && hoveredId !== selectedId
+      ? continentalGeo.features.find((f) => f.properties.id === hoveredId) ?? null
+      : null;
+
   return (
     <MotionConfig reducedMotion="user">
-      <div className="rounded-lg border border-rule bg-stone-surface shadow-[0_24px_64px_-24px_rgba(12,29,51,0.2)]">
-        {/* Cabecera integrada de la hoja del mapa */}
-        <div className="flex flex-col gap-4 rounded-t-2xl border-b border-rule bg-gradient-to-b from-[#F8FBFE] to-white px-5 py-5 sm:px-7">
-          <div className="flex flex-wrap items-center justify-between gap-4">
-            <div className="space-y-1">
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <h2 className="font-display text-[22px] font-normal leading-[1.15] tracking-[-0.022em] text-ink sm:text-[24px]">
-                  Mapa productivo
-                </h2>
-                <span className="text-[13px] text-ink-muted tabular-nums">
-                  {productos.length} cadenas · 24 jurisdicciones · {departamentosData.length}{' '}
-                  departamentos con datos
-                </span>
-              </div>
-              <p className="hidden items-center gap-1.5 text-[12.5px] text-ink-muted sm:flex">
-                <Move className="h-3.5 w-3.5 text-cobalt" />
-                <span>1° click provincia (partidos 3D) · 2° click localidad o fábrica</span>
+      <div
+        className={
+          fullBleed
+            ? 'relative flex h-full min-h-[580px] w-full flex-col overflow-hidden bg-[#EEF5FC]'
+            : 'relative flex w-full flex-col overflow-hidden bg-[#EEF5FC]'
+        }
+      >
+        {/* Encabezado y controles flotantes sobre el lienzo sin encuadrar el mapa */}
+        <div
+          className={`pointer-events-none z-20 flex flex-col items-center gap-3 px-4 transition-[padding] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] sm:px-8 lg:px-10 ${
+            fullBleed
+              ? 'pt-5 pb-2 md:absolute md:inset-x-0 md:top-16 md:pt-5'
+              : 'pt-6 pb-3'
+          } ${selectedData ? 'lg:pr-[452px] xl:pr-[480px]' : ''}`}
+        >
+          <div
+            className={`mx-auto flex w-full max-w-[1600px] flex-col gap-3 ${
+              selectedData
+                ? 'items-center lg:flex-row lg:items-start lg:justify-between'
+                : 'items-center md:relative'
+            }`}
+          >
+            <div className={selectedData ? 'text-center lg:text-left' : 'text-center'}>
+              <h2 className="font-display text-[clamp(1.85rem,3vw,2.55rem)] font-normal leading-[1.06] tracking-[-0.024em] text-ink">
+                Mapa productivo
+              </h2>
+              <p className="mt-1 text-[14.5px] text-ink-muted">
+                {selectedDeptData
+                  ? `${selectedDeptData.departamento.nombre}, ${selectedDeptData.provincia.nombre} · ${selectedDeptData.plantas.length} ${selectedDeptData.plantas.length === 1 ? 'planta verificada' : 'plantas verificadas'}`
+                  : selectedData
+                    ? `${selectedData.provincia.nombre} · ${selectedData.plantas.length} ${selectedData.plantas.length === 1 ? 'planta' : 'plantas'} en ${selectedData.departamentosConfiables.length} ${selectedData.departamentosConfiables.length === 1 ? 'departamento' : 'departamentos'}`
+                    : activeProductId
+                      ? `Filtrando por ${shortChainLabel(prodById.get(activeProductId) ?? productos[0]!)} en todo el país.`
+                      : 'Seleccioná una provincia para explorar las industrias.'}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                aria-pressed={showAllDeptos}
-                onClick={() => setShowAllDeptos((prev) => !prev)}
-                className={`bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-[13px] font-medium transition-colors duration-150 ${showAllDeptos
-                  ? 'border-cobalt bg-cobalt text-white shadow-xs'
-                  : 'border-rule bg-stone-bg text-ink hover:border-cobalt/50 hover:text-cobalt'
-                  }`}
-              >
-                <MapPin className="h-3.5 w-3.5" />
-                <span>Deptos ({departamentosData.length})</span>
-              </button>
+            <div
+              className={`pointer-events-auto flex shrink-0 flex-wrap items-center justify-center gap-2 ${
+                selectedData ? 'lg:pt-1' : 'md:absolute md:right-0 md:top-1'
+              }`}
+            >
+              <ChainFilterBar
+                compact
+                alignPopover="right"
+                productos={productos}
+                selectedProductId={activeProductId}
+                onSelectProduct={setActiveProductId}
+                layoutId="map-chain-filter"
+                ariaLabel="Filtrar mapa por cadena productiva"
+              />
 
               <div
                 role="group"
                 aria-label="Perspectiva cartográfica"
-                className="flex overflow-hidden rounded-lg border border-rule bg-stone-bg p-0.5 text-[13px]"
+                className="atlas-map-glass-pill flex overflow-hidden rounded-lg p-0.5 text-[13px]"
               >
                 <button
                   type="button"
@@ -1206,8 +1270,9 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(true);
                   }}
                   aria-pressed={!is3D}
-                  className={`cursor-pointer rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${!is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
-                    }`}
+                  className={`cursor-pointer rounded-sm px-2.5 py-1 font-medium transition-colors duration-150 ${
+                    !is3D ? 'bg-ink text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
+                  }`}
                 >
                   2D
                 </button>
@@ -1218,59 +1283,24 @@ export function ArgentinaMapExplorer({
                     setUserLocked2D(false);
                   }}
                   aria-pressed={is3D}
-                  className={`inline-flex cursor-pointer items-center gap-1 rounded-md px-2.5 py-1 font-medium transition-colors duration-150 ${is3D ? 'bg-cobalt text-white shadow-xs' : 'text-ink-muted hover:text-ink'
-                    }`}
+                  className={`inline-flex cursor-pointer items-center gap-1 rounded-sm px-2.5 py-1 font-medium transition-colors duration-150 ${
+                    is3D ? 'bg-cobalt text-white shadow-2xs' : 'text-ink-muted hover:text-ink'
+                  }`}
                 >
                   <Box className="h-3.5 w-3.5" />
                   3D
                 </button>
               </div>
-
-              {!is3D && (
-                <div className="flex overflow-hidden rounded-lg border border-rule bg-stone-surface">
-                  <button
-                    type="button"
-                    onClick={() => handleStepZoom(1.5)}
-                    aria-label="Acercar mapa"
-                    className="cursor-pointer border-r border-rule px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-cobalt hover:text-white"
-                  >
-                    <Plus className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStepZoom(1 / 1.5)}
-                    aria-label="Alejar mapa"
-                    className="cursor-pointer border-r border-rule px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-cobalt hover:text-white"
-                  >
-                    <Minus className="h-4 w-4" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={resetView}
-                    aria-label="Restablecer vista del mapa"
-                    title="Centrar mapa"
-                    className="cursor-pointer px-2.5 py-1.5 text-ink transition-colors duration-150 hover:bg-cobalt hover:text-white"
-                  >
-                    <RotateCcw className="h-4 w-4" />
-                  </button>
-                </div>
-              )}
             </div>
-          </div>
-
-          <div className="flex items-center">
-            <ChainFilterBar
-              productos={productos}
-              selectedProductId={activeProductId}
-              onSelectProduct={setActiveProductId}
-              layoutId="map-chain-filter"
-              ariaLabel="Filtrar mapa por cadena productiva"
-            />
           </div>
         </div>
 
-        {/* Espacio principal widescreen: Mapa + Panel lateral */}
-        <div className="grid overflow-hidden rounded-b-2xl lg:grid-cols-12 lg:items-stretch">
+        {/* Lienzo protagonista full-bleed edge-to-edge + Drawer lateral deslizable bajo demanda */}
+        <div
+          className={`relative w-full flex-1 overflow-hidden ${
+            fullBleed ? 'min-h-[470px] md:h-full' : 'min-h-[540px]'
+          }`}
+        >
           <div
             ref={mapViewportRef}
             onPointerDown={is3D ? undefined : handleStagePointerDown}
@@ -1278,59 +1308,29 @@ export function ArgentinaMapExplorer({
             onPointerUp={is3D ? undefined : endDrag}
             onPointerCancel={is3D ? undefined : endDrag}
             onDoubleClick={is3D ? undefined : handleStageDoubleClick}
-            className={`relative flex flex-col overflow-hidden bg-sea-basin select-none lg:col-span-7 lg:border-r lg:border-rule xl:col-span-8 ${is3D ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
-              }`}
-            style={is3D ? undefined : { touchAction: 'none' }}
+            className={`relative flex h-full w-full flex-col overflow-hidden select-none bg-[#EEF5FC] ${
+              is3D ? '' : isDragging ? 'cursor-grabbing' : 'cursor-grab'
+            }`}
+            style={
+              is3D
+                ? undefined
+                : {
+                    touchAction: 'none',
+                    backgroundImage:
+                      'radial-gradient(ellipse 75% 75% at 50% 48%, rgba(255,255,255,0.92) 0%, rgba(238,245,252,0.94) 68%, rgba(226,238,250,0.96) 100%), repeating-linear-gradient(to right, rgba(12,29,51,0.03) 0px, rgba(12,29,51,0.03) 1px, transparent 1px, transparent 64px), repeating-linear-gradient(to bottom, rgba(12,29,51,0.025) 0px, rgba(12,29,51,0.025) 1px, transparent 1px, transparent 64px)',
+                  }
+            }
           >
-            {/* Breadcrumb cartográfico vivo arriba a la izquierda */}
-            <div className="pointer-events-none absolute left-4 top-4 z-20 flex flex-wrap items-center gap-x-2 rounded-lg border border-rule/80 bg-white/92 px-3 py-1.5 text-[13px] text-ink-muted shadow-xs backdrop-blur-xs">
-              <span className="font-medium text-ink">
-                {selectedDeptData
-                  ? `${selectedDeptData.provincia.nombre} · ${selectedDeptData.departamento.nombre}`
-                  : selectedData
-                    ? selectedData.provincia.nombre
-                    : 'República Argentina'}
-              </span>
-              {!is3D && (
-                <>
-                  <span className="text-rule-strong/30">/</span>
-                  <span className="tabular-nums">{view.zoom.toFixed(1)}×</span>
-                </>
-              )}
-              {selectedDeptData ? (
-                <>
-                  <span className="text-rule-strong/30">·</span>
-                  <span className="font-medium text-cobalt">
-                    {selectedDeptData.plantas.length > 0
-                      ? `${selectedDeptData.plantas.length} ${selectedDeptData.plantas.length === 1 ? 'fábrica' : 'fábricas'}`
-                      : TIPO_ZONA_LABEL[selectedDeptData.departamento.tipo_zona]}
-                  </span>
-                </>
-              ) : selectedData ? (
-                <>
-                  <span className="text-rule-strong/30">·</span>
-                  <span className="tabular-nums">
-                    {selectedData.plantas.length}{' '}
-                    {selectedData.plantas.length === 1 ? 'fábrica' : 'fábricas'}
-                  </span>
-                </>
-              ) : (
-                <>
-                  <span className="text-rule-strong/30">·</span>
-                  <span>24 jurisdicciones</span>
-                </>
-              )}
-            </div>
-
             {is3D ? (
               <Suspense
                 fallback={
-                  <div className="flex h-[370px] items-center justify-center bg-sea-basin text-[13px] font-medium text-ink-muted sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]">
+                  <div className="flex h-[480px] items-center justify-center bg-[#EEF5FC] text-[14px] font-medium text-ink-muted md:h-full">
                     Iniciando relieve cartográfico 3D...
                   </div>
                 }
               >
                 <LazyArgentinaMap3DStage
+                  fullBleed={fullBleed}
                   continentalGeo={continentalGeo}
                   departamentosGeo={departamentosGeo}
                   provinciasData={provinciasData}
@@ -1347,11 +1347,16 @@ export function ArgentinaMapExplorer({
                 />
               </Suspense>
             ) : (
-              <div className="map-stage-3d relative flex h-[540px] items-center justify-center overflow-hidden sm:h-[640px] lg:h-[720px]">
-                <div className={`map-plane h-full w-full ${is3D ? 'map-plane-tilted' : ''}`}>
+              <div
+                className={`relative flex items-center justify-center overflow-hidden ${
+                  fullBleed ? 'h-[490px] md:h-full md:pt-28' : 'h-[490px] sm:h-[600px] lg:h-[680px]'
+                }`}
+              >
+                <div className="h-full w-full">
                   <svg
                     ref={svgRef}
                     viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+                    preserveAspectRatio={isNarrowViewport ? 'xMidYMid slice' : 'xMidYMid meet'}
                     role="img"
                     aria-label="Mapa interactivo bicontinental de provincias y departamentos argentinos con cadenas productivas"
                     className="h-full w-full"
@@ -1363,33 +1368,23 @@ export function ArgentinaMapExplorer({
                     }}
                   >
                     <defs>
-                      <pattern
-                        id="stone-sin-datos"
-                        width="7"
-                        height="7"
-                        patternUnits="userSpaceOnUse"
-                      >
-                        <rect width="7" height="7" fill="#EFEFED" />
-                        <path d="M0 7L7 0" stroke="#D5D7DC" strokeWidth="0.7" />
-                      </pattern>
-
                       <filter id="land-shadow" x="-8%" y="-8%" width="120%" height="120%">
                         <feDropShadow
                           dx="0"
-                          dy="4"
-                          stdDeviation="4"
-                          floodColor="#111214"
-                          floodOpacity="0.1"
+                          dy="5"
+                          stdDeviation="6"
+                          floodColor="#1B437E"
+                          floodOpacity="0.09"
                         />
                       </filter>
 
-                      <filter id="extrude-shadow" x="-20%" y="-20%" width="150%" height="150%">
+                      <filter id="prov-active-glow" x="-25%" y="-25%" width="150%" height="150%">
                         <feDropShadow
-                          dx="2"
-                          dy="8"
-                          stdDeviation="4"
-                          floodColor="#090B10"
-                          floodOpacity="0.3"
+                          dx="0"
+                          dy="4"
+                          stdDeviation="7"
+                          floodColor="#0E6BA8"
+                          floodOpacity="0.34"
                         />
                       </filter>
                     </defs>
@@ -1400,32 +1395,20 @@ export function ArgentinaMapExplorer({
                         transformOrigin: '0px 0px',
                         transition: isDragging
                           ? 'none'
-                          : 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+                          : 'transform 340ms cubic-bezier(0.23, 1, 0.32, 1)',
                       }}
                     >
                       <path
                         d={graticulePath}
                         fill="none"
-                        stroke="rgba(17, 18, 20, 0.07)"
-                        strokeWidth={0.7 * unitScale}
+                        stroke="rgba(12, 29, 51, 0.045)"
+                        strokeWidth={0.8 * unitScale}
                       />
 
-                      {/* 1. Base continental de las 24 jurisdicciones */}
+                      {/* 1. Base continental coroplética de las 24 jurisdicciones */}
                       <g filter="url(#land-shadow)">
                         {continentalGeo.features.map((feat) => {
                           const id = feat.properties.id;
-                          if (selectedId === id && is3D) {
-                            return (
-                              <path
-                                key={`${id}-socket`}
-                                d={pathContinental(feat) ?? ''}
-                                fill="#C6CCD4"
-                                stroke="#8C939E"
-                                strokeWidth={0.8 * unitScale}
-                              />
-                            );
-                          }
-
                           const d = pathContinental(feat) ?? '';
                           const visual = getProvinceVisual(id);
 
@@ -1440,7 +1423,7 @@ export function ArgentinaMapExplorer({
                               className="cursor-pointer transition-colors duration-150 focus:outline-none"
                               tabIndex={0}
                               role="button"
-                              aria-label={`${feat.properties.nombre} (código Georef ${id})`}
+                              aria-label={`${feat.properties.nombre} (${dataById.get(id)?.plantas.length ?? 0} plantas)`}
                               aria-pressed={visual.isSelected}
                               onPointerMove={(e) => handleProvincePointerMove(e, id)}
                               onPointerLeave={clearHover}
@@ -1456,53 +1439,18 @@ export function ArgentinaMapExplorer({
                         })}
                       </g>
 
-                      {/* 2. Extrusión 3D de la provincia seleccionada */}
-                      {selectedFeature && selectedId && is3D && (() => {
-                        const d = pathContinental(selectedFeature) ?? '';
-                        const visual = getProvinceVisual(selectedId);
-                        const sideColor = getExtrusionSideColor(visual.activeAccent);
-                        const steps = [4, 3, 2, 1];
-
-                        return (
-                          <g
-                            key={`extrude-prov-${selectedId}`}
-                            className="cursor-pointer"
-                            onPointerMove={(e) => handleProvincePointerMove(e, selectedId)}
-                            onPointerLeave={clearHover}
-                            onClick={() => handleSelectProvincia(selectedId)}
-                          >
-                            <path
-                              d={d}
-                              fill={sideColor}
-                              opacity="0.28"
-                              filter="url(#extrude-shadow)"
-                            />
-                            {steps.map((step) => {
-                              const dy = -provLift + (step / steps.length) * provLift;
-                              const dx = (step / steps.length) * 1.8 * unitScale;
-                              return (
-                                <path
-                                  key={step}
-                                  d={d}
-                                  transform={`translate(${dx}, ${dy})`}
-                                  fill={sideColor}
-                                  stroke={sideColor}
-                                  strokeWidth={0.8 * unitScale}
-                                  strokeLinejoin="round"
-                                />
-                              );
-                            })}
-                            <path
-                              d={d}
-                              transform={`translate(0, ${-provLift})`}
-                              fill={visual.fill}
-                              stroke={visual.stroke}
-                              strokeWidth={2.0 * unitScale}
-                              strokeLinejoin="round"
-                            />
-                          </g>
-                        );
-                      })()}
+                      {/* 2. Capa luminosa elevada para la provincia bajo el cursor (halo limpio sin recorte vecino) */}
+                      {hoveredFeature && hoveredId && hoveredDeptId === null && (
+                        <path
+                          d={pathContinental(hoveredFeature) ?? ''}
+                          fill="#1B437E"
+                          stroke="#FFFFFF"
+                          strokeWidth={1.55 * unitScale}
+                          strokeLinejoin="round"
+                          filter="url(#prov-active-glow)"
+                          className="pointer-events-none"
+                        />
+                      )}
 
                       {/* 3. Polígonos departamentales no seleccionados (claros y nítidos sobre la piedra provincial) */}
                       {visibleDepartamentoFeatures.length > 0 && (
@@ -1528,7 +1476,7 @@ export function ArgentinaMapExplorer({
                                 className="cursor-pointer"
                                 role="button"
                                 tabIndex={0}
-                                aria-label={`Departamento ${info.departamento.nombre}, ${info.provincia.nombre} (Georef ${deptId})`}
+                                aria-label={`Departamento ${info.departamento.nombre}, ${info.provincia.nombre}`}
                                 onPointerMove={(e) => {
                                   e.stopPropagation();
                                   handleDeptPointerMove(e, deptId, provId);
@@ -1617,11 +1565,11 @@ export function ArgentinaMapExplorer({
                         );
                       })()}
 
-                      {/* 5. Callout de CABA (solo en vista nacional / sin foco en otra provincia) */}
+                      {/* 5. Callout limpio de CABA (solo en vista nacional / foco en CABA) */}
                       {(selectedId === null || selectedId === '02') && view.zoom < 3.2 && (() => {
                         const cabaVis = getProvinceVisual('02');
-                        const boxX = cabaPoint[0] + 44 * unitScale;
-                        const boxY = cabaPoint[1] - 11 * unitScale;
+                        const boxX = cabaPoint[0] + 34 * unitScale;
+                        const boxY = cabaPoint[1] - 10 * unitScale;
                         return (
                           <g
                             className="cursor-pointer"
@@ -1633,33 +1581,34 @@ export function ArgentinaMapExplorer({
                               x1={cabaPoint[0]}
                               y1={cabaPoint[1]}
                               x2={boxX}
-                              y2={boxY + 11 * unitScale}
-                              stroke="#111214"
+                              y2={boxY + 10 * unitScale}
+                              stroke="#698CAE"
                               strokeWidth={0.9 * unitScale}
-                              strokeDasharray={`${2.5 * unitScale} ${2.5 * unitScale}`}
+                              strokeDasharray={`${2.2 * unitScale} ${2.2 * unitScale}`}
                             />
                             <circle
                               cx={cabaPoint[0]}
                               cy={cabaPoint[1]}
-                              r={3 * unitScale}
-                              fill={cabaVis.isSelected ? '#0E6BA8' : '#111214'}
+                              r={2.8 * unitScale}
+                              fill={cabaVis.isSelected || cabaVis.isHovered ? '#1B437E' : '#0E6BA8'}
                             />
                             <g transform={`translate(${boxX}, ${boxY}) scale(${unitScale})`}>
                               <rect
-                                width={56}
-                                height={21}
-                                fill={cabaVis.isSelected ? '#111214' : '#F7F7F5'}
-                                stroke="#111214"
+                                width={48}
+                                height={20}
+                                rx={10}
+                                fill={cabaVis.isSelected || cabaVis.isHovered ? '#1B437E' : '#FFFFFF'}
+                                stroke={cabaVis.isSelected || cabaVis.isHovered ? '#1B437E' : '#B7CAE0'}
                                 strokeWidth={1}
                               />
                               <text
-                                x={28}
-                                y={14}
+                                x={24}
+                                y={13.5}
                                 textAnchor="middle"
-                                fontSize="10"
-                                fontFamily="Inter, sans-serif"
-                                fontWeight="600"
-                                fill={cabaVis.isSelected ? '#FFFFFF' : '#111214'}
+                                fontSize="9.5"
+                                fontFamily="IBM Plex Sans, sans-serif"
+                                fontWeight="500"
+                                fill={cabaVis.isSelected || cabaVis.isHovered ? '#FFFFFF' : '#0C1D33'}
                               >
                                 CABA
                               </text>
@@ -1668,108 +1617,48 @@ export function ArgentinaMapExplorer({
                         );
                       })()}
 
-                      {/* 6. Pines provinciales (solo en nivel nacional; se ocultan dentro de la provincia enfocada para no tapar sus departamentos!) */}
-                      {view.zoom < 4.0 &&
-                        selectedDeptId === null &&
-                        provinciasData.map((item) => {
-                          const id = item.provincia.provincia_id;
-                          if (!item.dominante) return null;
-                          // Si la provincia está seleccionada y tiene departamentos, liberar su interior para ver los departamentos limpios
-                          if (selectedId === id && item.departamentosConfiables.length > 0) return null;
-                          // Si hay otra provincia seleccionada, atenuar/ocultar pines lejanos para evitar ruido
-                          if (selectedId !== null && selectedId !== id) return null;
-
-                          const pos = centroids.get(id);
-                          if (!pos) return null;
-
-                          const isSelected = selectedId === id;
-                          const isHovered = hoveredId === id;
-                          const allProds = [item.dominante, ...item.secundarios];
-                          const matchesFilter =
-                            activeProductId !== null &&
-                            allProds.some((p) => p.producto_id === activeProductId);
-
-                          if (activeProductId !== null && !matchesFilter) return null;
-
-                          const displayProduct =
-                            activeProductId !== null
-                              ? allProds.find((p) => p.producto_id === activeProductId) ??
-                              item.dominante
-                              : item.dominante;
-
-                          const accent = getCategoryAccent(displayProduct.categoria);
-                          const liftOffset = isSelected && is3D ? -provLift : 0;
-
-                          return (
-                            <g
-                              key={`pin-${id}`}
-                              transform={`translate(${pos[0]}, ${pos[1] + liftOffset}) scale(${unitScale})`}
-                              className="cursor-pointer"
-                              onPointerMove={(e) => handleProvincePointerMove(e, id)}
-                              onPointerLeave={clearHover}
-                              onClick={() => handleSelectProvincia(id)}
-                            >
-                              <rect
-                                x={-13}
-                                y={-13}
-                                width={26}
-                                height={26}
-                                fill={isSelected || isHovered || matchesFilter ? '#111214' : '#F7F7F5'}
-                                stroke={isSelected ? '#FFFFFF' : '#111214'}
-                                strokeWidth={1.25}
-                              />
-                              <rect x={-13} y={-13} width={26} height={3.2} fill={accent} />
-                              <g
-                                transform="translate(-7.5, -5.5)"
-                                color={isSelected || isHovered || matchesFilter ? '#FFFFFF' : '#111214'}
-                              >
-                                <ProductIcon iconId={displayProduct.icono_id} size={15} />
-                              </g>
-                              {item.secundarios.length > 0 && activeProductId === null && (
-                                <g transform="translate(9, -15)">
-                                  <rect width={17} height={13} fill="#111214" />
-                                  <text
-                                    x={8.5}
-                                    y={9.8}
-                                    textAnchor="middle"
-                                    fontSize="9"
-                                    fontFamily="Inter, sans-serif"
-                                    fontWeight="600"
-                                    fill="#FFFFFF"
-                                  >
-                                    +{item.secundarios.length}
-                                  </text>
-                                </g>
-                              )}
-                            </g>
-                          );
-                        })}
-
-                      {/* 7. Puntos discretos de plantas cuando NO hay foco local 3D (sin carteles gigantes!) */}
+                      {/* 6. Constelación sutil de plantas en la provincia iluminada o seleccionada */}
                       {plantPins.map(({ planta, x, y }) => {
                         if (activeProductId !== null && activeProductId !== planta.producto_id) {
                           return null;
                         }
-                        // Si ya se está renderizando un tótem 3D en esta planta, no duplicar el rombo
                         if (visibleTotems.some((t) => t.key === `totem-pl-${planta.planta_id}`)) {
                           return null;
                         }
-                        // En foco departamental, mantener visibles las plantas de partidos vecinos de la misma provincia
-                        if (selectedId !== null && planta.provincia_id !== selectedId) {
+
+                        const isProvHovered =
+                          selectedId === null && hoveredId === planta.provincia_id;
+                        const isProvSelected = selectedId === planta.provincia_id;
+                        const isFilteredMatch =
+                          selectedId === null && activeProductId === planta.producto_id;
+
+                        // En vista nacional limpia solo brillan las plantas de la provincia bajo el cursor o filtro activo
+                        if (!isProvHovered && !isProvSelected && !isFilteredMatch) {
                           return null;
                         }
 
-                        const isProvSelected = selectedId === planta.provincia_id;
-                        const liftY = isProvSelected && is3D ? -provLift : 0;
                         const capDetalle =
                           planta.capacidad.estado === 'dato'
                             ? `${planta.localidad} · ${planta.capacidad.valor.toLocaleString('es-AR')} ${planta.capacidad.unidad}`
                             : planta.localidad;
 
+                        if (isProvHovered && !isProvSelected) {
+                          return (
+                            <g
+                              key={`planta-star-${planta.planta_id}`}
+                              transform={`translate(${x}, ${y}) scale(${unitScale})`}
+                              className="pointer-events-none"
+                            >
+                              <circle r={3.4} fill="#7CC4FA" fillOpacity={0.35} />
+                              <circle r={1.55} fill="#FFFFFF" fillOpacity={0.95} />
+                            </g>
+                          );
+                        }
+
                         return (
                           <g
                             key={`planta-dot-${planta.planta_id}`}
-                            transform={`translate(${x}, ${y + liftY}) scale(${unitScale})`}
+                            transform={`translate(${x}, ${y}) scale(${unitScale})`}
                             className="cursor-pointer"
                             onPointerMove={(e) => {
                               e.stopPropagation();
@@ -1788,20 +1677,12 @@ export function ArgentinaMapExplorer({
                               }
                             }}
                           >
+                            <circle r={6.5} fill="#0E6BA8" fillOpacity={0.2} />
                             <circle
-                              r={isProvSelected ? 7.5 : 5.5}
-                              fill="#D93025"
-                              fillOpacity={isProvSelected ? 0.24 : 0.14}
-                            />
-                            <rect
-                              x={-3.8}
-                              y={-3.8}
-                              width={7.6}
-                              height={7.6}
-                              transform="rotate(45)"
-                              fill="#D93025"
-                              stroke="#F7F7F5"
-                              strokeWidth={1.3}
+                              r={3.2}
+                              fill={isFilteredMatch ? '#FFFFFF' : '#0E6BA8'}
+                              stroke={isFilteredMatch ? '#0E6BA8' : '#FFFFFF'}
+                              strokeWidth={1.25}
                             />
                           </g>
                         );
@@ -1857,28 +1738,20 @@ export function ArgentinaMapExplorer({
                                 y={-lbl.height / 2}
                                 width={lbl.width}
                                 height={lbl.height}
-                                fill={isPrimary ? '#111214' : '#F7F7F5'}
+                                rx={5}
+                                fill={isPrimary ? '#0C1D33' : '#FFFFFF'}
                                 fillOpacity={0.96}
-                                stroke={isPrimary ? '#FFFFFF' : '#111214'}
+                                stroke={isPrimary ? '#FFFFFF' : '#94B3D1'}
                                 strokeWidth={isPrimary ? 1.2 : 0.9}
                               />
-                              {isPrimary && (
-                                <rect
-                                  x={-lbl.width / 2}
-                                  y={-lbl.height / 2}
-                                  width={lbl.width}
-                                  height={2.5}
-                                  fill="#0E6BA8"
-                                />
-                              )}
                               <text
                                 x={0}
                                 y={lbl.subtext ? -1.5 : 3.5}
                                 textAnchor="middle"
-                                fontSize="10.5"
-                                fontFamily="Inter, sans-serif"
-                                fontWeight="600"
-                                fill={isPrimary ? '#FFFFFF' : '#111214'}
+                                fontSize="10.2"
+                                fontFamily="IBM Plex Sans, sans-serif"
+                                fontWeight="500"
+                                fill={isPrimary ? '#FFFFFF' : '#0C1D33'}
                               >
                                 {lbl.text}
                               </text>
@@ -1887,9 +1760,9 @@ export function ArgentinaMapExplorer({
                                   x={0}
                                   y={10}
                                   textAnchor="middle"
-                                  fontSize="8.8"
-                                  fontFamily="Inter, sans-serif"
-                                  fill={isPrimary ? '#D5D8E0' : '#52555E'}
+                                  fontSize="8.6"
+                                  fontFamily="IBM Plex Sans, sans-serif"
+                                  fill={isPrimary ? '#D5E4F4' : '#48627F'}
                                 >
                                   {lbl.subtext.length > 38
                                     ? `${lbl.subtext.slice(0, 37)}…`
@@ -1902,17 +1775,18 @@ export function ArgentinaMapExplorer({
                       })}
                     </g>
 
-                    {/* Recuadro Bicontinental IGN (solo en vista general) */}
+                    {/* Recuadro Bicontinental IGN limpio (solo en vista general desktop) */}
                     {(() => {
                       const tdfVis = getProvinceVisual('94');
-                      const showFullInset = view.zoom <= 1.3 && !is3D && selectedId === null;
+                      const showFullInset =
+                        view.zoom <= 1.25 && !is3D && selectedId === null && !isNarrowViewport;
                       return (
                         <g
                           transform={`translate(${INSET_X}, ${INSET_Y})`}
                           style={{
                             opacity: showFullInset ? 1 : 0,
                             pointerEvents: showFullInset ? 'auto' : 'none',
-                            transition: 'opacity 180ms cubic-bezier(0.22, 1, 0.36, 1)',
+                            transition: 'opacity 180ms cubic-bezier(0.23, 1, 0.32, 1)',
                           }}
                           className="cursor-pointer"
                           onPointerMove={(e) => handleProvincePointerMove(e, '94')}
@@ -1922,18 +1796,19 @@ export function ArgentinaMapExplorer({
                           <rect
                             width={INSET_W}
                             height={INSET_H}
-                            fill="#E6EBF0"
-                            stroke={tdfVis.isSelected ? '#0E6BA8' : '#1C1E22'}
-                            strokeWidth={tdfVis.isSelected ? 1.8 : 1}
+                            rx={8}
+                            fill="#F7FBFE"
+                            fillOpacity={0.94}
+                            stroke={tdfVis.isSelected || tdfVis.isHovered ? '#1B437E' : '#CBE0F2'}
+                            strokeWidth={1}
                           />
-                          <rect width={INSET_W} height={22} fill="#111214" />
                           <text
                             x={10}
-                            y={14.5}
-                            fontSize="9.5"
-                            fontFamily="Inter, sans-serif"
+                            y={16}
+                            fontSize="9"
+                            fontFamily="IBM Plex Sans, sans-serif"
                             fontWeight="500"
-                            fill="#F7F7F5"
+                            fill="#48627F"
                           >
                             Antártida e Islas del Atl. Sur
                           </text>
@@ -1944,7 +1819,7 @@ export function ArgentinaMapExplorer({
                               d={pathAntartida(feat) ?? ''}
                               fill={tdfVis.fill}
                               stroke={tdfVis.stroke}
-                              strokeWidth={0.95}
+                              strokeWidth={0.8}
                               strokeLinejoin="round"
                             />
                           ))}
@@ -1952,11 +1827,11 @@ export function ArgentinaMapExplorer({
                           <text
                             x={10}
                             y={INSET_H - 8}
-                            fontSize="9"
-                            fontFamily="Inter, sans-serif"
-                            fill="#52555E"
+                            fontSize="8.2"
+                            fontFamily="IBM Plex Sans, sans-serif"
+                            fill="#6A85A0"
                           >
-                            74°O a 25°O · Ley 26.651 IGN
+                            Ley 26.651 · IGN
                           </text>
                         </g>
                       );
@@ -1964,27 +1839,106 @@ export function ArgentinaMapExplorer({
                   </svg>
                 </div>
 
-                {/* Botones contextuales de retorno por nivel (Departamento -> Provincia -> País) */}
-                {(view.zoom > 1.25 || selectedId !== null) && (
-                  <div className="absolute bottom-3.5 right-3.5 z-20 flex items-center gap-2">
-                    {selectedDeptId && selectedData && (
+                {/* Escala coroplética limpia abajo a la izquierda (fiel al boceto) */}
+                <div className="pointer-events-none absolute bottom-4 left-4 z-20 flex items-center gap-2.5 rounded-lg border border-rule/90 bg-white/95 px-3 py-2 text-[12px] text-ink-muted shadow-xs">
+                  {activeProductId ? (
+                    <span className="inline-flex items-center gap-2 font-medium text-ink">
+                      <span
+                        className="h-2.5 w-2.5 rounded-full"
+                        style={{
+                          backgroundColor: getCategoryAccent(
+                            prodById.get(activeProductId)?.categoria ?? 'petroquimica'
+                          ),
+                        }}
+                      />
+                      <span>
+                        {shortChainLabel(prodById.get(activeProductId) ?? productos[0]!)}
+                      </span>
+                    </span>
+                  ) : (
+                    <>
+                      <span>Menor</span>
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-16 rounded-full"
+                        style={{
+                          background:
+                            'linear-gradient(90deg, #DCEAF7 0%, #8EB9E0 52%, #1B437E 100%)',
+                        }}
+                      />
+                      <span>Mayor</span>
+                    </>
+                  )}
+                </div>
+
+                {/* Controles mínimos de zoom abajo a la derecha (se corren a la izquierda si el drawer está abierto) */}
+                <div
+                  className={`absolute bottom-4 z-20 flex flex-col items-end gap-2 transition-[right] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] ${
+                    selectedData ? 'right-4 lg:right-[444px] xl:right-[472px]' : 'right-4'
+                  }`}
+                >
+                  {(view.zoom > 1.2 || selectedId !== null) && (
+                    <div className="flex items-center gap-1.5">
+                      {selectedDeptId && selectedData && (
+                        <button
+                          type="button"
+                          onClick={() => handleSelectDepartamento(null)}
+                          className="bencho-press cursor-pointer rounded-md border border-rule bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
+                        >
+                          ← {selectedData.provincia.nombre}
+                        </button>
+                      )}
                       <button
                         type="button"
-                        onClick={() => handleSelectDepartamento(null)}
-                        className="cursor-pointer border border-rule bg-stone-surface/95 px-3 py-1.5 text-[13px] font-medium text-ink shadow-xs backdrop-blur-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+                        onClick={resetView}
+                        aria-label="Restablecer vista del país completo"
+                        className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-rule bg-white px-2.5 py-1.5 text-[12.5px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-cobalt hover:text-cobalt"
                       >
-                        ← Nivel {selectedData.provincia.nombre}
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span className="hidden sm:inline">País completo</span>
                       </button>
-                    )}
+                    </div>
+                  )}
+
+                  <div className="flex flex-col overflow-hidden rounded-lg border border-rule bg-white shadow-xs">
                     <button
                       type="button"
-                      onClick={resetView}
-                      className="cursor-pointer border border-rule bg-ink px-3 py-1.5 text-[13px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-cobalt"
+                      onClick={() => handleStepZoom(1.45)}
+                      aria-label="Acercar mapa"
+                      className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center border-b border-rule/80 text-ink transition-colors duration-150 hover:bg-stone-bg hover:text-cobalt"
                     >
-                      País completo
+                      <Plus className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleStepZoom(1 / 1.45)}
+                      aria-label="Alejar mapa"
+                      className="bencho-press flex h-9 w-9 cursor-pointer items-center justify-center text-ink transition-colors duration-150 hover:bg-stone-bg hover:text-cobalt"
+                    >
+                      <Minus className="h-4 w-4" />
                     </button>
                   </div>
-                )}
+                </div>
+              </div>
+            )}
+
+            {/* Pista discreta inferior para continuar hacia cadenas y red empresaria (solo vista nacional desktop) */}
+            {fullBleed && !selectedData && (
+              <div className="pointer-events-none absolute inset-x-0 bottom-5 z-20 hidden justify-center md:flex">
+                <a
+                  href="#procesos"
+                  onClick={(e) => {
+                    const target = document.getElementById('procesos');
+                    if (target) {
+                      e.preventDefault();
+                      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }
+                  }}
+                  className="atlas-map-glass-pill bencho-press pointer-events-auto inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-[12.5px] font-medium text-ink-muted transition-colors duration-150 hover:text-cobalt"
+                >
+                  <span>Deslizá para ver cadenas y red empresaria</span>
+                  <ArrowDown className="h-3.5 w-3.5 text-cobalt" />
+                </a>
               </div>
             )}
 
@@ -1996,7 +1950,6 @@ export function ArgentinaMapExplorer({
               const activeProd = activePlanta
                 ? prodById.get(activePlanta.producto_id) ?? selectedData.dominante
                 : selectedDeptData?.productos[0] ?? selectedData.dominante;
-              const sheetAccent = activeProd ? getCategoryAccent(activeProd.categoria) : '#0E6BA8';
               const targetPlantas = selectedDeptData ? selectedDeptData.plantas : selectedData.plantas;
               const productHref = activePlanta
                 ? buildProductPlantUrl(activePlanta)
@@ -2008,19 +1961,13 @@ export function ArgentinaMapExplorer({
                 <div className="border-t border-rule bg-white px-4 py-3.5 shadow-[0_-10px_24px_-16px_rgba(12,29,51,0.18)] lg:hidden">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="flex items-center gap-2">
-                        <span
-                          className="h-2.5 w-2.5 shrink-0 rounded-full"
-                          style={{ backgroundColor: sheetAccent }}
-                        />
-                        <p className="truncate font-display text-[16px] font-normal text-ink">
-                          {activePlanta
-                            ? activePlanta.nombre
-                            : selectedDeptData
-                              ? `${selectedDeptData.departamento.nombre} (${selectedData.provincia.nombre})`
-                              : selectedData.provincia.nombre}
-                        </p>
-                      </div>
+                      <p className="truncate font-display text-[16px] font-normal text-ink">
+                        {activePlanta
+                          ? activePlanta.nombre
+                          : selectedDeptData
+                            ? `${selectedDeptData.departamento.nombre} (${selectedData.provincia.nombre})`
+                            : selectedData.provincia.nombre}
+                      </p>
                       <p className="mt-0.5 truncate text-[12.5px] text-ink-muted tabular-nums">
                         {activePlanta
                           ? `${activePlanta.localidad} · ${activePlanta.empresaNombre ?? 'Operador verificado'}`
@@ -2051,10 +1998,11 @@ export function ArgentinaMapExplorer({
                             key={pl.planta_id}
                             type="button"
                             onClick={() => handleSelectPlanta3D(pl)}
-                            className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${isSel
-                              ? 'border-cobalt bg-cobalt text-white shadow-2xs'
-                              : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
-                              }`}
+                            className={`bencho-press inline-flex shrink-0 cursor-pointer items-center gap-2 rounded-full border py-1 pl-1.5 pr-3 text-[12px] font-medium transition-colors ${
+                              isSel
+                                ? 'border-cobalt bg-cobalt text-white shadow-2xs'
+                                : 'border-rule bg-[#F6FAFE] text-ink hover:border-cobalt/55'
+                            }`}
                           >
                             <CompanyLogo
                               empresaId={pl.empresa_id}
@@ -2084,10 +2032,9 @@ export function ArgentinaMapExplorer({
                     {productHref && (
                       <a
                         href={productHref}
-                        className="bencho-press inline-flex shrink-0 items-center gap-1.5 rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
+                        className="bencho-press inline-flex shrink-0 items-center rounded-sm border border-cobalt/35 bg-[#EBF4FC] px-4 py-2.5 text-[13px] font-medium text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                       >
-                        <span>3D y PFD</span>
-                        <ArrowRight className="h-3.5 w-3.5" />
+                        3D y PFD
                       </a>
                     )}
                   </div>
@@ -2095,129 +2042,119 @@ export function ArgentinaMapExplorer({
               );
             })()}
 
-            {/* Tooltip flotante al hover (solo modo 2D desktop) */}
+            {/* Tarjeta flotante contextual fiel al boceto (solo desktop 2D) */}
             <AnimatePresence>
               {!is3D && tooltip && hoveredData && (
                 <motion.div
                   key={`${hoveredData.provincia.provincia_id}-${tooltip.departamentoId ?? 'prov'}`}
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+                  initial={{ opacity: 0, scale: 0.96, y: 3 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.14, ease: [0.23, 1, 0.32, 1] }}
                   style={{
                     left: Math.min(
-                      tooltip.x + 16,
-                      (mapViewportRef.current?.clientWidth ?? 480) - 240
+                      tooltip.x + 18,
+                      (mapViewportRef.current?.clientWidth ?? 600) - (selectedData ? 660 : 250)
                     ),
-                    top: Math.max(tooltip.y - 16, 56),
+                    top: Math.max(tooltip.y - 24, 24),
                   }}
-                  className="pointer-events-none absolute z-30 hidden w-56 rounded-md border border-cobalt/35 bg-[#0C1D33]/96 px-3.5 py-3 text-white shadow-lg sm:block"
+                  className="atlas-surface-panel pointer-events-none absolute z-30 hidden w-56 rounded-xl bg-white px-4 py-3 text-ink sm:block"
                 >
-                  <p className="text-[13px] font-medium leading-snug text-white">
+                  <p className="text-[14.5px] font-semibold leading-snug text-ink">
                     {tooltip.plantaNombre ??
                       (hoveredDeptData
-                        ? `${hoveredDeptData.departamento.nombre} (${hoveredDeptData.provincia.nombre})`
+                        ? hoveredDeptData.departamento.nombre
                         : hoveredData.provincia.nombre)}
                   </p>
                   {tooltip.plantaDetalle ? (
-                    <p className="mt-1 text-[13px] text-white/80 tabular-nums">
+                    <p className="mt-1 text-[13px] text-ink-muted tabular-nums">
                       {tooltip.plantaDetalle}
                     </p>
                   ) : hoveredDeptData ? (
-                    <div className="mt-1.5 space-y-1 text-[13px] text-white/80">
-                      <p className="font-medium text-white/95">
-                        {TIPO_ZONA_LABEL[hoveredDeptData.departamento.tipo_zona]} · Cód.{' '}
-                        {hoveredDeptData.departamento.departamento_id}
+                    <div className="mt-1 space-y-1 text-[13px] text-ink-muted tabular-nums">
+                      <p>
+                        {hoveredDeptData.plantas.length}{' '}
+                        {hoveredDeptData.plantas.length === 1 ? 'planta' : 'plantas'} ·{' '}
+                        {TIPO_ZONA_LABEL[hoveredDeptData.departamento.tipo_zona]}
                       </p>
-                      <p className="truncate text-white/75">
-                        {hoveredDeptData.plantas.length > 0
-                          ? `${hoveredDeptData.plantas.length} ${hoveredDeptData.plantas.length === 1 ? 'planta registrada' : 'plantas registradas'}`
-                          : 'Sin plantas georreferenciadas'}
-                      </p>
-                    </div>
-                  ) : hoveredData.dominante ? (
-                    <div className="mt-1.5 flex items-center gap-2 text-[13px] text-white/80">
-                      <span
-                        className="h-2 w-2 shrink-0 rounded-full"
-                        style={{
-                          backgroundColor: getCategoryAccent(hoveredData.dominante.categoria),
-                        }}
-                      />
-                      <span className="truncate">
-                        {hoveredData.dominante.nombre}
-                        {hoveredData.secundarios.length > 0
-                          ? ` (+${hoveredData.secundarios.length})`
-                          : ''}
-                      </span>
+                      <p className="pt-0.5 font-medium text-cobalt">Abrir detalle →</p>
                     </div>
                   ) : (
-                    <p className="mt-1 text-[13px] text-white/65">Sin datos cargados</p>
+                    <div className="mt-1 space-y-1.5 text-[13px] text-ink-muted tabular-nums">
+                      <p>
+                        {hoveredData.plantas.length}{' '}
+                        {hoveredData.plantas.length === 1 ? 'planta' : 'plantas'} ·{' '}
+                        {hoveredData.departamentosConfiables.length}{' '}
+                        {hoveredData.departamentosConfiables.length === 1 ? 'depto' : 'deptos'}
+                      </p>
+                      <p className="font-medium text-cobalt">Ver detalle →</p>
+                    </div>
                   )}
                 </motion.div>
               )}
             </AnimatePresence>
-
-            {/* Leyenda en la base del mapa (desktop completa, mobile ultra-compacta) */}
-            <div className="hidden flex-wrap items-center justify-between gap-3 border-t border-rule bg-stone-surface px-4 py-2.5 text-[13px] text-ink-muted sm:flex">
-              <div className="flex flex-wrap items-center gap-5">
-                <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 rounded-xs border border-ink bg-[#F8F8F5]" />
-                  Con cadenas activas
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 rounded-xs border border-rule bg-[#EFEFED]" />
-                  Sin datos cargados
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 rounded-xs border border-cobalt bg-cobalt/35" />
-                  Depto con datos ({departamentosData.length})
-                </span>
-                <span className="inline-flex items-center gap-2">
-                  <span className="inline-block h-3 w-3 rounded-xs bg-cobalt ring-1 ring-ink/20" />
-                  Emblema de fábrica al acercar
-                </span>
-              </div>
-              <span className="tabular-nums">Fuente cartográfica: Instituto Geográfico Nacional (IGN)</span>
-            </div>
-            <div className="flex items-center justify-between border-t border-rule bg-stone-surface px-4 py-2 text-[11.5px] text-ink-muted tabular-nums sm:hidden">
-              <span>{departamentosData.length} deptos con datos · Polos en 3D</span>
-              <span>IGN oficial</span>
-            </div>
           </div>
 
-          <div
-            ref={sidePanelAnchorRef}
-            id="panel-territorial"
-            className={`scroll-mt-20 border-t border-rule lg:relative lg:border-t-0 lg:col-span-5 xl:col-span-4 ${selectedData ? 'hidden lg:block' : 'block'
-              }`}
-          >
-            <div className="lg:absolute lg:inset-0">
-              <ProvinceSidePanel
-                selected={selectedData}
-                selectedDepartamento={selectedDeptData}
-                selectedPlantaId={selectedPlantaId}
+          {/* Guía lateral flotante tipo glass en vista nacional (margen izquierdo, libre de Argentina) */}
+          <AnimatePresence>
+            {!selectedData && (
+              <NationalMapGlassRail
+                provinciasData={provinciasData}
+                productos={productos}
                 activeProductId={activeProductId}
-                activeProductName={
-                  activeProductId
-                    ? (() => {
-                        const pr = prodById.get(activeProductId);
-                        return pr ? shortChainLabel(pr) : activeProductId;
-                      })()
-                    : null
-                }
-                onClearProductFilter={handleClearProductFilter}
-                allProvincias={provinciasData}
-                onSelectProvincia={handleSelectProvincia}
-                onSelectDepartamento={handleSelectDepartamento}
-                onSelectPlantaId={handleSelectPlantaFromPanel}
-                onZoomToSelected={handleZoomToSelected}
-                onZoomToDepartamento={handleZoomToDepartamento}
-                esEjemplo={esEjemplo}
-                geoManifest={geoManifest}
-                categoryAccent={getCategoryAccent}
+                onSelectProduct={setActiveProductId}
+                onSelectProvincia={(pid) => handleSelectProvincia(pid)}
+                onSelectPlanta={handleSelectPlanta3D}
+                fullBleed={fullBleed}
               />
-            </div>
-          </div>
+            )}
+          </AnimatePresence>
+
+          {/* Hoja lateral flotante tipo glass en desktop (emerge al seleccionar una provincia) */}
+          <AnimatePresence>
+            {selectedData && (
+              <motion.aside
+                key="desktop-province-drawer"
+                ref={sidePanelAnchorRef}
+                id="panel-territorial"
+                aria-label={`Detalle territorial de ${selectedData.provincia.nombre}`}
+                initial={{ x: 36, opacity: 0, scale: 0.985 }}
+                animate={{ x: 0, opacity: 1, scale: 1 }}
+                exit={{ x: 36, opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+                className={`atlas-map-glass absolute bottom-4 right-4 z-30 hidden w-[404px] flex-col overflow-hidden rounded-[22px] lg:flex xl:w-[432px] ${
+                  fullBleed ? 'top-[76px]' : 'top-4'
+                }`}
+              >
+                <ProvinceSidePanel
+                  selected={selectedData}
+                  selectedDepartamento={selectedDeptData}
+                  selectedPlantaId={selectedPlantaId}
+                  activeProductId={activeProductId}
+                  activeProductName={
+                    activeProductId
+                      ? (() => {
+                          const pr = prodById.get(activeProductId);
+                          return pr ? shortChainLabel(pr) : activeProductId;
+                        })()
+                      : null
+                  }
+                  onClearProductFilter={handleClearProductFilter}
+                  allProvincias={provinciasData}
+                  onSelectProvincia={handleSelectProvincia}
+                  onSelectDepartamento={handleSelectDepartamento}
+                  onSelectPlantaId={handleSelectPlantaFromPanel}
+                  onZoomToSelected={handleZoomToSelected}
+                  onZoomToDepartamento={handleZoomToDepartamento}
+                  esEjemplo={esEjemplo}
+                  geoManifest={geoManifest}
+                  categoryAccent={getCategoryAccent}
+                  glassSurface
+                  onCloseDrawer={resetView}
+                />
+              </motion.aside>
+            )}
+          </AnimatePresence>
         </div>
       </div>
 

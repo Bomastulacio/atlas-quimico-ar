@@ -39,6 +39,18 @@ export const AlertCircle = createAtlasIcon(() => (
   </>
 ));
 
+export const ArrowDown = createAtlasIcon(() => (
+  <>
+    <path d="M12 5v13.5M7 13.5l5 5 5-5" />
+  </>
+));
+
+export const ArrowUp = createAtlasIcon(() => (
+  <>
+    <path d="M12 19V5.5M7 10.5l5-5 5 5" />
+  </>
+));
+
 export const ArrowDownToLine = createAtlasIcon(() => (
   <>
     <path d="M12 4v11M8 11.5L12 15.5l4-4M5 19.5h14" />

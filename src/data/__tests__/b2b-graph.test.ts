@@ -1,9 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { getB2BNetworkGraphData } from '../index';
+import { getB2BNetworkGraphData, getEmpresas } from '../index';
 import {
   B2B_CLUSTER_TABS,
   computeClusterLayout,
   computeEgoLayout,
+  shortCompanyLabel,
   type PositionedNode,
 } from '../../lib/b2bGraphLayout';
 
@@ -108,6 +109,21 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
           ).toBe(false);
         }
       }
+    }
+  });
+
+  it('shortCompanyLabel limpia sufijos societarios argentinos sin dejar restos pegados al nombre', () => {
+    const empresas = getEmpresas();
+    expect(shortCompanyLabel('Petroquímica Cuyo S.A.I.C. (Petrocuyo)')).toBe('Petroquímica Cuyo');
+    expect(shortCompanyLabel('Unitán S.A.I.C.A.')).toBe('Unitán');
+    expect(shortCompanyLabel('YPF S.A.')).toBe('YPF');
+    expect(shortCompanyLabel('Buyatti S.A.I.C.A.')).toBe('Buyatti');
+    expect(shortCompanyLabel('Boortmalt Argentina S.A.U.')).toBe('Boortmalt Argentina');
+    for (const emp of empresas) {
+      const label = shortCompanyLabel(emp.razon_social);
+      expect(label, `Sufijo roto en ${emp.razon_social} -> ${label}`).not.toMatch(
+        /[a-záéíóúñ](?:I\.C\.|A\.I\.|C\.A\.F\.I\.|C\.I\.F\.A\.|I\.F\.|A\.|U\.)$/
+      );
     }
   });
 });

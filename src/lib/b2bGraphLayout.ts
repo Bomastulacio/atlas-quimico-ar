@@ -155,7 +155,7 @@ export function shortCompanyLabel(razonSocial: string): string {
   const cleaned = razonSocial
     .replace(/\s*\([^)]*\)\s*/g, ' ')
     .replace(
-      /,?\s+(S\.A\.I\.C\.A\.|S\.A\.I\.F\.C\.|S\.A\.I\.C\.|S\.A\.U\.|S\.R\.L\.|S\.A\.|S\.L\.|C\.I\.A\.S\.A\.|LTDA\.?)\b/gi,
+      /,?\s+(?:S\.A\.I\.C\.A\.\s*y\s*G\.|S\.A\.C\.I\.F\.A\.|S\.A\.I\.C\.I\.F\.|S\.A\.C\.A\.F\.I\.|S\.A\.I\.C\.A\.|S\.A\.I\.F\.C\.|S\.A\.I\.C\.|S\.A\.A\.I\.|S\.A\.U\.|S\.R\.L\.|S\.A\.|S\.C\.L\.|S\.L\.|C\.I\.A\.S\.A\.|LTDA\.?|PTY\.?\s*LIMITED)(?=$|[\s,.)])/gi,
       ''
     )
     .replace(/,\s*$/g, '')

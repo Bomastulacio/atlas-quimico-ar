@@ -21,19 +21,20 @@ import { CompanyLogo } from './CompanyLogo';
 
 export type PlantaConEmpresaReal = Planta & { empresaNombre: string | null };
 
-export interface DepartmentRealMapStageProps {
-  departamento: MapaDepartamentoResumen;
-  departamentosGeo: DepartamentosFeatureCollection;
-  provinceShard: ProvinceShardCollection | null;
-  plantas: PlantaConEmpresaReal[];
-  productos: Producto[];
-  selectedPlantaId: string | null;
-  activeProductId: string | null;
-  onSelectPlanta: (planta: PlantaConEmpresaReal) => void;
-  onBackToProvincia: () => void;
-  onBackToNacional: () => void;
-  onSwitchTo3DRelief: () => void;
-}
+                                                                    export interface DepartmentRealMapStageProps {
+                                                                      fullBleed?: boolean;
+                                                                      departamento: MapaDepartamentoResumen;
+                                                                      departamentosGeo: DepartamentosFeatureCollection;
+                                                                      provinceShard: ProvinceShardCollection | null;
+                                                                      plantas: PlantaConEmpresaReal[];
+                                                                      productos: Producto[];
+                                                                      selectedPlantaId: string | null;
+                                                                      activeProductId: string | null;
+                                                                      onSelectPlanta: (planta: PlantaConEmpresaReal) => void;
+                                                                      onBackToProvincia: () => void;
+                                                                      onBackToNacional: () => void;
+                                                                      onSwitchTo3DRelief: () => void;
+                                                                    }
 
 type BaseMapLayer = 'mapa' | 'satelite';
 
@@ -165,21 +166,22 @@ function tileUrl(layer: BaseMapLayer, z: number, x: number, y: number): string {
   return `https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/${z}/${y}/${x}`;
 }
 
-export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
-  departamento,
-  departamentosGeo,
-  provinceShard,
-  plantas,
-  productos,
-  selectedPlantaId,
-  activeProductId,
-  onSelectPlanta,
-  onBackToProvincia,
-  onBackToNacional,
-  onSwitchTo3DRelief,
-}: DepartmentRealMapStageProps) {
-  const stageRef = useRef<HTMLDivElement | null>(null);
-  const initialMeasuredRef = useRef(false);
+                                                                    export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
+                                                                      fullBleed = false,
+                                                                      departamento,
+                                                                      departamentosGeo,
+                                                                      provinceShard,
+                                                                      plantas,
+                                                                      productos,
+                                                                      selectedPlantaId,
+                                                                      activeProductId,
+                                                                      onSelectPlanta,
+                                                                      onBackToProvincia,
+                                                                      onBackToNacional,
+                                                                      onSwitchTo3DRelief,
+                                                                    }: DepartmentRealMapStageProps) {
+                                                                      const stageRef = useRef<HTMLDivElement | null>(null);
+                                                                      const initialMeasuredRef = useRef(false);
 
   const [stageSize, setStageSize] = useState({ w: 920, h: 680 });
   const [isCoarsePointer, setIsCoarsePointer] = useState(false);
@@ -687,12 +689,12 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
     // Priorizar la planta seleccionada para que nunca se mueva de su mejor lugar
     raw.sort((a, b) => Number(b.isSelected) - Number(a.isSelected));
 
-    const cxAvg = raw.reduce((s, m) => s + m.ax, 0) / Math.max(1, raw.length);
-    const cyAvg = raw.reduce((s, m) => s + m.ay, 0) / Math.max(1, raw.length);
-    const isCompactStage = stageSize.w < 540;
-    const minY = isCompactStage ? 36 : 92;
-    const maxY = stageSize.h - (isCompactStage ? 74 : 64);
-    const rightGutter = isCompactStage ? 48 : 56;
+                                                                        const cxAvg = raw.reduce((s, m) => s + m.ax, 0) / Math.max(1, raw.length);
+                                                                        const cyAvg = raw.reduce((s, m) => s + m.ay, 0) / Math.max(1, raw.length);
+                                                                        const isCompactStage = stageSize.w < 540;
+                                                                        const minY = isCompactStage ? 36 : 92;
+                                                                        const maxY = stageSize.h - (isCompactStage ? 74 : 64);
+                                                                        const rightGutter = isCompactStage ? 48 : stageSize.w >= 1024 ? 492 : 56;
 
     const placedBoxes: Array<{ x0: number; y0: number; x1: number; y1: number }> = [];
 
@@ -787,34 +789,34 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
     else void document.exitFullscreen?.();
   };
 
-  return (
-    <div className="flex w-full flex-col">
-      {/* Barra superior estática en móvil (< sm): elimina cualquier colisión entre botones HUD y pines */}
-      <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-rule bg-stone-surface px-2.5 py-2 sm:hidden">
-        <div className="flex flex-wrap items-center gap-1.5">
-          <button
-            type="button"
-            onClick={onBackToNacional}
-            className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-2 py-1 text-[11.5px] font-medium text-white shadow-2xs"
-          >
-            ← País
-          </button>
-          <button
-            type="button"
-            onClick={onBackToProvincia}
-            className="bencho-press cursor-pointer rounded-sm border border-rule bg-white px-2 py-1 text-[11.5px] font-medium text-ink shadow-2xs"
-          >
-            ← {departamento.provincia.nombre}
-          </button>
-          <button
-            type="button"
-            onClick={onSwitchTo3DRelief}
-            className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-sm border border-rule bg-white px-2 py-1 text-[11.5px] font-medium text-ink shadow-2xs"
-          >
-            <Box className="h-3 w-3" />
-            <span>Relieve 3D</span>
-          </button>
-        </div>
+                                                                      return (
+                                                                        <div className={fullBleed ? 'flex h-full w-full flex-col' : 'flex w-full flex-col'}>
+                                                                          {/* Barra superior estática en móvil (< sm): elimina cualquier colisión entre botones HUD y pines */}
+                                                                          <div className="flex flex-wrap items-center justify-between gap-1.5 border-b border-rule bg-stone-surface px-2.5 py-2 sm:hidden">
+                                                                            <div className="flex flex-wrap items-center gap-1.5">
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={onBackToNacional}
+                                                                                className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-2 py-1 text-[11.5px] font-medium text-white shadow-2xs"
+                                                                              >
+                                                                                ← País
+                                                                              </button>
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={onBackToProvincia}
+                                                                                className="bencho-press cursor-pointer rounded-sm border border-rule bg-white px-2 py-1 text-[11.5px] font-medium text-ink shadow-2xs"
+                                                                              >
+                                                                                ← {departamento.provincia.nombre}
+                                                                              </button>
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={onSwitchTo3DRelief}
+                                                                                className="bencho-press inline-flex cursor-pointer items-center gap-1 rounded-sm border border-rule bg-white px-2 py-1 text-[11.5px] font-medium text-ink shadow-2xs"
+                                                                              >
+                                                                                <Box className="h-3 w-3" />
+                                                                                <span>Relieve 3D</span>
+                                                                              </button>
+                                                                            </div>
 
         <div className="flex items-center gap-1.5">
           <div
@@ -868,58 +870,61 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
         </div>
       </div>
 
-      <div
-        ref={stageRef}
-        onPointerDown={onPointerDown}
-        onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
-        className={`relative w-full overflow-hidden select-none ${
-          layer === 'satelite' ? 'bg-[#161B22]' : 'bg-[#DFE4EA]'
-        } ${isFullscreen ? 'h-[100dvh]' : 'h-[420px] sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'} ${
-          isDragging ? 'cursor-grabbing' : 'cursor-grab'
-        }`}
-        style={{ touchAction: isCoarsePointer ? 'pan-y' : 'none' }}
-      >
-        {/* Capa cartográfica real + límite oficial IGN en perspectiva 3D/2D */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0"
-          style={{
-            transform: `perspective(${PERSPECTIVE_PX}px) rotateX(${tiltDeg.toFixed(2)}deg)`,
-            transformOrigin: '0px 0px',
-          }}
-        >
-          {tiles.map((t) =>
-            failedTileKeys.has(t.key) ? null : (
-              <img
-                key={t.key}
-                src={t.url}
-                alt=""
-                width={TILE_SIZE}
-                height={TILE_SIZE}
-                draggable={false}
-                loading="eager"
-                decoding="async"
-                onError={() =>
-                  setFailedTileKeys((prev) => {
-                    if (prev.has(t.key)) return prev;
-                    const next = new Set(prev);
-                    next.add(t.key);
-                    return next;
-                  })
-                }
-                style={{
-                  position: 'absolute',
-                  left: `${t.left.toFixed(2)}px`,
-                  top: `${t.top.toFixed(2)}px`,
-                  width: `${t.size.toFixed(2)}px`,
-                  height: `${t.size.toFixed(2)}px`,
-                  maxWidth: 'none',
-                }}
-              />
-            )
-          )}
+                                                                          <div
+                                                                            ref={stageRef}
+                                                                            onPointerDown={onPointerDown}
+                                                                            onPointerMove={onPointerMove}
+                                                                            onPointerUp={endDrag}
+                                                                            onPointerCancel={endDrag}
+                                                                            className={`relative w-full overflow-hidden select-none ${layer === 'satelite' ? 'bg-[#161B22]' : 'bg-[#DFE4EA]'
+                                                                              } ${isFullscreen
+                                                                                ? 'h-[100dvh]'
+                                                                                : fullBleed
+                                                                                  ? 'h-[420px] sm:h-full'
+                                                                                  : 'h-[420px] sm:h-[600px] lg:h-[min(660px,calc(100dvh-235px))]'
+                                                                              } ${isDragging ? 'cursor-grabbing' : 'cursor-grab'
+                                                                              }`}
+                                                                            style={{ touchAction: isCoarsePointer ? 'pan-y' : 'none' }}
+                                                                          >
+                                                                            {/* Capa cartográfica real + límite oficial IGN en perspectiva 3D/2D */}
+                                                                            <div
+                                                                              aria-hidden="true"
+                                                                              className="pointer-events-none absolute left-1/2 top-1/2 h-0 w-0"
+                                                                              style={{
+                                                                                transform: `perspective(${PERSPECTIVE_PX}px) rotateX(${tiltDeg.toFixed(2)}deg)`,
+                                                                                transformOrigin: '0px 0px',
+                                                                              }}
+                                                                            >
+                                                                              {tiles.map((t) =>
+                                                                                failedTileKeys.has(t.key) ? null : (
+                                                                                  <img
+                                                                                    key={t.key}
+                                                                                    src={t.url}
+                                                                                    alt=""
+                                                                                    width={TILE_SIZE}
+                                                                                    height={TILE_SIZE}
+                                                                                    draggable={false}
+                                                                                    loading="eager"
+                                                                                    decoding="async"
+                                                                                    onError={() =>
+                                                                                      setFailedTileKeys((prev) => {
+                                                                                        if (prev.has(t.key)) return prev;
+                                                                                        const next = new Set(prev);
+                                                                                        next.add(t.key);
+                                                                                        return next;
+                                                                                      })
+                                                                                    }
+                                                                                    style={{
+                                                                                      position: 'absolute',
+                                                                                      left: `${t.left.toFixed(2)}px`,
+                                                                                      top: `${t.top.toFixed(2)}px`,
+                                                                                      width: `${t.size.toFixed(2)}px`,
+                                                                                      height: `${t.size.toFixed(2)}px`,
+                                                                                      maxWidth: 'none',
+                                                                                    }}
+                                                                                  />
+                                                                                )
+                                                                              )}
 
         {deptBoundaryPath && (
           <svg
@@ -1027,14 +1032,8 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
               eager
             />
             <span className="flex flex-col leading-tight">
-              <span className="flex items-center gap-1.5 whitespace-nowrap">
-                <span
-                  className="h-1.5 w-1.5 shrink-0 rounded-full"
-                  style={{ backgroundColor: m.accent }}
-                />
-                <span className="text-[11.5px] font-semibold tracking-[-0.01em]">
-                  {m.empresaLabel}
-                </span>
+              <span className="whitespace-nowrap text-[11.5px] font-semibold tracking-[-0.01em]">
+                {m.empresaLabel}
               </span>
               <span
                 className={`mt-0.5 whitespace-nowrap text-[10px] font-medium ${
@@ -1048,46 +1047,47 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
         ))}
       </div>
 
-      {/* Cabecera flotante unificada en desktop (sm+): contexto + navegación + capas sin solaparse */}
-      <div
-        onPointerDown={(e) => e.stopPropagation()}
-        className="pointer-events-none absolute inset-x-4 top-3.5 z-20 hidden items-start justify-between gap-3 sm:flex"
-      >
-        <div className="pointer-events-auto flex flex-col items-start gap-1.5">
-          <div className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] text-ink shadow-xs">
-            <span className="font-medium text-ink">{departamento.provincia.nombre}</span>
-            <span className="text-ink-muted">·</span>
-            <span className="font-semibold text-ink">{departamento.departamento.nombre}</span>
-            <span className="text-ink-muted">·</span>
-            <span className="font-medium text-cobalt tabular-nums">
-              {activeList.length} {activeList.length === 1 ? 'fábrica' : 'fábricas'}
-            </span>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            <button
-              type="button"
-              onClick={onBackToNacional}
-              className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-2.5 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-ink"
-            >
-              ← Volver al país
-            </button>
-            <button
-              type="button"
-              onClick={onBackToProvincia}
-              className="bencho-press cursor-pointer rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
-            >
-              ← {departamento.provincia.nombre}
-            </button>
-            <button
-              type="button"
-              onClick={onSwitchTo3DRelief}
-              className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:text-cobalt"
-            >
-              <Box className="h-3.5 w-3.5" />
-              <span>Ver relieve 3D</span>
-            </button>
-          </div>
-        </div>
+                                                                            {/* Cabecera flotante unificada en desktop (sm+): contexto + navegación + capas sin solaparse */}
+                                                                            <div
+                                                                              onPointerDown={(e) => e.stopPropagation()}
+                                                                              className={`pointer-events-none absolute left-4 right-4 z-20 hidden items-start justify-between gap-3 sm:flex lg:right-[436px] xl:right-[464px] ${fullBleed ? 'top-[80px]' : 'top-3.5'
+                                                                                }`}
+                                                                            >
+                                                                              <div className="pointer-events-auto flex flex-col items-start gap-1.5">
+                                                                                <div className="inline-flex items-center gap-1.5 rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] text-ink shadow-xs">
+                                                                                  <span className="font-medium text-ink">{departamento.provincia.nombre}</span>
+                                                                                  <span className="text-ink-muted">·</span>
+                                                                                  <span className="font-semibold text-ink">{departamento.departamento.nombre}</span>
+                                                                                  <span className="text-ink-muted">·</span>
+                                                                                  <span className="font-medium text-cobalt tabular-nums">
+                                                                                    {activeList.length} {activeList.length === 1 ? 'fábrica' : 'fábricas'}
+                                                                                  </span>
+                                                                                </div>
+                                                                                <div className="flex flex-wrap items-center gap-1.5">
+                                                                                  <button
+                                                                                    type="button"
+                                                                                    onClick={onBackToNacional}
+                                                                                    className="bencho-press cursor-pointer rounded-sm border border-cobalt bg-cobalt px-2.5 py-1 text-[12px] font-medium text-white shadow-xs transition-colors duration-150 hover:bg-ink"
+                                                                                  >
+                                                                                    ← Volver al país
+                                                                                  </button>
+                                                                                  <button
+                                                                                    type="button"
+                                                                                    onClick={onBackToProvincia}
+                                                                                    className="bencho-press cursor-pointer rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white"
+                                                                                  >
+                                                                                    ← {departamento.provincia.nombre}
+                                                                                  </button>
+                                                                                  <button
+                                                                                    type="button"
+                                                                                    onClick={onSwitchTo3DRelief}
+                                                                                    className="bencho-press inline-flex cursor-pointer items-center gap-1.5 rounded-sm border border-rule bg-stone-surface/95 px-2.5 py-1 text-[12px] font-medium text-ink shadow-xs transition-colors duration-150 hover:border-ink hover:text-cobalt"
+                                                                                  >
+                                                                                    <Box className="h-3.5 w-3.5" />
+                                                                                    <span>Ver relieve 3D</span>
+                                                                                  </button>
+                                                                                </div>
+                                                                              </div>
 
         <div className="pointer-events-auto flex flex-wrap items-center justify-end gap-2">
           <div
@@ -1145,73 +1145,72 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
         </div>
       </div>
 
-      {/* Controles laterales derechos compactos (caben siempre en h-[420px] sin recortes) */}
-      <div
-        onPointerDown={(e) => e.stopPropagation()}
-        className="absolute right-2.5 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 sm:right-3.5 sm:gap-1.5"
-      >
-        <button
-          type="button"
-          onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom + 0.85, MIN_ZOOM, MAX_ZOOM) }))}
-          aria-label="Acercar mapa real"
-          title="Acercar"
-          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
-        >
-          <Plus className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom - 0.85, MIN_ZOOM, MAX_ZOOM) }))}
-          aria-label="Alejar mapa real"
-          title="Alejar"
-          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
-        >
-          <Minus className="h-4 w-4" />
-        </button>
-        <button
-          type="button"
-          onClick={() => setCam(computeFitView(activeList, stageSize.w, stageSize.h))}
-          aria-label="Encuadrar todas las fábricas del departamento"
-          title="Encuadrar fábricas"
-          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
-        >
-          <Crosshair className="h-4 w-4" />
-        </button>
-        {!isCoarsePointer && (
-          <button
-            type="button"
-            aria-label={wheelUnlocked ? 'Desactivar zoom directo con rueda' : 'Activar zoom directo con rueda'}
-            aria-pressed={wheelUnlocked}
-            onClick={() => setWheelUnlocked((v) => !v)}
-            title={wheelUnlocked ? 'Rueda libre activa (Esc libera)' : 'Activar zoom directo con rueda'}
-            className={`bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border text-[10px] font-semibold shadow-xs transition-colors duration-150 sm:h-9 sm:w-9 ${
-              wheelUnlocked
-                ? 'border-cobalt bg-cobalt text-white'
-                : 'border-rule bg-stone-surface/95 text-ink hover:bg-ink hover:text-white'
-            }`}
-          >
-            Z
-          </button>
-        )}
-        <button
-          type="button"
-          onClick={toggleFullscreen}
-          aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Ver mapa en pantalla completa'}
-          title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
-          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
-        >
-          {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
-        </button>
-        <button
-          type="button"
-          onClick={onBackToProvincia}
-          aria-label="Volver al relieve provincial"
-          title="Volver a la provincia"
-          className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-ink bg-ink text-white shadow-xs transition-colors duration-150 hover:bg-cobalt sm:h-9 sm:w-9"
-        >
-          <RotateCcw className="h-4 w-4" />
-        </button>
-      </div>
+                                                                            {/* Controles laterales derechos compactos (caben siempre en h-[420px] sin recortes) */}
+                                                                            <div
+                                                                              onPointerDown={(e) => e.stopPropagation()}
+                                                                              className="absolute right-2.5 top-1/2 z-20 flex -translate-y-1/2 flex-col gap-1 sm:right-3.5 sm:gap-1.5 lg:right-[436px] xl:right-[464px]"
+                                                                            >
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom + 0.85, MIN_ZOOM, MAX_ZOOM) }))}
+                                                                                aria-label="Acercar mapa real"
+                                                                                title="Acercar"
+                                                                                className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
+                                                                              >
+                                                                                <Plus className="h-4 w-4" />
+                                                                              </button>
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={() => setCam((c) => ({ ...c, zoom: clamp(c.zoom - 0.85, MIN_ZOOM, MAX_ZOOM) }))}
+                                                                                aria-label="Alejar mapa real"
+                                                                                title="Alejar"
+                                                                                className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
+                                                                              >
+                                                                                <Minus className="h-4 w-4" />
+                                                                              </button>
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={() => setCam(computeFitView(activeList, stageSize.w, stageSize.h))}
+                                                                                aria-label="Encuadrar todas las fábricas del departamento"
+                                                                                title="Encuadrar fábricas"
+                                                                                className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
+                                                                              >
+                                                                                <Crosshair className="h-4 w-4" />
+                                                                              </button>
+                                                                              {!isCoarsePointer && (
+                                                                                <button
+                                                                                  type="button"
+                                                                                  aria-label={wheelUnlocked ? 'Desactivar zoom directo con rueda' : 'Activar zoom directo con rueda'}
+                                                                                  aria-pressed={wheelUnlocked}
+                                                                                  onClick={() => setWheelUnlocked((v) => !v)}
+                                                                                  title={wheelUnlocked ? 'Rueda libre activa (Esc libera)' : 'Activar zoom directo con rueda'}
+                                                                                  className={`bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border text-[10px] font-semibold shadow-xs transition-colors duration-150 sm:h-9 sm:w-9 ${wheelUnlocked
+                                                                                    ? 'border-cobalt bg-cobalt text-white'
+                                                                                    : 'border-rule bg-stone-surface/95 text-ink hover:bg-ink hover:text-white'
+                                                                                    }`}
+                                                                                >
+                                                                                  Z
+                                                                                </button>
+                                                                              )}
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={toggleFullscreen}
+                                                                                aria-label={isFullscreen ? 'Salir de pantalla completa' : 'Ver mapa en pantalla completa'}
+                                                                                title={isFullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+                                                                                className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-rule bg-stone-surface/95 text-ink shadow-xs transition-colors duration-150 hover:bg-ink hover:text-white sm:h-9 sm:w-9"
+                                                                              >
+                                                                                {isFullscreen ? <Minimize2 className="h-4 w-4" /> : <Expand className="h-4 w-4" />}
+                                                                              </button>
+                                                                              <button
+                                                                                type="button"
+                                                                                onClick={onBackToProvincia}
+                                                                                aria-label="Volver al relieve provincial"
+                                                                                title="Volver a la provincia"
+                                                                                className="bencho-press flex h-8 w-8 cursor-pointer items-center justify-center rounded-sm border border-ink bg-ink text-white shadow-xs transition-colors duration-150 hover:bg-cobalt sm:h-9 sm:w-9"
+                                                                              >
+                                                                                <RotateCcw className="h-4 w-4" />
+                                                                              </button>
+                                                                            </div>
 
       {wheelHint && !isCoarsePointer && (
         <div className="pointer-events-none absolute bottom-14 left-1/2 z-30 -translate-x-1/2 rounded-md border border-ink bg-ink/94 px-3 py-1.5 text-[12px] font-medium text-white shadow-md">
@@ -1219,29 +1218,29 @@ export const DepartmentRealMapStage = memo(function DepartmentRealMapStage({
         </div>
       )}
 
-      {/* Telemetría inferior: escala métrica + coordenadas + atribución cartográfica */}
-      <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums sm:bottom-3 sm:left-3.5 sm:right-3.5">
-        <div className="inline-flex items-center gap-2.5 rounded-sm border border-rule bg-stone-surface/94 px-2 py-1 text-ink shadow-2xs sm:gap-3 sm:px-2.5">
-          <span className="inline-flex items-center gap-1.5 font-medium">
-            <span
-              className="inline-block h-1.5 border-b-2 border-l border-r border-ink"
-              style={{ width: `${scaleBar.widthPx}px` }}
-            />
-            <span>{scaleBar.label}</span>
-          </span>
-          <span className="hidden text-rule-strong/35 sm:inline">|</span>
-          <span className="hidden text-ink-muted sm:inline">
-            {selectedPlant
-              ? `${shortEmpresa(selectedPlant)}: ${selectedPlant.lat.toFixed(4)}, ${selectedPlant.lon.toFixed(4)}`
-              : `Coord. ${centerLat.toFixed(4)}, ${centerLon.toFixed(4)}`}
-          </span>
-          {isCoarsePointer && (
-            <>
-              <span className="text-rule-strong/35">|</span>
-              <span className="text-[10.5px] text-ink-muted">2 dedos: mover y zoom</span>
-            </>
-          )}
-        </div>
+                                                                            {/* Telemetría inferior: escala métrica + coordenadas + atribución cartográfica */}
+                                                                            <div className="pointer-events-none absolute bottom-2.5 left-2.5 right-2.5 z-20 flex flex-wrap items-center justify-between gap-2 text-[11px] tabular-nums sm:bottom-3 sm:left-3.5 sm:right-3.5 lg:right-[436px] xl:right-[464px]">
+                                                                              <div className="inline-flex items-center gap-2.5 rounded-sm border border-rule bg-stone-surface/94 px-2 py-1 text-ink shadow-2xs sm:gap-3 sm:px-2.5">
+                                                                                <span className="inline-flex items-center gap-1.5 font-medium">
+                                                                                  <span
+                                                                                    className="inline-block h-1.5 border-b-2 border-l border-r border-ink"
+                                                                                    style={{ width: `${scaleBar.widthPx}px` }}
+                                                                                  />
+                                                                                  <span>{scaleBar.label}</span>
+                                                                                </span>
+                                                                                <span className="hidden text-rule-strong/35 sm:inline">|</span>
+                                                                                <span className="hidden text-ink-muted sm:inline">
+                                                                                  {selectedPlant
+                                                                                    ? `${shortEmpresa(selectedPlant)}: ${selectedPlant.lat.toFixed(4)}, ${selectedPlant.lon.toFixed(4)}`
+                                                                                    : `Coord. ${centerLat.toFixed(4)}, ${centerLon.toFixed(4)}`}
+                                                                                </span>
+                                                                                {isCoarsePointer && (
+                                                                                  <>
+                                                                                    <span className="text-rule-strong/35">|</span>
+                                                                                    <span className="text-[10.5px] text-ink-muted">2 dedos: mover y zoom</span>
+                                                                                  </>
+                                                                                )}
+                                                                              </div>
 
         <div className="hidden rounded-sm border border-rule bg-stone-surface/94 px-2 py-1 text-[10.5px] text-ink-muted shadow-2xs sm:block sm:px-2.5 sm:text-[11px]">
           {layer === 'satelite' ? '© Esri World Imagery' : '© Esri · OpenStreetMap'} · IGN

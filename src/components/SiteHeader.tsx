@@ -18,7 +18,7 @@ import { CompanyLogo } from './CompanyLogo';
 import { ProductIcon } from './ProductIcon';
 
 interface SiteHeaderProps {
-  variant?: 'hero' | 'solid';
+  variant?: 'hero' | 'hero-light' | 'solid';
   searchItems: SearchIndexItem[];
   currentPath?: string;
 }
@@ -88,32 +88,57 @@ export function SiteHeader({
 
   const isDarkSurface = variant === 'hero' && headerTone !== 'solid' && !mobileMenuOpen;
   const isHeroGlass = variant === 'hero' && headerTone === 'hero-glass' && !mobileMenuOpen;
+  const isLightTop = variant === 'hero-light' && headerTone === 'top' && !mobileMenuOpen;
 
   // Sincroniza la barra de estado de iOS Safari / Android Chrome con la superficie superior activa
   useEffect(() => {
     const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!meta) return;
-    meta.content = isDarkSurface ? '#0d1117' : '#ffffff';
-  }, [isDarkSurface]);
+    meta.content = isDarkSurface ? '#0d1117' : isLightTop ? '#f5f9fd' : '#ffffff';
+  }, [isDarkSurface, isLightTop]);
 
   useEffect(() => {
-    if (variant !== 'hero') {
+    if (variant === 'solid') {
       setHeaderTone('solid');
       return;
     }
-    const onScroll = () => {
+    let heroLightOverride: boolean | null = null;
+    const syncTone = () => {
       const y = window.scrollY;
-      const heroThreshold = Math.max(window.innerHeight - 150, 380);
+      if (variant === 'hero-light') {
+        const next: 'top' | 'solid' = y > 24 ? 'solid' : 'top';
+        setHeaderTone((prev) => (prev === next ? prev : next));
+        return;
+      }
+      if (heroLightOverride !== null) {
+        const next: 'top' | 'hero-glass' | 'solid' = heroLightOverride
+          ? 'solid'
+          : y > 24
+            ? 'hero-glass'
+            : 'top';
+        setHeaderTone((prev) => (prev === next ? prev : next));
+        return;
+      }
+      const heroThreshold = Math.max(window.innerHeight * 0.56, 360);
       const next: 'top' | 'hero-glass' | 'solid' =
         y >= heroThreshold ? 'solid' : y > 36 ? 'hero-glass' : 'top';
       setHeaderTone((prev) => (prev === next ? prev : next));
     };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
+    const onHeroSurface = (ev: Event) => {
+      const detail = (ev as CustomEvent<{ light?: boolean }>).detail;
+      if (typeof detail?.light === 'boolean') {
+        heroLightOverride = detail.light;
+        syncTone();
+      }
+    };
+    syncTone();
+    window.addEventListener('scroll', syncTone, { passive: true });
+    window.addEventListener('resize', syncTone, { passive: true });
+    window.addEventListener('atlas:hero-surface', onHeroSurface);
     return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
+      window.removeEventListener('scroll', syncTone);
+      window.removeEventListener('resize', syncTone);
+      window.removeEventListener('atlas:hero-surface', onHeroSurface);
     };
   }, [variant]);
 
@@ -268,7 +293,8 @@ export function SiteHeader({
     );
   };
 
-  const positionClass = variant === 'hero' ? 'fixed inset-x-0 top-0' : 'sticky top-0';
+  const positionClass =
+    variant === 'hero' || variant === 'hero-light' ? 'fixed inset-x-0 top-0' : 'sticky top-0';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -278,124 +304,125 @@ export function SiteHeader({
             ? isHeroGlass
               ? 'border-b border-white/10 bg-[#0D1117]/65 text-white backdrop-blur-md'
               : 'border-b border-transparent bg-transparent text-white'
-            : 'border-b border-rule/90 bg-white/92 text-ink backdrop-blur-md shadow-[0_4px_20px_-6px_rgba(12,29,51,0.08)]'
+            : isLightTop
+              ? 'border-b border-transparent bg-transparent text-ink'
+              : 'border-b border-rule/90 bg-white/92 text-ink backdrop-blur-md shadow-[0_4px_20px_-6px_rgba(12,29,51,0.08)]'
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-3 px-4 sm:gap-4 sm:px-8 lg:px-10">
-          {/* Identidad tipográfica sobria */}
-          <a
-            href="/"
-            className="flex min-w-0 shrink-0 items-center font-display text-[16px] font-normal tracking-[-0.022em] sm:text-[18px]"
-          >
-            <span className="truncate">Atlas Químico Argentino</span>
-          </a>
-
-          {/* Navegación desktop limpia + Buscador general estilo Command Bar */}
-          <nav
-            aria-label="Navegación principal"
-            className="hidden items-center gap-5 text-[14px] md:flex"
-          >
+        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-8 lg:px-10">
+          {/* Cabecera editorial asimétrica: marca + divisor fino + 4 destinos reales a la izquierda */}
+          <div className="flex min-w-0 items-center gap-6 lg:gap-7">
             <a
-              href={currentPath === '/' ? '#mapa' : '/#mapa'}
-              className={`transition-colors duration-150 ${
-                isDarkSurface ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
-              }`}
+              href="/"
+              className="flex min-w-0 shrink-0 items-center font-display text-[16px] font-normal tracking-[-0.022em] sm:text-[18px]"
             >
-              Mapa territorial
-            </a>
-            <a
-              href={currentPath === '/' ? '#procesos' : '/#procesos'}
-              className={`transition-colors duration-150 ${
-                isDarkSurface ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
-              }`}
-            >
-              Procesos
-            </a>
-            <a
-              href={currentPath === '/' ? '#economia' : '/#economia'}
-              className={`hidden transition-colors duration-150 lg:inline-block ${
-                isDarkSurface ? 'text-white/85 hover:text-white' : 'text-ink-muted hover:text-cobalt'
-              }`}
-            >
-              Economía y red
-            </a>
-            <a
-              href="/comparar"
-              className={`transition-colors duration-150 ${
-                currentPath === '/comparar'
-                  ? isDarkSurface
-                    ? 'font-medium text-white'
-                    : 'font-medium text-cobalt'
-                  : isDarkSurface
-                    ? 'text-white/85 hover:text-white'
-                    : 'text-ink-muted hover:text-cobalt'
-              }`}
-            >
-              Comparar
-            </a>
-            <a
-              href="/empresas"
-              className={`transition-colors duration-150 ${
-                currentPath.startsWith('/empresas')
-                  ? isDarkSurface
-                    ? 'font-medium text-white'
-                    : 'font-medium text-cobalt'
-                  : isDarkSurface
-                    ? 'text-white/85 hover:text-white'
-                    : 'text-ink-muted hover:text-cobalt'
-              }`}
-            >
-              Empresas
-            </a>
-            <a
-              href="/cobertura"
-              className={`transition-colors duration-150 ${
-                currentPath === '/cobertura'
-                  ? isDarkSurface
-                    ? 'font-medium text-white'
-                    : 'font-medium text-cobalt'
-                  : isDarkSurface
-                    ? 'text-white/85 hover:text-white'
-                    : 'text-ink-muted hover:text-cobalt'
-              }`}
-            >
-              Cobertura
+              <span className="truncate">Atlas Químico Argentino</span>
             </a>
 
-            {/* Disparador general Command Palette alineado al header */}
-            <button
-              type="button"
-              onClick={() => {
-                setInstantPalette(false);
-                setSearchOpen(true);
-              }}
-              aria-label="Buscar cadenas, empresas, CUIT, provincias o plantas (Ctrl+K)"
-              className={`bencho-press inline-flex cursor-pointer items-center gap-2.5 rounded-sm border px-3.5 py-1.5 text-[13px] transition-colors duration-150 lg:min-w-[264px] lg:justify-between xl:min-w-[318px] ${
-                isDarkSurface
-                  ? 'border-white/25 bg-white/12 text-white/95 backdrop-blur-md hover:border-white/45 hover:bg-white/20'
-                  : 'border-rule bg-stone-bg/90 text-ink hover:border-cobalt/55 hover:bg-white'
+            <span
+              aria-hidden="true"
+              className={`hidden h-4 w-px md:block ${
+                isDarkSurface ? 'bg-white/25' : 'bg-ink/15'
               }`}
+            />
+
+            <nav
+              aria-label="Navegación principal"
+              className="hidden items-center gap-5 text-[13.5px] md:flex"
             >
-              <span className="inline-flex items-center gap-2.5">
-                <Search
-                  className={`h-3.5 w-3.5 shrink-0 ${isDarkSurface ? 'text-sky-light' : 'text-cobalt'}`}
-                />
-                <span className="hidden font-normal whitespace-nowrap lg:inline">
-                  Buscar cadena, empresa o región...
-                </span>
-                <span className="font-medium whitespace-nowrap lg:hidden">Buscar...</span>
-              </span>
-              <kbd
-                className={`hidden shrink-0 rounded-md px-1.5 py-0.5 font-sans text-[11px] font-medium tracking-tight xl:inline-block ${
+              <a
+                href={currentPath === '/' ? '#mapa' : '/#mapa'}
+                onClick={
+                  currentPath === '/'
+                    ? (e) => {
+                        e.preventDefault();
+                        window.dispatchEvent(
+                          new CustomEvent('atlas:focus-map', { detail: { recenter: true } })
+                        );
+                      }
+                    : undefined
+                }
+                className={`transition-colors duration-150 ${
                   isDarkSurface
-                    ? 'bg-white/15 text-white/85'
-                    : 'border border-rule bg-white text-ink-muted'
+                    ? 'text-white/82 hover:text-white'
+                    : 'text-ink-muted hover:text-cobalt'
                 }`}
               >
-                Ctrl K
-              </kbd>
-            </button>
-          </nav>
+                Mapa
+              </a>
+              <a
+                href="/empresas"
+                className={`transition-colors duration-150 ${
+                  currentPath.startsWith('/empresas')
+                    ? isDarkSurface
+                      ? 'font-medium text-white'
+                      : 'font-medium text-cobalt'
+                    : isDarkSurface
+                      ? 'text-white/82 hover:text-white'
+                      : 'text-ink-muted hover:text-cobalt'
+                }`}
+              >
+                Empresas
+              </a>
+              <a
+                href="/comparar"
+                className={`transition-colors duration-150 ${
+                  currentPath === '/comparar'
+                    ? isDarkSurface
+                      ? 'font-medium text-white'
+                      : 'font-medium text-cobalt'
+                    : isDarkSurface
+                      ? 'text-white/82 hover:text-white'
+                      : 'text-ink-muted hover:text-cobalt'
+                }`}
+              >
+                Comparar
+              </a>
+              <a
+                href="/cobertura"
+                className={`transition-colors duration-150 ${
+                  currentPath === '/cobertura'
+                    ? isDarkSurface
+                      ? 'font-medium text-white'
+                      : 'font-medium text-cobalt'
+                    : isDarkSurface
+                      ? 'text-white/82 hover:text-white'
+                      : 'text-ink-muted hover:text-cobalt'
+                }`}
+              >
+                Cobertura
+              </a>
+            </nav>
+          </div>
+
+          {/* Disparador compacto de búsqueda a la derecha (sin barra falsa gigante de plantilla SaaS) */}
+          <button
+            type="button"
+            onClick={() => {
+              setInstantPalette(false);
+              setSearchOpen(true);
+            }}
+            aria-label="Buscar cadenas, empresas, CUIT, provincias o plantas (Ctrl+K)"
+            className={`bencho-press hidden cursor-pointer items-center gap-2 rounded-sm border px-3 py-1.5 text-[13px] transition-colors duration-150 md:inline-flex ${
+              isDarkSurface
+                ? 'border-white/22 bg-white/10 text-white/92 hover:border-white/45 hover:bg-white/18'
+                : 'border-ink/14 bg-white/75 text-ink hover:border-cobalt/55 hover:bg-white'
+            }`}
+          >
+            <Search
+              className={`h-3.5 w-3.5 shrink-0 ${isDarkSurface ? 'text-sky-light' : 'text-cobalt'}`}
+            />
+            <span className="font-normal">Buscar</span>
+            <kbd
+              className={`ml-1 rounded px-1.5 py-0.5 font-mono text-[10.5px] tracking-tight ${
+                isDarkSurface
+                  ? 'bg-white/15 text-white/80'
+                  : 'border border-ink/12 bg-stone-bg text-ink-muted'
+              }`}
+            >
+              Ctrl K
+            </kbd>
+          </button>
 
           {/* Controles mobile compactos */}
           <div className="flex min-w-[132px] items-center justify-end gap-2 md:hidden">
@@ -444,24 +471,18 @@ export function SiteHeader({
                 <div className="flex flex-col gap-2 border-b border-rule pb-4 text-[15px] font-medium">
                   <a
                     href={currentPath === '/' ? '#mapa' : '/#mapa'}
-                    onClick={() => setMobileMenuOpen(false)}
+                    onClick={(e) => {
+                      setMobileMenuOpen(false);
+                      if (currentPath === '/') {
+                        e.preventDefault();
+                        window.dispatchEvent(
+                          new CustomEvent('atlas:focus-map', { detail: { recenter: true } })
+                        );
+                      }
+                    }}
                     className="py-1 text-ink hover:text-cobalt"
                   >
-                    Mapa territorial
-                  </a>
-                  <a
-                    href={currentPath === '/' ? '#procesos' : '/#procesos'}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="py-1 text-ink hover:text-cobalt"
-                  >
-                    Cadenas y procesos químicos
-                  </a>
-                  <a
-                    href={currentPath === '/' ? '#economia' : '/#economia'}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="py-1 text-ink hover:text-cobalt"
-                  >
-                    Pulso económico y red B2B
+                    Mapa
                   </a>
                   <a
                     href="/comparar"

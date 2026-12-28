@@ -1,16 +1,16 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { SiteHeader } from '@/components/SiteHeader';
-import { ArgentinaMapExplorer } from '@/components/ArgentinaMapExplorer';
+import { HeroMapStage } from '@/components/HeroMapStage';
 import { CompaniesCoverageSplit } from '@/components/CompaniesCoverageSplit';
 import { EconomicB2BShowcase } from '@/components/EconomicB2BShowcase';
+import { ManifestoScrollReveal } from '@/components/ManifestoScrollReveal';
 import { ProcessDeckPreview } from '@/components/ProcessDeckPreview';
 import { geoPath, geoTransverseMercator } from 'd3-geo';
 import {
   getChainCardSummaries,
   getCoberturaDetallada,
   getEmpresasConPlantas,
-  getFichaProducto,
   getGeoAntartidaIslas,
   getGeoContinental,
   getGeoDepartamentos,
@@ -26,10 +26,6 @@ import {
 
 const esEjemplo = isExampleDataset();
 const productos = getProductos();
-const productosValidados = productos.filter((p) => p.estado_mvp === 'validado');
-const procesosVerificados = productosValidados
-  .map((p) => getFichaProducto(p.producto_id)?.procesos[0] ?? null)
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
 const continentalGeo = getGeoContinental();
 const antartidaIslasGeo = getGeoAntartidaIslas();
@@ -40,7 +36,6 @@ const departamentosData = getMapaDepartamentosData();
 const searchItems = getSearchIndex();
 const chainSummaries = getChainCardSummaries();
 const todasEmpresas = getEmpresasConPlantas();
-const empresasConPlantas = todasEmpresas.filter((e) => e.plantas.length > 0);
 const mercadoSnapshot = getMercadoSnapshot();
 const redIndustrial = getRedIndustrialHomeData();
 const cobertura = getCoberturaDetallada();
@@ -61,150 +56,86 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
   themeColor="#0d1117"
   preloadImage={{ href: '/images/hero-atlas-industria.webp', type: 'image/webp' }}
 >
-  {/* Encabezado a ancho completo: transparente sobre el hero y piedra frosted al hacer scroll */}
+  {/* Evita parpadeo previo al split del titular letra por letra sin ocultar el texto en SSR ni en reduced-motion */}
+  <script is:inline>
+    (() => {
+      try {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reduced && window.scrollY < 40) {
+          document.documentElement.classList.add('atlas-hero-title-pending');
+          window.setTimeout(() => {
+            document.documentElement.classList.remove('atlas-hero-title-pending');
+          }, 1800);
+        }
+      } catch {}
+    })();
+  </script>
+
+  {/* Encabezado: blanco transparente sobre el hero oscuro y frosted claro al abrir el mapa */}
   <SiteHeader client:load variant="hero" searchItems={searchItems} currentPath="/" />
 
-  {/* Portada editorial a pantalla completa edge-to-edge (100svh en mobile iOS, 100dvh en desktop) */}
-  <section
-    aria-label="Presentación del Atlas Químico Argentino"
-    class="relative min-h-[100svh] w-full overflow-hidden bg-hero-dark text-white sm:min-h-[100dvh]"
-  >
-    <picture class="pointer-events-none absolute inset-0 h-full w-full">
-      <source srcset="/images/hero-atlas-industria.webp" type="image/webp" />
-      <img
-        src="/images/hero-atlas-industria.jpg"
-        alt=""
-        aria-hidden="true"
-        width="1376"
-        height="768"
-        fetchpriority="high"
-        decoding="async"
-        class="h-full w-full object-cover object-center opacity-90"
-      />
-    </picture>
+  {/* Acto 1 -> Acto 2 unificados: Hero oscuro centrado que abre directo al Mapa 3D full-bleed en 1 scroll */}
+  <HeroMapStage
+    client:load
+    continentalGeo={continentalGeo}
+    antartidaIslasGeo={antartidaIslasGeo}
+    departamentosGeo={departamentosGeo}
+    provinciasData={provinciasData}
+    departamentosData={departamentosData}
+    productos={productos}
+    geoManifest={geoManifest}
+    esEjemplo={esEjemplo}
+  />
 
-    {/* Scrims suaves para lectura AAA del header y cierre limpio hacia la hoja territorial */}
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0A0D12]/80 via-[#0A0D12]/20 to-[#0D1117]"
-    />
-    <div
-      aria-hidden="true"
-      class="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#0A0D12]/92 via-[#0A0D12]/58 to-transparent"
-    />
+  {/* Acto 3: Lámina porcelana-celeste con grano mineral y 3 capítulos progresivos */}
+  <div class="atlas-paper-canvas relative z-20 border-t border-ink/10">
+    <main class="relative z-10 mx-auto max-w-[1440px] px-4 pb-20 sm:px-8 sm:pb-28 lg:px-10">
+      {/* Pausa narrativa palabra por palabra al salir del Mapa 3D */}
+      <ManifestoScrollReveal client:visible={{ rootMargin: "200px" }} />
 
-    <div class="relative z-10 mx-auto w-full max-w-[1600px] px-5 pb-28 pt-[calc(env(safe-area-inset-top,0px)+17svh)] sm:px-8 sm:pb-32 sm:pt-[25dvh] lg:px-10 lg:pt-[27dvh]">
-      <div class="max-w-2xl">
-        <h1 class="atlas-hero-lead font-display text-[clamp(2.55rem,5vw,4.45rem)] font-normal leading-[1.04] tracking-[-0.025em] text-white [text-wrap:initial]">
-          Mapa productivo
-          <br />
-          e industrial de Argentina
-        </h1>
+      {/* Capítulo 1: 6 complejos en placas fotográficas expandibles + cadenas del complejo */}
+      <section
+        id="procesos"
+        data-atlas-reveal=""
+        class="scroll-mt-24 pt-2"
+      >
+        <ProcessDeckPreview
+          client:visible={{ rootMargin: "250px" }}
+          productos={productos}
+          chainSummaries={chainSummaries}
+        />
+      </section>
 
-        <p class="atlas-hero-support mt-6 max-w-[46ch] text-[15px] font-normal leading-relaxed text-white/82 sm:text-[16.5px]">
-          Qué fabrica el país, qué procesos químicos transforman cada insumo y cuánto comercio
-          exterior genera, con fuentes oficiales verificables en cada cifra.
-        </p>
+      {/* Divisor editorial fino entre sectores y empresas */}
+      <div aria-hidden="true" class="mt-20 border-t border-ink/10 sm:mt-24" />
 
-        <div class="atlas-hero-cta mt-9 flex flex-wrap items-center gap-4">
-          <a
-            href="#mapa"
-            class="bencho-press inline-flex items-center gap-2 rounded-sm bg-white px-5 py-2.5 text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-stone-bg"
-          >
-            <span>Explorar mapa interactivo</span>
-          </a>
-          <a
-            href="#economia"
-            class="inline-flex items-center gap-1.5 border-b border-white/30 pb-1 text-[13.5px] font-medium text-white/85 transition-colors duration-150 hover:border-white hover:text-white"
-          >
-            <span>Pulso económico y empresas</span>
-          </a>
-        </div>
-      </div>
-    </div>
+      {/* Capítulo 2: Pórtico orbital centrado + grupos vinculados (Bencho CardSwap) + bolsa y cinta */}
+      <section
+        id="economia"
+        class="mt-10 scroll-mt-20 sm:mt-14"
+      >
+        <EconomicB2BShowcase
+          client:visible={{ rootMargin: "250px" }}
+          empresas={todasEmpresas}
+          mercadoSnapshot={mercadoSnapshot}
+          redData={redIndustrial}
+        />
+      </section>
 
-    {/* Pie editorial discreto anclado al borde inferior de la portada */}
-    <div class="atlas-hero-cta absolute inset-x-0 bottom-0 z-10 border-t border-white/12 bg-gradient-to-t from-[#0D1117]/95 to-transparent pb-[env(safe-area-inset-bottom,0px)]">
-      <div class="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-5 py-4 text-[12.5px] text-white/75 tabular-nums sm:px-8 lg:px-10">
-        <p class="hidden sm:block">
-          24 jurisdicciones · {productos.length} cadenas verificadas · {todasEmpresas.length} empresas con trazabilidad oficial
-        </p>
-        <p class="sm:hidden">24 jurisdicciones · {productos.length} cadenas verificadas</p>
-        <a
-          href="#mapa"
-          class="group inline-flex shrink-0 items-center gap-2 whitespace-nowrap font-medium text-white/90 transition-colors duration-150 hover:text-white"
-        >
-          <span class="hidden sm:inline">Deslizá para ver el mapa</span>
-          <span class="sm:hidden">Ver mapa</span>
-          <span
-            aria-hidden="true"
-            class="inline-block transition-transform duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)]:group-hover:translate-y-0.5"
-          >
-            ↓
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  {/* Hoja territorial y secciones editoriales debajo del pliegue */}
-  <main class="relative z-20 mx-auto max-w-[1600px] px-4 pb-16 sm:px-8 sm:pb-24 lg:px-10">
-    <section id="mapa" data-atlas-reveal="" class="scroll-mt-20 pt-8 sm:scroll-mt-24 sm:pt-12">
-      <ArgentinaMapExplorer
-        client:load
-        continentalGeo={continentalGeo}
-        antartidaIslasGeo={antartidaIslasGeo}
-        departamentosGeo={departamentosGeo}
-        provinciasData={provinciasData}
-        departamentosData={departamentosData}
-        productos={productos}
-        geoManifest={geoManifest}
-        esEjemplo={esEjemplo}
-      />
-    </section>
-
-    {/* Sección interactiva estilo Bencho: Image Accordion + Spring Carousel + 3D Card Swap */}
-    <section
-      id="procesos"
-      data-atlas-reveal=""
-      class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
-    >
-      <ProcessDeckPreview
-        client:visible={{ rootMargin: "250px" }}
-        productos={productos}
-        procesosVerificados={procesosVerificados}
-        chainSummaries={chainSummaries}
-      />
-    </section>
-
-    {/* Pulso económico en vivo, valuación bursátil y cruzamiento Multi-CUIT / Red B2B */}
-    <section
-      id="economia"
-      data-atlas-reveal=""
-      class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
-    >
-      <EconomicB2BShowcase
-        client:visible={{ rootMargin: "250px" }}
-        empresas={todasEmpresas}
-        mercadoSnapshot={mercadoSnapshot}
-        redData={redIndustrial}
-      />
-    </section>
-
-    {/* Split sticky: tarjetas de empresas a la izquierda e indicador de cobertura fijo a la derecha */}
-    <section
-      id="empresas-cobertura"
-      data-atlas-reveal=""
-      class="mt-14 scroll-mt-20 sm:mt-24 sm:scroll-mt-24"
-    >
-      <CompaniesCoverageSplit
-        client:visible={{ rootMargin: "250px" }}
-        empresas={empresasConPlantas}
-        cobertura={cobertura}
-        argentinaSilhouettePath={argentinaSilhouettePath}
-      />
-    </section>
-  </main>
+      {/* Capítulo 3: Lámina de cobertura territorial + retorno al mapa 3D */}
+      <section
+        id="empresas-cobertura"
+        data-atlas-reveal=""
+        class="mt-24 scroll-mt-24 sm:mt-32"
+      >
+        <CompaniesCoverageSplit
+          client:visible={{ rootMargin: "250px" }}
+          cobertura={cobertura}
+          argentinaSilhouettePath={argentinaSilhouettePath}
+        />
+      </section>
+    </main>
+  </div>
 
   <script is:inline>
     (() => {
