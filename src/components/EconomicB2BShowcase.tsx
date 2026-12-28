@@ -287,9 +287,12 @@ export function EconomicB2BShowcase({
   return (
     <MotionConfig reducedMotion="user">
       <div className="space-y-8 lg:space-y-10">
-        {/* Apertura orbital centrada con logos reales revelados por scroll y paralaje sutil */}
+        {/* Apertura horizontal conducida por scroll con las 12 empresas cotizantes y su valuación */}
         <EconomyOrbitalIntro
           empresas={empresas}
+          empresasMercado={empresasMercado}
+          tiposCambio={tiposCambio}
+          dolarCasa={dolarCasa}
           totalEmpresas={redData.resumen.totalEmpresas}
           gruposCount={grupos.length}
           cotizantesCount={redData.resumen.cotizantesCount}
