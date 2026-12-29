@@ -1648,5 +1648,335 @@
       "cita_ubicacion": "US EPA AP-42 Vol. I, Cap. 6, Sec. 6.4 (págs. 6.4-1 y 6.4-2, Tabla 6.4-1)",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre": "Vinificación industrial y concentración de mosto rectificado (MCR)",
+    "ruta_tecnologica": "Despalillado, prensado y sulfitado (SO2) -> Fermentación alcohólica en tanques encamisados (10-30 °C) -> Clarificación y estabilización tartárica en frío (-4 a 0 °C) -> Desulfitación, intercambio iónico y evaporación multiefecto al vacío (65-68 °Brix) -> Filtración y fraccionamiento",
+    "reaccion_global": "C6H12O6(aq) -> 2 C2H5OH(aq) + 2 CO2(g) (DeltaH = -70 a -106 kJ/mol; 0,955 kg CO2 biogénico/kg etanol) | Mosto -> MCR 65-68 °Brix (evaporación física al vacío sin fermentación)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hl",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 (el documento no fija BAT-AECL único por estacionalidad de vendimia y grado de integración de refrigeración/evaporación; literatura UE refiere 3-25 kWh/hl)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta industrial integrada de bodegas y mosteras argentinas. La rama vino fermenta hexosas de uva fresca bajo estricto control térmico en tanques encamisados (10-18 °C en blancos; 20-30 °C en tintos) y estabiliza bitartrato de potasio por frío. La rama mosto concentra jugo sulfitado mediante desulfitación térmica, desmineralización por resinas de intercambio iónico y evaporación multiefecto al vacío hasta 65-68 °Brix (>= 1,24 g/mL según OIV), exportado como endulzante natural sin caramelización.",
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-s9-12-2-wine",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.12.2: Wines and Brandy (procesos y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s12-2.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:17c8c0f0ae4c4f4efd9055fb28fe75169a953cde010ec3e6d82a18fc1c6a388c",
+      "cita_ubicacion": "US EPA AP-42 §9.12.2 (c9s12-2.pdf) + OIV International Code of Oenological Practices (definición MCR y estabilización tartárica)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre": "Recuperación química de ácido L(+)-tartárico y alcohol vínico",
+    "ruta_tecnologica": "Agotamiento hidro-térmico en contracorriente de orujos y borras (60-80 °C) -> Destilación y rectificación de alcohol vínico (>=96% v/v) -> Precipitación de tartrato cálcico (CaC4H4O6, pH 7-9) -> Acidulación con H2SO4 y filtración de yeso (CaSO4·2H2O) -> Decoloración, resinas IX, evaporación al vacío y cristalización de ácido L(+)-tartárico",
+    "reaccion_global": "2 KHC4H4O6 + Ca(OH)2 -> CaC4H4O6(s) + K2C4H4O6 + 2 H2O | CaC4H4O6 + H2SO4 + 2 H2O -> C4H6O6(aq) + CaSO4·2H2O(s) (0,6535 t H2SO4/t ácido tartárico estequiométrico)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t ácido tartárico",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "dervinsa-web-2026",
+        "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+        "url": "https://www.dervinsa.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+        "cita_ubicacion": "dervinsa.com.ar (biorrefinería Palmira, San Martín, Mendoza: procesamiento de ~200.000 t/año de biomasa vitivinícola; sin consumo específico kWh/t público)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Biorrefinería química circular de residuos vitivinícolas (orujos, borras y pepitas) operada a escala mundial en Palmira (San Martín, Mendoza). Recupera primero el etanol residual por destilación continua hasta alcohol rectificado >= 96% v/v (OIV Codex) y luego precipita el bitartrato de potasio como tartrato de calcio, lo acidula con ácido sulfúrico precipitando yeso dihidratado y purifica el licor con carbón activado, resinas de intercambio iónico y cristalización al vacío para obtener ácido L(+)-tartárico natural grado enológico y farmacéutico.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "oiv-oenological-codex",
+      "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+      "url": "https://www.oiv.int/standards/international-oenological-codex",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+      "cita_ubicacion": "OIV International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico) + dervinsa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre": "Reducción húmeda a harina proteica y aceite de pescado Omega-3 (EPA/DHA)",
+    "ruta_tecnologica": "Cocción indirecta a vapor (90-95 °C), prensado doble tornillo, centrifugación trifásica y evaporación multiefecto",
+    "reaccion_global": "Biomasa marina (70% H2O, 18% proteína, 6-10% lípidos) -> Harina proteica (20-25%, <=10% H2O) + Aceite EPA/DHA (2-10%) + Vapor",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t harina",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fao-fishmeal-142",
+        "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+        "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+        "cita_ubicacion": "FAO Technical Paper 142: demanda dominada por vapor térmico para cocción, evaporación de agua de cola y secado (variable según especie y humedad)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso térmico y mecánico continuo (FAO Paper 142 / EU FDM BREF) que coagula proteínas a 90-95 °C, prensa el licor graso, separa aceite rico en ácidos grasos poliinsaturados EPA/DHA mediante decánters y centrífugas trifásicas, concentra el agua de cola en evaporadores multiefecto y seca la torta hasta harina estabilizada con antioxidantes.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fao-fishmeal-142",
+      "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+      "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+      "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (The Production of Fish Meal and Oil) + EU FDM BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre": "Procesamiento pesquero industrial, fileteado y congelación IQF / placas",
+    "ruta_tecnologica": "Clasificación sanitaria, descabezado/fileteado, congelación ultrarrápida (-35 °C) y glaseado",
+    "reaccion_global": "Captura fresca (langostino / merluza / hoki) -> Producto congelado (-18 °C) + Subproductos (cabezas, vísceras y recortes a reducción)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t congelado",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF: consumo eléctrico de compresores frigoríficos NH3/freón dependiente de especie y formato IQF/bloque",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cadena de frío industrial en plantas terrestres de Puerto Madryn, Rawson, Puerto Deseado y Ushuaia (y buques factoría): recepción con hielo, clasificación por talla, descabezado/eviscerado/fileteado, congelación rápida a -35 °C en túneles IQF o armarios de placas, glaseado protector y conservación a -20 / -25 °C.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (Food, Drink and Milk Industries) + fichas técnicas Conarpesa/Argenova/Pesantar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "producto_id": "lana-lanolina",
+    "nombre": "Lavado industrial en contracorriente, peinado de tops y recuperación de lanolina",
+    "ruta_tecnologica": "Tren de 5-6 bateas acuosas (50-65 °C) con detergente no iónico/Na2CO3, centrífugas de lanolina y peinado",
+    "reaccion_global": "Lana sucia Merino (55-65% fibra, 8-15% grasa, 15-25% tierra/suint) -> Tops de lana peinada + Lanolina cruda/refinada",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t lana lavada",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring): energía térmica para calentamiento de bateas 50-65 °C y secado de fibra; valor específico variable por rinde al peine",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso estándar del Polo Lanero de Trelew (EU TXT BREF): apertura de vellones Merino PROLANA, lavado en tren de 5 a 6 bateas en contracorriente a 50-65 °C por encima del punto de fusión de la cera lanar (~40 °C), recuperación centrífuga de grasa lanar / lanolina (ésteres C27-C30) a 85-95 °C, secado, cardado y peinado a tops.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU Textiles BREF (Raw Wool Scouring & Wool Grease Recovery) + Fuhrmann S.A.U. Trelew",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "nombre": "Reducción carbotérmica de ferrosilicio (FeSi 75%) en horno de arco sumergido",
+    "ruta_tecnologica": "Horno eléctrico trifásico de arco sumergido (SAF) con electrodos Søderberg y recuperación de microsílice",
+    "reaccion_global": "SiO2 + 2C (+ Fe) -> FeSi (75% Si) + 2CO  (1.800-2.000 °C; 3,6-4,8 t CO2/t FeSi IPCC)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 8.5,
+      "unidad": "MWh/t FeSi 75%",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-nfm-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+        "cita_ubicacion": "EU NFM BREF (Ferro-alloys): consumo eléctrico específico de referencia 8,0-9,0 MWh/t de FeSi 75% en horno de arco sumergido",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Proceso electrometalúrgico ultraelectrointensivo (EU NFM BREF e IPCC Cap. 4.3): reducción continua de cuarzo de alta pureza (SiO2 >= 98%) con coque/carbón y viruta de madera en presencia de hierro a 1.800-2.000 °C, sangrado y refinación en cuchara, trituración/cored wire y captación de microsílice amorfa en filtros de mangas.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-nfm-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+      "cita_ubicacion": "EU NFM BREF (Ferro-alloys) + IPCC 2006 Vol. 3 Cap. 4.3 Tabla 4.5 (2,5-4,8 t CO2/t FeSi)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "nombre": "Síntesis electrotérmica de carburo de calcio (CaC2) en horno de arco sumergido",
+    "ruta_tecnologica": "Horno eléctrico de arco sumergido (2.000-2.200 °C) con cal viva CaO y coque de petróleo + molienda seca N2",
+    "reaccion_global": "CaO + 3C -> CaC2 + CO  (DeltaH = +465 kJ/mol; 1,09 t CO2/t CaC2 IPCC Tabla 3.8)",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 3.1,
+      "unidad": "MWh/t CaC2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+        "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 Carbide Production + referencia electrometalúrgica industrial (~3,0-3,2 MWh/t CaC2)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Síntesis fuertemente endotérmica en horno de arco sumergido entre cal viva (CaO, ~60%) y carbono fijo de coque de petróleo (~40%) a 2.000-2.200 °C, sangrado en estado fundido, enfriamiento en lingotes y trituración bajo atmósfera seca inerte para evitar reacción explosiva con humedad (CaC2 + 2H2O -> C2H2 + Ca(OH)2).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+      "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 Tabla 3.8 (1,09 t CO2/t CaC2 en proceso + 1,10 t CO2/t en uso acetileno)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre": "Secado, molienda arrocera, parboilizado hidrotermal y cogeneración con cáscara",
+    "ruta_tecnologica": "Secado en columna, descascarado de rodillos, parboilizado (100-120 °C), pulido óptico y caldera de biomasa",
+    "reaccion_global": "Arroz cáscara (100%) -> Arroz blanco (58,5%) + Partido (13,0%) + Cáscara biomasa (20,0%) + Salvado (8,5%)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t arroz",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 (balance másico exacto 58,5/13,0/20,0/8,5%) + EU LCP BREF biomasa cáscara PCI 10,5-12,5 MJ/kg",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Transformación física e hidrotermal del arroz paddy (Adecoagro Form 20-F FY2025 y US EPA AP-42 Cap. 9.9.1): secado de 20-22% a 13% de humedad, descascarado mecánico liberando 20% de cáscara (PCI 10,5-12,5 MJ/kg, 15-20% ceniza silícea), parboilizado opcional a vapor, blanqueado/pulido y combustión de cáscara en caldera para vapor de secado y energía eléctrica.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro S.A. SEC Form 20-F FY2025 pp. 64-65 + US EPA AP-42 Cap. 9 (9.9.1) + EU LCP BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "producto_id": "quimica-rio-tercero",
+    "nombre": "Electrólisis cloro-soda, síntesis de HCl y digestión de policloruro de aluminio (PAC)",
+    "ruta_tecnologica": "Celdas de membrana NaCl, quemador de grafito HCl y reactor autoclave Al(OH)3 + HCl a PAC",
+    "reaccion_global": "2NaCl + 2H2O -> Cl2 + 2NaOH + H2  |  H2 + Cl2 -> 2HCl  |  nAl(OH)3 + (3n-m)HCl -> Aln(OH)mCl3n-m",
+    "energia_especifica": {
+      "estado": "dato",
+      "valor": 2.5,
+      "unidad": "MWh/t Cl2 (ECU)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-chlor-alkali",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+        "cita_ubicacion": "EU CAK BREF (Chlor-Alkali): consumo eléctrico específico de celdas de membrana ~2,4-2,7 MWh/t Cl2",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta química inorgánica activa del Polo Químico de Río Tercero (EU CAK BREF + EU LVIC-S): electrólisis de salmuera purificada a cloro, soda cáustica 32-50% e hidrógeno, combustión controlada Cl2 + H2 a HCl 33% y digestión presurizada de hidróxido de aluminio en autoclave para obtener PAC líquido (18% Al2O3) y sólido (30% Al2O3) para potabilización de agua.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-chlor-alkali",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+      "cita_ubicacion": "EU CAK BREF (Chlor-Alkali) + EU LVIC-S + Petroquímica Río Tercero S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "producto_id": "quimica-rio-tercero",
+    "nombre": "Síntesis de peróxido de hidrógeno (H2O2) por auto-oxidación de antraquinona (EAQ)",
+    "ruta_tecnologica": "Ciclo cerrado 2-etilantraquinona: hidrogenación sobre Pd, oxidación con aire, extracción acuosa y destilación al vacío",
+    "reaccion_global": "EAQ + H2 -> EAQH2  |  EAQH2 + O2 -> EAQ + H2O2  (Global: H2 + O2 -> H2O2)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t H2O2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU LVOC BREF (Hydrogen Peroxide via Anthraquinone Auto-Oxidation): demanda energética dominada por compresión de aire y vacío de destilación",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Única planta productora de peróxido de hidrógeno de Argentina (Atanor S.C.A. / Albaugh en Río Tercero): hidrogenación catalítica de 2-etilantraquinona sobre paladio con H2 del polo químico, oxidación selectiva con aire en torre burbujeada, extracción líquido-líquido con agua desmineralizada y concentración por destilación al vacío hasta 50-70% H2O2.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process) + Albaugh / Atanor S.C.A. Río Tercero",
+      "confianza": "alta"
+    }
   }
 ]

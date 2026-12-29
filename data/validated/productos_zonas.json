@@ -1888,5 +1888,347 @@
       "cita_ubicacion": "Padrón BCRA CUIT 30-70888971-3 + ficha pinturasfadepa.com.ar (RP 4 esq. Cárcano, Villa Nueva, Depto. General San Martín)",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "pz-vitivinicultura-san-martin-mza",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "50",
+    "departamento_id": "50098",
+    "es_dominante": true,
+    "rol_en_cadena": "refinacion",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-derivados-vinicos-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: DERIVADOS VINICOS S.A. (CUIT 30-71036250-1)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30710362501",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:8255f735736a5119c7c7a486ec23219cdec6dba89d8fd43c8125302cdc57c2e9",
+      "cita_ubicacion": "Dervinsa Palmira (San Martín, Mendoza) + INV 2025 (246.708 m³ vino y 92.168 m³ mosto departamentales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-vitivinicultura-maipu-mza",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "50",
+    "departamento_id": "50070",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-fecovita-coop-ltda",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: FECOVITA COOP. LTDA. (CUIT 30-63459562-3)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30634595623",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:992e8f125b2fac82f0a81c077754a960b9a232c68bde1299ae8f44380a976532",
+      "cita_ubicacion": "FECOVITA y Bodega Trapiche / Grupo Peñaflor en Maipú + INV 2025 (115.795 m³ vino departamentales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-vitivinicultura-chimbas-sj",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "70",
+    "departamento_id": "70042",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-enav-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: ENAV S.A. (CUIT 30-69313567-9)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30693135679",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:89c0977d4405b7b5e4ef52664e61aaff59fc96e70b6d82a8dd0aeaed6791b39a",
+      "cita_ubicacion": "ENAV S.A. en Chimbas (20.000 t/año MCR) + INV 2025 (33.020 m³ mosto departamentales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-vitivinicultura-santa-lucia-sj",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "70",
+    "departamento_id": "70098",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-mosto-mat-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: MOSTO MAT S.A. (CUIT 30-61625631-5)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30616256315",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:6d1e9ab73ebeaf89d11a20bedbb517144c85cad969b9398c9d66cc2abbc86793",
+      "cita_ubicacion": "Mosto Mat S.A. en Santa Lucía + INV 2025 (26.158 m³ mosto departamentales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-vitivinicultura-cafayate-salta",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "66",
+    "departamento_id": "66021",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-grupo-penaflor-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: GRUPO PEÑAFLOR S.A.U. (CUIT 30-50054804-1)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30500548041",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:349bf046f0dc779015203a394b4db27417183eb6a43100ca1dc1870b35b9a6f9",
+      "cita_ubicacion": "Bodega El Esteco / Grupo Peñaflor en Cafayate + INV 2025 (19.547 m³ vino departamentales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-vitivinicultura-chilecito-lr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "46",
+    "departamento_id": "46042",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-la-riojana-coop-ltda",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: LA RIOJANA COOP. VITIVINIFRUTICOLA LTDA. (CUIT 30-63295171-6)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30632951716",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:1e456435a4dcc64461f2ecf47aa0e87a7d4156e44d66cb8094cbbca233ed7c3d",
+      "cita_ubicacion": "La Riojana Coop. Ltda. en Chilecito + INV 2025 (27.756 m³ vino y 3.896 m³ mosto departamentales)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pesca-biedma",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "provincia_id": "26",
+    "departamento_id": "26007",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "conarpesa-web-2026",
+      "fuente": "Portal corporativo oficial Conarpesa (Continental Armadores de Pesca S.A.)",
+      "url": "https://conarpesa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b7048f76c2e64cf5b27be7e44d08b17ffb86ff5d8202c96d775bd555c12e887b",
+      "cita_ubicacion": "Parque Industrial Pesquero de Puerto Madryn (Conarpesa, Iberconsa y Harinas Patagónicas)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pesca-rawson",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "provincia_id": "26",
+    "departamento_id": "26077",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "conarpesa-web-2026",
+      "fuente": "Portal corporativo oficial Conarpesa (Continental Armadores de Pesca S.A.)",
+      "url": "https://conarpesa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b7048f76c2e64cf5b27be7e44d08b17ffb86ff5d8202c96d775bd555c12e887b",
+      "cita_ubicacion": "Planta Conarpesa Rawson (75 t/día) y Puerto Rawson, Depto. Rawson, Chubut",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pesca-deseado",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "provincia_id": "78",
+    "departamento_id": "78014",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "argenova-web-2026",
+      "fuente": "Portal corporativo oficial Argenova S.A. (Grupo Nueva Pescanova)",
+      "url": "https://argenova.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:a16c7687dbbe3f8fd3dc9674a8159e64bbecaafe62f314785f886af7c8a776dc",
+      "cita_ubicacion": "Puerto Deseado (Depto. Deseado, Santa Cruz): base y planta Argenova S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-pesca-ushuaia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "provincia_id": "94",
+    "departamento_id": "94015",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pesantar-web-2026",
+      "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+      "url": "https://pesantar.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+      "cita_ubicacion": "Puerto de Ushuaia (Tierra del Fuego): Pesantar S.A. y buque factoría Echizen Maru",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-lana-rawson-trelew",
+    "producto_id": "lana-lanolina",
+    "provincia_id": "26",
+    "departamento_id": "26077",
+    "es_dominante": true,
+    "rol_en_cadena": "refinacion",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fuhrmann-web-2026",
+      "fuente": "Portal corporativo oficial Fuhrmann S.A.U. (Parque Industrial Trelew)",
+      "url": "https://fuhrmann-argentina.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:492d8c2fdd790d3cefa0819a326eb76ef86cc3a438921c16b3e7509dfd9ba4d6",
+      "cita_ubicacion": "Parque Industrial de Trelew (Depto. Rawson, Chubut): polo nacional de lavado, peinado de tops y lanolina",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-ferro-chimbas",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "provincia_id": "70",
+    "departamento_id": "70042",
+    "es_dominante": false,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boletinoficial-ema-cuit",
+      "fuente": "Boletín Oficial de la República Argentina: Electrometalúrgica Andina S.A.I.C. (CUIT 33-50261145-9)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:4614bbb100b20b106d8bf27027e8bfdc96ac265ae213ae5a6a5e0b0998f1f25d",
+      "cita_ubicacion": "Chimbas (San Juan): planta histórica Electrometalúrgica Andina S.A.I.C. (inactiva)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-ferro-lujan-de-cuyo",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "provincia_id": "50",
+    "departamento_id": "50063",
+    "es_dominante": false,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ferroglobe-web-2026",
+      "fuente": "Portal corporativo oficial Ferroglobe PLC (Ferroglobe Argentina S.R.L. · Mendoza)",
+      "url": "https://www.ferroglobe.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:a69e89363748aaf7345f6686d24c6d0254afb5babb5d3239a95dddaaef6c71a5",
+      "cita_ubicacion": "Parque Industrial Provincial Luján de Cuyo (Mendoza): Ferroglobe Argentina S.R.L. (inactiva desde feb. 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-arroz-mercedes",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "18",
+    "departamento_id": "18105",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "Corrientes 785.100 t (camp. 2024/25) · Polo arrocero Mercedes (Pilagá/Molinos Ala y Copra S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-arroz-san-salvador",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "30",
+    "departamento_id": "30088",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "San Salvador (Entre Ríos): Molino Ala (Pilagá S.A. / Adecoagro)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-arroz-uruguay",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "30",
+    "departamento_id": "30098",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "molinos-web-2026",
+      "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+      "url": "https://www.molinos.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+      "cita_ubicacion": "Concepción del Uruguay (Depto. Uruguay, Entre Ríos): planta arrocera Molinos Río de la Plata (Gallo)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-arroz-concordia",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "30",
+    "departamento_id": "30015",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dos-hermanos-web-2026",
+      "fuente": "Portal corporativo oficial Dos Hermanos S.A. (Concordia, Entre Ríos)",
+      "url": "https://dos-hermanos.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91165b581d474feb46027be8ad677c46b99e39abc240f31b472404fa2393192b",
+      "cita_ubicacion": "Concordia (Entre Ríos): complejos industriales Dos Hermanos S.A. en Villa Adela",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-arroz-formosa",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "34",
+    "departamento_id": "34014",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "formosa-gob-arroz-2026",
+      "fuente": "Gobierno de la Provincia de Formosa: Parque Industrial y molino arrocero Agrofortuc",
+      "url": "https://www.formosa.gob.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ca43ee99620f4152909c7a9173e79e2318b098533d61067555407019709980c2",
+      "cita_ubicacion": "Formosa Capital (Depto. Formosa): molino arrocero Agrofortuc S.R.L. (64.780 t provinciales en 2024/25, SAGyP)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "pz-quimica-rt-tercero-arriba",
+    "producto_id": "quimica-rio-tercero",
+    "provincia_id": "14",
+    "departamento_id": "14161",
+    "es_dominante": false,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pr3-web-2026",
+      "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+      "url": "https://www.pr3.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+      "cita_ubicacion": "Polo Químico de Río Tercero (Depto. Tercero Arriba, Córdoba): Petroquímica Río Tercero S.A. y Atanor S.C.A.",
+      "confianza": "alta"
+    }
   }
 ]

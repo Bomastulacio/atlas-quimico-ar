@@ -16411,5 +16411,3051 @@
       "cita_ubicacion": "US EPA AP-42 §6.4.1 pág. 6.4-1 (packaging y gestión controlada en tanques cerrados)",
       "confianza": "alta"
     }
+  },
+  {
+    "paso_id": "vit-p1-recepcion-molienda",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "orden": 1,
+    "nombre": "Recepción, despalillado, prensado y sulfitado (SO2)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Uva fresca (122-130 kg/100 L) + SO2 -> Mosto sulfitado + Orujos + Escobajos",
+    "temperatura_c": "12-22 °C",
+    "presion_bar": "1,0-2,0 bar",
+    "reactivos": [
+      {
+        "especie": "Uva fresca de vinificación (Vitis vinifera)",
+        "cantidad": 1250,
+        "unidad": "kg/m3 vino ref. INV"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mosto clarificado o pasta con hollejos",
+        "cantidad": 1000,
+        "unidad": "L/m3"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Anhídrido sulfuroso (SO2) antioxidante y antimicrobiano",
+        "cantidad": null,
+        "unidad": "g/hL"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Escobajos y orujos frescos (a biorrefinería Ruta 2)",
+        "cantidad": null,
+        "unidad": "kg/t uva"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hl",
+      "procedencia": {
+        "anio": 1995,
+        "fuente_id": "epa-ap42-s9-12-2-wine",
+        "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.12.2: Wines and Brandy (procesos y factores de emisión)",
+        "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s12-2.pdf",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:17c8c0f0ae4c4f4efd9055fb28fe75169a953cde010ec3e6d82a18fc1c6a388c",
+        "cita_ubicacion": "US EPA AP-42 §9.12.2 pág. 9.12.2-1 (recepción, molienda y prensado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La Ley General de Vinos N° 14.878 y el INV fijan una relación mínima de 122 kg de uva por 100 L (130 kg/100 L en varietales/IG/DOC).",
+    "pos_x": 40,
+    "pos_y": 160,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-s9-12-2-wine",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.12.2: Wines and Brandy (procesos y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s12-2.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:17c8c0f0ae4c4f4efd9055fb28fe75169a953cde010ec3e6d82a18fc1c6a388c",
+      "cita_ubicacion": "US EPA AP-42 §9.12.2 (c9s12-2.pdf) + INV normativa relación uva/vino",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vit-p2-fermentacion-controlada",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "orden": 2,
+    "nombre": "Maceración y fermentación alcohólica en tanques encamisados",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "C6H12O6(aq) -> 2 C2H5OH(aq) + 2 CO2(g)  [DeltaH = -70 a -106 kJ/mol]",
+    "temperatura_c": "10-18 °C (blancos) / 20-30 °C (tintos)",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Glucosa y fructosa del mosto (C6H12O6)",
+        "cantidad": null,
+        "unidad": "g/L"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vino base fermentado (11-14,5% v/v etanol)",
+        "cantidad": 1000,
+        "unidad": "L/m3"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Levaduras Saccharomyces cerevisiae y agua glicolada fría",
+        "cantidad": null,
+        "unidad": "kWh/hl"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "CO2 biogénico de fermentación (0,955 kg/kg etanol)",
+        "cantidad": null,
+        "unidad": "kg/m3"
+      },
+      {
+        "especie": "Emisión VOC etanol (0,216 kg/m3 blanco; 0,551 kg/m3 tinto)",
+        "cantidad": 0.551,
+        "unidad": "kg/m3 vino tinto"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hl",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 (refrigeración de fermentación como principal carga eléctrica de bodega)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Factores de emisión VOC sin control según US EPA AP-42 Tabla 9.12.2-1: 1,8 lb/10^3 gal en vino blanco (~0,216 kg/m³) y 4,6 lb/10^3 gal en vino tinto (~0,551 kg/m³).",
+    "pos_x": 370,
+    "pos_y": 60,
+    "procedencia": {
+      "anio": 1995,
+      "fuente_id": "epa-ap42-s9-12-2-wine",
+      "fuente": "US EPA AP-42 Vol. I, Cap. 9, Sec. 9.12.2: Wines and Brandy (procesos y factores de emisión)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s12-2.pdf",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:17c8c0f0ae4c4f4efd9055fb28fe75169a953cde010ec3e6d82a18fc1c6a388c",
+      "cita_ubicacion": "US EPA AP-42 §9.12.2 Tabla 9.12.2-1 (c9s12-2.pdf)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vit-p3-clarificacion-frio",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "orden": 3,
+    "nombre": "Descube, clarificación y estabilización tartárica en frío",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "K+(aq) + HC4H4O6-(aq) -> KHC4H4O6(s) [precipitación por frío -4 a 0 °C]",
+    "temperatura_c": "-4 a 0 °C",
+    "presion_bar": "1,0-2,5 bar",
+    "reactivos": [
+      {
+        "especie": "Vino fermentado con exceso de bitartrato de potasio",
+        "cantidad": 1000,
+        "unidad": "L/m3"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vino clarificado y estable en tartratos",
+        "cantidad": null,
+        "unidad": "L/m3"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Bentonita, coadyuvantes enológicos y frío mecánico",
+        "cantidad": null,
+        "unidad": "kg/m3"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Orujos fermentados, borras y crémor tártaro bruto (a Ruta 2)",
+        "cantidad": null,
+        "unidad": "kg/m3"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hl",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "oiv-code-oenological-practices",
+        "fuente": "OIV: International Code of Oenological Practices (vinificación, estabilización tartárica y MCR)",
+        "url": "https://www.oiv.int/standards/international-code-of-oenological-practices",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:e327ac82e610120197c8cef0d257786e750ed3c2d77864e2709ebea63a206203",
+        "cita_ubicacion": "OIV International Code of Oenological Practices (estabilización tartárica por frío o resinas)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Los orujos prensados y borras de descube contienen el bitartrato de potasio y etanol residual que alimentan la biorrefinería de Ruta 2.",
+    "pos_x": 700,
+    "pos_y": 60,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "oiv-code-oenological-practices",
+      "fuente": "OIV: International Code of Oenological Practices (vinificación, estabilización tartárica y MCR)",
+      "url": "https://www.oiv.int/standards/international-code-of-oenological-practices",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:e327ac82e610120197c8cef0d257786e750ed3c2d77864e2709ebea63a206203",
+      "cita_ubicacion": "OIV International Code of Oenological Practices",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vit-p4-desulfitado-evaporacion-mcr",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "orden": 4,
+    "nombre": "Desulfitación, intercambio iónico y evaporación multiefecto a MCR",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": "Mosto sulfitado (20 °Brix) - H2O(v) - SO2 - Sales -> MCR incoloro (65-68 °Brix)",
+    "temperatura_c": "45-85 °C (al vacío)",
+    "presion_bar": "0,10-0,45 bar",
+    "reactivos": [
+      {
+        "especie": "Mosto virgen sulfitado (~4 kg uva / kg MCR)",
+        "cantidad": null,
+        "unidad": "kg/t MCR"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mosto concentrado rectificado (MCR 65-68 °Brix, >=1,24 g/mL)",
+        "cantidad": 1000,
+        "unidad": "kg/t MCR"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor de calentamiento y resinas catiónicas/aniónicas",
+        "cantidad": null,
+        "unidad": "t/t MCR"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Condensado de agua vegetal y SO2 recuperado",
+        "cantidad": null,
+        "unidad": "m3/t MCR"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t vapor/t MCR",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "oiv-code-oenological-practices",
+        "fuente": "OIV: International Code of Oenological Practices (vinificación, estabilización tartárica y MCR)",
+        "url": "https://www.oiv.int/standards/international-code-of-oenological-practices",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:e327ac82e610120197c8cef0d257786e750ed3c2d77864e2709ebea63a206203",
+        "cita_ubicacion": "OIV International Code of Oenological Practices (desulfitación, intercambio iónico y concentración >= 1,24 g/mL)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La evaporación multiefecto al vacío evita caramelización e hidroximetilfurfural (HMF); San Juan concentra el mayor ratio nacional de mosto (156.892 m³ en 2025, INV).",
+    "pos_x": 540,
+    "pos_y": 280,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "oiv-code-oenological-practices",
+      "fuente": "OIV: International Code of Oenological Practices (vinificación, estabilización tartárica y MCR)",
+      "url": "https://www.oiv.int/standards/international-code-of-oenological-practices",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:e327ac82e610120197c8cef0d257786e750ed3c2d77864e2709ebea63a206203",
+      "cita_ubicacion": "OIV International Code of Oenological Practices + INV 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "vit-p5-filtracion-fraccionamiento",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "orden": 5,
+    "nombre": "Filtración tangencial, fraccionamiento y despacho",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": "Vino estable / MCR 68 °Brix -> Producto filtrado y envasado (HS 2204 / HS 2009.69)",
+    "temperatura_c": "12-20 °C",
+    "presion_bar": "1,5-3,5 bar",
+    "reactivos": [
+      {
+        "especie": "Vino estabilizado y/o MCR 65-68 °Brix aprobado",
+        "cantidad": null,
+        "unidad": "m3"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vino fraccionado en botella/tetrabrik o granel (HS 2204)",
+        "cantidad": null,
+        "unidad": "m3"
+      },
+      {
+        "especie": "Mosto concentrado en tambores/isotanques (HS 2009.69)",
+        "cantidad": null,
+        "unidad": "t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Botellas de vidrio, cierres, nitrógeno inerte y agua CIP",
+        "cantidad": null,
+        "unidad": "unidades"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Efluentes de lavado CIP a tratamiento biológico",
+        "cantidad": null,
+        "unidad": "m3/m3"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hl",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 (lavado de envases y líneas de embotellado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "En 2025 Argentina exportó 179.035 t (USD 626,69 M) de vinos HS 2204 y 66.551 t (USD 99,33 M) de mosto concentrado HS 2009.69 (UN Comtrade).",
+    "pos_x": 1030,
+    "pos_y": 160,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "uncomtrade-ar-vitivinicola-2025",
+      "fuente": "UN Comtrade: comercio exterior de Argentina HS 2204, 2009.69 y 2918.12 (Vinos, mosto concentrado y ácido tartárico) 2025",
+      "url": "https://comtradeapi.un.org/public/v1/preview/C/A/HS?reporterCode=32&period=2025&partnerCode=0&partner2Code=0&customsCode=C00&motCode=0&cmdCode=2204,200969,200961,291812,291813",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:c589aeedaf2c202a7e84c9b5f0039fb32465642e28157ffd3bdedd42d7e5895a",
+      "cita_ubicacion": "UN Comtrade 2025 HS 2204 y HS 2009.69",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "tar-p1-lavado-agotamiento-orujos",
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "orden": 1,
+    "nombre": "Agotamiento hidro-térmico en contracorriente de orujos y borras",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Orujos y borras vitivinícolas + H2O(60-80 °C) -> Licor hidroalcohólico-tartárico + Pepita + Bagazo agotado",
+    "temperatura_c": "60-80 °C",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Orujos de uva y borras de vinificación (~200.000 t/año en Dervinsa)",
+        "cantidad": null,
+        "unidad": "t/año"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Piqueta hidroalcohólica rica en KHC4H4O6",
+        "cantidad": null,
+        "unidad": "m3/t orujo"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua caliente de extracción y vapor directo",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Pepita de uva separada (para aceite de pepita)",
+        "cantidad": null,
+        "unidad": "kg/t orujo"
+      },
+      {
+        "especie": "Orujo agotado para compost y enmienda orgánica",
+        "cantidad": null,
+        "unidad": "kg/t orujo"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "GJ/t orujo",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "dervinsa-web-2026",
+        "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+        "url": "https://www.dervinsa.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+        "cita_ubicacion": "dervinsa.com.ar (acopio y valorización integral de orujos, borras y pepitas en Palmira, Mendoza)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La difusión en contracorriente recupera en una sola corriente tanto el alcohol remanente en el orujo como el bitartrato de potasio soluble en caliente.",
+    "pos_x": 40,
+    "pos_y": 140,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dervinsa-web-2026",
+      "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+      "url": "https://www.dervinsa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+      "cita_ubicacion": "dervinsa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "tar-p2-destilacion-alcohol-vinico",
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "orden": 2,
+    "nombre": "Destilación y rectificación de alcohol vínico (>= 96% v/v)",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Piqueta hidroalcohólica -> C2H5OH (>=96% v/v) + Vinaza tartárica desalcolizada",
+    "temperatura_c": "78-102 °C",
+    "presion_bar": "1,0-1,2 bar",
+    "reactivos": [
+      {
+        "especie": "Licor hidroalcohólico-tartárico (piqueta y borras)",
+        "cantidad": null,
+        "unidad": "m3"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Alcohol rectificado de origen vitivinícola (>=96% v/v a 20 °C)",
+        "cantidad": null,
+        "unidad": "m3"
+      },
+      {
+        "especie": "Vinaza tartárica de fondo de columna (al reactor de precipitación)",
+        "cantidad": null,
+        "unidad": "m3"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor saturado de rehervidor y agua de enfriamiento",
+        "cantidad": null,
+        "unidad": "t vapor/m3"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Flemas y aceites de fusel",
+        "cantidad": null,
+        "unidad": "L/m3"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MJ/L alcohol",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "oiv-oenological-codex",
+        "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+        "url": "https://www.oiv.int/standards/international-oenological-codex",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+        "cita_ubicacion": "OIV International Oenological Codex (Rectified alcohol of vitivinicultural origin >= 96% v/v a 20 °C)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El alcohol vínico rectificado cumple la monografía OIV (>= 96% v/v etanol) para encabezamiento de vinos licorosos, destilados e industria alimentaria.",
+    "pos_x": 360,
+    "pos_y": 140,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "oiv-oenological-codex",
+      "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+      "url": "https://www.oiv.int/standards/international-oenological-codex",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+      "cita_ubicacion": "OIV International Oenological Codex",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "tar-p3-precipitacion-tartrato-calcio",
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "orden": 3,
+    "nombre": "Precipitación de tartrato de calcio (CaC4H4O6)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "2 KHC4H4O6 + Ca(OH)2 -> CaC4H4O6(s) + K2C4H4O6 + 2 H2O | K2C4H4O6 + CaCl2 -> CaC4H4O6(s) + 2 KCl",
+    "temperatura_c": "60-80 °C",
+    "presion_bar": "1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Vinaza tartárica rica en bitartrato de potasio (KHC4H4O6)",
+        "cantidad": null,
+        "unidad": "m3"
+      },
+      {
+        "especie": "Hidróxido/carbonato de calcio (Ca(OH)2 / CaCO3) + cloruro cálcico (CaCl2)",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Torta lavada de tartrato de calcio (CaC4H4O6)",
+        "cantidad": 1254,
+        "unidad": "kg anhidro/t ác. tartárico est."
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de lavado y control de pH 7,0-9,0",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Aguas madres potásicas (KCl) a tratamiento",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "dervinsa-web-2026",
+        "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+        "url": "https://www.dervinsa.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+        "cita_ubicacion": "Balance estequiométrico CaC4H4O6 (PM 188,15) -> C4H6O6 (PM 150,09) + dervinsa.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "La adición combinada de cal/carbonato cálcico y CaCl2 a pH 7,0-9,0 agota también el tartrato neutro de potasio soluble, elevando el rendimiento sobre tartratos.",
+    "pos_x": 680,
+    "pos_y": 140,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dervinsa-web-2026",
+      "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+      "url": "https://www.dervinsa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+      "cita_ubicacion": "Proceso industrial de tartrato de calcio · dervinsa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "tar-p4-acidulacion-sulfurico-yeso",
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "orden": 4,
+    "nombre": "Acidulación con H2SO4 y filtración de yeso (CaSO4·2H2O)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "CaC4H4O6 + H2SO4 + 2 H2O -> C4H6O6(aq) + CaSO4·2H2O(s)",
+    "temperatura_c": "50-75 °C",
+    "presion_bar": "1,0-3,0 bar",
+    "reactivos": [
+      {
+        "especie": "Tartrato de calcio (CaC4H4O6 anhidro eq.)",
+        "cantidad": 1254,
+        "unidad": "kg/t ác. tartárico est."
+      },
+      {
+        "especie": "Ácido sulfúrico industrial (H2SO4 100% eq.)",
+        "cantidad": 653.5,
+        "unidad": "kg/t ác. tartárico est."
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Licor crudo de ácido L(+)-tartárico (C4H6O6 aq)",
+        "cantidad": 1000,
+        "unidad": "kg eq./t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de lavado de torta en filtro prensa",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Yeso dihidratado (CaSO4·2H2O, 1,147 t/t estequiométrico)",
+        "cantidad": 1147,
+        "unidad": "kg/t ác. tartárico est."
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "oiv-oenological-codex",
+        "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+        "url": "https://www.oiv.int/standards/international-oenological-codex",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+        "cita_ubicacion": "Balance molar exacto CaC4H4O6 + H2SO4 + 2H2O -> C4H6O6 + CaSO4·2H2O (0,6535 t H2SO4 y 1,147 t yeso por t ácido tartárico)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El ataque a pH 1,5-2,5 y 50-75 °C regula el tamaño cristalino del yeso para facilitar su filtración y minimizar pérdidas de ácido tartárico por oclusión.",
+    "pos_x": 1000,
+    "pos_y": 140,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "oiv-oenological-codex",
+      "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+      "url": "https://www.oiv.int/standards/international-oenological-codex",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+      "cita_ubicacion": "Balance estequiométrico y proceso de acidulación tartárica",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "tar-p5-purificacion-cristalizacion",
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "orden": 5,
+    "nombre": "Decoloración, resinas IX, evaporación y cristalización de ácido L(+)-tartárico",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": "C4H6O6(aq, licor purificado) - H2O(v) -> C4H6O6(s, cristales L(+)-tartárico natural)",
+    "temperatura_c": "40-75 °C (evap. vacío) / 15-25 °C (cristal.)",
+    "presion_bar": "0,10-1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Licor ácido crudo de C4H6O6",
+        "cantidad": 1000,
+        "unidad": "kg eq./t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Ácido L(+)-tartárico natural cristalino (HS 2918.12)",
+        "cantidad": 1000,
+        "unidad": "kg/t producto"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Carbón activado, resinas IX catiónicas/aniónicas y vapor vacío",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Aguas madres a reciclo interno / crema tártara",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "oiv-oenological-codex",
+        "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+        "url": "https://www.oiv.int/standards/international-oenological-codex",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+        "cita_ubicacion": "OIV International Oenological Codex (monografía ácido L(+)-tartárico natural) + dervinsa.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "El ácido L(+)-tartárico natural se utiliza como acidulante enológico, en industria alimentaria, farmacéutica (resolución quiral) y aditivos retardantes de fraguado.",
+    "pos_x": 1320,
+    "pos_y": 140,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "oiv-oenological-codex",
+      "fuente": "OIV: International Oenological Codex (alcohol vínico rectificado >= 96% v/v y ácido L(+)-tartárico)",
+      "url": "https://www.oiv.int/standards/international-oenological-codex",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ffa69bdb4ad33079fc3b87b98f2e15a16eec55ec2dfe8109eba84a187a81364f",
+      "cita_ubicacion": "OIV International Oenological Codex + dervinsa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-p1-recepcion-coccion",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "orden": 1,
+    "nombre": "Recepción y cocción térmica indirecta a vapor",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Proteína nativa + lípidos intracelulares -> Proteína coagulada + fase oleosa libre",
+    "temperatura_c": "90-95 °C",
+    "presion_bar": "1,0-1,2 bar",
+    "reactivos": [
+      {
+        "especie": "Recortes y subproductos pesqueros (70% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Masa cocida coagulada",
+        "cantidad": 1000,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor saturado indirecto",
+        "cantidad": null,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fao-fishmeal-142",
+        "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+        "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+        "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Trituración y cocción en cocedor horizontal encamisado con tornillo a vapor (90-95 °C, 15-20 min) para coagular proteínas, esterilizar la carga y romper las celdas lipídicas liberando aceite Omega-3 y agua.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fao-fishmeal-142",
+      "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+      "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+      "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-p2-prensado-licor",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "orden": 2,
+    "nombre": "Prensado mecánico de doble tornillo",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "85-90 °C",
+    "presion_bar": "1-5 bar (mecánica)",
+    "reactivos": [
+      {
+        "especie": "Masa pesquera cocida",
+        "cantidad": 1000,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Torta de prensa (50-55% H2O)",
+        "cantidad": 450,
+        "unidad": "kg/t MP"
+      },
+      {
+        "especie": "Licor de prensa (agua + aceite + sólidos)",
+        "cantidad": 550,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fao-fishmeal-142",
+        "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+        "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+        "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Prensa continua de doble tornillo perforado que escurre la fase líquida (licor de prensa con aceite EPA/DHA y agua proteica) separándola de la torta sólida húmeda.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fao-fishmeal-142",
+      "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+      "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+      "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-p3-centrifugacion-omega3",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "orden": 3,
+    "nombre": "Decantación y centrifugación trifásica de aceite Omega-3",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "90-95 °C",
+    "presion_bar": "1 bar (3.000-6.000 g)",
+    "reactivos": [
+      {
+        "especie": "Licor de prensa calentado",
+        "cantidad": 550,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Aceite crudo de pescado (EPA/DHA)",
+        "cantidad": 50,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Agua de cola (6-8% sólidos solubles)",
+        "cantidad": 460,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fao-fishmeal-142",
+        "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+        "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+        "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Decánter horizontal que retira finos insolubles seguido de centrífuga de discos trifásica (y pulidora) que separa el aceite de pescado rico en Omega-3 (EPA/DHA) del agua de cola proteica.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fao-fishmeal-142",
+      "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+      "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+      "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-p4-evaporacion-agua-cola",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "orden": 4,
+    "nombre": "Evaporación multiefecto de agua de cola",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "60-95 °C",
+    "presion_bar": "0,2-1,0 bar",
+    "reactivos": [
+      {
+        "especie": "Agua de cola (7% sólidos)",
+        "cantidad": 460,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Concentrado proteico soluble (35-40% sólidos)",
+        "cantidad": 90,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Vahos condensados a lavador de gases",
+        "cantidad": 370,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fao-fishmeal-142",
+        "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+        "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+        "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tren evaporador de película descendente de 3 a 4 efectos que recupera proteínas hidrosolubles del agua de cola (hasta ~20% del rendimiento total de harina) y reduce el consumo de vapor mediante vahos encadenados.",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fao-fishmeal-142",
+      "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+      "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+      "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-p5-secado-molienda-harina",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "orden": 5,
+    "nombre": "Secado rotativo indirecto, molienda y estabilización",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "70-90 °C (producto)",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Torta de prensa + concentrado de agua de cola",
+        "cantidad": 540,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Harina de pescado estabilizada (>=65% proteína, <=10% H2O)",
+        "cantidad": 225,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Antioxidante (tocoferoles / etoxiquina)",
+        "cantidad": 0.4,
+        "unidad": "kg/t MP"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fao-fishmeal-142",
+        "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+        "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+        "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Mezcla de torta y solubles en secador rotativo indirecto a discos de vapor, enfriamiento neumático, molienda en molino de martillos y dosificación de antioxidantes para impedir la auto-oxidación exotérmica de grasas insaturadas durante el almacenamiento.",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fao-fishmeal-142",
+      "fuente": "FAO Fisheries Technical Paper No. 142: The Production of Fish Meal and Oil",
+      "url": "https://www.fao.org/4/x6899e/x6899e00.htm",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91da4034c37f18065487e09d277598aa28952646959a02a5be0ac2ff715f165f",
+      "cita_ubicacion": "FAO Fisheries Technical Paper No. 142 (Reducción húmeda de harina y aceite de pescado)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-c1-descarga-clasificacion",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "orden": 1,
+    "nombre": "Descarga de flota, lavado y clasificación por talla",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": null,
+    "temperatura_c": "0-4 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Captura marina fresca (langostino / merluza / hoki)",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Lote clasificado refrigerado",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Hielo en escamas y agua potable clorada",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Recepción en muelle y planta terrestre (Puerto Madryn, Rawson, Puerto Deseado y Ushuaia) con control sanitario SENASA, lavado en frío y clasificación automática por calibre.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-c2-descabezado-fileteado",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "orden": 2,
+    "nombre": "Descabezado, eviscerado, pelado y fileteado",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "2-6 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Pescado y crustáceo clasificado",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Filetes / colas peladas / surimi lavado",
+        "cantidad": 550,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Cabezas, caparazones y recortes a reducción",
+        "cantidad": 450,
+        "unidad": "kg/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Procesamiento en líneas refrigeradas para obtención de colas de langostino, filetes interfoliados de merluza o pasta lavada de surimi; la fracción orgánica remanente se deriva a plantas de harina.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-c3-congelacion-iqf-placas",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "orden": 3,
+    "nombre": "Congelación ultrarrápida en túneles IQF o placas",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "-35 a -40 °C",
+    "presion_bar": "1 bar (NH3 en evaporador)",
+    "reactivos": [
+      {
+        "especie": "Corte / cola preparada",
+        "cantidad": 550,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Producto congelado centro <= -18 °C",
+        "cantidad": 550,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Abatimiento rápido de temperatura en armarios de placas de contacto o túneles de congelación individual (IQF) refrigerados por circuito cerrado de amoníaco (NH3) para preservar textura celular.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-c4-glaseado-empaque",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "orden": 4,
+    "nombre": "Glaseado protector y estuchado de exportación",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "0 a -18 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Producto congelado",
+        "cantidad": 550,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Estuches y cajas master rotuladas SENASA",
+        "cantidad": 580,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Inmersión o aspersión breve con agua fría para formar película de hielo protectora contra deshidratación y oxidación lipídica, control de metales y empaque en cajas master.",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "pesca-c5-camara-frigorifica-despacho",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "orden": 5,
+    "nombre": "Almacenamiento frigorífico y consolidación reefer",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "-20 a -25 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Cajas master paletizadas",
+        "cantidad": 580,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Exportación marítima HS 0306.17 / 0304.74",
+        "cantidad": 580,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Conservación en cámaras de baja temperatura (-20 a -25 °C) y carga en contenedores refrigerados hacia puertos de exportación (Puerto Madryn, Puerto Deseado y Ushuaia).",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF (Procesamiento y congelación de productos pesqueros)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lana-p1-clasificacion-apertura",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "orden": 1,
+    "nombre": "Clasificación de vellones Merino, apertura y desempolvado",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": null,
+    "temperatura_c": "15-25 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Lana sucia Merino patagónica (PROLANA)",
+        "cantidad": 1000,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Lana abierta pre-desempolvada",
+        "cantidad": 950,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Polvo mineral y tierra seca",
+        "cantidad": 50,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tipificación de vellones por finura (18-22 micras), largo de mecha y rinde en el Parque Industrial de Trelew, apertura mecánica de fardos y sacudido seco de tierra superficial.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lana-p2-lavado-contracorriente",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "orden": 2,
+    "nombre": "Lavado acuoso en tren de 5-6 bateas en contracorriente",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": "Lana sucia + Detergente no iónico + Na2CO3 (50-65 °C) -> Fibra lavada + Licor emulsionado de lanolina y suint",
+    "temperatura_c": "50-65 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Lana abierta",
+        "cantidad": 950,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Lana lavada húmeda",
+        "cantidad": 600,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Agua de proceso (contracorriente)",
+        "cantidad": null,
+        "unidad": "m3/t"
+      },
+      {
+        "especie": "Detergente no iónico y Na2CO3",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [
+      {
+        "especie": "Licor de lavado rico en grasa lanar",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Inmersión suave con rastrillos y rodillos exprimidores a 50-65 °C (por encima del punto de fusión de la grasa lanar ~40 °C y por debajo de 70 °C para evitar afieltrado), emulsionando lanolina y disolviendo sales de suint.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lana-p3-recuperacion-lanolina",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "orden": 3,
+    "nombre": "Desarenado y centrifugación trifásica de lanolina",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "85-95 °C",
+    "presion_bar": "1 bar (centrífuga de discos)",
+    "reactivos": [
+      {
+        "especie": "Licor graso de las primeras bateas",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Grasa lanar / Lanolina cruda (HS 1505.00)",
+        "cantidad": 45,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Lodo mineral + agua clarificada a reciclo/efluente",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Hidrociclón desarenador, tanque sedimentador y centrífugas de discos de alta velocidad que rompen la emulsión a 85-95 °C para extraer lanolina (ésteres de colesterol y ácidos grasos C27-C30) y reciclar licor tibio al lavado.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lana-p4-secado-cardado",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "orden": 4,
+    "nombre": "Secado en tambor perforado y cardado de fibra",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "75-95 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Lana lavada húmeda",
+        "cantidad": 600,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Velo y cinta cardada de lana limpia",
+        "cantidad": 590,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Secado convectivo controlado hasta 12-16% de humedad comercial sin amarillamiento de la queratina, seguido de cardado de cilindros de púas que paraleliza las fibras y remueve materia vegetal residual.",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "lana-p5-peinado-tops-prensado",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "orden": 5,
+    "nombre": "Peinado fino a tops de exportación y prensado en fardos",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "20-25 °C (65% HR)",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Cinta cardada de lana Merino",
+        "cantidad": 590,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Tops de lana peinada (HS 5105.29)",
+        "cantidad": 530,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Blousse / noils (fibras cortas textiles)",
+        "cantidad": 60,
+        "unidad": "kg/t sucia"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Peinadoras rectilíneas que eliminan fibras cortas (blousse) e impurezas remanentes para conformar bobinas y fardos prensados de tops de lana Merino certificados (RWS/GOTS) destinados principalmente a Europa y Asia.",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU TXT BREF (Raw Wool Scouring & Centrifugal Lanolin Recovery)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ferro-p1-dosificacion-cuarzo-coque",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "orden": 1,
+    "nombre": "Dosificación de cuarzo (SiO2), coque, viruta y hierro",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": null,
+    "temperatura_c": "20-30 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Cuarzo de alta pureza (SiO2 >= 98%)",
+        "cantidad": 1850,
+        "unidad": "kg/t FeSi"
+      },
+      {
+        "especie": "Carbón / coque metalúrgico y viruta",
+        "cantidad": 950,
+        "unidad": "kg/t FeSi"
+      },
+      {
+        "especie": "Chatarra de hierro / laminilla Fe",
+        "cantidad": 260,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Carga porosa formulada",
+        "cantidad": 3060,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-nfm-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+        "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Pesaje gravimétrico de cuarzo granulométrico, reductores carbonosos y viruta de madera (que aporta porosidad al lecho para escapar gas SiO/CO) junto con hierro metálico para fijar el grado 75% Si.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-nfm-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+      "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ferro-p2-reduccion-horno-arco",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "orden": 2,
+    "nombre": "Reducción carbotérmica en horno de arco sumergido (SAF)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "SiO2 + 2C -> Si + 2CO  (intermediario SiC a 1.800-2.000 °C)",
+    "temperatura_c": "1.800-2.000 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Carga de cuarzo, coque y hierro",
+        "cantidad": 3060,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Ferrosilicio líquido (75% Si)",
+        "cantidad": 1000,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Gas de horno rico en CO y vapor SiO",
+        "cantidad": null,
+        "unidad": "Nm3/t FeSi"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 8.5,
+      "unidad": "MWh/t FeSi 75%",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-nfm-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+        "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tres electrodos autococidos Søderberg alimentados por transformadores de 25 MVA inyectan corriente intensa sobre la carga sumergida, reduciendo sílice a silicio aleado con hierro en el crisol.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-nfm-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+      "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ferro-p3-colada-refinacion-cuchara",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "orden": 3,
+    "nombre": "Sangrado, refinación en cuchara y colada en lingoteras",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "1.500-1.650 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Ferrosilicio fundido de sangrado",
+        "cantidad": 1000,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Tortas solidificadas de FeSi 75%",
+        "cantidad": 980,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-nfm-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+        "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Perforación de piquera, recepción en cuchara refractaria con insuflación controlada para ajustar impurezas de Al y Ca según especificación siderúrgica, y colada en moldes planos de enfriamiento rápido.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-nfm-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+      "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ferro-p4-captacion-microsilice",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "orden": 4,
+    "nombre": "Postcombustión de gases y filtros de mangas de microsílice",
+    "tipo_paso": "subproducto",
+    "reaccion_balanceada": "2SiO(g) + O2 -> 2SiO2(microsílice)  |  2CO + O2 -> 2CO2",
+    "temperatura_c": "180-220 °C (en filtro)",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Humos del horno SAF (CO + SiO)",
+        "cantidad": null,
+        "unidad": "Nm3/t FeSi"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Microsílice amorfa (silica fume SiO2)",
+        "cantidad": 250,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "CO2 de proceso (~3,6-4,8 t/t FeSi IPCC)",
+        "cantidad": 4,
+        "unidad": "t CO2/t FeSi"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-nfm-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+        "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Campana semi-cerrada con combustión de CO y oxidación de vapor de SiO a nanopartículas amorfas de SiO2, enfriadas y captadas en filtros de mangas para hormigones de ultra-alta resistencia.",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-nfm-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+      "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "ferro-p5-trituracion-clasificacion-fesi",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "orden": 5,
+    "nombre": "Trituración, cribado y conformado en alambre tubular",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-40 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Tortas de FeSi / CaSi solidificadas",
+        "cantidad": 980,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "FeSi 75% clasificado (10-50 mm) y cored wire",
+        "cantidad": 980,
+        "unidad": "kg/t FeSi"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-nfm-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+        "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Trituración en mandíbulas y rodillos, clasificación por mallas para acerías (desoxidante de acero líquido) y fundiciones, e inyección en fleje metálico para alambre tubular (cored wire).",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-nfm-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Non-Ferrous Metals Industries (NFM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/non-ferrous-metals-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8baa3084a6a932b26732bd1ceda6c461278a6a5ed0b3afb667580c6600ca03a0",
+      "cita_ubicacion": "EU NFM BREF (Ferro-alloys Submerged Arc Furnaces) + IPCC Cap. 4.3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cac2-p1-mezcla-cal-coque",
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "orden": 1,
+    "nombre": "Dosificación de cal viva (CaO) y coque de petróleo",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-40 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Cal viva (CaO >= 93%, San Juan)",
+        "cantidad": 950,
+        "unidad": "kg/t CaC2"
+      },
+      {
+        "especie": "Coque de petróleo calcinado / antracita",
+        "cantidad": 620,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Mezcla estequiométrica 60:40 seca",
+        "cantidad": 1570,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+        "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Mezcla seca rigurosamente libre de humedad entre cal viva calcinada (proveniente de yacimientos caleros sanjuaninos) y coque carbonoso bajo en cenizas.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+      "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cac2-p2-horno-electrico-cac2",
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "orden": 2,
+    "nombre": "Síntesis en horno eléctrico de arco sumergido (2.100 °C)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "CaO + 3C -> CaC2 + CO  (DeltaH = +465 kJ/mol)",
+    "temperatura_c": "2.000-2.200 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Mezcla CaO + C",
+        "cantidad": 1570,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Carburo de calcio fundido (~80% CaC2)",
+        "cantidad": 1000,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Gas CO + polvo de cal (1,09 t CO2/t CaC2 IPCC)",
+        "cantidad": 1.09,
+        "unidad": "t CO2/t CaC2"
+      }
+    ],
+    "energia": {
+      "estado": "dato",
+      "valor": 3.1,
+      "unidad": "MWh/t CaC2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+        "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Reacción fuertemente endotérmica en horno trifásico de arco sumergido a 2.000-2.200 °C que reduce el óxido de calcio en carburo de calcio líquido liberando monóxido de carbono.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+      "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cac2-p3-sangrado-enfriamiento-ingotes",
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "orden": 3,
+    "nombre": "Sangrado líquido y enfriamiento controlado en lingotes",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "1.900 -> 80 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "CaC2 fundido",
+        "cantidad": 1000,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Lingotes sólidos de carburo de calcio",
+        "cantidad": 1000,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+        "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Colada periódica en cazos enfriadores de hierro fundido dispuestos en túnel de enfriamiento seco, evitando toda condensación de agua sobre la masa caliente.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+      "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cac2-p4-trituracion-inerte-cac2",
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "orden": 4,
+    "nombre": "Trituración y cribado bajo atmósfera seca inerte (N2)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-45 °C",
+    "presion_bar": "1,05 bar (purga N2)",
+    "reactivos": [
+      {
+        "especie": "Lingotes de CaC2",
+        "cantidad": 1000,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Carburo de calcio granulado (HS 2849.10)",
+        "cantidad": 980,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Nitrógeno seco de inertización",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+        "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Trituración cerrada y clasificación por tamaño bajo barrido de nitrógeno seco para impedir la hidrólisis espontánea a acetileno inflamable (CaC2 + 2H2O -> C2H2 + Ca(OH)2).",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+      "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "cac2-p5-envasado-tambores-hermeticos",
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "orden": 5,
+    "nombre": "Envasado en tambores metálicos herméticos",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "20-30 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "CaC2 clasificado seco",
+        "cantidad": 980,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Tambores herméticos (acetileno y desulfuración)",
+        "cantidad": 980,
+        "unidad": "kg/t CaC2"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+        "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+        "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+        "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Sellado estanco en tambores de acero con tapa hermética para comercialización hacia generadores de gas acetileno industrial y desulfuración de arrabio en siderurgia.",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ipcc-2006-v3-ch3-amoniaco-urea",
+      "fuente": "2006 IPCC Guidelines for National Greenhouse Gas Inventories (Vol. 3, Cap. 3: Chemical Industry Emissions)",
+      "url": "https://www.ipcc-nggip.iges.or.jp/public/2006gl/pdf/3_Volume3/V3_3_Ch3_Chemical_Industry.pdf",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:f25c2817eecdae6a1f930b342eb09b2d8a6065b12bfce632502a01e1a61bbaa2",
+      "cita_ubicacion": "IPCC 2006 Vol. 3 Cap. 3.6 (Calcium Carbide Production)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "arroz-p1-recepcion-secado",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "orden": 1,
+    "nombre": "Recepción, prelimpieza y secado en columnas de aire caliente",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": null,
+    "temperatura_c": "45-65 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Arroz cáscara (paddy) húmedo (20-22% H2O)",
+        "cantidad": 1090,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Arroz cáscara seco estabilizado (13% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Aire caliente desde caldera/horno de cáscara",
+        "cantidad": null,
+        "unidad": "MJ/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Limpieza por zarandas/aspiración y secado gradual en torres de flujo mixto (bajando humedad de 20-22% a 13% sin fisurar el endosperma) antes del acopio en silos aireados.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "arroz-p2-descascarado-separacion",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "orden": 2,
+    "nombre": "Descascarado en rodillos de goma y mesa densimétrica paddy",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "25-35 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Arroz cáscara seco (13% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Arroz cargo / integral (HS 1006.20)",
+        "cantidad": 800,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Cáscara de arroz biomasa (20,0% peso)",
+        "cantidad": 200,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Dos rodillos de goma girando a velocidades diferenciales desprenden la glumela silícea sin quebrar el grano; aspiración separa 20,0% de cáscara hacia la caldera y la mesa paddy recicla granos sin descascarar.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "arroz-p3-parboilizado-hidrotermico",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "orden": 3,
+    "nombre": "Parboilizado hidrotermal opcional (maceración y autoclave vapor)",
+    "tipo_paso": "preparacion",
+    "reaccion_balanceada": "Almidón semicristalino + H2O + calor (100-120 °C) -> Almidón gelatinizado vítreo",
+    "temperatura_c": "100-120 °C",
+    "presion_bar": "1,2-2,0 bar",
+    "reactivos": [
+      {
+        "especie": "Arroz paddy para línea parboil",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Arroz parboilizado re-secado (13% H2O)",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [
+      {
+        "especie": "Vapor de caldera de cáscara y agua caliente",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Tratamiento hidrotermal previo al descascarado en líneas parboil: hidratación tibia, vaporización presurizada que gelatiniza el almidón y migra vitaminas del salvado al núcleo, elevando el rendimiento de grano entero.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "arroz-p4-pulido-clasificacion-optica",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "orden": 4,
+    "nombre": "Blanqueado abrasivo, pulido al agua y selección óptica",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "30-45 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Arroz integral (cargo)",
+        "cantidad": 800,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Arroz blanco entero (58,5%, HS 1006.30)",
+        "cantidad": 585,
+        "unidad": "kg/t seco"
+      },
+      {
+        "especie": "Arroz partido (13,0%, HS 1006.40)",
+        "cantidad": 130,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Salvado / afrecho de arroz (8,5%)",
+        "cantidad": 85,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Remoción gradual del pericarpio (8,5% salvado para nutrición animal) en blanqueadores abrasivos y pulidores con niebla de agua, clasificación en cilindros alveolados y selectores ópticos bicromáticos (balance Form 20-F Adecoagro).",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "arroz-p5-caldera-cascara-cogeneracion",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "orden": 5,
+    "nombre": "Caldera de biomasa con cáscara de arroz y cogeneración térmica",
+    "tipo_paso": "subproducto",
+    "reaccion_balanceada": "Cáscara de arroz (PCI 10,5-12,5 MJ/kg) + O2 -> Vapor proceso + Electricidad + Ceniza SiO2 (15-20%)",
+    "temperatura_c": "800-950 °C (hogar)",
+    "presion_bar": "10-40 bar (vapor)",
+    "reactivos": [
+      {
+        "especie": "Cáscara de arroz seca (20% del paddy)",
+        "cantidad": 200,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Vapor para secado/parboilizado y energía eléctrica",
+        "cantidad": 2300,
+        "unidad": "MJ/t seco"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Ceniza de cáscara rica en sílice amorfa (>85% SiO2)",
+        "cantidad": 36,
+        "unidad": "kg/t seco"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Combustión controlada en parrilla vibrante o lecho fluidizado evitando sinterización de sílice, con ciclones/mangas y recuperación de vapor para secadoras y turbinas de contrapresión.",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 p. 65 + US EPA AP-42 Cap. 9.9.1 + EU LCP BREF",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rt-p1-purificacion-salmuera",
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "orden": 1,
+    "nombre": "Disolución y purificación química de salmuera saturada (NaCl)",
+    "tipo_paso": "materia_prima",
+    "reaccion_balanceada": "Ca2+ + CO3(2-) -> CaCO3(s)  |  Mg2+ + 2OH- -> Mg(OH)2(s)",
+    "temperatura_c": "60-70 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Sal industrial (NaCl)",
+        "cantidad": 1680,
+        "unidad": "kg/t Cl2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Salmuera ultrapura (Ca+Mg < 20 ppb)",
+        "cantidad": null,
+        "unidad": "m3/t Cl2"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-chlor-alkali",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+        "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Saturación de NaCl, precipitación química con Na2CO3/NaOH, filtración fina y pulido en columnas de resina quelante para proteger las membranas perfluoradas contra incrustaciones de dureza.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-chlor-alkali",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+      "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rt-p2-electrolisis-cloro-soda",
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "orden": 2,
+    "nombre": "Electrólisis cloro-soda en celdas de membrana",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "2NaCl + 2H2O -> Cl2(g) + 2NaOH(aq) + H2(g)",
+    "temperatura_c": "85-90 °C",
+    "presion_bar": "1,0-1,2 bar",
+    "reactivos": [
+      {
+        "especie": "Salmuera purificada + agua desmineralizada",
+        "cantidad": 1680,
+        "unidad": "kg NaCl/t Cl2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Cloro gaseoso (Cl2)",
+        "cantidad": 1000,
+        "unidad": "kg/t Cl2"
+      },
+      {
+        "especie": "Soda cáustica (NaOH 100% base, 32-50%)",
+        "cantidad": 1128,
+        "unidad": "kg/t Cl2"
+      },
+      {
+        "especie": "Hidrógeno gaseoso (H2)",
+        "cantidad": 28.4,
+        "unidad": "kg/t Cl2"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "dato",
+      "valor": 2.5,
+      "unidad": "MWh/t Cl2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-chlor-alkali",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+        "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Electrólisis selectiva en electrolizadores de membrana de intercambio catiónico (EU CAK BREF): produce cloro anódico, soda cáustica catódica e hidrógeno de alta pureza aprovechable en HCl y en la vecina planta de H2O2.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-chlor-alkali",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+      "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rt-p3-sintesis-hcl-hipoclorito",
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "orden": 3,
+    "nombre": "Síntesis de ácido clorhídrico (HCl 33%) e hipoclorito de sodio",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "H2 + Cl2 -> 2HCl  |  Cl2 + 2NaOH -> NaClO + NaCl + H2O",
+    "temperatura_c": "1.800 °C llama / 45 °C abs.",
+    "presion_bar": "1,1 bar",
+    "reactivos": [
+      {
+        "especie": "Cl2 + H2 (con leve exceso de H2)",
+        "cantidad": 1028,
+        "unidad": "kg/t Cl2"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Ácido clorhídrico comercial 33% p/p (HS 2806.10)",
+        "cantidad": 3110,
+        "unidad": "kg/t Cl2"
+      },
+      {
+        "especie": "Hipoclorito de sodio (NaClO, agua lavandina)",
+        "cantidad": null,
+        "unidad": "t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-chlor-alkali",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+        "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Combustión directa de cloro e hidrógeno en horno-absorbedor integrado de grafito refrigerado con agua para producir HCl grado industrial, más absorción alcalina controlada de cloro en NaOH para hipoclorito.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-chlor-alkali",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+      "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rt-p4-digestion-autoclave-pac",
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "orden": 4,
+    "nombre": "Digestión en autoclave de Al(OH)3 + HCl a policloruro de aluminio (PAC)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "n Al(OH)3 + (3n-m) HCl -> Aln(OH)mCl(3n-m) + (3n-m) H2O",
+    "temperatura_c": "110-160 °C",
+    "presion_bar": "3-6 bar",
+    "reactivos": [
+      {
+        "especie": "Hidróxido de aluminio Al(OH)3",
+        "cantidad": 275,
+        "unidad": "kg/t PAC 18%"
+      },
+      {
+        "especie": "Ácido clorhídrico 33%",
+        "cantidad": 610,
+        "unidad": "kg/t PAC 18%"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Solución cruda de policloruro de aluminio (PAC)",
+        "cantidad": 1000,
+        "unidad": "kg/t PAC 18%"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-chlor-alkali",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+        "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ataque ácido presurizado de alúmina hidratada con HCl propio dentro de autoclaves revestidos antiácidos para controlar la polimerización hidroxi-alumínica y alcanzar la basicidad objetivo.",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-chlor-alkali",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+      "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "rt-p5-ajuste-basicidad-despacho-pac",
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "orden": 5,
+    "nombre": "Filtración, ajuste de basicidad y secado spray de PAC sólido",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "35-50 °C (líq.) / 180 °C (spray)",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Licor de PAC crudo",
+        "cantidad": 1000,
+        "unidad": "kg/t PAC 18%"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "PAC líquido 18% Al2O3 (potabilización agua)",
+        "cantidad": 1000,
+        "unidad": "kg/t"
+      },
+      {
+        "especie": "PAC sólido spray 30% Al2O3 (HS 2827.32)",
+        "cantidad": null,
+        "unidad": "kg/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-chlor-alkali",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+        "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Filtración de insolubles, estandarización de densidad y basicidad para plantas potabilizadoras municipales y secado por atomización opcional a polvo soluble al 30% Al2O3.",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-chlor-alkali",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Chlor-alkali (CAK BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-chlor-alkali",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:667074387e3bc69d4cc90e4073db5ff2464f97d4772284475e821d6ee9c2c459",
+      "cita_ubicacion": "EU CAK BREF (Membrane Chlor-Alkali) + EU LVIC-S (PAC Autoclave)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "h2o2-p1-hidrogenacion-eaq",
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "orden": 1,
+    "nombre": "Hidrogenación catalítica de 2-etilantraquinona (EAQ -> EAQH2)",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "2-etilantraquinona (EAQ) + H2 --(Pd)--> 2-etilantrahidroquinona (EAQH2)",
+    "temperatura_c": "40-60 °C",
+    "presion_bar": "1,5-3,5 bar",
+    "reactivos": [
+      {
+        "especie": "Hidrógeno purificado (H2)",
+        "cantidad": 62,
+        "unidad": "kg/t H2O2 100%"
+      },
+      {
+        "especie": "Solución de trabajo orgánica (EAQ)",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Solución hidrogenada (EAQH2)",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Hidrogenación selectiva parcial sobre catalizador de paladio en lecho fijo o slurry a baja temperatura, manteniendo el oxígeno estrictamente excluido del hidrógeno.",
+    "pos_x": 0,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "h2o2-p2-oxidacion-aire-eaqh2",
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "orden": 2,
+    "nombre": "Auto-oxidación con aire en columna burbujeada",
+    "tipo_paso": "reaccion",
+    "reaccion_balanceada": "EAQH2 + O2 (aire) -> EAQ + H2O2  (sin catalizador)",
+    "temperatura_c": "40-60 °C",
+    "presion_bar": "2-4 bar",
+    "reactivos": [
+      {
+        "especie": "Solución hidrogenada (EAQH2)",
+        "cantidad": null,
+        "unidad": "m3/t"
+      },
+      {
+        "especie": "Aire comprimido filtrado",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Solución oxidada con H2O2 disuelto",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [
+      {
+        "especie": "Gas de venteo N2 con recuperación de solventes",
+        "cantidad": null,
+        "unidad": "Nm3/t"
+      }
+    ],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Inyección de aire comprimido en columnas en contracorriente donde la hidroquinona se reoxida espontáneamente a EAQ formando peróxido de hidrógeno; el gas residual atraviesa lechos de carbón activado.",
+    "pos_x": 280,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "h2o2-p3-extraccion-liquido-liquido",
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "orden": 3,
+    "nombre": "Extracción líquido-líquido con agua desmineralizada",
+    "tipo_paso": "separacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "30-45 °C",
+    "presion_bar": "1-2 bar",
+    "reactivos": [
+      {
+        "especie": "Solución orgánica oxidada",
+        "cantidad": null,
+        "unidad": "m3/t"
+      },
+      {
+        "especie": "Agua desmineralizada ultrapura",
+        "cantidad": 1850,
+        "unidad": "kg/t H2O2 100%"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Solución acuosa cruda de H2O2 (30-40% p/p)",
+        "cantidad": 2850,
+        "unidad": "kg/t H2O2 100%"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Columna de platos perforados donde el H2O2 se transfiere por afinidad polar a la fase acuosa mientras la fase orgánica libre de peróxido asciende hacia regeneración.",
+    "pos_x": 560,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "h2o2-p4-regeneracion-solucion-trabajo",
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "orden": 4,
+    "nombre": "Secado y regeneración en alúmina de la solución de trabajo",
+    "tipo_paso": "refinacion",
+    "reaccion_balanceada": null,
+    "temperatura_c": "40-55 °C",
+    "presion_bar": "1 bar",
+    "reactivos": [
+      {
+        "especie": "Fase orgánica refinada + subproductos de degradación",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Solución de trabajo EAQ regenerada en circuito cerrado",
+        "cantidad": null,
+        "unidad": "m3/t"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Coalescencia de agua arrastrada y paso lateral por lecho de alúmina activada para reconvertir epóxidos/tetrahidroderivados a EAQ activa, minimizando reposición orgánica.",
+    "pos_x": 840,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "paso_id": "h2o2-p5-destilacion-vacio-h2o2",
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "orden": 5,
+    "nombre": "Purificación y concentración por destilación al vacío (50-70%)",
+    "tipo_paso": "producto",
+    "reaccion_balanceada": null,
+    "temperatura_c": "55-75 °C",
+    "presion_bar": "0,06-0,12 bar (vacío)",
+    "reactivos": [
+      {
+        "especie": "H2O2 crudo 30-40%",
+        "cantidad": 2850,
+        "unidad": "kg/t H2O2 100%"
+      }
+    ],
+    "productos": [
+      {
+        "especie": "Peróxido de hidrógeno comercial 50-70% estabilizado (HS 2847.00)",
+        "cantidad": 1667,
+        "unidad": "kg/t (base 60%)"
+      }
+    ],
+    "insumos": [],
+    "subproductos": [],
+    "energia": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-lvoc-2017",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+        "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Lavado de trazas orgánicas, estabilización con fosfonatos/estanatos y evaporación bajo vacío profundo para evitar descomposición exotérmica (2H2O2 -> 2H2O + O2), despachando a celulosa, textil y minería.",
+    "pos_x": 1120,
+    "pos_y": 120,
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvoc-2017",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Production of Large Volume Organic Chemicals (LVOC BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/production-large-volume-organic-chemicals",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:fb75a48a3620f76be5994c385048921a27c0dffdfad33ab595aac4654cfe8a34",
+      "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
+      "confianza": "alta"
+    }
   }
 ]

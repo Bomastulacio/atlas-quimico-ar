@@ -1608,5 +1608,110 @@
       "cita_ubicacion": "Central Puerto Form 20-F FY2025 Item 4 p. 46 (\"Resale of natural gas transportation capacity ... to YPF EE through Resolution ENARGAS 419/97\")",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-pesantar-newsan-comercializacion",
+    "proveedor_empresa_id": "pesantar-sa",
+    "cliente_empresa_id": "newsan-sa",
+    "tipo_vinculo": "comercializacion_producto",
+    "insumo_o_servicio": "Captura, surimi, merluza negra y harina de pescado a bordo (Echizen Maru) comercializados vía Newsan Food",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "planta_cliente_id": null,
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pesantar-web-2026",
+        "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+        "url": "https://pesantar.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+        "cita_ubicacion": "pesantar.com · vinculación operativa y comercial con división Newsan Food (volumen físico no desagregado)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pesantar-web-2026",
+      "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+      "url": "https://pesantar.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+      "cita_ubicacion": "pesantar.com + API BCRA Newsan S.A. / Pesantar S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-unilan-chargeurs-lanas",
+    "proveedor_empresa_id": "unilan-trelew-sa",
+    "cliente_empresa_id": "chargeurs-wool-argentina-sa",
+    "tipo_vinculo": "comercializacion_producto",
+    "insumo_o_servicio": "Lavado y peinado industrial de tops de lana Merino patagónica en el Parque Industrial de Trelew",
+    "producto_id": "lana-lanolina",
+    "planta_cliente_id": null,
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año tops",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-chargeurs-wool-argentina-sa",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: CHARGEURS WOOL ARGENTINA SOCIEDAD ANONIMA (CUIT 30-53620167-6)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30536201676",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b886bfd6607f26252a1d2df4c8a500166e0d066c28de2b9d350dabb790d3fe2a",
+        "cita_ubicacion": "Articulación industrial-comercial en Parque Industrial Trelew (volumen anual por cliente no publicado)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-chargeurs-wool-argentina-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: CHARGEURS WOOL ARGENTINA SOCIEDAD ANONIMA (CUIT 30-53620167-6)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30536201676",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b886bfd6607f26252a1d2df4c8a500166e0d066c28de2b9d350dabb790d3fe2a",
+      "cita_ubicacion": "API BCRA Unilan Trelew S.A. / Chargeurs Wool Argentina S.A. + FLA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-pr3-atanor-hidrogeno-polo",
+    "proveedor_empresa_id": "petroquimica-rio-tercero-sa",
+    "cliente_empresa_id": "atanor-sca",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Integración química en Polo Químico Río Tercero (hidrógeno de electrólisis cloro-soda e insumos base para H2O2)",
+    "producto_id": "quimica-rio-tercero",
+    "planta_cliente_id": "atanor-rio-tercero",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año H2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pr3-web-2026",
+        "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+        "url": "https://www.pr3.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+        "cita_ubicacion": "Polo Químico Río Tercero: integración histórica de subproductos gaseosos entre PR3 y Atanor (caudal contractual confidencial)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pr3-web-2026",
+      "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+      "url": "https://www.pr3.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+      "cita_ubicacion": "pr3.com.ar + albaugh.com · Polo Químico Río Tercero (Depto. Tercero Arriba 14161)",
+      "confianza": "alta"
+    }
   }
 ]

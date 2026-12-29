@@ -29,7 +29,7 @@
     "iso_3166_2": "AR-X",
     "region": "Centro",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo bioenergético de bioetanol de maíz (Río Cuarto y Villa María) verificado con SAGyP 2026, Secretaría de Energía, Bio4, ACA Bio y UN Comtrade HS 2207.10."
+    "nota_cobertura": "Polo bioenergético de bioetanol de maíz (Río Cuarto y Villa María), cuenca láctea y pinturas (San Justo y General San Martín) y Polo Químico de Río Tercero (Tercero Arriba: H2SO4 en FM, Cloro-Soda/PAC en PR3 y H2O2/2,4-D en Atanor) verificados con SAGyP, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "18",
@@ -37,7 +37,7 @@
     "iso_3166_2": "AR-W",
     "region": "NEA",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo forestoquímico de resina de pino (colofonia y trementina en Gobernador Virasoro, Depto. Santo Tomé, Grupo San Francisco) verificado con EU LVOC/OFC BREF y UN Comtrade HS 3806.10/3805.10."
+    "nota_cobertura": "Polo forestoquímico de resina de pino (Santo Tomé), yerba mate (Ituzaingó y Santo Tomé) y principal cuenca arrocera nacional en Mercedes (Pilagá/Molinos Ala y Copra S.A.; 785.100 t en 2024/25) verificados con SAGyP, SEC 20-F, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "22",
@@ -53,7 +53,7 @@
     "iso_3166_2": "AR-U",
     "region": "Patagonia",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Caso modelo de aluminio primario completo y verificado con Memoria Aluar 2025 (CNV), INDEC, UN Comtrade, IPCC y USGS."
+    "nota_cobertura": "Aluminio primario (Aluar en Puerto Madryn), complejo pesquero y reducción de harina/aceite (Puerto Madryn y Rawson: Conarpesa, Iberconsa, Harinas Patagónicas) y polo lanero-lanolina de Trelew (Fuhrmann, Pelama Chubut, Unilan) verificados con CNV, BCRA, FAO, EU BREF y UN Comtrade."
   },
   {
     "provincia_id": "30",
@@ -61,7 +61,7 @@
     "iso_3166_2": "AR-E",
     "region": "Centro",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo agroindustrial citrícola de Concordia y Federación (aceite esencial D-limoneno y jugo concentrado) verificado con FeCiER, Federcitrus, EU FDM BREF y UN Comtrade HS 2009.11/3301.12."
+    "nota_cobertura": "Polo citrícola (Concordia y Federación), rendering (Diamante), avicultura (Colón y Uruguay) y cuenca arrocera industrial en San Salvador, Concepción del Uruguay y Concordia (Pilagá/Molinos Ala, Molinos Gallo y Dos Hermanos; 524.948 t en 2024/25) verificados con SAGyP, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "34",
@@ -69,7 +69,7 @@
     "iso_3166_2": "AR-P",
     "region": "NEA",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo de química de polifenoles forestales (extracto de quebracho colorado en Formosa Capital, Unitán S.A.I.C.A.) verificado con EU TAN/FDM BREF y UN Comtrade HS 3201.10."
+    "nota_cobertura": "Química de polifenoles forestales (extracto de quebracho en Formosa Capital, Unitán S.A.I.C.A.) y molienda arrocera industrial (Agrofortuc S.R.L., Parque Industrial Formosa; 64.780 t provinciales en 2024/25) verificados con SAGyP, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "38",
@@ -93,7 +93,7 @@
     "iso_3166_2": "AR-F",
     "region": "NOA",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo olivícola industrial de aceite de oliva virgen extra en Chilecito y Arauco (Valle de la Puerta y Agro Aceitunera Nucete) verificado con FOA, EU FDM BREF y UN Comtrade HS 1509.20/1509.10."
+    "nota_cobertura": "Polo olivícola industrial en Chilecito y Arauco (Valle de la Puerta y Nucete) y complejo vitivinícola cooperativo en Chilecito (La Riojana Coop. Ltda.) verificados con INV 2025, BCRA, EU FDM BREF y UN Comtrade."
   },
   {
     "provincia_id": "50",
@@ -101,7 +101,7 @@
     "iso_3166_2": "AR-M",
     "region": "Cuyo",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo refinador y de polipropileno en Luján de Cuyo (YPF CILC y Petrocuyo) verificado con EU POL BREF, Petrocuyo y UN Comtrade HS 3902.10."
+    "nota_cobertura": "Polo refinador, polipropileno y electrometalurgia de ferroaleaciones en Luján de Cuyo (YPF CILC, Petrocuyo y Ferroglobe Argentina), envases de vidrio en Guaymallén y complejo vitivinícola-tartárico en Maipú y San Martín verificados con INV 2025, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "54",
@@ -133,7 +133,7 @@
     "iso_3166_2": "AR-A",
     "region": "NOA",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Cadena de litio (Salar del Rincón, Depto. Los Andes) verificada con USGS MCS 2025, UN Comtrade y Rio Tinto."
+    "nota_cobertura": "Cadena de litio (Salar del Rincón, Depto. Los Andes), complejo sucroalcoholero (Orán, Ingenio Tabacal) y vitivinicultura industrial de altura en Cafayate (Bodega El Esteco / Grupo Peñaflor) verificados con USGS, INV 2025, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "70",
@@ -141,7 +141,7 @@
     "iso_3166_2": "AR-J",
     "region": "Cuyo",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo calero industrial de Los Berros (Depto. Sarmiento) verificado con IPCC Cap. 2.3, EU CLM BREF, Caleras San Juan, USGS MCS 2025 y UN Comtrade HS 2522.10."
+    "nota_cobertura": "Polo calero industrial en Los Berros (Sarmiento), complejo mostero-vitivinícola (Chimbas y Santa Lucía) y sede histórica de carburo de calcio y ferroaleaciones (Electrometalúrgica Andina en Chimbas, hoy inactiva) verificados con INV 2025, IPCC, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "74",
@@ -157,7 +157,7 @@
     "iso_3166_2": "AR-Z",
     "region": "Patagonia",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Macizo del Deseado (oro y plata en lingote doré en Magallanes y Lago Buenos Aires) verificado con USGS MCS 2025, Cerro Vanguardia, CAEM y UN Comtrade HS 7108.12/7106.91."
+    "nota_cobertura": "Macizo del Deseado (oro y plata en lingote doré en Magallanes y Lago Buenos Aires) y polo pesquero exportador en Puerto Deseado (Depto. Deseado, Argenova S.A.) verificados con USGS MCS 2025, BCRA y UN Comtrade."
   },
   {
     "provincia_id": "82",
@@ -189,6 +189,6 @@
     "iso_3166_2": "AR-V",
     "region": "Patagonia",
     "cobertura_datos": "completa",
-    "nota_cobertura": "Complejo gasífero y de fraccionamiento criogénico de GLP en Cuenca Austral (Río Grande, TotalEnergies) verificado con ENARGAS, EU REF BREF y UN Comtrade HS 2711.12/2711.13."
+    "nota_cobertura": "Complejo gasífero y de fraccionamiento criogénico de GLP en Cuenca Austral (Río Grande, TotalEnergies) y base pesquera austral de Ushuaia (Pesantar / Newsan Food, buque factoría Echizen Maru con harina de pescado a bordo) verificados con ENARGAS, BCRA y UN Comtrade."
   }
 ]

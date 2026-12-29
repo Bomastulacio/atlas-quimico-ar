@@ -2602,5 +2602,532 @@
       "cita_ubicacion": "Declaración explícita sin_datos para volumen nacional unificado; referencia verificada de planta líder Alba Garín (5.000.000 L/mes látex y sintéticos)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-vitivinicultura-nacional-2025",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1077171.9,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+        "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+        "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+        "cita_ubicacion": "INV CSV 2025 (inv-elaboracion-mosto-vinos-2025.csv): elaboración nacional de vinos 1.077.171.879 L (1.077.171,9 m³) + 405.841.731 L (405.841,7 m³) de mosto = 1.483.013,6 m³ totales",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+      "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+      "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+      "cita_ubicacion": "INV / SAGyP CSV abierto 2025: elaboración nacional de vinos (1.077.171,9 m³) y mostos (405.841,7 m³)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-vitivinicultura-mendoza-2025",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "50",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 905171.7,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+        "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+        "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+        "cita_ubicacion": "INV CSV 2025 provincia_id=50 (Mendoza): 905.171,7 m³ de vino elaborado (84,0% nacional) + 238.952,8 m³ de mosto",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+      "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+      "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+      "cita_ubicacion": "INV CSV 2025 Mendoza (provincia_id=50)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-vitivinicultura-san-juan-2025",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "70",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 105377.3,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+        "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+        "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+        "cita_ubicacion": "INV CSV 2025 provincia_id=70 (San Juan): 105.377,3 m³ de vino elaborado + 156.891,7 m³ de mosto (38,7% del mosto nacional)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+      "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+      "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+      "cita_ubicacion": "INV CSV 2025 San Juan (provincia_id=70)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-vitivinicultura-la-rioja-2025",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "46",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 31595.2,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+        "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+        "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+        "cita_ubicacion": "INV CSV 2025 provincia_id=46 (La Rioja): 31.595,2 m³ de vino elaborado (Chilecito 27.755,8 m³) + 5.578,7 m³ de mosto",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+      "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+      "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+      "cita_ubicacion": "INV CSV 2025 La Rioja (provincia_id=46)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-vitivinicultura-salta-2025",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "provincia_id": "66",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 21830.9,
+      "unidad": "m³",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+        "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+        "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+        "cita_ubicacion": "INV CSV 2025 provincia_id=66 (Salta): 21.830,9 m³ de vino elaborado (Cafayate 19.546,9 m³, 90% provincial) + 167,4 m³ de mosto",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "inv-elaboracion-mosto-vinos-2025",
+      "fuente": "INV / SAGyP: Elaboración de mostos y vinos 2025 por provincia y departamento (CSV abierto)",
+      "url": "https://datos.magyp.gob.ar/dataset/f3b52a18-a717-426b-a4c4-029bd2c2a546/resource/02d02872-b37e-47a2-a7eb-ef593ad07db1/download/inv-elaboracion-mosto-vinos-2025.csv",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:c40f164dc6e6ec52c9beba7fb65700550561f7ac9d748d1e2a63cde1403157c9",
+      "cita_ubicacion": "INV CSV 2025 Salta (provincia_id=66)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-nacional-2025",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1626298,
+      "unidad": "t arroz cáscara (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz campania=2024/2025 total país = 1.626.298 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz (campañas 2022/23, 2023/24 y 2024/25)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-nacional-2024",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1264771,
+      "unidad": "t arroz cáscara (camp. 2023/24)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz campania=2023/2024 total país = 1.264.771 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz campania=2023/2024",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-nacional-2023",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1163210,
+      "unidad": "t arroz cáscara (camp. 2022/23)",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz campania=2022/2023 total país = 1.163.210 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz campania=2022/2023",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-corrientes-2025",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "18",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 785100,
+      "unidad": "t arroz cáscara (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=18 campania=2024/2025 = 785100 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=18 campania=2024/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-entre-rios-2025",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "30",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 524948,
+      "unidad": "t arroz cáscara (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=30 campania=2024/2025 = 524948 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=30 campania=2024/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-santa-fe-2025",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "82",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 220720,
+      "unidad": "t arroz cáscara (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=82 campania=2024/2025 = 220720 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=82 campania=2024/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-formosa-2025",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "34",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 64780,
+      "unidad": "t arroz cáscara (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=34 campania=2024/2025 = 64780 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=34 campania=2024/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-arroz-chaco-2025",
+    "producto_id": "arroz-cogeneracion",
+    "provincia_id": "22",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 30750,
+      "unidad": "t arroz cáscara (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "sagyp-estimaciones-2026-03",
+        "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-11-24",
+        "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=22 campania=2024/2025 = 30750 t",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "sagyp-estimaciones-2026-03",
+      "fuente": "Estimaciones Agrícolas por provincia y departamento (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-11-24",
+      "hash": "sha256:7a47a6d356258a69ce0010031f9b2f45ea4c873901d8f812c7c394d9946f9395",
+      "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=Arroz provincia_id=22 campania=2024/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-pesca-nacional-2025",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sagyp-pesca-web-2026",
+        "fuente": "Subsecretaría de Recursos Acuáticos y Pesca (SAGyP): Desembarques y exportaciones pesqueras",
+        "url": "https://www.argentina.gob.ar/pesca-y-acuicultura",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b9d6e5492fbc3add72c6c3a3a7872d62b70016cdfdf2ebb8c538f89837a3557b",
+        "cita_ubicacion": "Sin CSV abierto unificado de producción física de harina y aceite de pescado desagregado por planta; se consignan flujos oficiales UN Comtrade 2023-2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sagyp-pesca-web-2026",
+      "fuente": "Subsecretaría de Recursos Acuáticos y Pesca (SAGyP): Desembarques y exportaciones pesqueras",
+      "url": "https://www.argentina.gob.ar/pesca-y-acuicultura",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b9d6e5492fbc3add72c6c3a3a7872d62b70016cdfdf2ebb8c538f89837a3557b",
+      "cita_ubicacion": "argentina.gob.ar/pesca-y-acuicultura · Declaración explícita sin_datos para serie física unificada de reducción",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-lana-nacional-2025",
+    "producto_id": "lana-lanolina",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fla-web-2026",
+        "fuente": "Federación Lanera Argentina (FLA): Estadísticas de zafras y exportaciones laneras",
+        "url": "https://www.flasite.com/index.php/es/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:6b2c041107d4b8c3e80643ade769d7675d2dd3513b8bd69d740342c0629a1178",
+        "cita_ubicacion": "Sin CSV abierto oficial descargable de toneladas de tops y lanolina por zafra en Trelew; se consignan exportaciones aduaneras verificadas UN Comtrade 2023-2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fla-web-2026",
+      "fuente": "Federación Lanera Argentina (FLA): Estadísticas de zafras y exportaciones laneras",
+      "url": "https://www.flasite.com/index.php/es/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:6b2c041107d4b8c3e80643ade769d7675d2dd3513b8bd69d740342c0629a1178",
+      "cita_ubicacion": "flasite.com · Declaración explícita sin_datos para volumen industrial anual de lavado y lanolina",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-ferro-nacional-2025",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ferroglobe-web-2026",
+        "fuente": "Portal corporativo oficial Ferroglobe PLC (Ferroglobe Argentina S.R.L. · Mendoza)",
+        "url": "https://www.ferroglobe.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:a69e89363748aaf7345f6686d24c6d0254afb5babb5d3239a95dddaaef6c71a5",
+        "cita_ubicacion": "Sin serie estadística anual abierta de producción física (EMA inactiva desde 2021 y Ferroglobe en parada temporal desde feb. 2025); se consignan importaciones UN Comtrade HS 7202.21 y 2849.10",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ferroglobe-web-2026",
+      "fuente": "Portal corporativo oficial Ferroglobe PLC (Ferroglobe Argentina S.R.L. · Mendoza)",
+      "url": "https://www.ferroglobe.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:a69e89363748aaf7345f6686d24c6d0254afb5babb5d3239a95dddaaef6c71a5",
+      "cita_ubicacion": "Declaración explícita sin_datos por paralización de hornos en San Juan y Mendoza",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-quimica-rt-nacional-2025",
+    "producto_id": "quimica-rio-tercero",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pr3-web-2026",
+        "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+        "url": "https://www.pr3.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+        "cita_ubicacion": "Sin serie pública abierta por planta para PAC, HCl, cloro-soda y H2O2 en Río Tercero; se informan flujos aduaneros auditados UN Comtrade 2023-2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pr3-web-2026",
+      "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+      "url": "https://www.pr3.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+      "cita_ubicacion": "pr3.com.ar + albaugh.com · Declaración explícita sin_datos para serie física anual por planta",
+      "confianza": "alta"
+    }
   }
 ]

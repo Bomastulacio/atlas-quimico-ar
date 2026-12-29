@@ -358,5 +358,65 @@
     "descripcion_corta": "Formulación y dispersión físico-coloidal de pinturas arquitectónicas (látex acrílico) y recubrimientos industriales y automotrices (esmaltes alquídicos, epoxi y poliuretánicos) a partir de dióxido de titanio (TiO2), cargas minerales y resinas sintéticas en Buenos Aires, San Luis y Córdoba.",
     "mdx_slug": "pinturas-recubrimientos",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre": "Vitivinicultura, mosto concentrado y ácido tartárico",
+    "categoria": "agroindustria",
+    "formula_quimica": "C4H6O6 / C2H5OH",
+    "icono_id": "vitivinicultura-mosto-tartarico",
+    "descripcion_corta": "Vinificación industrial por fermentación controlada, evaporación multiefecto al vacío de mosto concentrado rectificado (MCR 68 °Brix) y biorrefinería química de orujos y borras para ácido L(+)-tartárico natural y alcohol vínico en Mendoza, San Juan, Salta y La Rioja.",
+    "mdx_slug": "vitivinicultura-mosto-tartarico",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre": "Harina, aceite de pescado (Omega-3) y pesca",
+    "categoria": "agroindustria",
+    "formula_quimica": "EPA / DHA + Proteína >= 65%",
+    "icono_id": "pesca-harina-aceite-omega3",
+    "descripcion_corta": "Procesamiento pesquero patagónico (langostino, merluza y surimi) y reducción húmeda por cocción, prensado y centrifugación trifásica hacia harina proteica y aceite Omega-3 en Chubut, Santa Cruz y Tierra del Fuego.",
+    "mdx_slug": "pesca-harina-aceite-omega3",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "lana-lanolina",
+    "nombre": "Lavado industrial de lana y lanolina",
+    "categoria": "agroindustria",
+    "formula_quimica": "Queratina + Lanolina (C27-C30)",
+    "icono_id": "lana-lanolina",
+    "descripcion_corta": "Lavado en tren de bateas en contracorriente (50-65 °C), peinado de tops de lana Merino y recuperación centrífuga de grasa lanar / lanolina grado cosmético y farmacéutico en el Parque Industrial de Trelew (Chubut).",
+    "mdx_slug": "lana-lanolina",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "nombre": "Ferroaleaciones y carburo de calcio",
+    "categoria": "metalurgia",
+    "formula_quimica": "FeSi 75% / CaC2",
+    "icono_id": "ferroaleaciones-carburo-calcio",
+    "descripcion_corta": "Electrometalurgia ultraelectrointensiva en hornos de arco sumergido (1.800-2.200 °C) para ferrosilicio (FeSi), microsílice y carburo de calcio (CaC2) en San Juan y Mendoza, hoy con plantas inactivas y dependencia importadora.",
+    "mdx_slug": "ferroaleaciones-carburo-calcio",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "arroz-cogeneracion",
+    "nombre": "Arroz industrial y cogeneración con cáscara",
+    "categoria": "agroindustria",
+    "formula_quimica": "(C6H10O5)n + Biomasa 12 MJ/kg",
+    "icono_id": "arroz-cogeneracion",
+    "descripcion_corta": "Secado, descascarado (20% cáscara biomasa), parboilizado hidrotermal, pulido óptico y valorización energética de cáscara de arroz en Corrientes, Entre Ríos y Formosa (1,63 Mt nacionales en 2024/25, SAGyP).",
+    "mdx_slug": "arroz-cogeneracion",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "quimica-rio-tercero",
+    "nombre": "Química industrial de Río Tercero (PAC, Cloro-Soda y H2O2)",
+    "categoria": "petroquimica",
+    "formula_quimica": "Aln(OH)mCl3n-m / H2O2 / NaOH",
+    "icono_id": "quimica-rio-tercero",
+    "descripcion_corta": "Complejo químico de Río Tercero (Córdoba): electrólisis cloro-soda, HCl y policloruro de aluminio (PAC) en Petroquímica Río Tercero y auto-oxidación de antraquinona para peróxido de hidrógeno (H2O2) y 2,4-D en Atanor.",
+    "mdx_slug": "quimica-rio-tercero",
+    "estado_mvp": "validado"
   }
 ]

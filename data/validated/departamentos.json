@@ -168,16 +168,16 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Puerto Madryn: sede del único complejo productor de aluminio primario del país (Parque Industrial Pesado y Muelle Almirante Storni)."
+    "nota_cobertura": "Puerto Madryn (Biedma, Chubut): polo industrial y portuario con 4 plantas georreferenciadas: aluminio primario (Aluar), procesamiento pesquero (Conarpesa e Iberconsa) y reducción de harina de pescado (Harinas Patagónicas)."
   },
   {
     "departamento_id": "30015",
     "provincia_id": "30",
     "nombre": "Concordia",
-    "tipo_zona": "agro",
+    "tipo_zona": "mixto",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Eje industrial citrícola de Entre Ríos para extracción en frío de aceite esencial D-limoneno y evaporación de jugo concentrado."
+    "nota_cobertura": "Concordia (Entre Ríos): eje agroindustrial que reúne el polo citrícola (aceite esencial D-limoneno y jugos concentrados) y el complejo arrocero industrial Dos Hermanos S.A. en Villa Adela."
   },
   {
     "departamento_id": "30028",
@@ -195,7 +195,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Ciudad de Formosa: sede de la planta de Unitán S.A.I.C.A. para extracción acuosa y secado spray de extracto de quebracho colorado y bioactivos tánicos."
+    "nota_cobertura": "Formosa Capital (Depto. Formosa): reúne la planta de extracto de quebracho colorado de Unitán S.A.I.C.A. y el molino arrocero industrial Agrofortuc S.R.L. (>4 t/h) en el Parque Industrial Formosa."
   },
   {
     "departamento_id": "38084",
@@ -240,7 +240,7 @@
     "tipo_zona": "agro",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Valle de Vichigasta y Chilecito: complejo agroindustrial de Valle de la Puerta S.A. para extracción continua en frío de aceite de oliva virgen extra."
+    "nota_cobertura": "Valle de Chilecito y Vichigasta: complejo olivícola Valle de la Puerta S.A. y bodega cooperativa La Riojana Coop. Ltda. (27.756 m³ de vino y 3.896 m³ de mosto departamentales en 2025, INV)."
   },
   {
     "departamento_id": "50063",
@@ -249,7 +249,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo Petroquímico y Refinador mendocino: Complejo Industrial YPF (FCC y propileno) integrado con Petrocuyo (polipropileno)."
+    "nota_cobertura": "Polo industrial de Luján de Cuyo (Mendoza): Complejo Industrial YPF (refinación/FCC), Petrocuyo (polipropileno) y la planta electrometalúrgica de ferroaleaciones Ferroglobe Argentina S.R.L. (2 hornos Demag de 25 MVA, parada temporalmente desde feb. 2025)."
   },
   {
     "departamento_id": "54063",
@@ -411,7 +411,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo químico de Río Tercero (Depto. Tercero Arriba, Córdoba): sede de la División Química de Fábrica Militar Río Tercero (F.M.S.A.U.), productor estatal de ácido sulfúrico (H2SO4), óleum y derivados nitrogenados."
+    "nota_cobertura": "Polo Químico de Río Tercero (Tercero Arriba, Córdoba): concentra 3 complejos integrados: Fábrica Militar Río Tercero (H2SO4), Petroquímica Río Tercero S.A. (Cloro-Soda, HCl y PAC tras cierre de TDI) y Atanor S.C.A. / Albaugh (única planta nacional de H2O2 y síntesis sudamericana de 2,4-D)."
   },
   {
     "departamento_id": "06490",
@@ -681,7 +681,7 @@
     "tipo_zona": "agro",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo avícola entrerriano de Concepción del Uruguay (Granja Tres Arroyos S.A.C.A.F.I., Planta La China), verificado con BCRA y cartografía oficial IGN."
+    "nota_cobertura": "Concepción del Uruguay (Depto. Uruguay, Entre Ríos): polo agroindustrial con la planta avícola La China (Granja Tres Arroyos S.A.C.A.F.I.) y la planta industrial arrocera de Molinos Río de la Plata S.A. (marca Gallo, RN 14 Km 126)."
   },
   {
     "departamento_id": "82126",
@@ -745,5 +745,95 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "Parque Industrial Ciudad de San Luis (Juan Martín de Pueyrredón): planta industrial de pinturas y resinas de Sinteplast S.A."
+  },
+  {
+    "departamento_id": "50098",
+    "provincia_id": "50",
+    "nombre": "San Martín",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Primer departamento elaborador de vinos y mostos de Argentina (246.708 m³ de vino y 92.168 m³ de mosto en 2025, INV) y sede en Palmira de la biorrefinería Derivados Vínicos S.A. (Dervinsa) de ácido L(+)-tartárico natural y alcohol vínico."
+  },
+  {
+    "departamento_id": "50070",
+    "provincia_id": "50",
+    "nombre": "Maipú",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo vitivinícola industrial del Gran Mendoza (115.795 m³ de vino en 2025, INV): sede del Complejo Central FECOVITA en Gutiérrez y Bodega Trapiche (Grupo Peñaflor S.A.U.) en Coquimbito."
+  },
+  {
+    "departamento_id": "70042",
+    "provincia_id": "70",
+    "nombre": "Chimbas",
+    "tipo_zona": "mixto",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Chimbas (San Juan): polo industrial mixto con la planta mostera exportadora ENAV S.A. (20.000 t/año) y el complejo histórico electrometalúrgico de carburo de calcio y ferroaleaciones Electrometalúrgica Andina S.A.I.C. (inactiva)."
+  },
+  {
+    "departamento_id": "70098",
+    "provincia_id": "70",
+    "nombre": "Santa Lucía",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Polo mostero del Gran San Juan (26.158 m³ de mosto en 2025, INV): planta industrial de mosto concentrado rectificado (MCR) de Mosto Mat S.A."
+  },
+  {
+    "departamento_id": "66021",
+    "provincia_id": "66",
+    "nombre": "Cafayate",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Corazón vitivinícola de los Valles Calchaquíes (19.547 m³ de vino en 2025, 90% del volumen salteño, INV): Bodega El Esteco operada por Grupo Peñaflor S.A.U."
+  },
+  {
+    "departamento_id": "26077",
+    "provincia_id": "26",
+    "nombre": "Rawson",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Eje industrial Trelew-Rawson (Depto. Rawson, Chubut): concentra el principal polo argentino de lavado y peinado de lana Merino y recuperación de lanolina en el Parque Industrial de Trelew (Fuhrmann, Pelama Chubut y Unilan) y la planta pesquera Conarpesa Rawson (75 t/día)."
+  },
+  {
+    "departamento_id": "78014",
+    "provincia_id": "78",
+    "nombre": "Deseado",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Puerto Deseado (Depto. Deseado, Santa Cruz): puerto pesquero de aguas profundas y sede operativa de Argenova S.A. (Grupo Nueva Pescanova) y operaciones de Pesquera Santa Cruz S.A.U. (Grupo Iberconsa)."
+  },
+  {
+    "departamento_id": "94015",
+    "provincia_id": "94",
+    "nombre": "Ushuaia",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Puerto de Ushuaia (Tierra del Fuego): base operativa de Pesantar S.A. (vinculada a Newsan Food) y del buque factoría Echizen Maru (merluza negra, hoki, surimi y planta de harina de pescado a bordo)."
+  },
+  {
+    "departamento_id": "18105",
+    "provincia_id": "18",
+    "nombre": "Mercedes",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Mercedes (Corrientes): núcleo de la principal provincia arrocera de Argentina (785.100 t en 2024/25, SAGyP), sede de los complejos molineros de Pilagá S.A. (Adecoagro / Molinos Ala) y Copra S.A. (RN 119 Km 107)."
+  },
+  {
+    "departamento_id": "30088",
+    "provincia_id": "30",
+    "nombre": "San Salvador",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "San Salvador (Entre Ríos, Capital Nacional del Arroz): sede del molino industrial Molinos Ala de Pilagá S.A. (Adecoagro) y enclave priorizado para cogeneración renovable con cáscara de arroz."
   }
 ]

@@ -4903,5 +4903,929 @@
       "cita_ubicacion": "ppg.com/es-AR",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-dervinsa-palmira-tartarico",
+    "planta_id": "dervinsa-palmira-san-martin",
+    "proceso_id": "acido-tartarico-alcohol-vinico",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Biorrefinería de ácido L(+)-tartárico natural, crémor tártaro y alcohol vínico (Palmira)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 200000,
+      "unidad": "t/año orujos y borras",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "dervinsa-web-2026",
+        "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+        "url": "https://www.dervinsa.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+        "cita_ubicacion": "dervinsa.com.ar (~200.000 t/año de orujos y borras procesadas; salida final de ácido tartárico en sin_datos)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dervinsa-web-2026",
+      "fuente": "Portal institucional Derivados Vínicos S.A. (Dervinsa): biorrefinería Palmira, ácido tartárico y alcohol vínico",
+      "url": "https://www.dervinsa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:500185cf13732486306e6748074fc81f595fa02221d54152f1d119e0db60178e",
+      "cita_ubicacion": "dervinsa.com.ar (Variante RP 50 s/n, Palmira, San Martín, Mendoza) + BCRA CUIT 30-71036250-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-fecovita-maipu-vinificacion",
+    "planta_id": "fecovita-gutierrez-maipu",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Complejo de vinificación, guarda y fraccionamiento cooperativo (Maipú)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 95000,
+      "unidad": "m³ almacenaje",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fecovita-web-2026",
+        "fuente": "Portal institucional FECOVITA: sistema cooperativo y complejo industrial Gutiérrez (Maipú, Mendoza)",
+        "url": "https://www.fecovita.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:4d34f01aa95fd629c56466843c5da889a2fa15cf1b916f4156ce9b7271b2e05a",
+        "cita_ubicacion": "fecovita.com y Gobierno de Mendoza (>95.000.000 L = 95.000 m³ de capacidad de vasija en complejo Bodega Toro, Gutiérrez)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fecovita-web-2026",
+      "fuente": "Portal institucional FECOVITA: sistema cooperativo y complejo industrial Gutiérrez (Maipú, Mendoza)",
+      "url": "https://www.fecovita.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:4d34f01aa95fd629c56466843c5da889a2fa15cf1b916f4156ce9b7271b2e05a",
+      "cita_ubicacion": "fecovita.com (Carril Gómez 265, General Gutiérrez, Maipú, Mendoza) + BCRA CUIT 30-63459562-3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-penaflor-trapiche-vinificacion",
+    "planta_id": "penaflor-trapiche-coquimbito",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Bodega de vinificación y exportación Trapiche Coquimbito (Maipú)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "grupo-penaflor-web-2026",
+        "fuente": "Portal institucional Grupo Peñaflor S.A.U.: bodegas productivas en Mendoza y Salta",
+        "url": "https://www.grupopenaflor.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:10ac54a9416a81dc5cfe0ce5bb786ac0fd1f3d6cf6e8fb8d36bee7601c5fc2ec",
+        "cita_ubicacion": "grupopenaflor.com.ar (sin capacidad nominal individual publicada para Trapiche Coquimbito)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "grupo-penaflor-web-2026",
+      "fuente": "Portal institucional Grupo Peñaflor S.A.U.: bodegas productivas en Mendoza y Salta",
+      "url": "https://www.grupopenaflor.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:10ac54a9416a81dc5cfe0ce5bb786ac0fd1f3d6cf6e8fb8d36bee7601c5fc2ec",
+      "cita_ubicacion": "grupopenaflor.com.ar (Nueva Mayorga s/n, Coquimbito, Maipú, Mendoza) + BCRA CUIT 30-50054804-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-enav-chimbas-mcr",
+    "planta_id": "enav-chimbas-san-juan",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Planta de molienda, desulfitación y evaporación de mosto concentrado (Chimbas)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 20000,
+      "unidad": "t/año mosto concentrado",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "enav-sa-web-2026",
+        "fuente": "Portal institucional ENAV S.A.: planta de mosto concentrado de uva en Chimbas, San Juan",
+        "url": "https://www.enav.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:7d325b7bd0ec05004a1d67b9b6deef43b6ccc81fd473efc23b3e76c18d0415b2",
+        "cita_ubicacion": "enav.com.ar (20.000 t/año de mosto concentrado de uva, 50.000 t/año de molienda y 40.000 m³ de almacenaje)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "enav-sa-web-2026",
+      "fuente": "Portal institucional ENAV S.A.: planta de mosto concentrado de uva en Chimbas, San Juan",
+      "url": "https://www.enav.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:7d325b7bd0ec05004a1d67b9b6deef43b6ccc81fd473efc23b3e76c18d0415b2",
+      "cita_ubicacion": "enav.com.ar (Necochea 361 Norte, Chimbas, San Juan) + BCRA CUIT 30-69313567-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-mosto-mat-santa-lucia-mcr",
+    "planta_id": "mosto-mat-santa-lucia",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Planta de intercambio iónico y evaporación de MCR (Santa Lucía)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año mosto concentrado",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mosto-mat-web-2026",
+        "fuente": "Portal institucional Mosto Mat S.A.: planta elaboradora de MCR en Santa Lucía, San Juan",
+        "url": "https://www.mostomat.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:30631893169b7a98b50b5cc4b6fead1574bd43a1c6fa41f7322ca890ce49625f",
+        "cita_ubicacion": "mostomat.com.ar (sin capacidad nominal anual publicada)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mosto-mat-web-2026",
+      "fuente": "Portal institucional Mosto Mat S.A.: planta elaboradora de MCR en Santa Lucía, San Juan",
+      "url": "https://www.mostomat.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:30631893169b7a98b50b5cc4b6fead1574bd43a1c6fa41f7322ca890ce49625f",
+      "cita_ubicacion": "mostomat.com.ar (Roque Sáenz Peña 1834, Santa Lucía, San Juan) + BCRA CUIT 30-61625631-5",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-el-esteco-cafayate-vinificacion",
+    "planta_id": "penaflor-el-esteco-cafayate",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Bodega de vinificación de altura El Esteco (Cafayate)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "el-esteco-web-2026",
+        "fuente": "Portal institucional Bodega El Esteco (Grupo Peñaflor): establecimiento Cafayate, Salta",
+        "url": "https://www.elesteco.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ee6552c71f51272905c235c0c56aec170a5046fb62d623943093e938185360c0",
+        "cita_ubicacion": "elesteco.com.ar (sin capacidad nominal anual publicada)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "el-esteco-web-2026",
+      "fuente": "Portal institucional Bodega El Esteco (Grupo Peñaflor): establecimiento Cafayate, Salta",
+      "url": "https://www.elesteco.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ee6552c71f51272905c235c0c56aec170a5046fb62d623943093e938185360c0",
+      "cita_ubicacion": "elesteco.com.ar (RN 40 y RN 68, Cafayate, Salta) + BCRA CUIT 30-50054804-1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-la-riojana-chilecito-vinificacion",
+    "planta_id": "la-riojana-chilecito",
+    "proceso_id": "vinificacion-mosto-mcr",
+    "producto_id": "vitivinicultura-mosto-tartarico",
+    "nombre_unidad": "Bodega cooperativa de elaboración y fraccionamiento (Chilecito)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "la-riojana-web-2026",
+        "fuente": "Portal institucional La Riojana Coop. Ltda.: bodega central en Chilecito, La Rioja",
+        "url": "https://www.lariojana.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:aefb518a7ad52e6493e0f560a2710a2c9f099f30899203b8a4a871c7902886de",
+        "cita_ubicacion": "lariojana.com.ar (sin capacidad nominal anual auditada publicada)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "la-riojana-web-2026",
+      "fuente": "Portal institucional La Riojana Coop. Ltda.: bodega central en Chilecito, La Rioja",
+      "url": "https://www.lariojana.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:aefb518a7ad52e6493e0f560a2710a2c9f099f30899203b8a4a871c7902886de",
+      "cita_ubicacion": "lariojana.com.ar (La Plata 646, Chilecito, La Rioja) + BCRA CUIT 30-63295171-6",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-conarpesa-madryn-cong",
+    "planta_id": "conarpesa-puerto-madryn",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Planta procesamiento y frío Puerto Madryn",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 45,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "conarpesa-web-2026",
+        "fuente": "Portal corporativo oficial Conarpesa (Continental Armadores de Pesca S.A.)",
+        "url": "https://conarpesa.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b7048f76c2e64cf5b27be7e44d08b17ffb86ff5d8202c96d775bd555c12e887b",
+        "cita_ubicacion": "conarpesa.com.ar: 45 t/día",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "conarpesa-web-2026",
+      "fuente": "Portal corporativo oficial Conarpesa (Continental Armadores de Pesca S.A.)",
+      "url": "https://conarpesa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b7048f76c2e64cf5b27be7e44d08b17ffb86ff5d8202c96d775bd555c12e887b",
+      "cita_ubicacion": "conarpesa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-conarpesa-rawson-cong",
+    "planta_id": "conarpesa-rawson",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Planta procesamiento langostino Rawson",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 75,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "conarpesa-web-2026",
+        "fuente": "Portal corporativo oficial Conarpesa (Continental Armadores de Pesca S.A.)",
+        "url": "https://conarpesa.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:b7048f76c2e64cf5b27be7e44d08b17ffb86ff5d8202c96d775bd555c12e887b",
+        "cita_ubicacion": "conarpesa.com.ar: 75 t/día",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "conarpesa-web-2026",
+      "fuente": "Portal corporativo oficial Conarpesa (Continental Armadores de Pesca S.A.)",
+      "url": "https://conarpesa.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:b7048f76c2e64cf5b27be7e44d08b17ffb86ff5d8202c96d775bd555c12e887b",
+      "cita_ubicacion": "conarpesa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-iberconsa-madryn-cong",
+    "planta_id": "iberconsa-puerto-madryn",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Línea fileteado y congelación Iberconsa Madryn",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "iberconsa-web-2026",
+        "fuente": "Portal corporativo oficial Grupo Iberconsa (Iberconsa de Argentina S.A.)",
+        "url": "https://www.iberconsa.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:5f55f864be4fc6e5030ff09a4a5e32e715f66fcc62c056f2cf310e98fe7b1b8b",
+        "cita_ubicacion": "iberconsa.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "iberconsa-web-2026",
+      "fuente": "Portal corporativo oficial Grupo Iberconsa (Iberconsa de Argentina S.A.)",
+      "url": "https://www.iberconsa.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:5f55f864be4fc6e5030ff09a4a5e32e715f66fcc62c056f2cf310e98fe7b1b8b",
+      "cita_ubicacion": "iberconsa.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-harinas-pat-madryn-red",
+    "planta_id": "harinas-patagonicas-madryn",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Línea reducción de subproductos a harina y aceite",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-harinas-patagonicas-srl",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: HARINAS PATAGONICAS S.R.L. S. R. L. (CUIT 30-71521491-8)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30715214918",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:51f11a2d6c3dcd1bc25ba729eccdd1ae06168a7043a91ea27bc6dfd68954a65a",
+        "cita_ubicacion": "BCRA CUIT 30-71521491-8",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-harinas-patagonicas-srl",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: HARINAS PATAGONICAS S.R.L. S. R. L. (CUIT 30-71521491-8)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30715214918",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:51f11a2d6c3dcd1bc25ba729eccdd1ae06168a7043a91ea27bc6dfd68954a65a",
+      "cita_ubicacion": "BCRA CUIT 30-71521491-8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-argenova-deseado-cong",
+    "planta_id": "argenova-puerto-deseado",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Procesamiento y frío Puerto Deseado",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "argenova-web-2026",
+        "fuente": "Portal corporativo oficial Argenova S.A. (Grupo Nueva Pescanova)",
+        "url": "https://argenova.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:a16c7687dbbe3f8fd3dc9674a8159e64bbecaafe62f314785f886af7c8a776dc",
+        "cita_ubicacion": "argenova.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "argenova-web-2026",
+      "fuente": "Portal corporativo oficial Argenova S.A. (Grupo Nueva Pescanova)",
+      "url": "https://argenova.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:a16c7687dbbe3f8fd3dc9674a8159e64bbecaafe62f314785f886af7c8a776dc",
+      "cita_ubicacion": "argenova.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-pesantar-ushuaia-red",
+    "planta_id": "pesantar-ushuaia",
+    "proceso_id": "pesca-reduccion-harina-aceite-omega3",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Planta de harina de pescado a bordo (Echizen Maru)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pesantar-web-2026",
+        "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+        "url": "https://pesantar.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+        "cita_ubicacion": "pesantar.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pesantar-web-2026",
+      "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+      "url": "https://pesantar.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+      "cita_ubicacion": "pesantar.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-pesantar-ushuaia-cong",
+    "planta_id": "pesantar-ushuaia",
+    "proceso_id": "pesca-procesamiento-congelado-patagonia",
+    "producto_id": "pesca-harina-aceite-omega3",
+    "nombre_unidad": "Surimi, merluza negra y hoki congelado (Ushuaia)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pesantar-web-2026",
+        "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+        "url": "https://pesantar.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+        "cita_ubicacion": "pesantar.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pesantar-web-2026",
+      "fuente": "Portal institucional oficial Pesantar S.A. (Ushuaia · Newsan Food)",
+      "url": "https://pesantar.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:49cb4a84b6a679038a9a10648d99ee86cf8838fb801eea1e7543d638e7d0af8e",
+      "cita_ubicacion": "pesantar.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-fuhrmann-trelew-lav",
+    "planta_id": "fuhrmann-trelew",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "producto_id": "lana-lanolina",
+    "nombre_unidad": "Tren de lavado, centrífugas de lanolina y peinaduría",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 6000,
+      "unidad": "t/año lana sucia",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "fuhrmann-web-2026",
+        "fuente": "Portal corporativo oficial Fuhrmann S.A.U. (Parque Industrial Trelew)",
+        "url": "https://fuhrmann-argentina.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:492d8c2fdd790d3cefa0819a326eb76ef86cc3a438921c16b3e7509dfd9ba4d6",
+        "cita_ubicacion": "fuhrmann-argentina.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "fuhrmann-web-2026",
+      "fuente": "Portal corporativo oficial Fuhrmann S.A.U. (Parque Industrial Trelew)",
+      "url": "https://fuhrmann-argentina.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:492d8c2fdd790d3cefa0819a326eb76ef86cc3a438921c16b3e7509dfd9ba4d6",
+      "cita_ubicacion": "fuhrmann-argentina.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-pelama-trelew-lav",
+    "planta_id": "pelama-chubut-trelew",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "producto_id": "lana-lanolina",
+    "nombre_unidad": "Lavado, peinado de tops y recuperación de lanolina",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-pelama-chubut-sa",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: PELAMA CHUBUT SOCIEDAD ANONIMA (CUIT 30-61374007-0)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30613740070",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:5cf1d664b20948776b172c9e21090f95fc67f1f2f2b79a26f5c5c38195676dd3",
+        "cita_ubicacion": "BCRA CUIT 30-61374007-0",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-pelama-chubut-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: PELAMA CHUBUT SOCIEDAD ANONIMA (CUIT 30-61374007-0)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30613740070",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:5cf1d664b20948776b172c9e21090f95fc67f1f2f2b79a26f5c5c38195676dd3",
+      "cita_ubicacion": "BCRA CUIT 30-61374007-0",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-unilan-trelew-lav",
+    "planta_id": "unilan-trelew",
+    "proceso_id": "lana-lavado-lanolina-trelew",
+    "producto_id": "lana-lanolina",
+    "nombre_unidad": "Lavado industrial y peinado Merino",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-unilan-trelew-sa",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: UNILAN TRELEW S. A. (CUIT 30-61709119-0)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30617091190",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ea0166bca0c72354f06a9b7412a5c058d4b136b11d4095b25a02b6653b24f168",
+        "cita_ubicacion": "BCRA CUIT 30-61709119-0",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-unilan-trelew-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: UNILAN TRELEW S. A. (CUIT 30-61709119-0)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30617091190",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ea0166bca0c72354f06a9b7412a5c058d4b136b11d4095b25a02b6653b24f168",
+      "cita_ubicacion": "BCRA CUIT 30-61709119-0",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ema-chimbas-cac2",
+    "planta_id": "ema-chimbas-sanjuan",
+    "proceso_id": "carburo-calcio-horno-arco-cac2",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "nombre_unidad": "Hornos eléctricos de carburo de calcio (inactivos)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año CaC2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "boletinoficial-ema-cuit",
+        "fuente": "Boletín Oficial de la República Argentina: Electrometalúrgica Andina S.A.I.C. (CUIT 33-50261145-9)",
+        "url": "https://www.boletinoficial.gob.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:4614bbb100b20b106d8bf27027e8bfdc96ac265ae213ae5a6a5e0b0998f1f25d",
+        "cita_ubicacion": "Boletín Oficial EMA",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boletinoficial-ema-cuit",
+      "fuente": "Boletín Oficial de la República Argentina: Electrometalúrgica Andina S.A.I.C. (CUIT 33-50261145-9)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:4614bbb100b20b106d8bf27027e8bfdc96ac265ae213ae5a6a5e0b0998f1f25d",
+      "cita_ubicacion": "Boletín Oficial EMA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ema-chimbas-fesi",
+    "planta_id": "ema-chimbas-sanjuan",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "nombre_unidad": "Hornos de ferrosilicio y sílico-calcio (inactivos)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año FeSi",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "boletinoficial-ema-cuit",
+        "fuente": "Boletín Oficial de la República Argentina: Electrometalúrgica Andina S.A.I.C. (CUIT 33-50261145-9)",
+        "url": "https://www.boletinoficial.gob.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:4614bbb100b20b106d8bf27027e8bfdc96ac265ae213ae5a6a5e0b0998f1f25d",
+        "cita_ubicacion": "Boletín Oficial EMA",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boletinoficial-ema-cuit",
+      "fuente": "Boletín Oficial de la República Argentina: Electrometalúrgica Andina S.A.I.C. (CUIT 33-50261145-9)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:4614bbb100b20b106d8bf27027e8bfdc96ac265ae213ae5a6a5e0b0998f1f25d",
+      "cita_ubicacion": "Boletín Oficial EMA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ferroglobe-lujan-fesi",
+    "planta_id": "ferroglobe-lujan-de-cuyo",
+    "proceso_id": "ferroaleaciones-horno-arco-fesi",
+    "producto_id": "ferroaleaciones-carburo-calcio",
+    "nombre_unidad": "2 hornos Demag 25 MVA + alambre cored wire (parada temp.)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 50,
+      "unidad": "MVA",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ferroglobe-web-2026",
+        "fuente": "Portal corporativo oficial Ferroglobe PLC (Ferroglobe Argentina S.R.L. · Mendoza)",
+        "url": "https://www.ferroglobe.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:a69e89363748aaf7345f6686d24c6d0254afb5babb5d3239a95dddaaef6c71a5",
+        "cita_ubicacion": "ferroglobe.com: 2×25 MVA",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ferroglobe-web-2026",
+      "fuente": "Portal corporativo oficial Ferroglobe PLC (Ferroglobe Argentina S.R.L. · Mendoza)",
+      "url": "https://www.ferroglobe.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:a69e89363748aaf7345f6686d24c6d0254afb5babb5d3239a95dddaaef6c71a5",
+      "cita_ubicacion": "ferroglobe.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ala-sansalvador-mol",
+    "planta_id": "adecoagro-ala-san-salvador",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre_unidad": "Secado, molienda arrocera y aprovechamiento de cáscara",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ala-mercedes-mol",
+    "planta_id": "adecoagro-ala-mercedes",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre_unidad": "Secado y molino industrial Mercedes",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "adecoagro-sec-20f-2025",
+        "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+        "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+        "fecha_descarga": "2026-12-17",
+        "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+        "cita_ubicacion": "Adecoagro Form 20-F FY2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-molinos-gallo-uruguay",
+    "planta_id": "molinos-gallo-concepcion-uruguay",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre_unidad": "Elaboración de arroz blanco, parboilizado y preparados Gallo",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "molinos-web-2026",
+        "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+        "url": "https://www.molinos.com.ar/",
+        "fecha_descarga": "2026-12-18",
+        "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+        "cita_ubicacion": "molinos.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "molinos-web-2026",
+      "fuente": "Molinos Río de la Plata S.A.: portafolio de infusiones (Nobleza Gaucha, Cruz de Malta) y sustentabilidad",
+      "url": "https://www.molinos.com.ar/",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:1db7ef3accfdb89609d868a9bc67ffcbefe8b5038c23e254d734d0b3914616d4",
+      "cita_ubicacion": "molinos.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-copra-mercedes-mol",
+    "planta_id": "copra-mercedes",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre_unidad": "Molino arrocero integrado RN 119",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "bcra-cuit-copra-sa",
+        "fuente": "Padrón fiscal BCRA Central de Deudores: COPRA SOCIEDAD ANONIMA (CUIT 30-59811082-0)",
+        "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30598110820",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:cd64a420b8032c69311ff47fb0608ba57ae952155af41b99c4aabde41f744de0",
+        "cita_ubicacion": "BCRA CUIT 30-59811082-0",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-copra-sa",
+      "fuente": "Padrón fiscal BCRA Central de Deudores: COPRA SOCIEDAD ANONIMA (CUIT 30-59811082-0)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30598110820",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:cd64a420b8032c69311ff47fb0608ba57ae952155af41b99c4aabde41f744de0",
+      "cita_ubicacion": "BCRA CUIT 30-59811082-0",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-doshermanos-concordia",
+    "planta_id": "dos-hermanos-concordia",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre_unidad": "Plantas de molienda de arroz y derivados libres de gluten",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "dos-hermanos-web-2026",
+        "fuente": "Portal corporativo oficial Dos Hermanos S.A. (Concordia, Entre Ríos)",
+        "url": "https://dos-hermanos.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:91165b581d474feb46027be8ad677c46b99e39abc240f31b472404fa2393192b",
+        "cita_ubicacion": "dos-hermanos.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dos-hermanos-web-2026",
+      "fuente": "Portal corporativo oficial Dos Hermanos S.A. (Concordia, Entre Ríos)",
+      "url": "https://dos-hermanos.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:91165b581d474feb46027be8ad677c46b99e39abc240f31b472404fa2393192b",
+      "cita_ubicacion": "dos-hermanos.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-agrofortuc-formosa",
+    "planta_id": "agrofortuc-formosa",
+    "proceso_id": "arroz-molienda-parboilizado-cogeneracion",
+    "producto_id": "arroz-cogeneracion",
+    "nombre_unidad": "Molino arrocero y fraccionamiento Parque Industrial",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 4,
+      "unidad": "t/h",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "formosa-gob-arroz-2026",
+        "fuente": "Gobierno de la Provincia de Formosa: Parque Industrial y molino arrocero Agrofortuc",
+        "url": "https://www.formosa.gob.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:ca43ee99620f4152909c7a9173e79e2318b098533d61067555407019709980c2",
+        "cita_ubicacion": "formosa.gob.ar: >4.000 kg/h",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "formosa-gob-arroz-2026",
+      "fuente": "Gobierno de la Provincia de Formosa: Parque Industrial y molino arrocero Agrofortuc",
+      "url": "https://www.formosa.gob.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:ca43ee99620f4152909c7a9173e79e2318b098533d61067555407019709980c2",
+      "cita_ubicacion": "formosa.gob.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-pr3-cloro-soda-pac",
+    "planta_id": "pr3-rio-tercero",
+    "proceso_id": "riotercero-cloro-soda-pac",
+    "producto_id": "quimica-rio-tercero",
+    "nombre_unidad": "Electrólisis Cloro-Soda, HCl, hipoclorito y PAC",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "pr3-web-2026",
+        "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+        "url": "https://www.pr3.com.ar/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+        "cita_ubicacion": "pr3.com.ar",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "pr3-web-2026",
+      "fuente": "Portal corporativo oficial Petroquímica Río Tercero S.A. (PR3 · Córdoba)",
+      "url": "https://www.pr3.com.ar/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:da9f3433d3f257d5712b199c44b862ed8d5650c9e26b79dec143f35ccb914961",
+      "cita_ubicacion": "pr3.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-atanor-h2o2-eaq",
+    "planta_id": "atanor-rio-tercero",
+    "proceso_id": "riotercero-peroxido-hidrogeno-eaq",
+    "producto_id": "quimica-rio-tercero",
+    "nombre_unidad": "Planta peróxido de hidrógeno (EAQ) y síntesis 2,4-D",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año H2O2",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "albaugh-atanor-web-2026",
+        "fuente": "Portal corporativo oficial Albaugh LLC / Atanor S.C.A. (Complejo Río Tercero)",
+        "url": "https://www.albaugh.com/",
+        "fecha_descarga": "2026-12-28",
+        "hash": "sha256:2d4b891392895071830ea948bd21b3245559abe71d7a072009e00ca7d339e798",
+        "cita_ubicacion": "albaugh.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "albaugh-atanor-web-2026",
+      "fuente": "Portal corporativo oficial Albaugh LLC / Atanor S.C.A. (Complejo Río Tercero)",
+      "url": "https://www.albaugh.com/",
+      "fecha_descarga": "2026-12-28",
+      "hash": "sha256:2d4b891392895071830ea948bd21b3245559abe71d7a072009e00ca7d339e798",
+      "cita_ubicacion": "albaugh.com",
+      "confianza": "alta"
+    }
   }
 ]

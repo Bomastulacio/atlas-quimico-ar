@@ -1,11 +1,17 @@
 {
   "version": 1,
-  "generated_at": "2026-12-28",
-  "total_empresas": 109,
-  "resolved_count": 107,
+  "generated_at": "2026-12-29",
+  "total_empresas": 134,
+  "resolved_count": 126,
   "missing": [
     "marfra-sa",
-    "evasio-marmetto-sa"
+    "evasio-marmetto-sa",
+    "harinas-patagonicas-srl",
+    "pelama-chubut-sa",
+    "unilan-trelew-sa",
+    "electrometalurgica-andina-saic",
+    "copra-sa",
+    "agrofortuc-srl"
   ],
   "logos": {
     "buyatti-saica": {
@@ -161,11 +167,11 @@
     "bioenergetica-la-florida": {
       "empresaId": "bioenergetica-la-florida",
       "src": "/logos/empresas/bioenergetica-la-florida.png",
-      "width": 139,
-      "height": 160,
+      "width": 160,
+      "height": 155,
       "surface": "light",
-      "sha256": "sha256:038f67f4d1e799c437cdee0aa838f2c2654045ee3eb0b93d6a8a76ff1e3dde6f",
-      "sourceUrl": "https://balcanes.com.ar/icon.png",
+      "sha256": "sha256:cf16a6227e5c8272eafb29d4fc1b15740e6e6fd478df550c3e26a7a1c4c92f79",
+      "sourceUrl": "https://idep.gov.ar/webidep/wp-content/uploads/2021/07/logo-balcanes.jpg",
       "originKind": "official_site"
     },
     "alpat-saic": {
@@ -182,11 +188,11 @@
       "empresaId": "cerro-vanguardia-sa",
       "src": "/logos/empresas/cerro-vanguardia-sa.png",
       "width": 160,
-      "height": 40,
+      "height": 160,
       "surface": "dark",
-      "sha256": "sha256:4a3bc00da84f3e4ca3ee1955c3eb05e0e5189b3c759295d4879114ec4f3bffcd",
-      "sourceUrl": "https://cerrovanguardia.com.ar/wp-content/uploads/2023/12/Logo-217x54.png",
-      "originKind": "official_site"
+      "sha256": "sha256:ed2854e3a3b3023fd78f83424af89728b0c62034338d357938d15dca3c45d968",
+      "sourceUrl": "https://www.google.com/s2/favicons?domain=cerrovanguardia.com.ar&sz=256",
+      "originKind": "domain_favicon"
     },
     "newmont-cerro-negro": {
       "empresaId": "newmont-cerro-negro",
@@ -365,7 +371,7 @@
       "height": 37,
       "surface": "light",
       "sha256": "sha256:15e619fd3fd3f0513835658bfe6275a99cd5854132afaeeb6967440f6e925ad9",
-      "sourceUrl": "https://www.tgs.com.ar/wp-content/uploads/2024/04/TGS-Logo-Color-e1714061465837.png",
+      "sourceUrl": "local-existing",
       "originKind": "official_site"
     },
     "transener-sa": {
@@ -585,7 +591,7 @@
       "height": 37,
       "surface": "light",
       "sha256": "sha256:6c9f0be1c331b48614e96c9a196322e81069b964de2ce4753ca794003b722fd8",
-      "sourceUrl": "https://www.fm.gob.ar/img/logo-fm.png",
+      "sourceUrl": "local-existing",
       "originKind": "official_site"
     },
     "vasa-sa": {
@@ -968,6 +974,186 @@
       "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/d/db/PPG_Logo.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
       "originKind": "wikimedia"
     },
+    "derivados-vinicos-sa": {
+      "empresaId": "derivados-vinicos-sa",
+      "src": "/logos/empresas/derivados-vinicos-sa.png",
+      "width": 160,
+      "height": 44,
+      "surface": "light",
+      "sha256": "sha256:1818ca92c3b117180ffdc35adfc33bacfc419fc1d171d675c06e0ee8826a03eb",
+      "sourceUrl": "https://www.dervinsa.com.ar/img/logo.png",
+      "originKind": "official_site"
+    },
+    "fecovita-coop-ltda": {
+      "empresaId": "fecovita-coop-ltda",
+      "src": "/logos/empresas/fecovita-coop-ltda.png",
+      "width": 160,
+      "height": 41,
+      "surface": "dark",
+      "sha256": "sha256:178ccd6277e5649c88619477e972fe3137f33809b34bbe0a51ebe0900fe5d7e7",
+      "sourceUrl": "https://fecovita.com/wp-content/uploads/2025/02/GRUPO-FECOVITA-3.png",
+      "originKind": "official_site"
+    },
+    "grupo-penaflor-sa": {
+      "empresaId": "grupo-penaflor-sa",
+      "src": "/logos/empresas/grupo-penaflor-sa.png",
+      "width": 160,
+      "height": 26,
+      "surface": "light",
+      "sha256": "sha256:0dc8f53d3049d4da06be7d6d098588ba8e7091f2519f0a47f886fe5c49b2be22",
+      "sourceUrl": "https://grupopenaflor.com.ar/themes/penaflor/assets/img/logo.png",
+      "originKind": "official_site"
+    },
+    "enav-sa": {
+      "empresaId": "enav-sa",
+      "src": "/logos/empresas/enav-sa.png",
+      "width": 160,
+      "height": 116,
+      "surface": "light",
+      "sha256": "sha256:77ff1aa402ca81015fae0424d58f9f1ea6c3276a3a19b90c3d44136527a37ce4",
+      "sourceUrl": "https://www.enav.com.ar/statics/images/logo.png",
+      "originKind": "official_site"
+    },
+    "mosto-mat-sa": {
+      "empresaId": "mosto-mat-sa",
+      "src": "/logos/empresas/mosto-mat-sa.png",
+      "width": 160,
+      "height": 116,
+      "surface": "dark",
+      "sha256": "sha256:638f1ff281b3719ea66e0258331666d0e76033d0fdf89ed858e593650d51d20e",
+      "sourceUrl": "https://mostomat.com.ar/wp-content/uploads/2021/07/logo_foo-e1627560682224.png",
+      "originKind": "official_site"
+    },
+    "la-riojana-coop-ltda": {
+      "empresaId": "la-riojana-coop-ltda",
+      "src": "/logos/empresas/la-riojana-coop-ltda.png",
+      "width": 160,
+      "height": 88,
+      "surface": "light",
+      "sha256": "sha256:ab9317185c9227c941cb090550dc3abcd705564e3fae51752d4b58b289039301",
+      "sourceUrl": "https://www.lariojana.com.ar/wp-content/themes/divit/src/assets/images/logo-la-riojana-bodega-vertical.svg",
+      "originKind": "official_site"
+    },
+    "conarpesa-sa": {
+      "empresaId": "conarpesa-sa",
+      "src": "/logos/empresas/conarpesa-sa.png",
+      "width": 160,
+      "height": 40,
+      "surface": "light",
+      "sha256": "sha256:9a786de600a5af53bae80b4df1f3e4692c8a82a63b96423f9f4e3dad196d4879",
+      "sourceUrl": "https://conarpesa.com.ar/wp-content/uploads/2023/07/logo_conarpesa_325.png",
+      "originKind": "official_site"
+    },
+    "iberconsa-argentina-sa": {
+      "empresaId": "iberconsa-argentina-sa",
+      "src": "/logos/empresas/iberconsa-argentina-sa.png",
+      "width": 160,
+      "height": 28,
+      "surface": "light",
+      "sha256": "sha256:8293b14e40acae544351e7570954ac026ac3c0caa47d33b2e8443550830eb448",
+      "sourceUrl": "https://www.iberconsa.com/wp-content/uploads/2024/09/iberconsa-2024-09-03.svg",
+      "originKind": "official_site"
+    },
+    "argenova-sa": {
+      "empresaId": "argenova-sa",
+      "src": "/logos/empresas/argenova-sa.png",
+      "width": 160,
+      "height": 25,
+      "surface": "light",
+      "sha256": "sha256:f1dfc58429302e865747ec20c22321de6c5f0a7172086964bac843a1beaf2e20",
+      "sourceUrl": "https://argenova.com.ar/wp-content/uploads/2019/11/Logo_Argenova.png",
+      "originKind": "official_site"
+    },
+    "newsan-sa": {
+      "empresaId": "newsan-sa",
+      "src": "/logos/empresas/newsan-sa.png",
+      "width": 160,
+      "height": 68,
+      "surface": "light",
+      "sha256": "sha256:3ba6eacd9d3791d8abcfeb99e5c53acb3800778f5b7ba04596b8c3312620730c",
+      "sourceUrl": "https://www.google.com/s2/favicons?domain=newsan.com.ar&sz=256",
+      "originKind": "domain_favicon"
+    },
+    "pesantar-sa": {
+      "empresaId": "pesantar-sa",
+      "src": "/logos/empresas/pesantar-sa.png",
+      "width": 160,
+      "height": 21,
+      "surface": "dark",
+      "sha256": "sha256:babb06f5cd574e62acbac3103633e322c74aff55971313550dbe00e9528f74e7",
+      "sourceUrl": "https://pesantar.com/images/logo-pesanta.svg",
+      "originKind": "official_site"
+    },
+    "fuhrmann-sa": {
+      "empresaId": "fuhrmann-sa",
+      "src": "/logos/empresas/fuhrmann-sa.png",
+      "width": 160,
+      "height": 65,
+      "surface": "light",
+      "sha256": "sha256:90a65f736af07f4e222629feff96d5ab0628f9f4ed4894b597f593aaad0335c3",
+      "sourceUrl": "https://fuhrmann-argentina.com/wp-content/uploads/2022/01/logo-fuhrmann-black-300x136.png",
+      "originKind": "official_site"
+    },
+    "chargeurs-wool-argentina-sa": {
+      "empresaId": "chargeurs-wool-argentina-sa",
+      "src": "/logos/empresas/chargeurs-wool-argentina-sa.png",
+      "width": 160,
+      "height": 100,
+      "surface": "light",
+      "sha256": "sha256:dc3b302c8eb0b006827122453b0e2eb3917642cd9e5459ed870e12fe70e5cade",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/0b/LOGO_Chargeurs_gris.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
+    "ferroglobe-argentina-srl": {
+      "empresaId": "ferroglobe-argentina-srl",
+      "src": "/logos/empresas/ferroglobe-argentina-srl.png",
+      "width": 152,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:e5f44833417eef06647378266e80ba0e163dbd68cbeb7fe8cd0846ffd31fad3c",
+      "sourceUrl": "https://www.google.com/s2/favicons?domain=ferroglobe.com&sz=256",
+      "originKind": "domain_favicon"
+    },
+    "pilaga-sa": {
+      "empresaId": "pilaga-sa",
+      "src": "/logos/empresas/pilaga-sa.png",
+      "width": 160,
+      "height": 49,
+      "surface": "light",
+      "sha256": "sha256:0a4502f973190f32e0b0378f7813084d1731e944606c1d123494dec23a23434f",
+      "sourceUrl": "https://www.molinosala.com.ar/images/Logo-Molinos-ala.webp",
+      "originKind": "official_site"
+    },
+    "dos-hermanos-sa": {
+      "empresaId": "dos-hermanos-sa",
+      "src": "/logos/empresas/dos-hermanos-sa.png",
+      "width": 160,
+      "height": 74,
+      "surface": "light",
+      "sha256": "sha256:3d0d09e1ac9fb4bfce4779e615d90ebe3f3ee51875e7facf64eceb3d50de629c",
+      "sourceUrl": "https://dos-hermanos.com/wp-content/uploads/2025/03/Logo.webp",
+      "originKind": "official_site"
+    },
+    "petroquimica-rio-tercero-sa": {
+      "empresaId": "petroquimica-rio-tercero-sa",
+      "src": "/logos/empresas/petroquimica-rio-tercero-sa.png",
+      "width": 160,
+      "height": 53,
+      "surface": "light",
+      "sha256": "sha256:46a15ab6d01325c5b8f159c80b605bedaf4445dd05f1d9c5cd435206ab45a9ff",
+      "sourceUrl": "https://www.pr3.com.ar/assets/img/logo-pr3.png",
+      "originKind": "official_site"
+    },
+    "atanor-sca": {
+      "empresaId": "atanor-sca",
+      "src": "/logos/empresas/atanor-sca.png",
+      "width": 160,
+      "height": 53,
+      "surface": "light",
+      "sha256": "sha256:a071d1d7e089c369f7abe5e4b78a97e51b4ad939cfc45e605b82ac13663b9284",
+      "sourceUrl": "https://www.albaugh.com/img/logo-dark.svg",
+      "originKind": "official_site"
+    },
     "minera-del-altiplano-sa": {
       "empresaId": "minera-del-altiplano-sa",
       "src": "/logos/empresas/rio-tinto-litio-ar.png",
@@ -1081,13 +1267,24 @@
     "los-balcanes-sa": {
       "empresaId": "los-balcanes-sa",
       "src": "/logos/empresas/bioenergetica-la-florida.png",
-      "width": 139,
-      "height": 160,
+      "width": 160,
+      "height": 155,
       "surface": "light",
-      "sha256": "sha256:038f67f4d1e799c437cdee0aa838f2c2654045ee3eb0b93d6a8a76ff1e3dde6f",
-      "sourceUrl": "https://balcanes.com.ar/icon.png",
+      "sha256": "sha256:cf16a6227e5c8272eafb29d4fc1b15740e6e6fd478df550c3e26a7a1c4c92f79",
+      "sourceUrl": "https://idep.gov.ar/webidep/wp-content/uploads/2021/07/logo-balcanes.jpg",
       "originKind": "group_alias",
       "aliasTo": "bioenergetica-la-florida"
+    },
+    "pesquera-santa-cruz-sau": {
+      "empresaId": "pesquera-santa-cruz-sau",
+      "src": "/logos/empresas/iberconsa-argentina-sa.png",
+      "width": 160,
+      "height": 28,
+      "surface": "light",
+      "sha256": "sha256:8293b14e40acae544351e7570954ac026ac3c0caa47d33b2e8443550830eb448",
+      "sourceUrl": "https://www.iberconsa.com/wp-content/uploads/2024/09/iberconsa-2024-09-03.svg",
+      "originKind": "group_alias",
+      "aliasTo": "iberconsa-argentina-sa"
     }
   }
 }
