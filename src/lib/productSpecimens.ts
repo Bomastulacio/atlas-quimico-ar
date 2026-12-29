@@ -484,6 +484,84 @@ export const PRODUCT_SPECIMENS: Record<string, ProductSpecimenEntry> = {
     "sha256": "sha256:025e90bfd70ec40a1d59128fe76d29649694c48b7d4f41a6ded6891279f3b059",
     "sourceLabel": "Estudio Atlas Químico",
     "sourceUrl": "local://studio/pinturas-recubrimientos"
+  },
+  "vitivinicultura-mosto-tartarico": {
+    "productoId": "vitivinicultura-mosto-tartarico",
+    "nombre": "Vitivinicultura, mosto concentrado y ácido tartárico",
+    "webp": "/images/productos/vitivinicultura-mosto-tartarico.webp",
+    "png": "/images/productos/vitivinicultura-mosto-tartarico.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Vaso de laboratorio con vino Malbec rubí, uvas oscuras y cristales blancos de ácido L(+)-tartárico natural",
+    "sha256": "sha256:478de7e9a1475cf1a7afea8c3a32da629fa380bd1dd82adf74b67f25fa98ab51",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/vitivinicultura-mosto-tartarico"
+  },
+  "pesca-harina-aceite-omega3": {
+    "productoId": "pesca-harina-aceite-omega3",
+    "nombre": "Harina, aceite de pescado (Omega-3) y pesca",
+    "webp": "/images/productos/pesca-harina-aceite-omega3.webp",
+    "png": "/images/productos/pesca-harina-aceite-omega3.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Vial de vidrio con aceite de pescado Omega-3 dorado, harina proteica pesquera y langostino patagónico",
+    "sha256": "sha256:96e6f806c2420f62dbb5a6abf078cadae799f3a6d3779bf651cd39238d6d096e",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/pesca-harina-aceite-omega3"
+  },
+  "lana-lanolina": {
+    "productoId": "lana-lanolina",
+    "nombre": "Lavado industrial de lana y lanolina",
+    "webp": "/images/productos/lana-lanolina.webp",
+    "png": "/images/productos/lana-lanolina.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Cinta de tops de lana Merino patagónica peinada junto a frasco de vidrio con lanolina ámbar purificada",
+    "sha256": "sha256:fa16737af4cedb204b117841c671dea4d6c5d1bde6bf72fe3132378b38bf0e55",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/lana-lanolina"
+  },
+  "ferroaleaciones-carburo-calcio": {
+    "productoId": "ferroaleaciones-carburo-calcio",
+    "nombre": "Ferroaleaciones y carburo de calcio",
+    "webp": "/images/productos/ferroaleaciones-carburo-calcio.webp",
+    "png": "/images/productos/ferroaleaciones-carburo-calcio.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Fragmentos metálicos cristalinos de ferrosilicio (FeSi 75%) junto a carburo de calcio (CaC2) y cuarzo blanco",
+    "sha256": "sha256:73b0f210be6c66f5f672c7fb37fb564eae797602d186a436fde06fceb0bcec97",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/ferroaleaciones-carburo-calcio"
+  },
+  "arroz-cogeneracion": {
+    "productoId": "arroz-cogeneracion",
+    "nombre": "Arroz industrial y cogeneración con cáscara",
+    "webp": "/images/productos/arroz-cogeneracion.webp",
+    "png": "/images/productos/arroz-cogeneracion.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Espigas y granos de arroz cáscara paddy, arroz blanco pulido y arroz parboilizado junto a cáscara dorada biomasa",
+    "sha256": "sha256:03afeee1e419bd1aa49d965ec9448bbe3492c696beac24edf8c6fe3dd37b92da",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/arroz-cogeneracion"
+  },
+  "quimica-rio-tercero": {
+    "productoId": "quimica-rio-tercero",
+    "nombre": "Química industrial de Río Tercero (PAC, Cloro-Soda y H2O2)",
+    "webp": "/images/productos/quimica-rio-tercero.webp",
+    "png": "/images/productos/quimica-rio-tercero.png",
+    "width": 320,
+    "height": 320,
+    "framing": "cutout",
+    "alt": "Matraces de laboratorio con peróxido de hidrógeno (H2O2) efervescente, solución de policloruro de aluminio (PAC) y lentejas de soda cáustica (NaOH)",
+    "sha256": "sha256:f22655885810fe09d7da77ce88a7c6a4e6e8be9dde99c117cbaf47381bd56fbb",
+    "sourceLabel": "Estudio Atlas Químico",
+    "sourceUrl": "local://studio/quimica-rio-tercero"
   }
 };
 

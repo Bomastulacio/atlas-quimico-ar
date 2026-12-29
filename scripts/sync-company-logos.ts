@@ -628,6 +628,108 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.ppg.com/es-AR'],
     domain: 'ppg.com',
   },
+  'derivados-vinicos-sa': {
+    directUrls: [
+      'https://www.dervinsa.com.ar/img/logo.png',
+      'https://www.dervinsa.com.ar/img/isologo.png',
+    ],
+    webPages: ['https://www.dervinsa.com.ar/'],
+    domain: 'dervinsa.com.ar',
+  },
+  'fecovita-coop-ltda': {
+    directUrls: [
+      'https://fecovita.com/wp-content/uploads/2025/02/GRUPO-FECOVITA-3.png',
+      'https://fecovita.com/wp-content/uploads/2021/09/cropped-favicon-192x192.png',
+    ],
+    webPages: ['https://www.fecovita.com/'],
+    domain: 'fecovita.com',
+  },
+  'grupo-penaflor-sa': {
+    directUrls: [
+      'https://grupopenaflor.com.ar/themes/penaflor/assets/img/logo.png',
+      'https://grupopenaflor.com.ar/themes/penaflor/assets/img/logoW.svg',
+    ],
+    webPages: ['https://www.grupopenaflor.com.ar/'],
+    domain: 'grupopenaflor.com.ar',
+  },
+  'enav-sa': {
+    directUrls: [
+      'https://www.enav.com.ar/statics/images/logo.png',
+      'https://www.enav.com.ar/favicon.png',
+    ],
+    webPages: ['https://www.enav.com.ar/'],
+    domain: 'enav.com.ar',
+  },
+  'mosto-mat-sa': {
+    directUrls: [
+      'https://mostomat.com.ar/wp-content/uploads/2021/07/logo_foo-e1627560682224.png',
+      'https://mostomat.com.ar/wp-content/uploads/2021/09/logoCenBLANCO_v3.png',
+    ],
+    webPages: ['https://www.mostomat.com.ar/'],
+    domain: 'mostomat.com.ar',
+  },
+  'la-riojana-coop-ltda': {
+    directUrls: [
+      'https://www.lariojana.com.ar/wp-content/themes/divit/src/assets/images/logo-la-riojana-bodega-vertical.svg',
+      'https://www.lariojana.com.ar/wp-content/themes/divit/src/assets/images/logo-la-riojana-bodega-blanco.svg',
+    ],
+    webPages: ['https://www.lariojana.com.ar/'],
+    domain: 'lariojana.com.ar',
+  },
+  'conarpesa-sa': {
+    webPages: ['https://conarpesa.com.ar/'],
+    domain: 'conarpesa.com.ar',
+  },
+  'iberconsa-argentina-sa': {
+    webPages: ['https://www.iberconsa.com/'],
+    domain: 'iberconsa.com',
+  },
+  'pesquera-santa-cruz-sau': {
+    aliasTo: 'iberconsa-argentina-sa',
+  },
+  'argenova-sa': {
+    webPages: ['https://argenova.com.ar/'],
+    domain: 'argenova.com.ar',
+  },
+  'newsan-sa': {
+    wikimediaFiles: ['File:Newsan_logo.svg', 'File:Grupo_Newsan_logo.svg', 'File:Logo_Newsan.png'],
+    webPages: ['https://www.newsan.com.ar/'],
+    domain: 'newsan.com.ar',
+  },
+  'pesantar-sa': {
+    webPages: ['https://pesantar.com/'],
+    domain: 'pesantar.com',
+  },
+  'fuhrmann-sa': {
+    webPages: ['https://fuhrmann-argentina.com/'],
+    domain: 'fuhrmann-argentina.com',
+  },
+  'chargeurs-wool-argentina-sa': {
+    wikimediaFiles: ['File:LOGO Chargeurs gris.png'],
+    domain: 'chargeurs.com',
+  },
+  'ferroglobe-argentina-srl': {
+    wikimediaFiles: ['File:Ferroglobe_logo.svg', 'File:Ferroglobe_PLC_logo.svg'],
+    webPages: ['https://www.ferroglobe.com/'],
+    domain: 'ferroglobe.com',
+  },
+  'pilaga-sa': {
+    webPages: ['https://www.molinosala.com.ar/'],
+    domain: 'molinosala.com.ar',
+  },
+  'dos-hermanos-sa': {
+    webPages: ['https://dos-hermanos.com/'],
+    domain: 'dos-hermanos.com',
+  },
+  'petroquimica-rio-tercero-sa': {
+    webPages: ['https://www.pr3.com.ar/'],
+    domain: 'pr3.com.ar',
+  },
+  'atanor-sca': {
+    wikimediaFiles: ['File:Atanor_logo.svg', 'File:Albaugh_logo.svg'],
+    webPages: ['https://www.albaugh.com/'],
+    domain: 'albaugh.com',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

@@ -32,6 +32,12 @@ import { BebidasAnalcoholicasProcessAnatomy } from "@/components/BebidasAnalcoho
 import { GeneracionTermoelectricaProcessAnatomy } from "@/components/GeneracionTermoelectricaProcessAnatomy";
 import { FrigorificosCarnesProcessAnatomy } from "@/components/FrigorificosCarnesProcessAnatomy";
 import { PinturasRecubrimientosProcessAnatomy } from "@/components/PinturasRecubrimientosProcessAnatomy";
+import { VitiviniculturaMostoTartaricoProcessAnatomy } from "@/components/VitiviniculturaMostoTartaricoProcessAnatomy";
+import { PescaHarinaAceiteProcessAnatomy } from "@/components/PescaHarinaAceiteProcessAnatomy";
+import { LanaLanolinaProcessAnatomy } from "@/components/LanaLanolinaProcessAnatomy";
+import { FerroaleacionesCarburoProcessAnatomy } from "@/components/FerroaleacionesCarburoProcessAnatomy";
+import { ArrozCogeneracionProcessAnatomy } from "@/components/ArrozCogeneracionProcessAnatomy";
+import { QuimicaRioTerceroProcessAnatomy } from "@/components/QuimicaRioTerceroProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -494,6 +500,68 @@ const impTio22025Ton = (() => {
 const pasosPinturas =
   ficha.procesos.find((p) => p.proceso.proceso_id === "pinturas-dispersion-formulacion-batch")?.pasos ??
   procesoPrincipal.pasos;
+const expVino2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "2204");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const expMosto2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "2009.69");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosVitivinicultura =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "vinificacion-mosto-mcr")?.pasos ??
+  procesoPrincipal.pasos;
+const expLangostino2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "0306.17");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const expHarinaPescado2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "2301.20");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosPesca =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "pesca-reduccion-harina-aceite-omega3")?.pasos ??
+  procesoPrincipal.pasos;
+const expTopsLana2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "5105.29");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const expTopsLana2025T = (() => {
+  const r = comexVol.find((x) => x.anio === 2025 && x.ncm_codigo === "5105.29");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosLana =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "lana-lavado-lanolina-trelew")?.pasos ??
+  procesoPrincipal.pasos;
+const impFeSi2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "7202.21");
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const impCaC22025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "2849.10");
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const pasosFerro =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "ferroaleaciones-horno-arco-fesi")?.pasos ??
+  procesoPrincipal.pasos;
+const expArrozBlanco2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "1006.30");
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosArroz =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "arroz-molienda-parboilizado-cogeneracion")?.pasos ??
+  procesoPrincipal.pasos;
+const impH2O22025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "2847.00");
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const impHCl2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.anio === 2025 && x.ncm_codigo === "2806.10");
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const pasosQuimicaRT =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "riotercero-cloro-soda-pac")?.pasos ??
+  procesoPrincipal.pasos;
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -775,6 +843,55 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosPinturas}
             impPinturas2025UsdM={impPinturas2025UsdM}
             impTio22025Ton={impTio22025Ton}
+          />
+        )}
+        {slug === "vitivinicultura-mosto-tartarico" && (
+          <VitiviniculturaMostoTartaricoProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosVitivinicultura}
+            vinoPaisM3={etanolNacionalM3}
+            expVino2025UsdM={expVino2025UsdM}
+            expMosto2025UsdM={expMosto2025UsdM}
+          />
+        )}
+        {slug === "pesca-harina-aceite-omega3" && (
+          <PescaHarinaAceiteProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosPesca}
+            exportacionLangostinoUsdM={expLangostino2025UsdM}
+            exportacionHarinaUsdM={expHarinaPescado2025UsdM}
+          />
+        )}
+        {slug === "lana-lanolina" && (
+          <LanaLanolinaProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosLana}
+            exportacionTopsUsdM={expTopsLana2025UsdM}
+            exportacionTopsT={expTopsLana2025T}
+          />
+        )}
+        {slug === "ferroaleaciones-carburo-calcio" && (
+          <FerroaleacionesCarburoProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosFerro}
+            importacionFeSiUsdM={impFeSi2025UsdM}
+            importacionCaC2UsdM={impCaC22025UsdM}
+          />
+        )}
+        {slug === "arroz-cogeneracion" && (
+          <ArrozCogeneracionProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosArroz}
+            produccionNacionalT={cebadaPais2025T}
+            exportacionArrozUsdM={expArrozBlanco2025UsdM}
+          />
+        )}
+        {slug === "quimica-rio-tercero" && (
+          <QuimicaRioTerceroProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosQuimicaRT}
+            importacionH2O2UsdM={impH2O22025UsdM}
+            importacionHClUsdM={impHCl2025UsdM}
           />
         )}
       </section>

@@ -197,6 +197,31 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "sherwin.com.ar",
         "tersuave.com.ar",
         "www.ppg.com",
+        # Organismos y operadores auditados (Tanda Vitivinicultura, mosto concentrado y ácido tartárico)
+        "www.oiv.int",
+        "www.dervinsa.com.ar",
+        "www.fecovita.com",
+        "www.grupopenaflor.com.ar",
+        "www.elesteco.com.ar",
+        "www.enav.com.ar",
+        "www.mostomat.com.ar",
+        "www.lariojana.com.ar",
+        # Organismos y operadores auditados (Tanda 5 industrias provinciales: Pesca/Omega-3, Lana/Lanolina, Ferroaleaciones/CaC2, Arroz y Química Río Tercero)
+        "www.boletinoficial.gob.ar",
+        "conarpesa.com.ar",
+        "www.iberconsa.com",
+        "argenova.com.ar",
+        "pesantar.com",
+        "www.fao.org",
+        "fuhrmann-argentina.com",
+        "www.flasite.com",
+        "www.ferroglobe.com",
+        "www.molinosala.com.ar",
+        "dos-hermanos.com",
+        "www.bolsacer.org.ar",
+        "www.formosa.gob.ar",
+        "www.pr3.com.ar",
+        "www.albaugh.com",
     }
 )
 

@@ -149,6 +149,31 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Disal S\.A\./i, 'Disal (Tersuave)'],
   [/^Fadepa/i, 'Fadepa'],
   [/^PPG Industries Argentina/i, 'PPG Industries'],
+  [/^Derivados Vínicos/i, 'Dervinsa'],
+  [/^FECOVITA/i, 'FECOVITA'],
+  [/^Grupo Peñaflor/i, 'Grupo Peñaflor'],
+  [/^ENAV/i, 'ENAV'],
+  [/^Mosto Mat/i, 'Mosto Mat'],
+  [/^La Riojana/i, 'La Riojana'],
+  [/^Continental Armadores de Pesca/i, 'Conarpesa'],
+  [/^Iberconsa de Argentina/i, 'Iberconsa'],
+  [/^Pesquera Santa Cruz/i, 'Pesquera Santa Cruz'],
+  [/^Harinas Patagónicas/i, 'Harinas Patagónicas'],
+  [/^Argenova/i, 'Argenova'],
+  [/^Newsan/i, 'Newsan Food'],
+  [/^Empresa Pesquera de la Patagonia/i, 'Pesantar'],
+  [/^Fuhrmann/i, 'Fuhrmann'],
+  [/^Pelama Chubut/i, 'Pelama Chubut'],
+  [/^Unilan Trelew/i, 'Unilan Trelew'],
+  [/^Chargeurs Wool/i, 'Chargeurs Wool'],
+  [/^Electrometalúrgica Andina/i, 'EMA (Andina)'],
+  [/^Ferroglobe Argentina/i, 'Ferroglobe'],
+  [/^Pilagá/i, 'Pilagá (Molinos Ala)'],
+  [/^Copra/i, 'Copra'],
+  [/^Dos Hermanos/i, 'Dos Hermanos'],
+  [/^Agrofortuc/i, 'Agrofortuc'],
+  [/^Petroquímica Río Tercero/i, 'Petroquímica Río Tercero'],
+  [/^Atanor/i, 'Atanor (Albaugh)'],
 ];
 
 /**
@@ -588,7 +613,13 @@ export const B2B_CLUSTER_TABS: Array<{
   },
 ];
 
-const METALS_PRODUCTS = new Set(['aluminio', 'siderurgia-acero', 'cemento-clinker', 'litio']);
+const METALS_PRODUCTS = new Set([
+  'aluminio',
+  'siderurgia-acero',
+  'cemento-clinker',
+  'litio',
+  'ferroaleaciones-carburo-calcio',
+]);
 const AGRO_PRODUCTS = new Set([
   'soja',
   'biodiesel',
@@ -607,6 +638,10 @@ const AGRO_PRODUCTS = new Set([
   'yerba-mate-te',
   'bebidas-analcoholicas',
   'frigorificos-carnes',
+  'vitivinicultura-mosto-tartarico',
+  'pesca-harina-aceite-omega3',
+  'lana-lanolina',
+  'arroz-cogeneracion',
 ]);
 
 function isMetalsNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {

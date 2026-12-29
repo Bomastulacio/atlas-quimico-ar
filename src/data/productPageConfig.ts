@@ -233,6 +233,42 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina técnica interactiva en 3D de una planta de pinturas arquitectónicas e industriales: tolva de TiO2 y CaCO3 con filtro de mangas (90% abatimiento MP), dispersor de alto cizallamiento Cowles (20-25 m/s) y molino de perlas, tanque cerrado let-down con condensador de COV, ajuste tintométrico IRAM 1109 y línea gravimétrica de envasado.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'vitivinicultura-mosto-tartarico': {
+    title: 'Circuito 3D de referencia: Vinificación industrial, frío tartárico y evaporación MCR',
+    description:
+      'Lámina técnica interactiva en 3D del complejo vitivinícola y mostero de Cuyo y el NOA: despalilladora y prensa neumática en corte, fermentadores encamisados con agua glicolada y venteo CO2/VOC, estabilización tartárica en frío (-4 °C) con salida de orujos a Ruta 2, desulfitador/resinas IX + evaporador multiefecto al vacío (65-68 °Brix) y línea de embotellado.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'pesca-harina-aceite-omega3': {
+    title: 'Circuito 3D de referencia: Reducción pesquera a harina proteica y aceite Omega-3',
+    description:
+      'Lámina técnica interactiva en 3D del tren húmedo de reducción pesquera en Patagonia (Chubut, Santa Cruz y Tierra del Fuego): cocedor indirecto a vapor (90-95 °C), prensa doble tornillo, decánter y centrífugas trifásicas de aceite EPA/DHA, evaporador multiefecto de agua de cola y secador rotativo a harina estabilizada.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'lana-lanolina': {
+    title: 'Circuito 3D en movimiento en Trelew (Polo Lanero del Parque Industrial)',
+    description:
+      'Lámina técnica interactiva en 3D del lavado industrial de lana Merino patagónica y recuperación de lanolina: apertura de vellones, tren de 5 bateas en contracorriente (50-65 °C), centrífugas de grasa lanar (85-95 °C) con reciclo acuoso, secador de tambor y cardado/peinado en bobinas tops.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'ferroaleaciones-carburo-calcio': {
+    title: 'Circuito 3D de referencia: Horno eléctrico de arco sumergido (FeSi 75% y CaC2)',
+    description:
+      'Lámina técnica interactiva en 3D de la electrometalurgia cuyana (San Juan y Mendoza): dosificación de cuarzo/coque, horno de arco sumergido trifásico (1.800-2.000 °C) con electrodos Søderberg, colada en cuchara, torre de enfriamiento y filtro de mangas para microsílice amorfa y línea de trituración/cored wire.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'arroz-cogeneracion': {
+    title: 'Circuito 3D de referencia: Molino arrocero industrial y caldera a cáscara de arroz',
+    description:
+      'Lámina técnica interactiva en 3D del complejo arrocero del Litoral y NEA (Corrientes, Entre Ríos y Formosa): silos y secadora continua, descascaradora de rodillos (20% cáscara biomasa), autoclave de parboilizado hidrotermal, blanqueadores y selectora óptica, y caldera de biomasa con retorno de vapor a secado.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'quimica-rio-tercero': {
+    title: 'Circuito 3D en movimiento en Río Tercero (Cloro-Soda, HCl y PAC)',
+    description:
+      'Lámina técnica interactiva en 3D del complejo inorgánico del Polo Químico de Río Tercero (Córdoba): purificación de salmuera, electrolizador de membrana Cl2/NaOH/H2, horno quemador de síntesis de HCl 33% y torre de hipoclorito, reactor autoclave de digestión de hidróxido de aluminio para PAC y tanques de despacho.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -441,6 +477,78 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'HS 0207.14 / 1601 · NaNO2',
     },
   },
+  'vitivinicultura-mosto-tartarico': {
+    'vinificacion-mosto-mcr': {
+      etiqueta: 'Vinificación industrial y evaporación multiefecto de mosto concentrado (MCR)',
+      etiquetaCorta: 'Vinificación y MCR',
+      ubicacion: 'Maipú (Mendoza), Chimbas y Santa Lucía (San Juan), Cafayate y Chilecito',
+      ubicacionCorta: 'MZA · SJ · SAL · LR',
+      categoriaKicker: 'Vinificación y Mosto MCR',
+      formulaTag: 'HS 2204 / 2009.69',
+    },
+    'acido-tartarico-alcohol-vinico': {
+      etiqueta: 'Biorrefinería circular de ácido L(+)-tartárico natural y alcohol vínico',
+      etiquetaCorta: 'Ácido tartárico y alcohol',
+      ubicacion: 'Biorrefinería Dervinsa · Palmira, San Martín (Mendoza)',
+      ubicacionCorta: 'Dervinsa · San Martín',
+      categoriaKicker: 'Biorrefinería · Ácido tartárico',
+      formulaTag: 'C4H6O6 · HS 2918.12',
+    },
+  },
+  'pesca-harina-aceite-omega3': {
+    'pesca-reduccion-harina-aceite-omega3': {
+      etiqueta: 'Reducción húmeda a harina proteica y aceite Omega-3 (EPA/DHA)',
+      etiquetaCorta: 'Harina y Aceite Omega-3',
+      ubicacion: 'Puerto Madryn (Harinas Patagónicas) y Ushuaia (Pesantar / Echizen Maru)',
+      ubicacionCorta: 'Madryn y Ushuaia',
+      categoriaKicker: 'Reducción pesquera · Omega-3',
+      formulaTag: 'EPA / DHA · HS 2301.20 / 1504.20',
+    },
+    'pesca-procesamiento-congelado-patagonia': {
+      etiqueta: 'Procesamiento pesquero industrial, fileteado y congelación (-35 °C)',
+      etiquetaCorta: 'Procesamiento y Congelado',
+      ubicacion: 'Puerto Madryn y Rawson (Chubut), Puerto Deseado (SC) y Ushuaia (TDF)',
+      ubicacionCorta: 'CHU · SC · TDF',
+      categoriaKicker: 'Procesamiento pesquero · IQF',
+      formulaTag: 'HS 0306.17 / 0304.74',
+    },
+  },
+  'ferroaleaciones-carburo-calcio': {
+    'ferroaleaciones-horno-arco-fesi': {
+      etiqueta: 'Reducción carbotérmica de ferrosilicio (FeSi 75%) en horno de arco sumergido',
+      etiquetaCorta: 'Ferrosilicio (FeSi 75%)',
+      ubicacion: 'Ferroglobe · Luján de Cuyo (Mendoza · 2x25 MVA, parada temporal)',
+      ubicacionCorta: 'Mendoza · 50 MVA',
+      categoriaKicker: 'Ferroaleaciones · Horno de arco',
+      formulaTag: 'FeSi 75% · HS 7202.21',
+    },
+    'carburo-calcio-horno-arco-cac2': {
+      etiqueta: 'Síntesis electrotérmica de carburo de calcio (CaC2) en horno de arco sumergido',
+      etiquetaCorta: 'Carburo de calcio (CaC2)',
+      ubicacion: 'Electrometalúrgica Andina (EMA) · Chimbas (San Juan · inactiva)',
+      ubicacionCorta: 'EMA · San Juan',
+      categoriaKicker: 'Carburo de calcio · CaC2',
+      formulaTag: 'CaC2 · HS 2849.10',
+    },
+  },
+  'quimica-rio-tercero': {
+    'riotercero-cloro-soda-pac': {
+      etiqueta: 'Electrólisis cloro-soda de membrana, HCl y policloruro de aluminio (PAC)',
+      etiquetaCorta: 'Cloro-Soda, HCl y PAC',
+      ubicacion: 'Petroquímica Río Tercero S.A. (PR3) · Río Tercero (Córdoba)',
+      ubicacionCorta: 'PR3 · Río Tercero',
+      categoriaKicker: 'Química inorgánica · Cloro-Soda / PAC',
+      formulaTag: 'NaOH / HCl / PAC',
+    },
+    'riotercero-peroxido-hidrogeno-eaq': {
+      etiqueta: 'Síntesis de peróxido de hidrógeno (H2O2) por ciclo antraquinona (EAQ)',
+      etiquetaCorta: 'Peróxido de hidrógeno (H2O2)',
+      ubicacion: 'Atanor S.C.A. (Albaugh) · Polo Químico Río Tercero (Córdoba)',
+      ubicacionCorta: 'Atanor · Río Tercero',
+      categoriaKicker: 'Peróxido de hidrógeno · Ciclo EAQ',
+      formulaTag: 'H2O2 · HS 2847.00',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -509,6 +617,25 @@ const NCM_LABELS: Record<string, string> = {
   '3208': 'Pinturas y barnices en medio no acuoso / base solvente (HS 3208)',
   '3209': 'Pinturas y barnices en medio acuoso / látex (HS 3209)',
   '3206.11': 'Pigmentos a base de dióxido de titanio TiO2 >= 80% (HS 3206.11)',
+  '2204': 'Vino de uvas frescas fraccionado y a granel (HS 2204)',
+  '2009.69': 'Mosto y jugo concentrado de uva > 30° Brix (HS 2009.69)',
+  '2918.12': 'Ácido tartárico natural L(+) (HS 2918.12)',
+  '0306.17': 'Langostinos y demás camarones congelados (HS 0306.17)',
+  '0304.74': 'Filetes congelados de merluza Merluccius spp. (HS 0304.74)',
+  '2301.20': 'Harina, polvo y pellets de pescado y crustáceos (HS 2301.20)',
+  '1504.20': 'Grasas y aceites de pescado ricos en Omega-3 EPA/DHA (HS 1504.20)',
+  '5105.29': 'Tops y lana peinada de Merino patagónico (HS 5105.29)',
+  '5101.21': 'Lana lavada esquilada sin carbonizar (HS 5101.21)',
+  '1505.00': 'Grasa de lana y lanolina cosmética/farmacéutica (HS 1505.00)',
+  '7202.21': 'Ferrosilicio con contenido > 55% de silicio en peso (HS 7202.21)',
+  '2849.10': 'Carburo de calcio CaC2 (HS 2849.10)',
+  '1006.30': 'Arroz semiblanqueado, blanqueado o parboilizado (HS 1006.30)',
+  '1006.20': 'Arroz descascarillado / cargo o integral (HS 1006.20)',
+  '1006.40': 'Arroz partido industrial (HS 1006.40)',
+  '2847.00': 'Peróxido de hidrógeno H2O2 incluso solidificado con urea (HS 2847.00)',
+  '2815.12': 'Hidróxido de sodio (soda cáustica) en disolución acuosa (HS 2815.12)',
+  '2806.10': 'Cloruro de hidrógeno / ácido clorhídrico HCl (HS 2806.10)',
+  '2827.32': 'Cloruro y policloruro de aluminio PAC (HS 2827.32)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -552,6 +679,14 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'Las series públicas abiertas de despachos de gaseosas en datos.gob.ar presentaron divergencias de escala sin conciliación en m³. Como referencia primaria auditada, solo Coca-Cola FEMSA Argentina vendió 178,8 millones de cajas unidad (~1,015 millones de m³) en 2025 (Form 20-F FY2025) y se consignan los flujos aduaneros verificados UN Comtrade HS 2202.10 y 2202.99.',
   'pinturas-recubrimientos':
     'Las series abiertas de producción de pinturas en datos.gob.ar presentaron inconsistencias de escala y el relevamiento INDEC EPI separa construcción (miles de litros) de otros usos (toneladas) sin tabla cruda descargable unificada. Como referencia primaria verificada, solo la planta Alba Garín (AkzoNobel) declara 5.000.000 L/mes de látex y sintéticos, 250.000 L/mes de pintura industrial y 1.600 t/mes de resinas, junto con los flujos aduaneros auditados UN Comtrade 2023-2025 (HS 3208, 3209 y pigmento TiO2 3206.11).',
+  'pesca-harina-aceite-omega3':
+    'Los registros públicos de desembarques de SAGyP desagregan capturas marítimas por puerto y especie pero no publican una serie física anual unificada de harina y aceite de pescado por planta reductora. Se consignan capacidades terrestres verificadas (Conarpesa: 45 t/día en Madryn y 75 t/día en Rawson) y los flujos aduaneros auditados UN Comtrade 2023-2025 (HS 0306.17, 0304.74, 2301.20 y 1504.20).',
+  'lana-lanolina':
+    'No existe serie estadística pública abierta descargable de toneladas anuales de lana sucia lavada y lanolina recuperada por establecimiento en Trelew. Se consigna la escala declarada por Fuhrmann (~6.000 t/año base sucia) y las exportaciones verificadas UN Comtrade 2023-2025 de tops peinados (HS 5105.29), lana lavada (HS 5101.21) y lanolina (HS 1505.00).',
+  'ferroaleaciones-carburo-calcio':
+    'Las dos plantas electrometalúrgicas argentinas relevadas se encuentran inactivas (EMA en Chimbas paralizada desde fines de 2021; Ferroglobe Mendoza en parada operativa temporal desde febrero 2025 con 50 MVA instalados). Se declara explícitamente sin datos la serie física anual actual y se exhiben las importaciones verificadas UN Comtrade 2023-2025 de ferrosilicio (HS 7202.21) y carburo de calcio (HS 2849.10).',
+  'quimica-rio-tercero':
+    'No existe serie estadística pública abierta desagregada por planta para producción anual de PAC, cloro-soda, HCl ni H2O2 en Río Tercero (tras el cierre de TDI de PR3 en octubre 2024). Se declara explícitamente sin datos la serie física anual y se presentan los flujos aduaneros verificados UN Comtrade 2023-2025 (HS 2847.00, 2815.12, 2806.10 y 2827.32).',
 };
 
 function fmtNum(v: number, decimals = 0): string {

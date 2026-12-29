@@ -92,6 +92,18 @@ export function shortChainLabel(prod: Producto): string {
       return 'Frigoríficos / Carnes';
     case 'pinturas-recubrimientos':
       return 'Pinturas / Recubrimientos';
+    case 'vitivinicultura-mosto-tartarico':
+      return 'Vinos / Tartárico';
+    case 'pesca-harina-aceite-omega3':
+      return 'Pesca / Omega-3';
+    case 'lana-lanolina':
+      return 'Lana / Lanolina';
+    case 'ferroaleaciones-carburo-calcio':
+      return 'Ferroaleaciones / CaC2';
+    case 'arroz-cogeneracion':
+      return 'Arroz / Biomasa';
+    case 'quimica-rio-tercero':
+      return 'PAC / H2O2 Río Tercero';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

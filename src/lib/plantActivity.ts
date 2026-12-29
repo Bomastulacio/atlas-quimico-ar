@@ -43,6 +43,12 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'generacion-termoelectrica',
   'frigorificos-carnes',
   'pinturas-recubrimientos',
+  'vitivinicultura-mosto-tartarico',
+  'pesca-harina-aceite-omega3',
+  'lana-lanolina',
+  'ferroaleaciones-carburo-calcio',
+  'arroz-cogeneracion',
+  'quimica-rio-tercero',
 ]);
 
 export function getPlantLocalActivity(
@@ -998,6 +1004,312 @@ export function getPlantLocalActivity(
         'Dispersión físico-coloidal de pigmentos TiO2/CaCO3 y formulación batch de pinturas arquitectónicas, barnices y recubrimientos industriales.',
       hasExact3D: true,
       preferredProcesoId: 'pinturas-dispersion-formulacion-batch',
+    };
+  }
+
+  // Vitivinicultura industrial, mosto concentrado (MCR) y biorrefinería de ácido L(+)-tartárico
+  const isViti = planta.producto_id === 'vitivinicultura-mosto-tartarico';
+  if (id === 'dervinsa-palmira-san-martin') {
+    return {
+      badge: 'Ácido tartárico · Dervinsa',
+      summary:
+        'Biorrefinería de Derivados Vínicos S.A. (Dervinsa) en Palmira (San Martín, Mendoza): valorización de ~200.000 t/año de orujos y borras hacia ácido L(+)-tartárico natural, crémor tártaro, alcohol vínico (>= 96% v/v), aceite de pepita y compost.',
+      hasExact3D: false,
+      preferredProcesoId: 'acido-tartarico-alcohol-vinico',
+    };
+  }
+  if (id === 'fecovita-gutierrez-maipu') {
+    return {
+      badge: 'Vinificación · FECOVITA',
+      summary:
+        'Complejo central de FECOVITA (29 cooperativas asociadas) en General Gutiérrez (Maipú, Mendoza): más de 95.000 m³ de capacidad de almacenaje, vinificación industrial y fraccionamiento de vinos y mostos.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+  if (id === 'penaflor-trapiche-coquimbito') {
+    return {
+      badge: 'Bodega · Trapiche / Peñaflor',
+      summary:
+        'Establecimiento Trapiche en Coquimbito (Maipú, Mendoza), operado por Grupo Peñaflor S.A.U.: fermentación controlada, estabilización tartárica en frío y fraccionamiento exportador.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+  if (id === 'enav-chimbas-san-juan') {
+    return {
+      badge: 'Mosto MCR · ENAV',
+      summary:
+        'Planta mostera de ENAV S.A. en Chimbas (San Juan): 20.000 t/año de mosto concentrado de uva (65-68 °Brix), 50.000 t/año de molienda y 40.000 m³ de almacenaje con evaporación multiefecto al vacío.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+  if (id === 'mosto-mat-santa-lucia') {
+    return {
+      badge: 'Mosto MCR · Mosto Mat',
+      summary:
+        'Planta industrial de Mosto Mat S.A. en Santa Lucía (San Juan, desde 1987): desulfitación térmica, rectificación por resinas de intercambio iónico y evaporación al vacío de MCR.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+  if (id === 'penaflor-el-esteco-cafayate') {
+    return {
+      badge: 'Bodega altura · El Esteco',
+      summary:
+        'Bodega El Esteco (Grupo Peñaflor S.A.U.) en Cafayate (Valles Calchaquíes, Salta): vinificación de altura con fermentación controlada, estabilización en frío y fraccionamiento.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+  if (id === 'la-riojana-chilecito') {
+    return {
+      badge: 'Bodega · La Riojana',
+      summary:
+        'Bodega central de La Riojana Coop. Ltda. en Chilecito (La Rioja): elaboración cooperativa de vinos (Torrontés y orgánicos Fairtrade), espumantes y mostos.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+  if (isViti) {
+    return {
+      badge: 'Vinos / Mosto / Tartárico',
+      summary:
+        'Vinificación industrial controlada, concentración al vacío de MCR (65-68 °Brix) y biorrefinería de ácido L(+)-tartárico y alcohol vínico.',
+      hasExact3D: true,
+      preferredProcesoId: 'vinificacion-mosto-mcr',
+    };
+  }
+
+  // Harina, aceite de pescado (Omega-3) y procesamiento pesquero patagónico
+  const isPesca = planta.producto_id === 'pesca-harina-aceite-omega3';
+  if (id === 'conarpesa-puerto-madryn') {
+    return {
+      badge: 'Pesca · Conarpesa Madryn',
+      summary:
+        'Planta pesquera de Continental Armadores de Pesca S.A. (Conarpesa) en el Parque Industrial Pesquero de Puerto Madryn (45 t/día y 3.500 t de frío): clasificación, descabezado y congelación de langostino y merluza.',
+      hasExact3D: false,
+      preferredProcesoId: 'pesca-procesamiento-congelado-patagonia',
+    };
+  }
+  if (id === 'conarpesa-rawson') {
+    return {
+      badge: 'Pesca · Conarpesa Rawson',
+      summary:
+        'Planta pesquera de Conarpesa en Rawson (Km 8 Camino Magagna, 75 t/día y 1.700 t de almacenamiento frigorífico): procesamiento en tierra de langostino salvaje patagónico para exportación.',
+      hasExact3D: false,
+      preferredProcesoId: 'pesca-procesamiento-congelado-patagonia',
+    };
+  }
+  if (id === 'iberconsa-puerto-madryn') {
+    return {
+      badge: 'Pesca · Iberconsa Madryn',
+      summary:
+        'Planta frigorífica de Iberconsa de Argentina S.A. en el Parque Industrial Pesquero de Puerto Madryn: fileteado, clasificación y congelación rápida de merluza, langostino y calamar.',
+      hasExact3D: false,
+      preferredProcesoId: 'pesca-procesamiento-congelado-patagonia',
+    };
+  }
+  if (id === 'harinas-patagonicas-madryn') {
+    return {
+      badge: 'Harina / Omega-3 · Madryn',
+      summary:
+        'Planta reductora de Harinas Patagónicas S.R.L. en el Parque Industrial Pesquero de Puerto Madryn: cocción indirecta, prensado, separación de aceite y secado de harina proteica desde subproductos pesqueros.',
+      hasExact3D: true,
+      preferredProcesoId: 'pesca-reduccion-harina-aceite-omega3',
+    };
+  }
+  if (id === 'argenova-puerto-deseado') {
+    return {
+      badge: 'Pesca · Argenova Deseado',
+      summary:
+        'Base portuaria y planta pesquera de Argenova S.A. (Grupo Nueva Pescanova) en Puerto Deseado (Santa Cruz): procesamiento, clasificación y almacenamiento frigorífico de langostino austral, merluza y calamar.',
+      hasExact3D: false,
+      preferredProcesoId: 'pesca-procesamiento-congelado-patagonia',
+    };
+  }
+  if (id === 'pesantar-ushuaia') {
+    return {
+      badge: 'Pesca / Harina · Ushuaia',
+      summary:
+        'Base operativa de Pesantar S.A. en Ushuaia (vinculada a Newsan Food) y buque factoría Echizen Maru: surimi, merluza negra, hoki y planta reductora de harina de pescado a bordo.',
+      hasExact3D: true,
+      preferredProcesoId: 'pesca-reduccion-harina-aceite-omega3',
+    };
+  }
+  if (isPesca) {
+    return {
+      badge: 'Pesca / Harina Omega-3',
+      summary:
+        'Procesamiento pesquero patagónico y reducción húmeda por cocción, prensado y centrifugación trifásica hacia harina proteica y aceite de pescado Omega-3.',
+      hasExact3D: true,
+      preferredProcesoId: 'pesca-reduccion-harina-aceite-omega3',
+    };
+  }
+
+  // Lavado industrial de lana Merino y recuperación de lanolina (Polo Trelew)
+  const isLana = planta.producto_id === 'lana-lanolina';
+  if (id === 'fuhrmann-trelew') {
+    return {
+      badge: 'Lana / Lanolina · Fuhrmann',
+      summary:
+        'Lavadero y peinaduría de Fuhrmann S.A.U. en el Parque Industrial de Trelew (~6.000 t/año de lana sucia): tren de lavado en contracorriente, recuperación centrífuga de lanolina y tops Merino certificados.',
+      hasExact3D: true,
+      preferredProcesoId: 'lana-lavado-lanolina-trelew',
+    };
+  }
+  if (id === 'pelama-chubut-trelew') {
+    return {
+      badge: 'Lana / Tops · Pelama',
+      summary:
+        'Planta lanera y peinaduría de Pelama Chubut S.A. (>10.000 m² en el Parque Industrial de Trelew): lavado industrial, peinado de tops de lana Merino y pelos finos patagónicos y recuperación de grasa lanar.',
+      hasExact3D: true,
+      preferredProcesoId: 'lana-lavado-lanolina-trelew',
+    };
+  }
+  if (id === 'unilan-trelew') {
+    return {
+      badge: 'Lana / Lanolina · Unilan',
+      summary:
+        'Lavadero y peinaduría de Unilan Trelew S.A. en el Parque Industrial de Trelew: lavado acuoso en contracorriente, extracción de lanolina y peinado de tops vinculados a exportación internacional.',
+      hasExact3D: true,
+      preferredProcesoId: 'lana-lavado-lanolina-trelew',
+    };
+  }
+  if (isLana) {
+    return {
+      badge: 'Lana / Lanolina · Trelew',
+      summary:
+        'Lavado industrial en contracorriente, recuperación centrífuga de lanolina cosmética/farmacéutica y peinado de tops Merino en Trelew (Chubut).',
+      hasExact3D: true,
+      preferredProcesoId: 'lana-lavado-lanolina-trelew',
+    };
+  }
+
+  // Ferroaleaciones (FeSi) y carburo de calcio (CaC2) en San Juan y Mendoza
+  const isFerro = planta.producto_id === 'ferroaleaciones-carburo-calcio';
+  if (id === 'ema-chimbas-sanjuan') {
+    return {
+      badge: 'Carburo CaC2 · EMA (inactiva)',
+      summary:
+        'Complejo histórico de Electrometalúrgica Andina S.A.I.C. (EMA) en Chimbas (San Juan): única planta argentina de carburo de calcio (CaC2) y hornos de ferrosilicio, paralizada desde fines de 2021.',
+      hasExact3D: false,
+      preferredProcesoId: 'carburo-calcio-horno-arco-cac2',
+    };
+  }
+  if (id === 'ferroglobe-lujan-de-cuyo') {
+    return {
+      badge: 'FeSi 50 MVA · Ferroglobe',
+      summary:
+        'Planta de Ferroglobe Argentina S.R.L. en Luján de Cuyo (Mendoza): 2 hornos eléctricos Demag de 25 MVA (50 MVA totales), trituración y alambre cored wire para FeSi/CaSi; en parada operativa temporal desde febrero 2025.',
+      hasExact3D: true,
+      preferredProcesoId: 'ferroaleaciones-horno-arco-fesi',
+    };
+  }
+  if (isFerro) {
+    return {
+      badge: 'Ferroaleaciones / CaC2',
+      summary:
+        'Electrometalurgia en hornos de arco sumergido (1.800-2.200 °C) para ferrosilicio (FeSi), microsílice y carburo de calcio (CaC2).',
+      hasExact3D: true,
+      preferredProcesoId: 'ferroaleaciones-horno-arco-fesi',
+    };
+  }
+
+  // Arroz industrial, parboilizado y cogeneración con cáscara (Corrientes, Entre Ríos y Formosa)
+  const isArroz = planta.producto_id === 'arroz-cogeneracion';
+  if (id === 'adecoagro-ala-san-salvador') {
+    return {
+      badge: 'Arroz · Molinos Ala ER',
+      summary:
+        'Complejo arrocero Molinos Ala de Pilagá S.A. (Adecoagro) en San Salvador (Entre Ríos): secado de arroz cáscara, descascarado, parboilizado/pulido óptico y aprovechamiento energético de cáscara.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+  if (id === 'adecoagro-ala-mercedes') {
+    return {
+      badge: 'Arroz · Molinos Ala COR',
+      summary:
+        'Molino industrial Molinos Ala de Pilagá S.A. (Adecoagro) en Mercedes (Corrientes): recepción, secado y elaboración industrial en el núcleo de la principal provincia arrocera del país.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+  if (id === 'molinos-gallo-concepcion-uruguay') {
+    return {
+      badge: 'Arroz · Molinos Gallo',
+      summary:
+        'Planta industrial arrocera de Molinos Río de la Plata S.A. (marca Gallo) sobre RN 14 Km 126 en Concepción del Uruguay (Entre Ríos): elaboración de arroz blanco, parboilizado y preparados.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+  if (id === 'copra-mercedes') {
+    return {
+      badge: 'Arroz · Copra Mercedes',
+      summary:
+        'Complejo arrocero integrado de Copra S.A. sobre RN 119 Km 107 en Mercedes (Corrientes): secado, descascarado y molienda de arroz blanco y parboilizado de exportación regional.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+  if (id === 'dos-hermanos-concordia') {
+    return {
+      badge: 'Arroz · Dos Hermanos',
+      summary:
+        'Complejo industrial arrocero de Dos Hermanos S.A. en Villa Adela (Concordia, Entre Ríos): elaboración de arroz tradicional, parboilizado, harinas y derivados libres de gluten.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+  if (id === 'agrofortuc-formosa') {
+    return {
+      badge: 'Arroz · Agrofortuc Formosa',
+      summary:
+        'Molino arrocero de Agrofortuc S.R.L. en el Parque Industrial de Formosa Capital (>4 t/h de arroz elaborado): secado, descascarado, pulido y fraccionamiento para el corredor NEA/NOA.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+  if (isArroz) {
+    return {
+      badge: 'Arroz / Cogeneración',
+      summary:
+        'Secado de arroz cáscara, descascarado (20% cáscara biomasa), parboilizado hidrotermal, pulido óptico y valorización térmica de biomasa.',
+      hasExact3D: true,
+      preferredProcesoId: 'arroz-molienda-parboilizado-cogeneracion',
+    };
+  }
+
+  // Química industrial de Río Tercero (Cloro-Soda, HCl, PAC y Peróxido de Hidrógeno H2O2)
+  const isQuimicaRT = planta.producto_id === 'quimica-rio-tercero';
+  if (id === 'pr3-rio-tercero') {
+    return {
+      badge: 'Cloro-Soda / PAC · PR3',
+      summary:
+        'Complejo químico de Petroquímica Río Tercero S.A. (RP 6 Km 5, Río Tercero): electrólisis cloro-soda, síntesis de HCl 33%, hipoclorito de sodio y digestión en autoclave de policloruro de aluminio (PAC) para potabilización de agua.',
+      hasExact3D: true,
+      preferredProcesoId: 'riotercero-cloro-soda-pac',
+    };
+  }
+  if (id === 'atanor-rio-tercero') {
+    return {
+      badge: 'H2O2 / 2,4-D · Atanor',
+      summary:
+        'Complejo químico de Atanor S.C.A. (Albaugh) en Río Tercero: única planta argentina fabricante de peróxido de hidrógeno (H2O2) por ciclo antraquinona y única unidad sudamericana de síntesis de molécula 2,4-D.',
+      hasExact3D: false,
+      preferredProcesoId: 'riotercero-peroxido-hidrogeno-eaq',
+    };
+  }
+  if (isQuimicaRT) {
+    return {
+      badge: 'Química Río Tercero',
+      summary:
+        'Electrólisis cloro-soda, síntesis de HCl y policloruro de aluminio (PAC) junto al ciclo antraquinona para peróxido de hidrógeno (H2O2) en Río Tercero.',
+      hasExact3D: true,
+      preferredProcesoId: 'riotercero-cloro-soda-pac',
     };
   }
 

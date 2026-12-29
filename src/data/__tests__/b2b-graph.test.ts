@@ -22,8 +22,8 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
 
   it('construye el grafo nacional completo desde data/validated sin nodos huérfanos', () => {
     expect(graph.nodes.length).toBeGreaterThanOrEqual(30);
-    expect(graph.edges.length).toBe(46);
-    expect(graph.corporateEdges.length).toBe(20);
+    expect(graph.edges.length).toBe(49);
+    expect(graph.corporateEdges.length).toBe(22);
 
     const ids = new Set(graph.nodes.map((n) => n.empresa_id));
     for (const e of graph.edges) {
@@ -66,9 +66,15 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
       'bioenergetica-la-florida',
       'quilmes-saicag',
       'insuga-sa',
+      'pesantar-sa',
+      'newsan-sa',
+      'unilan-trelew-sa',
+      'chargeurs-wool-argentina-sa',
     ]) {
       expect(petroIds.has(agroId)).toBe(false);
     }
+    expect(petroIds.has('petroquimica-rio-tercero-sa')).toBe(true);
+    expect(petroIds.has('atanor-sca')).toBe(true);
 
     const agroLayout = computeClusterLayout(graph, 'agroindustria_alimentos', {
       includeCorporate: true,
@@ -80,6 +86,8 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
     expect(agroIds.has('bioenergetica-la-florida')).toBe(true);
     expect(agroIds.has('molinos-rio-de-la-plata-sa')).toBe(true);
     expect(agroIds.has('insuga-sa')).toBe(true);
+    expect(agroIds.has('pesantar-sa')).toBe(true);
+    expect(agroIds.has('unilan-trelew-sa')).toBe(true);
   });
 
   it('genera diagramas de ecosistema sin solapes para hubs críticos (YPF, Aluar, Rio Tinto, Loma Negra)', () => {

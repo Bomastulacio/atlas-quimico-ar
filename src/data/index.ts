@@ -1739,15 +1739,18 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
     {
       troncoId: 'electrometalurgia-patagonia',
       titulo: 'Tronco Metalúrgico y Siderúrgico',
-      regionClave: 'Chubut (Puerto Madryn), Buenos Aires (Ramallo / San Nicolás) y Santa Fe',
-      insumoBase: 'Alúmina, mineral de hierro, gas reductor y energía eléctrica',
-      formulaInsumo: 'Al2O3 · Fe2O3 · Zn',
+      regionClave: 'Chubut (Puerto Madryn), Buenos Aires (Ramallo / San Nicolás), Mendoza, San Juan y Santa Fe',
+      insumoBase: 'Alúmina, mineral de hierro, cuarzo SiO2, cal CaO y energía eléctrica',
+      formulaInsumo: 'Al2O3 · FeSi · CaC2 · Fe2O3 · Zn',
       acento: 'cobalt',
       resumen:
-        'Complejos metalúrgicos pesados con logística portuaria propia: reducción electrolítica Hall-Héroult para aluminio primario en Patagonia, y reducción directa / alto horno para acero laminado que alimenta líneas aguas abajo de galvanizado en caliente.',
-      productoIds: ['aluminio', 'siderurgia-acero', 'galvanizado-caliente'].filter((id) =>
-        validIds.has(id)
-      ),
+        'Complejos metalúrgicos pesados y hornos eléctricos de arco: reducción electrolítica Hall-Héroult para aluminio en Patagonia, electrometalurgia de ferrosilicio y carburo de calcio en Cuyo, y siderurgia integrada del Paraná que alimenta el galvanizado en caliente.',
+      productoIds: [
+        'aluminio',
+        'ferroaleaciones-carburo-calcio',
+        'siderurgia-acero',
+        'galvanizado-caliente',
+      ].filter((id) => validIds.has(id)),
       vinculos: [
         {
           id: 'alumina-a-aluminio',
@@ -1757,6 +1760,24 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           flujoQuimico: 'Reducción electrolítica a 960 °C (14,2 MWh/t Al) -> lingotes y barrotes de Al',
           nodoTerritorial: 'Puerto Madryn (Chubut)',
           tipo: 'insumo_primario',
+        },
+        {
+          id: 'cuarzo-cal-a-ferroaleaciones',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Cuarzo de alta pureza (SiO2), cal viva (CaO), coque y energía eléctrica (50 MVA)',
+          haciaProductoId: 'ferroaleaciones-carburo-calcio',
+          flujoQuimico: 'Reducción carbotérmica en hornos de arco sumergido (1.800-2.200 °C) -> FeSi 75% y CaC2',
+          nodoTerritorial: 'Chimbas (San Juan) y Luján de Cuyo (Mendoza)',
+          tipo: 'insumo_primario',
+        },
+        {
+          id: 'ferroaleaciones-a-acero',
+          desdeProductoId: 'ferroaleaciones-carburo-calcio',
+          desdeEtiqueta: 'Ferrosilicio (FeSi 75%), sílico-calcio y alambre cored wire',
+          haciaProductoId: 'siderurgia-acero',
+          flujoQuimico: 'Desoxidación, desulfuración e inoculación metalúrgica en acería BOF y cuchara',
+          nodoTerritorial: 'Cuyo hacia polos siderúrgicos de Ramallo / San Nicolás (Buenos Aires)',
+          tipo: 'encadenamiento_aguas_abajo',
         },
         {
           id: 'hierro-a-acero',
@@ -1781,15 +1802,20 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
     {
       troncoId: 'puna-litio',
       titulo: 'Tronco Salares, Álcalis, Litio y Vidrio',
-      regionClave: 'Río Negro, La Pampa, Jujuy, Catamarca, Salta, Buenos Aires y Mendoza',
+      regionClave: 'Río Negro, La Pampa, Jujuy, Catamarca, Salta, Córdoba, Buenos Aires y Mendoza',
       insumoBase: 'Salmuera de salar, cloruro de sodio, caliza y arena silícea',
-      formulaInsumo: 'NaCl -> Na2CO3 -> Li2CO3 / SiO2-Na2O-CaO',
+      formulaInsumo: 'NaCl -> Na2CO3 / Cl2-NaOH-PAC -> Li2CO3 / Vidrio',
       acento: 'emerald',
       resumen:
-        'Cruce químico clave entre regiones: la sal industrial y la caliza producen carbonato de sodio (soda Solvay) en la costa patagónica, reactivo esencial tanto para precipitar carbonato de litio en la Puna como para actuar como fundente principal en hornos de vidrio Float y envases.',
-      productoIds: ['sal-industrial', 'soda-solvay', 'litio', 'vidrio-industrial', 'malteria-cerveceria'].filter((id) =>
-        validIds.has(id)
-      ),
+        'Cruce químico clave entre regiones: la sal industrial alimenta tanto la soda Solvay (insumo del litio de la Puna y hornos de vidrio Float/envases) como la electrólisis cloro-soda, HCl, policloruro de aluminio (PAC) y peróxido de hidrógeno del Polo Químico de Río Tercero.',
+      productoIds: [
+        'sal-industrial',
+        'soda-solvay',
+        'quimica-rio-tercero',
+        'litio',
+        'vidrio-industrial',
+        'malteria-cerveceria',
+      ].filter((id) => validIds.has(id)),
       vinculos: [
         {
           id: 'salina-a-sal',
@@ -1807,6 +1833,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'soda-solvay',
           flujoQuimico: 'Proceso Solvay (carbonatación y calcinación) -> Na2CO3 denso y liviano',
           nodoTerritorial: 'San Antonio Oeste (Río Negro)',
+          tipo: 'encadenamiento_aguas_abajo',
+        },
+        {
+          id: 'sal-a-quimica-riotercero',
+          desdeProductoId: 'sal-industrial',
+          desdeEtiqueta: 'Salmuera purificada (NaCl) + hidróxido de aluminio + H2/O2 (ciclo EAQ)',
+          haciaProductoId: 'quimica-rio-tercero',
+          flujoQuimico: 'Electrólisis cloro-soda -> HCl + PAC coagulante en PR3; ciclo antraquinona -> H2O2 en Atanor',
+          nodoTerritorial: 'Polo Químico de Río Tercero (Tercero Arriba, Córdoba)',
           tipo: 'encadenamiento_aguas_abajo',
         },
         {
@@ -1841,18 +1876,19 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
     {
       troncoId: 'celulosa-nea',
       titulo: 'Tronco Foresto-Industrial y Fibra · NEA',
-      regionClave: 'Misiones, Corrientes, Chaco y Formosa',
-      insumoBase: 'Bosques implantados de pino, quebracho colorado y algodón',
-      formulaInsumo: '(C6H10O5)n · Resinas · Taninos',
+      regionClave: 'Misiones, Corrientes, Entre Ríos, Chaco y Formosa',
+      insumoBase: 'Bosques implantados de pino, quebracho colorado, arroz cáscara y algodón',
+      formulaInsumo: '(C6H10O5)n · Resinas · Taninos · Cáscara biomasa',
       acento: 'ochre',
       resumen:
-        'Aprovechamiento químico integral de biomasa del noreste argentino: digestión Kraft, destilación de oleorresina y secanza a chips implantados de yerba mate y té en la Mesopotamia, más extracción de taninos vegetales y desmote textil en el Chaco.',
+        'Aprovechamiento químico y energético de biomasa del NEA y el Litoral: digestión Kraft, oleorresina, secanza a chips de yerba mate y té, molienda arrocera con aprovechamiento de cáscara (20% en peso), taninos vegetales y desmote algodonero.',
       productoIds: [
         'celulosa-kraft',
         'resina-colofonia',
         'tanino-quebracho',
         'algodon',
         'yerba-mate-te',
+        'arroz-cogeneracion',
       ].filter((id) => validIds.has(id)),
       vinculos: [
         {
@@ -1900,21 +1936,45 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           nodoTerritorial: 'Virasoro y Colonia Liebig (Corrientes) · Oberá, Apóstoles y Campo Viera (Misiones)',
           tipo: 'insumo_primario',
         },
+        {
+          id: 'paddy-a-arroz-biomasa',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Arroz cáscara paddy (1,63 Mt/año SAGyP 2024/25) -> 20% cáscara combustible (12 MJ/kg)',
+          haciaProductoId: 'arroz-cogeneracion',
+          flujoQuimico: 'Secado, descascarado, parboilizado hidrotermal y pulido óptico + caldera térmica a cáscara',
+          nodoTerritorial: 'Mercedes (Corrientes), San Salvador / Uruguay / Concordia (Entre Ríos) y Formosa',
+          tipo: 'insumo_primario',
+        },
       ],
     },
     {
       troncoId: 'agroalimentario-sucroalcoholero',
-      titulo: 'Tronco Agroalimentario, Sucroalcoholero y Lácteo',
-      regionClave: 'Tucumán, Jujuy, Salta, Santa Fe, Córdoba y Buenos Aires',
-      insumoBase: 'Caña de azúcar y leche cruda refrigerada',
-      formulaInsumo: 'C12H22O11 · C2H5OH · Proteínas lácteas',
+      titulo: 'Tronco Agroalimentario, Fermentativo, Lácteo y Bioextractos',
+      regionClave: 'Cuyo, NOA, Pampa Húmeda y Patagonia (Chubut, Santa Cruz y Tierra del Fuego)',
+      insumoBase: 'Uva, caña de azúcar, leche cruda, capturas pesqueras y lana Merino',
+      formulaInsumo: 'C4H6O6 · C12H22O11 · EPA/DHA · Lanolina',
       acento: 'emerald',
       resumen:
-        'Procesos agroindustriales de alta integración térmica y fermentativa: el complejo sucroalcoholero del NOA transforma caña en azúcar, cogeneración con bagazo y melaza para bioetanol anhidro, mientras la cuenca lechera central concentra leche cruda hacia polvo spray, quesos y lactosuero.',
-      productoIds: ['azucar-cana-cogeneracion', 'bioetanol-cana', 'lacteos-leche-polvo', 'bebidas-analcoholicas'].filter((id) =>
-        validIds.has(id)
-      ),
+        'Procesos agroindustriales de alta integración térmica y bioquímica: vitivinicultura y ácido tartárico en Cuyo, azúcar/bioetanol en el NOA, lácteos spray y lactosuero en la cuenca central, más reducción pesquera de harina/aceite Omega-3 y lavado de lana con lanolina en Patagonia.',
+      productoIds: [
+        'vitivinicultura-mosto-tartarico',
+        'azucar-cana-cogeneracion',
+        'bioetanol-cana',
+        'lacteos-leche-polvo',
+        'bebidas-analcoholicas',
+        'pesca-harina-aceite-omega3',
+        'lana-lanolina',
+      ].filter((id) => validIds.has(id)),
       vinculos: [
+        {
+          id: 'uva-a-vitivinicultura-tartarico',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Uva fresca de vendimia (Vitis vinifera) + SO2 y frío industrial',
+          haciaProductoId: 'vitivinicultura-mosto-tartarico',
+          flujoQuimico: 'Fermentación controlada, evaporación MCR (68 °Brix) y biorrefinería de orujos -> vino, MCR y ácido L(+)-tartárico',
+          nodoTerritorial: 'San Martín y Maipú (Mendoza) · Chimbas y Santa Lucía (San Juan) · Cafayate y Chilecito',
+          tipo: 'insumo_primario',
+        },
         {
           id: 'cana-a-azucar',
           desdeProductoId: null,
@@ -1949,6 +2009,24 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           haciaProductoId: 'lacteos-leche-polvo',
           flujoQuimico: 'Pasteurización HTST + evaporación MVR + secado spray / quesería -> LPE, quesos y WPC',
           nodoTerritorial: 'Gral. Rodríguez y Trenque Lauquen (BA) · Rafaela y Totoras (SF) · Villa María (CBA)',
+          tipo: 'insumo_primario',
+        },
+        {
+          id: 'captura-marina-a-pesca-omega3',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Langostino, merluza, hoki y subproductos pesqueros patagónicos',
+          haciaProductoId: 'pesca-harina-aceite-omega3',
+          flujoQuimico: 'Congelación -35 °C y reducción húmeda (cocción, prensado y centrifugación trifásica) -> harina y aceite EPA/DHA',
+          nodoTerritorial: 'Puerto Madryn y Rawson (Chubut) · Puerto Deseado (Santa Cruz) · Ushuaia (Tierra del Fuego)',
+          tipo: 'insumo_primario',
+        },
+        {
+          id: 'lana-sucia-a-lanolina',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Lana sucia Merino patagónica (8-15% grasa lanar / cera natural)',
+          haciaProductoId: 'lana-lanolina',
+          flujoQuimico: 'Lavado acuoso en contracorriente (50-65 °C), centrífugas de lanolina y peinado -> tops Merino + lanolina',
+          nodoTerritorial: 'Parque Industrial de Trelew (Depto. Rawson, Chubut)',
           tipo: 'insumo_primario',
         },
       ],

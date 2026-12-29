@@ -281,6 +281,48 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/pinturas-recubrimientos',
   },
+  'vitivinicultura-mosto-tartarico': {
+    framing: 'cutout',
+    alt: 'Vaso de laboratorio con vino Malbec rubí, uvas oscuras y cristales blancos de ácido L(+)-tartárico natural',
+    localPath: `${PINTURAS_SPECIMENS_DIR}/tartaric_acid_malbec_specimen_1798497527406.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/vitivinicultura-mosto-tartarico',
+  },
+  'pesca-harina-aceite-omega3': {
+    framing: 'cutout',
+    alt: 'Vial de vidrio con aceite de pescado Omega-3 dorado, harina proteica pesquera y langostino patagónico',
+    localPath: `${CABA_SPECIMENS_DIR}/omega3_fish_oil_fishmeal_specimen_1798498183645.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/pesca-harina-aceite-omega3',
+  },
+  'lana-lanolina': {
+    framing: 'cutout',
+    alt: 'Cinta de tops de lana Merino patagónica peinada junto a frasco de vidrio con lanolina ámbar purificada',
+    localPath: `${CABA_SPECIMENS_DIR}/patagonian_merino_wool_lanolin_specimen_1798498184288.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/lana-lanolina',
+  },
+  'ferroaleaciones-carburo-calcio': {
+    framing: 'cutout',
+    alt: 'Fragmentos metálicos cristalinos de ferrosilicio (FeSi 75%) junto a carburo de calcio (CaC2) y cuarzo blanco',
+    localPath: `${CABA_SPECIMENS_DIR}/ferrosilicon_calcium_carbide_specimen_1798498198342.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/ferroaleaciones-carburo-calcio',
+  },
+  'arroz-cogeneracion': {
+    framing: 'cutout',
+    alt: 'Espigas y granos de arroz cáscara paddy, arroz blanco pulido y arroz parboilizado junto a cáscara dorada biomasa',
+    localPath: `${CABA_SPECIMENS_DIR}/rice_specimen_atlas_v3_1798498319404.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/arroz-cogeneracion',
+  },
+  'quimica-rio-tercero': {
+    framing: 'cutout',
+    alt: 'Matraces de laboratorio con peróxido de hidrógeno (H2O2) efervescente, solución de policloruro de aluminio (PAC) y lentejas de soda cáustica (NaOH)',
+    localPath: `${CABA_SPECIMENS_DIR}/chemical_specimens_h2o2_pac_naoh_1798498184586.jpg`,
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/quimica-rio-tercero',
+  },
 };
 
 interface SpecimenEntry {
@@ -501,6 +543,8 @@ export function getProductSpecimen(productoId: string | null | undefined): Produ
     `<svg width="${COLS * CELL_W}" height="${ROWS * CELL_H}" xmlns="http://www.w3.org/2000/svg">${labels.join('')}</svg>`
   );
 
+  const contactSheetPath = `${CABA_SPECIMENS_DIR}/scratch/specimens_contact_sheet.png`;
+  await fs.mkdir(path.dirname(contactSheetPath), { recursive: true });
   await sharp({
     create: {
       width: COLS * CELL_W,
@@ -511,7 +555,7 @@ export function getProductSpecimen(productoId: string | null | undefined): Produ
   })
     .composite([...composites, { input: overlay, left: 0, top: 0 }])
     .png()
-    .toFile(`${PINTURAS_SPECIMENS_DIR}/scratch/specimens_contact_sheet.png`);
+    .toFile(contactSheetPath);
 
   console.log(`\n[data:specimens] Listo: ${Object.keys(entries).length}/${productosData.length} muestras generadas + hoja de contacto.`);
 }

@@ -28,10 +28,10 @@ const CATEGORIA_META: Record<
 > = {
   metalurgia: {
     label: CATEGORIA_LABEL.metalurgia,
-    subtitle: 'Aluminio primario, siderurgia de acero integrado, oro-plata doré y galvanizado',
-    shortSummary: 'Aluminio, acero integrado y metales',
+    subtitle: 'Aluminio primario, siderurgia de acero integrado, oro-plata doré, galvanizado y ferroaleaciones / CaC2',
+    shortSummary: 'Aluminio, acero, ferroaleaciones y metales',
     naturalHeading: 'Qué produce la metalurgia en el país',
-    naturalLead: 'Desde la electrólisis de aluminio en Puerto Madryn hasta los altos hornos del Paraná.',
+    naturalLead: 'Desde la electrólisis de aluminio en Puerto Madryn y altos hornos del Paraná hasta hornos de arco en Cuyo.',
   },
   mineria_quimica: {
     label: CATEGORIA_LABEL.mineria_quimica,
@@ -49,17 +49,17 @@ const CATEGORIA_META: Record<
   },
   agroindustria: {
     label: CATEGORIA_LABEL.agroindustria,
-    subtitle: 'Soja, frigoríficos y carnes, lácteos, azúcar, yerba y té, bebidas, maltería, rendering y celulosa',
-    shortSummary: 'Aceites, proteínas, alimentos y celulosa',
+    subtitle: 'Soja, frigoríficos, lácteos, arroz, pesca y Omega-3, lana y lanolina, vitivinicultura, azúcar, yerba y celulosa',
+    shortSummary: 'Alimentos, pesca, arroz, lana, vinos y fibras',
     naturalHeading: 'Transformación de alimentos, aceites y fibras',
-    naturalLead: 'Molienda oleaginosa, frigoríficos, usinas lácteas, ingenios azucareros, bebidas y celulosa.',
+    naturalLead: 'Molienda oleaginosa y arrocera, pesca patagónica y lana, vitivinicultura, frigoríficos, lácteos e ingenios.',
   },
   petroquimica: {
     label: CATEGORIA_LABEL.petroquimica,
-    subtitle: 'Refinación, etileno, PVC, metanol, GLP, ciclo combinado, farma y pinturas',
-    shortSummary: 'Refinación, polímeros, pinturas y gas',
-    naturalHeading: 'Destilerías, polímeros, pinturas y energía térmica',
-    naturalLead: 'Conversión de crudo, separación criogénica de gas, plásticos básicos, pinturas y generación eléctrica.',
+    subtitle: 'Refinación, etileno, PVC, metanol, GLP, ciclo combinado, química de Río Tercero, farma y pinturas',
+    shortSummary: 'Refinación, polímeros, PAC/H2O2, pinturas y gas',
+    naturalHeading: 'Destilerías, química base, polímeros y energía térmica',
+    naturalLead: 'Conversión de crudo, gas criogénico, cloro-soda/PAC/H2O2 de Río Tercero, plásticos, pinturas y generación eléctrica.',
   },
   bioenergia: {
     label: CATEGORIA_LABEL.bioenergia,

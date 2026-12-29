@@ -386,6 +386,70 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Vitivinicultura, mosto concentrado y ácido tartárico: copa/fermentador + racimo + cristal tartárico
+    case 'vitivinicultura-mosto-tartarico':
+      return (
+        <svg {...common}>
+          <path d="M7.5 4.5H16.5V9.5C16.5 12.2 14.5 14 12 14C9.5 14 7.5 12.2 7.5 9.5V4.5Z" />
+          <path d="M7.5 9.5H16.5" />
+          <path d="M12 14V19.5M8.5 19.5H15.5" />
+          <polygon points="18.2,13.5 20.5,15.8 18.2,18.1 15.9,15.8" />
+        </svg>
+      );
+
+    // Harina y aceite de pescado Omega-3: silueta pesquera geométrica + gota lipídica EPA/DHA
+    case 'pesca-harina-aceite-omega3':
+      return (
+        <svg {...common}>
+          <path d="M3.5 12C6 8 10.5 7 15.5 10.5L20 7.5V16.5L15.5 13.5C10.5 17 6 16 3.5 12Z" />
+          <circle cx="8.2" cy="11.5" r="0.9" fill="currentColor" stroke="none" />
+          <path d="M12 4.5C12 4.5 10.2 6.5 10.2 7.6C10.2 8.5 11 9.2 12 9.2C13 9.2 13.8 8.5 13.8 7.6C13.8 6.5 12 4.5 12 4.5Z" />
+        </svg>
+      );
+
+    // Lavado industrial de lana y lanolina: bobina de tops peinados + gota de cera lanar
+    case 'lana-lanolina':
+      return (
+        <svg {...common}>
+          <circle cx="10.5" cy="12" r="6" />
+          <path d="M6.8 9.2C9.5 10.8 11.5 13.2 14.2 14.8M6.8 14.8C9.5 13.2 11.5 10.8 14.2 9.2" />
+          <path d="M18.5 5.5C18.5 5.5 16.5 8 16.5 9.5C16.5 10.6 17.4 11.5 18.5 11.5C19.6 11.5 20.5 10.6 20.5 9.5C20.5 8 18.5 5.5 18.5 5.5Z" />
+        </svg>
+      );
+
+    // Ferroaleaciones y carburo de calcio: horno eléctrico de arco sumergido con 3 electrodos Søderberg
+    case 'ferroaleaciones-carburo-calcio':
+      return (
+        <svg {...common}>
+          <path d="M4.5 11H19.5V18.5H4.5V11Z" />
+          <path d="M8.5 4.5V13.5M12 4.5V14.5M15.5 4.5V13.5" />
+          <path d="M7.5 16H16.5" />
+        </svg>
+      );
+
+    // Arroz industrial y cogeneración con cáscara: grano de arroz + espiga / llama biomasa
+    case 'arroz-cogeneracion':
+      return (
+        <svg {...common}>
+          <ellipse cx="9.5" cy="12" rx="3.8" ry="7" transform="rotate(-18 9.5 12)" />
+          <path d="M9.5 6.5V17.5" transform="rotate(-18 9.5 12)" />
+          <path d="M17.5 7.5L15 13H18.5L16 19" />
+        </svg>
+      );
+
+    // Química de Río Tercero (PAC, Cloro-Soda y H2O2): celda electrolítica de membrana + enlace peróxido O-O
+    case 'quimica-rio-tercero':
+      return (
+        <svg {...common}>
+          <rect x="4" y="6" width="16" height="12" />
+          <path d="M12 6V18" strokeDasharray="2 2" />
+          <path d="M8 3.5V10.5M16 3.5V10.5" />
+          <circle cx="8" cy="14" r="1.4" />
+          <circle cx="16" cy="14" r="1.4" />
+          <path d="M9.4 14H14.6" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

@@ -384,6 +384,26 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'frigorificos-carnes' &&
         pr &&
         pr.proceso_id === 'frigorifico-aviar-chacinados'
+      ) &&
+      !(
+        productoId === 'vitivinicultura-mosto-tartarico' &&
+        pr &&
+        pr.proceso_id === 'acido-tartarico-alcohol-vinico'
+      ) &&
+      !(
+        productoId === 'pesca-harina-aceite-omega3' &&
+        pr &&
+        pr.proceso_id === 'pesca-reduccion-harina-aceite-omega3'
+      ) &&
+      !(
+        productoId === 'ferroaleaciones-carburo-calcio' &&
+        pr &&
+        pr.proceso_id === 'carburo-calcio-horno-arco-cac2'
+      ) &&
+      !(
+        productoId === 'quimica-rio-tercero' &&
+        pr &&
+        pr.proceso_id === 'riotercero-cloro-soda-pac'
       );
 
     if (allowNationalComex) {
