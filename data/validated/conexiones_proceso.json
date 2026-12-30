@@ -9700,5 +9700,599 @@
       "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process)",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "jugos-con-p1-p2",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "origen_paso_id": "jugos-p1-lavado-molienda-prensado",
+    "destino_paso_id": "jugos-p2-maceracion-pectinasas-uf",
+    "corriente_nombre": "Jugo turbio crudo (10-14 °Brix)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t conc.",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-con-p2-p3",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "origen_paso_id": "jugos-p2-maceracion-pectinasas-uf",
+    "destino_paso_id": "jugos-p3-stripping-aromas-volatiles",
+    "corriente_nombre": "Jugo clarificado brillante por UF",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t conc.",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-con-p3-p4",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "origen_paso_id": "jugos-p3-stripping-aromas-volatiles",
+    "destino_paso_id": "jugos-p4-evaporacion-multiefecto-brix",
+    "corriente_nombre": "Jugo desaromatizado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t conc.",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-natural-juice-web-2026",
+      "fuente": "Portal institucional Natural Juice S.A. (Planta RN 22 Km 1171, General Roca)",
+      "url": "https://naturaljuice.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0189e4f936c69bf160192720911d28539601259aa7f94929013799d9eb2f2dd0",
+      "cita_ubicacion": "naturaljuice.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-con-p3-p5-aroma",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "origen_paso_id": "jugos-p3-stripping-aromas-volatiles",
+    "destino_paso_id": "jugos-p5-estandarizacion-frio-despacho",
+    "corriente_nombre": "Esencia aromática natural (1:150)",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "L/t conc.",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-natural-juice-web-2026",
+      "fuente": "Portal institucional Natural Juice S.A. (Planta RN 22 Km 1171, General Roca)",
+      "url": "https://naturaljuice.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0189e4f936c69bf160192720911d28539601259aa7f94929013799d9eb2f2dd0",
+      "cita_ubicacion": "naturaljuice.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-con-p4-p5",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "origen_paso_id": "jugos-p4-evaporacion-multiefecto-brix",
+    "destino_paso_id": "jugos-p5-estandarizacion-frio-despacho",
+    "corriente_nombre": "Jugo concentrado 70 °Brix",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t conc.",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "jugos-sa-web-2026",
+        "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+        "url": "https://jugossa.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+        "cita_ubicacion": "jugossa.com (base de cálculo 1 t concentrado 70 °Brix)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-sa-web-2026",
+      "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+      "url": "https://jugossa.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+      "cita_ubicacion": "jugossa.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-sidra-con-p1-p2",
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "origen_paso_id": "jugos-sidra-p1-seleccion-molienda",
+    "destino_paso_id": "jugos-sidra-p2-clarificacion-mosto",
+    "corriente_nombre": "Mosto fresco (14-18 °Brix)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "jugos-caa-sidra-res-17-2025",
+      "fuente": "Boletín Oficial — Resolución Conjunta 17/2025 (CAA Art. 1085: Sidra de manzana y pera)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "Resolución Conjunta 17/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-sidra-con-p2-p3",
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "origen_paso_id": "jugos-sidra-p2-clarificacion-mosto",
+    "destino_paso_id": "jugos-sidra-p3-fermentacion-alcoholica",
+    "corriente_nombre": "Mosto desfangado limpio",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-sidra-con-p3-p4",
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "origen_paso_id": "jugos-sidra-p3-fermentacion-alcoholica",
+    "destino_paso_id": "jugos-sidra-p4-maduracion-filtracion",
+    "corriente_nombre": "Sidra base fermentada (>= 5% v/v)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "jugos-caa-sidra-res-17-2025",
+      "fuente": "Boletín Oficial — Resolución Conjunta 17/2025 (CAA Art. 1085: Sidra de manzana y pera)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "Resolución Conjunta 17/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "jugos-sidra-con-p4-p5",
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "origen_paso_id": "jugos-sidra-p4-maduracion-filtracion",
+    "destino_paso_id": "jugos-sidra-p5-carbonatacion-envasado",
+    "corriente_nombre": "Sidra filtrada brillante",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-c1-molienda-reactores",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "origen_paso_id": "boratos-p1-recepcion-molienda",
+    "destino_paso_id": "boratos-p2-lixiviacion-sulfurica",
+    "corriente_nombre": "Borato molido a digestión ácida",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t H3BO3",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Flujo de conminución a reactores",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-c2-reactores-filtracion",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "origen_paso_id": "boratos-p2-lixiviacion-sulfurica",
+    "destino_paso_id": "boratos-p3-separacion-filtracion",
+    "corriente_nombre": "Pulpa caliente de reacción (H3BO3 + CaSO4)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Descarga de reactores a separador hidráulico",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-c3-filtracion-cristalizador",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "origen_paso_id": "boratos-p3-separacion-filtracion",
+    "destino_paso_id": "boratos-p4-cristalizacion-enfriamiento",
+    "corriente_nombre": "Licor claro caliente de H3BO3",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Rebalse clarificado de filtros prensa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-c4-reciclo-agua-madre",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "origen_paso_id": "boratos-p4-cristalizacion-enfriamiento",
+    "destino_paso_id": "boratos-p2-lixiviacion-sulfurica",
+    "corriente_nombre": "Agua madre reciclada a reactores",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Recirculación de agua madre al circuito",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-c5-cristalizador-secado",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "origen_paso_id": "boratos-p4-cristalizacion-enfriamiento",
+    "destino_paso_id": "boratos-p5-centrifugado-secado",
+    "corriente_nombre": "Suspensión cristalina de H3BO3",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t H3BO3",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "boratos-borax-ar-sitio",
+        "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+        "url": "https://www.boraxargentina.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+        "cita_ubicacion": "Base de cálculo 1 t H3BO3",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Salida de cristalizadores hacia centrífuga",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-r2-c1-mina-concentrador",
+    "proceso_id": "boratos-refinacion-borax",
+    "origen_paso_id": "boratos-r2-p1-extraccion-trituracion",
+    "destino_paso_id": "boratos-r2-p2-concentracion-magnetica",
+    "corriente_nombre": "Mineral boratado triturado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Alimentación de trituración a concentración",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-r2-c2-concentrado-disolucion",
+    "proceso_id": "boratos-refinacion-borax",
+    "origen_paso_id": "boratos-r2-p2-concentracion-magnetica",
+    "destino_paso_id": "boratos-r2-p3-disolucion-termica",
+    "corriente_nombre": "Concentrado de tincal / borato sódico",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Concentrado hacia tanques de disolución",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-r2-c3-disolucion-clarif",
+    "proceso_id": "boratos-refinacion-borax",
+    "origen_paso_id": "boratos-r2-p3-disolucion-termica",
+    "destino_paso_id": "boratos-r2-p4-clarificacion-espesado",
+    "corriente_nombre": "Pulpa caliente de tetraborato",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Pulpa hacia espesadores y filtros",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-r2-c4-clarif-cristal",
+    "proceso_id": "boratos-refinacion-borax",
+    "origen_paso_id": "boratos-r2-p4-clarificacion-espesado",
+    "destino_paso_id": "boratos-r2-p5-cristalizacion-borax",
+    "corriente_nombre": "Licor claro saturado de Na2B4O7",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Licor clarificado a cristalizadores de bórax",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "boratos-r2-c5-reciclo-licor",
+    "proceso_id": "boratos-refinacion-borax",
+    "origen_paso_id": "boratos-r2-p5-cristalizacion-borax",
+    "destino_paso_id": "boratos-r2-p3-disolucion-termica",
+    "corriente_nombre": "Licor madre reciclado a disolución",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lvic-s",
+      "fuente": "Reference Document on Best Available Techniques for Large Volume Inorganic Chemicals (LVIC-S: Soda Ash)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-volume-inorganic-chemicals-solids-and-others-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:6e2692b758cbb15dd8326f03c105bee4924fe9117bfa9873c7d1f00b9786fe58",
+      "cita_ubicacion": "Reciclo de licor madre en cristalización",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "mani-c1-secado-descascarado",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "origen_paso_id": "mani-p1-recepcion-secado-limpieza",
+    "destino_paso_id": "mani-p2-descascarado-separacion",
+    "corriente_nombre": "Maní en caja limpio y seco (<10% H2O)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-epa-ap42-91022",
+      "fuente": "US EPA AP-42 Cap. 9.10.2.2: Peanut Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-2b.pdf",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:e469215a708cef64ac65573d2ba9dbc1b7df7e5a5a8956d95fe62b7e8542fe94",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "mani-c2-descascarado-blancheado",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "origen_paso_id": "mani-p2-descascarado-separacion",
+    "destino_paso_id": "mani-p3-blancheado-seleccion-optica",
+    "corriente_nombre": "Grano de maní crudo calibrado",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-epa-ap42-91022",
+      "fuente": "US EPA AP-42 Cap. 9.10.2.2: Peanut Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-2b.pdf",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:e469215a708cef64ac65573d2ba9dbc1b7df7e5a5a8956d95fe62b7e8542fe94",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "mani-c3-blancheado-aceite",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "origen_paso_id": "mani-p3-blancheado-seleccion-optica",
+    "destino_paso_id": "mani-p4-extraccion-refinacion-aceite",
+    "corriente_nombre": "Descarte oleaginoso y grano para molienda",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "epa-ap42-ch9-oil",
+      "fuente": "AP-42 Section 9.11.1 Vegetable Oil Processing (Solvent Extraction, Desolventizer-Toaster & Distillation)",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s11-1.pdf",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:8ccdc7a75267e53bc9a54b7c2f59f75f892dfe8cfebf417ac55dc73387aa4ec0",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "mani-c4-cascara-caldera",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "origen_paso_id": "mani-p2-descascarado-separacion",
+    "destino_paso_id": "mani-p5-cogeneracion-cascara-biomasa",
+    "corriente_nombre": "Cáscara de maní biomasa",
+    "tipo_corriente": "subproducto",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/día",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-prodeman-web-2026",
+      "fuente": "Portal institucional Prodeman S.A. y Central de Bioenergía",
+      "url": "https://www.prodeman.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:bbea28cb62a5824484352fc775a4d8a2cf2d856f48c32ca681ac4f8cf4f37836",
+      "cita_ubicacion": "Prodeman / OC Bioenergía (240 t/día de cáscara)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "mani-c5-vapor-proceso",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "origen_paso_id": "mani-p5-cogeneracion-cascara-biomasa",
+    "destino_paso_id": "mani-p3-blancheado-seleccion-optica",
+    "corriente_nombre": "Vapor térmico de proceso",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "eu-bref-lcp-2017",
+      "fuente": "EU JRC Best Available Techniques Reference Document for Large Combustion Plants (LCP BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/large-combustion-plants",
+      "fecha_descarga": "2026-12-18",
+      "hash": "sha256:94e5c34d26178105f27dbabb4029f832e9d7aa90eca97cfd57cf2421d861ab46",
+      "cita_ubicacion": "EU BREF LCP integración térmica CHP",
+      "confianza": "alta"
+    }
   }
 ]

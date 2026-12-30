@@ -2812,5 +2812,488 @@
       "cita_ubicacion": "albaugh.com (Operaciones Atanor Río Tercero) · Verificación CUIT 30-50065891-2 vía API BCRA (bcra-cuit-atanor-sca)",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "jugos-sa",
+    "razon_social": "Jugos S.A.",
+    "cuit": "30-57710831-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://jugossa.com/",
+    "hechos_verificables": "Agroindustria fundada en 1976 en el Parque Industrial de Villa Regina (Río Negro). Opera una planta de procesamiento de 1.600 a 1.800 t/día de manzanas y peras (150.000-200.000 t/año), produciendo jugos concentrados (70 °Brix), aromas naturales, jugos NFC (Fruggina) y sidra (Reggia).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-sa-web-2026",
+      "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+      "url": "https://jugossa.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+      "cita_ubicacion": "jugossa.com (Bartolo Luis Pasín 2100, Villa Regina, Río Negro) · Verificación CUIT 30-57710831-1 vía API oficial BCRA (bcra-cuit-jugos-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "natural-juice-sa",
+    "razon_social": "Natural Juice S.A.",
+    "cuit": "30-71118560-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://naturaljuice.com.ar/",
+    "hechos_verificables": "Elaboradora y exportadora de jugos concentrados clarificados y cloudy de pera y manzana y aromas naturales del Alto Valle. Opera la planta industrial de RN 22 Km 1171 en General Roca (junto a Proin S.A.) con capacidad aproximada de 800 t/día de fruta fresca.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-natural-juice-web-2026",
+      "fuente": "Portal institucional Natural Juice S.A. (Planta RN 22 Km 1171, General Roca)",
+      "url": "https://naturaljuice.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0189e4f936c69bf160192720911d28539601259aa7f94929013799d9eb2f2dd0",
+      "cita_ubicacion": "naturaljuice.com.ar (RN 22 Km 1171, General Roca, ~800 t/día) · Verificación CUIT 30-71118560-3 vía API oficial BCRA (bcra-cuit-natural-juice-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "patagonia-beverage-srl",
+    "razon_social": "Patagonia Beverage S.R.L. (Pura Frutta)",
+    "cuit": "30-71459309-5",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://purafrutta.com/",
+    "hechos_verificables": "Opera en Villa Regina (Depto. General Roca, Río Negro) una planta de prensado y envasado aséptico de jugos 100% exprimidos de manzana y pera del Alto Valle (marca Pura Frutta, en alianza con el complejo Moño Azul / Patagonian Fruits), con capacidad instalada de 24 millones de litros anuales.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-pura-frutta-web-2026",
+      "fuente": "Portal institucional Pura Frutta (Patagonia Beverage S.R.L., Villa Regina)",
+      "url": "https://purafrutta.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:4fd52d5e8fb44dab924f37d7fa99e36ad4d6a24721268f043b6cbd71d46e84d9",
+      "cita_ubicacion": "purafrutta.com (Villa Regina, Río Negro) · Verificación CUIT 30-71459309-5 vía API oficial BCRA (bcra-cuit-patagonia-beverage-srl)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "saenz-briones-saic",
+    "razon_social": "Sáenz Briones y Compañía S.A.I.C.",
+    "cuit": "33-50108846-9",
+    "empresa_matriz_id": "ccu-cicsa-sa",
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.ccu.com.ar/",
+    "hechos_verificables": "Subsidiaria sidrera del grupo CCU Argentina que opera la planta elaboradora del Parque Industrial de Allen (Depto. General Roca, Río Negro) donde procesa manzanas del Alto Valle para elaborar las sidras 1888 y Real.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "Portal institucional CCU Argentina (Compañía Industrial Cervecera S.A.)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar (unidades industriales de sidra Sáenz Briones / 1888 / Real en Allen) · Verificación CUIT 33-50108846-9 vía API oficial BCRA (bcra-cuit-saenz-briones-saic)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "kleppe-sa",
+    "razon_social": "Kleppe S.A.",
+    "cuit": "30-51160861-5",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.kleppe.com.ar/",
+    "hechos_verificables": "Empresa frutícola integrada fundada en el Alto Valle con sede industrial en Cipolletti (Depto. General Roca, Río Negro). Empaca, conserva en atmósfera controlada y abastece fruta de pepita (manzanas y peras) al complejo industrial regional.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-kleppe-web-2026",
+      "fuente": "Portal institucional Kleppe S.A. (Cipolletti, Alto Valle de Río Negro)",
+      "url": "https://www.kleppe.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:69312a55104f6773e1b16fc7fa53a690ca18e4da6440633c1a020806e86c97fb",
+      "cita_ubicacion": "kleppe.com.ar (Cipolletti, Río Negro) · Verificación CUIT 30-51160861-5 vía API oficial BCRA (bcra-cuit-kleppe-sa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "mono-azul-saciya",
+    "razon_social": "Moño Azul S.A.C.I. y A.",
+    "cuit": "30-50405268-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.mazul.com.ar/",
+    "hechos_verificables": "Operadora frutícola e industrial del Alto Valle (integrada al grupo Prima / Patagonian Fruits), con establecimientos de empaque, conservación frigorífica y abastecimiento de fruta de industria en Villa Regina (Río Negro) y Vista Alegre Norte (Depto. Confluencia, Neuquén), socia en el proyecto aséptico Pura Frutta.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-mono-azul-web-2026",
+      "fuente": "Portal institucional Moño Azul S.A.C.I. y A. (Villa Regina y Vista Alegre Norte)",
+      "url": "https://www.mazul.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:7269c00412e98cbc9102580bc9dbbb0d8c723f9aeb589f427de599bcf3e2fde6",
+      "cita_ubicacion": "mazul.com.ar (Villa Regina, RN y Vista Alegre Norte, NQN) · Verificación CUIT 30-50405268-7 vía API oficial BCRA (bcra-cuit-mono-azul-saciya)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "borax-argentina-sa",
+    "razon_social": "Borax Argentina S.A.",
+    "cuit": "30-52534065-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://www.boraxargentina.com/",
+    "hechos_verificables": "Opera yacimientos en Tincalayu (bórax), Sijes (hidroboracita/colemanita) y El Porvenir (ulexita) y complejo de ácido bórico y fusión en Campo Quijano (Huaytiquina 227, Salta). Vendida por Allkem en diciembre de 2022 a Golden Wattle Springs Pty Ltd (grupo Minera Santa Rita).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-borax-argentina-sa",
+      "fuente": "Consulta Central de Deudores BCRA — Borax Argentina S.A. (CUIT 30-52534065-8)",
+      "url": "https://api.bcra.gob.ar/CentralDeDeudores/v1.0/Deudas/30525340658",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9e3562ccef2af70911923e844985dad33043c9a4635735cf5b1bf2bb5309eaab",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-52534065-8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "minera-santa-rita-srl",
+    "razon_social": "Minera Santa Rita S.R.L.",
+    "cuit": "30-69414505-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.santaritasrl.com/",
+    "hechos_verificables": "Productora integrada de boratos (~60.000 t/año) con sede en Campo Quijano (RP 36 Km 2, Salta) y complejo en Olacapato (RN 51 Km 212). Opera dos plantas modulares de ácido sulfúrico (50 t/d c/u en Olacapato y Parque Industrial Palpalá, 36.000 t/año combinadas) para autoabastecimiento de ácido bórico.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-minera-santa-rita-srl",
+      "fuente": "Consulta Central de Deudores BCRA — Minera Santa Rita S.R.L. (CUIT 30-69414505-8)",
+      "url": "https://api.bcra.gob.ar/CentralDeDeudores/v1.0/Deudas/30694145058",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1e974e79cfd576dfd2061d96afac3ee74a3151c44b04b5e10a90aadca9920175",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-69414505-8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "manufacturas-los-andes-sa",
+    "razon_social": "Manufacturas Los Andes S.A.",
+    "cuit": "33-70825498-9",
+    "empresa_matriz_id": "minera-santa-rita-srl",
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.mandes.com.ar/",
+    "hechos_verificables": "Sociedad industrial del grupo Minera Santa Rita dedicada a la producción de ácido bórico en Campo Quijano (RP 36 Km 2, capacidad declarada de 36.000 t/año) y operaciones en Olacapato (RN 51 Km 212, Salta).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-manufacturas-los-andes-sa",
+      "fuente": "Consulta Central de Deudores BCRA — Manufacturas Los Andes S.A. (CUIT 33-70825498-9)",
+      "url": "https://api.bcra.gob.ar/CentralDeDeudores/v1.0/Deudas/33708254989",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:d91376d9fb24cf16ef5bc1d203b9b6916cf81225c1c6749d00d54e6fc9643343",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 33-70825498-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ulex-sa",
+    "razon_social": "Ulex S.A.",
+    "cuit": "30-62346221-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.ulex.com.ar/",
+    "hechos_verificables": "Fundada en 1987, extrae hidroboracita y colemanita en el yacimiento Sol de Mañana (área Sijes, Departamento Los Andes) y procesa boratos en Planta Alvarado (Av. Juan Manuel de Rosas s/n, Salta Capital).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-ulex-sa",
+      "fuente": "Consulta Central de Deudores BCRA — Ulex S.A. (CUIT 30-62346221-4)",
+      "url": "https://api.bcra.gob.ar/CentralDeDeudores/v1.0/Deudas/30623462214",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:ba00dc73125309a1720431ce3609e54eea01c81f13e884c593cc19a8af3f6c5f",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 30-62346221-4",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "procesadora-boratos-argentinos-sa",
+    "razon_social": "Procesadora de Boratos Argentinos S.A.",
+    "cuit": "33-70193747-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": null,
+    "hechos_verificables": "Opera planta de deshidratación, molienda y embolsado de ulexita y boratos sobre RP 1 Km 12,5 (Río Blanco / Palpalá, Jujuy), vinculada a la extracción en la Puna jujeña (Mina Loma Blanca).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-procesadora-boratos-argentinos-sa",
+      "fuente": "Consulta Central de Deudores BCRA — Procesadora de Boratos Argentinos S.A. (CUIT 33-70193747-9)",
+      "url": "https://api.bcra.gob.ar/CentralDeDeudores/v1.0/Deudas/33701937479",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:038a8e6d79d69ffe603fb9098f108800d50cba36126757c885a942647a8e6565",
+      "cita_ubicacion": "BCRA Central de Deudores CUIT 33-70193747-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "agd-sa",
+    "razon_social": "Aceitera General Deheza S.A.",
+    "cuit": "30-50287435-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.agd.com.ar/",
+    "hechos_verificables": "Complejo agroindustrial fundado en General Deheza (Córdoba) con plantas de descascarado y selección de maní HPS (600 t/día en General Deheza), planta de maní en caja y blancheado en Alejandro Roca (600 t/día en caja y 200 t/día blanched) y extracción multi-semillas Reflex (8.000 t/día) con refinería de aceites.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-agd-web-2026",
+      "fuente": "Complejos Industriales General Deheza y Alejandro Roca (AGD)",
+      "url": "https://www.agd.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0f064b3843c555656044c4a5d6f064dff5f6e4e7dc0bf8f5dd59123cf17d018c",
+      "cita_ubicacion": "agd.com.ar (General Deheza y Alejandro Roca) · Verificación BCRA bcra-cuit-agd-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "prodeman-sa",
+    "razon_social": "Pro De Man S.A.",
+    "cuit": "33-66908849-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.prodeman.com/",
+    "hechos_verificables": "Empresa agroindustrial radicada sobre RN 158 Km 230,5 en General Cabrera (Depto. Juárez Celman, Córdoba), propietaria de Maní King. Procesa y comercializa ~150.000 t/año de maní (confitería, blancheado y pasta) e impulsa cogeneración con cáscara vía OC Bioenergía S.A.S.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-prodeman-web-2026",
+      "fuente": "Portal institucional Prodeman S.A. y Central de Bioenergía",
+      "url": "https://www.prodeman.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:bbea28cb62a5824484352fc775a4d8a2cf2d856f48c32ca681ac4f8cf4f37836",
+      "cita_ubicacion": "prodeman.com (RN 158 Km 230,5, General Cabrera) · Verificación BCRA bcra-cuit-prodeman-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "oc-bioenergia-sas",
+    "razon_social": "OC Bioenergía S.A.S.",
+    "cuit": "30-71585594-8",
+    "empresa_matriz_id": "prodeman-sa",
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.prodeman.com/",
+    "hechos_verificables": "Sociedad vinculada a Prodeman S.A. operadora de la Central Térmica Prodeman Bioenergía en General Cabrera (Córdoba), adjudicada bajo RenovAr Ronda 2 e incorporada al MEM como agente autogenerador (10 MW nominales consumiendo ~240 t/día de cáscara de maní).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-boletin-oficial-mem-2018",
+      "fuente": "Habilitaciones MEM Biomasa: ENRE Res. 140/2018 (OC Bioenergía) y Disp. SEE 10/2018 (GTB)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "ENRE Res. 140/2018 + SE MEM + prodeman.com · Verificación BCRA bcra-cuit-oc-bioenergia-sas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "lorenzati-ruetsch-sa",
+    "razon_social": "Lorenzati, Ruetsch y Cía. S.A.",
+    "cuit": "30-54272633-0",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.lorenzati.com/",
+    "hechos_verificables": "Empresa agroindustrial con planta en Diagonal Mitre 40, Ticino (Depto. General San Martín, Córdoba), dedicada a selección, descascarado, blancheado, aceite crudo y expeller de maní y provisión de cáscara para generación eléctrica.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-lorenzati-web-2026",
+      "fuente": "Portal institucional Lorenzati, Ruetsch y Cía. S.A. y GTB",
+      "url": "https://www.lorenzati.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:534250a9ed97b8328208188c11ba4c19561fd79bb4825115618ec806f8a9721e",
+      "cita_ubicacion": "lorenzati.com (Diagonal Mitre 40, Ticino) · Verificación BCRA bcra-cuit-lorenzati-ruetsch-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "generacion-ticino-biomasa-sa",
+    "razon_social": "Generación Ticino Biomasa S.A.",
+    "cuit": "30-71577054-3",
+    "empresa_matriz_id": "lorenzati-ruetsch-sa",
+    "rol_societario": "energia_utilidades",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.lorenzati.com/",
+    "hechos_verificables": "Central térmica de biomasa en Ticino (Córdoba) habilitada en el MEM mediante Disposición SEE 10/2018 (4 MW nominales; ~4,63 MW brutos), alimentada principalmente con ~100 t/día de cáscara de maní provista por Lorenzati, Ruetsch y Cía. S.A.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-boletin-oficial-mem-2018",
+      "fuente": "Habilitaciones MEM Biomasa: ENRE Res. 140/2018 (OC Bioenergía) y Disp. SEE 10/2018 (GTB)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "Disposición SEE 10/2018 (BO 18/09/2018) + lorenzati.com · Verificación BCRA bcra-cuit-generacion-ticino-biomasa-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "golden-peanut-sa",
+    "razon_social": "Golden Peanut and Tree Nuts S.A.",
+    "cuit": "30-64225906-3",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.goldenpeanut.com/",
+    "hechos_verificables": "Filial argentina del procesador global (ADM), con planta industrial de descascarado, blancheado (10 t/h) y exportación de maní alto oleico en Alejandro Roca (Depto. Juárez Celman, Córdoba), operando ~100.000 t/año desde 1994.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-golden-peanut-web-2026",
+      "fuente": "Operations Alejandro Roca Argentina (Golden Peanut and Tree Nuts)",
+      "url": "https://www.goldenpeanut.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:94b1f4b14c61e03fe2b7cd704a72009958a72de710cf4e660cb58a6a25e99a9d",
+      "cita_ubicacion": "goldenpeanut.com (Alejandro Roca, Córdoba) · Verificación BCRA bcra-cuit-golden-peanut-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "olega-sa",
+    "razon_social": "Olega S.A.C.I.I.A. y F.",
+    "cuit": "33-56842524-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": null,
+    "hechos_verificables": "Procesadora y exportadora de maní confitería y repelado miembro de la Cámara Argentina del Maní, con plantas de recepción, acondicionamiento y selección en Villa Reducción y Charras (Depto. Juárez Celman, Córdoba).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-cam-web-2026",
+      "fuente": "Cámara Argentina del Maní (CAM) — Padrón sectorial y plantas exportadoras",
+      "url": "https://camaradelmani.org.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9db56c30d6536c53b50292c6733e8e1d3e4b02d36b993539555730e7e7dbafdd",
+      "cita_ubicacion": "olega.com.ar (Villa Reducción / Charras, Córdoba) · Verificación BCRA bcra-cuit-olega-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "maniagro-sa",
+    "razon_social": "Maniagro S.A.",
+    "cuit": "30-62998477-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.maniagroargentina.com.ar/",
+    "hechos_verificables": "Productora, seleccionadora y exportadora de maní miembro de la Cámara Argentina del Maní con planta industrial en Carnerillo (Depto. Juárez Celman, Córdoba).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-maniagro-web-2026",
+      "fuente": "Planta procesadora y exportadora de maní Carnerillo (Maniagro)",
+      "url": "https://www.maniagroargentina.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:868ee156949f6bb6eb0b8c6d24b64d8360ab186ec67d21dd27fb4aa7358ebdea",
+      "cita_ubicacion": "maniagroargentina.com.ar (Carnerillo, Córdoba) · Verificación BCRA bcra-cuit-maniagro-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "manisel-sa",
+    "razon_social": "Manisel S.A.",
+    "cuit": "30-66941385-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.manisel.com.ar/",
+    "hechos_verificables": "Empresa procesadora y exportadora de maní confitería, blancheado y tostado ubicada sobre Ruta Provincial 6 Km 114 en Pasco (Depto. General San Martín, Córdoba).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-manisel-web-2026",
+      "fuente": "Planta procesadora de maní Pasco (Manisel S.A.)",
+      "url": "https://www.manisel.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:f2389fed54c22a5d0e7595d8fc898e60f654aa4f35bcd8f848b37dbf2519ca50",
+      "cita_ubicacion": "manisel.com.ar (RP 6 Km 114, Pasco, Córdoba) · Verificación BCRA bcra-cuit-manisel-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "adeco-agropecuaria-sa",
+    "razon_social": "Adeco Agropecuaria S.A.",
+    "cuit": "30-61870567-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://www.adecoagro.com/",
+    "hechos_verificables": "Sociedad operativa agropecuaria e industrial del grupo Adecoagro en Argentina; adquirió en 2019 la planta procesadora y exportadora de maní de Olam en Dalmacio Vélez Sarsfield (Depto. Tercero Arriba, Córdoba).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025 (operación maní Dalmacio Vélez) · Verificación BCRA bcra-cuit-adeco-agropecuaria-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "pelayo-agronomia-sa",
+    "razon_social": "Pelayo Agronomía S.A.",
+    "cuit": "30-70920121-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": null,
+    "hechos_verificables": "Empresa agropecuaria con sede en Av. Juan La Gioiosa 255, General Pico (Depto. Maracó, La Pampa), que produce, procesa bajo normas HACCP y exporta maní crudo, blancheado, partido y entero.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-cam-web-2026",
+      "fuente": "Cámara Argentina del Maní (CAM) — Padrón sectorial y plantas exportadoras",
+      "url": "https://camaradelmani.org.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9db56c30d6536c53b50292c6733e8e1d3e4b02d36b993539555730e7e7dbafdd",
+      "cita_ubicacion": "pelayosa.com.ar (General Pico, La Pampa) · Verificación BCRA bcra-cuit-pelayo-agronomia-sa",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "tostadero-la-orquidea",
+    "razon_social": "La Orquídea de Luisa y María Yolanda García Suárez",
+    "cuit": "30-70765244-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.tostaderolaorquidea.com.ar/",
+    "hechos_verificables": "Establecimiento familiar fundado en 1980 dedicado al tostado, pelado y fraccionamiento de maní y confitería en el Parque Apícola y Agroalimentario de General Pico (Depto. Maracó, La Pampa).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-la-orquidea-web-2026",
+      "fuente": "Tostadero La Orquídea (Parque Apícola y Agroalimentario General Pico)",
+      "url": "https://www.tostaderolaorquidea.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1ec5ce0520811f5c3e94bde1e38dd09a86b28ab4ae04048f3baa31cfd239380d",
+      "cita_ubicacion": "tostaderolaorquidea.com.ar (Parque Agroalimentario General Pico, La Pampa) · Verificación BCRA bcra-cuit-tostadero-la-orquidea",
+      "confianza": "alta"
+    }
   }
 ]

@@ -105,7 +105,7 @@
     "tipo_zona": "agro",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Villa María (Córdoba): biorrefinería cooperativa ACA Bio para bioetanol anhidro de maíz y recuperación de CO2."
+    "nota_cobertura": "Villa María (Córdoba): biorrefinería cooperativa ACA Bio para bioetanol anhidro de maíz y recuperación de CO2, y el polo manisero de Ticino y Pasco (Lorenzati, Ruetsch y Cía. S.A., Generación Ticino Biomasa S.A. 4 MW MEM a cáscara de maní y Manisel S.A.)."
   },
   {
     "departamento_id": "14098",
@@ -204,7 +204,7 @@
     "tipo_zona": "minero",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Salares de Olaroz y Cauchari-Olaroz (Jujuy): ruta evaporítica en piletas solares hacia carbonato de litio."
+    "nota_cobertura": "Salares de Olaroz y Cauchari-Olaroz (Jujuy): ruta evaporítica en piletas solares hacia carbonato de litio, además del yacimiento de ulexita El Porvenir de Borax Argentina S.A."
   },
   {
     "departamento_id": "42007",
@@ -285,7 +285,7 @@
     "tipo_zona": "energetico",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Plaza Huincul y cuenca gasífera neuquina: sede de la principal planta de metanol a partir de gas natural del país (YPF CIPH)."
+    "nota_cobertura": "Plaza Huincul y cuenca gasífera neuquina: sede de la principal planta de metanol a partir de gas natural del país (YPF CIPH), junto al complejo frutícola y empacadora de Moño Azul S.A.C.I. y A. en Vista Alegre Norte."
   },
   {
     "departamento_id": "58112",
@@ -312,7 +312,7 @@
     "tipo_zona": "minero",
     "tiene_datos_confiables": true,
     "cobertura_datos": "parcial",
-    "nota_cobertura": "Puna salteña (Salar del Rincón): planta inicial DLE (3.000 t/año desde nov. 2024) y expansión DLE comercial hacia 60 ktpa LCE."
+    "nota_cobertura": "Puna salteña (Salar del Rincón): planta inicial DLE (3.000 t/año desde nov. 2024) y expansión DLE comercial hacia 60 ktpa LCE, junto a los yacimientos de boratos Tincalayu y Sijes (Borax Argentina S.A.), Sol de Mañana (Ulex S.A.) y el complejo de boratos y H2SO4 de Olacapato (Minera Santa Rita S.R.L.)."
   },
   {
     "departamento_id": "70105",
@@ -411,7 +411,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Polo Químico de Río Tercero (Tercero Arriba, Córdoba): concentra 3 complejos integrados: Fábrica Militar Río Tercero (H2SO4), Petroquímica Río Tercero S.A. (Cloro-Soda, HCl y PAC tras cierre de TDI) y Atanor S.C.A. / Albaugh (única planta nacional de H2O2 y síntesis sudamericana de 2,4-D)."
+    "nota_cobertura": "Polo Químico de Río Tercero (Tercero Arriba, Córdoba): concentra 3 complejos integrados: Fábrica Militar Río Tercero (H2SO4), Petroquímica Río Tercero S.A. (Cloro-Soda, HCl y PAC tras cierre de TDI) y Atanor S.C.A. / Albaugh (única planta nacional de H2O2 y síntesis sudamericana de 2,4-D), junto a la planta de procesamiento y exportación de maní de Adeco Agropecuaria S.A. en Dalmacio Vélez Sarsfield."
   },
   {
     "departamento_id": "06490",
@@ -835,5 +835,59 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "San Salvador (Entre Ríos, Capital Nacional del Arroz): sede del molino industrial Molinos Ala de Pilagá S.A. (Adecoagro) y enclave priorizado para cogeneración renovable con cáscara de arroz."
+  },
+  {
+    "departamento_id": "62042",
+    "provincia_id": "62",
+    "nombre": "General Roca",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Corredor agroindustrial del Alto Valle de Río Negro (Villa Regina, General Roca, Allen y Cipolletti): concentra las plantas de jugos concentrados y recuperación de aromas de Jugos S.A., Natural Juice S.A. / Proin S.A. y Patagonia Beverage S.R.L., los complejos frutícolas de Kleppe S.A. y Moño Azul S.A.C.I. y A., junto a la planta sidrera de Sáenz Briones y Cía. S.A.I.C. (CCU)."
+  },
+  {
+    "departamento_id": "66147",
+    "provincia_id": "66",
+    "nombre": "Rosario de Lerma",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Campo Quijano (Salta): polo industrial de refinación y síntesis de ácido bórico (Borax Argentina S.A. en Huaytiquina 227 y Manufacturas Los Andes S.A. / MSR en RP 36 Km 2, 36.000 t/año)."
+  },
+  {
+    "departamento_id": "66028",
+    "provincia_id": "66",
+    "nombre": "Capital",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Salta Capital (Estación Alvarado, Av. Juan Manuel de Rosas s/n): planta de beneficio, lavado, secado y clasificación de boratos de Ulex S.A."
+  },
+  {
+    "departamento_id": "38042",
+    "provincia_id": "38",
+    "nombre": "Palpalá",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Río Blanco y Parque Industrial de Palpalá (Jujuy): planta procesadora de boratos y ulexita de Procesadora de Boratos Argentinos S.A. (RP 1 Km 12,5) y planta modular de H2SO4 de Minera Santa Rita."
+  },
+  {
+    "departamento_id": "14056",
+    "provincia_id": "14",
+    "nombre": "Juárez Celman",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Núcleo manisero de Córdoba (General Deheza, General Cabrera, Alejandro Roca, Carnerillo y Villa Reducción): plantas de descascarado, blancheado HPS, extracción de aceite (AGD, Prodeman, Golden Peanut, Maniagro, Olega) y cogeneración con cáscara (OC Bioenergía, 10 MW)."
+  },
+  {
+    "departamento_id": "42105",
+    "provincia_id": "42",
+    "nombre": "Maracó",
+    "tipo_zona": "agro",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "General Pico (La Pampa): polo agroindustrial del noreste pampeano con procesamiento y selección de maní (Pelayo Agronomía S.A.) y tostado/confitería en el Parque Apícola y Agroalimentario (Tostadero La Orquídea)."
   }
 ]

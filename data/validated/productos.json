@@ -418,5 +418,35 @@
     "descripcion_corta": "Complejo químico de Río Tercero (Córdoba): electrólisis cloro-soda, HCl y policloruro de aluminio (PAC) en Petroquímica Río Tercero y auto-oxidación de antraquinona para peróxido de hidrógeno (H2O2) y 2,4-D en Atanor.",
     "mdx_slug": "quimica-rio-tercero",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre": "Jugos concentrados de manzana y pera, sidra y recuperación de aromas",
+    "categoria": "agroindustria",
+    "formula_quimica": "70 °Brix · Ésteres · C2H5OH",
+    "icono_id": "jugos-alto-valle-aromas",
+    "descripcion_corta": "Industrialización de manzanas y peras del Alto Valle mediante prensado, maceración enzimática con pectinasas, ultrafiltración, stripping de aromas volátiles y evaporación multiefecto al vacío (70 °Brix), junto a fermentación industrial de sidra.",
+    "mdx_slug": "jugos-alto-valle-aromas",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "boratos-acido-borico",
+    "nombre": "Boratos, bórax y ácido bórico",
+    "categoria": "mineria_quimica",
+    "formula_quimica": "H3BO3 / Na2B4O7·10H2O",
+    "icono_id": "boratos-cristal",
+    "descripcion_corta": "Extracción de tincal, ulexita e hidroboracita en salares de la Puna salteña y jujeña; refinación de bórax y acidulación sulfúrica hacia ácido bórico para vidrio, cerámica y agroindustria.",
+    "mdx_slug": "boratos-acido-borico",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre": "Maní industrial, aceite y cogeneración con cáscara",
+    "categoria": "agroindustria",
+    "formula_quimica": "Trioleína C57H104O6 · Biomasa",
+    "icono_id": "mani-aceite-cogeneracion",
+    "descripcion_corta": "Descascarado, blancheado HPS (HS 1202.42), extracción de aceite por prensado y solvente hexano (HS 1508) y cogeneración eléctrica con cáscara de maní en el sur de Córdoba y La Pampa.",
+    "mdx_slug": "mani-aceite-cogeneracion",
+    "estado_mvp": "validado"
   }
 ]

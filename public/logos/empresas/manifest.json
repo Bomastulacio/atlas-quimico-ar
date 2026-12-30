@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generated_at": "2026-12-29",
-  "total_empresas": 134,
-  "resolved_count": 126,
+  "total_empresas": 157,
+  "resolved_count": 147,
   "missing": [
     "marfra-sa",
     "evasio-marmetto-sa",
@@ -11,7 +11,9 @@
     "unilan-trelew-sa",
     "electrometalurgica-andina-saic",
     "copra-sa",
-    "agrofortuc-srl"
+    "agrofortuc-srl",
+    "procesadora-boratos-argentinos-sa",
+    "olega-sa"
   ],
   "logos": {
     "buyatti-saica": {
@@ -1154,6 +1156,166 @@
       "sourceUrl": "https://www.albaugh.com/img/logo-dark.svg",
       "originKind": "official_site"
     },
+    "jugos-sa": {
+      "empresaId": "jugos-sa",
+      "src": "/logos/empresas/jugos-sa.png",
+      "width": 160,
+      "height": 58,
+      "surface": "dark",
+      "sha256": "sha256:539901de76ae0f274ebe4b59c4ee2b278f860c74fb4f7dc537606d609bd8bd7f",
+      "sourceUrl": "https://static.wixstatic.com/media/a2f3b8_9f3074bd222048c1aea9f9d507947f6e.png",
+      "originKind": "official_site"
+    },
+    "natural-juice-sa": {
+      "empresaId": "natural-juice-sa",
+      "src": "/logos/empresas/natural-juice-sa.png",
+      "width": 160,
+      "height": 38,
+      "surface": "light",
+      "sha256": "sha256:ed560c6f310cc4b77ecc83b1f5dd2b602fc722bb25bf8cd1a6afe257b9308cdc",
+      "sourceUrl": "https://naturaljuice.com.ar/njrn/wp-content/uploads/2025/02/cropped-logo_sin_fondo-299x71.png",
+      "originKind": "official_site"
+    },
+    "patagonia-beverage-srl": {
+      "empresaId": "patagonia-beverage-srl",
+      "src": "/logos/empresas/patagonia-beverage-srl.png",
+      "width": 130,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:053c7835984a28b08bb54d0c27b3e23a292bf8da8c1f5dabc4006ba2615f8b97",
+      "sourceUrl": "https://purafrutta.com/wp-content/uploads/2025/05/favicon-300x300.png",
+      "originKind": "official_site"
+    },
+    "kleppe-sa": {
+      "empresaId": "kleppe-sa",
+      "src": "/logos/empresas/kleppe-sa.png",
+      "width": 159,
+      "height": 100,
+      "surface": "light",
+      "sha256": "sha256:ed4858fb76a12f6cc4110d6929756a3983768dfdbc3b94a76223ac3f833d90c5",
+      "sourceUrl": "http://www.kleppe.com.ar/wp-content/uploads/2025/09/logo-2.png",
+      "originKind": "official_site"
+    },
+    "mono-azul-saciya": {
+      "empresaId": "mono-azul-saciya",
+      "src": "/logos/empresas/mono-azul-saciya.png",
+      "width": 160,
+      "height": 114,
+      "surface": "light",
+      "sha256": "sha256:330cce8e0b4e3577f1138df98e071a6c4224948a4b86f4d394e031ed5c9945d9",
+      "sourceUrl": "https://mazul.com.ar/wp-content/uploads/2025/04/logo_MAzul.png",
+      "originKind": "official_site"
+    },
+    "borax-argentina-sa": {
+      "empresaId": "borax-argentina-sa",
+      "src": "/logos/empresas/borax-argentina-sa.png",
+      "width": 160,
+      "height": 34,
+      "surface": "light",
+      "sha256": "sha256:6977ec802052d0f4a70d0e5d98485fc5acdb529afbbaa43db87794112c045c87",
+      "sourceUrl": "https://boraxargentina.com/wp-content/themes/borax/images/logo-borax.png",
+      "originKind": "official_site"
+    },
+    "minera-santa-rita-srl": {
+      "empresaId": "minera-santa-rita-srl",
+      "src": "/logos/empresas/minera-santa-rita-srl.png",
+      "width": 81,
+      "height": 70,
+      "surface": "dark",
+      "sha256": "sha256:82d4acedea1a4f5d824fb51a9110afd0c960962f8876cd75bfaced1145551331",
+      "sourceUrl": "https://santaritasrl.com/wp-content/uploads/2018/01/Minera-Santa-Rita-logo2.png",
+      "originKind": "official_site"
+    },
+    "ulex-sa": {
+      "empresaId": "ulex-sa",
+      "src": "/logos/empresas/ulex-sa.png",
+      "width": 150,
+      "height": 57,
+      "surface": "light",
+      "sha256": "sha256:b06507e9175248586b07331c2da3dd534f1110be5222be712e97277bad348c8f",
+      "sourceUrl": "https://www.ulex.com.ar/img/logo.png",
+      "originKind": "official_site"
+    },
+    "agd-sa": {
+      "empresaId": "agd-sa",
+      "src": "/logos/empresas/agd-sa.png",
+      "width": 160,
+      "height": 80,
+      "surface": "light",
+      "sha256": "sha256:cbc8adce8cd647c61ec91529c6b38530c31ee40d63905ed0f9360c90b7f7a810",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Logo_AGD.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
+    "prodeman-sa": {
+      "empresaId": "prodeman-sa",
+      "src": "/logos/empresas/prodeman-sa.png",
+      "width": 160,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:ccd1ed8979144d292045396e7300258991589d7672291b02b97769a8abd5f6cd",
+      "sourceUrl": "https://www.prodeman.com/static/resources/main/logo_simplified.e6b05ec023d4.png",
+      "originKind": "official_site"
+    },
+    "lorenzati-ruetsch-sa": {
+      "empresaId": "lorenzati-ruetsch-sa",
+      "src": "/logos/empresas/lorenzati-ruetsch-sa.png",
+      "width": 112,
+      "height": 77,
+      "surface": "dark",
+      "sha256": "sha256:c1e23fc22a9643b706847d2faedb20521f62f380176f28b4eb984599b5eccec5",
+      "sourceUrl": "https://www.lorenzati.com/images/logo-lorenzati.png",
+      "originKind": "official_site"
+    },
+    "golden-peanut-sa": {
+      "empresaId": "golden-peanut-sa",
+      "src": "/logos/empresas/golden-peanut-sa.png",
+      "width": 160,
+      "height": 32,
+      "surface": "light",
+      "sha256": "sha256:66f23c5ff3e17a2acdb6e5d315f1a224509b9357e295bfc330588c218c3699a3",
+      "sourceUrl": "https://www.goldenpeanut.com/wp-content/uploads/2024/04/ADM_Logo_R-1.png",
+      "originKind": "official_site"
+    },
+    "maniagro-sa": {
+      "empresaId": "maniagro-sa",
+      "src": "/logos/empresas/maniagro-sa.png",
+      "width": 160,
+      "height": 38,
+      "surface": "light",
+      "sha256": "sha256:dab8241e8d920609931f66e07606ed44e89501c1bf46e7253998741252133a9b",
+      "sourceUrl": "https://www.maniagroargentina.com.ar/themes/vox/assets/images/logo.png",
+      "originKind": "official_site"
+    },
+    "manisel-sa": {
+      "empresaId": "manisel-sa",
+      "src": "/logos/empresas/manisel-sa.png",
+      "width": 160,
+      "height": 64,
+      "surface": "light",
+      "sha256": "sha256:d04477aa07cb3a9722f9122c3ed2b8ebd14e5aecf907761c79bdb858f44b3dbd",
+      "sourceUrl": "https://www.manisel.com.ar/img/LogoManisel.png",
+      "originKind": "official_site"
+    },
+    "pelayo-agronomia-sa": {
+      "empresaId": "pelayo-agronomia-sa",
+      "src": "/logos/empresas/pelayo-agronomia-sa.png",
+      "width": 97,
+      "height": 155,
+      "surface": "light",
+      "sha256": "sha256:77b3dae4de7f942dea6c9e81967548f83f119b1e239620ccceb0c71c9f27e9f9",
+      "sourceUrl": "https://www.google.com/s2/favicons?domain=pelayosa.com.ar&sz=256",
+      "originKind": "domain_favicon"
+    },
+    "tostadero-la-orquidea": {
+      "empresaId": "tostadero-la-orquidea",
+      "src": "/logos/empresas/tostadero-la-orquidea.png",
+      "width": 160,
+      "height": 82,
+      "surface": "light",
+      "sha256": "sha256:2e82ef5a3acf970b51c063a40fd76e6adcf27f7b437734ed394161404a53a975",
+      "sourceUrl": "https://www.tostaderolaorquidea.com.ar/img/logo-la-orquidea.png",
+      "originKind": "official_site"
+    },
     "minera-del-altiplano-sa": {
       "empresaId": "minera-del-altiplano-sa",
       "src": "/logos/empresas/rio-tinto-litio-ar.png",
@@ -1285,6 +1447,61 @@
       "sourceUrl": "https://www.iberconsa.com/wp-content/uploads/2024/09/iberconsa-2024-09-03.svg",
       "originKind": "group_alias",
       "aliasTo": "iberconsa-argentina-sa"
+    },
+    "saenz-briones-saic": {
+      "empresaId": "saenz-briones-saic",
+      "src": "/logos/empresas/ccu-cicsa-sa.png",
+      "width": 160,
+      "height": 60,
+      "surface": "light",
+      "sha256": "sha256:3b6431b83073404d300b20c969556a542e2c230bd56bb9963e36d86ef3759ba4",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/1/18/CCU_logo_%282018%29.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "group_alias",
+      "aliasTo": "ccu-cicsa-sa"
+    },
+    "manufacturas-los-andes-sa": {
+      "empresaId": "manufacturas-los-andes-sa",
+      "src": "/logos/empresas/minera-santa-rita-srl.png",
+      "width": 81,
+      "height": 70,
+      "surface": "dark",
+      "sha256": "sha256:82d4acedea1a4f5d824fb51a9110afd0c960962f8876cd75bfaced1145551331",
+      "sourceUrl": "https://santaritasrl.com/wp-content/uploads/2018/01/Minera-Santa-Rita-logo2.png",
+      "originKind": "group_alias",
+      "aliasTo": "minera-santa-rita-srl"
+    },
+    "oc-bioenergia-sas": {
+      "empresaId": "oc-bioenergia-sas",
+      "src": "/logos/empresas/prodeman-sa.png",
+      "width": 160,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:ccd1ed8979144d292045396e7300258991589d7672291b02b97769a8abd5f6cd",
+      "sourceUrl": "https://www.prodeman.com/static/resources/main/logo_simplified.e6b05ec023d4.png",
+      "originKind": "group_alias",
+      "aliasTo": "prodeman-sa"
+    },
+    "generacion-ticino-biomasa-sa": {
+      "empresaId": "generacion-ticino-biomasa-sa",
+      "src": "/logos/empresas/lorenzati-ruetsch-sa.png",
+      "width": 112,
+      "height": 77,
+      "surface": "dark",
+      "sha256": "sha256:c1e23fc22a9643b706847d2faedb20521f62f380176f28b4eb984599b5eccec5",
+      "sourceUrl": "https://www.lorenzati.com/images/logo-lorenzati.png",
+      "originKind": "group_alias",
+      "aliasTo": "lorenzati-ruetsch-sa"
+    },
+    "adeco-agropecuaria-sa": {
+      "empresaId": "adeco-agropecuaria-sa",
+      "src": "/logos/empresas/l3n-sa.png",
+      "width": 160,
+      "height": 32,
+      "surface": "light",
+      "sha256": "sha256:1caba1428071c0b18c48431eb2034799111a023ab28f200d87ebcadb130d792b",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/43/Logo_Adecoagro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "group_alias",
+      "aliasTo": "l3n-sa"
     }
   }
 }

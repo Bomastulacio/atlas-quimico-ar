@@ -1713,5 +1713,153 @@
       "cita_ubicacion": "pr3.com.ar + albaugh.com · Polo Químico Río Tercero (Depto. Tercero Arriba 14161)",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "jugos-b2b-ccu-saenz-briones",
+    "proveedor_empresa_id": "saenz-briones-saic",
+    "cliente_empresa_id": "ccu-cicsa-sa",
+    "tipo_vinculo": "comercializacion_producto",
+    "insumo_o_servicio": "Sidra industrial elaborada en origen (1888 y Real) distribuida por la red comercial nacional de CCU Argentina",
+    "producto_id": "jugos-alto-valle-aromas",
+    "planta_cliente_id": null,
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "Portal institucional CCU Argentina (Compañía Industrial Cervecera S.A.)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar (portafolio de sidras Sáenz Briones 1888 / Real comercializado por CCU Argentina)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "jugos-b2b-mono-azul-pura-frutta",
+    "proveedor_empresa_id": "mono-azul-saciya",
+    "cliente_empresa_id": "patagonia-beverage-srl",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Manzanas y peras frescas del Alto Valle para prensado en frío y envasado aséptico NFC (Pura Frutta)",
+    "producto_id": "jugos-alto-valle-aromas",
+    "planta_cliente_id": "jugos-planta-pura-frutta-regina",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-pura-frutta-web-2026",
+      "fuente": "Portal institucional Pura Frutta (Patagonia Beverage S.R.L., Villa Regina)",
+      "url": "https://purafrutta.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:4fd52d5e8fb44dab924f37d7fa99e36ad4d6a24721268f043b6cbd71d46e84d9",
+      "cita_ubicacion": "purafrutta.com (alianza productiva con el complejo Moño Azul / Patagonian Fruits en Villa Regina)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "boratos-b2b-msr-mlasa-insumos",
+    "proveedor_empresa_id": "minera-santa-rita-srl",
+    "cliente_empresa_id": "manufacturas-los-andes-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Concentrados de ulexita de la Puna y ácido sulfúrico (plantas cautivas Olacapato y Palpalá) para síntesis de ácido bórico",
+    "producto_id": "boratos-acido-borico",
+    "planta_cliente_id": "mlasa-campo-quijano",
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-santarita-sitio",
+      "fuente": "Minera Santa Rita S.R.L. (MSR) — Boratos y plantas de H2SO4 en Olacapato y Palpalá",
+      "url": "https://www.santaritasrl.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1a3c3c51556afabb1391307390d5ef34a2536eab38725b3d48aa67e14665a211",
+      "cita_ubicacion": "Autoabastecimiento de H2SO4 y ulexita hacia Manufacturas Los Andes S.A.",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "mani-b2b-prodeman-ocbio-cascara",
+    "proveedor_empresa_id": "prodeman-sa",
+    "cliente_empresa_id": "oc-bioenergia-sas",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Cáscara de maní (biomasa renovable para caldera de 10 MW)",
+    "producto_id": "mani-aceite-cogeneracion",
+    "planta_cliente_id": "oc-bioenergia-general-cabrera",
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "dato",
+      "valor": 50000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-prodeman-web-2026",
+        "fuente": "Portal institucional Prodeman S.A. y Central de Bioenergía",
+        "url": "https://www.prodeman.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:bbea28cb62a5824484352fc775a4d8a2cf2d856f48c32ca681ac4f8cf4f37836",
+        "cita_ubicacion": "prodeman.com: consumo ~240 t/día (~50.000 t/año por temporada) de cáscara de maní",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-prodeman-web-2026",
+      "fuente": "Portal institucional Prodeman S.A. y Central de Bioenergía",
+      "url": "https://www.prodeman.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:bbea28cb62a5824484352fc775a4d8a2cf2d856f48c32ca681ac4f8cf4f37836",
+      "cita_ubicacion": "prodeman.com + ENRE Res. 140/2018",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "mani-b2b-lorenzati-gtb-cascara",
+    "proveedor_empresa_id": "lorenzati-ruetsch-sa",
+    "cliente_empresa_id": "generacion-ticino-biomasa-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Cáscara de maní (biomasa para central térmica de 4 MW en Ticino)",
+    "producto_id": "mani-aceite-cogeneracion",
+    "planta_cliente_id": "gtb-ticino-biomasa",
+    "relacion_societaria": "controlada",
+    "volumen": {
+      "estado": "dato",
+      "valor": 100,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-lorenzati-web-2026",
+        "fuente": "Portal institucional Lorenzati, Ruetsch y Cía. S.A. y GTB",
+        "url": "https://www.lorenzati.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:534250a9ed97b8328208188c11ba4c19561fd79bb4825115618ec806f8a9721e",
+        "cita_ubicacion": "lorenzati.com: abastecimiento de ~100 t/día de cáscara de maní a Generación Ticino Biomasa",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-lorenzati-web-2026",
+      "fuente": "Portal institucional Lorenzati, Ruetsch y Cía. S.A. y GTB",
+      "url": "https://www.lorenzati.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:534250a9ed97b8328208188c11ba4c19561fd79bb4825115618ec806f8a9721e",
+      "cita_ubicacion": "lorenzati.com + Disposición SEE 10/2018",
+      "confianza": "alta"
+    }
   }
 ]

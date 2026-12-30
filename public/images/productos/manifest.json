@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-29",
-  "count": 42,
+  "count": 45,
   "specimens": {
     "aluminio": {
       "productoId": "aluminio",
@@ -547,6 +547,45 @@
       "sha256": "sha256:f22655885810fe09d7da77ce88a7c6a4e6e8be9dde99c117cbaf47381bd56fbb",
       "sourceLabel": "Estudio Atlas Químico",
       "sourceUrl": "local://studio/quimica-rio-tercero"
+    },
+    "jugos-alto-valle-aromas": {
+      "productoId": "jugos-alto-valle-aromas",
+      "nombre": "Jugos concentrados de manzana y pera, sidra y recuperación de aromas",
+      "webp": "/images/productos/jugos-alto-valle-aromas.webp",
+      "png": "/images/productos/jugos-alto-valle-aromas.png",
+      "width": 320,
+      "height": 320,
+      "framing": "photo",
+      "alt": "Sidra de manzana y jugo clarificado de manzana del Alto Valle",
+      "sha256": "sha256:a266487b594882b058a106ff96aecd2231bbac286ed4dde5b7683bd6becec81b",
+      "sourceLabel": "Wikimedia Commons",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/6/60/Cider_and_apple_juice.jpg"
+    },
+    "boratos-acido-borico": {
+      "productoId": "boratos-acido-borico",
+      "nombre": "Boratos, bórax y ácido bórico",
+      "webp": "/images/productos/boratos-acido-borico.webp",
+      "png": "/images/productos/boratos-acido-borico.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Cristales monoclínicos de bórax, escamas blancas de ácido bórico y mineral fibroso de ulexita",
+      "sha256": "sha256:717b8961ca2856566ffeab4d689b9a73532277fcb6029bee60f7c030efa342f5",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/boratos-acido-borico"
+    },
+    "mani-aceite-cogeneracion": {
+      "productoId": "mani-aceite-cogeneracion",
+      "nombre": "Maní industrial, aceite y cogeneración con cáscara",
+      "webp": "/images/productos/mani-aceite-cogeneracion.webp",
+      "png": "/images/productos/mani-aceite-cogeneracion.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Vainas de maní con cáscara, granos blancheados, vaso de laboratorio con aceite ámbar de maní y cáscaras secas para biomasa",
+      "sha256": "sha256:70cd5034d13bda261f7968c8b0fff8c2c719e00b53c0e8366d06d630d50e834e",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/mani-aceite-cogeneracion"
     }
   }
 }

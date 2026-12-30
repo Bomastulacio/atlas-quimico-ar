@@ -3129,5 +3129,532 @@
       "cita_ubicacion": "pr3.com.ar + albaugh.com · Declaración explícita sin_datos para serie física anual por planta",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "jugos-prod-nacional-sin-datos",
+    "producto_id": "jugos-alto-valle-aromas",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "jugos-cafi-estadisticas-2026",
+        "fuente": "Cámara Argentina de Fruticultores Integrados (CAFI) — Estadísticas de industrialización frutícola",
+        "url": "https://www.cafi.org.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:b147281b51ca046bb447395eadf3048fe235acb10589d92c072566428d322abc",
+        "cita_ubicacion": "cafi.org.ar (serie pública consolidada nacional de concentrado en toneladas sujeta a descarga de mensuarios PDF; sin serie tabular abierta única en datos.magyp.gob.ar)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-cafi-estadisticas-2026",
+      "fuente": "Cámara Argentina de Fruticultores Integrados (CAFI) — Estadísticas de industrialización frutícola",
+      "url": "https://www.cafi.org.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:b147281b51ca046bb447395eadf3048fe235acb10589d92c072566428d322abc",
+      "cita_ubicacion": "cafi.org.ar",
+      "confianza": "media"
+    }
+  },
+  {
+    "registro_id": "boratos-prod-ar-2023",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 160000,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "boratos-usgs-mcs-2025-boron",
+        "fuente": "Mineral Commodity Summaries 2025 — Boron",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-boron.pdf",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:3f0385c87f3ff7be8f53df7461a1841baf91305458421f26c71db6201f2de920",
+        "cita_ubicacion": "mcs2025-boron.pdf World Mine Production (Argentina crude ore 2023: 160 kt)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-usgs-mcs-2025-boron",
+      "fuente": "Mineral Commodity Summaries 2025 — Boron",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-boron.pdf",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:3f0385c87f3ff7be8f53df7461a1841baf91305458421f26c71db6201f2de920",
+      "cita_ubicacion": "mcs2025-boron.pdf World Mine Production (Argentina crude ore 2023: 160 kt)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "boratos-prod-ar-2024",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 170000,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "boratos-usgs-mcs-2025-boron",
+        "fuente": "Mineral Commodity Summaries 2025 — Boron",
+        "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-boron.pdf",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:3f0385c87f3ff7be8f53df7461a1841baf91305458421f26c71db6201f2de920",
+        "cita_ubicacion": "mcs2025-boron.pdf World Mine Production (Argentina crude ore 2024 est.: 170 kt)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-usgs-mcs-2025-boron",
+      "fuente": "Mineral Commodity Summaries 2025 — Boron",
+      "url": "https://pubs.usgs.gov/periodicals/mcs2025/mcs2025-boron.pdf",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:3f0385c87f3ff7be8f53df7461a1841baf91305458421f26c71db6201f2de920",
+      "cita_ubicacion": "mcs2025-boron.pdf World Mine Production (Argentina crude ore 2024 est.: 170 kt)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "boratos-prod-salta-exp-2024",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "66",
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 95000,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "boratos-salta-mineria-2026",
+        "fuente": "Gobierno de Salta — Secretaría de Minería (exportaciones boratos y Res. 012/2026)",
+        "url": "https://www.salta.gob.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:42b08fe921afd7471022aa1bc9d8b01498882987ddb71d5eed9128a6972d29a9",
+        "cita_ubicacion": "Secretaría de Minería de Salta: 95.000 t exportadas en 2024",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boratos-salta-mineria-2026",
+      "fuente": "Gobierno de Salta — Secretaría de Minería (exportaciones boratos y Res. 012/2026)",
+      "url": "https://www.salta.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:42b08fe921afd7471022aa1bc9d8b01498882987ddb71d5eed9128a6972d29a9",
+      "cita_ubicacion": "Secretaría de Minería de Salta: 95.000 t exportadas en 2024",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "boratos-prod-salta-exp-2025",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "66",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 129000,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "boratos-salta-mineria-2026",
+        "fuente": "Gobierno de Salta — Secretaría de Minería (exportaciones boratos y Res. 012/2026)",
+        "url": "https://www.salta.gob.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:42b08fe921afd7471022aa1bc9d8b01498882987ddb71d5eed9128a6972d29a9",
+        "cita_ubicacion": "Secretaría de Minería de Salta (feb. 2026): >129.000 t exportadas en 2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "boratos-salta-mineria-2026",
+      "fuente": "Gobierno de Salta — Secretaría de Minería (exportaciones boratos y Res. 012/2026)",
+      "url": "https://www.salta.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:42b08fe921afd7471022aa1bc9d8b01498882987ddb71d5eed9128a6972d29a9",
+      "cita_ubicacion": "Secretaría de Minería de Salta (feb. 2026): >129.000 t exportadas en 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-nac-2022",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": null,
+    "anio": 2022,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1346167,
+      "unidad": "t maní en caja (camp. 2021/22)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2021/2022\" (Total nacional: 1,346,167 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2021/2022, Total nacional)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-14-2022",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "anio": 2022,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1054294,
+      "unidad": "t maní en caja (camp. 2021/22)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2021/2022\" (Córdoba: 1,054,294 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2021/2022, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-42-2022",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "42",
+    "anio": 2022,
+    "medicion": {
+      "estado": "dato",
+      "valor": 60602,
+      "unidad": "t maní en caja (camp. 2021/22)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2021/2022\" (La Pampa: 60,602 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2021/2022, La Pampa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-nac-2023",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 962674,
+      "unidad": "t maní en caja (camp. 2022/23)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2022/2023\" (Total nacional: 962,674 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2022/2023, Total nacional)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-14-2023",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 692698,
+      "unidad": "t maní en caja (camp. 2022/23)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2022/2023\" (Córdoba: 692,698 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2022/2023, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-42-2023",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "42",
+    "anio": 2023,
+    "medicion": {
+      "estado": "dato",
+      "valor": 44548,
+      "unidad": "t maní en caja (camp. 2022/23)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2022/2023\" (La Pampa: 44,548 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2022/2023, La Pampa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-nac-2024",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1482827,
+      "unidad": "t maní en caja (camp. 2023/24)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2023/2024\" (Total nacional: 1,482,827 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2023/2024, Total nacional)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-14-2024",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1130118,
+      "unidad": "t maní en caja (camp. 2023/24)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2023/2024\" (Córdoba: 1,130,118 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2023/2024, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-42-2024",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "42",
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 71822,
+      "unidad": "t maní en caja (camp. 2023/24)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2023/2024\" (La Pampa: 71,822 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2023/2024, La Pampa)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-nac-2025",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1809537,
+      "unidad": "t maní en caja (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2024/2025\" (Total nacional: 1,809,537 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2024/2025, Total nacional)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-14-2025",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 1268363,
+      "unidad": "t maní en caja (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2024/2025\" (Córdoba: 1,268,363 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2024/2025, Córdoba)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "mani-prod-42-2025",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "42",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 127986,
+      "unidad": "t maní en caja (camp. 2024/25)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-sagyp-estimaciones-2026-03",
+        "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+        "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+        "cita_ubicacion": "estimaciones-agricolas-2026-03.csv cultivo=\"maní\" campania=\"2024/2025\" (La Pampa: 127,986 t)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-sagyp-estimaciones-2026-03",
+      "fuente": "SAGyP Estimaciones Agrícolas — Serie Maní por provincia y campaña (actualización marzo 2026)",
+      "url": "https://datos.magyp.gob.ar/dataset/9e1e77ba-267e-4eaa-a59f-3296e86b5f36/resource/95d066e6-8a0f-4a80-b59d-6f28f88eacd5/download/estimaciones-agricolas-2026-03.csv",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:31c76de99e501e77ab5e572318d04be9d57316e4e8a972731153713a75a75c58",
+      "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2024/2025, La Pampa)",
+      "confianza": "alta"
+    }
   }
 ]

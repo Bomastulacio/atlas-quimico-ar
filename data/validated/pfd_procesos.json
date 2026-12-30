@@ -42527,5 +42527,3993 @@
         "fuente_id": "eu-bref-lvoc-2017"
       }
     ]
+  },
+  {
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "titulo": "PFD ISO 10628 — Jugo concentrado de manzana y pera (70 °Brix) y recuperación de aromas",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1 t jugo concentrado 70 °Brix (~6,9 t fruta fresca de manzana)",
+    "resumen_tecnico": "Molienda y prensado de pomáceas, maceración enzimática con pectinasas (45-50 °C), clarificación tangencial por ultrafiltración (UF), stripping de ésteres aromáticos volátiles (1:150), evaporación multiefecto de película descendente al vacío (0,10-0,35 bar) hasta 70 °Brix y estandarización en cámara frigorífica.",
+    "nota_metodologica": "Flujos específicos expresados por tonelada de concentrado 70 °Brix cuando existe referencia técnica oficial (6,9 t fruta/t concentrado según MAGyP); las corrientes sin medición pública auditada declaran estado sin_datos.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "s1",
+        "titulo": "1. Recepción, molienda y prensado",
+        "x": 230,
+        "y": 48,
+        "width": 320,
+        "height": 660
+      },
+      {
+        "area_id": "s2",
+        "titulo": "2. Maceración enzimática y UF",
+        "x": 570,
+        "y": 48,
+        "width": 340,
+        "height": 660
+      },
+      {
+        "area_id": "s3",
+        "titulo": "3. Stripping de aromas y evaporación",
+        "x": 930,
+        "y": 48,
+        "width": 420,
+        "height": 660
+      },
+      {
+        "area_id": "s4",
+        "titulo": "4. Estandarización y despacho",
+        "x": 1370,
+        "y": 48,
+        "width": 280,
+        "height": 660
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "M-101",
+        "nombre": "Lavador y molino martillos",
+        "simbolo": "mill_gin",
+        "area_id": "s1",
+        "x": 310,
+        "y": 270,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "15-25 °C · Molienda fina",
+        "descripcion": "Lavado por inmersión, inspección y trituración de manzanas y peras del Alto Valle.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "F-102",
+        "nombre": "Prensa hidráulica de banda",
+        "simbolo": "filter_baghouse",
+        "area_id": "s1",
+        "x": 470,
+        "y": 270,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1-12 bar",
+        "reaccion": null,
+        "condicion_critica": "1-12 bar · Separa orujo",
+        "descripcion": "Prensado continuo de pulpa que separa jugo turbio crudo (10-14 °Brix) y orujo húmedo.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Cuba enzimática pectinasas",
+        "simbolo": "reactor",
+        "area_id": "s2",
+        "x": 650,
+        "y": 270,
+        "temperatura_op": "45-50 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Pectinas + H2O -> Ác. D-galacturónico",
+        "condicion_critica": "45-50 °C · Hidrólisis pectina",
+        "descripcion": "Maceración enzimática con pectinasas y amilasas para degradar pectinas coloidales.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "S-202",
+        "nombre": "Ultrafiltración (UF)",
+        "simbolo": "separator",
+        "area_id": "s2",
+        "x": 830,
+        "y": 270,
+        "temperatura_op": "45-50 °C",
+        "presion_op": "2-5 bar",
+        "reaccion": null,
+        "condicion_critica": "2-5 bar · Membrana tangencial",
+        "descripcion": "Clarificación por membranas sin tierras filtrantes reteniendo coloides y almidón.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar + EU FDM BREF 2019"
+      },
+      {
+        "tag": "C-301",
+        "nombre": "Columna stripping aromas",
+        "simbolo": "column",
+        "area_id": "s3",
+        "x": 1020,
+        "y": 240,
+        "temperatura_op": "90-98 °C",
+        "presion_op": "0,8-1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "90-98 °C · Volátiles 1:150",
+        "descripcion": "Agotamiento flash y rectificación de ésteres, alcoholes y aldehídos volátiles.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar"
+      },
+      {
+        "tag": "E-302",
+        "nombre": "Condensador de esencia",
+        "simbolo": "condenser",
+        "area_id": "s3",
+        "x": 1020,
+        "y": 490,
+        "temperatura_op": "0-5 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "0-5 °C · Recupera ésteres",
+        "descripcion": "Condensación fraccionada en frío de la esencia aromática natural 1:150.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar"
+      },
+      {
+        "tag": "C-303",
+        "nombre": "Evaporador multiefecto",
+        "simbolo": "column",
+        "area_id": "s3",
+        "x": 1240,
+        "y": 240,
+        "temperatura_op": "45-68 °C",
+        "presion_op": "0,10-0,35 bar",
+        "reaccion": null,
+        "condicion_critica": "45-68 °C · 0,10-0,35 bar",
+        "descripcion": "Evaporación de película descendente al vacío hasta 70-71 °Brix evitando pardeamiento.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "T-401",
+        "nombre": "Tanque estandarización",
+        "simbolo": "tank",
+        "area_id": "s4",
+        "x": 1435,
+        "y": 240,
+        "temperatura_op": "4-10 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "70-71 °Brix · Re-aromatizado",
+        "descripcion": "Ajuste fino de °Brix, acidez málica y dosificación aséptica de aroma recuperado.",
+        "fuente_id": "jugos-sa-web-2026",
+        "cita_ubicacion": "jugossa.com"
+      },
+      {
+        "tag": "T-402",
+        "nombre": "Cámara fría y tambores",
+        "simbolo": "tank",
+        "area_id": "s4",
+        "x": 1595,
+        "y": 240,
+        "temperatura_op": "0-4 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "0-4 °C · Envase aséptico",
+        "descripcion": "Llenado aséptico en tambores metálicos de 200 L / bins y estiba frigorífica.",
+        "fuente_id": "jugos-sa-web-2026",
+        "cita_ubicacion": "jugossa.com"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Manzanas y peras de industria",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            140,
+            270
+          ],
+          [
+            280,
+            270
+          ]
+        ],
+        "flag_pos": [
+          210,
+          270
+        ],
+        "especies": "Manzanas / Peras (85% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "15-20 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 6.9,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Relación media de ~6,9 kg de manzana por kg de jugo concentrado a 70 °Brix.",
+        "fuente_id": "jugos-sa-web-2026",
+        "cita_ubicacion": "jugossa.com + referencia técnica MAGyP"
+      },
+      {
+        "numero": 2,
+        "nombre": "Pulpa molida de pomáceas",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "F-102",
+        "puntos": [
+          [
+            340,
+            270
+          ],
+          [
+            440,
+            270
+          ]
+        ],
+        "flag_pos": [
+          390,
+          270
+        ],
+        "especies": "Pulpa triturada y jugo",
+        "fase": "Bifásico",
+        "temperatura_c": "18-25 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Molienda granulométrica optimizada para drenaje en prensa de banda.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 3,
+        "nombre": "Orujo húmedo prensado",
+        "tipo": "subproducto",
+        "origen_tag": "F-102",
+        "destino_tag": null,
+        "puntos": [
+          [
+            470,
+            310
+          ],
+          [
+            470,
+            620
+          ],
+          [
+            1680,
+            620
+          ]
+        ],
+        "flag_pos": [
+          960,
+          620
+        ],
+        "especies": "Fibra, pectinas, cáscara y semillas",
+        "fase": "Sólido",
+        "temperatura_c": "20 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Subproducto valorizable para alimentación animal, extracción de pectinas o digestión anaerobia.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 4,
+        "nombre": "Jugo turbio crudo (10-14 °Bx)",
+        "tipo": "proceso",
+        "origen_tag": "F-102",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            500,
+            270
+          ],
+          [
+            620,
+            270
+          ]
+        ],
+        "flag_pos": [
+          560,
+          270
+        ],
+        "especies": "Azúcares, ácido málico, pectinas",
+        "fase": "Líquido",
+        "temperatura_c": "20-25 °C",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Precalentado a 45-50 °C al ingreso del reactor enzimático.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 5,
+        "nombre": "Enzimas pectinasas",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            140,
+            410
+          ],
+          [
+            595,
+            410
+          ],
+          [
+            650,
+            310
+          ]
+        ],
+        "flag_pos": [
+          380,
+          410
+        ],
+        "especies": "Pectinasas y amilasas grado alimenticio",
+        "fase": "Líquido",
+        "temperatura_c": "20 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t conc."
+        },
+        "nota_tecnica": "Dosificación catalítica para hidrolizar pectinas solubles.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 6,
+        "nombre": "Jugo despectinizado",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "S-202",
+        "puntos": [
+          [
+            680,
+            270
+          ],
+          [
+            800,
+            270
+          ]
+        ],
+        "flag_pos": [
+          740,
+          270
+        ],
+        "especies": "Jugo tratado de baja viscosidad",
+        "fase": "Líquido",
+        "temperatura_c": "45-50 °C",
+        "presion_bar": "3,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Prueba negativa de almidón y pectina antes de membranas UF.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 7,
+        "nombre": "Retenido coloidal UF",
+        "tipo": "subproducto",
+        "origen_tag": "S-202",
+        "destino_tag": null,
+        "puntos": [
+          [
+            830,
+            310
+          ],
+          [
+            830,
+            565
+          ],
+          [
+            1680,
+            565
+          ]
+        ],
+        "flag_pos": [
+          1260,
+          565
+        ],
+        "especies": "Macromoléculas y coloides retenidos",
+        "fase": "Líquido",
+        "temperatura_c": "45 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Corriente de rechazo concentrado en membrana tangencial.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 8,
+        "nombre": "Jugo clarificado brillante",
+        "tipo": "proceso",
+        "origen_tag": "S-202",
+        "destino_tag": "C-301",
+        "puntos": [
+          [
+            860,
+            270
+          ],
+          [
+            940,
+            270
+          ],
+          [
+            940,
+            240
+          ],
+          [
+            990,
+            240
+          ]
+        ],
+        "flag_pos": [
+          940,
+          255
+        ],
+        "especies": "Permeado UF (~12 °Brix + ésteres)",
+        "fase": "Líquido",
+        "temperatura_c": "50 °C",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Claridad < 1 NTU apta para concentración hasta 70 °Brix.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar"
+      },
+      {
+        "numero": 9,
+        "nombre": "Vapores aromáticos volátiles",
+        "tipo": "proceso",
+        "origen_tag": "C-301",
+        "destino_tag": "E-302",
+        "puntos": [
+          [
+            1020,
+            285
+          ],
+          [
+            1020,
+            450
+          ]
+        ],
+        "flag_pos": [
+          1020,
+          365
+        ],
+        "especies": "Ésteres, alcoholes, aldehídos + H2O(v)",
+        "fase": "Gas",
+        "temperatura_c": "90-98 °C",
+        "presion_bar": "0,9",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Fracción liviana volátil agotada por cabeza de columna.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar"
+      },
+      {
+        "numero": 10,
+        "nombre": "Esencia a estandarización",
+        "tipo": "subproducto",
+        "origen_tag": "E-302",
+        "destino_tag": "T-401",
+        "puntos": [
+          [
+            1055,
+            480
+          ],
+          [
+            1435,
+            480
+          ],
+          [
+            1435,
+            280
+          ]
+        ],
+        "flag_pos": [
+          1260,
+          480
+        ],
+        "especies": "Aroma natural concentrado (1:150)",
+        "fase": "Líquido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "L/t conc."
+        },
+        "nota_tecnica": "Reincorporación controlada para restaurar perfil aromático fresco.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar"
+      },
+      {
+        "numero": 11,
+        "nombre": "Esencia aromática pura (1:150)",
+        "tipo": "subproducto",
+        "origen_tag": "E-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1055,
+            515
+          ],
+          [
+            1680,
+            515
+          ]
+        ],
+        "flag_pos": [
+          1390,
+          515
+        ],
+        "especies": "Aroma natural de manzana/pera",
+        "fase": "Líquido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "L/t conc."
+        },
+        "nota_tecnica": "Fracción comercializada como saborizante natural independiente.",
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "cita_ubicacion": "naturaljuice.com.ar"
+      },
+      {
+        "numero": 12,
+        "nombre": "Jugo desaromatizado (~12 °Bx)",
+        "tipo": "proceso",
+        "origen_tag": "C-301",
+        "destino_tag": "C-303",
+        "puntos": [
+          [
+            1055,
+            240
+          ],
+          [
+            1205,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1130,
+          240
+        ],
+        "especies": "Jugo clarificado sin volátiles",
+        "fase": "Líquido",
+        "temperatura_c": "75 °C",
+        "presion_bar": "0,8",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Alimentación al tren evaporador de película descendente.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 13,
+        "nombre": "Condensado vegetal de vacío",
+        "tipo": "emision",
+        "origen_tag": "C-303",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1240,
+            195
+          ],
+          [
+            1240,
+            110
+          ],
+          [
+            1680,
+            110
+          ]
+        ],
+        "flag_pos": [
+          1460,
+          110
+        ],
+        "especies": "H2O condensada de evaporación",
+        "fase": "Líquido",
+        "temperatura_c": "40 °C",
+        "presion_bar": "0,2",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/t conc."
+        },
+        "nota_tecnica": "Agua vegetal recuperable en lavado de fruta y calderas.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 14,
+        "nombre": "Jugo concentrado 70 °Brix",
+        "tipo": "proceso",
+        "origen_tag": "C-303",
+        "destino_tag": "T-401",
+        "puntos": [
+          [
+            1275,
+            240
+          ],
+          [
+            1405,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1340,
+          240
+        ],
+        "especies": "Concentrado 70-71 °Brix",
+        "fase": "Líquido",
+        "temperatura_c": "45 °C",
+        "presion_bar": "0,2",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Enfriado inmediatamente en intercambiador para evitar pardeamiento.",
+        "fuente_id": "jugos-sa-web-2026",
+        "cita_ubicacion": "jugossa.com"
+      },
+      {
+        "numero": 15,
+        "nombre": "Concentrado estandarizado",
+        "tipo": "proceso",
+        "origen_tag": "T-401",
+        "destino_tag": "T-402",
+        "puntos": [
+          [
+            1470,
+            240
+          ],
+          [
+            1565,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1518,
+          240
+        ],
+        "especies": "Jugo concentrado estandarizado",
+        "fase": "Líquido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Cumple especificación °Brix, turbidez NTU y acidez málica.",
+        "fuente_id": "jugos-sa-web-2026",
+        "cita_ubicacion": "jugossa.com"
+      },
+      {
+        "numero": 16,
+        "nombre": "Tambores 200 L de concentrado",
+        "tipo": "proceso",
+        "origen_tag": "T-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1625,
+            240
+          ],
+          [
+            1720,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1670,
+          240
+        ],
+        "especies": "Jugo concentrado 70 °Bx (HS 2009.79/.89)",
+        "fase": "Líquido",
+        "temperatura_c": "0-4 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t conc."
+        },
+        "nota_tecnica": "Despacho frigorífico para exportación (EE.UU., UE y mercados globales).",
+        "fuente_id": "jugos-sa-web-2026",
+        "cita_ubicacion": "jugossa.com"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-vapor-c301",
+        "equipo_tag": "C-301",
+        "etiqueta": "Vapor stripping",
+        "direccion": "entrada",
+        "x": 1020,
+        "y": 195,
+        "dx": 0,
+        "dy": -40
+      },
+      {
+        "id": "srv-vacio-c303",
+        "equipo_tag": "C-303",
+        "etiqueta": "Bomba de vacío",
+        "direccion": "salida",
+        "x": 1240,
+        "y": 285,
+        "dx": 0,
+        "dy": 42
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-in-fruta",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Manzanas y peras",
+        "formula": "C6H12O6 · Pectinas · H2O",
+        "cantidad_masa": "6,9 t/t conc.",
+        "cantidad_molar": null,
+        "fraccion_pureza": "10-14 °Brix",
+        "corriente_num": 1,
+        "y": 270,
+        "nota": "Fruta fresca del Alto Valle destinada a molienda industrial.",
+        "fuente_id": "jugos-sa-web-2026"
+      },
+      {
+        "id": "lb-in-enzimas",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Pectinasas",
+        "formula": "Complejo enzimático",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Grado alimenticio",
+        "corriente_num": 5,
+        "y": 410,
+        "nota": "Dosificación catalítica para reducir viscosidad.",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "lb-out-condensado",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Condensado vegetal",
+        "formula": "H2O(l)",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Agua recuperada",
+        "corriente_num": 13,
+        "y": 110,
+        "nota": "Condensado de vacío reutilizable en lavado de fruta.",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "lb-out-concentrado",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Jugo concentrado 70 °Brix",
+        "formula": "HS 2009.79 / 2009.89",
+        "cantidad_masa": "1,00 t/t conc.",
+        "cantidad_molar": null,
+        "fraccion_pureza": "70-71 °Brix",
+        "corriente_num": 16,
+        "y": 240,
+        "nota": "Producto principal aséptico en tambores de 200 L.",
+        "fuente_id": "jugos-sa-web-2026"
+      },
+      {
+        "id": "lb-out-aroma",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Aroma natural 1:150",
+        "formula": "Ésteres y aldehídos",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Esencia 1:150",
+        "corriente_num": 11,
+        "y": 515,
+        "nota": "Recuperado por stripping antes de evaporar.",
+        "fuente_id": "jugos-natural-juice-web-2026"
+      },
+      {
+        "id": "lb-out-retenido",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Retenido UF",
+        "formula": "Coloides / almidón",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Rechazo UF",
+        "corriente_num": 7,
+        "y": 565,
+        "nota": "Rechazo de membranas tangenciales.",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "lb-out-orujo",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Orujo húmedo",
+        "formula": "Fibra / pectinas",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Subproducto sólido",
+        "corriente_num": 3,
+        "y": 620,
+        "nota": "Destinado a forraje, pectinas o biogás.",
+        "fuente_id": "eu-bref-fdm"
+      }
+    ]
+  },
+  {
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "titulo": "PFD ISO 10628 — Elaboración industrial de sidra de manzana",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "Mosto fresco de manzana del Alto Valle (14-18 °Brix -> sidra >= 5,0% v/v)",
+    "resumen_tecnico": "Molienda y prensado neumático de manzanas, desfangado en frío con enzimas pectolíticas, fermentación alcohólica controlada a 14-18 °C, maduración en frío, filtración tangencial, carbonatación isobárica y pasteurización en túnel.",
+    "nota_metodologica": "Parámetros operativos conforme al Artículo 1085 del Código Alimentario Argentino (Resolución Conjunta 17/2025) y referencias BAT del EU FDM BREF; flujos específicos sin serie pública se declaran sin_datos.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "s1",
+        "titulo": "1. Molienda y prensado",
+        "x": 230,
+        "y": 48,
+        "width": 320,
+        "height": 660
+      },
+      {
+        "area_id": "s2",
+        "titulo": "2. Clarificación y fermentación",
+        "x": 570,
+        "y": 48,
+        "width": 420,
+        "height": 660
+      },
+      {
+        "area_id": "s3",
+        "titulo": "3. Maduración y filtración",
+        "x": 1010,
+        "y": 48,
+        "width": 340,
+        "height": 660
+      },
+      {
+        "area_id": "s4",
+        "titulo": "4. Carbonatación y envasado",
+        "x": 1370,
+        "y": 48,
+        "width": 280,
+        "height": 660
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "M-101",
+        "nombre": "Lavador y triturador",
+        "simbolo": "mill_gin",
+        "area_id": "s1",
+        "x": 310,
+        "y": 270,
+        "temperatura_op": "15-22 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Manzanas Red Delicious",
+        "descripcion": "Lavado y molienda controlada de manzanas seleccionadas para sidra.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025",
+        "cita_ubicacion": "CAA Art. 1085 Res. Conjunta 17/2025"
+      },
+      {
+        "tag": "F-102",
+        "nombre": "Prensa neumática",
+        "simbolo": "filter_baghouse",
+        "area_id": "s1",
+        "x": 475,
+        "y": 270,
+        "temperatura_op": "15-22 °C",
+        "presion_op": "1-10 bar",
+        "reaccion": null,
+        "condicion_critica": "Mosto 14-18 °Brix",
+        "descripcion": "Extracción suave del mosto evitando rotura excesiva de semillas y borras.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "T-201",
+        "nombre": "Tanque desfangado en frío",
+        "simbolo": "tank",
+        "area_id": "s2",
+        "x": 660,
+        "y": 270,
+        "temperatura_op": "4-10 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "4-10 °C · Pectinasas",
+        "descripcion": "Sedimentación en frío asistida con enzimas pectolíticas para limpiar el mosto.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "R-202",
+        "nombre": "Fermentador encamisado",
+        "simbolo": "reactor",
+        "area_id": "s2",
+        "x": 860,
+        "y": 270,
+        "temperatura_op": "14-18 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "C6H12O6 -> 2 C2H5OH + 2 CO2",
+        "condicion_critica": "14-18 °C · >= 5,0% v/v",
+        "descripcion": "Fermentación alcohólica con Saccharomyces cerevisiae bajo refrigeración controlada.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025",
+        "cita_ubicacion": "Res. Conjunta 17/2025 CAA Art. 1085"
+      },
+      {
+        "tag": "T-301",
+        "nombre": "Tanque maduración en frío",
+        "simbolo": "tank",
+        "area_id": "s3",
+        "x": 1090,
+        "y": 270,
+        "temperatura_op": "0-4 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "0-4 °C · Estabilización",
+        "descripcion": "Clarificación natural y estabilización térmica previa a filtración.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "F-302",
+        "nombre": "Filtro tangencial",
+        "simbolo": "filter_baghouse",
+        "area_id": "s3",
+        "x": 1270,
+        "y": 270,
+        "temperatura_op": "2-4 °C",
+        "presion_op": "1-3 bar",
+        "reaccion": null,
+        "condicion_critica": "Clarificado brillante",
+        "descripcion": "Filtración estéril para retener levaduras residuales y coloides.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "tag": "C-401",
+        "nombre": "Carbonatador isobárico",
+        "simbolo": "column",
+        "area_id": "s4",
+        "x": 1445,
+        "y": 270,
+        "temperatura_op": "2-4 °C",
+        "presion_op": "3-5 bar",
+        "reaccion": "CO2(g) <-> CO2(aq)",
+        "condicion_critica": "CO2 alimenticio · 2-4 °C",
+        "descripcion": "Disolución isobárica de dióxido de carbono grado alimenticio en frío.",
+        "fuente_id": "ccu-ar-institucional",
+        "cita_ubicacion": "ccu.com.ar + CAA Art. 1085"
+      },
+      {
+        "tag": "E-402",
+        "nombre": "Pasteurizador y llenadora",
+        "simbolo": "heat_exchanger",
+        "area_id": "s4",
+        "x": 1605,
+        "y": 270,
+        "temperatura_op": "62-68 °C",
+        "presion_op": "1-3 bar",
+        "reaccion": null,
+        "condicion_critica": "Pasteurizado en túnel",
+        "descripcion": "Envasado isobárico en botellas/latas y pasteurización térmica controlada.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Manzanas para sidra",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            140,
+            270
+          ],
+          [
+            280,
+            270
+          ]
+        ],
+        "flag_pos": [
+          210,
+          270
+        ],
+        "especies": "Manzanas frescas Alto Valle",
+        "fase": "Sólido",
+        "temperatura_c": "15-20 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/hl"
+        },
+        "nota_tecnica": "Materia prima cosechada en Río Negro.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025",
+        "cita_ubicacion": "Res. Conjunta 17/2025"
+      },
+      {
+        "numero": 2,
+        "nombre": "Pulpa triturada",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "F-102",
+        "puntos": [
+          [
+            340,
+            270
+          ],
+          [
+            445,
+            270
+          ]
+        ],
+        "flag_pos": [
+          392,
+          270
+        ],
+        "especies": "Pulpa y mosto crudo",
+        "fase": "Bifásico",
+        "temperatura_c": "18 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/hl"
+        },
+        "nota_tecnica": "Alimentación directa a prensa neumática.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 3,
+        "nombre": "Orujo de manzana",
+        "tipo": "subproducto",
+        "origen_tag": "F-102",
+        "destino_tag": null,
+        "puntos": [
+          [
+            475,
+            310
+          ],
+          [
+            475,
+            610
+          ],
+          [
+            1680,
+            610
+          ]
+        ],
+        "flag_pos": [
+          980,
+          610
+        ],
+        "especies": "Fibra sólida y cáscara",
+        "fase": "Sólido",
+        "temperatura_c": "18 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/hl"
+        },
+        "nota_tecnica": "Residuo lignocelulósico húmedo reutilizable.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 4,
+        "nombre": "Mosto fresco (14-18 °Brix)",
+        "tipo": "proceso",
+        "origen_tag": "F-102",
+        "destino_tag": "T-201",
+        "puntos": [
+          [
+            505,
+            270
+          ],
+          [
+            630,
+            270
+          ]
+        ],
+        "flag_pos": [
+          568,
+          270
+        ],
+        "especies": "Azúcares naturales y ácido málico",
+        "fase": "Líquido",
+        "temperatura_c": "15 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Enfriado rápido a 4-10 °C para desfangado.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 5,
+        "nombre": "Mosto clarificado",
+        "tipo": "proceso",
+        "origen_tag": "T-201",
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            690,
+            270
+          ],
+          [
+            830,
+            270
+          ]
+        ],
+        "flag_pos": [
+          760,
+          270
+        ],
+        "especies": "Mosto limpio 14-18 °Brix",
+        "fase": "Líquido",
+        "temperatura_c": "14 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Libre de sólidos en suspensión gruesos.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 6,
+        "nombre": "Inóculo Saccharomyces",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            140,
+            410
+          ],
+          [
+            790,
+            410
+          ],
+          [
+            860,
+            310
+          ]
+        ],
+        "flag_pos": [
+          460,
+          410
+        ],
+        "especies": "Levaduras seleccionadas",
+        "fase": "Líquido",
+        "temperatura_c": "16 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hl"
+        },
+        "nota_tecnica": "Pie de cuba inoculado al tanque fermentador.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 7,
+        "nombre": "CO2 biogénico de fermentación",
+        "tipo": "emision",
+        "origen_tag": "R-202",
+        "destino_tag": null,
+        "puntos": [
+          [
+            860,
+            225
+          ],
+          [
+            860,
+            110
+          ],
+          [
+            1680,
+            110
+          ]
+        ],
+        "flag_pos": [
+          1270,
+          110
+        ],
+        "especies": "CO2(g) biogénico",
+        "fase": "Gas",
+        "temperatura_c": "16 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hl"
+        },
+        "nota_tecnica": "Gas liberado durante la fermentación de hexosas.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 8,
+        "nombre": "Sidra base fermentada",
+        "tipo": "proceso",
+        "origen_tag": "R-202",
+        "destino_tag": "T-301",
+        "puntos": [
+          [
+            890,
+            270
+          ],
+          [
+            1060,
+            270
+          ]
+        ],
+        "flag_pos": [
+          975,
+          270
+        ],
+        "especies": "Etanol >= 5,0% v/v + agua",
+        "fase": "Líquido",
+        "temperatura_c": "14 °C",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Caldo fermentado con graduación alcohólica regulada por CAA.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025",
+        "cita_ubicacion": "Res. Conjunta 17/2025 CAA Art. 1085"
+      },
+      {
+        "numero": 9,
+        "nombre": "Sidra estabilizada en frío",
+        "tipo": "proceso",
+        "origen_tag": "T-301",
+        "destino_tag": "F-302",
+        "puntos": [
+          [
+            1120,
+            270
+          ],
+          [
+            1240,
+            270
+          ]
+        ],
+        "flag_pos": [
+          1180,
+          270
+        ],
+        "especies": "Sidra madurada fría",
+        "fase": "Líquido",
+        "temperatura_c": "2 °C",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Trasiego desde borras hacia filtración fina.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 10,
+        "nombre": "Sidra filtrada brillante",
+        "tipo": "proceso",
+        "origen_tag": "F-302",
+        "destino_tag": "C-401",
+        "puntos": [
+          [
+            1300,
+            270
+          ],
+          [
+            1415,
+            270
+          ]
+        ],
+        "flag_pos": [
+          1358,
+          270
+        ],
+        "especies": "Sidra limpia estéril",
+        "fase": "Líquido",
+        "temperatura_c": "2-4 °C",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Alimentación al carbonatador isobárico.",
+        "fuente_id": "eu-bref-fdm",
+        "cita_ubicacion": "EU FDM BREF 2019"
+      },
+      {
+        "numero": 11,
+        "nombre": "CO2 grado alimenticio",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "C-401",
+        "puntos": [
+          [
+            140,
+            500
+          ],
+          [
+            1395,
+            500
+          ],
+          [
+            1445,
+            310
+          ]
+        ],
+        "flag_pos": [
+          760,
+          500
+        ],
+        "especies": "CO2(g) alimenticio",
+        "fase": "Gas",
+        "temperatura_c": "4 °C",
+        "presion_bar": "4,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/hl"
+        },
+        "nota_tecnica": "Inyección para efervescencia final de sidra.",
+        "fuente_id": "ccu-ar-institucional",
+        "cita_ubicacion": "ccu.com.ar"
+      },
+      {
+        "numero": 12,
+        "nombre": "Sidra carbonatada",
+        "tipo": "proceso",
+        "origen_tag": "C-401",
+        "destino_tag": "E-402",
+        "puntos": [
+          [
+            1475,
+            270
+          ],
+          [
+            1575,
+            270
+          ]
+        ],
+        "flag_pos": [
+          1525,
+          270
+        ],
+        "especies": "Sidra gasificada a 3-5 bar",
+        "fase": "Líquido",
+        "temperatura_c": "4 °C",
+        "presion_bar": "4,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Paso directo a llenadora isobárica.",
+        "fuente_id": "ccu-ar-institucional",
+        "cita_ubicacion": "ccu.com.ar"
+      },
+      {
+        "numero": 13,
+        "nombre": "Sidra envasada (HS 2206.00)",
+        "tipo": "proceso",
+        "origen_tag": "E-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1635,
+            270
+          ],
+          [
+            1720,
+            270
+          ]
+        ],
+        "flag_pos": [
+          1678,
+          270
+        ],
+        "especies": "Sidra de manzana >= 5,0% v/v",
+        "fase": "Líquido",
+        "temperatura_c": "20 °C",
+        "presion_bar": "3,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/año"
+        },
+        "nota_tecnica": "Botellas de 750 mL y latas pasteurizadas listas para despacho.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025",
+        "cita_ubicacion": "Res. Conjunta 17/2025 CAA Art. 1085"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-frio-r202",
+        "equipo_tag": "R-202",
+        "etiqueta": "Glicol frío (14-18 °C)",
+        "direccion": "entrada",
+        "x": 860,
+        "y": 315,
+        "dx": 0,
+        "dy": 40
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-in-manzana",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Manzanas frescas",
+        "formula": "C6H12O6 · 14-18 °Bx",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Red Delicious / Granny",
+        "corriente_num": 1,
+        "y": 270,
+        "nota": "Fruta fresca del Alto Valle.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025"
+      },
+      {
+        "id": "lb-in-levadura",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Levaduras",
+        "formula": "S. cerevisiae",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Cultivo puro",
+        "corriente_num": 6,
+        "y": 410,
+        "nota": "Inóculo fermentativo.",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "lb-in-co2",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "CO2 alimenticio",
+        "formula": "CO2(g)",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": ">= 99,9% v/v",
+        "corriente_num": 11,
+        "y": 500,
+        "nota": "Gas carbónico para carbonatación isobárica.",
+        "fuente_id": "ccu-ar-institucional"
+      },
+      {
+        "id": "lb-out-co2-bio",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "CO2 biogénico",
+        "formula": "CO2(g)",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Emisión biogénica",
+        "corriente_num": 7,
+        "y": 110,
+        "nota": "Subproducto de fermentación alcohólica.",
+        "fuente_id": "eu-bref-fdm"
+      },
+      {
+        "id": "lb-out-sidra",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Sidra de manzana",
+        "formula": "HS 2206.00 (>= 5% v/v)",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": ">= 5,0% v/v",
+        "corriente_num": 13,
+        "y": 270,
+        "nota": "Botellas y latas pasteurizadas.",
+        "fuente_id": "jugos-caa-sidra-res-17-2025"
+      },
+      {
+        "id": "lb-out-orujo",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Orujo de manzana",
+        "formula": "Fibra sólida",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Subproducto sólido",
+        "corriente_num": 3,
+        "y": 610,
+        "nota": "Residuo fibroso de prensado.",
+        "fuente_id": "eu-bref-fdm"
+      }
+    ]
+  },
+  {
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "producto_id": "boratos-acido-borico",
+    "titulo": "PFD: Acidulación Sulfúrica de Boratos y Cristalización de Ácido Bórico (Campo Quijano)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1,00 t de H3BO3 cristalino (16,17 kmol H3BO3)",
+    "resumen_tecnico": "Circuito continuo operado en Campo Quijano y Olacapato (Salta): molienda de concentrados de ulexita e hidroboracita, ataque ácido continuo con H2SO4 y agua madre reciclada a 85-95 °C, separación hidráulica y filtración prensa en caliente, cristalización por enfriamiento a 25-35 °C, centrifugación y secado rotativo.",
+    "nota_metodologica": "Balances estequiométricos calculados para ulexita pura (2 NaCaB5O9·8H2O + 3 H2SO4 -> 10 H3BO3 + 2 CaSO4·2H2O + Na2SO4). Caudales hidráulicos reales y consumo específico de vapor figuran como s/d al no constar en fuentes públicas.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Molienda y Dosificación",
+        "x": 224,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Lixiviación H2SO4 y Filtración",
+        "x": 584,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Cristalización y Centrífuga",
+        "x": 944,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Secado Rotativo y Silos",
+        "x": 1304,
+        "y": 40,
+        "width": 352,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "M-101",
+        "nombre": "Molino de boratos",
+        "simbolo": "mill_gin",
+        "area_id": "area-100",
+        "x": 312,
+        "y": 240,
+        "temperatura_op": "20-30 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Molienda fina",
+        "descripcion": "Conminución de concentrados de ulexita e hidroboracita procedentes de Sijes, Porvenir y salares de la Puna.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com proceso ácido bórico"
+      },
+      {
+        "tag": "T-101",
+        "nombre": "Tolva dosificadora mineral",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 240,
+        "temperatura_op": "25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Flujo continuo",
+        "descripcion": "Dosificación controlada de borato molido hacia los reactores agitados de digestión.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com proceso ácido bórico"
+      },
+      {
+        "tag": "T-102",
+        "nombre": "Tanque mezcla H2SO4 / agua madre",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 515,
+        "temperatura_op": "40-60 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "H2SO4 + reciclo",
+        "descripcion": "Acondicionamiento de ácido sulfúrico y agua madre reciclada del circuito de cristalización.",
+        "fuente_id": "boratos-santarita-sitio",
+        "cita_ubicacion": "santaritasrl.com H2SO4 para ácido bórico"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Reactores lixiviación ácida",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 670,
+        "y": 240,
+        "temperatura_op": "85-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "2 NaCaB5O9·8H2O + 3 H2SO4 -> 10 H3BO3 + 2 CaSO4·2H2O + Na2SO4",
+        "condicion_critica": "85-95 °C · vapor",
+        "descripcion": "Tren continuo de reactores agitados calefaccionados con vapor para digerir ulexita o hidroboracita en medio sulfúrico.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com reactores en serie"
+      },
+      {
+        "tag": "S-201",
+        "nombre": "Separador hidráulico gruesos",
+        "simbolo": "separator",
+        "area_id": "area-200",
+        "x": 844,
+        "y": 240,
+        "temperatura_op": "85 °C",
+        "presion_op": "1,2 bar",
+        "reaccion": null,
+        "condicion_critica": "Retiene arenas",
+        "descripcion": "Aislamiento hidráulico de partículas gruesas e insolubles antes de los filtros prensa.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com separador hidráulico"
+      },
+      {
+        "tag": "F-201",
+        "nombre": "Filtros prensa en caliente",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-200",
+        "x": 844,
+        "y": 515,
+        "temperatura_op": "80-90 °C",
+        "presion_op": "3,0-5,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Sin enfriamiento",
+        "descripcion": "Retención de yeso precipitado y arcillas finas conservando alta temperatura para evitar cristalización en líneas.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com filtros prensa"
+      },
+      {
+        "tag": "C-301",
+        "nombre": "Cristalizadores enfriamiento",
+        "simbolo": "column",
+        "area_id": "area-300",
+        "x": 1030,
+        "y": 240,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "0,8-1,0 bar",
+        "reaccion": "H3BO3 (ac.) -> H3BO3 (cristal)",
+        "condicion_critica": "Enfría a 25-35 °C",
+        "descripcion": "Descenso controlado de temperatura para cristalizar ácido bórico selectivamente.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com cristalizadores"
+      },
+      {
+        "tag": "S-302",
+        "nombre": "Centrífuga y lavado",
+        "simbolo": "centrifuge",
+        "area_id": "area-300",
+        "x": 1204,
+        "y": 240,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Retorno agua madre",
+        "descripcion": "Separación de cristales húmedos de H3BO3, lavado con agua y retorno de agua madre hacia reactores.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com filtración y lavado"
+      },
+      {
+        "tag": "D-401",
+        "nombre": "Secador rotativo aire caliente",
+        "simbolo": "dryer_bed",
+        "area_id": "area-400",
+        "x": 1390,
+        "y": 240,
+        "temperatura_op": "70-90 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Aire caliente",
+        "descripcion": "Secado rotativo controlado para evitar deshidratación excesiva a ácido metabórico (HBO2).",
+        "fuente_id": "boratos-epa-ap42-ch11-mineral",
+        "cita_ubicacion": "EPA AP-42 Cap. 11 / boraxargentina.com secador rotativo"
+      },
+      {
+        "tag": "G-401",
+        "nombre": "Silos y ensacado H3BO3",
+        "simbolo": "granulator",
+        "area_id": "area-400",
+        "x": 1564,
+        "y": 240,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Polvo / granular",
+        "descripcion": "Almacenamiento en silos y despacho en big-bags de grados técnico y alta pureza (HS 2810.00).",
+        "fuente_id": "boratos-mandes-sitio",
+        "cita_ubicacion": "mandes.com.ar / boraxargentina.com despacho"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Concentrado de ulexita / hidroboracita",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            208,
+            240
+          ],
+          [
+            276,
+            240
+          ]
+        ],
+        "flag_pos": [
+          242,
+          240
+        ],
+        "especies": "NaCaB5O9·8H2O / CaMgB6O11·6H2O",
+        "fase": "Sólido",
+        "temperatura_c": "20",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.31,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Mínimo teórico 1,310 t ulexita pura / t H3BO3 (sin contar inertes).",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com alimentación mineral"
+      },
+      {
+        "numero": 2,
+        "nombre": "Mineral molido a tolva",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "T-101",
+        "puntos": [
+          [
+            348,
+            240
+          ],
+          [
+            450,
+            240
+          ]
+        ],
+        "flag_pos": [
+          399,
+          240
+        ],
+        "especies": "Borato molido fino",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Sólido conminuido clasificado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com molienda"
+      },
+      {
+        "numero": 3,
+        "nombre": "Dosificación continua a reactor",
+        "tipo": "proceso",
+        "origen_tag": "T-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            522,
+            240
+          ],
+          [
+            634,
+            240
+          ]
+        ],
+        "flag_pos": [
+          578,
+          240
+        ],
+        "especies": "Ulexita / hidroboracita molida",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Carga continua a reactores en serie.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com dosificación"
+      },
+      {
+        "numero": 4,
+        "nombre": "Ácido sulfúrico fresco (H2SO4)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            208,
+            515
+          ],
+          [
+            450,
+            515
+          ]
+        ],
+        "flag_pos": [
+          320,
+          515
+        ],
+        "especies": "H2SO4 concentrado",
+        "fase": "Líquido",
+        "temperatura_c": "25",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.476,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Consumo estequiométrico 0,476 t H2SO4 100% / t H3BO3.",
+        "fuente_id": "boratos-santarita-sitio",
+        "cita_ubicacion": "santaritasrl.com H2SO4"
+      },
+      {
+        "numero": 5,
+        "nombre": "Licor ácido y agua madre a reactores",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            522,
+            515
+          ],
+          [
+            670,
+            515
+          ],
+          [
+            670,
+            280
+          ]
+        ],
+        "flag_pos": [
+          610,
+          515
+        ],
+        "especies": "H2SO4 + H3BO3 + H2O",
+        "fase": "Líquido",
+        "temperatura_c": "55",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Mezcla ácida reciclada hacia reactores de lixiviación.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com alimentación reactores"
+      },
+      {
+        "numero": 6,
+        "nombre": "Pulpa caliente de reacción ácida",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "S-201",
+        "puntos": [
+          [
+            706,
+            240
+          ],
+          [
+            808,
+            240
+          ]
+        ],
+        "flag_pos": [
+          757,
+          240
+        ],
+        "especies": "H3BO3 (ac.) + CaSO4·2H2O + Na2SO4 + ganga",
+        "fase": "Bifásico",
+        "temperatura_c": "90",
+        "presion_bar": "1,2",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Digestión completa en caliente con vapor.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com lixiviación"
+      },
+      {
+        "numero": 7,
+        "nombre": "Rebalse fino hacia filtros prensa",
+        "tipo": "proceso",
+        "origen_tag": "S-201",
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            844,
+            280
+          ],
+          [
+            844,
+            475
+          ]
+        ],
+        "flag_pos": [
+          844,
+          378
+        ],
+        "especies": "H3BO3 (ac.) + arcillas + yeso fino",
+        "fase": "Bifásico",
+        "temperatura_c": "85",
+        "presion_bar": "3,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Tras separación de arenas gruesas.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com separador hidráulico"
+      },
+      {
+        "numero": 8,
+        "nombre": "Arenas gruesas descartadas",
+        "tipo": "subproducto",
+        "origen_tag": "S-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            880,
+            220
+          ],
+          [
+            920,
+            220
+          ],
+          [
+            920,
+            118
+          ],
+          [
+            1672,
+            118
+          ]
+        ],
+        "flag_pos": [
+          1288,
+          118
+        ],
+        "especies": "Arenas silíceas insolubles",
+        "fase": "Sólido",
+        "temperatura_c": "75",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Descarte grueso de ganga mineral.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com separador"
+      },
+      {
+        "numero": 9,
+        "nombre": "Torta de yeso y arcillas a disposición",
+        "tipo": "subproducto",
+        "origen_tag": "F-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            880,
+            530
+          ],
+          [
+            924,
+            530
+          ],
+          [
+            924,
+            608
+          ],
+          [
+            1672,
+            608
+          ]
+        ],
+        "flag_pos": [
+          1288,
+          608
+        ],
+        "especies": "CaSO4·2H2O + arcillas húmedas",
+        "fase": "Sólido",
+        "temperatura_c": "70",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 0.557,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Mínimo estequiométrico 0,557 t yeso/t H3BO3 más arcillas.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com filtros prensa"
+      },
+      {
+        "numero": 10,
+        "nombre": "Licor clarificado caliente de H3BO3",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "C-301",
+        "puntos": [
+          [
+            880,
+            495
+          ],
+          [
+            962,
+            495
+          ],
+          [
+            962,
+            240
+          ],
+          [
+            994,
+            240
+          ]
+        ],
+        "flag_pos": [
+          962,
+          368
+        ],
+        "especies": "H3BO3 (ac.) + Na2SO4",
+        "fase": "Líquido",
+        "temperatura_c": "85",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Solución clara caliente libre de sólidos.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com licor a cristalizadores"
+      },
+      {
+        "numero": 11,
+        "nombre": "Suspensión de cristales de H3BO3",
+        "tipo": "proceso",
+        "origen_tag": "C-301",
+        "destino_tag": "S-302",
+        "puntos": [
+          [
+            1066,
+            240
+          ],
+          [
+            1168,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1117,
+          240
+        ],
+        "especies": "H3BO3 (cristal) + agua madre",
+        "fase": "Bifásico",
+        "temperatura_c": "30",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Pulpa cristalizada por enfriamiento controlado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com cristalización"
+      },
+      {
+        "numero": 12,
+        "nombre": "Reciclo de agua madre a lixiviación",
+        "tipo": "reciclo",
+        "origen_tag": "S-302",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            1204,
+            280
+          ],
+          [
+            1204,
+            656
+          ],
+          [
+            486,
+            656
+          ],
+          [
+            486,
+            555
+          ]
+        ],
+        "flag_pos": [
+          844,
+          656
+        ],
+        "especies": "Agua madre con H3BO3 remanente y Na2SO4",
+        "fase": "Líquido",
+        "temperatura_c": "30",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Circuito cerrado con purga controlada hacia piletas.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com recirculación agua madre"
+      },
+      {
+        "numero": 13,
+        "nombre": "Cristales húmedos lavados a secador",
+        "tipo": "proceso",
+        "origen_tag": "S-302",
+        "destino_tag": "D-401",
+        "puntos": [
+          [
+            1240,
+            240
+          ],
+          [
+            1354,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1297,
+          240
+        ],
+        "especies": "H3BO3 húmedo lavado",
+        "fase": "Sólido",
+        "temperatura_c": "30",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Torta cristalina centrífuga lavada con agua limpia.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com lavado y secado"
+      },
+      {
+        "numero": 14,
+        "nombre": "Vahos de secado rotativo",
+        "tipo": "emision",
+        "origen_tag": "D-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1390,
+            200
+          ],
+          [
+            1390,
+            162
+          ],
+          [
+            1672,
+            162
+          ]
+        ],
+        "flag_pos": [
+          1528,
+          162
+        ],
+        "especies": "Aire húmedo + vapor H2O",
+        "fase": "Gas",
+        "temperatura_c": "75",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/t"
+        },
+        "nota_tecnica": "Efluente gaseoso filtrado en mangas (EPA AP-42).",
+        "fuente_id": "boratos-epa-ap42-ch11-mineral",
+        "cita_ubicacion": "EPA AP-42 Cap. 11 secado de ácido bórico"
+      },
+      {
+        "numero": 15,
+        "nombre": "Ácido bórico seco a silos",
+        "tipo": "proceso",
+        "origen_tag": "D-401",
+        "destino_tag": "G-401",
+        "puntos": [
+          [
+            1426,
+            240
+          ],
+          [
+            1528,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1477,
+          240
+        ],
+        "especies": "H3BO3 cristalino seco",
+        "fase": "Sólido",
+        "temperatura_c": "55",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Cristales secos antes de tamizado y ensacado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com silos"
+      },
+      {
+        "numero": 16,
+        "nombre": "Ácido bórico grado técnico / HPN",
+        "tipo": "proceso",
+        "origen_tag": "G-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1600,
+            240
+          ],
+          [
+            1672,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1636,
+          240
+        ],
+        "especies": "H3BO3 en polvo o granular (HS 2810.00)",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t H3BO3"
+        },
+        "nota_tecnica": "Exportado principalmente hacia Brasil (HS 2810.00: 17.172,6 t en 2023).",
+        "fuente_id": "boratos-uncomtrade-ar-2023",
+        "cita_ubicacion": "UN Comtrade HS 281000 (2023)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "bor-vapor-r201",
+        "equipo_tag": "R-201",
+        "etiqueta": "Vapor caldera GN",
+        "direccion": "entrada",
+        "x": 670,
+        "y": 192,
+        "dx": 0,
+        "dy": -44
+      },
+      {
+        "id": "bor-agua-s302",
+        "equipo_tag": "S-302",
+        "etiqueta": "Agua lavado",
+        "direccion": "entrada",
+        "x": 1204,
+        "y": 192,
+        "dx": 0,
+        "dy": -44
+      },
+      {
+        "id": "bor-aire-d401",
+        "equipo_tag": "D-401",
+        "etiqueta": "Aire caliente GN",
+        "direccion": "entrada",
+        "x": 1390,
+        "y": 288,
+        "dx": 0,
+        "dy": 44
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bor-in-ulexita",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Concentrado de ulexita / hidroboracita",
+        "formula": "NaCaB5O9·8H2O",
+        "cantidad_masa": ">= 1,310 t / t H3BO3",
+        "cantidad_molar": ">= 3,23 kmol / t H3BO3",
+        "fraccion_pureza": "Concentrado Puna",
+        "corriente_num": 1,
+        "y": 204,
+        "nota": "Consumo teórico para ulexita pura (varía según ley de B2O3).",
+        "fuente_id": "boratos-borax-ar-sitio"
+      },
+      {
+        "id": "bor-in-h2so4",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Ácido sulfúrico (98%)",
+        "formula": "H2SO4",
+        "cantidad_masa": ">= 0,476 t / t H3BO3",
+        "cantidad_molar": ">= 4,85 kmol / t H3BO3",
+        "fraccion_pureza": "50 t/d cautiva MSR",
+        "corriente_num": 4,
+        "y": 420,
+        "nota": "Autoabastecimiento MSR en Olacapato/Palpalá; terceros s/d.",
+        "fuente_id": "boratos-santarita-sitio"
+      },
+      {
+        "id": "bor-out-yeso",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Torta de yeso, arenas y arcillas",
+        "formula": "CaSO4·2H2O + ganga",
+        "cantidad_masa": ">= 0,557 t yeso / t",
+        "cantidad_molar": ">= 3,23 kmol CaSO4·2H2O",
+        "fraccion_pureza": "Sólidos filtrados",
+        "corriente_num": 9,
+        "y": 220,
+        "nota": "Separación en separador hidráulico y filtros prensa.",
+        "fuente_id": "boratos-borax-ar-sitio"
+      },
+      {
+        "id": "bor-out-h3bo3",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Ácido bórico cristalino",
+        "formula": "H3BO3",
+        "cantidad_masa": "1,000 t / t H3BO3",
+        "cantidad_molar": "16,17 kmol / t",
+        "fraccion_pureza": "Técnico y HPN (HS 2810.00)",
+        "corriente_num": 16,
+        "y": 430,
+        "nota": "Capacidad Campo Quijano MSR 36.000 t/año; exp. AR 17.173 t (2023).",
+        "fuente_id": "boratos-mandes-sitio"
+      }
+    ]
+  },
+  {
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "titulo": "PFD: Concentración de Boratos y Refinación de Bórax (Tincalayu, Sijes y Palpalá)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1,00 t de bórax decahidratado refinado (Na2B4O7·10H2O, 2,62 kmol)",
+    "resumen_tecnico": "Circuito de beneficio físico y cristalización térmica en la Puna y piedemonte: trituración en mina, concentración magnética seca (Sijes) o lavado/deshidratación (Alvarado/Palpalá), disolución de tincal en licor caliente a 90-95 °C, clarificación en espesador y cristalización controlada de bórax decahidratado/pentahidratado.",
+    "nota_metodologica": "Basado en operaciones públicas de Borax Argentina S.A. (Tincalayu y Sijes), Ulex S.A. (Sol de Mañana / Alvarado) y Procesadora de Boratos Argentinos S.A. (Palpalá). Flujos reales de pulpa y consumos de gas natural figuran como s/d.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Trituración y Concentración",
+        "x": 224,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Disolución Térmica de Tincal",
+        "x": 584,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Clarificación y Cristalización",
+        "x": 944,
+        "y": 40,
+        "width": 344,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Centrífuga, Secado y Fusión",
+        "x": 1304,
+        "y": 40,
+        "width": 352,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "M-101",
+        "nombre": "Trituradora primaria en salar",
+        "simbolo": "mill_gin",
+        "area_id": "area-100",
+        "x": 312,
+        "y": 240,
+        "temperatura_op": "5-20 °C",
+        "presion_op": "0,65 bar",
+        "reaccion": null,
+        "condicion_critica": "4.100 msnm",
+        "descripcion": "Reducción granulométrica de tincal, ulexita e hidroboracita extraídos a cielo abierto.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com Tincalayu / Sijes"
+      },
+      {
+        "tag": "S-101",
+        "nombre": "Concentrador magnético / zaranda",
+        "simbolo": "separator",
+        "area_id": "area-100",
+        "x": 486,
+        "y": 240,
+        "temperatura_op": "15-30 °C",
+        "presion_op": "0,65 bar",
+        "reaccion": null,
+        "condicion_critica": "Concentración seca",
+        "descripcion": "Separación magnética en seco de arcillas ferruginosas en Sijes o clasificación de boratos en Alvarado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com concentrador magnético Sijes"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Tanque disolución térmica",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 670,
+        "y": 240,
+        "temperatura_op": "90-95 °C",
+        "presion_op": "0,65-1,0 bar",
+        "reaccion": "Na2B4O7·10H2O (crudo) -> Na2B4O7 (ac.)",
+        "condicion_critica": "90-95 °C · vapor",
+        "descripcion": "Disolución selectiva del mineral tincal en licor madre caliente reciclado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com Tincalayu"
+      },
+      {
+        "tag": "S-201",
+        "nombre": "Espesador de lodos insolubles",
+        "simbolo": "separator",
+        "area_id": "area-200",
+        "x": 844,
+        "y": 240,
+        "temperatura_op": "85-90 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Decantación caliente",
+        "descripcion": "Sedimentación de arcillas y arenas insolubles con lavado contracorriente para recuperar boro.",
+        "fuente_id": "eu-bref-lvic-s",
+        "cita_ubicacion": "EU BREF LVIC-S clarificación térmica"
+      },
+      {
+        "tag": "F-201",
+        "nombre": "Filtro pulidor en caliente",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-200",
+        "x": 844,
+        "y": 515,
+        "temperatura_op": "85 °C",
+        "presion_op": "3,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Licor pulido",
+        "descripcion": "Pulido final del licor saturado antes de la etapa de cristalización.",
+        "fuente_id": "eu-bref-lvic-s",
+        "cita_ubicacion": "EU BREF LVIC-S filtración en caliente"
+      },
+      {
+        "tag": "C-301",
+        "nombre": "Cristalizadores de bórax",
+        "simbolo": "column",
+        "area_id": "area-300",
+        "x": 1030,
+        "y": 240,
+        "temperatura_op": "35-70 °C",
+        "presion_op": "0,4-1,0 bar",
+        "reaccion": "Na2B4O7 (ac.) + 10 H2O -> Na2B4O7·10H2O (s)",
+        "condicion_critica": "10H2O / 5H2O",
+        "descripcion": "Control térmico para precipitar bórax decahidratado (<60 °C) o pentahidratado (>61 °C).",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com bórax deca y pentahidratado"
+      },
+      {
+        "tag": "S-302",
+        "nombre": "Centrífuga de cristales",
+        "simbolo": "centrifuge",
+        "area_id": "area-300",
+        "x": 1204,
+        "y": 240,
+        "temperatura_op": "35-55 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Retorno licor madre",
+        "descripcion": "Desaguado mecánico de cristales de bórax con reciclo de licor madre a disolución.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com refinación de bórax"
+      },
+      {
+        "tag": "D-401",
+        "nombre": "Secador rotativo / horno fusión",
+        "simbolo": "dryer_bed",
+        "area_id": "area-400",
+        "x": 1390,
+        "y": 240,
+        "temperatura_op": "80-120 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Secado / fusión",
+        "descripcion": "Secado suave para hidratos refinados (o fusión en Campo Quijano para bórax anhidro).",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com planta de fusión Campo Quijano"
+      },
+      {
+        "tag": "G-401",
+        "nombre": "Clasificación y despacho bórax",
+        "simbolo": "granulator",
+        "area_id": "area-400",
+        "x": 1564,
+        "y": 240,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Big-bags y silos",
+        "descripcion": "Despacho de concentrados (HS 2528) y bórax refinado (HS 2840.19).",
+        "fuente_id": "boratos-jujuy-pba-2024",
+        "cita_ubicacion": "Despacho comercial NOA"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Mineral bruto de salar (tincal / ulexita)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "M-101",
+        "puntos": [
+          [
+            208,
+            240
+          ],
+          [
+            276,
+            240
+          ]
+        ],
+        "flag_pos": [
+          242,
+          240
+        ],
+        "especies": "Na2B4O7·10H2O / CaMgB6O11·6H2O",
+        "fase": "Sólido",
+        "temperatura_c": "15",
+        "presion_bar": "0,65",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t bórax"
+        },
+        "nota_tecnica": "Extracción en salares entre 3.800 y 4.100 msnm.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com Tincalayu / Sijes"
+      },
+      {
+        "numero": 2,
+        "nombre": "Mineral triturado a concentrador",
+        "tipo": "proceso",
+        "origen_tag": "M-101",
+        "destino_tag": "S-101",
+        "puntos": [
+          [
+            348,
+            240
+          ],
+          [
+            450,
+            240
+          ]
+        ],
+        "flag_pos": [
+          399,
+          240
+        ],
+        "especies": "Borato triturado",
+        "fase": "Sólido",
+        "temperatura_c": "20",
+        "presion_bar": "0,65",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t bórax"
+        },
+        "nota_tecnica": "Trituración primaria en yacimiento.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 3,
+        "nombre": "Ganga ferruginosa / rechazo magnético",
+        "tipo": "subproducto",
+        "origen_tag": "S-101",
+        "destino_tag": null,
+        "puntos": [
+          [
+            486,
+            200
+          ],
+          [
+            486,
+            118
+          ],
+          [
+            1672,
+            118
+          ]
+        ],
+        "flag_pos": [
+          1030,
+          118
+        ],
+        "especies": "Arcillas y estériles secos",
+        "fase": "Sólido",
+        "temperatura_c": "20",
+        "presion_bar": "0,65",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Rechazo sólido seco en Sijes / lavado en Alvarado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com Sijes"
+      },
+      {
+        "numero": 4,
+        "nombre": "Concentrado hacia disolución térmica",
+        "tipo": "proceso",
+        "origen_tag": "S-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            522,
+            240
+          ],
+          [
+            634,
+            240
+          ]
+        ],
+        "flag_pos": [
+          578,
+          240
+        ],
+        "especies": "Concentrado de tincal / borato",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "0,65",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t bórax"
+        },
+        "nota_tecnica": "Parte del concentrado de Sijes/Palpalá se despacha directo (HS 2528).",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 5,
+        "nombre": "Pulpa caliente de tetraborato",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "S-201",
+        "puntos": [
+          [
+            706,
+            240
+          ],
+          [
+            808,
+            240
+          ]
+        ],
+        "flag_pos": [
+          757,
+          240
+        ],
+        "especies": "Na2B4O7 (ac.) + lodos insolubles",
+        "fase": "Bifásico",
+        "temperatura_c": "92",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Solución saturada a 90-95 °C.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com Tincalayu"
+      },
+      {
+        "numero": 6,
+        "nombre": "Sobrenadante a filtro pulidor",
+        "tipo": "proceso",
+        "origen_tag": "S-201",
+        "destino_tag": "F-201",
+        "puntos": [
+          [
+            844,
+            280
+          ],
+          [
+            844,
+            475
+          ]
+        ],
+        "flag_pos": [
+          844,
+          378
+        ],
+        "especies": "Na2B4O7 (ac.) + finos residuales",
+        "fase": "Bifásico",
+        "temperatura_c": "88",
+        "presion_bar": "2,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Corriente clarificada hacia filtración fina.",
+        "fuente_id": "eu-bref-lvic-s",
+        "cita_ubicacion": "EU BREF LVIC-S"
+      },
+      {
+        "numero": 7,
+        "nombre": "Lodos lavados de espesador",
+        "tipo": "subproducto",
+        "origen_tag": "S-201",
+        "destino_tag": null,
+        "puntos": [
+          [
+            880,
+            220
+          ],
+          [
+            920,
+            220
+          ],
+          [
+            920,
+            162
+          ],
+          [
+            1672,
+            162
+          ]
+        ],
+        "flag_pos": [
+          1288,
+          162
+        ],
+        "especies": "Arcillas lavadas + NaCl/ganga",
+        "fase": "Bifásico",
+        "temperatura_c": "65",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Relaves espesados hacia disposición controlada.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 8,
+        "nombre": "Licor pulido hacia cristalizador",
+        "tipo": "proceso",
+        "origen_tag": "F-201",
+        "destino_tag": "C-301",
+        "puntos": [
+          [
+            880,
+            515
+          ],
+          [
+            962,
+            515
+          ],
+          [
+            962,
+            240
+          ],
+          [
+            994,
+            240
+          ]
+        ],
+        "flag_pos": [
+          962,
+          378
+        ],
+        "especies": "Na2B4O7 (ac.) clarificado",
+        "fase": "Líquido",
+        "temperatura_c": "85",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Solución saturada libre de sólidos.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 9,
+        "nombre": "Pulpa de cristales de bórax",
+        "tipo": "proceso",
+        "origen_tag": "C-301",
+        "destino_tag": "S-302",
+        "puntos": [
+          [
+            1066,
+            240
+          ],
+          [
+            1168,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1117,
+          240
+        ],
+        "especies": "Na2B4O7·10H2O / 5H2O (s) + licor",
+        "fase": "Bifásico",
+        "temperatura_c": "45",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Forma cristalina gobernada por temperatura de cristalización.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 10,
+        "nombre": "Reciclo de licor madre a disolución",
+        "tipo": "reciclo",
+        "origen_tag": "S-302",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            1204,
+            280
+          ],
+          [
+            1204,
+            650
+          ],
+          [
+            670,
+            650
+          ],
+          [
+            670,
+            280
+          ]
+        ],
+        "flag_pos": [
+          944,
+          650
+        ],
+        "especies": "Licor madre boratado",
+        "fase": "Líquido",
+        "temperatura_c": "45",
+        "presion_bar": "2,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Retorno cerrado hacia tanque de disolución térmica.",
+        "fuente_id": "eu-bref-lvic-s",
+        "cita_ubicacion": "EU BREF LVIC-S reciclo"
+      },
+      {
+        "numero": 11,
+        "nombre": "Bórax húmedo a secador",
+        "tipo": "proceso",
+        "origen_tag": "S-302",
+        "destino_tag": "D-401",
+        "puntos": [
+          [
+            1240,
+            240
+          ],
+          [
+            1354,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1297,
+          240
+        ],
+        "especies": "Cristales de bórax centrifugados",
+        "fase": "Sólido",
+        "temperatura_c": "45",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Torta cristalina hacia secado controlado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 12,
+        "nombre": "Bórax seco a clasificación",
+        "tipo": "proceso",
+        "origen_tag": "D-401",
+        "destino_tag": "G-401",
+        "puntos": [
+          [
+            1426,
+            240
+          ],
+          [
+            1528,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1477,
+          240
+        ],
+        "especies": "Na2B4O7·10H2O / 5H2O / Na2B4O7",
+        "fase": "Sólido",
+        "temperatura_c": "55",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t bórax"
+        },
+        "nota_tecnica": "Grados decahidratado, pentahidratado o anhidro fusionado.",
+        "fuente_id": "boratos-borax-ar-sitio",
+        "cita_ubicacion": "boraxargentina.com"
+      },
+      {
+        "numero": 13,
+        "nombre": "Bórax refinado y concentrados (HS 2840 / 2528)",
+        "tipo": "proceso",
+        "origen_tag": "G-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1600,
+            240
+          ],
+          [
+            1672,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1636,
+          240
+        ],
+        "especies": "Bórax refinado y boratos secos",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t bórax"
+        },
+        "nota_tecnica": "Despacho a industria del vidrio, esmaltes cerámicos, fertilizantes y exportación.",
+        "fuente_id": "boratos-uncomtrade-ar-2023",
+        "cita_ubicacion": "UN Comtrade HS 252890 (2023)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "bor2-vapor-r201",
+        "equipo_tag": "R-201",
+        "etiqueta": "Vapor 95 °C",
+        "direccion": "entrada",
+        "x": 670,
+        "y": 192,
+        "dx": 0,
+        "dy": -44
+      },
+      {
+        "id": "bor2-aire-d401",
+        "equipo_tag": "D-401",
+        "etiqueta": "Aire / GN",
+        "direccion": "entrada",
+        "x": 1390,
+        "y": 288,
+        "dx": 0,
+        "dy": 44
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "bor2-in-mineral",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Mineral crudo de borato (Puna)",
+        "formula": "Tincal / Hidroboracita / Ulexita",
+        "cantidad_masa": "170 kt mineral AR (USGS 2024)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Salares 3.800-4.100 msnm",
+        "corriente_num": 1,
+        "y": 220,
+        "nota": "Producción minera cruda total Argentina según USGS MCS 2025.",
+        "fuente_id": "boratos-usgs-mcs-2025-boron"
+      },
+      {
+        "id": "bor2-out-relaves",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Rechazo magnético y lodos lavados",
+        "formula": "Arcillas + ganga silícea",
+        "cantidad_masa": "s/d",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Insolubles minerales",
+        "corriente_num": 7,
+        "y": 210,
+        "nota": "Separación seca en Sijes y decantación en espesador.",
+        "fuente_id": "boratos-borax-ar-sitio"
+      },
+      {
+        "id": "bor2-out-borax",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Bórax refinado y concentrados",
+        "formula": "Na2B4O7·10H2O / 5H2O",
+        "cantidad_masa": "1,000 t / t bórax",
+        "cantidad_molar": "2,62 kmol / t decahidrato",
+        "fraccion_pureza": "HS 2840.19 / HS 2528",
+        "corriente_num": 13,
+        "y": 420,
+        "nota": "Exportaciones AR HS 2528.90: 94.232 t (USD 29,72 M) en 2023.",
+        "fuente_id": "boratos-uncomtrade-ar-2023"
+      }
+    ]
+  },
+  {
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "titulo": "PFD ISO 10628: Descascarado, blancheado HPS, aceite de maní y cogeneración con cáscara",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1.000 kg maní en caja seco (base EPA AP-42 Cap. 9.10.2.2)",
+    "resumen_tecnico": "Secado (<10% H2O), descascarado neumático con separación de cáscara biomasa, blancheado y selección óptica HPS (HS 1202.42), extracción mecánica y con hexano de aceite de maní (HS 1508) y caldera de cáscara para cogeneración al SADI.",
+    "nota_metodologica": "Operaciones unitarias de descascarado, blancheado y extracción de aceite basadas en US EPA AP-42 Cap. 9.10.2.2 y Cap. 9.11.1 + EU BREF FDM; cogeneración biomasa según EU BREF LCP y autorizaciones MEM (OC Bioenergía 10 MW y GTB 4 MW).",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "a1",
+        "titulo": "100 · Secado y descascarado",
+        "x": 232,
+        "y": 48,
+        "width": 450,
+        "height": 650
+      },
+      {
+        "area_id": "a2",
+        "titulo": "200 · Blancheado HPS y aceite (hexano)",
+        "x": 702,
+        "y": 48,
+        "width": 510,
+        "height": 650
+      },
+      {
+        "area_id": "a3",
+        "titulo": "300 · Cogeneración con cáscara (MEM)",
+        "x": 1232,
+        "y": 48,
+        "width": 416,
+        "height": 650
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "D-101",
+        "nombre": "Secadora de maní en caja",
+        "simbolo": "dryer_bed",
+        "area_id": "a1",
+        "x": 340,
+        "y": 240,
+        "temperatura_op": "40-50 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Humedad < 10% (control aflatoxina)",
+        "descripcion": "Prelimpieza de tierra/palos y secado mecánico suave hasta humedad < 10%.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2.2"
+      },
+      {
+        "tag": "M-102",
+        "nombre": "Descascaradora y zarandas",
+        "simbolo": "mill_gin",
+        "area_id": "a1",
+        "x": 560,
+        "y": 240,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Aspiración de cáscara liviana",
+        "descripcion": "Cestos descascaradores y mesas densimétricas que separan grano crudo y cáscara.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2.2"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Horno blancheador y peladora",
+        "simbolo": "dryer_bed",
+        "area_id": "a2",
+        "x": 820,
+        "y": 240,
+        "temperatura_op": "85-105 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "85-105 °C · remueve tegumento",
+        "descripcion": "Secado suave y pelado por fricción en rodillos de goma para desprender piel roja.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2.2"
+      },
+      {
+        "tag": "S-202",
+        "nombre": "Selectora óptica HPS",
+        "simbolo": "separator",
+        "area_id": "a2",
+        "x": 1080,
+        "y": 240,
+        "temperatura_op": "25 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Clasifica grado HPS (HS 1202.42)",
+        "descripcion": "Cámaras bicromáticas separan grano blancheado confitero del descarte oleaginoso.",
+        "fuente_id": "mani-agd-web-2026",
+        "cita_ubicacion": "agd.com.ar Planta Alejandro Roca"
+      },
+      {
+        "tag": "E-203",
+        "nombre": "Prensa expeller y extractor hexano",
+        "simbolo": "extractor",
+        "area_id": "a2",
+        "x": 840,
+        "y": 500,
+        "temperatura_op": "60-68 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Extracción con hexano 60-68 °C",
+        "descripcion": "Prensado mecánico y lixiviación continua con hexano en circuito cerrado.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1"
+      },
+      {
+        "tag": "T-204",
+        "nombre": "Destilador miscela y refinería",
+        "simbolo": "column",
+        "area_id": "a2",
+        "x": 1100,
+        "y": 500,
+        "temperatura_op": "80-110 °C",
+        "presion_op": "0,4-1 bar",
+        "reaccion": null,
+        "condicion_critica": "Recicla hexano · aceite HS 1508",
+        "descripcion": "Evaporación de miscela al vacío y desolventizador-tostador con reciclo de hexano.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1"
+      },
+      {
+        "tag": "F-301",
+        "nombre": "Caldera biomasa cáscara maní",
+        "simbolo": "furnace",
+        "area_id": "a3",
+        "x": 1350,
+        "y": 240,
+        "temperatura_op": "850-950 °C",
+        "presion_op": "40-65 bar",
+        "reaccion": "Cáscara + O2 -> CO2 + H2O + Vapor",
+        "condicion_critica": "Combustión cáscara (240 t/d OC Bio)",
+        "descripcion": "Caldera acuotubular de biomasa alimentada con cáscara seca de maní.",
+        "fuente_id": "mani-boletin-oficial-mem-2018",
+        "cita_ubicacion": "ENRE Res. 140/2018 + Disp. SEE 10/2018"
+      },
+      {
+        "tag": "K-302",
+        "nombre": "Turbogenerador vapor (SADI)",
+        "simbolo": "compressor",
+        "area_id": "a3",
+        "x": 1550,
+        "y": 240,
+        "temperatura_op": "450 °C",
+        "presion_op": "40 bar",
+        "reaccion": null,
+        "condicion_critica": "10 MW (OC Bio) · 4 MW (GTB)",
+        "descripcion": "Turbina de vapor y generador sincronizado con red EPEC / SADI.",
+        "fuente_id": "mani-boletin-oficial-mem-2018",
+        "cita_ubicacion": "ENRE Res. 140/2018 + Disp. SEE 10/2018"
+      },
+      {
+        "tag": "C-303",
+        "nombre": "Ciclón y filtro de cenizas",
+        "simbolo": "filter_baghouse",
+        "area_id": "a3",
+        "x": 1450,
+        "y": 500,
+        "temperatura_op": "160-190 °C",
+        "presion_op": "1 bar",
+        "reaccion": null,
+        "condicion_critica": "Abatimiento MP y recuperación ceniza",
+        "descripcion": "Separación de material particulado y recolección de ceniza para bio-ladrillos.",
+        "fuente_id": "mani-prodeman-web-2026",
+        "cita_ubicacion": "prodeman.com Economía Circular"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Maní en caja de cosecha",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "D-101",
+        "puntos": [
+          [
+            210,
+            240
+          ],
+          [
+            340,
+            240
+          ]
+        ],
+        "flag_pos": [
+          275,
+          240
+        ],
+        "especies": "Arachis hypogaea en caja (12-20% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Ingreso de cosecha desde Córdoba y La Pampa.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2"
+      },
+      {
+        "numero": 2,
+        "nombre": "Maní en caja seco",
+        "tipo": "proceso",
+        "origen_tag": "D-101",
+        "destino_tag": "M-102",
+        "puntos": [
+          [
+            340,
+            240
+          ],
+          [
+            560,
+            240
+          ]
+        ],
+        "flag_pos": [
+          450,
+          240
+        ],
+        "especies": "Maní en vaina (<10% H2O)",
+        "fase": "Sólido",
+        "temperatura_c": "40",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1000,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Base de cálculo seca estabilizada.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2"
+      },
+      {
+        "numero": 3,
+        "nombre": "Grano de maní crudo",
+        "tipo": "proceso",
+        "origen_tag": "M-102",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            560,
+            240
+          ],
+          [
+            820,
+            240
+          ]
+        ],
+        "flag_pos": [
+          690,
+          240
+        ],
+        "especies": "Grano crudo con piel roja",
+        "fase": "Sólido",
+        "temperatura_c": "30",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Fracción kernel calibrada en mesas densimétricas.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2"
+      },
+      {
+        "numero": 4,
+        "nombre": "Grano pelado tibio",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "S-202",
+        "puntos": [
+          [
+            820,
+            240
+          ],
+          [
+            1080,
+            240
+          ]
+        ],
+        "flag_pos": [
+          950,
+          240
+        ],
+        "especies": "Grano blancheado sin tegumento",
+        "fase": "Sólido",
+        "temperatura_c": "45",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Alimentación a selección óptica bicromática.",
+        "fuente_id": "mani-epa-ap42-91022",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2"
+      },
+      {
+        "numero": 5,
+        "nombre": "Maní blancheado HPS (HS 1202.42)",
+        "tipo": "proceso",
+        "origen_tag": "S-202",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1080,
+            240
+          ],
+          [
+            1080,
+            110
+          ],
+          [
+            1670,
+            110
+          ]
+        ],
+        "flag_pos": [
+          1375,
+          110
+        ],
+        "especies": "Maní confitería y blancheado de exportación",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Producto principal exportable bajo partida HS 1202.42.",
+        "fuente_id": "mani-agd-web-2026",
+        "cita_ubicacion": "agd.com.ar + UN Comtrade HS 1202.42"
+      },
+      {
+        "numero": 6,
+        "nombre": "Descarte y grano oleaginoso",
+        "tipo": "subproducto",
+        "origen_tag": "S-202",
+        "destino_tag": "E-203",
+        "puntos": [
+          [
+            1080,
+            240
+          ],
+          [
+            960,
+            380
+          ],
+          [
+            840,
+            380
+          ],
+          [
+            840,
+            500
+          ]
+        ],
+        "flag_pos": [
+          900,
+          380
+        ],
+        "especies": "Maní partido / rechazo óptico (~45-50% lípidos)",
+        "fase": "Sólido",
+        "temperatura_c": "35",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Alimentación a prensado expeller y extractor con hexano.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1"
+      },
+      {
+        "numero": 7,
+        "nombre": "Miscela aceite-hexano",
+        "tipo": "proceso",
+        "origen_tag": "E-203",
+        "destino_tag": "T-204",
+        "puntos": [
+          [
+            840,
+            500
+          ],
+          [
+            1100,
+            500
+          ]
+        ],
+        "flag_pos": [
+          970,
+          500
+        ],
+        "especies": "Trioleína + hexano (C6H14)",
+        "fase": "Líquido",
+        "temperatura_c": "65",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Corriente líquida hacia columna destiladora y desolventizador.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1"
+      },
+      {
+        "numero": 8,
+        "nombre": "Cáscara de maní biomasa",
+        "tipo": "subproducto",
+        "origen_tag": "M-102",
+        "destino_tag": "F-301",
+        "puntos": [
+          [
+            560,
+            240
+          ],
+          [
+            560,
+            145
+          ],
+          [
+            1350,
+            145
+          ],
+          [
+            1350,
+            240
+          ]
+        ],
+        "flag_pos": [
+          955,
+          145
+        ],
+        "especies": "Cáscara celulósica-lignínica seca",
+        "fase": "Sólido",
+        "temperatura_c": "30",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Combustible renovable en OC Bioenergía (240 t/d) y GTB (100 t/d).",
+        "fuente_id": "mani-prodeman-web-2026",
+        "cita_ubicacion": "prodeman.com + lorenzati.com"
+      },
+      {
+        "numero": 9,
+        "nombre": "Hexano en reciclo cerrado",
+        "tipo": "reciclo",
+        "origen_tag": "T-204",
+        "destino_tag": "E-203",
+        "puntos": [
+          [
+            1100,
+            500
+          ],
+          [
+            1100,
+            620
+          ],
+          [
+            840,
+            620
+          ],
+          [
+            840,
+            500
+          ]
+        ],
+        "flag_pos": [
+          970,
+          620
+        ],
+        "especies": "C6H14 condensado",
+        "fase": "Líquido",
+        "temperatura_c": "45",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Lazo cerrado de recuperación de solvente con reposición mínima.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1"
+      },
+      {
+        "numero": 10,
+        "nombre": "Expeller y harina proteica",
+        "tipo": "subproducto",
+        "origen_tag": "E-203",
+        "destino_tag": null,
+        "puntos": [
+          [
+            840,
+            500
+          ],
+          [
+            840,
+            660
+          ],
+          [
+            1670,
+            660
+          ]
+        ],
+        "flag_pos": [
+          1255,
+          660
+        ],
+        "especies": "Torta desgrasada proteica",
+        "fase": "Sólido",
+        "temperatura_c": "85",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Coproducto destinado a nutrición animal y formulación proteica.",
+        "fuente_id": "epa-ap42-ch9-oil",
+        "cita_ubicacion": "US EPA AP-42 Cap. 9.11.1"
+      },
+      {
+        "numero": 11,
+        "nombre": "Aceite de maní (HS 1508)",
+        "tipo": "proceso",
+        "origen_tag": "T-204",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1100,
+            500
+          ],
+          [
+            1200,
+            500
+          ],
+          [
+            1200,
+            595
+          ],
+          [
+            1670,
+            595
+          ]
+        ],
+        "flag_pos": [
+          1435,
+          595
+        ],
+        "especies": "Aceite crudo/refinado rico en oleico",
+        "fase": "Líquido",
+        "temperatura_c": "40",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/t"
+        },
+        "nota_tecnica": "Aceite de maní bruto y refinado (HS 1508.10 / 1508.90).",
+        "fuente_id": "mani-agd-web-2026",
+        "cita_ubicacion": "agd.com.ar + UN Comtrade HS 1508"
+      },
+      {
+        "numero": 12,
+        "nombre": "Vapor sobrecalentado biomasa",
+        "tipo": "proceso",
+        "origen_tag": "F-301",
+        "destino_tag": "K-302",
+        "puntos": [
+          [
+            1350,
+            240
+          ],
+          [
+            1550,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1450,
+          240
+        ],
+        "especies": "H2O (vapor HP)",
+        "fase": "Gas",
+        "temperatura_c": "450",
+        "presion_bar": "40",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/h"
+        },
+        "nota_tecnica": "Vapor generado en caldera de cáscara hacia turbina de vapor.",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU JRC BREF LCP"
+      },
+      {
+        "numero": 13,
+        "nombre": "Gases de combustión + ceniza",
+        "tipo": "emision",
+        "origen_tag": "F-301",
+        "destino_tag": "C-303",
+        "puntos": [
+          [
+            1350,
+            240
+          ],
+          [
+            1350,
+            500
+          ],
+          [
+            1450,
+            500
+          ]
+        ],
+        "flag_pos": [
+          1350,
+          370
+        ],
+        "especies": "CO2, H2O, N2 y cenizas volantes",
+        "fase": "Gas",
+        "temperatura_c": "185",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/h"
+        },
+        "nota_tecnica": "Corriente de humos hacia ciclón y filtro de mangas.",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU JRC BREF LCP"
+      },
+      {
+        "numero": 14,
+        "nombre": "Vapor de extracción a proceso",
+        "tipo": "reciclo",
+        "origen_tag": "K-302",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            1550,
+            240
+          ],
+          [
+            1550,
+            75
+          ],
+          [
+            820,
+            75
+          ],
+          [
+            820,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1185,
+          75
+        ],
+        "especies": "Vapor LP de proceso",
+        "fase": "Gas",
+        "temperatura_c": "140",
+        "presion_bar": "3,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/h"
+        },
+        "nota_tecnica": "Integración térmica entre cogeneración y planta de proceso.",
+        "fuente_id": "eu-bref-lcp-2017",
+        "cita_ubicacion": "EU JRC BREF LCP"
+      },
+      {
+        "numero": 15,
+        "nombre": "Electricidad renovable al SADI",
+        "tipo": "subproducto",
+        "origen_tag": "K-302",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1550,
+            240
+          ],
+          [
+            1670,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1610,
+          240
+        ],
+        "especies": "Potencia eléctrica (MW)",
+        "fase": "Gas",
+        "temperatura_c": null,
+        "presion_bar": null,
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "MWh"
+        },
+        "nota_tecnica": "Inyección MEM: 10 MW OC Bioenergía y 4 MW GTB.",
+        "fuente_id": "mani-boletin-oficial-mem-2018",
+        "cita_ubicacion": "ENRE Res. 140/2018 + Disp. SEE 10/2018"
+      },
+      {
+        "numero": 16,
+        "nombre": "Gases limpios y ceniza mineral",
+        "tipo": "emision",
+        "origen_tag": "C-303",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1450,
+            500
+          ],
+          [
+            1670,
+            500
+          ]
+        ],
+        "flag_pos": [
+          1560,
+          500
+        ],
+        "especies": "CO2 biogénico + cenizas valorizables",
+        "fase": "Bifásico",
+        "temperatura_c": "155",
+        "presion_bar": "1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/h"
+        },
+        "nota_tecnica": "Emisión depurada; ceniza reutilizada en bloques en Prodeman.",
+        "fuente_id": "mani-prodeman-web-2026",
+        "cita_ubicacion": "prodeman.com Economía Circular"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "s-aire-caliente",
+        "equipo_tag": "D-101",
+        "etiqueta": "Aire secado",
+        "direccion": "entrada",
+        "x": 340,
+        "y": 170,
+        "dx": 0,
+        "dy": 40
+      },
+      {
+        "id": "s-hexano-makeup",
+        "equipo_tag": "E-203",
+        "etiqueta": "Hexano reposición",
+        "direccion": "entrada",
+        "x": 770,
+        "y": 500,
+        "dx": 45,
+        "dy": 0
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-mani-caja",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Maní en caja (Córdoba / La Pampa)",
+        "formula": "Arachis hypogaea",
+        "cantidad_masa": "Base 1.000 kg secos",
+        "cantidad_molar": null,
+        "fraccion_pureza": "H2O < 10% post-secado",
+        "corriente_num": 1,
+        "y": 240,
+        "nota": "Producción primaria de Córdoba y La Pampa.",
+        "fuente_id": "sagyp-estimaciones-2026-03"
+      },
+      {
+        "id": "lb-mani-hps",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Maní blancheado / HPS",
+        "formula": "HS 1202.42",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Grado confitería",
+        "corriente_num": 5,
+        "y": 110,
+        "nota": "Principal bien exportable del complejo.",
+        "fuente_id": "mani-agd-web-2026"
+      },
+      {
+        "id": "lb-mani-electricidad",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Energía eléctrica renovable (SADI)",
+        "formula": "10 MW + 4 MW MEM",
+        "cantidad_masa": "14 MW instalados (2 plantas)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Biomasa cáscara",
+        "corriente_num": 15,
+        "y": 240,
+        "nota": "OC Bioenergía (10 MW) y GTB (4 MW nominales).",
+        "fuente_id": "mani-boletin-oficial-mem-2018"
+      },
+      {
+        "id": "lb-mani-aceite",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Aceite de maní",
+        "formula": "HS 1508",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Crudo y refinado",
+        "corriente_num": 11,
+        "y": 595,
+        "nota": "Extracción mecánica + hexano.",
+        "fuente_id": "epa-ap42-ch9-oil"
+      },
+      {
+        "id": "lb-mani-expeller",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Expeller y harina proteica",
+        "formula": "Proteína vegetal",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Subproducto molienda",
+        "corriente_num": 10,
+        "y": 660,
+        "nota": "Fracción desgrasada para alimentación animal.",
+        "fuente_id": "epa-ap42-ch9-oil"
+      }
+    ]
   }
 ]

@@ -6,7 +6,7 @@
   "hash_raw": "sha256:31afdfe5983b6d7648eba1eafc7a5a8fe3c591abdca4b17c311c08c75d361e92",
   "total_provincias": 24,
   "total_departamentos": 527,
-  "total_bytes": 524842,
+  "total_bytes": 524836,
   "provincias": {
     "10": {
       "departamentos": 16,
@@ -16,9 +16,9 @@
     },
     "14": {
       "departamentos": 26,
-      "activos": 4,
-      "bytes": 29726,
-      "hash": "sha256:779864bcf10d26e8e5e1964ce9e26cfaa6a7d813b75bc69227cd92457084f2a3"
+      "activos": 5,
+      "bytes": 29725,
+      "hash": "sha256:0ce72e185cc50d30986484602b7dddaf754b75d80ce17731591cd9720a927d20"
     },
     "18": {
       "departamentos": 25,
@@ -52,15 +52,15 @@
     },
     "38": {
       "departamentos": 16,
-      "activos": 2,
-      "bytes": 16101,
-      "hash": "sha256:f4ee46fae19d105ac09b3df64c67c9b6990ed7c5b295e8de9e66be62fb6447ce"
+      "activos": 3,
+      "bytes": 16100,
+      "hash": "sha256:b712007669453bb1f8c11facec37a270b9887bd5c11ab93b1084278b29b575ee"
     },
     "42": {
       "departamentos": 22,
-      "activos": 2,
-      "bytes": 9576,
-      "hash": "sha256:975e8bbf4732d6f940893dbadeb6acf75a4776f9bbaba2847f42c6b57cc99476"
+      "activos": 3,
+      "bytes": 9575,
+      "hash": "sha256:b510cf071e09b593e3ec6646c8a6786dd5fc5d68b8373221a1cf95c2b5de5629"
     },
     "46": {
       "departamentos": 18,
@@ -88,15 +88,15 @@
     },
     "62": {
       "departamentos": 13,
-      "activos": 1,
-      "bytes": 13456,
-      "hash": "sha256:42a3dd13682fcea494cf86bd918707747b869d1b3dbdcb914defbd8cbfc3d6a6"
+      "activos": 2,
+      "bytes": 13455,
+      "hash": "sha256:0a113b7190f7e743d7a8eca520fde6c740bbd927c843e800d12fe26043b6295d"
     },
     "66": {
       "departamentos": 23,
-      "activos": 3,
-      "bytes": 30393,
-      "hash": "sha256:cef0b7f1a6be27d3b0d37c3d8bfb243536cb2a8a76aaa46107cdedbf8ac5f388"
+      "activos": 5,
+      "bytes": 30391,
+      "hash": "sha256:b9ee203b1881dd8400030fcb8176b76e8b1d5733892e819e854c571f1c9cea75"
     },
     "70": {
       "departamentos": 19,

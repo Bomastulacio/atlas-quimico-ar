@@ -2230,5 +2230,203 @@
       "cita_ubicacion": "Polo Químico de Río Tercero (Depto. Tercero Arriba, Córdoba): Petroquímica Río Tercero S.A. y Atanor S.C.A.",
       "confianza": "alta"
     }
+  },
+  {
+    "relacion_id": "jugos-pz-general-roca",
+    "producto_id": "jugos-alto-valle-aromas",
+    "provincia_id": "62",
+    "departamento_id": "62042",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-sa-web-2026",
+      "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+      "url": "https://jugossa.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+      "cita_ubicacion": "jugossa.com (Av. Bartolo Luis Pasín 2100, Villa Regina, Depto. General Roca, Río Negro)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "jugos-pz-confluencia",
+    "producto_id": "jugos-alto-valle-aromas",
+    "provincia_id": "58",
+    "departamento_id": "58035",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-mono-azul-web-2026",
+      "fuente": "Portal institucional Moño Azul S.A.C.I. y A. (Villa Regina y Vista Alegre Norte)",
+      "url": "https://www.mazul.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:7269c00412e98cbc9102580bc9dbbb0d8c723f9aeb589f427de599bcf3e2fde6",
+      "cita_ubicacion": "Vista Alegre Norte, Depto. Confluencia, Neuquén (mazul.com.ar)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "boratos-zona-rosario-lerma",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "66",
+    "departamento_id": "66147",
+    "es_dominante": true,
+    "rol_en_cadena": "sintesis",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Plantas de ácido bórico y fusión en Campo Quijano",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "boratos-zona-los-andes",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "66",
+    "departamento_id": "66105",
+    "es_dominante": true,
+    "rol_en_cadena": "extraccion",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Yacimientos Tincalayu, Sijes, Sol de Mañana y Olacapato",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "boratos-zona-salta-capital",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "66",
+    "departamento_id": "66028",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-ulex-sitio",
+      "fuente": "Ulex S.A. — Yacimiento Sol de Mañana (Sijes) y Planta Alvarado",
+      "url": "https://www.ulex.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9eb457ecdc3f7da43d34b727c8da05d88321a20073ca0dec7a65c08975bf4ad2",
+      "cita_ubicacion": "Planta Industrial Estación Alvarado (Ulex S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "boratos-zona-susques",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "38",
+    "departamento_id": "38084",
+    "es_dominante": false,
+    "rol_en_cadena": "extraccion",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Yacimiento El Porvenir en Salar de Cauchari (Susques)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "boratos-zona-palpala",
+    "producto_id": "boratos-acido-borico",
+    "provincia_id": "38",
+    "departamento_id": "38042",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "boratos-jujuy-pba-2024",
+      "fuente": "Boletín Oficial de Jujuy — Procesadora de Boratos Argentinos S.A. (Palpalá)",
+      "url": "https://boletinoficial.jujuy.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:767e01f1d431953511b42f5f398b96072c4ea45e606d219b7d7787d923d35844",
+      "cita_ubicacion": "Planta industrial Río Blanco / Palpalá RP 1 Km 12,5",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "mani-zona-14056-juarez-celman",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "departamento_id": "14056",
+    "es_dominante": true,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-agd-web-2026",
+      "fuente": "Complejos Industriales General Deheza y Alejandro Roca (AGD)",
+      "url": "https://www.agd.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0f064b3843c555656044c4a5d6f064dff5f6e4e7dc0bf8f5dd59123cf17d018c",
+      "cita_ubicacion": "Complejos General Deheza y Alejandro Roca + Prodeman General Cabrera",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "mani-zona-14042-general-san-martin",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "departamento_id": "14042",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-lorenzati-web-2026",
+      "fuente": "Portal institucional Lorenzati, Ruetsch y Cía. S.A. y GTB",
+      "url": "https://www.lorenzati.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:534250a9ed97b8328208188c11ba4c19561fd79bb4825115618ec806f8a9721e",
+      "cita_ubicacion": "Ticino (Lorenzati, Ruetsch y GTB) y Pasco (Manisel S.A.)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "mani-zona-14161-tercero-arriba",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "14",
+    "departamento_id": "14161",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025: operaciones de maní en Dalmacio Vélez Sarsfield",
+      "confianza": "alta"
+    }
+  },
+  {
+    "relacion_id": "mani-zona-42105-maraco",
+    "producto_id": "mani-aceite-cogeneracion",
+    "provincia_id": "42",
+    "departamento_id": "42105",
+    "es_dominante": false,
+    "rol_en_cadena": "procesamiento",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-cam-web-2026",
+      "fuente": "Cámara Argentina del Maní (CAM) — Padrón sectorial y plantas exportadoras",
+      "url": "https://camaradelmani.org.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9db56c30d6536c53b50292c6733e8e1d3e4b02d36b993539555730e7e7dbafdd",
+      "cita_ubicacion": "pelayosa.com.ar (General Pico, Maracó, La Pampa) + tostadero La Orquídea",
+      "confianza": "alta"
+    }
   }
 ]

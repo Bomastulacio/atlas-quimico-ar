@@ -5827,5 +5827,848 @@
       "cita_ubicacion": "albaugh.com",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "jugos-u-jugos-sa-concentrado",
+    "planta_id": "jugos-planta-jugos-sa-regina",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Línea de concentrados 70 °Brix y recuperación de aromas",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1600,
+      "unidad": "t/día fruta",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "jugos-sa-web-2026",
+        "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+        "url": "https://jugossa.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+        "cita_ubicacion": "jugossa.com (molienda 1.600-1.800 t/día de fruta)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-sa-web-2026",
+      "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+      "url": "https://jugossa.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+      "cita_ubicacion": "jugossa.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-jugos-sa-sidra",
+    "planta_id": "jugos-planta-jugos-sa-regina",
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Línea de sidra base y envasada en origen",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-sa-web-2026",
+      "fuente": "Portal institucional Jugos S.A. (Planta Parque Industrial Villa Regina)",
+      "url": "https://jugossa.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:11d934bd416d6d64ae9c768e0b2238327e690f89b4b2b200f0e1751a82ca4670",
+      "cita_ubicacion": "jugossa.com (elaboración de sidras en origen)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-natural-juice-concentrado",
+    "planta_id": "jugos-planta-natural-juice-roca",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Tren de ultrafiltración, aromas y evaporación 70 °Brix",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 800,
+      "unidad": "t/día fruta",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "jugos-natural-juice-web-2026",
+        "fuente": "Portal institucional Natural Juice S.A. (Planta RN 22 Km 1171, General Roca)",
+        "url": "https://naturaljuice.com.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:0189e4f936c69bf160192720911d28539601259aa7f94929013799d9eb2f2dd0",
+        "cita_ubicacion": "naturaljuice.com.ar (~800 t/día)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-natural-juice-web-2026",
+      "fuente": "Portal institucional Natural Juice S.A. (Planta RN 22 Km 1171, General Roca)",
+      "url": "https://naturaljuice.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0189e4f936c69bf160192720911d28539601259aa7f94929013799d9eb2f2dd0",
+      "cita_ubicacion": "naturaljuice.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-pura-frutta-nfc",
+    "planta_id": "jugos-planta-pura-frutta-regina",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Prensado en frío y envasado aséptico NFC",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 24000,
+      "unidad": "m³/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "jugos-pura-frutta-web-2026",
+        "fuente": "Portal institucional Pura Frutta (Patagonia Beverage S.R.L., Villa Regina)",
+        "url": "https://purafrutta.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:4fd52d5e8fb44dab924f37d7fa99e36ad4d6a24721268f043b6cbd71d46e84d9",
+        "cita_ubicacion": "purafrutta.com (24 millones L/año = 24.000 m³/año)",
+        "confianza": "media"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-pura-frutta-web-2026",
+      "fuente": "Portal institucional Pura Frutta (Patagonia Beverage S.R.L., Villa Regina)",
+      "url": "https://purafrutta.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:4fd52d5e8fb44dab924f37d7fa99e36ad4d6a24721268f043b6cbd71d46e84d9",
+      "cita_ubicacion": "purafrutta.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-saenz-briones-sidra",
+    "planta_id": "jugos-planta-saenz-briones-allen",
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Bodega de fermentación alcohólica y envasado de sidra",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m³/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ccu-ar-institucional",
+      "fuente": "Portal institucional CCU Argentina (Compañía Industrial Cervecera S.A.)",
+      "url": "https://www.ccu.com.ar/",
+      "fecha_descarga": "2026-12-15",
+      "hash": "sha256:0d09301b1bc252aac0bd5c81fd7b4bae526dcbcfd5d802264f8ab7a0d2da8ff6",
+      "cita_ubicacion": "ccu.com.ar (planta sidrera Sáenz Briones en Allen)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-kleppe-cipolletti",
+    "planta_id": "jugos-planta-kleppe-cipolletti",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Acondicionamiento frigorífico y fruta de industria (Cipolletti)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-kleppe-web-2026",
+      "fuente": "Portal institucional Kleppe S.A. (Cipolletti, Alto Valle de Río Negro)",
+      "url": "https://www.kleppe.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:69312a55104f6773e1b16fc7fa53a690ca18e4da6440633c1a020806e86c97fb",
+      "cita_ubicacion": "kleppe.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-mono-azul-regina",
+    "planta_id": "jugos-planta-mono-azul-regina",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Frigorífico y suministro de fruta para jugos NFC y concentrados (Villa Regina)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-mono-azul-web-2026",
+      "fuente": "Portal institucional Moño Azul S.A.C.I. y A. (Villa Regina y Vista Alegre Norte)",
+      "url": "https://www.mazul.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:7269c00412e98cbc9102580bc9dbbb0d8c723f9aeb589f427de599bcf3e2fde6",
+      "cita_ubicacion": "mazul.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "jugos-u-mono-azul-vista-alegre",
+    "planta_id": "jugos-planta-mono-azul-vista-alegre",
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre_unidad": "Empaque y conservación frigorífica de fruta del valle neuquino (Vista Alegre Norte)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "jugos-mono-azul-web-2026",
+      "fuente": "Portal institucional Moño Azul S.A.C.I. y A. (Villa Regina y Vista Alegre Norte)",
+      "url": "https://www.mazul.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:7269c00412e98cbc9102580bc9dbbb0d8c723f9aeb589f427de599bcf3e2fde6",
+      "cita_ubicacion": "mazul.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-borax-quijano-h3bo3",
+    "planta_id": "borax-campo-quijano",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Planta de ácido bórico Campo Quijano",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Planta de ácido bórico Campo Quijano",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-borax-quijano-fusion",
+    "planta_id": "borax-campo-quijano",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Planta de fusión y bórax anhidro Campo Quijano",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Planta de fusión Campo Quijano",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-borax-tincalayu",
+    "planta_id": "borax-tincalayu",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Mina de tincal y planta de bórax deca/pentahidratado",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Tincalayu, Salar del Hombre Muerto",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-borax-sijes",
+    "planta_id": "borax-sijes",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Planta de concentración magnética seca Sijes",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Concentrador magnético Sijes",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-borax-porvenir",
+    "planta_id": "borax-porvenir",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Extracción de ulexita El Porvenir (Cauchari)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Yacimiento El Porvenir, Susques",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-mlasa-quijano",
+    "planta_id": "mlasa-campo-quijano",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Línea de síntesis y cristalización de ácido bórico",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 36000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "boratos-mandes-sitio",
+        "fuente": "Manufacturas Los Andes S.A. — Planta de ácido bórico Campo Quijano / Olacapato",
+        "url": "https://www.mandes.com.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:570e2c495ebcb7f015df9b7f5b87e1561c18eaad409f7aed444094fab709d9f6",
+        "cita_ubicacion": "Capacidad declarada 36.000 t/año H3BO3",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-mandes-sitio",
+      "fuente": "Manufacturas Los Andes S.A. — Planta de ácido bórico Campo Quijano / Olacapato",
+      "url": "https://www.mandes.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:570e2c495ebcb7f015df9b7f5b87e1561c18eaad409f7aed444094fab709d9f6",
+      "cita_ubicacion": "Manufacturas Los Andes Campo Quijano",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-msr-olacapato",
+    "planta_id": "msr-olacapato",
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Beneficio de boratos y planta modular cautiva de H2SO4 (50 t/d)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 60000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "boratos-santarita-sitio",
+        "fuente": "Minera Santa Rita S.R.L. (MSR) — Boratos y plantas de H2SO4 en Olacapato y Palpalá",
+        "url": "https://www.santaritasrl.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:1a3c3c51556afabb1391307390d5ef34a2536eab38725b3d48aa67e14665a211",
+        "cita_ubicacion": "Extracción boratos ~60.000 t/año",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-santarita-sitio",
+      "fuente": "Minera Santa Rita S.R.L. (MSR) — Boratos y plantas de H2SO4 en Olacapato y Palpalá",
+      "url": "https://www.santaritasrl.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1a3c3c51556afabb1391307390d5ef34a2536eab38725b3d48aa67e14665a211",
+      "cita_ubicacion": "Complejo Olacapato RN 51 Km 212",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-ulex-sol",
+    "planta_id": "ulex-sol-de-manana",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Extracción de hidroboracita y colemanita Sol de Mañana",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-ulex-sitio",
+      "fuente": "Ulex S.A. — Yacimiento Sol de Mañana (Sijes) y Planta Alvarado",
+      "url": "https://www.ulex.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9eb457ecdc3f7da43d34b727c8da05d88321a20073ca0dec7a65c08975bf4ad2",
+      "cita_ubicacion": "Mina Sol de Mañana, Sijes",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-ulex-alvarado",
+    "planta_id": "ulex-planta-alvarado",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Trituración, lavado, secado y clasificación Alvarado",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-ulex-sitio",
+      "fuente": "Ulex S.A. — Yacimiento Sol de Mañana (Sijes) y Planta Alvarado",
+      "url": "https://www.ulex.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9eb457ecdc3f7da43d34b727c8da05d88321a20073ca0dec7a65c08975bf4ad2",
+      "cita_ubicacion": "Planta Alvarado, Salta Capital",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "boratos-u-pba-palpala",
+    "planta_id": "pba-rio-blanco-palpala",
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre_unidad": "Deshidratación, molienda y embolsado de ulexita",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "boratos-jujuy-pba-2024",
+      "fuente": "Boletín Oficial de Jujuy — Procesadora de Boratos Argentinos S.A. (Palpalá)",
+      "url": "https://boletinoficial.jujuy.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:767e01f1d431953511b42f5f398b96072c4ea45e606d219b7d7787d923d35844",
+      "cita_ubicacion": "Planta RP 1 Km 12,5 Palpalá",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-agd-deheza",
+    "planta_id": "agd-general-deheza-mani",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Descascarado HPS y extracción de aceite Reflex (General Deheza)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 600,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-agd-web-2026",
+        "fuente": "Complejos Industriales General Deheza y Alejandro Roca (AGD)",
+        "url": "https://www.agd.com.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:0f064b3843c555656044c4a5d6f064dff5f6e4e7dc0bf8f5dd59123cf17d018c",
+        "cita_ubicacion": "agd.com.ar planta maní General Deheza",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-agd-web-2026",
+      "fuente": "Complejos Industriales General Deheza y Alejandro Roca (AGD)",
+      "url": "https://www.agd.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0f064b3843c555656044c4a5d6f064dff5f6e4e7dc0bf8f5dd59123cf17d018c",
+      "cita_ubicacion": "agd.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-agd-aroca",
+    "planta_id": "agd-alejandro-roca-mani",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Descascarado y blancheado Alejandro Roca (AGD)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 600,
+      "unidad": "t/día",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-agd-web-2026",
+        "fuente": "Complejos Industriales General Deheza y Alejandro Roca (AGD)",
+        "url": "https://www.agd.com.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:0f064b3843c555656044c4a5d6f064dff5f6e4e7dc0bf8f5dd59123cf17d018c",
+        "cita_ubicacion": "agd.com.ar Planta Maní Alejandro Roca",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-agd-web-2026",
+      "fuente": "Complejos Industriales General Deheza y Alejandro Roca (AGD)",
+      "url": "https://www.agd.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:0f064b3843c555656044c4a5d6f064dff5f6e4e7dc0bf8f5dd59123cf17d018c",
+      "cita_ubicacion": "agd.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-prodeman-cabrera",
+    "planta_id": "prodeman-general-cabrera",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Descascarado, blancheado y elaboración de derivados (Prodeman)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 150000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-prodeman-web-2026",
+        "fuente": "Portal institucional Prodeman S.A. y Central de Bioenergía",
+        "url": "https://www.prodeman.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:bbea28cb62a5824484352fc775a4d8a2cf2d856f48c32ca681ac4f8cf4f37836",
+        "cita_ubicacion": "prodeman.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-prodeman-web-2026",
+      "fuente": "Portal institucional Prodeman S.A. y Central de Bioenergía",
+      "url": "https://www.prodeman.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:bbea28cb62a5824484352fc775a4d8a2cf2d856f48c32ca681ac4f8cf4f37836",
+      "cita_ubicacion": "prodeman.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-ocbio-cabrera",
+    "planta_id": "oc-bioenergia-general-cabrera",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Caldera y turbogenerador biomasa cáscara de maní (OC Bioenergía)",
+    "rol_unidad": "servicios",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 10,
+      "unidad": "MW",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-boletin-oficial-mem-2018",
+        "fuente": "Habilitaciones MEM Biomasa: ENRE Res. 140/2018 (OC Bioenergía) y Disp. SEE 10/2018 (GTB)",
+        "url": "https://www.boletinoficial.gob.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+        "cita_ubicacion": "ENRE Res. 140/2018",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-boletin-oficial-mem-2018",
+      "fuente": "Habilitaciones MEM Biomasa: ENRE Res. 140/2018 (OC Bioenergía) y Disp. SEE 10/2018 (GTB)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "ENRE Res. 140/2018",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-lorenzati-ticino",
+    "planta_id": "lorenzati-ruetsch-ticino",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Descascarado, blancheado y extracción de aceite (Lorenzati)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-lorenzati-web-2026",
+      "fuente": "Portal institucional Lorenzati, Ruetsch y Cía. S.A. y GTB",
+      "url": "https://www.lorenzati.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:534250a9ed97b8328208188c11ba4c19561fd79bb4825115618ec806f8a9721e",
+      "cita_ubicacion": "lorenzati.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-gtb-ticino",
+    "planta_id": "gtb-ticino-biomasa",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Central biomasa a cáscara de maní (Generación Ticino Biomasa)",
+    "rol_unidad": "servicios",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 4,
+      "unidad": "MW",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-boletin-oficial-mem-2018",
+        "fuente": "Habilitaciones MEM Biomasa: ENRE Res. 140/2018 (OC Bioenergía) y Disp. SEE 10/2018 (GTB)",
+        "url": "https://www.boletinoficial.gob.ar/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+        "cita_ubicacion": "Disp. SEE 10/2018",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-boletin-oficial-mem-2018",
+      "fuente": "Habilitaciones MEM Biomasa: ENRE Res. 140/2018 (OC Bioenergía) y Disp. SEE 10/2018 (GTB)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "Disp. SEE 10/2018",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-golden-aroca",
+    "planta_id": "golden-peanut-alejandro-roca",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Descascarado y blancheado alto oleico (Golden Peanut)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 100000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "mani-golden-peanut-web-2026",
+        "fuente": "Operations Alejandro Roca Argentina (Golden Peanut and Tree Nuts)",
+        "url": "https://www.goldenpeanut.com/",
+        "fecha_descarga": "2026-12-29",
+        "hash": "sha256:94b1f4b14c61e03fe2b7cd704a72009958a72de710cf4e660cb58a6a25e99a9d",
+        "cita_ubicacion": "goldenpeanut.com",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-golden-peanut-web-2026",
+      "fuente": "Operations Alejandro Roca Argentina (Golden Peanut and Tree Nuts)",
+      "url": "https://www.goldenpeanut.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:94b1f4b14c61e03fe2b7cd704a72009958a72de710cf4e660cb58a6a25e99a9d",
+      "cita_ubicacion": "goldenpeanut.com",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-olega-reduccion",
+    "planta_id": "olega-villa-reduccion",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Acondicionamiento, descascarado y selección (Olega)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-cam-web-2026",
+      "fuente": "Cámara Argentina del Maní (CAM) — Padrón sectorial y plantas exportadoras",
+      "url": "https://camaradelmani.org.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9db56c30d6536c53b50292c6733e8e1d3e4b02d36b993539555730e7e7dbafdd",
+      "cita_ubicacion": "olega.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-maniagro-carnerillo",
+    "planta_id": "maniagro-carnerillo",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Selección, descascarado y exportación (Maniagro)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-maniagro-web-2026",
+      "fuente": "Planta procesadora y exportadora de maní Carnerillo (Maniagro)",
+      "url": "https://www.maniagroargentina.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:868ee156949f6bb6eb0b8c6d24b64d8360ab186ec67d21dd27fb4aa7358ebdea",
+      "cita_ubicacion": "maniagroargentina.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-manisel-pasco",
+    "planta_id": "manisel-pasco",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Procesamiento y blancheado de maní (Manisel)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-manisel-web-2026",
+      "fuente": "Planta procesadora de maní Pasco (Manisel S.A.)",
+      "url": "https://www.manisel.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:f2389fed54c22a5d0e7595d8fc898e60f654aa4f35bcd8f848b37dbf2519ca50",
+      "cita_ubicacion": "manisel.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-adeco-velez",
+    "planta_id": "adecoagro-dalmacio-velez-mani",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Procesamiento y exportación de maní (Adecoagro Dalmacio Vélez)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "adecoagro-sec-20f-2025",
+      "fuente": "Adecoagro S.A. Form 20-F (Ejercicio 2025, presentado 29/04/2026): complejos lácteos Morteros y Chivilcoy y participación Profertil",
+      "url": "https://www.sec.gov/Archives/edgar/data/1499505/000149950526000069/agro-20251231.htm",
+      "fecha_descarga": "2026-12-17",
+      "hash": "sha256:a4b4dce5cbc3f7338ffbfa1bc961e4270e477329791b36d5fd3f6d9418ca2ab9",
+      "cita_ubicacion": "Adecoagro Form 20-F FY2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-pelayo-pico",
+    "planta_id": "pelayo-general-pico",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Selección, blancheado y procesamiento HACCP (Pelayo La Pampa)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-cam-web-2026",
+      "fuente": "Cámara Argentina del Maní (CAM) — Padrón sectorial y plantas exportadoras",
+      "url": "https://camaradelmani.org.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:9db56c30d6536c53b50292c6733e8e1d3e4b02d36b993539555730e7e7dbafdd",
+      "cita_ubicacion": "pelayosa.com.ar",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "mani-u-orquidea-pico",
+    "planta_id": "la-orquidea-general-pico",
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre_unidad": "Tostado y confitería de maní (General Pico)",
+    "rol_unidad": "subproducto",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-la-orquidea-web-2026",
+      "fuente": "Tostadero La Orquídea (Parque Apícola y Agroalimentario General Pico)",
+      "url": "https://www.tostaderolaorquidea.com.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1ec5ce0520811f5c3e94bde1e38dd09a86b28ab4ae04048f3baa31cfd239380d",
+      "cita_ubicacion": "tostaderolaorquidea.com.ar",
+      "confianza": "alta"
+    }
   }
 ]

@@ -1978,5 +1978,152 @@
       "cita_ubicacion": "EU LVOC BREF (Anthraquinone H2O2 Process) + Albaugh / Atanor S.C.A. Río Tercero",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "jugos-concentrado-aromas-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre": "Concentración de jugo de manzana y pera (70 °Brix) y recuperación de aromas",
+    "ruta_tecnologica": "Lavado, molienda y prensado -> Maceración enzimática (pectinasas) y ultrafiltración (UF) -> Stripping y condensación de aromas volátiles (1:150) -> Evaporación multiefecto al vacío (70 °Brix) -> Estandarización y cámara fría",
+    "reaccion_global": "Pectinas(s/aq) + H2O --[pectinasa 45-50 °C]--> Ácido D-galacturónico + CH3OH(trazas) | Jugo clarificado (~12 °Brix) --[vacío 0,10-0,35 bar]--> Concentrado 70 °Brix + H2O(cond.) + Aromas (1:150)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/t concentrado",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 (Cap. 2 y frutas/hortalizas: el consumo específico varía según número de efectos del evaporador y recompresión mecánica MVR/TVR; sin dato auditado único para plantas del Alto Valle)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta industrial de deshidratación selectiva al vacío de jugos de manzana y pera del Alto Valle. Combina hidrólisis enzimática de pectinas con pectinasas y filtración tangencial por membranas UF antes de recuperar los ésteres aromáticos volátiles en columna de stripping y evaporar agua bajo vacío profundo hasta 70-71 °Brix.",
+    "procedencia": {
+      "anio": 2019,
+      "fuente_id": "eu-bref-fdm",
+      "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+      "cita_ubicacion": "EU FDM BREF 2019 (Sector Fruit & Vegetables: maceración enzimática, ultrafiltración, recuperación de aromas y evaporación multiefecto)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "jugos-sidra-fermentacion-valle",
+    "producto_id": "jugos-alto-valle-aromas",
+    "nombre": "Elaboración industrial de sidra de manzana (fermentación controlada)",
+    "ruta_tecnologica": "Selección, molienda y prensado -> Desfangado en frío y clarificación -> Fermentación alcohólica controlada (14-18 °C) -> Maduración en frío y filtración -> Carbonatación isobárica y envasado",
+    "reaccion_global": "C6H12O6(aq) --[S. cerevisiae 14-18 °C]--> 2 C2H5OH(aq) + 2 CO2(g) (>= 5,0% v/v según CAA Art. 1085)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kWh/hl",
+      "procedencia": {
+        "anio": 2019,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU FDM BREF 2019 (bebidas fermentadas: sin valor único público para plantas sidreras de Río Negro)",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Ruta bioquímica de fermentación alcohólica controlada de mosto fresco de manzana del Alto Valle (14-18 °Brix iniciales) a temperaturas de 14-18 °C para preservar ésteres frutales, seguida de estabilización en frío, filtración tangencial, carbonatación con CO2 alimenticio y pasteurización en túnel conforme al Código Alimentario Argentino (Resolución Conjunta 17/2025).",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "jugos-caa-sidra-res-17-2025",
+      "fuente": "Boletín Oficial — Resolución Conjunta 17/2025 (CAA Art. 1085: Sidra de manzana y pera)",
+      "url": "https://www.boletinoficial.gob.ar/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:1fb7517f1201e913c2c64db6a1c4338956f6b6316a95a94703021029f3eead5d",
+      "cita_ubicacion": "Boletín Oficial Res. Conjunta 17/2025 (modificación Art. 1085 CAA: sidra de manzana >= 5,0% v/v)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "boratos-acido-borico-h2so4",
+    "producto_id": "boratos-acido-borico",
+    "nombre": "Acidulación sulfúrica de ulexita e hidroboracita hacia ácido bórico",
+    "ruta_tecnologica": "Conminución + lixiviación continua con H2SO4 y agua madre + filtración prensa en caliente + cristalización por enfriamiento + secado rotativo",
+    "reaccion_global": "2 NaCaB5O9·8H2O + 3 H2SO4 -> 10 H3BO3 + 2 CaSO4·2H2O + Na2SO4",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t H3BO3",
+      "procedencia": null
+    },
+    "descripcion": "Ruta química operada en Campo Quijano y Olacapato: los concentrados de boratos cálcico-sódicos o magnésicos se muelen y digieren con ácido sulfúrico a 85-95 °C, se clarifican en caliente por separador hidráulico y filtro prensa para retirar arenas y yeso, y se cristalizan por enfriamiento controlado.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Diagrama de proceso de planta de ácido bórico Campo Quijano",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "boratos-refinacion-borax",
+    "producto_id": "boratos-acido-borico",
+    "nombre": "Concentración de boratos y refinación de bórax (Tincalayu, Sijes y Palpalá)",
+    "ruta_tecnologica": "Extracción a cielo abierto + trituración y concentración magnética seca / lavado + disolución térmica de tincal y recristalización de bórax",
+    "reaccion_global": "Na2B4O7·10H2O (crudo) -> Na2B4O7·10H2O / Na2B4O7·5H2O (refinado)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t bórax",
+      "procedencia": null
+    },
+    "descripcion": "Ruta física y de cristalización fraccionada en salares de la Puna y plantas de beneficio: concentración seca de hidroboracita en Sijes, deshidratación y molienda de ulexita en Palpalá/Alvarado y disolución térmica + cristalización de bórax decahidratado y pentahidratado a partir de tincal en Tincalayu.",
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "boratos-borax-ar-sitio",
+      "fuente": "Borax Argentina S.A. — Operaciones Tincalayu, Sijes, Porvenir y Campo Quijano",
+      "url": "https://www.boraxargentina.com/",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:06f21ec2dd1546a9ae45c1ec7f534aced27229a825118e257b49e23ab56c1908",
+      "cita_ubicacion": "Operaciones Tincalayu (tincal a bórax) y Sijes (concentración magnética)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "mani-descascarado-aceite-cogeneracion",
+    "producto_id": "mani-aceite-cogeneracion",
+    "nombre": "Descascarado, blancheado HPS, extracción de aceite y cogeneración",
+    "ruta_tecnologica": "Secado (<10% H2O), descascarado mecánico, blancheado/selección óptica HPS, prensado expeller + extracción con hexano y caldera biomasa de cáscara",
+    "reaccion_global": "Maní en caja -> Grano HPS + Aceite (HS 1508) + Expeller + Cáscara biomasa (O2 -> CO2 + H2O + Vapor / MW)",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "eu-bref-fdm",
+        "fuente": "Reference Document on Best Available Techniques in the Food, Drink and Milk Industries (FDM BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/food-drink-and-milk-industries",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:5c44b5656510d12b3e8bd7c74f2095b18f1f106e949fa98b392429ac0847851b",
+        "cita_ubicacion": "EU JRC BREF FDM: consumos específicos variables según proporción confitería vs. molienda oleaginosa y cogeneración",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cadena agroindustrial y bioenergética integrada del maní: acondicionamiento y secado por debajo del 10% de humedad, descascarado por impacto/aspiración con recuperación de cáscara, blancheado térmico y selección óptica HPS, extracción de aceite por prensado y solvente hexano en circuito cerrado y combustión de cáscara en calderas acuotubulares conectadas al SADI.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "mani-epa-ap42-91022",
+      "fuente": "US EPA AP-42 Cap. 9.10.2.2: Peanut Processing",
+      "url": "https://www.epa.gov/sites/default/files/2020-10/documents/c9s10-2b.pdf",
+      "fecha_descarga": "2026-12-29",
+      "hash": "sha256:e469215a708cef64ac65573d2ba9dbc1b7df7e5a5a8956d95fe62b7e8542fe94",
+      "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2 Peanut Processing + Cap. 9.11.1 Vegetable Oil Processing",
+      "confianza": "alta"
+    }
   }
 ]
