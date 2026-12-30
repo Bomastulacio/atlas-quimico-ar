@@ -448,5 +448,25 @@
     "descripcion_corta": "Descascarado, blancheado HPS (HS 1202.42), extracción de aceite por prensado y solvente hexano (HS 1508) y cogeneración eléctrica con cáscara de maní en el sur de Córdoba y La Pampa.",
     "mdx_slug": "mani-aceite-cogeneracion",
     "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre": "Textiles, Tintorería y Acabado",
+    "categoria": "agroindustria",
+    "formula_quimica": "(C6H10O5)n / NaOH / H2O2",
+    "icono_id": "textil-tintoreria",
+    "descripcion_corta": "Hilatura, tejeduría, pretratamiento enzimático y oxidativo con H2O2, mercerizado con NaOH, teñido reactivo/índigo y acabado textil con depuración biológica de efluentes en el NOA, La Rioja y Río Grande.",
+    "mdx_slug": "textil-tintoreria-acabado",
+    "estado_mvp": "validado"
+  },
+  {
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre": "Ciclo Nuclear Químico (UO2, Combustibles, D2O y Radioisótopos)",
+    "categoria": "mineria_quimica",
+    "formula_quimica": "UO2 · Zircaloy · D2O · 99Mo",
+    "icono_id": "ciclo-nuclear-uo2",
+    "descripcion_corta": "Purificación química de uranio (línea AUC a UO2 en Córdoba), sinterización y tubos de Zircaloy-4 en Ezeiza (CONUAR), generación nuclear (Atucha y Embalse), agua pesada (PIAP Arroyito) y radioisótopos médicos por fisión (CNEA RA-3 / INVAP).",
+    "mdx_slug": "ciclo-nuclear-quimico",
+    "estado_mvp": "validado"
   }
 ]

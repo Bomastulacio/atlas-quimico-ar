@@ -3295,5 +3295,299 @@
       "cita_ubicacion": "tostaderolaorquidea.com.ar (Parque Agroalimentario General Pico, La Pampa) · Verificación BCRA bcra-cuit-tostadero-la-orquidea",
       "confianza": "alta"
     }
+  },
+  {
+    "empresa_id": "coteminas-argentina-sa",
+    "razon_social": "Coteminas Argentina S.A.",
+    "cuit": "30-70947227-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.coteminas.com.ar/",
+    "hechos_verificables": "Opera en La Banda (RP 11 Km 3, Santiago del Estero) un complejo textil integrado con hilandería, tejeduría, tintorería, estampería, confección de blanquería (Artex / Arco Iris) y planta biológica con membrana de ultrafiltración que remueve 95% de la carga orgánica.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "coteminas-web-2026",
+      "fuente": "Coteminas Argentina S.A. — Operaciones integradas en La Banda",
+      "url": "https://www.coteminas.com.ar/conocenos/coteminas-hoy.php",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4d0584e53f09293ac8fcda39e7e5ea54e094ff8b10e2f00ff21c75fb530e0b52",
+      "cita_ubicacion": "coteminas.com.ar (Planta Industrial La Banda y tratamiento de efluentes) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "santista-argentina-sa",
+    "razon_social": "Santista Argentina S.A.",
+    "cuit": "30-52243765-0",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "extranjero",
+    "sitio_web_oficial": "https://www.santista.com.ar/sntar/",
+    "hechos_verificables": "Heredera industrial de Grafa, opera en Aguas Blancas (RN 38 Km 1508, Famaillá, Tucumán) un complejo integrado de hilatura, tejeduría plana, teñido índigo (denim) y gabardinas workwear con ~900 colaboradores, planta biológica de efluentes y certificaciones ISO 9001 e ISO 14001.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "santista-empresa-2026",
+      "fuente": "Santista Argentina S.A. — Planta industrial Aguas Blancas (Famaillá)",
+      "url": "https://www.santista.com.ar/sntar/empresa/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:aa7be7cadc9cfb418d6263ac65899e8cf475349095a1634e586ed14fba532b51",
+      "cita_ubicacion": "santista.com.ar/sntar/empresa/ (Famaillá, Tucumán) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "algodonera-del-valle-sa",
+    "razon_social": "Algodonera del Valle S.A.",
+    "cuit": "30-61172472-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.algodoneradelvalle.com.ar/",
+    "hechos_verificables": "Radicada desde 1986 en el Área Industrial El Pantanillo (Catamarca Capital), produce más de 2.000 toneladas mensuales de hilados de algodón y mezclas (anillos, open-end y air-jet) y tejidos de punto crudos.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "algodonera-del-valle-web-2026",
+      "fuente": "Algodonera del Valle S.A. — Planta El Pantanillo (>2.000 t/mes de hilados)",
+      "url": "https://www.algodoneradelvalle.com.ar/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:93b1a409816ce5e031b488276e42436ffba71acbc029633bd64d696dc567e2c1",
+      "cita_ubicacion": "algodoneradelvalle.com.ar (>2.000 t/mes en El Pantanillo, Catamarca) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ritex-sa",
+    "razon_social": "Ritex S.A.",
+    "cuit": "30-58836110-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://gruporitex.com/",
+    "hechos_verificables": "Opera en el Parque Industrial de La Rioja (RN 38 y RP 5) un complejo de más de 80.000 m² y más de 1.000 colaboradores con capacidad declarada de 16.000 t/año en hilandería, más de 15.000 t/año en tejeduría y 11.000 t/año en tintorería.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ritex-industria-2026",
+      "fuente": "Grupo Ritex S.A. — Capacidades de hilandería, tejeduría y tintorería en La Rioja",
+      "url": "https://gruporitex.com/pages/industria",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:0021470185806a3a5dedc9eed74d9e3c284e0b56dfa9c1ae0a19e8d3bd27eda6",
+      "cita_ubicacion": "gruporitex.com/pages/industria (capacidades declaradas La Rioja) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "enod-sa",
+    "razon_social": "ENOD S.A. (Grupo CLADD)",
+    "cuit": "30-65723744-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.cladd.com.ar/",
+    "hechos_verificables": "Integrante del Grupo CLADD en el Parque Industrial de La Rioja (RN 38 Km 1154): hilandería de anillos y open-end, tejeduría circular, tintorería industrial con 2.650.000 kg/mes de capacidad y estampería rotativa de hasta 1.600.000 m/mes.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "enod-cladd-proceso-2026",
+      "fuente": "Grupo CLADD / ENOD S.A. — Hilandería, tejeduría, tintorería (2,65 kt/mes) y estampería",
+      "url": "https://www.cladd.com.ar/proceso-productivo/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:819898497f53dc87f7186a6a36cfbedd2b5ee8bf8e9676ef00aac17ce587e285",
+      "cita_ubicacion": "cladd.com.ar/proceso-productivo/ (2.650.000 kg/mes tintorería) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "colortex-sa",
+    "razon_social": "Colortex S.A. (Karatex)",
+    "cuit": "30-60080273-5",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://karatex.com.ar/",
+    "hechos_verificables": "Planta textil vertical de 29.000 m² en Parque Industrial La Rioja (Av. Eva Duarte de Perón 1711): hilandería 100% algodón, tejeduría plana y de toalla, tren continuo de blanqueo enzimático y teñido (>80 m, lotes de hasta 50.000 m) y tejidos técnicos.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "colortex-karatex-industria-2026",
+      "fuente": "Karatex / Colortex S.A. — Complejo integrado La Rioja (29.000 m²)",
+      "url": "https://karatex.com.ar/industria/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:fdb6fc9b1727b64026d1d2cb360a94c200b11b00925d0faaab4e701afc0f0cb6",
+      "cita_ubicacion": "karatex.com.ar/industria/ (planta La Rioja 29.000 m²) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "hilado-sa",
+    "razon_social": "Hilado S.A. (TN & Platex)",
+    "cuit": "30-62636962-2",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://tnplatex.com/",
+    "hechos_verificables": "Empresa industrial del grupo TN & Platex dedicada a hilatura Open-End y convencional, tejidos de punto crudos y textiles industriales con complejos productivos en Catamarca (El Pantanillo), La Rioja (Parque Industrial) y Tucumán (Los Gutiérrez).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-hilado-web-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Hilados Open-End, peinados y tejido de punto crudo",
+      "url": "https://tnplatex.com/unidades-de-negocio-hilado-y-tela/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:ee825fb46a9a1e608c18cbcd885497ba52b669d33a64dc449d2b586da95a020e",
+      "cita_ubicacion": "tnplatex.com (hilados y telas en Catamarca, La Rioja y Tucumán) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "sueno-fueguino-sa",
+    "razon_social": "Sueño Fueguino S.A.",
+    "cuit": "30-59241205-1",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "nacional",
+    "sitio_web_oficial": "https://www.suenofueguino.com.ar/quienes-somos/",
+    "hechos_verificables": "Operadora textil establecida desde 1981 en el Parque Industrial de Río Grande (Albert Einstein 1341, Tierra del Fuego), dedicada a elaboración y terminación industrial de sábanas y blanquería (Danubio, Cannon, Suplesa).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sueno-fueguino-web-2026",
+      "fuente": "Sueño Fueguino S.A. — Planta textil en Río Grande desde 1981",
+      "url": "https://www.suenofueguino.com.ar/quienes-somos/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:1f510f90ef788c5ef71ab01ae33c2be0d7790a71f0e126fa38db096552e4089f",
+      "cita_ubicacion": "suenofueguino.com.ar/quienes-somos/ (Río Grande desde 1981) · CUIT verificado BCRA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "dioxitek-sa",
+    "razon_social": "Dioxitek S.A.",
+    "cuit": "30-69127870-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://dioxitek.com.ar/",
+    "hechos_verificables": "Única empresa argentina productora de polvo de dióxido de uranio (UO2) de pureza nuclear grado cerámico (norma CNEA E.0.16.126 línea AUC y ASTM C 753-99) en su Planta PPUO2 de Alta Córdoba (Ciudad de Córdoba), alcanzando un récord histórico de 190 t UO2 en 2025. Produce y comercializa también fuentes selladas de Cobalto-60 irradiadas en la Central Nuclear Embalse.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-dioxitek-sa",
+      "fuente": "BCRA Central de Deudores — CUIT 30-69127870-7 (Dioxitek S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30691278707",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:3e39501c2ee52921ad2db979a12d97b1a122d83b75b4d642acdb5755a7b0f68e",
+      "cita_ubicacion": "BCRA CUIT 30-69127870-7 (DIOXITEK SA) + dioxitek.com.ar/noticias (190 t UO2 en 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "conuar-sa",
+    "razon_social": "Combustibles Nucleares Argentinos S.A. (CONUAR)",
+    "cuit": "30-58967380-4",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "mixto",
+    "sitio_web_oficial": "https://conuar.ar/",
+    "hechos_verificables": "Sociedad mixta creada en 1981 por CNEA y Grupo Perez Companc en el Centro Atómico Ezeiza (absorbió a Fabricación de Aleaciones Especiales S.A. —FAE— por Decreto 121/2019). Fabrica el 100% de los elementos combustibles de las centrales nucleares argentinas (210 t de uranio procesado en 2024; 185 t en 2025: 409 EC Atucha II y 5.230 EC Embalse), combustibles MTR para el reactor RA-3 y tubos sin costura de Zircaloy-4 y aleaciones de níquel (división TAA).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-conuar-sa",
+      "fuente": "BCRA Central de Deudores — CUIT 30-58967380-4 (CONUAR S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30589673804",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:f7a34d3a78a8e39120c5a3439f0f2ab71b4cb380daa7442a72724b3db22add84",
+      "cita_ubicacion": "BCRA CUIT 30-58967380-4 (CONUAR S A) + Informe de Gestión Sustentable 2024-2025 págs. 6-9",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "nucleoelectrica-argentina-sa",
+    "razon_social": "Nucleoeléctrica Argentina S.A. (NA-SA)",
+    "cuit": "33-68005999-9",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://www.na-sa.com.ar/",
+    "hechos_verificables": "Operadora estatal de las tres centrales nucleares de potencia de Argentina (1.763 MWe totales: Atucha I 362 MWe en extensión de vida y Atucha II 745 MWe en Lima, Zárate; Embalse 656 MWe en Calamuchita, Córdoba). Alcanzó un récord histórico de 10.760.572 MWh netos en 2025 (~7,5% de la demanda eléctrica nacional, tras 10.449.015 MWh en 2024).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-nucleoelectrica-argentina-sa",
+      "fuente": "BCRA Central de Deudores — CUIT 33-68005999-9 (Nucleoeléctrica Argentina S.A.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/33680059999",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:b496caf2613a6726204b7912ba6dab555f5a46fbd01cbab8f08469a5ef001b7b",
+      "cita_ubicacion": "BCRA CUIT 33-68005999-9 (NUCLEOELECTRICA ARGENTINA S. A.) + na-sa.com.ar (récord 2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "ensi-se",
+    "razon_social": "Empresa Neuquina de Servicios de Ingeniería S.E. (ENSI)",
+    "cuit": "30-64491219-8",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://ensi.com.ar/",
+    "hechos_verificables": "Sociedad del Estado integrada por la Provincia del Neuquén (51%) y la CNEA (49%). Opera desde 1994 en Arroyito (RN 237 Km 1278) la Planta Industrial de Agua Pesada (PIAP) propiedad de la CNEA, diseñada para producir 200 t/año de agua pesada (D2O) grado reactor al 99,85% mediante intercambio isotópico monotérmico amoníaco-hidrógeno (en estado de conservación desde 2017) y presta servicios O&M al sector energético.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-ensi-se",
+      "fuente": "BCRA Central de Deudores — CUIT 30-64491219-8 (ENSI S.E.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30644912198",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:6b9037adf3b784a2a48a46db7245b75ff42fac84369de3ba5a1da2147e56daeb",
+      "cita_ubicacion": "BCRA CUIT 30-64491219-8 (ENSI S.E.) + ensi.com.ar/piap/",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "cnea",
+    "razon_social": "Comisión Nacional de Energía Atómica (CNEA)",
+    "cuit": "30-54666021-0",
+    "empresa_matriz_id": null,
+    "rol_societario": "operadora_industrial",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://www.argentina.gob.ar/cnea",
+    "hechos_verificables": "Organismo rector científico-tecnológico nuclear argentino. Opera en el Centro Atómico Ezeiza el reactor RA-3 (10 MW, principal productor nacional de radioisótopos médicos Mo-99, I-131, Sm-153, Cr-51 y P-32) y construye el reactor multipropósito RA-10 y su planta PPRF. Provee polvos de U3O8 al 20% a CONUAR desde el CAC, es titular de la PIAP y accionista de Dioxitek, CONUAR y ENSI.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-cnea",
+      "fuente": "BCRA Central de Deudores — CUIT 30-54666021-0 (CNEA)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30546660210",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:260a4db389a96b012fe9076573c91bd2a3d2373e6b2faba67a0de57dababa7c7",
+      "cita_ubicacion": "BCRA CUIT 30-54666021-0 (COMISION NACIONAL DE ENERGIA ATOMICA) + argentina.gob.ar/cnea",
+      "confianza": "alta"
+    }
+  },
+  {
+    "empresa_id": "invap-se",
+    "razon_social": "INVAP S.A.U.",
+    "cuit": "30-58558124-7",
+    "empresa_matriz_id": null,
+    "rol_societario": "ingenieria_servicios",
+    "participacion_matriz_pct": null,
+    "tipo_capital": "estatal",
+    "sitio_web_oficial": "https://www.invap.com.ar/",
+    "hechos_verificables": "Empresa tecnológica estatal rionegrina con sede en San Carlos de Bariloche (Av. Cmte. Luis Piedrabuena 4950). Diseña y construye reactores nucleares de investigación (RA-6, RA-8, OPAL Australia, ETRR-2 Egipto, RA-10 en Ezeiza) y plantas de producción de radioisótopos por fisión LEU (acuerdo PPRF con CNEA para Mo-99 / I-131).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "bcra-cuit-invap-se",
+      "fuente": "BCRA Central de Deudores — CUIT 30-58558124-7 (INVAP S.A.U.)",
+      "url": "https://api.bcra.gob.ar/centraldedeudores/v1.0/Deudas/30585581247",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:9ea41996de75d3273f6c92a129fd20f52e06c09d97d86eb61acbc68a1c3b9389",
+      "cita_ubicacion": "BCRA CUIT 30-58558124-7 (INVAP S. A. U.) + invap.com.ar/nuclear/",
+      "confianza": "alta"
+    }
   }
 ]

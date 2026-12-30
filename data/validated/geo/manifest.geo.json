@@ -21,16 +21,16 @@
       "hash": "sha256:fc8120130c0a3468a6a573c4c16ed11dd28c6f22292c9993627b25ba068d0860"
     },
     "departamentos_activos.geojson": {
-      "departamentos": 99,
-      "bytes": 114634,
-      "hash": "sha256:25ad1ea87926cc2b7dd09b3420c7a9a74c80e9bf4a9ae17b969a0e8d10554404"
+      "departamentos": 106,
+      "bytes": 121669,
+      "hash": "sha256:fedd724848943f2b7eca8efb2cfcc8f9f5e7adbb458811630786b7a90eb9be74"
     }
   },
   "departamentos_oficial": {
     "fuente": "API Georef — División político-territorial de Departamentos (IGN / datos.gob.ar)",
     "organismo": "IGN / Secretaría de Innovación, Ciencia y Tecnología",
     "url": "https://apis.datos.gob.ar/georef/api/v2.0/departamentos.geojson",
-    "fecha_descarga": "2026-12-29",
+    "fecha_descarga": "2026-12-30",
     "hash_raw": "sha256:31afdfe5983b6d7648eba1eafc7a5a8fe3c591abdca4b17c311c08c75d361e92",
     "criterio": "Solo departamentos con tiene_datos_confiables = true en departamentos.json"
   }

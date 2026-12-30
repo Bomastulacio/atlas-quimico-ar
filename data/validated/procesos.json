@@ -2125,5 +2125,104 @@
       "cita_ubicacion": "US EPA AP-42 Cap. 9.10.2.2 Peanut Processing + Cap. 9.11.1 Vegetable Oil Processing",
       "confianza": "alta"
     }
+  },
+  {
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre": "Hilatura, pretratamiento H2O2, mercerizado NaOH, tintorería y acabado",
+    "ruta_tecnologica": "Hilatura y tejeduría cruda -> Desengomado enzimático y blanqueo H2O2 -> Mercerizado NaOH con reciclo -> Teñido reactivo / índigo -> Rama ténter y PTAR biológica/UF",
+    "reaccion_global": "2 H2O2 -> 2 H2O + O2 | Cell-OH + D-Cl + OH- -> Cell-O-D + Cl- + H2O",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t tejido",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cadena químico-textil de referencia BAT (EU TXT BREF y US EPA): convierte fibra de algodón y mezclas en tela cruda, remueve aprestos y ceras con enzimas y H2O2 libre de cloro, merceriza con NaOH concentrada recuperable, fija colorantes reactivos o índigo y termina en rama ténter con tratamiento biológico/UF de efluentes.",
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre": "Purificación UO2 (línea AUC), Sinterización y Elementos Combustibles PHWR/CANDU",
+    "ruta_tecnologica": "Extracción líquido-líquido TBP/kerosene -> precipitación AUC -> reducción lecho fluidizado H2 a UO2 (Córdoba) -> sinterización 1.750 °C y vainas Zircaloy-4 en CONUAR (Ezeiza) -> generación en Atucha y Embalse",
+    "reaccion_global": "U3O8 + 8 HNO3 -> 3 UO2(NO3)2 -> AUC -> UO2 + Zircaloy-4 -> Elemento Combustible PHWR",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t U",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "No se publica consumo eléctrico específico unitario por tonelada de UO2/combustible",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Cadena químico-metalúrgica de combustibles nucleares de Argentina: purificación de concentrado de uranio en Dioxitek (Alta Córdoba) vía línea AUC hasta polvo cerámico UO2 (190 t en 2025), compactación/sinterizado a 1.750 °C, fabricación de vainas sin costura de Zircaloy-4 (división TAA ex-FAE) y ensamblaje final en CONUAR (Ezeiza) para Atucha I/II y Embalse.",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dioxitek-combustibles-2026",
+      "fuente": "Dioxitek S.A. — Combustibles Nucleares (Planta UO2 Córdoba, línea AUC)",
+      "url": "https://dioxitek.com.ar/combustibles",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:629586186615e79c078d52a8d26d0b408ff4b853c956c98afc4d80fb5b8c516a",
+      "cita_ubicacion": "Dioxitek Combustibles (CNEA E.0.16.126 línea AUC) + CONUAR Gestión Sustentable 2024/2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre": "Agua Pesada D2O (PIAP NH3/H2) y Radioisótopos Médicos por Fisión (RA-3 / PPRF)",
+    "ruta_tecnologica": "Intercambio isotópico monotérmico amoníaco-hidrógeno (NH3/H2 con KNH2) + destilación al vacío a 99,85% D2O (PIAP Arroyito) + irradiación de blancos LEU (19,9%) en RA-3 y separación radioquímica Mo-99/I-131 (CNEA / INVAP)",
+    "reaccion_global": "NH3(l) + HD(g) <-> NH2D(l) + H2(g) (99,85% D2O) | 235U + n -> 99Mo + 131I",
+    "energia_especifica": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "MWh/t D2O",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ensi-piap-2026",
+        "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+        "url": "https://ensi.com.ar/piap/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+        "cita_ubicacion": "PIAP en conservación desde 2017; sin consumo específico publicado de campaña reciente",
+        "confianza": "alta"
+      }
+    },
+    "descripcion": "Rama isotópica y radioquímica nuclear: producción de agua pesada grado reactor (99,85% D2O) por intercambio monotérmico amoníaco-hidrógeno en PIAP (Arroyito, diseño 200 t/año, actualmente en conservación) y producción radioquímica de radioisótopos médicos (Mo-99/Tc-99m, I-131, Sm-153) mediante fisión de blancos LEU en el reactor RA-3 (10 MW) e ingeniería CNEA/INVAP (RA-10 / PPRF).",
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "ENSI PIAP (intercambio monotérmico NH3/H2 99,85%) + CNEA RA-3 Aplicaciones + INVAP PPRF",
+      "confianza": "alta"
+    }
   }
 ]

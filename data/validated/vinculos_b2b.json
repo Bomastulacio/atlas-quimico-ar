@@ -1861,5 +1861,215 @@
       "cita_ubicacion": "lorenzati.com + Disposición SEE 10/2018",
       "confianza": "alta"
     }
+  },
+  {
+    "vinculo_id": "b2b-dioxitek-conuar-uo2",
+    "proveedor_empresa_id": "dioxitek-sa",
+    "cliente_empresa_id": "conuar-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Polvo de dióxido de uranio (UO2) grado nuclear sinterizable (línea AUC)",
+    "producto_id": "ciclo-nuclear-quimico",
+    "planta_cliente_id": "conuar-ezeiza",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "dioxitek-combustibles-2026",
+        "fuente": "Dioxitek S.A. — Combustibles Nucleares (Planta UO2 Córdoba, línea AUC)",
+        "url": "https://dioxitek.com.ar/combustibles",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:629586186615e79c078d52a8d26d0b408ff4b853c956c98afc4d80fb5b8c516a",
+        "cita_ubicacion": "Dioxitek abastece UO2 para fabricación de elementos combustibles sin desglose contractual bilateral público",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dioxitek-combustibles-2026",
+      "fuente": "Dioxitek S.A. — Combustibles Nucleares (Planta UO2 Córdoba, línea AUC)",
+      "url": "https://dioxitek.com.ar/combustibles",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:629586186615e79c078d52a8d26d0b408ff4b853c956c98afc4d80fb5b8c516a",
+      "cita_ubicacion": "dioxitek.com.ar/combustibles y dioxitek-record-2025: único proveedor nacional de polvo UO2 para los EC de las centrales",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-conuar-nasa-combustibles",
+    "proveedor_empresa_id": "conuar-sa",
+    "cliente_empresa_id": "nucleoelectrica-argentina-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Elementos combustibles nucleares PHWR/CANDU (100% demanda Atucha I, Atucha II y Embalse)",
+    "producto_id": "ciclo-nuclear-quimico",
+    "planta_cliente_id": null,
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "dato",
+      "valor": 185,
+      "unidad": "t U procesado/año (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "CONUAR Informe Sustentabilidad 2024/2025 pág. 8: 185 t U en 2025 (409 EC CNAII y 5.230 EC CNE) y 210 t U en 2024",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8: abastece 100% de la demanda de las centrales nucleares argentinas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-cnea-conuar-u3o8",
+    "proveedor_empresa_id": "cnea",
+    "cliente_empresa_id": "conuar-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Polvos de óxido de uranio (U3O8) enriquecido al 20% para placas MTR del RA-3",
+    "producto_id": "ciclo-nuclear-quimico",
+    "planta_cliente_id": "conuar-ezeiza",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cnea-combustibles-2026",
+        "fuente": "CNEA — Combustibles nucleares: provisión PFPU (U3O8 20%) a CONUAR para RA-3",
+        "url": "https://www.argentina.gob.ar/cnea/tecnologia-nuclear/combustibles-nucleares",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:c8af239f51fa60b8c96c715e89dd486f8564f8a2248ccd3baef09cd32f2e2eba",
+        "cita_ubicacion": "Sin volumen anual publicado de U3O8 20%",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cnea-combustibles-2026",
+      "fuente": "CNEA — Combustibles nucleares: provisión PFPU (U3O8 20%) a CONUAR para RA-3",
+      "url": "https://www.argentina.gob.ar/cnea/tecnologia-nuclear/combustibles-nucleares",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:c8af239f51fa60b8c96c715e89dd486f8564f8a2248ccd3baef09cd32f2e2eba",
+      "cita_ubicacion": "CNEA Combustibles nucleares: PFPU (CAC) provee polvos U3O8 al 20% a CONUAR para el reactor RA-3",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-conuar-cnea-ra3",
+    "proveedor_empresa_id": "conuar-sa",
+    "cliente_empresa_id": "cnea",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Elementos combustibles tipo placa MTR (LEU <= 20%) para el reactor RA-3",
+    "producto_id": "ciclo-nuclear-quimico",
+    "planta_cliente_id": "cnea-cae-ra3",
+    "relacion_societaria": "vinculada_jv",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "Sin tonelaje anual separado publicado para RA-3",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 págs. 8 y 12: fabricación de EC para el reactor RA-3 y contrato de Asistencia Técnica con CNEA",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-nasa-dioxitek-co60",
+    "proveedor_empresa_id": "nucleoelectrica-argentina-sa",
+    "cliente_empresa_id": "dioxitek-sa",
+    "tipo_vinculo": "suministro_insumo",
+    "insumo_o_servicio": "Irradiación de barras de cobalto (Co-59 -> Co-60) en la Central Nuclear Embalse",
+    "producto_id": "ciclo-nuclear-quimico",
+    "planta_cliente_id": "dioxitek-alta-cordoba",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "nasa-co60-2026",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Producción de Cobalto-60 en Embalse (NA-SA / CNEA / Dioxitek)",
+        "url": "https://www.na-sa.com.ar/es/prensa/cobalto-60-una-capacidad-estrategica-de-la-central-nuclear-embalse",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:1ee14733fff7400920903f255dd672307823560b2b431e2580e2f67e8171f6ec",
+        "cita_ubicacion": "Actividad anual en Ci no desagregada en comunicado",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "nasa-co60-2026",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Producción de Cobalto-60 en Embalse (NA-SA / CNEA / Dioxitek)",
+      "url": "https://www.na-sa.com.ar/es/prensa/cobalto-60-una-capacidad-estrategica-de-la-central-nuclear-embalse",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:1ee14733fff7400920903f255dd672307823560b2b431e2580e2f67e8171f6ec",
+      "cita_ubicacion": "NA-SA Prensa 11/06/2026: Embalse irradia barras de cobalto en trabajo conjunto con CNEA y Dioxitek",
+      "confianza": "alta"
+    }
+  },
+  {
+    "vinculo_id": "b2b-invap-cnea-ra10",
+    "proveedor_empresa_id": "invap-se",
+    "cliente_empresa_id": "cnea",
+    "tipo_vinculo": "ingenieria_montaje",
+    "insumo_o_servicio": "Contratista principal de ingeniería, Tanque Reflector y diseño de planta de radioisótopos PPRF (RA-10)",
+    "producto_id": "ciclo-nuclear-quimico",
+    "planta_cliente_id": "cnea-cae-ra3",
+    "relacion_societaria": "tercero_independiente",
+    "volumen": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": null,
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "invap-ra10-2024",
+        "fuente": "INVAP S.A.U. — Contratista principal del RA-10 y fabricación del Tanque Reflector en Bariloche",
+        "url": "https://www.invap.com.ar/el-tanque-reflector-del-reactor-multiproposito-ra-10-viaja-desde-bariloche-a-ezeiza-para-su-montaje/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:2f2eb9c44252e2fbdf0f0b2c3bfb6bf03e3280e1fb6f795876267b7113cfa50a",
+        "cita_ubicacion": "Contrato de obra e ingeniería mayor sin desglose físico unitario",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "invap-ra10-2024",
+      "fuente": "INVAP S.A.U. — Contratista principal del RA-10 y fabricación del Tanque Reflector en Bariloche",
+      "url": "https://www.invap.com.ar/el-tanque-reflector-del-reactor-multiproposito-ra-10-viaja-desde-bariloche-a-ezeiza-para-su-montaje/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:2f2eb9c44252e2fbdf0f0b2c3bfb6bf03e3280e1fb6f795876267b7113cfa50a",
+      "cita_ubicacion": "INVAP Prensa 23/02/2024 (contratista principal RA-10) + invap-pprf-2024 (Acuerdo Específico PPRF Mo-99/I-131)",
+      "confianza": "alta"
+    }
   }
 ]

@@ -6670,5 +6670,602 @@
       "cita_ubicacion": "tostaderolaorquidea.com.ar",
       "confianza": "alta"
     }
+  },
+  {
+    "unidad_id": "u-coteminas-tintoreria-ptar",
+    "planta_id": "coteminas-la-banda",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Ciclo integrado hilatura, tintorería, estampería y PTAR UF",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "coteminas-efluentes-2026",
+      "fuente": "Coteminas Argentina S.A. — Planta biológica y ultrafiltración de efluentes",
+      "url": "https://www.coteminas.com.ar/nuestro-compromiso.php",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4409c778ad158116557674275804bb36d2bce4b9e36e479753eaa1f7d2646173",
+      "cita_ubicacion": "Ciclo completo en La Banda con PTAR biológica + UF (95% remoción DQO)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-santista-denim-indigo",
+    "planta_id": "santista-famailla",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Hilatura, tejeduría plana, teñido índigo y acabado workwear",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "santista-sustentabilidad-2026",
+      "fuente": "Santista Argentina S.A. — Efluentes biológicos, ISO 14001 y eficiencia hídrica",
+      "url": "https://www.santista.com.ar/sntar/sustentabilidad/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:b450a586704502f42c709f013bf255b1f81e7e99bb56f4d5441d95a90262b494",
+      "cita_ubicacion": "Famaillá: teñido índigo/workwear + planta biológica con lagunas aireadas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-adv-hilanderia-pantanillo",
+    "planta_id": "algodonera-del-valle-el-pantanillo",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Hilandería Open-End/Anillos/Air-Jet y Tejeduría Cruda",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 24000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "algodonera-del-valle-web-2026",
+        "fuente": "Algodonera del Valle S.A. — Planta El Pantanillo (>2.000 t/mes de hilados)",
+        "url": "https://www.algodoneradelvalle.com.ar/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:93b1a409816ce5e031b488276e42436ffba71acbc029633bd64d696dc567e2c1",
+        "cita_ubicacion": "Más de 2.000 t/mes de hilados de algodón y mezclas",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "algodonera-del-valle-web-2026",
+      "fuente": "Algodonera del Valle S.A. — Planta El Pantanillo (>2.000 t/mes de hilados)",
+      "url": "https://www.algodoneradelvalle.com.ar/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:93b1a409816ce5e031b488276e42436ffba71acbc029633bd64d696dc567e2c1",
+      "cita_ubicacion": "Área Industrial El Pantanillo, Catamarca",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ritex-tintoreria-la-rioja",
+    "planta_id": "ritex-la-rioja",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Nave integrada de hilandería (16 kt/a) y tintorería (11 kt/a)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 11000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ritex-industria-2026",
+        "fuente": "Grupo Ritex S.A. — Capacidades de hilandería, tejeduría y tintorería en La Rioja",
+        "url": "https://gruporitex.com/pages/industria",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:0021470185806a3a5dedc9eed74d9e3c284e0b56dfa9c1ae0a19e8d3bd27eda6",
+        "cita_ubicacion": "gruporitex.com/pages/industria: 11.000 t/año en tintorería",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ritex-industria-2026",
+      "fuente": "Grupo Ritex S.A. — Capacidades de hilandería, tejeduría y tintorería en La Rioja",
+      "url": "https://gruporitex.com/pages/industria",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:0021470185806a3a5dedc9eed74d9e3c284e0b56dfa9c1ae0a19e8d3bd27eda6",
+      "cita_ubicacion": "Parque Industrial Ciudad de La Rioja",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-enod-tintoreria-cladd",
+    "planta_id": "enod-cladd-la-rioja",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Tintorería industrial continua y estampería rotativa",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 31800,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "enod-cladd-proceso-2026",
+        "fuente": "Grupo CLADD / ENOD S.A. — Hilandería, tejeduría, tintorería (2,65 kt/mes) y estampería",
+        "url": "https://www.cladd.com.ar/proceso-productivo/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:819898497f53dc87f7186a6a36cfbedd2b5ee8bf8e9676ef00aac17ce587e285",
+        "cita_ubicacion": "2.650.000 kg/mes en tintorería (31.800 t/año)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "enod-cladd-proceso-2026",
+      "fuente": "Grupo CLADD / ENOD S.A. — Hilandería, tejeduría, tintorería (2,65 kt/mes) y estampería",
+      "url": "https://www.cladd.com.ar/proceso-productivo/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:819898497f53dc87f7186a6a36cfbedd2b5ee8bf8e9676ef00aac17ce587e285",
+      "cita_ubicacion": "Parque Industrial Ciudad de La Rioja",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-colortex-tenido-continuo",
+    "planta_id": "colortex-karatex-la-rioja",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Tren continuo de blanqueo enzimático, teñido y laminado",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "colortex-karatex-industria-2026",
+      "fuente": "Karatex / Colortex S.A. — Complejo integrado La Rioja (29.000 m²)",
+      "url": "https://karatex.com.ar/industria/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:fdb6fc9b1727b64026d1d2cb360a94c200b11b00925d0faaab4e701afc0f0cb6",
+      "cita_ubicacion": "Tren continuo >80 m (baños hasta 50.000 m), La Rioja",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-tnplatex-catamarca",
+    "planta_id": "hilado-tnplatex-catamarca",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Tejeduría de punto cruda y textiles industriales",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-hilado-web-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Hilados Open-End, peinados y tejido de punto crudo",
+      "url": "https://tnplatex.com/unidades-de-negocio-hilado-y-tela/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:ee825fb46a9a1e608c18cbcd885497ba52b669d33a64dc449d2b586da95a020e",
+      "cita_ubicacion": "El Pantanillo, Catamarca",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-tnplatex-la-rioja",
+    "planta_id": "hilado-tnplatex-la-rioja",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Hilandería y confección textil",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-nosotros-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Historia y complejos industriales del norte argentino",
+      "url": "https://tnplatex.com/nosotros/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:dea9df22a645ee9bb3203663bbec0ae9bd76f11a1f2a865c9680e7ddc8262685",
+      "cita_ubicacion": "Parque Industrial Ciudad de La Rioja",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-tnplatex-tucuman",
+    "planta_id": "hilado-tnplatex-los-gutierrez",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Hilandería de algodón y mezclas",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-nosotros-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Historia y complejos industriales del norte argentino",
+      "url": "https://tnplatex.com/nosotros/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:dea9df22a645ee9bb3203663bbec0ae9bd76f11a1f2a865c9680e7ddc8262685",
+      "cita_ubicacion": "Los Gutiérrez, Cruz Alta, Tucumán",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-sueno-fueguino-terminacion",
+    "planta_id": "sueno-fueguino-rio-grande",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "nombre_unidad": "Fabricación y terminación textil de blanquería",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sueno-fueguino-web-2026",
+      "fuente": "Sueño Fueguino S.A. — Planta textil en Río Grande desde 1981",
+      "url": "https://www.suenofueguino.com.ar/quienes-somos/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:1f510f90ef788c5ef71ab01ae33c2be0d7790a71f0e126fa38db096552e4089f",
+      "cita_ubicacion": "Parque Industrial Río Grande, Tierra del Fuego",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-dioxitek-ppuo2",
+    "planta_id": "dioxitek-alta-cordoba",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Línea AUC de Purificación TBP y Reducción a UO2",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 190,
+      "unidad": "t/año UO2 (prod. 2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "dioxitek-record-2025",
+        "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+        "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+        "cita_ubicacion": "Récord 2025: 190 t UO2",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dioxitek-combustibles-2026",
+      "fuente": "Dioxitek S.A. — Combustibles Nucleares (Planta UO2 Córdoba, línea AUC)",
+      "url": "https://dioxitek.com.ar/combustibles",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:629586186615e79c078d52a8d26d0b408ff4b853c956c98afc4d80fb5b8c516a",
+      "cita_ubicacion": "Dioxitek Combustibles línea AUC",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-conuar-ecn",
+    "planta_id": "conuar-ezeiza",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "ECN — Sinterizado de Pastillas UO2 y Elementos Combustibles",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 210,
+      "unidad": "t/año U procesado (2024)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "CONUAR ECN: 210 t U en 2024 y 185 t U en 2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-conuar-taa-zircaloy",
+    "planta_id": "conuar-ezeiza",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "TAA — Tubos sin costura de Zircaloy-4 y Aleaciones (ex-FAE S.A.)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m/año tubos Zircaloy",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "TAA ex-FAE S.A. absorbida por CONUAR; único fabricante latinoamericano de tubos Zircaloy",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "conuar-tubos-2026",
+      "fuente": "CONUAR S.A. — División Tubos de Aleaciones Avanzadas (Zircaloy / níquel)",
+      "url": "https://conuar.ar/tubos-de-aleaciones-avanzadas/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:b4878943b97e8b4d509517fe2b3551573199201b1066d0873ad5dc7bae264f8f",
+      "cita_ubicacion": "CONUAR Tubos de Aleaciones Avanzadas",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-nasa-atucha-i",
+    "planta_id": "nasa-atucha-lima",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Central Nuclear Atucha I (PHWR en extensión de vida)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 362,
+      "unidad": "MWe",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "nasa-atucha1-web-2026",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Atucha I (362 MWe)",
+        "url": "https://www.na-sa.com.ar/es/centrales-nucleares/atucha-1",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:e198ff6a646f6c580c39573e22dc4835d4848a2769c574325b862c0e663a9b08",
+        "cita_ubicacion": "Atucha I 362 MWe brutos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "nasa-atucha1-web-2026",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Atucha I (362 MWe)",
+      "url": "https://www.na-sa.com.ar/es/centrales-nucleares/atucha-1",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:e198ff6a646f6c580c39573e22dc4835d4848a2769c574325b862c0e663a9b08",
+      "cita_ubicacion": "NA-SA Atucha I",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-nasa-atucha-ii",
+    "planta_id": "nasa-atucha-lima",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Central Nuclear Atucha II (PHWR 745 MWe · 5,41 TWh en 2025)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 745,
+      "unidad": "MWe",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "nasa-atucha-web-2026",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Atucha II (745 MWe)",
+        "url": "https://www.na-sa.com.ar/es/centrales-nucleares/atucha-2",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:6e8fdcdd1f3fabe3894b30b563935e98306458cf76d6ab469f6809f4b6fa6f2e",
+        "cita_ubicacion": "Atucha II 745 MWe; récord 5.408.370 MWh netos en 2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "nasa-record-2025",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Récord de generación eléctrica 2024 y 2025",
+      "url": "https://www.na-sa.com.ar/es/prensa/nucleoelectrica-volvio-a-batir-el-record-de-generacion-electrica-por-segundo-ano-consecutivo",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:9128d13d9743f3c24eed91f7f37a924ab04e27668c34a0f11835bf91c368ca99",
+      "cita_ubicacion": "NA-SA récord 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-nasa-embalse-phwr",
+    "planta_id": "nasa-embalse",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Reactor CANDU 6 (656 MWe · 5,35 TWh en 2025) e irradiación Co-60",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 656,
+      "unidad": "MWe",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "nasa-embalse-web-2026",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Embalse (656 MWe)",
+        "url": "https://www.na-sa.com.ar/es/centrales-nucleares/embalse",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:d0cad7d1447f472e004f1428c24eec048dea1ea54529b723f44fe231e9761884",
+        "cita_ubicacion": "Embalse 656 MWe; récord 5.352.203 MWh netos en 2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "nasa-record-2025",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Récord de generación eléctrica 2024 y 2025",
+      "url": "https://www.na-sa.com.ar/es/prensa/nucleoelectrica-volvio-a-batir-el-record-de-generacion-electrica-por-segundo-ano-consecutivo",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:9128d13d9743f3c24eed91f7f37a924ab04e27668c34a0f11835bf91c368ca99",
+      "cita_ubicacion": "NA-SA récord 2025",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-ensi-piap-l1-l2",
+    "planta_id": "ensi-piap-arroyito",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Trenes Isotópicos NH3/H2 Líneas 1 y 2 (2 x 100 t/año D2O)",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 200,
+      "unidad": "t/año D2O (diseño)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ensi-piap-2026",
+        "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+        "url": "https://ensi.com.ar/piap/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+        "cita_ubicacion": "ENSI PIAP 2 líneas de 100 t/año D2O al 99,85%",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "ENSI PIAP Arroyito",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-cnea-ra3-pprf",
+    "planta_id": "cnea-cae-ra3",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Reactor RA-3 (10 MW) y Planta de Radioisótopos por Fisión",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 10,
+      "unidad": "MW térmicos",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cnea-ra3-specs-2026",
+        "fuente": "CNEA — Especificaciones técnicas del Reactor RA-3 (10 MW, Centro Atómico Ezeiza)",
+        "url": "https://www.argentina.gob.ar/cnea/cae/ra-3/especificaciones-tecnicas",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:a12be5346d8ef60bc54b4232dd5b62ecc00263eea9c3b5d2414aa3e46dd4e532",
+        "cita_ubicacion": "CNEA RA-3 10 MW para Mo-99, I-131, Sm-153, Cr-51, P-32",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cnea-ra3-apps-2026",
+      "fuente": "CNEA — Aplicaciones del Reactor RA-3: producción de Mo-99, I-131, Sm-153, Cr-51 y P-32",
+      "url": "https://www.argentina.gob.ar/cnea/cae/ra-3/aplicaciones",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:443e2d22760e45843629db410bfa5ca28ca396d400b2fc7e1a60effec9ef8a75",
+      "cita_ubicacion": "CNEA RA-3 Aplicaciones",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-cnea-ra10-preop",
+    "planta_id": "cnea-cae-ra3",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Reactor Multipropósito RA-10 y Planta PPRF (ensayos preoperacionales)",
+    "rol_unidad": "integrada",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Ci/semana Mo-99",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cnea-ra10-2026",
+        "fuente": "CNEA — Reactor Argentino Multipropósito RA-10 (Centro Atómico Ezeiza)",
+        "url": "https://www.argentina.gob.ar/cnea/reactor-argentino-multiproposito-ra-10-0",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:abd11be390984b7b9f6378cf408c7676b7f60cca115a1519990605463de5351b",
+        "cita_ubicacion": "RA-10 en ensayos preoperacionales en Centro Atómico Ezeiza",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cnea-ra10-2026",
+      "fuente": "CNEA — Reactor Argentino Multipropósito RA-10 (Centro Atómico Ezeiza)",
+      "url": "https://www.argentina.gob.ar/cnea/reactor-argentino-multiproposito-ra-10-0",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:abd11be390984b7b9f6378cf408c7676b7f60cca115a1519990605463de5351b",
+      "cita_ubicacion": "CNEA RA-10",
+      "confianza": "alta"
+    }
+  },
+  {
+    "unidad_id": "u-invap-nuclear-bariloche",
+    "planta_id": "invap-bariloche",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "producto_id": "ciclo-nuclear-quimico",
+    "nombre_unidad": "Ingeniería Nuclear, Reactores de Investigación y Celdas PPRF",
+    "rol_unidad": "principal",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "proyectos/año",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "invap-pprf-2024",
+        "fuente": "INVAP S.A.U. — CNEA e INVAP diseñan planta de producción de radioisótopos de fisión (PPRF)",
+        "url": "https://www.invap.com.ar/cnea-e-invap-inician-el-diseno-de-una-planta-de-produccion-de-radioisotopos-de-fision/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:51f8395595b23ed31b3754bdff6f757bc5b0519a29dc99912964c0c7b3abe109",
+        "cita_ubicacion": "Diseño RA-10 y PPRF Mo-99/I-131 junto a CNEA",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "invap-nuclear-2026",
+      "fuente": "INVAP S.A.U. — División Nuclear (Reactores y plantas de radioisótopos)",
+      "url": "https://www.invap.com.ar/nuclear/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:3835e582c37020adc757e8f8b5bb07ce340ca4f6e07f0619c979f6d2f9dc41d6",
+      "cita_ubicacion": "INVAP Nuclear Bariloche",
+      "confianza": "alta"
+    }
   }
 ]

@@ -46515,5 +46515,2312 @@
         "fuente_id": "epa-ap42-ch9-oil"
       }
     ]
+  },
+  {
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "producto_id": "textil-tintoreria-acabado",
+    "titulo": "PFD: Hilatura, Blanqueo H2O2, Mercerizado NaOH, Tintorería y Acabado Textil",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "1,00 t de tejido teñido y acabado (algodón / mezcla)",
+    "resumen_tecnico": "Diagrama de flujo de proceso representativo de complejos textiles integrados del NOA y La Rioja: apertura e hilatura, tejeduría con encolado, desengomado enzimático y blanqueo libre de cloro con H2O2, mercerizado bajo tensión con reciclo de NaOH, tintorería reactiva/índigo, rama ténter y planta biológica MBR/UF de efluentes.",
+    "nota_metodologica": "Condiciones de operación y parámetros BAT verificados desde EU JRC TXT BREF (2023), US EPA Textile BMP / AP-42 Cap. 4.11 e información operativa de Coteminas, Santista, ENOD/CLADD, Ritex, Colortex y Algodonera del Valle. Caudales químicos específicos no divulgados figuran como s/d.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Hilatura y Tejeduría",
+        "x": 228,
+        "y": 42,
+        "width": 334,
+        "height": 676
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Pretratamiento y Mercerizado",
+        "x": 580,
+        "y": 42,
+        "width": 356,
+        "height": 676
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Tintorería y Fijación",
+        "x": 954,
+        "y": 42,
+        "width": 342,
+        "height": 676
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Acabado y Efluentes",
+        "x": 1314,
+        "y": 42,
+        "width": 340,
+        "height": 676
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "G-101",
+        "nombre": "Tren de apertura e hilatura",
+        "simbolo": "mill_gin",
+        "area_id": "area-100",
+        "x": 308,
+        "y": 230,
+        "temperatura_op": "22-26 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "22-26 °C · Open-End",
+        "descripcion": "Cardado, estirado e hilatura en anillos o rotores open-end a partir de fardos de algodón y mezclas.",
+        "fuente_id": "algodonera-del-valle-web-2026",
+        "cita_ubicacion": "Algodonera del Valle (El Pantanillo) y Ritex (La Rioja): hilatura open-end y anillos"
+      },
+      {
+        "tag": "EX-101",
+        "nombre": "Urdidora, encoladora y telares",
+        "simbolo": "extruder",
+        "area_id": "area-100",
+        "x": 478,
+        "y": 230,
+        "temperatura_op": "25-85 °C (encolado)",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Urdido + telares",
+        "descripcion": "Aprestado de urdimbre con almidón o PVA y tejeduría plana o circular en tela cruda.",
+        "fuente_id": "colortex-karatex-industria-2026",
+        "cita_ubicacion": "Karatex / Colortex: encolado biodegradable de urdimbre y telares planos/toalla"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Desengomado y descrude alcalino",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 660,
+        "y": 230,
+        "temperatura_op": "60-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Almidón + H2O -> maltosa (amilasa) | ceras + NaOH -> jabones",
+        "condicion_critica": "Enzimas 60-70 °C",
+        "descripcion": "Hidrólisis enzimática del apresto y saponificación alcalina de ceras y pectinas naturales.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): enzymatic desizing and alkaline scouring"
+      },
+      {
+        "tag": "T-201",
+        "nombre": "Torre J-Box blanqueo H2O2",
+        "simbolo": "tank",
+        "area_id": "area-200",
+        "x": 842,
+        "y": 230,
+        "temperatura_op": "90-100 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "2 H2O2 -> 2 H2O + O2",
+        "condicion_critica": "H2O2 95 °C · Sin Cl2",
+        "descripcion": "Blanqueo oxidativo continuo libre de cloro elemental (TCF) con estabilizantes silicato/orgánicos.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): hydrogen peroxide bleaching BAT"
+      },
+      {
+        "tag": "R-202",
+        "nombre": "Mercerizadora bajo tensión",
+        "simbolo": "extractor",
+        "area_id": "area-200",
+        "x": 660,
+        "y": 480,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "Cell-OH + NaOH -> Cell-O- Na+ + H2O",
+        "condicion_critica": "NaOH 22-25% p/p",
+        "descripcion": "Tratamiento biaxial en soda cáustica concentrada para elevar brillo, estabilidad y afinidad tintórea.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): mercerising with caustic soda recovery"
+      },
+      {
+        "tag": "E-201",
+        "nombre": "Evaporador recuperador de NaOH",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-200",
+        "x": 842,
+        "y": 480,
+        "temperatura_op": "75-110 °C",
+        "presion_op": "0,3-1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Reciclo NaOH conc.",
+        "descripcion": "Concentración por evaporación multiefecto del agua débil de lavado mercerizador para recircular NaOH.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): caustic recovery evaporator"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Reactores Jet y tren índigo",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1038,
+        "y": 230,
+        "temperatura_op": "60-80 °C",
+        "presion_op": "1,0-2,5 bar",
+        "reaccion": "Cell-OH + D-Cl + OH- -> Cell-O-D + Cl- + H2O",
+        "condicion_critica": "Reactivo/Índigo 70 °C",
+        "descripcion": "Tintorería reactiva en autoclaves Jet de baja relación de baño o teñido continuo de denim con oxidación aérea.",
+        "fuente_id": "enod-cladd-proceso-2026",
+        "cita_ubicacion": "CLADD / ENOD y Santista Argentina: tintorería reactiva, dispersa e índigo"
+      },
+      {
+        "tag": "S-301",
+        "nombre": "Tren de lavado y jabonado",
+        "simbolo": "separator",
+        "area_id": "area-300",
+        "x": 1212,
+        "y": 230,
+        "temperatura_op": "60-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Lavado contracorriente",
+        "descripcion": "Remoción de colorante hidrolizado no fijado y sales alcalinas para asegurar solidez al lavado.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): counter-current post-dyeing washing"
+      },
+      {
+        "tag": "D-401",
+        "nombre": "Rama ténter y sanforizadora",
+        "simbolo": "dryer_bed",
+        "area_id": "area-400",
+        "x": 1402,
+        "y": 230,
+        "temperatura_op": "150-190 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Rama 160-190 °C",
+        "descripcion": "Secado convectivo, termofijado dimensional, suavizado y preencogimiento controlado con control de emisiones.",
+        "fuente_id": "epa-ap42-s411-textile",
+        "cita_ubicacion": "US EPA AP-42 Section 4.11 & EU TXT BREF: stenter drying and heat-setting"
+      },
+      {
+        "tag": "F-401",
+        "nombre": "PTAR biológica y ultrafiltración",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-400",
+        "x": 1558,
+        "y": 480,
+        "temperatura_op": "25-35 °C",
+        "presion_op": "1,0-3,0 bar",
+        "reaccion": "C_org + O2 -> CO2 + H2O",
+        "condicion_critica": "Biológico + UF (95%)",
+        "descripcion": "Tratamiento biológico aerobio y filtración por membranas UF (Coteminas) o lagunas aireadas y cloración (Santista).",
+        "fuente_id": "coteminas-efluentes-2026",
+        "cita_ubicacion": "Coteminas La Banda (95% remoción DQO con UF) y Santista Famaillá (lagunas aireadas)"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Fibra de algodón y mezclas",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "G-101",
+        "puntos": [
+          [
+            208,
+            230
+          ],
+          [
+            270,
+            230
+          ]
+        ],
+        "flag_pos": [
+          238,
+          230
+        ],
+        "especies": "(C6H10O5)n, poliéster/elastano",
+        "fase": "Sólido",
+        "temperatura_c": "22-26",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.08,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Incluye merma física de cardado y peinado en hilatura.",
+        "fuente_id": "algodonera-del-valle-web-2026",
+        "cita_ubicacion": "Algodonera del Valle: apertura de fardos e hilatura"
+      },
+      {
+        "numero": 2,
+        "nombre": "Hilado en conos hacia telar",
+        "tipo": "proceso",
+        "origen_tag": "G-101",
+        "destino_tag": "EX-101",
+        "puntos": [
+          [
+            346,
+            230
+          ],
+          [
+            440,
+            230
+          ]
+        ],
+        "flag_pos": [
+          393,
+          230
+        ],
+        "especies": "Hilado algodón / mezcla",
+        "fase": "Sólido",
+        "temperatura_c": "22-26",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.05,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Hilados open-end o anillo para urdimbre plana o tejido de punto.",
+        "fuente_id": "tnplatex-hilado-web-2026",
+        "cita_ubicacion": "TN & Platex: hilados water y bonetería"
+      },
+      {
+        "numero": 3,
+        "nombre": "Tela cruda encolada",
+        "tipo": "proceso",
+        "origen_tag": "EX-101",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            516,
+            230
+          ],
+          [
+            622,
+            230
+          ]
+        ],
+        "flag_pos": [
+          569,
+          230
+        ],
+        "especies": "(C6H10O5)n + apresto + ceras",
+        "fase": "Sólido",
+        "temperatura_c": "25-35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.05,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Tejido crudo con apresto amiláceo o sintético previo a desengomado.",
+        "fuente_id": "colortex-karatex-industria-2026",
+        "cita_ubicacion": "Karatex / Colortex: tejeduría con encolado hacia tren de preparación"
+      },
+      {
+        "numero": 4,
+        "nombre": "Tela desengomada y descrudada",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "T-201",
+        "puntos": [
+          [
+            698,
+            230
+          ],
+          [
+            804,
+            230
+          ]
+        ],
+        "flag_pos": [
+          751,
+          230
+        ],
+        "especies": "Celulosa descrudada húmeda",
+        "fase": "Sólido",
+        "temperatura_c": "80-95",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1.02,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Libre de ceras, pectinas y encolantes hidrolizados.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU TXT BREF: scoured cellulosic substrate"
+      },
+      {
+        "numero": 5,
+        "nombre": "Tela blanqueada hacia mercerizado",
+        "tipo": "proceso",
+        "origen_tag": "T-201",
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            842,
+            268
+          ],
+          [
+            842,
+            355
+          ],
+          [
+            660,
+            355
+          ],
+          [
+            660,
+            442
+          ]
+        ],
+        "flag_pos": [
+          751,
+          355
+        ],
+        "especies": "Celulosa I blanqueada (H2O2)",
+        "fase": "Sólido",
+        "temperatura_c": "30-50",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Sustrato hidrofílico blanqueado sin cloro elemental.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU TXT BREF: bleached fabric feed to mercerising"
+      },
+      {
+        "numero": 6,
+        "nombre": "Licor diluido de NaOH a evaporación",
+        "tipo": "subproducto",
+        "origen_tag": "R-202",
+        "destino_tag": "E-201",
+        "puntos": [
+          [
+            698,
+            480
+          ],
+          [
+            804,
+            480
+          ]
+        ],
+        "flag_pos": [
+          751,
+          480
+        ],
+        "especies": "NaOH diluida (4-7% p/p), H2O",
+        "fase": "Líquido",
+        "temperatura_c": "50-65",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Aguas alcalinas débiles de lavado tras impregnación.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU TXT BREF: weak lye stream from mercerising wash"
+      },
+      {
+        "numero": 7,
+        "nombre": "Soda cáustica recuperada (reciclo)",
+        "tipo": "reciclo",
+        "origen_tag": "E-201",
+        "destino_tag": "R-202",
+        "puntos": [
+          [
+            842,
+            518
+          ],
+          [
+            842,
+            610
+          ],
+          [
+            660,
+            610
+          ],
+          [
+            660,
+            518
+          ]
+        ],
+        "flag_pos": [
+          751,
+          610
+        ],
+        "especies": "NaOH concentrada (~25% p/p)",
+        "fase": "Líquido",
+        "temperatura_c": "20-30",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/t"
+        },
+        "nota_tecnica": "Reduce consumo neto de NaOH fresca y alcalinidad en PTAR.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU TXT BREF: BAT caustic soda recovery loop"
+      },
+      {
+        "numero": 8,
+        "nombre": "Tela mercerizada hacia tintorería",
+        "tipo": "proceso",
+        "origen_tag": "R-202",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            698,
+            462
+          ],
+          [
+            954,
+            462
+          ],
+          [
+            954,
+            230
+          ],
+          [
+            1000,
+            230
+          ]
+        ],
+        "flag_pos": [
+          954,
+          346
+        ],
+        "especies": "Celulosa II activada",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Mayor reactividad y rendimiento tintóreo en tonos intensos.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU TXT BREF: mercerised cloth to dyeing"
+      },
+      {
+        "numero": 9,
+        "nombre": "Efluente alcalino-enzimático a PTAR",
+        "tipo": "emision",
+        "origen_tag": "R-201",
+        "destino_tag": "F-401",
+        "puntos": [
+          [
+            660,
+            192
+          ],
+          [
+            660,
+            118
+          ],
+          [
+            1558,
+            118
+          ],
+          [
+            1558,
+            442
+          ]
+        ],
+        "flag_pos": [
+          1100,
+          118
+        ],
+        "especies": "H2O, restos de almidón, ceras, NaOH",
+        "fase": "Líquido",
+        "temperatura_c": "55-75",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Concentra la mayor fracción de DQO biodegradable de la planta húmeda.",
+        "fuente_id": "epa-textile-bmp-guide",
+        "cita_ubicacion": "US EPA/625/R-96/004: desizing and scouring wastewater BOD/COD load"
+      },
+      {
+        "numero": 10,
+        "nombre": "Tela teñida húmeda",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "S-301",
+        "puntos": [
+          [
+            1076,
+            230
+          ],
+          [
+            1174,
+            230
+          ]
+        ],
+        "flag_pos": [
+          1125,
+          230
+        ],
+        "especies": "Celulosa-colorante + licor residual",
+        "fase": "Sólido",
+        "temperatura_c": "60-80",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Fijación reactiva o índigo oxidado previo a jabonado.",
+        "fuente_id": "enod-cladd-proceso-2026",
+        "cita_ubicacion": "CLADD / Santista: salida de tintorería hacia lavado"
+      },
+      {
+        "numero": 11,
+        "nombre": "Aguas de lavado coloreadas a PTAR",
+        "tipo": "emision",
+        "origen_tag": "S-301",
+        "destino_tag": "F-401",
+        "puntos": [
+          [
+            1212,
+            268
+          ],
+          [
+            1212,
+            480
+          ],
+          [
+            1520,
+            480
+          ]
+        ],
+        "flag_pos": [
+          1355,
+          480
+        ],
+        "especies": "H2O, colorante hidrolizado, NaCl, Na2CO3",
+        "fase": "Líquido",
+        "temperatura_c": "40-60",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Requiere ecualización, aireación biológica y separación por membranas.",
+        "fuente_id": "inti-argentina-portal",
+        "cita_ubicacion": "INTI Ambiente y Coteminas PTAR: remoción de color y DQO"
+      },
+      {
+        "numero": 12,
+        "nombre": "Tela lavada hacia rama ténter",
+        "tipo": "proceso",
+        "origen_tag": "S-301",
+        "destino_tag": "D-401",
+        "puntos": [
+          [
+            1250,
+            230
+          ],
+          [
+            1364,
+            230
+          ]
+        ],
+        "flag_pos": [
+          1307,
+          230
+        ],
+        "especies": "Tela teñida lavada (~65% humedad)",
+        "fase": "Sólido",
+        "temperatura_c": "35-45",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Exprimida en foulard antes de ingresar al secado convectivo.",
+        "fuente_id": "eu-bref-textiles-2023",
+        "cita_ubicacion": "EU TXT BREF: hydroextraction and padding prior to stenter"
+      },
+      {
+        "numero": 13,
+        "nombre": "Tejido teñido y acabado",
+        "tipo": "proceso",
+        "origen_tag": "D-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1440,
+            230
+          ],
+          [
+            1672,
+            230
+          ]
+        ],
+        "flag_pos": [
+          1556,
+          230
+        ],
+        "especies": "Tela acabada (denim, punto o sarga)",
+        "fase": "Sólido",
+        "temperatura_c": "25-35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 1,
+          "unidad": "t/t tela"
+        },
+        "nota_tecnica": "Producto final controlado en solidez cromática y encogimiento.",
+        "fuente_id": "santista-empresa-2026",
+        "cita_ubicacion": "Santista, Coteminas, Ritex, ENOD y Colortex: tejidos terminados"
+      },
+      {
+        "numero": 14,
+        "nombre": "Efluente depurado y clarificado",
+        "tipo": "emision",
+        "origen_tag": "F-401",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1596,
+            480
+          ],
+          [
+            1672,
+            480
+          ]
+        ],
+        "flag_pos": [
+          1634,
+          480
+        ],
+        "especies": "Agua tratada conforme normativa hídrica",
+        "fase": "Líquido",
+        "temperatura_c": "25-30",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m3/t"
+        },
+        "nota_tecnica": "Remoción de hasta 95% de carga orgánica mediante MBR/UF (Coteminas).",
+        "fuente_id": "coteminas-efluentes-2026",
+        "cita_ubicacion": "coteminas.com.ar/nuestro-compromiso.php (95% remoción carga orgánica)"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-vapor-blanqueo",
+        "equipo_tag": "T-201",
+        "etiqueta": "Vapor + H2O2",
+        "direccion": "entrada",
+        "x": 842,
+        "y": 158,
+        "dx": 0,
+        "dy": 42
+      },
+      {
+        "id": "srv-vapor-rama",
+        "equipo_tag": "D-401",
+        "etiqueta": "Gas / aire caliente",
+        "direccion": "entrada",
+        "x": 1402,
+        "y": 158,
+        "dx": 0,
+        "dy": 42
+      },
+      {
+        "id": "srv-aire-ptar",
+        "equipo_tag": "F-401",
+        "etiqueta": "Aireación biológica",
+        "direccion": "entrada",
+        "x": 1558,
+        "y": 552,
+        "dx": 0,
+        "dy": -42
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-in-fibra",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Fibra de algodón y mezclas",
+        "formula": "(C6H10O5)n",
+        "cantidad_masa": "1,08 t/t tela acabada",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Fibra hilable",
+        "corriente_num": 1,
+        "y": 230,
+        "nota": "Base de cálculo referencial de proceso (hilatura a tela acabada).",
+        "fuente_id": "algodonera-del-valle-web-2026"
+      },
+      {
+        "id": "lb-in-quimicos",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "NaOH, H2O2, enzimas y colorantes",
+        "formula": "NaOH / H2O2 / Índigo",
+        "cantidad_masa": "Sin dato público consolidado",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Grado textil industrial",
+        "corriente_num": null,
+        "y": 355,
+        "nota": "Dosificación específica según artículo y relación de baño (EU TXT BREF).",
+        "fuente_id": "eu-bref-textiles-2023"
+      },
+      {
+        "id": "lb-in-agua",
+        "lado": "entrada",
+        "categoria": "servicio",
+        "nombre": "Agua blanda y vapor de proceso",
+        "formula": "H2O",
+        "cantidad_masa": "Sin dato público argentino",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Ablandada",
+        "corriente_num": null,
+        "y": 480,
+        "nota": "Consumo optimizado por lavados en contracorriente y reciclo.",
+        "fuente_id": "santista-sustentabilidad-2026"
+      },
+      {
+        "id": "lb-out-tela",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Tejido teñido y acabado",
+        "formula": "Denim / Punto / Sarga",
+        "cantidad_masa": "1,00 t/t (base)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "IRAM / ISO 9001",
+        "corriente_num": 13,
+        "y": 230,
+        "nota": "Tejidos acabados de algodón, denim índigo y mezclas.",
+        "fuente_id": "santista-empresa-2026"
+      },
+      {
+        "id": "lb-out-efluente",
+        "lado": "salida",
+        "categoria": "emision",
+        "nombre": "Efluente tratado PTAR",
+        "formula": "H2O depurada",
+        "cantidad_masa": "95% remoción DQO (UF)",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Parámetros de vuelco",
+        "corriente_num": 14,
+        "y": 480,
+        "nota": "Depuración biológica con ultrafiltración (Coteminas) y lagunas aireadas (Santista).",
+        "fuente_id": "coteminas-efluentes-2026"
+      }
+    ]
+  },
+  {
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "producto_id": "ciclo-nuclear-quimico",
+    "titulo": "PFD: Purificación TBP, Línea AUC a UO2 (Dioxitek) y Combustibles PHWR (CONUAR)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "190 t UO2/año (2025) · 185 t U en elementos combustibles (2025)",
+    "resumen_tecnico": "Esquema de ingeniería de la rama de combustible de potencia: disolución nítrica de concentrado U3O8 y purificación líquido-líquido con TBP/kerosene, precipitación continua de tricarbonato de amonio y uranilo (AUC, CNEA E.0.16.126), reducción en lecho fluidizado con H2 a polvo cerámico UO2 en Dioxitek (Córdoba), seguida de sinterización a 1.750 °C, laminación de vainas Zircaloy-4 y soldadura bajo helio en CONUAR (Ezeiza).",
+    "nota_metodologica": "Especificaciones y cifras productivas verificadas en Dioxitek (CNEA E.0.16.126 / ASTM C 753-99; 190 t UO2 en 2025) y CONUAR Gestión Sustentable 2024-2025 (210 t U en 2024; 185 t U en 2025). Flujos internos intermedios propietarios consignados como s/d.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Disolución y Purificación TBP",
+        "x": 224,
+        "y": 40,
+        "width": 350,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Línea AUC y Reducción a UO2",
+        "x": 590,
+        "y": 40,
+        "width": 355,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Pastillas UO2 y Tubos Zircaloy",
+        "x": 960,
+        "y": 40,
+        "width": 350,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Ensamble PHWR/CANDU",
+        "x": 1326,
+        "y": 40,
+        "width": 330,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "R-101",
+        "nombre": "Disolvedor nítrico de U3O8",
+        "simbolo": "reactor",
+        "area_id": "area-100",
+        "x": 310,
+        "y": 240,
+        "temperatura_op": "80-95 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "U3O8 + 8 HNO3 -> 3 UO2(NO3)2 + 2 NO2 + 4 H2O",
+        "condicion_critica": "HNO3 85 °C",
+        "descripcion": "Reactor agitado donde el concentrado U3O8 y reciclos de scrap UO2 se disuelven en ácido nítrico.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek Combustibles: disolución de concentrado de uranio y scraps UO2"
+      },
+      {
+        "tag": "X-102",
+        "nombre": "Mezcladores-decantadores TBP",
+        "simbolo": "extractor",
+        "area_id": "area-100",
+        "x": 492,
+        "y": 240,
+        "temperatura_op": "35-45 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "UO2(NO3)2 + 2 TBP <-> UO2(NO3)2·2TBP",
+        "condicion_critica": "TBP 25% v/v",
+        "descripcion": "Extracción líquido-líquido con fosfato de tributilo (TBP/kerosene) y reextracción acuosa a nitrato de uranilo puro.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek Combustibles: purificación química grado nuclear"
+      },
+      {
+        "tag": "V-103",
+        "nombre": "Recuperación de HNO3 / refinado",
+        "simbolo": "tank",
+        "area_id": "area-100",
+        "x": 492,
+        "y": 505,
+        "temperatura_op": "40-60 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Reciclo HNO3",
+        "descripcion": "Concentración y reciclo de ácido nítrico recuperado desde la corriente acuosa de refinado.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek Combustibles: proceso físico-químico de purificación"
+      },
+      {
+        "tag": "R-201",
+        "nombre": "Precipitador continuo de AUC",
+        "simbolo": "reactor",
+        "area_id": "area-200",
+        "x": 680,
+        "y": 240,
+        "temperatura_op": "55-65 °C",
+        "presion_op": "1,2 bar",
+        "reaccion": "UO2(NO3)2 + 6 NH3 + 3 CO2 + 3 H2O -> AUC + 2 NH4NO3",
+        "condicion_critica": "NH3 + CO2 60 °C",
+        "descripcion": "Precipitación continua de cristales granulares de (NH4)4UO2(CO3)3 bajo especificación CNEA E.0.16.126.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek: cumplimiento norma CNEA E.0.16.126 línea AUC"
+      },
+      {
+        "tag": "S-202",
+        "nombre": "Filtro tambor al vacío de AUC",
+        "simbolo": "filter_baghouse",
+        "area_id": "area-200",
+        "x": 680,
+        "y": 505,
+        "temperatura_op": "35-45 °C",
+        "presion_op": "0,3 bar (vacío)",
+        "reaccion": null,
+        "condicion_critica": "Torta AUC seca",
+        "descripcion": "Separación sólido-líquido y lavado desplazando nitratos remanentes antes del ingreso al horno fluidizado.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek Combustibles línea AUC"
+      },
+      {
+        "tag": "F-203",
+        "nombre": "Horno lecho fluidizado H2 (UO2)",
+        "simbolo": "furnace",
+        "area_id": "area-200",
+        "x": 865,
+        "y": 240,
+        "temperatura_op": "520-650 °C",
+        "presion_op": "1,1 bar",
+        "reaccion": "AUC + H2 -> UO2 + 4 NH3 + 3 CO2 + 3 H2O",
+        "condicion_critica": "H2 580 °C",
+        "descripcion": "Calcinación y reducción térmica a polvo cerámico UO2 grado nuclear (ASTM C 753-99; 190 t en 2025).",
+        "fuente_id": "dioxitek-record-2025",
+        "cita_ubicacion": "Dioxitek 15/01/2026: 190 t UO2 grado nuclear en Córdoba"
+      },
+      {
+        "tag": "F-301",
+        "nombre": "Prensa y horno sinterizado UO2",
+        "simbolo": "furnace",
+        "area_id": "area-300",
+        "x": 1055,
+        "y": 240,
+        "temperatura_op": "1.700-1.780 °C",
+        "presion_op": "1,0 bar (H2)",
+        "reaccion": "Polvo UO2 -> Pastillas UO2 (10,6 g/cm3)",
+        "condicion_critica": "H2 1.750 °C",
+        "descripcion": "Compactación en frío, sinterizado en atmósfera de hidrógeno y rectificado micrométrico de pastillas UO2 en CONUAR.",
+        "fuente_id": "conuar-combustibles-2026",
+        "cita_ubicacion": "CONUAR Combustibles Nucleares: fabricación de pastillas de uranio"
+      },
+      {
+        "tag": "E-302",
+        "nombre": "Laminador tubos Zircaloy-4 (TAA)",
+        "simbolo": "extruder",
+        "area_id": "area-300",
+        "x": 1055,
+        "y": 505,
+        "temperatura_op": "600-750 °C (recocido)",
+        "presion_op": "Vacío / argón",
+        "reaccion": null,
+        "condicion_critica": "Zircaloy-4 TAA",
+        "descripcion": "Laminación en frío (pilger) y recocido al vacío de tubos sin costura de aleación de circonio en división TAA (ex-FAE).",
+        "fuente_id": "conuar-tubos-2026",
+        "cita_ubicacion": "CONUAR Tubos de Aleaciones Avanzadas / Informe 2024-2025 pág. 9"
+      },
+      {
+        "tag": "M-401",
+        "nombre": "Carga y soldadura TIG bajo helio",
+        "simbolo": "separator",
+        "area_id": "area-400",
+        "x": 1410,
+        "y": 240,
+        "temperatura_op": "25 °C (cámara He)",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Soldadura TIG He",
+        "descripcion": "Inserción de columnas de pastillas UO2 en vainas Zircaloy-4, llenado con helio, soldadura de tapones y montaje de haces.",
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8 (409 EC CNAII y 5.230 EC CNE)"
+      },
+      {
+        "tag": "C-402",
+        "nombre": "Banco control He y ASME III",
+        "simbolo": "condenser",
+        "area_id": "area-400",
+        "x": 1570,
+        "y": 240,
+        "temperatura_op": "20-25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": null,
+        "condicion_critica": "Test He ASME III",
+        "descripcion": "Inspección automatizada dimensional, espectrometría de helio y ensayos no destructivos para despacho a Atucha y Embalse.",
+        "fuente_id": "conuar-combustibles-2026",
+        "cita_ubicacion": "CONUAR: inspección automatizada y certificaciones ASME III / CSA"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Concentrado U3O8 (yellowcake)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            206,
+            240
+          ],
+          [
+            272,
+            240
+          ]
+        ],
+        "flag_pos": [
+          238,
+          240
+        ],
+        "especies": "U3O8 grado técnico",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/año"
+        },
+        "nota_tecnica": "Concentrado de uranio de entrada a PPUO2 Córdoba.",
+        "fuente_id": "dioxitek-record-2025",
+        "cita_ubicacion": "Dioxitek 15/01/2026: materia prima concentrado U3O8"
+      },
+      {
+        "numero": 2,
+        "nombre": "Solución nítrica cruda",
+        "tipo": "proceso",
+        "origen_tag": "R-101",
+        "destino_tag": "X-102",
+        "puntos": [
+          [
+            348,
+            240
+          ],
+          [
+            454,
+            240
+          ]
+        ],
+        "flag_pos": [
+          401,
+          240
+        ],
+        "especies": "UO2(NO3)2 + impurezas + HNO3",
+        "fase": "Líquido",
+        "temperatura_c": "65",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Alimentación clarificada hacia batería de extracción TBP/kerosene.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek purificación química"
+      },
+      {
+        "numero": 3,
+        "nombre": "Rafinado acuoso a reciclo HNO3",
+        "tipo": "reciclo",
+        "origen_tag": "X-102",
+        "destino_tag": "V-103",
+        "puntos": [
+          [
+            492,
+            284
+          ],
+          [
+            492,
+            462
+          ]
+        ],
+        "flag_pos": [
+          492,
+          372
+        ],
+        "especies": "HNO3 + H2O + nitratos",
+        "fase": "Líquido",
+        "temperatura_c": "40",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Corriente acuosa con ácido nítrico recuperado en V-103.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Circuito interno de purificación"
+      },
+      {
+        "numero": 4,
+        "nombre": "HNO3 recuperado a disolvedor",
+        "tipo": "reciclo",
+        "origen_tag": "V-103",
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            450,
+            505
+          ],
+          [
+            310,
+            505
+          ],
+          [
+            310,
+            284
+          ]
+        ],
+        "flag_pos": [
+          365,
+          505
+        ],
+        "especies": "HNO3 reciclado",
+        "fase": "Líquido",
+        "temperatura_c": "55",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Retorno de ácido nítrico al reactor disolvedor R-101.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Reciclo ácido interno"
+      },
+      {
+        "numero": 5,
+        "nombre": "Nitrato de uranilo puro (UNH)",
+        "tipo": "proceso",
+        "origen_tag": "X-102",
+        "destino_tag": "R-201",
+        "puntos": [
+          [
+            534,
+            240
+          ],
+          [
+            638,
+            240
+          ]
+        ],
+        "flag_pos": [
+          586,
+          240
+        ],
+        "especies": "UO2(NO3)2 grado nuclear",
+        "fase": "Líquido",
+        "temperatura_c": "45",
+        "presion_bar": "1,1",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Solución purificada libre de absorbentes neutrónicos (B, Cd, Gd).",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek: nitrato de uranilo hacia línea AUC"
+      },
+      {
+        "numero": 6,
+        "nombre": "Suspensión de cristales AUC",
+        "tipo": "proceso",
+        "origen_tag": "R-201",
+        "destino_tag": "S-202",
+        "puntos": [
+          [
+            680,
+            284
+          ],
+          [
+            680,
+            462
+          ]
+        ],
+        "flag_pos": [
+          680,
+          372
+        ],
+        "especies": "(NH4)4UO2(CO3)3 + licor madre",
+        "fase": "Bifásico",
+        "temperatura_c": "55",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/h"
+        },
+        "nota_tecnica": "Lodo cristalino hacia filtración rotatoria al vacío.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek línea AUC"
+      },
+      {
+        "numero": 7,
+        "nombre": "Torta seca de AUC",
+        "tipo": "proceso",
+        "origen_tag": "S-202",
+        "destino_tag": "F-203",
+        "puntos": [
+          [
+            724,
+            505
+          ],
+          [
+            865,
+            505
+          ],
+          [
+            865,
+            284
+          ]
+        ],
+        "flag_pos": [
+          804,
+          505
+        ],
+        "especies": "(NH4)4UO2(CO3)3 sólido",
+        "fase": "Sólido",
+        "temperatura_c": "40",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/h"
+        },
+        "nota_tecnica": "Cristales fluidizables de AUC alimentando el horno reductor F-203.",
+        "fuente_id": "dioxitek-combustibles-2026",
+        "cita_ubicacion": "Dioxitek norma CNEA E.0.16.126"
+      },
+      {
+        "numero": 8,
+        "nombre": "Polvo UO2 sinterizable (Córdoba -> Ezeiza)",
+        "tipo": "proceso",
+        "origen_tag": "F-203",
+        "destino_tag": "F-301",
+        "puntos": [
+          [
+            907,
+            240
+          ],
+          [
+            1013,
+            240
+          ]
+        ],
+        "flag_pos": [
+          960,
+          240
+        ],
+        "especies": "UO2 polvo cerámico (>99,9% pureza nuclear)",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 190,
+          "unidad": "t UO2/año (2025)"
+        },
+        "nota_tecnica": "Récord histórico de Dioxitek en 2025 (190 t UO2) despachado a CONUAR Ezeiza.",
+        "fuente_id": "dioxitek-record-2025",
+        "cita_ubicacion": "Dioxitek 15/01/2026: 190 tn UO2 en 2025"
+      },
+      {
+        "numero": 9,
+        "nombre": "Scrap de polvo UO2 a reproceso",
+        "tipo": "reciclo",
+        "origen_tag": "F-301",
+        "destino_tag": "R-101",
+        "puntos": [
+          [
+            1055,
+            198
+          ],
+          [
+            1055,
+            112
+          ],
+          [
+            310,
+            112
+          ],
+          [
+            310,
+            198
+          ]
+        ],
+        "flag_pos": [
+          680,
+          112
+        ],
+        "especies": "UO2 scrap recuperable",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/año"
+        },
+        "nota_tecnica": "Descartes recuperables de pastillas retornados al circuito químico de Dioxitek.",
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 16 y Dioxitek (scraps UO2)"
+      },
+      {
+        "numero": 10,
+        "nombre": "Tocho Zircaloy-4 (entrada TAA)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "E-302",
+        "puntos": [
+          [
+            956,
+            505
+          ],
+          [
+            1013,
+            505
+          ]
+        ],
+        "flag_pos": [
+          984,
+          505
+        ],
+        "especies": "Aleación Zr-Sn-Fe-Cr (Zircaloy-4)",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/año"
+        },
+        "nota_tecnica": "Semielaborado de circonio grado nuclear para laminación de vainas sin costura.",
+        "fuente_id": "conuar-tubos-2026",
+        "cita_ubicacion": "CONUAR Tubos de Aleaciones Avanzadas"
+      },
+      {
+        "numero": 11,
+        "nombre": "Pastillas UO2 rectificadas",
+        "tipo": "proceso",
+        "origen_tag": "F-301",
+        "destino_tag": "M-401",
+        "puntos": [
+          [
+            1097,
+            240
+          ],
+          [
+            1368,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1232,
+          240
+        ],
+        "especies": "UO2 sinterizado (10,6 g/cm3)",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 185,
+          "unidad": "t U/año (2025)"
+        },
+        "nota_tecnica": "210 t U procesadas en 2024 y 185 t U en 2025 en CONUAR ECN.",
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8"
+      },
+      {
+        "numero": 12,
+        "nombre": "Tubos sin costura Zircaloy-4",
+        "tipo": "proceso",
+        "origen_tag": "E-302",
+        "destino_tag": "M-401",
+        "puntos": [
+          [
+            1097,
+            505
+          ],
+          [
+            1410,
+            505
+          ],
+          [
+            1410,
+            284
+          ]
+        ],
+        "flag_pos": [
+          1260,
+          505
+        ],
+        "especies": "Vainas de Zircaloy-4",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m/año"
+        },
+        "nota_tecnica": "Tubos sin costura producidos en la unidad TAA de CONUAR Ezeiza.",
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 9"
+      },
+      {
+        "numero": 13,
+        "nombre": "Haces soldados a control ASME III",
+        "tipo": "proceso",
+        "origen_tag": "M-401",
+        "destino_tag": "C-402",
+        "puntos": [
+          [
+            1452,
+            240
+          ],
+          [
+            1528,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1490,
+          240
+        ],
+        "especies": "Elementos combustibles PHWR / CANDU",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 5639,
+          "unidad": "EC/año (2025)"
+        },
+        "nota_tecnica": "409 EC Atucha II + 5.230 EC Embalse fabricados en 2025.",
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8"
+      },
+      {
+        "numero": 14,
+        "nombre": "Elementos combustibles certificados (Atucha / Embalse)",
+        "tipo": "proceso",
+        "origen_tag": "C-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1612,
+            240
+          ],
+          [
+            1668,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1640,
+          240
+        ],
+        "especies": "Combustibles CNA I/II, CNE y RA-3",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 185,
+          "unidad": "t U/año (2025)"
+        },
+        "nota_tecnica": "Abastecimiento del 100% de la demanda de las centrales nucleares argentinas.",
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-nh3-co2",
+        "equipo_tag": "R-201",
+        "etiqueta": "NH3 + CO2",
+        "direccion": "entrada",
+        "x": 680,
+        "y": 196,
+        "dx": 0,
+        "dy": -36
+      },
+      {
+        "id": "srv-h2-f203",
+        "equipo_tag": "F-203",
+        "etiqueta": "H2 reductor",
+        "direccion": "entrada",
+        "x": 865,
+        "y": 196,
+        "dx": 0,
+        "dy": -36
+      },
+      {
+        "id": "srv-h2-f301",
+        "equipo_tag": "F-301",
+        "etiqueta": "H2 1.750 °C",
+        "direccion": "entrada",
+        "x": 1055,
+        "y": 284,
+        "dx": 0,
+        "dy": 36
+      },
+      {
+        "id": "srv-he-m401",
+        "equipo_tag": "M-401",
+        "etiqueta": "Helio (He)",
+        "direccion": "entrada",
+        "x": 1410,
+        "y": 196,
+        "dx": 0,
+        "dy": -36
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-in-u3o8",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Concentrado de uranio",
+        "formula": "U3O8 (yellowcake)",
+        "cantidad_masa": "Según campaña UO2",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Concentrado U3O8",
+        "corriente_num": 1,
+        "y": 220,
+        "nota": "Materia prima de entrada a Dioxitek PPUO2 Córdoba (HS 2844.10: 296,4 t imp. en 2025).",
+        "fuente_id": "dioxitek-record-2025"
+      },
+      {
+        "id": "lb-in-zircaloy",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Aleación Zircaloy-4",
+        "formula": "Zr-Sn-Fe-Cr",
+        "cantidad_masa": "Sin dato público",
+        "cantidad_molar": null,
+        "fraccion_pureza": "Grado nuclear ASTM",
+        "corriente_num": 10,
+        "y": 440,
+        "nota": "Tochos/semielaborados para tubos sin costura en unidad TAA (ex-FAE) de CONUAR.",
+        "fuente_id": "conuar-tubos-2026"
+      },
+      {
+        "id": "lb-out-uo2",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Polvo UO2 (intermedio)",
+        "formula": "UO2 grado nuclear",
+        "cantidad_masa": "190 t/año (2025)",
+        "cantidad_molar": "ASTM C 753-99",
+        "fraccion_pureza": "CNEA E.0.16.126",
+        "corriente_num": 8,
+        "y": 210,
+        "nota": "Récord histórico 2025 en Planta PPUO2 Alta Córdoba (Dioxitek S.A.).",
+        "fuente_id": "dioxitek-record-2025"
+      },
+      {
+        "id": "lb-out-ec",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Combustibles PHWR/CANDU",
+        "formula": "UO2 + Zircaloy-4",
+        "cantidad_masa": "185 t U (2025) / 210 t U (2024)",
+        "cantidad_molar": "5.639 EC (2025)",
+        "fraccion_pureza": "100% demanda NA-SA",
+        "corriente_num": 14,
+        "y": 430,
+        "nota": "409 EC Atucha II y 5.230 EC Embalse en 2025 (CONUAR Ezeiza).",
+        "fuente_id": "conuar-sustentabilidad-2025"
+      }
+    ]
+  },
+  {
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "producto_id": "ciclo-nuclear-quimico",
+    "titulo": "PFD: Agua Pesada D2O (PIAP NH3/H2) y Radioisótopos Médicos (CNEA RA-3 / INVAP PPRF)",
+    "norma_simbologia": "ISO 10628-2 / ISA-5.1 (referencia ingenieril)",
+    "base_calculo": "200 t D2O/año diseño PIAP (99,85%) · Reactor RA-3 10 MW (Ezeiza)",
+    "resumen_tecnico": "Esquema de ingeniería isotópica y radioquímica: extracción de deuterio desde agua del río Limay y cascada de intercambio monotérmico NH3/H2 (PIAP Arroyito, 200 t/año de diseño al 99,85% D2O, en conservación desde 2017) junto a la irradiación de blancos LEU (19,9% U-235) en el reactor RA-3 (10 MW) y separación radioquímica en celdas calientes de Mo-99/Tc-99m e I-131 en el Centro Atómico Ezeiza (CNEA / INVAP PPRF).",
+    "nota_metodologica": "Parámetros tecnológicos verificados en ENSI PIAP (intercambio monotérmico NH3/H2, 99,85% D2O, 200 t/año en 2 líneas), CNEA RA-3 (10 MW, 25 EC U3O8 al 19,9%, Mo-99/I-131/Sm-153) e INVAP (RA-10 / PPRF). Caudales propietarios de diseño figuran como s/d.",
+    "canvas_width": 1880,
+    "canvas_height": 760,
+    "secciones": [
+      {
+        "area_id": "area-100",
+        "titulo": "Área 100 · Transferencia Limay H2O/H2",
+        "x": 224,
+        "y": 40,
+        "width": 350,
+        "height": 665
+      },
+      {
+        "area_id": "area-200",
+        "titulo": "Área 200 · Intercambio NH3/H2 y D2O",
+        "x": 590,
+        "y": 40,
+        "width": 355,
+        "height": 665
+      },
+      {
+        "area_id": "area-300",
+        "titulo": "Área 300 · Irradiación Neutrónica RA-3",
+        "x": 960,
+        "y": 40,
+        "width": 350,
+        "height": 665
+      },
+      {
+        "area_id": "area-400",
+        "titulo": "Área 400 · Celdas Calientes Mo-99 / I-131",
+        "x": 1326,
+        "y": 40,
+        "width": 330,
+        "height": 665
+      }
+    ],
+    "equipos": [
+      {
+        "tag": "D-101",
+        "nombre": "Tratamiento agua río Limay",
+        "simbolo": "dryer_bed",
+        "area_id": "area-100",
+        "x": 310,
+        "y": 240,
+        "temperatura_op": "15-25 °C",
+        "presion_op": "1,5 bar",
+        "reaccion": null,
+        "condicion_critica": "Desmineralizada",
+        "descripcion": "Desmineralización y desgasificación del agua natural (~145 ppm D) antes del intercambio isotópico.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP Arroyito sobre río Limay"
+      },
+      {
+        "tag": "T-102",
+        "nombre": "Torre transferencia H2O / H2",
+        "simbolo": "column",
+        "area_id": "area-100",
+        "x": 492,
+        "y": 240,
+        "temperatura_op": "150-200 °C",
+        "presion_op": "200 bar",
+        "reaccion": "HDO + H2 <-> H2O + HD",
+        "condicion_critica": "200 bar H2O/H2",
+        "descripcion": "Transferencia de deuterio desde agua desmineralizada hacia el gas hidrógeno en circuito cerrado.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP proceso de intercambio isotópico"
+      },
+      {
+        "tag": "K-201",
+        "nombre": "Compresor gas de síntesis H2",
+        "simbolo": "compressor",
+        "area_id": "area-200",
+        "x": 680,
+        "y": 240,
+        "temperatura_op": "40 °C",
+        "presion_op": "200-230 bar",
+        "reaccion": null,
+        "condicion_critica": "230 bar NH3/H2",
+        "descripcion": "Compresión de reciclo de hidrógeno hacia las torres monotérmicas amoníaco-hidrógeno.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP intercambio monotérmico NH3/H2"
+      },
+      {
+        "tag": "T-202",
+        "nombre": "Cascada monotérmica NH3 / H2",
+        "simbolo": "column",
+        "area_id": "area-200",
+        "x": 680,
+        "y": 505,
+        "temperatura_op": "-30 a 40 °C",
+        "presion_op": "200 bar",
+        "reaccion": "NH3 + HD <-> NH2D + H2 (KNH2)",
+        "condicion_critica": "Cat. KNH2 -30 °C",
+        "descripcion": "Dos líneas paralelas de 100 t/año cada una (200 t/año nominales PIAP) catalizadas por amida de potasio.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP: 2 líneas paralelas, 200 t/año nominales"
+      },
+      {
+        "tag": "T-203",
+        "nombre": "Destilación al vacío D2O 99,85%",
+        "simbolo": "column",
+        "area_id": "area-200",
+        "x": 865,
+        "y": 240,
+        "temperatura_op": "55-75 °C",
+        "presion_op": "0,2 bar",
+        "reaccion": "2 D2 + O2 -> 2 D2O",
+        "condicion_critica": "99,85% D2O",
+        "descripcion": "Oxidación y rectificación final al vacío hasta agua pesada grado reactor (99,85% D2O, hito PIAP 1994).",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP: pureza isotópica 99,85% D2O"
+      },
+      {
+        "tag": "R-301",
+        "nombre": "Reactor RA-3 (10 MW · CAE)",
+        "simbolo": "reactor",
+        "area_id": "area-300",
+        "x": 1055,
+        "y": 240,
+        "temperatura_op": "45-55 °C",
+        "presion_op": "1,3 bar",
+        "reaccion": "235U + n -> 99Mo + 131I + pf",
+        "condicion_critica": "10 MW · 2e14 n",
+        "descripcion": "Pileta abierta con 25 elementos MTR U3O8 (19,9% U-235) para irradiación de blancos médicos.",
+        "fuente_id": "cnea-ra3-specs-2026",
+        "cita_ubicacion": "CNEA RA-3 especificaciones: 10 MW, 25 EC U3O8 19,9%"
+      },
+      {
+        "tag": "E-302",
+        "nombre": "Circuito refrigeración H2O/calor",
+        "simbolo": "heat_exchanger",
+        "area_id": "area-300",
+        "x": 1055,
+        "y": 505,
+        "temperatura_op": "35-48 °C",
+        "presion_op": "1,5 bar",
+        "reaccion": null,
+        "condicion_critica": "H2O desmin. 10 MW",
+        "descripcion": "Remoción de calor nuclear del núcleo del RA-3 en circuito primario cerrado con intercambiadores.",
+        "fuente_id": "cnea-ra3-specs-2026",
+        "cita_ubicacion": "CNEA RA-3 refrigerado y moderado por agua liviana desmineralizada"
+      },
+      {
+        "tag": "R-401",
+        "nombre": "Disolución alcalina en celda caliente",
+        "simbolo": "reactor",
+        "area_id": "area-400",
+        "x": 1410,
+        "y": 240,
+        "temperatura_op": "60-80 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "U-Al + NaOH -> Na2MoO4 + NaI",
+        "condicion_critica": "Celda blindada",
+        "descripcion": "Disolución alcalina de blancos irradiados en celdas blindadas de la planta PPRF (ingeniería CNEA/INVAP).",
+        "fuente_id": "invap-pprf-2024",
+        "cita_ubicacion": "INVAP / CNEA PPRF Mo-99 / I-131 bajo normas nucleares y GMP"
+      },
+      {
+        "tag": "S-402",
+        "nombre": "Cromatografía Mo-99 / I-131 GMP",
+        "simbolo": "separator",
+        "area_id": "area-400",
+        "x": 1570,
+        "y": 240,
+        "temperatura_op": "25 °C",
+        "presion_op": "1,0 bar",
+        "reaccion": "99Mo (66 h) -> 99mTc (6 h)",
+        "condicion_critica": "Grado médico GMP",
+        "descripcion": "Purificación cromatográfica de Mo-99, I-131, Sm-153 y Cr-51 para medicina nuclear nacional y exportación.",
+        "fuente_id": "cnea-ra3-apps-2026",
+        "cita_ubicacion": "CNEA RA-3 Aplicaciones médicas: Mo-99, I-131, Sm-153, Cr-51, P-32"
+      }
+    ],
+    "corrientes": [
+      {
+        "numero": 1,
+        "nombre": "Agua río Limay (~145 ppm D)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "D-101",
+        "puntos": [
+          [
+            206,
+            240
+          ],
+          [
+            272,
+            240
+          ]
+        ],
+        "flag_pos": [
+          238,
+          240
+        ],
+        "especies": "H2O + HDO natural",
+        "fase": "Líquido",
+        "temperatura_c": "15",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/h"
+        },
+        "nota_tecnica": "Captación hídrica del río Limay en Arroyito (Neuquén).",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP Arroyito"
+      },
+      {
+        "numero": 2,
+        "nombre": "Agua desmineralizada a torre H2O/H2",
+        "tipo": "proceso",
+        "origen_tag": "D-101",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            348,
+            240
+          ],
+          [
+            454,
+            240
+          ]
+        ],
+        "flag_pos": [
+          401,
+          240
+        ],
+        "especies": "H2O / HDO purificada",
+        "fase": "Líquido",
+        "temperatura_c": "25",
+        "presion_bar": "200",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "t/h"
+        },
+        "nota_tecnica": "Alimentación de agua ultrapura a torre de transferencia isotópica.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP"
+      },
+      {
+        "numero": 3,
+        "nombre": "H2/HD hacia compresor",
+        "tipo": "proceso",
+        "origen_tag": "T-102",
+        "destino_tag": "K-201",
+        "puntos": [
+          [
+            534,
+            240
+          ],
+          [
+            638,
+            240
+          ]
+        ],
+        "flag_pos": [
+          586,
+          240
+        ],
+        "especies": "H2 + HD",
+        "fase": "Gas",
+        "temperatura_c": "40",
+        "presion_bar": "200",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/h"
+        },
+        "nota_tecnica": "Corriente gaseosa portadora de deuterio hacia cascada NH3/H2.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP intercambio monotérmico"
+      },
+      {
+        "numero": 4,
+        "nombre": "Gas comprimido a cascada NH3/H2",
+        "tipo": "proceso",
+        "origen_tag": "K-201",
+        "destino_tag": "T-202",
+        "puntos": [
+          [
+            680,
+            284
+          ],
+          [
+            680,
+            462
+          ]
+        ],
+        "flag_pos": [
+          680,
+          372
+        ],
+        "especies": "H2 / HD a 230 bar",
+        "fase": "Gas",
+        "temperatura_c": "40",
+        "presion_bar": "230",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/h"
+        },
+        "nota_tecnica": "Alimentación a las dos líneas de contacto NH3/H2 con KNH2.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP"
+      },
+      {
+        "numero": 5,
+        "nombre": "Reciclo de H2 empobrecido",
+        "tipo": "reciclo",
+        "origen_tag": "T-202",
+        "destino_tag": "T-102",
+        "puntos": [
+          [
+            638,
+            505
+          ],
+          [
+            492,
+            505
+          ],
+          [
+            492,
+            284
+          ]
+        ],
+        "flag_pos": [
+          555,
+          505
+        ],
+        "especies": "H2 empobrecido en D",
+        "fase": "Gas",
+        "temperatura_c": "35",
+        "presion_bar": "200",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Nm3/h"
+        },
+        "nota_tecnica": "Retorno de hidrógeno en circuito cerrado hacia torre de transferencia T-102.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "Ciclo cerrado H2 PIAP"
+      },
+      {
+        "numero": 6,
+        "nombre": "Fracción amoniacal enriquecida (>99% D)",
+        "tipo": "proceso",
+        "origen_tag": "T-202",
+        "destino_tag": "T-203",
+        "puntos": [
+          [
+            724,
+            505
+          ],
+          [
+            865,
+            505
+          ],
+          [
+            865,
+            284
+          ]
+        ],
+        "flag_pos": [
+          804,
+          505
+        ],
+        "especies": "ND3 / D2 enriquecido",
+        "fase": "Bifásico",
+        "temperatura_c": "40",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "kg/h"
+        },
+        "nota_tecnica": "Corriente deuterada hacia oxidación y rectificación al vacío.",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP"
+      },
+      {
+        "numero": 7,
+        "nombre": "Agua pesada 99,85% D2O (salida PIAP)",
+        "tipo": "subproducto",
+        "origen_tag": "T-203",
+        "destino_tag": null,
+        "puntos": [
+          [
+            865,
+            196
+          ],
+          [
+            865,
+            82
+          ],
+          [
+            1668,
+            82
+          ]
+        ],
+        "flag_pos": [
+          1260,
+          82
+        ],
+        "especies": "D2O (>= 99,85% molar)",
+        "fase": "Líquido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "dato",
+          "valor": 200,
+          "unidad": "t/año D2O diseño"
+        },
+        "nota_tecnica": "Capacidad nominal de diseño PIAP (en conservación desde 2017; HS 2845.10: 18 t imp. en 2025).",
+        "fuente_id": "ensi-piap-2026",
+        "cita_ubicacion": "ENSI PIAP: 200 t/año diseño al 99,85% D2O"
+      },
+      {
+        "numero": 8,
+        "nombre": "Blancos LEU 19,9% (CNEA/CONUAR)",
+        "tipo": "proceso",
+        "origen_tag": null,
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            966,
+            240
+          ],
+          [
+            1013,
+            240
+          ]
+        ],
+        "flag_pos": [
+          990,
+          240
+        ],
+        "especies": "U-Al (U-235 19,9%)",
+        "fase": "Sólido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "placas/año"
+        },
+        "nota_tecnica": "Blancos de uranio de bajo enriquecimiento alimentados al núcleo del RA-3.",
+        "fuente_id": "cnea-combustibles-2026",
+        "cita_ubicacion": "CNEA Combustibles nucleares"
+      },
+      {
+        "numero": 9,
+        "nombre": "H2O desmineralizada caliente (10 MW)",
+        "tipo": "reciclo",
+        "origen_tag": "R-301",
+        "destino_tag": "E-302",
+        "puntos": [
+          [
+            1040,
+            284
+          ],
+          [
+            1040,
+            462
+          ]
+        ],
+        "flag_pos": [
+          1040,
+          372
+        ],
+        "especies": "H2O primaria",
+        "fase": "Líquido",
+        "temperatura_c": "48",
+        "presion_bar": "1,3",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Circuito primario de refrigeración de pileta abierta RA-3.",
+        "fuente_id": "cnea-ra3-specs-2026",
+        "cita_ubicacion": "CNEA RA-3 especificaciones técnicas"
+      },
+      {
+        "numero": 10,
+        "nombre": "Retorno H2O refrigerada a núcleo",
+        "tipo": "reciclo",
+        "origen_tag": "E-302",
+        "destino_tag": "R-301",
+        "puntos": [
+          [
+            1072,
+            462
+          ],
+          [
+            1072,
+            284
+          ]
+        ],
+        "flag_pos": [
+          1072,
+          372
+        ],
+        "especies": "H2O desmineralizada",
+        "fase": "Líquido",
+        "temperatura_c": "35",
+        "presion_bar": "1,5",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "m³/h"
+        },
+        "nota_tecnica": "Retorno enfriado al moderador/refrigerante del reactor.",
+        "fuente_id": "cnea-ra3-specs-2026",
+        "cita_ubicacion": "CNEA RA-3 especificaciones técnicas"
+      },
+      {
+        "numero": 11,
+        "nombre": "Blancos irradiados (99Mo / 131I)",
+        "tipo": "proceso",
+        "origen_tag": "R-301",
+        "destino_tag": "R-401",
+        "puntos": [
+          [
+            1097,
+            240
+          ],
+          [
+            1368,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1232,
+          240
+        ],
+        "especies": "Productos de fisión + U-Al",
+        "fase": "Sólido",
+        "temperatura_c": "35",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "lotes/año"
+        },
+        "nota_tecnica": "Traslado blindado hacia celdas calientes radioquímicas en CAE.",
+        "fuente_id": "cnea-ra3-apps-2026",
+        "cita_ubicacion": "CNEA RA-3 aplicaciones médicas"
+      },
+      {
+        "numero": 12,
+        "nombre": "Licor alcalino de fisión",
+        "tipo": "proceso",
+        "origen_tag": "R-401",
+        "destino_tag": "S-402",
+        "puntos": [
+          [
+            1452,
+            240
+          ],
+          [
+            1528,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1490,
+          240
+        ],
+        "especies": "Na2[99Mo]O4 + Na[131I]",
+        "fase": "Líquido",
+        "temperatura_c": "40",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "L/lote"
+        },
+        "nota_tecnica": "Solución filtrada de productos de fisión hacia purificación cromatográfica.",
+        "fuente_id": "invap-pprf-2024",
+        "cita_ubicacion": "INVAP / CNEA PPRF"
+      },
+      {
+        "numero": 13,
+        "nombre": "Radioisótopos médicos Mo-99 / I-131",
+        "tipo": "proceso",
+        "origen_tag": "S-402",
+        "destino_tag": null,
+        "puntos": [
+          [
+            1612,
+            240
+          ],
+          [
+            1668,
+            240
+          ]
+        ],
+        "flag_pos": [
+          1640,
+          240
+        ],
+        "especies": "99Mo / 99mTc · 131I · 153Sm",
+        "fase": "Líquido",
+        "temperatura_c": "25",
+        "presion_bar": "1,0",
+        "flujo_especifico": {
+          "estado": "sin_datos",
+          "valor": null,
+          "unidad": "Ci/año"
+        },
+        "nota_tecnica": "Despacho radiofarmacéutico nacional y exportación regional (HS 2844.40/43).",
+        "fuente_id": "cnea-ra3-apps-2026",
+        "cita_ubicacion": "CNEA RA-3 aplicaciones médicas"
+      }
+    ],
+    "servicios": [
+      {
+        "id": "srv-knh2",
+        "equipo_tag": "T-202",
+        "etiqueta": "Cat. KNH2",
+        "direccion": "entrada",
+        "x": 680,
+        "y": 548,
+        "dx": 0,
+        "dy": 34
+      },
+      {
+        "id": "srv-o2",
+        "equipo_tag": "T-203",
+        "etiqueta": "O2 + vacío",
+        "direccion": "entrada",
+        "x": 905,
+        "y": 240,
+        "dx": 36,
+        "dy": 0
+      },
+      {
+        "id": "srv-naoh",
+        "equipo_tag": "R-401",
+        "etiqueta": "NaOH celda",
+        "direccion": "entrada",
+        "x": 1410,
+        "y": 196,
+        "dx": 0,
+        "dy": -36
+      },
+      {
+        "id": "srv-pngrr",
+        "equipo_tag": "S-402",
+        "etiqueta": "PNGRR CNEA",
+        "direccion": "salida",
+        "x": 1570,
+        "y": 284,
+        "dx": 0,
+        "dy": 36
+      }
+    ],
+    "limites_bateria": [
+      {
+        "id": "lb-in-limay",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Agua río Limay",
+        "formula": "H2O (~145 ppm D)",
+        "cantidad_masa": "Según campaña PIAP",
+        "cantidad_molar": "145 ppm D/H",
+        "fraccion_pureza": "Natural",
+        "corriente_num": 1,
+        "y": 215,
+        "nota": "Fuente de deuterio para intercambio H2O/H2 y NH3/H2 en Arroyito.",
+        "fuente_id": "ensi-piap-2026"
+      },
+      {
+        "id": "lb-in-blancos-leu",
+        "lado": "entrada",
+        "categoria": "materia_prima",
+        "nombre": "Blancos LEU 19,9%",
+        "formula": "U-Al (U-235 19,9%)",
+        "cantidad_masa": "25 EC núcleo RA-3",
+        "cantidad_molar": "19,9% U-235",
+        "fraccion_pureza": "LEU bajo enriq.",
+        "corriente_num": 8,
+        "y": 435,
+        "nota": "Polvos U3O8 CAC + fabricación de combustibles en CONUAR para RA-3.",
+        "fuente_id": "cnea-combustibles-2026"
+      },
+      {
+        "id": "lb-out-d2o",
+        "lado": "salida",
+        "categoria": "subproducto",
+        "nombre": "Agua pesada PIAP",
+        "formula": "D2O (99,85%)",
+        "cantidad_masa": "200 t/año diseño (en cons.)",
+        "cantidad_molar": "99,85% molar",
+        "fraccion_pureza": "Grado reactor",
+        "corriente_num": 7,
+        "y": 205,
+        "nota": "PIAP en conservación desde 2017; importación HS 2845 de 18,18 t en 2025.",
+        "fuente_id": "ensi-piap-2026"
+      },
+      {
+        "id": "lb-out-radioisotopos",
+        "lado": "salida",
+        "categoria": "producto",
+        "nombre": "Radioisótopos médicos",
+        "formula": "99Mo / 131I / 153Sm",
+        "cantidad_masa": "Lotes semanales RA-3",
+        "cantidad_molar": "Fisión LEU",
+        "fraccion_pureza": "Grado médico GMP",
+        "corriente_num": 13,
+        "y": 425,
+        "nota": "Abastecimiento nacional y exportación; expansión proyectada con RA-10 / PPRF.",
+        "fuente_id": "cnea-ra3-apps-2026"
+      }
+    ]
   }
 ]

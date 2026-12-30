@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "generated_at": "2026-12-29",
-  "total_empresas": 157,
-  "resolved_count": 147,
+  "generated_at": "2026-12-30",
+  "total_empresas": 171,
+  "resolved_count": 161,
   "missing": [
     "marfra-sa",
     "evasio-marmetto-sa",
@@ -1315,6 +1315,146 @@
       "sha256": "sha256:2e82ef5a3acf970b51c063a40fd76e6adcf27f7b437734ed394161404a53a975",
       "sourceUrl": "https://www.tostaderolaorquidea.com.ar/img/logo-la-orquidea.png",
       "originKind": "official_site"
+    },
+    "coteminas-argentina-sa": {
+      "empresaId": "coteminas-argentina-sa",
+      "src": "/logos/empresas/coteminas-argentina-sa.png",
+      "width": 160,
+      "height": 15,
+      "surface": "light",
+      "sha256": "sha256:b96346ba566946b216725995cfc4ea39e52695f219584d6c0c8926e7c2df4153",
+      "sourceUrl": "https://www.coteminas.com.ar/img/logo.png",
+      "originKind": "official_site"
+    },
+    "santista-argentina-sa": {
+      "empresaId": "santista-argentina-sa",
+      "src": "/logos/empresas/santista-argentina-sa.png",
+      "width": 101,
+      "height": 98,
+      "surface": "light",
+      "sha256": "sha256:1fe002a27fa046e74e10bd4a21065e544229c70e567cf5aa5c4b0b6f613d245c",
+      "sourceUrl": "https://www.santista.com.ar/sntar/wp-content/uploads/2017/07/Icono-Santista-versiones.png",
+      "originKind": "official_site"
+    },
+    "algodonera-del-valle-sa": {
+      "empresaId": "algodonera-del-valle-sa",
+      "src": "/logos/empresas/algodonera-del-valle-sa.png",
+      "width": 160,
+      "height": 50,
+      "surface": "light",
+      "sha256": "sha256:627bf6f042a3a5717af309a42b4b141c78d0e6db1f2435f1d21c4d12e7eef5d7",
+      "sourceUrl": "https://www.algodoneradelvalle.com.ar/wp-content/uploads/2024/05/logo_Nuevo.png",
+      "originKind": "official_site"
+    },
+    "ritex-sa": {
+      "empresaId": "ritex-sa",
+      "src": "/logos/empresas/ritex-sa.png",
+      "width": 160,
+      "height": 48,
+      "surface": "light",
+      "sha256": "sha256:19cac650cd5b8b4555569e3f7a2e8fc9bd114e85e73cfad89d6cab2a40632697",
+      "sourceUrl": "https://gruporitex.com/cdn/shop/files/LOGO_RITEX_rojo.png?v=1772549868&width=640",
+      "originKind": "official_site"
+    },
+    "enod-sa": {
+      "empresaId": "enod-sa",
+      "src": "/logos/empresas/enod-sa.png",
+      "width": 160,
+      "height": 100,
+      "surface": "light",
+      "sha256": "sha256:818927acbd3fa4e7a158be2c18888fd09a47f6814d52d73eeef06df5c394175b",
+      "sourceUrl": "https://www.cladd.com.ar/wp-content/uploads/2020/03/Logo-CLADD-vectorizado.png",
+      "originKind": "official_site"
+    },
+    "colortex-sa": {
+      "empresaId": "colortex-sa",
+      "src": "/logos/empresas/colortex-sa.png",
+      "width": 160,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:f646245a29e32d064d6c2a2d4560ef0cf51e840565149b7536d701beaa25a69e",
+      "sourceUrl": "https://karatex.com.ar/wp-content/uploads/2026/07/favicon-1-300x300.webp",
+      "originKind": "official_site"
+    },
+    "hilado-sa": {
+      "empresaId": "hilado-sa",
+      "src": "/logos/empresas/hilado-sa.png",
+      "width": 160,
+      "height": 33,
+      "surface": "light",
+      "sha256": "sha256:495dc0259afbf67def53b28a310447fcc86adddc65336be98783387708dff0f7",
+      "sourceUrl": "https://tnplatex.com/wp-content/uploads/2024/02/TN-PLATEX-Logos__Horizontal_Negro.png",
+      "originKind": "official_site"
+    },
+    "sueno-fueguino-sa": {
+      "empresaId": "sueno-fueguino-sa",
+      "src": "/logos/empresas/sueno-fueguino-sa.png",
+      "width": 160,
+      "height": 14,
+      "surface": "dark",
+      "sha256": "sha256:e332994921b8f62f6a2774aa574e6c70b6239b24cc4df3dcd4d1bfbb743d8d4e",
+      "sourceUrl": "https://www.suenofueguino.com.ar/wp-content/uploads/2023/09/descarga-23.png",
+      "originKind": "official_site"
+    },
+    "dioxitek-sa": {
+      "empresaId": "dioxitek-sa",
+      "src": "/logos/empresas/dioxitek-sa.png",
+      "width": 96,
+      "height": 127,
+      "surface": "light",
+      "sha256": "sha256:19cab5af2de33a9fd6aac1fbd0e0d6f69b70428eab424e7beda3c9a03bd3a433",
+      "sourceUrl": "https://framerusercontent.com/images/7Mys0MgfFVOi81INBQqgliCN68I.png",
+      "originKind": "official_site"
+    },
+    "conuar-sa": {
+      "empresaId": "conuar-sa",
+      "src": "/logos/empresas/conuar-sa.png",
+      "width": 160,
+      "height": 39,
+      "surface": "light",
+      "sha256": "sha256:5a0ecdb3b932f1923d6e10dcf093ae4e06e1869c1764c306bac7734d6cfdd2ac",
+      "sourceUrl": "https://conuar.ar/wp-content/uploads/2025/05/logo_conuar1.svg",
+      "originKind": "official_site"
+    },
+    "nucleoelectrica-argentina-sa": {
+      "empresaId": "nucleoelectrica-argentina-sa",
+      "src": "/logos/empresas/nucleoelectrica-argentina-sa.png",
+      "width": 160,
+      "height": 24,
+      "surface": "light",
+      "sha256": "sha256:b22eade7a37140f03fb63aeb63f0c5450f1576217aceaf34e6c87f9860cc522f",
+      "sourceUrl": "https://www.na-sa.com.ar/img/isologotipo.png?v=2",
+      "originKind": "official_site"
+    },
+    "ensi-se": {
+      "empresaId": "ensi-se",
+      "src": "/logos/empresas/ensi-se.png",
+      "width": 142,
+      "height": 44,
+      "surface": "light",
+      "sha256": "sha256:3ca6936cd287fbfc877f124aefe5b9e6cae2d5d5f345788485231bfcfa790f9d",
+      "sourceUrl": "https://ensi.com.ar/wp-content/uploads/2026/10/cropped-ENSI_logo_azul-400-192x192.png",
+      "originKind": "official_site"
+    },
+    "cnea": {
+      "empresaId": "cnea",
+      "src": "/logos/empresas/cnea.png",
+      "width": 160,
+      "height": 160,
+      "surface": "light",
+      "sha256": "sha256:8485439a0c9caeeb76bdcdc3822be017babbee0889f2af6e999af843e32e4324",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/0/03/Logo_CNEA.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
+    },
+    "invap-se": {
+      "empresaId": "invap-se",
+      "src": "/logos/empresas/invap-se.png",
+      "width": 160,
+      "height": 42,
+      "surface": "light",
+      "sha256": "sha256:5288a5e36a2bf21d146b8d72ffecb17f9f10e91185c94403e74b95f48dcbbe43",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/7/72/Logo_INVAP.svg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "originKind": "wikimedia"
     },
     "minera-del-altiplano-sa": {
       "empresaId": "minera-del-altiplano-sa",

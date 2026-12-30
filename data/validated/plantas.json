@@ -6164,5 +6164,634 @@
       "cita_ubicacion": "tostaderolaorquidea.com.ar Parque Apícola y Agroalimentario General Pico",
       "confianza": "alta"
     }
+  },
+  {
+    "planta_id": "coteminas-la-banda",
+    "empresa_id": "coteminas-argentina-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "86",
+    "departamento_id": "86035",
+    "nombre": "Planta Textil Integrada La Banda (Coteminas)",
+    "localidad": "La Banda",
+    "lat": -27.7215,
+    "lon": -64.2225,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "coteminas-web-2026",
+        "fuente": "Coteminas Argentina S.A. — Operaciones integradas en La Banda",
+        "url": "https://www.coteminas.com.ar/conocenos/coteminas-hoy.php",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4d0584e53f09293ac8fcda39e7e5ea54e094ff8b10e2f00ff21c75fb530e0b52",
+        "cita_ubicacion": "coteminas.com.ar no publica tonelaje anual nominal vigente en su portal",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "coteminas-contacto-2026",
+      "fuente": "Coteminas Argentina S.A. — Domicilio planta La Banda (RP 11 Km 3)",
+      "url": "https://www.coteminas.com.ar/contacto.php",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:62debdf643554db47ac340054828c45c148b973dab774c030d6a56365a10b2a5",
+      "cita_ubicacion": "Ruta Provincial N° 11 Km 3, La Banda (Depto. Banda, Santiago del Estero)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "santista-famailla",
+    "empresa_id": "santista-argentina-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "90",
+    "departamento_id": "90028",
+    "nombre": "Complejo Denim y Workwear Aguas Blancas (Santista)",
+    "localidad": "Famaillá",
+    "lat": -27.1124,
+    "lon": -65.4321,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "santista-empresa-2026",
+        "fuente": "Santista Argentina S.A. — Planta industrial Aguas Blancas (Famaillá)",
+        "url": "https://www.santista.com.ar/sntar/empresa/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:aa7be7cadc9cfb418d6263ac65899e8cf475349095a1634e586ed14fba532b51",
+        "cita_ubicacion": "santista.com.ar/sntar/ no publica capacidad nominal anual exacta",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "santista-contacto-2026",
+      "fuente": "Santista Argentina S.A. — Dirección Planta Tucumán (RN 38 Km 1508)",
+      "url": "https://www.santista.com.ar/sntar/contacto/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:1556c78f0a4c55d53ecc41f72baa63f791d5067312e1efe5ef78dcf1127d82c1",
+      "cita_ubicacion": "Aguas Blancas, RN 38 Km 1508, Famaillá (Tucumán)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "algodonera-del-valle-el-pantanillo",
+    "empresa_id": "algodonera-del-valle-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "10",
+    "departamento_id": "10049",
+    "nombre": "Hilandería y Tejeduría El Pantanillo (Algodonera del Valle)",
+    "localidad": "San Fernando del Valle de Catamarca",
+    "lat": -28.5359,
+    "lon": -65.8019,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 24000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "algodonera-del-valle-web-2026",
+        "fuente": "Algodonera del Valle S.A. — Planta El Pantanillo (>2.000 t/mes de hilados)",
+        "url": "https://www.algodoneradelvalle.com.ar/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:93b1a409816ce5e031b488276e42436ffba71acbc029633bd64d696dc567e2c1",
+        "cita_ubicacion": "\"más de 2000 toneladas mensuales en hilados\" (24.000 t/año)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "algodonera-del-valle-web-2026",
+      "fuente": "Algodonera del Valle S.A. — Planta El Pantanillo (>2.000 t/mes de hilados)",
+      "url": "https://www.algodoneradelvalle.com.ar/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:93b1a409816ce5e031b488276e42436ffba71acbc029633bd64d696dc567e2c1",
+      "cita_ubicacion": "Área Industrial El Pantanillo, Catamarca Capital",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "ritex-la-rioja",
+    "empresa_id": "ritex-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "46",
+    "departamento_id": "46014",
+    "nombre": "Complejo Textil y Tintorería La Rioja (Grupo Ritex)",
+    "localidad": "La Rioja",
+    "lat": -29.4235,
+    "lon": -66.8185,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 11000,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ritex-industria-2026",
+        "fuente": "Grupo Ritex S.A. — Capacidades de hilandería, tejeduría y tintorería en La Rioja",
+        "url": "https://gruporitex.com/pages/industria",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:0021470185806a3a5dedc9eed74d9e3c284e0b56dfa9c1ae0a19e8d3bd27eda6",
+        "cita_ubicacion": "gruporitex.com/pages/industria: Tintorería 11.000 t/año (Hilandería 16.000 t/año)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ritex-contacto-2026",
+      "fuente": "Grupo Ritex S.A. — Planta Parque Industrial La Rioja (RN 38 y RP 5)",
+      "url": "https://gruporitex.com/pages/contacto",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:30d81ef4881e2dc0f4202c842700c07c8f4a971353ab3cef79a8dcc35860f5f8",
+      "cita_ubicacion": "Parque Industrial Ciudad de La Rioja, RN 38 y RP 5",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "enod-cladd-la-rioja",
+    "empresa_id": "enod-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "46",
+    "departamento_id": "46014",
+    "nombre": "Planta Hilandería, Tintorería y Estampería (ENOD / CLADD)",
+    "localidad": "La Rioja",
+    "lat": -29.421,
+    "lon": -66.8205,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 31800,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "enod-cladd-proceso-2026",
+        "fuente": "Grupo CLADD / ENOD S.A. — Hilandería, tejeduría, tintorería (2,65 kt/mes) y estampería",
+        "url": "https://www.cladd.com.ar/proceso-productivo/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:819898497f53dc87f7186a6a36cfbedd2b5ee8bf8e9676ef00aac17ce587e285",
+        "cita_ubicacion": "cladd.com.ar/proceso-productivo/: 2.650.000 kg/mes en tintorería (31.800 t/año)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "enod-cladd-proceso-2026",
+      "fuente": "Grupo CLADD / ENOD S.A. — Hilandería, tejeduría, tintorería (2,65 kt/mes) y estampería",
+      "url": "https://www.cladd.com.ar/proceso-productivo/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:819898497f53dc87f7186a6a36cfbedd2b5ee8bf8e9676ef00aac17ce587e285",
+      "cita_ubicacion": "Parque Industrial Ciudad de La Rioja, RN 38 Km 1154",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "colortex-karatex-la-rioja",
+    "empresa_id": "colortex-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "46",
+    "departamento_id": "46014",
+    "nombre": "Planta Integrada y Teñido Continuo La Rioja (Colortex / Karatex)",
+    "localidad": "La Rioja",
+    "lat": -29.4258,
+    "lon": -66.8152,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "colortex-karatex-industria-2026",
+        "fuente": "Karatex / Colortex S.A. — Complejo integrado La Rioja (29.000 m²)",
+        "url": "https://karatex.com.ar/industria/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:fdb6fc9b1727b64026d1d2cb360a94c200b11b00925d0faaab4e701afc0f0cb6",
+        "cita_ubicacion": "karatex.com.ar declara 29.000 m² y baños continuos de 50.000 m sin tonelaje anual",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "colortex-karatex-industria-2026",
+      "fuente": "Karatex / Colortex S.A. — Complejo integrado La Rioja (29.000 m²)",
+      "url": "https://karatex.com.ar/industria/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:fdb6fc9b1727b64026d1d2cb360a94c200b11b00925d0faaab4e701afc0f0cb6",
+      "cita_ubicacion": "Av. Eva Duarte de Perón 1711, Parque Industrial La Rioja",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "hilado-tnplatex-catamarca",
+    "empresa_id": "hilado-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "10",
+    "departamento_id": "10049",
+    "nombre": "Planta Tejido de Punto y Textiles Industriales (TN & Platex)",
+    "localidad": "San Fernando del Valle de Catamarca",
+    "lat": -28.5382,
+    "lon": -65.8045,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "tnplatex-hilado-web-2026",
+        "fuente": "TN & Platex (Hilado S.A.) — Hilados Open-End, peinados y tejido de punto crudo",
+        "url": "https://tnplatex.com/unidades-de-negocio-hilado-y-tela/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:ee825fb46a9a1e608c18cbcd885497ba52b669d33a64dc449d2b586da95a020e",
+        "cita_ubicacion": "tnplatex.com no desagrega tonelaje anual individual por planta",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-nosotros-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Historia y complejos industriales del norte argentino",
+      "url": "https://tnplatex.com/nosotros/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:dea9df22a645ee9bb3203663bbec0ae9bd76f11a1f2a865c9680e7ddc8262685",
+      "cita_ubicacion": "Área Industrial El Pantanillo, San Fernando del Valle de Catamarca",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "hilado-tnplatex-la-rioja",
+    "empresa_id": "hilado-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "46",
+    "departamento_id": "46014",
+    "nombre": "Planta Hilandería y Confección La Rioja (TN & Platex)",
+    "localidad": "La Rioja",
+    "lat": -29.4275,
+    "lon": -66.814,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "tnplatex-hilado-web-2026",
+        "fuente": "TN & Platex (Hilado S.A.) — Hilados Open-End, peinados y tejido de punto crudo",
+        "url": "https://tnplatex.com/unidades-de-negocio-hilado-y-tela/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:ee825fb46a9a1e608c18cbcd885497ba52b669d33a64dc449d2b586da95a020e",
+        "cita_ubicacion": "tnplatex.com no desagrega tonelaje anual individual por planta",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-nosotros-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Historia y complejos industriales del norte argentino",
+      "url": "https://tnplatex.com/nosotros/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:dea9df22a645ee9bb3203663bbec0ae9bd76f11a1f2a865c9680e7ddc8262685",
+      "cita_ubicacion": "Parque Industrial Ciudad de La Rioja",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "hilado-tnplatex-los-gutierrez",
+    "empresa_id": "hilado-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "90",
+    "departamento_id": "90014",
+    "nombre": "Hilandería Los Gutiérrez (TN & Platex)",
+    "localidad": "Los Gutiérrez",
+    "lat": -26.8295,
+    "lon": -65.1345,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "tnplatex-hilado-web-2026",
+        "fuente": "TN & Platex (Hilado S.A.) — Hilados Open-End, peinados y tejido de punto crudo",
+        "url": "https://tnplatex.com/unidades-de-negocio-hilado-y-tela/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:ee825fb46a9a1e608c18cbcd885497ba52b669d33a64dc449d2b586da95a020e",
+        "cita_ubicacion": "tnplatex.com no desagrega tonelaje anual individual por planta",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "tnplatex-nosotros-2026",
+      "fuente": "TN & Platex (Hilado S.A.) — Historia y complejos industriales del norte argentino",
+      "url": "https://tnplatex.com/nosotros/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:dea9df22a645ee9bb3203663bbec0ae9bd76f11a1f2a865c9680e7ddc8262685",
+      "cita_ubicacion": "Localidad de Los Gutiérrez, Depto. Cruz Alta, Tucumán",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "sueno-fueguino-rio-grande",
+    "empresa_id": "sueno-fueguino-sa",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": "94",
+    "departamento_id": "94008",
+    "nombre": "Planta Textil y Terminación Río Grande (Sueño Fueguino)",
+    "localidad": "Río Grande",
+    "lat": -53.7932,
+    "lon": -67.742,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "sueno-fueguino-web-2026",
+        "fuente": "Sueño Fueguino S.A. — Planta textil en Río Grande desde 1981",
+        "url": "https://www.suenofueguino.com.ar/quienes-somos/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:1f510f90ef788c5ef71ab01ae33c2be0d7790a71f0e126fa38db096552e4089f",
+        "cita_ubicacion": "suenofueguino.com.ar no publica capacidad nominal anual en toneladas",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "sueno-fueguino-web-2026",
+      "fuente": "Sueño Fueguino S.A. — Planta textil en Río Grande desde 1981",
+      "url": "https://www.suenofueguino.com.ar/quienes-somos/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:1f510f90ef788c5ef71ab01ae33c2be0d7790a71f0e126fa38db096552e4089f",
+      "cita_ubicacion": "Albert Einstein 1341, Parque Industrial Río Grande (Tierra del Fuego)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "dioxitek-alta-cordoba",
+    "empresa_id": "dioxitek-sa",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "14",
+    "departamento_id": "14014",
+    "nombre": "Planta de Producción de Dióxido de Uranio (PPUO2 Alta Córdoba)",
+    "localidad": "Córdoba (Alta Córdoba)",
+    "lat": -31.3879,
+    "lon": -64.1837,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 190,
+      "unidad": "t/año UO2 (prod. 2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "dioxitek-record-2025",
+        "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+        "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+        "cita_ubicacion": "Producción récord alcanzada en 2025: 190 t de UO2 grado nuclear",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "dioxitek-record-2025",
+      "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+      "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+      "cita_ubicacion": "Dioxitek S.A. PPUO2 Rodríguez Peña 3250, Alta Córdoba",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "conuar-ezeiza",
+    "empresa_id": "conuar-sa",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "06",
+    "departamento_id": "06270",
+    "nombre": "Complejo Industrial CONUAR (Combustibles Nucleares y Tubos TAA)",
+    "localidad": "Ezeiza (Centro Atómico Ezeiza)",
+    "lat": -34.8211,
+    "lon": -58.5718,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 210,
+      "unidad": "t/año U procesado (2024)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8: 210 t U en 2024 y 185 t U en 2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR S.A., Pbro. Juan González y Aragón 15, Centro Atómico Ezeiza",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "nasa-atucha-lima",
+    "empresa_id": "nucleoelectrica-argentina-sa",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "06",
+    "departamento_id": "06882",
+    "nombre": "Complejo Nuclear Atucha (Atucha I y Atucha II)",
+    "localidad": "Lima, Zárate",
+    "lat": -33.9672,
+    "lon": -59.2058,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 1107,
+      "unidad": "MWe (362 + 745 MWe)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "nasa-atucha-web-2026",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Atucha II (745 MWe)",
+        "url": "https://www.na-sa.com.ar/es/centrales-nucleares/atucha-2",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:6e8fdcdd1f3fabe3894b30b563935e98306458cf76d6ab469f6809f4b6fa6f2e",
+        "cita_ubicacion": "Atucha I 362 MWe (extensión de vida) + Atucha II 745 MWe, Lima, Zárate",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "nasa-atucha-web-2026",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Atucha II (745 MWe)",
+      "url": "https://www.na-sa.com.ar/es/centrales-nucleares/atucha-2",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:6e8fdcdd1f3fabe3894b30b563935e98306458cf76d6ab469f6809f4b6fa6f2e",
+      "cita_ubicacion": "Nucleoeléctrica Argentina S.A. Atucha I y Atucha II",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "nasa-embalse",
+    "empresa_id": "nucleoelectrica-argentina-sa",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "14",
+    "departamento_id": "14007",
+    "nombre": "Central Nuclear Embalse (CANDU)",
+    "localidad": "Embalse",
+    "lat": -32.2317,
+    "lon": -64.4425,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 656,
+      "unidad": "MWe",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "nasa-embalse-web-2026",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Embalse (656 MWe)",
+        "url": "https://www.na-sa.com.ar/es/centrales-nucleares/embalse",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:d0cad7d1447f472e004f1428c24eec048dea1ea54529b723f44fe231e9761884",
+        "cita_ubicacion": "Central Nuclear Embalse 656 MWe, Depto. Calamuchita, Córdoba",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "nasa-embalse-web-2026",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Central Nuclear Embalse (656 MWe)",
+      "url": "https://www.na-sa.com.ar/es/centrales-nucleares/embalse",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:d0cad7d1447f472e004f1428c24eec048dea1ea54529b723f44fe231e9761884",
+      "cita_ubicacion": "Nucleoeléctrica Argentina S.A. Central Nuclear Embalse",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "ensi-piap-arroyito",
+    "empresa_id": "ensi-se",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "58",
+    "departamento_id": "58035",
+    "nombre": "Planta Industrial de Agua Pesada (PIAP Arroyito)",
+    "localidad": "Arroyito",
+    "lat": -39.1005,
+    "lon": -68.5963,
+    "estado_operativo": "inactiva",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 200,
+      "unidad": "t/año D2O (diseño nominal)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "ensi-piap-2026",
+        "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+        "url": "https://ensi.com.ar/piap/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+        "cita_ubicacion": "ENSI PIAP Arroyito (RN 237 Km 1278): 200 t/año nominales al 99,85% D2O en 2 líneas, en conservación",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "ENSI S.E. PIAP Arroyito",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "cnea-cae-ra3",
+    "empresa_id": "cnea",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "06",
+    "departamento_id": "06270",
+    "nombre": "Centro Atómico Ezeiza (Reactor RA-3 y Planta de Radioisótopos)",
+    "localidad": "Ezeiza (Centro Atómico Ezeiza)",
+    "lat": -34.8172,
+    "lon": -58.5764,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "dato",
+      "valor": 10,
+      "unidad": "MW térmicos (RA-3)",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "cnea-ra3-specs-2026",
+        "fuente": "CNEA — Especificaciones técnicas del Reactor RA-3 (10 MW, Centro Atómico Ezeiza)",
+        "url": "https://www.argentina.gob.ar/cnea/cae/ra-3/especificaciones-tecnicas",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:a12be5346d8ef60bc54b4232dd5b62ecc00263eea9c3b5d2414aa3e46dd4e532",
+        "cita_ubicacion": "CNEA RA-3 10 MW térmicos en CAE + proyecto RA-10 en ensayos preoperacionales",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cnea-ra3-specs-2026",
+      "fuente": "CNEA — Especificaciones técnicas del Reactor RA-3 (10 MW, Centro Atómico Ezeiza)",
+      "url": "https://www.argentina.gob.ar/cnea/cae/ra-3/especificaciones-tecnicas",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:a12be5346d8ef60bc54b4232dd5b62ecc00263eea9c3b5d2414aa3e46dd4e532",
+      "cita_ubicacion": "CNEA Centro Atómico Ezeiza (RA-3 y RA-10)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "planta_id": "invap-bariloche",
+    "empresa_id": "invap-se",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "62",
+    "departamento_id": "62021",
+    "nombre": "INVAP S.A.U. Sede Central e Ingeniería Nuclear",
+    "localidad": "San Carlos de Bariloche",
+    "lat": -41.1243,
+    "lon": -71.2428,
+    "estado_operativo": "operativa",
+    "capacidad": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "reactores / plantas PPRF",
+      "procedencia": {
+        "anio": 2026,
+        "fuente_id": "invap-nuclear-2026",
+        "fuente": "INVAP S.A.U. — División Nuclear (Reactores y plantas de radioisótopos)",
+        "url": "https://www.invap.com.ar/nuclear/",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:3835e582c37020adc757e8f8b5bb07ce340ca4f6e07f0619c979f6d2f9dc41d6",
+        "cita_ubicacion": "Ingeniería y fabricación bajo contrato de reactores de investigación y plantas de radioisótopos",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "invap-nuclear-2026",
+      "fuente": "INVAP S.A.U. — División Nuclear (Reactores y plantas de radioisótopos)",
+      "url": "https://www.invap.com.ar/nuclear/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:3835e582c37020adc757e8f8b5bb07ce340ca4f6e07f0619c979f6d2f9dc41d6",
+      "cita_ubicacion": "INVAP S.A.U. Av. Cmdte. Luis Piedrabuena 4950, San Carlos de Bariloche",
+      "confianza": "alta"
+    }
   }
 ]

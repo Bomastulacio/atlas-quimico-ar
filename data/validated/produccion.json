@@ -3656,5 +3656,253 @@
       "cita_ubicacion": "SAGyP Estimaciones Agrícolas marzo 2026 (2024/2025, La Pampa)",
       "confianza": "alta"
     }
+  },
+  {
+    "registro_id": "prod-textil-nacional-2025",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "indec-ipi-textil-2026",
+        "fuente": "INDEC — Índice de Producción Industrial Manufacturero (IPI), división Productos textiles",
+        "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:919a2a4e0237b3a5e1b631baea1920311cc8e758943b5983305ca7faa6c20017",
+        "cita_ubicacion": "INDEC IPI Manufacturero (2025) informa números índice base 2004=100 y variaciones % sin serie abierta en toneladas físicas para teñido y acabado textil",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "indec-ipi-textil-2026",
+      "fuente": "INDEC — Índice de Producción Industrial Manufacturero (IPI), división Productos textiles",
+      "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:919a2a4e0237b3a5e1b631baea1920311cc8e758943b5983305ca7faa6c20017",
+      "cita_ubicacion": "INDEC IPI Manufacturero (2025) — División Productos textiles (sin tonelaje físico abierto)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-textil-nacional-2024",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "indec-ipi-textil-2026",
+        "fuente": "INDEC — Índice de Producción Industrial Manufacturero (IPI), división Productos textiles",
+        "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:919a2a4e0237b3a5e1b631baea1920311cc8e758943b5983305ca7faa6c20017",
+        "cita_ubicacion": "INDEC IPI Manufacturero (2024) informa números índice base 2004=100 y variaciones % sin serie abierta en toneladas físicas para teñido y acabado textil",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "indec-ipi-textil-2026",
+      "fuente": "INDEC — Índice de Producción Industrial Manufacturero (IPI), división Productos textiles",
+      "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:919a2a4e0237b3a5e1b631baea1920311cc8e758943b5983305ca7faa6c20017",
+      "cita_ubicacion": "INDEC IPI Manufacturero (2024) — División Productos textiles (sin tonelaje físico abierto)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "prod-textil-nacional-2023",
+    "producto_id": "textil-tintoreria-acabado",
+    "provincia_id": null,
+    "anio": 2023,
+    "medicion": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "indec-ipi-textil-2026",
+        "fuente": "INDEC — Índice de Producción Industrial Manufacturero (IPI), división Productos textiles",
+        "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:919a2a4e0237b3a5e1b631baea1920311cc8e758943b5983305ca7faa6c20017",
+        "cita_ubicacion": "INDEC IPI Manufacturero (2023) informa números índice base 2004=100 y variaciones % sin serie abierta en toneladas físicas para teñido y acabado textil",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "indec-ipi-textil-2026",
+      "fuente": "INDEC — Índice de Producción Industrial Manufacturero (IPI), división Productos textiles",
+      "url": "https://www.indec.gob.ar/indec/web/Nivel4-Tema-3-6-14",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:919a2a4e0237b3a5e1b631baea1920311cc8e758943b5983305ca7faa6c20017",
+      "cita_ubicacion": "INDEC IPI Manufacturero (2023) — División Productos textiles (sin tonelaje físico abierto)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "nuclear-prod-nac-2025-mwh",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": null,
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 10760572,
+      "unidad": "MWh netos (SADI)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "nasa-record-2025",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Récord de generación eléctrica 2024 y 2025",
+        "url": "https://www.na-sa.com.ar/es/prensa/nucleoelectrica-volvio-a-batir-el-record-de-generacion-electrica-por-segundo-ano-consecutivo",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:9128d13d9743f3c24eed91f7f37a924ab04e27668c34a0f11835bf91c368ca99",
+        "cita_ubicacion": "NA-SA Prensa 06/01/2026: 10.760.572 MWh netos en 2025 (Atucha II 5.408.370 MWh + Embalse 5.352.203 MWh)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "nasa-record-2025",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Récord de generación eléctrica 2024 y 2025",
+      "url": "https://www.na-sa.com.ar/es/prensa/nucleoelectrica-volvio-a-batir-el-record-de-generacion-electrica-por-segundo-ano-consecutivo",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:9128d13d9743f3c24eed91f7f37a924ab04e27668c34a0f11835bf91c368ca99",
+      "cita_ubicacion": "NA-SA récord histórico 2025 (~7,5% de la demanda eléctrica argentina)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "nuclear-prod-nac-2024-mwh",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": null,
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 10449015,
+      "unidad": "MWh netos (SADI)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "nasa-record-2025",
+        "fuente": "Nucleoeléctrica Argentina S.A. — Récord de generación eléctrica 2024 y 2025",
+        "url": "https://www.na-sa.com.ar/es/prensa/nucleoelectrica-volvio-a-batir-el-record-de-generacion-electrica-por-segundo-ano-consecutivo",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:9128d13d9743f3c24eed91f7f37a924ab04e27668c34a0f11835bf91c368ca99",
+        "cita_ubicacion": "NA-SA Prensa 06/01/2026: 10.449.015 MWh netos en 2024 (7,35% generación nacional)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "nasa-record-2025",
+      "fuente": "Nucleoeléctrica Argentina S.A. — Récord de generación eléctrica 2024 y 2025",
+      "url": "https://www.na-sa.com.ar/es/prensa/nucleoelectrica-volvio-a-batir-el-record-de-generacion-electrica-por-segundo-ano-consecutivo",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:9128d13d9743f3c24eed91f7f37a924ab04e27668c34a0f11835bf91c368ca99",
+      "cita_ubicacion": "NA-SA generación neta anual 2024",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "nuclear-prod-14-2025-uo2",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "14",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 190,
+      "unidad": "t UO2 grado nuclear",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "dioxitek-record-2025",
+        "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+        "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+        "cita_ubicacion": "Dioxitek 15/01/2026: 190 tn de dióxido de uranio de grado nuclear producidas en Córdoba en 2025",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "dioxitek-record-2025",
+      "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+      "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+      "cita_ubicacion": "Dioxitek PPUO2 Alta Córdoba (2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "nuclear-prod-06-2025-comb",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "06",
+    "anio": 2025,
+    "medicion": {
+      "estado": "dato",
+      "valor": 185,
+      "unidad": "t U procesado (EC)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8: 185 ton. de uranio procesado (409 EC CNAII, 5.230 EC CNE)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR Ezeiza (2025)",
+      "confianza": "alta"
+    }
+  },
+  {
+    "registro_id": "nuclear-prod-06-2024-comb",
+    "producto_id": "ciclo-nuclear-quimico",
+    "provincia_id": "06",
+    "anio": 2024,
+    "medicion": {
+      "estado": "dato",
+      "valor": 210,
+      "unidad": "t U procesado (EC)",
+      "procedencia": {
+        "anio": 2024,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "CONUAR Gestión Sustentable 2024-2025 pág. 8: 210 ton. de uranio procesado (100 EC CNAI, 286 EC CNAII, 5.004 EC CNE)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2024,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR Ezeiza (2024)",
+      "confianza": "alta"
+    }
   }
 ]

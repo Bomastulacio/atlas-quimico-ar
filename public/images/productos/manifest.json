@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29",
-  "count": 45,
+  "updatedAt": "2026-12-30",
+  "count": 47,
   "specimens": {
     "aluminio": {
       "productoId": "aluminio",
@@ -586,6 +586,32 @@
       "sha256": "sha256:70cd5034d13bda261f7968c8b0fff8c2c719e00b53c0e8366d06d630d50e834e",
       "sourceLabel": "Estudio Atlas Químico",
       "sourceUrl": "local://studio/mani-aceite-cogeneracion"
+    },
+    "textil-tintoreria-acabado": {
+      "productoId": "textil-tintoreria-acabado",
+      "nombre": "Textiles, Tintorería y Acabado",
+      "webp": "/images/productos/textil-tintoreria-acabado.webp",
+      "png": "/images/productos/textil-tintoreria-acabado.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Conos de hilado de algodón teñidos con índigo y colorantes reactivos, muestras de denim y gabardina acabada junto a vaso de laboratorio con baño de peróxido de hidrógeno",
+      "sha256": "sha256:94ac86a37cb40863c854b699ed259723bc5ac55cdcdca320dbf14d6b056dbbb7",
+      "sourceLabel": "Estudio Atlas Químico",
+      "sourceUrl": "local://studio/textil-tintoreria-acabado"
+    },
+    "ciclo-nuclear-quimico": {
+      "productoId": "ciclo-nuclear-quimico",
+      "nombre": "Ciclo Nuclear Químico (UO2, Combustibles, D2O y Radioisótopos)",
+      "webp": "/images/productos/ciclo-nuclear-quimico.webp",
+      "png": "/images/productos/ciclo-nuclear-quimico.png",
+      "width": 320,
+      "height": 320,
+      "framing": "cutout",
+      "alt": "Haces de elementos combustibles nucleares PHWR/CANDU de pastillas UO2 en vainas de Zircaloy",
+      "sha256": "sha256:776972625f1abf9c8a53d94c92edc0f40c9dc1b24c860550614b2efa88df5b7d",
+      "sourceLabel": "Wikimedia Commons (AECL)",
+      "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/57/CANDU_fuel_bundles.jpg"
     }
   }
 }

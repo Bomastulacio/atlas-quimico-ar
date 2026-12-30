@@ -78,7 +78,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Ciudad de Zárate (Buenos Aires): planta de polimerización de poliestireno de Pampa Energía S.A. (65.000 t/año)."
+    "nota_cobertura": "Ciudad de Zárate (Buenos Aires): planta de polimerización de poliestireno de Pampa Energía S.A. (65.000 t/año) y el Complejo Nuclear Atucha (Atucha I 362 MWe en extensión de vida y Atucha II 745 MWe) operado por Nucleoeléctrica Argentina S.A. en Lima."
   },
   {
     "departamento_id": "10028",
@@ -285,7 +285,7 @@
     "tipo_zona": "energetico",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Plaza Huincul y cuenca gasífera neuquina: sede de la principal planta de metanol a partir de gas natural del país (YPF CIPH), junto al complejo frutícola y empacadora de Moño Azul S.A.C.I. y A. en Vista Alegre Norte."
+    "nota_cobertura": "Plaza Huincul y cuenca gasífera neuquina: sede de la principal planta de metanol a partir de gas natural del país (YPF CIPH), junto al complejo frutícola y empacadora de Moño Azul S.A.C.I. y A. en Vista Alegre Norte, y en Arroyito (RN 237 Km 1278) la Planta Industrial de Agua Pesada (PIAP, 200 t/año nominales D2O al 99,85%, en conservación) operada por ENSI S.E."
   },
   {
     "departamento_id": "58112",
@@ -393,7 +393,7 @@
     "tipo_zona": "agro",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Cordón sucroalcoholero del este tucumano (La Florida / Banda del Río Salí): molienda de caña, destilerías y deshidratadoras de bioetanol."
+    "nota_cobertura": "Cordón sucroalcoholero del este tucumano (La Florida / Banda del Río Salí): molienda de caña, destilerías y deshidratadoras de bioetanol. Incluye además la hilandería de algodón y mezclas de Hilado S.A. (TN & Platex) en Los Gutiérrez."
   },
   {
     "departamento_id": "94008",
@@ -402,7 +402,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Cabecera terrestre de la Cuenca Austral (Río Cullen / Cañadón Alfa): acondicionamiento de gas natural y fraccionamiento de GLP y gasolina natural."
+    "nota_cobertura": "Cabecera terrestre de la Cuenca Austral (Río Cullen / Cañadón Alfa): acondicionamiento de gas natural y fraccionamiento de GLP y gasolina natural. También aloja en el Parque Industrial (Albert Einstein 1341) la planta de fabricación y terminación textil de blanquería de Sueño Fueguino S.A. (activa desde 1981 bajo Ley 19.640)."
   },
   {
     "departamento_id": "14161",
@@ -699,7 +699,7 @@
     "tipo_zona": "polo_industrial",
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
-    "nota_cobertura": "Carlos Spegazzini (Ezeiza): complejo industrial central de pinturas, recubrimientos y productos para la construcción de Sinteplast S.A."
+    "nota_cobertura": "Carlos Spegazzini (Ezeiza): complejo industrial central de pinturas, recubrimientos y productos para la construcción de Sinteplast S.A., y el Centro Atómico Ezeiza con la planta de combustibles nucleares y tubos de Zircaloy-4 de CONUAR S.A. (210 t U en 2024; 185 t U en 2025) y el reactor RA-3 (10 MW) de producción de radioisótopos médicos de la CNEA."
   },
   {
     "departamento_id": "06252",
@@ -889,5 +889,68 @@
     "tiene_datos_confiables": true,
     "cobertura_datos": "completa",
     "nota_cobertura": "General Pico (La Pampa): polo agroindustrial del noreste pampeano con procesamiento y selección de maní (Pelayo Agronomía S.A.) y tostado/confitería en el Parque Apícola y Agroalimentario (Tostadero La Orquídea)."
+  },
+  {
+    "departamento_id": "10049",
+    "provincia_id": "10",
+    "nombre": "Capital",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Área Industrial El Pantanillo (San Fernando del Valle de Catamarca): sede de la hilandería y tejeduría de Algodonera del Valle S.A. (>2.000 t/mes de hilados) y de las naves de tejido de punto y textiles industriales de Hilado S.A. (TN & Platex)."
+  },
+  {
+    "departamento_id": "46014",
+    "provincia_id": "46",
+    "nombre": "Capital",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Parque Industrial de la Ciudad de La Rioja (RN 38 y RP 5): concentra las plantas verticalmente integradas de hilatura, tejeduría, tintorería y acabado de ENOD S.A. (CLADD, 2.650 t/mes en tintorería), Ritex S.A. (11.000 t/año tintorería), Colortex S.A. (Karatex, 29.000 m²) e Hilado S.A. (TN & Platex)."
+  },
+  {
+    "departamento_id": "86035",
+    "provincia_id": "86",
+    "nombre": "Banda",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Ciudad de La Banda (Ruta Provincial N° 11 Km 3): complejo textil integrado de Coteminas Argentina S.A. con hilandería, tejeduría, tintorería, estampería, terminación y planta biológica de ultrafiltración de efluentes (95% remoción orgánica)."
+  },
+  {
+    "departamento_id": "90028",
+    "provincia_id": "90",
+    "nombre": "Famaillá",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Localidad de Aguas Blancas (RN 38 Km 1508, Famaillá): complejo textil integrado de Santista Argentina S.A. dedicado a hilatura, tejeduría plana, teñido índigo (denim) y gabardinas workwear con planta biológica de efluentes (ISO 9001 e ISO 14001)."
+  },
+  {
+    "departamento_id": "14014",
+    "provincia_id": "14",
+    "nombre": "Capital",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Barrio Alta Córdoba (Rodríguez Peña 3250, Ciudad de Córdoba): única planta nacional de purificación y conversión de dióxido de uranio (UO2) grado nuclear sinterizable operada por Dioxitek S.A. (récord de 190 t UO2 en 2025)."
+  },
+  {
+    "departamento_id": "14007",
+    "provincia_id": "14",
+    "nombre": "Calamuchita",
+    "tipo_zona": "energetico",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "Embalse (Depto. Calamuchita, Córdoba): sede de la Central Nuclear Embalse (656 MWe CANDU, 5.352.203 MWh netos en 2025) operada por Nucleoeléctrica Argentina S.A., con irradiación de cobalto-60 junto a CNEA y Dioxitek."
+  },
+  {
+    "departamento_id": "62021",
+    "provincia_id": "62",
+    "nombre": "Bariloche",
+    "tipo_zona": "polo_industrial",
+    "tiene_datos_confiables": true,
+    "cobertura_datos": "completa",
+    "nota_cobertura": "San Carlos de Bariloche (Av. Cmte. Luis Piedrabuena 4950, Río Negro): sede central de ingeniería y manufactura nuclear de INVAP S.A.U. (reactores de investigación RA-10/OPAL y plantas de radioisótopos PPRF)."
   }
 ]

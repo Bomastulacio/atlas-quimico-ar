@@ -10294,5 +10294,428 @@
       "cita_ubicacion": "EU BREF LCP integración térmica CHP",
       "confianza": "alta"
     }
+  },
+  {
+    "conexion_id": "tex-c1-cruda-pretratamiento",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "origen_paso_id": "tex-p1-hilatura-tejeduria",
+    "destino_paso_id": "tex-p2-desengomado-blanqueo",
+    "corriente_nombre": "Tela cruda encolada",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1.05,
+      "unidad": "t/t acabado",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "tex-c2-blanqueada-mercerizado",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "origen_paso_id": "tex-p2-desengomado-blanqueo",
+    "destino_paso_id": "tex-p3-mercerizado-naoh",
+    "corriente_nombre": "Tela blanqueada libre de cloro",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t acabado",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "tex-c3-mercerizada-tenido",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "origen_paso_id": "tex-p3-mercerizado-naoh",
+    "destino_paso_id": "tex-p4-tenido-reactivo-indigo",
+    "corriente_nombre": "Tela mercerizada (celulosa II)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t acabado",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "tex-c4-tenida-acabado",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "origen_paso_id": "tex-p4-tenido-reactivo-indigo",
+    "destino_paso_id": "tex-p5-acabado-efluentes",
+    "corriente_nombre": "Tela teñida húmeda hacia rama",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 1,
+      "unidad": "t/t acabado",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "tex-c5-efluentes-pretratamiento",
+    "proceso_id": "textil-tintoreria-acabado-continuo",
+    "origen_paso_id": "tex-p2-desengomado-blanqueo",
+    "destino_paso_id": "tex-p5-acabado-efluentes",
+    "corriente_nombre": "Efluente alcalino-enzimático hacia PTAR",
+    "tipo_corriente": "residuo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "m3/t",
+      "procedencia": {
+        "anio": 2023,
+        "fuente_id": "eu-bref-textiles-2023",
+        "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+        "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+        "fecha_descarga": "2026-11-26",
+        "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+        "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2023,
+      "fuente_id": "eu-bref-textiles-2023",
+      "fuente": "Best Available Techniques (BAT) Reference Document for the Textiles Industry (TXT BREF)",
+      "url": "https://bureau-industrial-transformation.jrc.ec.europa.eu/reference/textiles-industry",
+      "fecha_descarga": "2026-11-26",
+      "hash": "sha256:95a85ff34aed08721925bc5918789d8422a4790da67db399cd5da328305b5491",
+      "cita_ubicacion": "EU JRC TXT BREF (2023): pretratamiento enzimático, blanqueo H2O2, mercerizado NaOH y tintorería/PTAR",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-uo2-1-2",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "origen_paso_id": "nuc-uo2-p1-disolucion-tbp",
+    "destino_paso_id": "nuc-uo2-p2-precipitacion-auc",
+    "corriente_nombre": "Nitrato de uranilo purificado UO2(NO3)2",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año U",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dioxitek-combustibles-2026",
+      "fuente": "Dioxitek S.A. — Combustibles Nucleares (Planta UO2 Córdoba, línea AUC)",
+      "url": "https://dioxitek.com.ar/combustibles",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:629586186615e79c078d52a8d26d0b408ff4b853c956c98afc4d80fb5b8c516a",
+      "cita_ubicacion": "Dioxitek purificación TBP -> línea AUC",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-uo2-2-3",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "origen_paso_id": "nuc-uo2-p2-precipitacion-auc",
+    "destino_paso_id": "nuc-uo2-p3-reduccion-uo2",
+    "corriente_nombre": "Cristales de AUC ((NH4)4UO2(CO3)3)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año AUC",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "dioxitek-combustibles-2026",
+      "fuente": "Dioxitek S.A. — Combustibles Nucleares (Planta UO2 Córdoba, línea AUC)",
+      "url": "https://dioxitek.com.ar/combustibles",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:629586186615e79c078d52a8d26d0b408ff4b853c956c98afc4d80fb5b8c516a",
+      "cita_ubicacion": "Línea AUC hacia reducción lecho fluidizado",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-uo2-3-4",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "origen_paso_id": "nuc-uo2-p3-reduccion-uo2",
+    "destino_paso_id": "nuc-uo2-p4-sinterizado-zircaloy",
+    "corriente_nombre": "Polvo cerámico UO2 grado nuclear (Córdoba -> Ezeiza)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 190,
+      "unidad": "t/año UO2 (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "dioxitek-record-2025",
+        "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+        "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+        "cita_ubicacion": "Producción récord Dioxitek 2025: 190 t UO2",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "dioxitek-record-2025",
+      "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+      "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+      "cita_ubicacion": "Dioxitek UO2 Córdoba hacia fabricación de pastillas en CONUAR Ezeiza",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-uo2-4-5",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "origen_paso_id": "nuc-uo2-p4-sinterizado-zircaloy",
+    "destino_paso_id": "nuc-uo2-p5-ensamble-combustibles",
+    "corriente_nombre": "Pastillas UO2 sinterizadas + tubos Zircaloy-4",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "dato",
+      "valor": 185,
+      "unidad": "t/año U (2025)",
+      "procedencia": {
+        "anio": 2025,
+        "fuente_id": "conuar-sustentabilidad-2025",
+        "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+        "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+        "fecha_descarga": "2026-12-30",
+        "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+        "cita_ubicacion": "CONUAR 185 t U procesado en 2025 (210 t U en 2024)",
+        "confianza": "alta"
+      }
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "conuar-sustentabilidad-2025",
+      "fuente": "CONUAR S.A. — Informe de Gestión Sustentable 2024-2025",
+      "url": "https://conuar.ar/wp-content/uploads/2026/12/informe-sustentabilidad-2425.pdf",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:4f217446985a87b96239a86654aee06c086594fca2b30f2a44474dd4d9f769c4",
+      "cita_ubicacion": "CONUAR ECN + TAA Ezeiza",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-uo2-reciclo-4-1",
+    "proceso_id": "ciclo-nuclear-uo2-combustibles",
+    "origen_paso_id": "nuc-uo2-p4-sinterizado-zircaloy",
+    "destino_paso_id": "nuc-uo2-p1-disolucion-tbp",
+    "corriente_nombre": "Scrap recuperable de UO2 (retorno a purificación)",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2025,
+      "fuente_id": "dioxitek-record-2025",
+      "fuente": "Dioxitek S.A. — Récord histórico de producción de 190 t UO2 en 2025",
+      "url": "https://dioxitek.com.ar/noticias/dioxitek-bati%C3%B3-el-r%C3%A9cord-de-producci%C3%B3n-de-di%C3%B3xido-de-uranio-(web-y-linkedin)",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:c53d3ae20833385a78a19a02fad50db706dade394ffc8ab6af204a3128d410d2",
+      "cita_ubicacion": "Dioxitek procesa U3O8 y scraps de UO2 + CONUAR Gestión Sustentable pág. 16",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-d2o-1-2",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "origen_paso_id": "nuc-d2o-p1-extraccion-nh3-h2",
+    "destino_paso_id": "nuc-d2o-p2-intercambio-monotermico",
+    "corriente_nombre": "Gas de síntesis enriquecido en deuterio (H2/HD)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm3/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "ENSI PIAP etapa de transferencia primaria hacia cascada NH3/H2",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-d2o-2-3",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "origen_paso_id": "nuc-d2o-p2-intercambio-monotermico",
+    "destino_paso_id": "nuc-d2o-p3-destilacion-d2o",
+    "corriente_nombre": "Amoníaco/hidrógeno deuterado (>99% D)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "kmol/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "ENSI PIAP etapa de enriquecimiento monotérmico",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-d2o-reciclo-2-1",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "origen_paso_id": "nuc-d2o-p2-intercambio-monotermico",
+    "destino_paso_id": "nuc-d2o-p1-extraccion-nh3-h2",
+    "corriente_nombre": "Hidrógeno empobrecido en reciclo cerrado",
+    "tipo_corriente": "reciclo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "Nm3/h",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "Reciclo cerrado de gas H2 hacia transferencia primaria",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-d2o-3-4",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "origen_paso_id": "nuc-d2o-p3-destilacion-d2o",
+    "destino_paso_id": "nuc-d2o-p4-irradiacion-ra3",
+    "corriente_nombre": "Agua pesada 99,85% D2O (moderador PHWR) / circuito nuclear",
+    "tipo_corriente": "insumo",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "t/año D2O",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "ensi-piap-2026",
+      "fuente": "ENSI S.E. — Planta Industrial de Agua Pesada (PIAP Arroyito)",
+      "url": "https://ensi.com.ar/piap/",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:676663bbd97c332654ac516c33d8bae8384b8f50b3e3f6953e30f457883e8b05",
+      "cita_ubicacion": "D2O 99,85% grado reactor como vector estratégico junto al parque de irradiación",
+      "confianza": "alta"
+    }
+  },
+  {
+    "conexion_id": "con-nuc-d2o-4-5",
+    "proceso_id": "ciclo-nuclear-d2o-radioisotopos",
+    "origen_paso_id": "nuc-d2o-p4-irradiacion-ra3",
+    "destino_paso_id": "nuc-d2o-p5-separacion-radioisotopos",
+    "corriente_nombre": "Blancos U-Al irradiados con productos de fisión (Mo-99/I-131)",
+    "tipo_corriente": "principal",
+    "flujo": {
+      "estado": "sin_datos",
+      "valor": null,
+      "unidad": "lotes/año",
+      "procedencia": null
+    },
+    "procedencia": {
+      "anio": 2026,
+      "fuente_id": "cnea-ra3-apps-2026",
+      "fuente": "CNEA — Aplicaciones del Reactor RA-3: producción de Mo-99, I-131, Sm-153, Cr-51 y P-32",
+      "url": "https://www.argentina.gob.ar/cnea/cae/ra-3/aplicaciones",
+      "fecha_descarga": "2026-12-30",
+      "hash": "sha256:443e2d22760e45843629db410bfa5ca28ca396d400b2fc7e1a60effec9ef8a75",
+      "cita_ubicacion": "RA-3 hacia celdas calientes de separación radioquímica en CAE",
+      "confianza": "alta"
+    }
   }
 ]
