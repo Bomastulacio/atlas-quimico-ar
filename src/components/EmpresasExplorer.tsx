@@ -1,14 +1,13 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { ChevronDown, ExternalLink, RefreshCw, Search, X } from './AtlasIcons';
-import {
-  computeValuationArsUsd,
-  formatMarketCap,
-  type DolarSelector,
-  type Empresa,
-  type MercadoSnapshot,
-  type Producto,
+import type {
+  DolarSelector,
+  Empresa,
+  MercadoSnapshot,
+  Producto,
 } from '@/schemas';
+import { computeValuationArsUsd, formatMarketCap } from '@/lib/marketValuation';
 import type { B2BNetworkGraphData, EmpresaConPlantas } from '@/data';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { getCategoryAccent } from '@/lib/categoryAccent';

@@ -16,7 +16,7 @@ const updatedDate = manifest.generado_en.slice(0, 10);
   title="Cobertura y fuentes | Atlas Químico Argentino"
   description="Transparencia territorial del Atlas Químico Argentino: jurisdicciones relevadas, plantas verificadas, catálogo de fuentes públicas y vacíos declarados."
 >
-  <SiteHeader client:idle variant="solid" searchItems={searchItems} currentPath="/cobertura" />
+  <SiteHeader client:idle variant="solid" searchCount={searchItems.length} currentPath="/cobertura" />
 
   <div class="atlas-paper-canvas">
     <main class="relative z-10 mx-auto max-w-[1180px] px-4 pb-24 pt-6 sm:px-8 sm:pt-9 lg:px-10">

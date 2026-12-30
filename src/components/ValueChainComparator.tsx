@@ -15,13 +15,12 @@ import type {
   ComparadorProductoItem,
   ComparadorProvinciaItem,
 } from '@/data';
-import {
-  computeValuationArsUsd,
-  formatMarketCap,
-  type DolarSelector,
-  type MercadoSnapshot,
-  type TipoCambioRegistro,
+import type {
+  DolarSelector,
+  MercadoSnapshot,
+  TipoCambioRegistro,
 } from '@/schemas';
+import { computeValuationArsUsd, formatMarketCap } from '@/lib/marketValuation';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { buildProductPlantUrl } from '@/lib/productLinks';
 import { CompanyLogo } from './CompanyLogo';

@@ -5,16 +5,13 @@ import {
   TrendingDown,
   TrendingUp,
 } from './AtlasIcons';
-import {
-  computeValuationArsUsd,
-  formatMarketCap,
-  type DolarSelector,
-  type Empresa,
-  type EmpresaMercado,
-  type MercadoSnapshot,
-  type VinculoB2B,
+import type {
+  DolarSelector,
+  EmpresaMercado,
+  MercadoSnapshot,
 } from '@/schemas';
-import type { EmpresaConPlantas, RedIndustrialHomeData, VinculoB2BDetalle } from '@/data';
+import { computeValuationArsUsd, formatMarketCap } from '@/lib/marketValuation';
+import type { HomeShowcaseEmpresa, HomeShowcaseRedData } from '@/lib/ssrPayloads';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 import { shortCompanyLabel } from '@/lib/b2bGraphLayout';
 import { CardSwap, type CardSwapItem } from './CardSwap';
@@ -23,9 +20,9 @@ import { EconomyOrbitalIntro } from './EconomyOrbitalIntro';
 import { OperatorsMarquee } from './OperatorsMarquee';
 
 interface EconomicB2BShowcaseProps {
-  empresas: EmpresaConPlantas[];
+  empresas: HomeShowcaseEmpresa[];
   mercadoSnapshot: MercadoSnapshot;
-  redData: RedIndustrialHomeData;
+  redData: HomeShowcaseRedData;
 }
 
 const SPRING_TAB = {
@@ -40,26 +37,6 @@ const DOLAR_OPTIONS: Array<{ casa: DolarSelector; label: string }> = [
   { casa: 'bolsa', label: 'MEP' },
   { casa: 'oficial', label: 'Oficial' },
 ];
-
-const PLAIN_ROL_LABEL: Record<Empresa['rol_societario'], string> = {
-  operadora_industrial: 'Planta productiva',
-  logistica_puerto: 'Ductos y logística',
-  energia_utilidades: 'Energía eléctrica',
-  comercializadora: 'Red comercial',
-  ingenieria_servicios: 'Ingeniería y obras',
-  vpu_rigi: 'Proyecto en expansión',
-  holding: 'Grupo controlador',
-  agrupamiento: 'Grupo industrial',
-};
-
-const PLAIN_VINCULO_LABEL: Record<VinculoB2B['tipo_vinculo'], string> = {
-  suministro_insumo: 'Provisión de insumos',
-  energia_electrica: 'Energía eléctrica',
-  logistica_ducto: 'Transporte por ductos',
-  logistica_puerto: 'Puerto y logística',
-  ingenieria_montaje: 'Ingeniería y obras',
-  comercializacion_producto: 'Red comercial',
-};
 
 const PLAIN_EXCHANGE_LABEL: Record<string, string> = {
   NYSE: 'Bolsa de Nueva York',
@@ -78,30 +55,6 @@ function cleanSubsidiaryName(razonSocial: string): string {
   return shortCompanyLabel(razonSocial)
     .replace(/\s*\((?:VPU\s+)?RIGI\)\s*/gi, '')
     .trim();
-}
-
-function resolvePlainSubsidiaryRole(
-  filial: Empresa,
-  vinculoByEmpresa: Map<string, VinculoB2BDetalle>
-): string {
-  const v = vinculoByEmpresa.get(filial.empresa_id);
-  if (v) {
-    const desc = v.insumo_o_servicio.toLowerCase();
-    if (v.tipo_vinculo === 'logistica_puerto' && desc.includes('ferroviari')) {
-      return 'Transporte ferroviario';
-    }
-    if (v.tipo_vinculo === 'logistica_ducto' && desc.includes('gas')) {
-      return 'Transporte de gas';
-    }
-    if (v.tipo_vinculo === 'logistica_ducto' && desc.includes('crudo')) {
-      return 'Oleoducto de crudo';
-    }
-    if (v.tipo_vinculo === 'suministro_insumo' && (desc.includes('etano') || desc.includes('gas'))) {
-      return 'Separación de gas';
-    }
-    return PLAIN_VINCULO_LABEL[v.tipo_vinculo];
-  }
-  return PLAIN_ROL_LABEL[filial.rol_societario];
 }
 
 function formatExchangeLabel(bolsa: string | null, ticker: string | null): string {
@@ -134,19 +87,9 @@ export function EconomicB2BShowcase({
     [empresasMercado]
   );
 
-  // Mapa determinista de primer vínculo comercial por filial para explicar su función en español claro
-  const vinculoByEmpresa = useMemo(() => {
-    const map = new Map<string, VinculoB2BDetalle>();
-    for (const v of redData.vinculos) {
-      if (!map.has(v.proveedor.empresa_id)) map.set(v.proveedor.empresa_id, v);
-      if (!map.has(v.cliente.empresa_id)) map.set(v.cliente.empresa_id, v);
-    }
-    return map;
-  }, [redData.vinculos]);
-
   // Solo las 5 cotizantes líderes en la portada; el universo completo vive en /empresas
   const topListedEntries = useMemo(() => {
-    const out: Array<{ entry: EmpresaConPlantas; mercado: EmpresaMercado }> = [];
+    const out: Array<{ entry: HomeShowcaseEmpresa; mercado: EmpresaMercado }> = [];
     for (const entry of empresas) {
       const merc = liveMercadoById.get(entry.empresa.empresa_id) ?? entry.mercado;
       if (merc && merc.tipo_cotizacion !== 'no_cotiza') {
@@ -239,28 +182,25 @@ export function EconomicB2BShowcase({
                     Qué hace cada empresa del grupo
                   </p>
                   <ul className="mt-2 divide-y divide-ink/8">
-                    {grupo.filiales.slice(0, 4).map((f) => {
-                      const plainRole = resolvePlainSubsidiaryRole(f, vinculoByEmpresa);
-                      return (
-                        <li key={f.empresa_id}>
-                          <a
-                            href={`/empresas/${f.empresa_id}`}
-                            className="group/item flex items-center justify-between gap-3 py-2 text-[13px] transition-colors duration-150 hover:text-cobalt"
-                          >
-                            <span className="truncate font-medium text-ink transition-colors duration-150 group-hover/item:text-cobalt">
-                              {cleanSubsidiaryName(f.razon_social)}
-                            </span>
-                            <span className="shrink-0 text-[12px] text-ink-muted">
-                              {plainRole}
-                            </span>
-                          </a>
-                        </li>
-                      );
-                    })}
+                    {grupo.filialesPreview.map((f) => (
+                      <li key={f.empresa_id}>
+                        <a
+                          href={`/empresas/${f.empresa_id}`}
+                          className="group/item flex items-center justify-between gap-3 py-2 text-[13px] transition-colors duration-150 hover:text-cobalt"
+                        >
+                          <span className="truncate font-medium text-ink transition-colors duration-150 group-hover/item:text-cobalt">
+                            {cleanSubsidiaryName(f.razon_social)}
+                          </span>
+                          <span className="shrink-0 text-[12px] text-ink-muted">
+                            {f.plainRole}
+                          </span>
+                        </a>
+                      </li>
+                    ))}
                   </ul>
-                  {grupo.filiales.length > 4 && (
+                  {grupo.filialesCount > 4 && (
                     <p className="mt-1.5 text-[12px] text-ink-muted tabular-nums">
-                      +{grupo.filiales.length - 4} empresas más en la ficha
+                      +{grupo.filialesCount - 4} empresas más en la ficha
                     </p>
                   )}
                 </div>
@@ -281,7 +221,7 @@ export function EconomicB2BShowcase({
           ),
         };
       }),
-    [grupos, vinculoByEmpresa]
+    [grupos]
   );
 
   return (

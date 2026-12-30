@@ -19,8 +19,29 @@ import { ProductIcon } from './ProductIcon';
 
 interface SiteHeaderProps {
   variant?: 'hero' | 'hero-light' | 'solid';
-  searchItems: SearchIndexItem[];
+  searchItems?: SearchIndexItem[];
+  searchCount?: number;
   currentPath?: string;
+}
+
+// Caché en memoria compartida entre navegaciones SPA/islas para evitar duplicar ~460 KB en cada HTML
+let cachedRemoteSearchItems: SearchIndexItem[] | null = null;
+let inFlightSearchIndex: Promise<SearchIndexItem[]> | null = null;
+
+function loadSearchIndexClient(): Promise<SearchIndexItem[]> {
+  if (cachedRemoteSearchItems) return Promise.resolve(cachedRemoteSearchItems);
+  if (inFlightSearchIndex) return inFlightSearchIndex;
+  inFlightSearchIndex = fetch('/search-index.json')
+    .then((res) => (res.ok ? (res.json() as Promise<SearchIndexItem[]>) : []))
+    .then((items) => {
+      cachedRemoteSearchItems = Array.isArray(items) ? items : [];
+      return cachedRemoteSearchItems;
+    })
+    .catch(() => {
+      inFlightSearchIndex = null;
+      return [];
+    });
+  return inFlightSearchIndex;
 }
 
 type SearchFilterKind = 'all' | 'cadena' | 'empresa' | 'territorio' | 'planta_proceso';
@@ -71,6 +92,7 @@ function matchesFilterKind(item: SearchIndexItem, filter: SearchFilterKind): boo
 export function SiteHeader({
   variant = 'solid',
   searchItems,
+  searchCount,
   currentPath = '/',
 }: SiteHeaderProps) {
   const [headerTone, setHeaderTone] = useState<'top' | 'hero-glass' | 'solid'>(
@@ -81,10 +103,32 @@ export function SiteHeader({
   const [query, setQuery] = useState('');
   const [filterKind, setFilterKind] = useState<SearchFilterKind>('all');
   const [activeIdx, setActiveIdx] = useState(0);
+  const [loadedItems, setLoadedItems] = useState<SearchIndexItem[]>(
+    () => searchItems ?? cachedRemoteSearchItems ?? []
+  );
+  const [loadingItems, setLoadingItems] = useState(false);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const searchOpenRef = useRef(searchOpen);
   searchOpenRef.current = searchOpen;
   const [instantPalette, setInstantPalette] = useState(false);
+
+  const effectiveSearchItems = searchItems ?? loadedItems;
+  const totalSearchCount =
+    effectiveSearchItems.length > 0 ? effectiveSearchItems.length : (searchCount ?? 0);
+
+  const ensureSearchLoaded = () => {
+    if (searchItems || cachedRemoteSearchItems) {
+      if (!searchItems && cachedRemoteSearchItems && loadedItems.length === 0) {
+        setLoadedItems(cachedRemoteSearchItems);
+      }
+      return;
+    }
+    setLoadingItems(true);
+    void loadSearchIndexClient().then((items) => {
+      setLoadedItems(items);
+      setLoadingItems(false);
+    });
+  };
 
   const isDarkSurface = variant === 'hero' && headerTone !== 'solid' && !mobileMenuOpen;
   const isHeroGlass = variant === 'hero' && headerTone === 'hero-glass' && !mobileMenuOpen;
@@ -181,6 +225,7 @@ export function SiteHeader({
   useEffect(() => {
     if (searchOpen) {
       setActiveIdx(0);
+      ensureSearchLoaded();
       const id = window.setTimeout(() => inputRef.current?.focus(), 40);
       return () => window.clearTimeout(id);
     }
@@ -190,17 +235,20 @@ export function SiteHeader({
 
   const indexedSearchItems = useMemo(
     () =>
-      searchItems.map((item) => ({
-        item,
-        titleNorm: normalizeText(item.title),
-        subtitleNorm: normalizeText(item.subtitle),
-        keywordsNorm: normalizeText(item.keywords),
-      })),
-    [searchItems]
+      searchOpen
+        ? effectiveSearchItems.map((item) => ({
+            item,
+            titleNorm: normalizeText(item.title),
+            subtitleNorm: normalizeText(item.subtitle),
+            keywordsNorm: normalizeText(item.keywords),
+          }))
+        : [],
+    [searchOpen, effectiveSearchItems]
   );
 
   const defaultSuggestions = useMemo(() => {
-    const scoped = searchItems.filter((item) => matchesFilterKind(item, filterKind));
+    if (!searchOpen) return [];
+    const scoped = effectiveSearchItems.filter((item) => matchesFilterKind(item, filterKind));
     if (filterKind !== 'all') return scoped.slice(0, 10);
     const cadenas = scoped.filter((i) => i.kind === 'cadena').slice(0, 4);
     const empresas = scoped.filter((i) => i.kind === 'empresa' && i.metaBadge).slice(0, 3);
@@ -208,7 +256,7 @@ export function SiteHeader({
       .filter((i) => i.kind === 'provincia' && ['26', '06', '82', '38'].includes(i.provinciaId ?? ''))
       .slice(0, 3);
     return [...cadenas, ...empresas, ...provs].slice(0, 10);
-  }, [searchItems, filterKind]);
+  }, [searchOpen, effectiveSearchItems, filterKind]);
 
   const filteredItems = useMemo(() => {
     const q = normalizeText(query.trim());
@@ -406,6 +454,8 @@ export function SiteHeader({
           {/* Disparador compacto de búsqueda a la derecha (sin barra falsa gigante de plantilla SaaS) */}
           <button
             type="button"
+            onMouseEnter={ensureSearchLoaded}
+            onFocus={ensureSearchLoaded}
             onClick={() => {
               setInstantPalette(false);
               setSearchOpen(true);
@@ -681,7 +731,13 @@ export function SiteHeader({
 
               {/* Lista de resultados */}
               <div className="atlas-no-scrollbar max-h-[56dvh] space-y-1 overflow-y-auto p-2.5">
-                {filteredItems.length > 0 ? (
+                {loadingItems && effectiveSearchItems.length === 0 ? (
+                  <div className="rounded-md bg-stone-bg/70 px-4 py-8 text-center">
+                    <p className="text-[13.5px] font-medium text-ink-muted">
+                      Cargando índice de búsqueda...
+                    </p>
+                  </div>
+                ) : filteredItems.length > 0 ? (
                   filteredItems.map((item, idx) => {
                     const isSelected = idx === activeIdx;
                     return (
@@ -768,7 +824,7 @@ export function SiteHeader({
                   <span>Esc para cerrar</span>
                 </div>
                 <span className="font-medium text-ink">
-                  {searchItems.length} registros verificados
+                  {totalSearchCount} registros verificados
                 </span>
               </div>
             </motion.div>

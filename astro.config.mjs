@@ -15,10 +15,18 @@ export default defineConfig({
         output: {
           manualChunks(id) {
             if (!id.includes('node_modules')) return undefined;
-            if (id.includes('node_modules/three')) return 'three-vendor';
-            if (id.includes('node_modules/@xyflow')) return 'xyflow-vendor';
-            if (id.includes('node_modules/d3-')) return 'd3-vendor';
-            if (id.includes('node_modules/motion') || id.includes('node_modules/framer-motion')) {
+            const norm = id.replace(/\\/g, '/');
+            if (
+              norm.includes('/node_modules/react/') ||
+              norm.includes('/node_modules/react-dom/') ||
+              norm.includes('/node_modules/scheduler/')
+            ) {
+              return 'react-vendor';
+            }
+            if (norm.includes('/node_modules/three/')) return 'three-vendor';
+            if (norm.includes('/node_modules/@xyflow/')) return 'xyflow-vendor';
+            if (norm.includes('/node_modules/d3-')) return 'd3-vendor';
+            if (norm.includes('/node_modules/motion/') || norm.includes('/node_modules/framer-motion/')) {
               return 'motion-vendor';
             }
             return undefined;

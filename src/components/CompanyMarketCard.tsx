@@ -1,13 +1,7 @@
 import { memo, useMemo } from 'react';
 import { Globe, Lock, RefreshCw, TrendingDown, TrendingUp } from './AtlasIcons';
-import {
-  computeValuationArsUsd,
-  formatMarketCap,
-  type DolarSelector,
-  type EmpresaMercado,
-  type MercadoSnapshot,
-  type TipoCambioRegistro,
-} from '@/schemas';
+import type { DolarSelector, EmpresaMercado, MercadoSnapshot, TipoCambioRegistro } from '@/schemas';
+import { computeValuationArsUsd, formatMarketCap } from '@/lib/marketValuation';
 import { useLiveMarket } from '@/lib/useLiveMarket';
 
 const DOLAR_LABELS: Record<DolarSelector, string> = {

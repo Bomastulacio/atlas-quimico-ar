@@ -24,6 +24,14 @@ import {
   isExampleDataset,
 } from '@/data';
 
+import {
+  buildHomeCoveragePayload,
+  buildHomeShowcasePayloads,
+  simplifyDecorativeSvgPath,
+  slimMapDepartamentosData,
+  slimMapProvinciasData,
+} from '@/lib/ssrPayloads';
+
 const esEjemplo = isExampleDataset();
 const productos = getProductos();
 
@@ -31,14 +39,16 @@ const continentalGeo = getGeoContinental();
 const antartidaIslasGeo = getGeoAntartidaIslas();
 const departamentosGeo = getGeoDepartamentos();
 const geoManifest = getGeoManifest();
-const provinciasData = getMapaProvinciasData();
-const departamentosData = getMapaDepartamentosData();
+const provinciasData = slimMapProvinciasData(getMapaProvinciasData());
+const departamentosData = slimMapDepartamentosData(getMapaDepartamentosData());
 const searchItems = getSearchIndex();
 const chainSummaries = getChainCardSummaries();
 const todasEmpresas = getEmpresasConPlantas();
 const mercadoSnapshot = getMercadoSnapshot();
 const redIndustrial = getRedIndustrialHomeData();
 const cobertura = getCoberturaDetallada();
+const homeShowcase = buildHomeShowcasePayloads(todasEmpresas, redIndustrial);
+const homeCoverage = buildHomeCoveragePayload(cobertura);
 const silhouetteProj = geoTransverseMercator()
   .rotate([64, 0, 0])
   .fitExtent(
@@ -48,7 +58,9 @@ const silhouetteProj = geoTransverseMercator()
     ],
     continentalGeo
   );
-const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
+const argentinaSilhouettePath = simplifyDecorativeSvgPath(
+  geoPath(silhouetteProj)(continentalGeo) ?? ''
+);
 ---
 
 <BaseLayout
@@ -72,7 +84,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
   </script>
 
   {/* Encabezado: blanco transparente sobre el hero oscuro y frosted claro al abrir el mapa */}
-  <SiteHeader client:load variant="hero" searchItems={searchItems} currentPath="/" />
+  <SiteHeader client:load variant="hero" searchCount={searchItems.length} currentPath="/" />
 
   {/* Acto 1 -> Acto 2 unificados: Hero oscuro centrado que abre directo al Mapa 3D full-bleed en 1 scroll */}
   <HeroMapStage
@@ -116,9 +128,9 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       >
         <EconomicB2BShowcase
           client:visible={{ rootMargin: "650px" }}
-          empresas={todasEmpresas}
+          empresas={homeShowcase.empresas}
           mercadoSnapshot={mercadoSnapshot}
-          redData={redIndustrial}
+          redData={homeShowcase.redData}
         />
       </section>
 
@@ -130,7 +142,7 @@ const argentinaSilhouettePath = geoPath(silhouetteProj)(continentalGeo) ?? '';
       >
         <CompaniesCoverageSplit
           client:visible={{ rootMargin: "250px" }}
-          cobertura={cobertura}
+          cobertura={homeCoverage}
           argentinaSilhouettePath={argentinaSilhouettePath}
         />
       </section>

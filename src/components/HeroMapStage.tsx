@@ -112,7 +112,39 @@ export function HeroMapStage({
 
   const [titlePhase, setTitlePhase] = useState<'plain' | 'animating' | 'done'>('plain');
   const [lockedTitleHeight, setLockedTitleHeight] = useState<number | null>(null);
+  const [map3DReady, setMap3DReady] = useState(false);
   const finishTimerRef = useRef<number | null>(null);
+
+  // Difiere la descarga/extrusión WebGL 3D hasta la primera interacción o llegada directa al mapa
+  // para evitar el bloqueo de hilo principal mientras el usuario ve el Hero fotográfico inicial.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    if (
+      window.scrollY > 4 ||
+      window.location.hash === '#mapa' ||
+      params.has('provincia') ||
+      params.has('departamento')
+    ) {
+      setMap3DReady(true);
+      return;
+    }
+    const unlock = () => setMap3DReady(true);
+    window.addEventListener('scroll', unlock, { passive: true, once: true });
+    window.addEventListener('wheel', unlock, { passive: true, once: true });
+    window.addEventListener('touchstart', unlock, { passive: true, once: true });
+    window.addEventListener('atlas:focus-map', unlock, { once: true });
+    window.addEventListener('atlas:select-provincia', unlock, { once: true });
+    window.addEventListener('atlas:select-departamento', unlock, { once: true });
+    return () => {
+      window.removeEventListener('scroll', unlock);
+      window.removeEventListener('wheel', unlock);
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('atlas:focus-map', unlock);
+      window.removeEventListener('atlas:select-provincia', unlock);
+      window.removeEventListener('atlas:select-departamento', unlock);
+    };
+  }, []);
 
   const finishTitleAnimation = useCallback(() => {
     if (finishTimerRef.current !== null) {
@@ -619,6 +651,7 @@ export function HeroMapStage({
           <div ref={mapInnerRef} className="h-full w-full">
             <ArgentinaMapExplorer
               fullBleed
+              defer3D={!map3DReady}
               onSelectionChange={handleSelectionChange}
               continentalGeo={continentalGeo}
               antartidaIslasGeo={antartidaIslasGeo}

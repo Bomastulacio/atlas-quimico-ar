@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Pause, Play } from './AtlasIcons';
-import type { EmpresaConPlantas } from '@/data';
+import type { HomeShowcaseEmpresa } from '@/lib/ssrPayloads';
 import { shortCompanyLabel } from '@/lib/b2bGraphLayout';
 import { CompanyLogo } from './CompanyLogo';
 
 interface OperatorsMarqueeProps {
-  empresas: EmpresaConPlantas[];
+  empresas: HomeShowcaseEmpresa[];
   totalEmpresas: number;
 }
 
@@ -67,11 +67,10 @@ export function OperatorsMarquee({ empresas, totalEmpresas }: OperatorsMarqueePr
 
   // Selección determinista de operadoras activas con plantas georreferenciadas en el mapa
   const featuredOperators = useMemo(() => {
-    const withPlants = empresas.filter((entry) => entry.plantas.length > 0);
+    const withPlants = empresas.filter((entry) => entry.plantasCount > 0);
     withPlants.sort(
       (a, b) =>
-        b.plantas.length - a.plantas.length ||
-        b.provincias.length - a.provincias.length ||
+        b.plantasCount - a.plantasCount ||
         b.vinculosB2BCount - a.vinculosB2BCount ||
         a.empresa.razon_social.localeCompare(b.empresa.razon_social, 'es')
     );
@@ -80,7 +79,7 @@ export function OperatorsMarquee({ empresas, totalEmpresas }: OperatorsMarqueePr
 
   if (featuredOperators.length === 0) return null;
 
-  const renderCard = (entry: EmpresaConPlantas, isDuplicate: boolean) => {
+  const renderCard = (entry: HomeShowcaseEmpresa, isDuplicate: boolean) => {
     const name = cleanCompanyName(entry.empresa.razon_social);
     const primaryProduct = shortProductLabel(
       entry.productos[0]?.producto_id,
@@ -88,8 +87,8 @@ export function OperatorsMarquee({ empresas, totalEmpresas }: OperatorsMarqueePr
     );
     const primaryProvince = entry.provincias[0]?.nombre;
     const secondary =
-      entry.plantas.length > 1
-        ? `${entry.plantas.length} plantas · ${primaryProduct}`
+      entry.plantasCount > 1
+        ? `${entry.plantasCount} plantas · ${primaryProduct}`
         : primaryProvince
           ? `${primaryProduct} · ${primaryProvince}`
           : primaryProduct;

@@ -1,5 +1,4 @@
-{______# Guía de Rendimiento y Construcción Optimizadak6ñ*32
-496+-
+# Guía de Rendimiento y Construcción Optimizada
 Este documento fija los estándares de rendimiento del **Atlas Químico Argentino** para que cada nueva provincia, cadena industrial, visor 3D, diagrama PFD o consulta hacia Supabase mantenga tiempos bajos de carga, cero bloqueos de interfaz y bundles controlados.
 
 ---
@@ -110,5 +109,33 @@ npm test
 pipeline\.venv\Scripts\pytest.exe pipeline\tests -q
 npm run check
 npm run build
+npm run qa:e2e
 node .agents/skills/atlas-bocetos-proceso/scripts/verify-3d-scene.mjs /productos/aluminio/#anatomia
-```______}
+```
+
+---
+
+## 8. Auditoría integral de 8 frentes (45 cadenas / 206 páginas — Dic 2026)
+
+Medición reproducible en Chrome headless (`4x CPU` + `4G 10 Mbps / 40 ms RTT`, gzip nivel 6, mediana sobre corridas bajo condiciones idénticas):
+
+| Ruta / Métrica | Antes | Después | Mejora |
+| --- | ---: | ---: | ---: |
+| **HTML total `dist/` (206 páginas)** | `121,5 MB` | `20,3 MB` (`+ 345 KB` `/search-index.json`) | **-83,3%** |
+| **`/` HTML raw / gzip** | `5.470,8 KB` / `774,0 KB` | `1.713,9 KB` / `258,9 KB` | **-68,7%** / **-66,6%** |
+| **`/` JS transferido (raw / gzip)** | `926,6 KB` / `296,6 KB` | `434,1 KB` / `136,3 KB` | **-53,2%** / **-54,0%** |
+| **`/` TBT / Long Task máx.** | `1.982 ms` / `1.958 ms` | `491 ms` / `393 ms` | **-75,2%** / **-79,9%** |
+| **`/` LCP / CLS** | `1.772 ms` / `0,0003` | `1.564 ms` / `0,0000` | **-11,7%** / **0 CLS** |
+| **`/empresas/` HTML / JS gzip** | `2.783,1 KB` / `292,5 KB` | `1.535,1 KB` / `176,9 KB` | **-44,8%** / **-39,5%** |
+| **`/comparar/` HTML / JS gzip** | `2.173,0 KB` / `285,6 KB` | `980,3 KB` / `169,9 KB` | **-54,9%** / **-40,5%** |
+| **`/cobertura/` HTML / JS gzip / CLS** | `1.031,7 KB` / `216,4 KB` / `0,1078` | `563,7 KB` / `122,7 KB` / `0,0250` | **-45,4%** / **-43,3%** / **-76,8% CLS** |
+| **`/productos/petroquimica/` HTML gzip** | `161,4 KB` | `85,1 KB` | **-47,3%** |
+| **`/empresas/ypf-sa/` HTML / LCP / TBT** | `623,5 KB` / `1.728 ms` / `525 ms` | `155,4 KB` / `1.052 ms` / `314 ms` | **-75,1%** / **-39,1%** / **-40,2%** |
+
+Optimizaciones aplicadas:
+- **Bundle splitting limpio (`astro.config.mjs`):** chunk dedicado `react-vendor` (`react`, `react-dom`, `scheduler`), eliminando el acoplamiento accidental de `client.js` con `xyflow-vendor` (`187 KB`) y `d3-vendor` (`78,6 KB`) en las 206 páginas.
+- **Cero Zod en navegador (`src/lib/marketValuation.ts`):** extracción de `computeValuationArsUsd` y `formatMarketCap` (`3,78 KB` / `1,54 KB` gzip) fuera de `@/schemas` (`pfd.js` `67,2 KB` eliminado del cliente).
+- **Índice de búsqueda bajo demanda (`src/pages/search-index.json.ts` + `SiteHeader.tsx`):** elimina `462,8 KB` de `searchItems` duplicados en cada una de las 206 páginas HTML y la normalización Unicode NFD al cargar; se precarga en `hover`/`focus` o al abrir `Ctrl+K`.
+- **Payloads SSR compactados (`src/lib/ssrPayloads.ts`):** `EconomicB2BShowcase` (`2.540 KB → 58 KB`), `CompaniesCoverageSplit` (`224 KB → 13 KB` con silueta SVG simplificada), `HeroMapStage`, `/empresas/` y `/comparar/` sin bloques `procedencia` no consumidos por el navegador.
+- **Diferimiento WebGL 3D en portada (`HeroMapStage.tsx` + `ArgentinaMapExplorer.tsx`):** `defer3D` evita extrudir la escena 3D mientras el usuario está en el Hero (`scrollY === 0`) y monta inmediatamente ante el primer `scroll`/`wheel`/`touchstart` o salto directo a `#mapa`.
+- **CLS y caché HTTP (`CoverageDashboard.tsx` + `vercel.json`):** `table-fixed` + `<colgroup>` llevan `/cobertura/` de `CLS 0,1078` a `0,0250`; `Cache-Control` agregado para `/fonts/(.*)` (`immutable`, 1 año) y `/search-index.json`.

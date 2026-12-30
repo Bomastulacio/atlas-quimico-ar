@@ -11,7 +11,9 @@ import {
   getSearchIndex,
 } from '@/data';
 
-const empresas = getEmpresasConPlantas();
+import { slimEmpresasDirectoryData } from '@/lib/ssrPayloads';
+
+const empresas = slimEmpresasDirectoryData(getEmpresasConPlantas());
 const productos = getProductos();
 const cobertura = getCoberturaDetallada();
 const mercadoSnapshot = getMercadoSnapshot();
@@ -23,7 +25,7 @@ const b2bGraph = getB2BNetworkGraphData();
   title="Empresas y red industrial | Atlas Químico Argentino"
   description="Red interactiva de relaciones empresarias B2B y directorio de operadoras y plantas industriales verificadas en Argentina."
 >
-  <SiteHeader client:idle variant="solid" searchItems={searchItems} currentPath="/empresas" />
+  <SiteHeader client:idle variant="solid" searchCount={searchItems.length} currentPath="/empresas" />
 
   <div class="atlas-paper-canvas">
     <main class="relative z-10 mx-auto max-w-[1360px] px-4 pb-24 pt-6 sm:px-8 sm:pt-9 lg:px-10">

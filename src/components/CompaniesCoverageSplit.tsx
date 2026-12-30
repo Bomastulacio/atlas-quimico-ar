@@ -1,9 +1,8 @@
-import { useMemo } from 'react';
 import { ArrowUp } from './AtlasIcons';
-import type { CoberturaDetallada } from '@/data';
+import type { HomeCoveragePayload } from '@/lib/ssrPayloads';
 
 interface CompaniesCoverageSplitProps {
-  cobertura: CoberturaDetallada;
+  cobertura: HomeCoveragePayload;
   argentinaSilhouettePath: string;
 }
 
@@ -11,26 +10,7 @@ export function CompaniesCoverageSplit({
   cobertura,
   argentinaSilhouettePath,
 }: CompaniesCoverageSplitProps) {
-  const regionStats = useMemo(() => {
-    const plantsByRegion = new Map<string, number>();
-    for (const reg of cobertura.porRegion) {
-      plantsByRegion.set(reg.region, 0);
-    }
-    for (const prov of cobertura.provincias) {
-      const r = prov.provincia.region;
-      plantsByRegion.set(r, (plantsByRegion.get(r) ?? 0) + prov.plantasCount);
-    }
-    const maxPlants = Math.max(1, ...plantsByRegion.values());
-    return cobertura.porRegion.map((reg) => {
-      const plantasCount = plantsByRegion.get(reg.region) ?? 0;
-      return {
-        region: reg.region,
-        provinciasTotal: reg.total,
-        plantasCount,
-        sharePct: Math.max(8, Math.round((plantasCount / maxPlants) * 100)),
-      };
-    });
-  }, [cobertura]);
+  const { regionStats } = cobertura;
 
   const handleBackToMap = () => {
     if (typeof window === 'undefined') return;

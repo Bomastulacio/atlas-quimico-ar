@@ -38,6 +38,8 @@ interface ArgentinaMapExplorerProps {
   esEjemplo: boolean;
   /** Modo protagónico a sangre (100% viewport sin recuadro contenedor) */
   fullBleed?: boolean;
+  /** Pospone el montaje WebGL 3D hasta la primera interacción con la página */
+  defer3D?: boolean;
   /** Notifica al escenario padre si hay una provincia o departamento abierto */
   onSelectionChange?: (hasSelection: boolean) => void;
 }
@@ -160,6 +162,7 @@ export function ArgentinaMapExplorer({
   geoManifest,
   esEjemplo,
   fullBleed = false,
+  defer3D = false,
   onSelectionChange,
 }: ArgentinaMapExplorerProps) {
   const mapViewportRef = useRef<HTMLDivElement | null>(null);
@@ -1336,30 +1339,36 @@ export function ArgentinaMapExplorer({
             }
           >
             {is3D ? (
-              <Suspense
-                fallback={
-                  <div className="flex h-[480px] items-center justify-center bg-[#EEF5FC] text-[14px] font-medium text-ink-muted md:h-full">
-                    Iniciando relieve cartográfico 3D...
-                  </div>
-                }
-              >
-                <LazyArgentinaMap3DStage
-                  fullBleed={fullBleed}
-                  continentalGeo={continentalGeo}
-                  departamentosGeo={departamentosGeo}
-                  provinciasData={provinciasData}
-                  departamentosData={departamentosData}
-                  productos={productos}
-                  selectedId={selectedId}
-                  selectedDeptId={selectedDeptId}
-                  selectedPlantaId={selectedPlantaId}
-                  activeProductId={activeProductId}
-                  showAllDeptos={showAllDeptos}
-                  onSelectProvincia={handleSelectProvincia}
-                  onSelectDepartamento={handleSelectDepartamento}
-                  onSelectPlanta={handleSelectPlanta3D}
-                />
-              </Suspense>
+              defer3D ? (
+                <div className="flex h-[480px] items-center justify-center bg-[#EEF5FC] text-[14px] font-medium text-ink-muted md:h-full">
+                  Iniciando relieve cartográfico 3D...
+                </div>
+              ) : (
+                <Suspense
+                  fallback={
+                    <div className="flex h-[480px] items-center justify-center bg-[#EEF5FC] text-[14px] font-medium text-ink-muted md:h-full">
+                      Iniciando relieve cartográfico 3D...
+                    </div>
+                  }
+                >
+                  <LazyArgentinaMap3DStage
+                    fullBleed={fullBleed}
+                    continentalGeo={continentalGeo}
+                    departamentosGeo={departamentosGeo}
+                    provinciasData={provinciasData}
+                    departamentosData={departamentosData}
+                    productos={productos}
+                    selectedId={selectedId}
+                    selectedDeptId={selectedDeptId}
+                    selectedPlantaId={selectedPlantaId}
+                    activeProductId={activeProductId}
+                    showAllDeptos={showAllDeptos}
+                    onSelectProvincia={handleSelectProvincia}
+                    onSelectDepartamento={handleSelectDepartamento}
+                    onSelectPlanta={handleSelectPlanta3D}
+                  />
+                </Suspense>
+              )
             ) : (
               <div
                 className={`relative flex items-center justify-center overflow-hidden ${

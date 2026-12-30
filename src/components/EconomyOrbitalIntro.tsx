@@ -1,18 +1,17 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { TrendingDown, TrendingUp } from './AtlasIcons';
-import {
-  computeValuationArsUsd,
-  formatMarketCap,
-  type DolarSelector,
-  type EmpresaMercado,
-  type TipoCambioRegistro,
+import type {
+  DolarSelector,
+  EmpresaMercado,
+  TipoCambioRegistro,
 } from '@/schemas';
-import type { EmpresaConPlantas } from '@/data';
+import { computeValuationArsUsd, formatMarketCap } from '@/lib/marketValuation';
+import type { HomeShowcaseEmpresa } from '@/lib/ssrPayloads';
 import { shortCompanyLabel } from '@/lib/b2bGraphLayout';
 import { CompanyLogo } from './CompanyLogo';
 
 interface EconomyOrbitalIntroProps {
-  empresas: EmpresaConPlantas[];
+  empresas: HomeShowcaseEmpresa[];
   empresasMercado: EmpresaMercado[];
   tiposCambio: TipoCambioRegistro[];
   dolarCasa: DolarSelector;
@@ -137,7 +136,7 @@ export function EconomyOrbitalIntro({
 
     const resolved: Array<{
       empresaId: string;
-      entry: EmpresaConPlantas;
+      entry: HomeShowcaseEmpresa;
       mercado: EmpresaMercado;
       displayName: string;
       sectorHint: string;

@@ -304,9 +304,17 @@ export function CoverageDashboard({ cobertura, fuentes }: CoverageDashboardProps
 
             {/* Listado editorial limpio: desktop tabla respirable + móvil tarjetas compactas */}
             <div className="overflow-hidden rounded-[18px] border border-white/85 bg-white/85 shadow-[0_0_0_1px_rgba(12,29,51,0.07),0_16px_40px_-24px_rgba(12,29,51,0.16)]">
-              {/* Vista desktop (md+) */}
+              {/* Vista desktop (md+): table-fixed + colgroup evitan CLS al cargar fuentes y banderas */}
               <div className="hidden overflow-x-auto md:block">
-                <table className="w-full border-collapse text-left text-[14px]">
+                <table className="w-full table-fixed border-collapse text-left text-[14px]">
+                  <colgroup>
+                    <col className="w-[24%]" />
+                    <col className={hasMixedCoverage ? 'w-[34%]' : 'w-[44%]'} />
+                    {hasMixedCoverage && <col className="w-[10%]" />}
+                    <col className="w-[9%]" />
+                    <col className="w-[9%]" />
+                    <col className="w-[14%]" />
+                  </colgroup>
                   <thead>
                     <tr className="border-b border-rule/80 bg-[#F4F9FD]/90 text-[12.5px] text-ink-muted">
                       <th className="py-3 pl-5 pr-4 font-medium">Jurisdicción</th>

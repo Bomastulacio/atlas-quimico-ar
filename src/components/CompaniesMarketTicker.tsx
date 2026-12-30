@@ -1,11 +1,6 @@
 import { memo, useMemo } from 'react';
-import {
-  computeValuationArsUsd,
-  formatMarketCap,
-  type DolarSelector,
-  type EmpresaMercado,
-  type TipoCambioRegistro,
-} from '@/schemas';
+import type { DolarSelector, EmpresaMercado, TipoCambioRegistro } from '@/schemas';
+import { computeValuationArsUsd, formatMarketCap } from '@/lib/marketValuation';
 import type { EmpresaConPlantas } from '@/data';
 import { CompanyLogo } from './CompanyLogo';
 
