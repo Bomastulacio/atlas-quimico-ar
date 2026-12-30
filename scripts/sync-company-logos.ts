@@ -817,6 +817,81 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.tostaderolaorquidea.com.ar/'],
     domain: 'tostaderolaorquidea.com.ar',
   },
+  'coteminas-argentina-sa': {
+    directUrls: ['https://www.coteminas.com.ar/img/logo.png'],
+    webPages: ['https://www.coteminas.com.ar/'],
+    domain: 'coteminas.com.ar',
+  },
+  'santista-argentina-sa': {
+    directUrls: [
+      'https://www.santista.com.ar/sntar/wp-content/uploads/2017/07/Icono-Santista-versiones.png',
+      'https://www.santistaworkwear.com.ar/wp-content/uploads/2026/10/logo-santista-100-anos.png',
+    ],
+    webPages: ['https://www.santista.com.ar/sntar/', 'https://www.santistaworkwear.com.ar/'],
+    domain: 'santista.com.ar',
+  },
+  'algodonera-del-valle-sa': {
+    directUrls: ['https://www.algodoneradelvalle.com.ar/wp-content/uploads/2024/05/logo_Nuevo.png'],
+    webPages: ['https://www.algodoneradelvalle.com.ar/'],
+    domain: 'algodoneradelvalle.com.ar',
+  },
+  'ritex-sa': {
+    directUrls: ['https://gruporitex.com/cdn/shop/files/LOGO_RITEX_rojo.png?v=1772549868&width=640'],
+    webPages: ['https://gruporitex.com/'],
+    domain: 'gruporitex.com',
+  },
+  'enod-sa': {
+    directUrls: ['https://www.cladd.com.ar/wp-content/uploads/2020/03/Logo-CLADD-vectorizado.png'],
+    webPages: ['https://www.cladd.com.ar/'],
+    domain: 'cladd.com.ar',
+  },
+  'colortex-sa': {
+    directUrls: ['https://karatex.com.ar/wp-content/uploads/2026/07/favicon-1-300x300.webp'],
+    webPages: ['https://karatex.com.ar/'],
+    domain: 'karatex.com.ar',
+  },
+  'hilado-sa': {
+    directUrls: ['https://tnplatex.com/wp-content/uploads/2024/02/TN-PLATEX-Logos__Horizontal_Negro.png'],
+    webPages: ['https://tnplatex.com/'],
+    domain: 'tnplatex.com',
+  },
+  'sueno-fueguino-sa': {
+    directUrls: ['https://www.suenofueguino.com.ar/wp-content/uploads/2023/09/descarga-23.png'],
+    webPages: ['https://www.suenofueguino.com.ar/quienes-somos/'],
+    domain: 'suenofueguino.com.ar',
+  },
+  'dioxitek-sa': {
+    directUrls: ['https://framerusercontent.com/images/7Mys0MgfFVOi81INBQqgliCN68I.png'],
+    webPages: ['https://dioxitek.com.ar/'],
+    domain: 'dioxitek.com.ar',
+  },
+  'conuar-sa': {
+    directUrls: ['https://conuar.ar/wp-content/uploads/2025/05/logo_conuar1.svg'],
+    webPages: ['https://conuar.ar/'],
+    domain: 'conuar.ar',
+  },
+  'nucleoelectrica-argentina-sa': {
+    directUrls: ['https://www.na-sa.com.ar/img/isologotipo.png?v=2'],
+    webPages: ['https://www.na-sa.com.ar/'],
+    domain: 'na-sa.com.ar',
+  },
+  'ensi-se': {
+    directUrls: ['https://ensi.com.ar/wp-content/uploads/2026/10/cropped-ENSI_logo_azul-400-192x192.png'],
+    webPages: ['https://ensi.com.ar/'],
+    domain: 'ensi.com.ar',
+  },
+  cnea: {
+    wikimediaFiles: ['File:Logo CNEA.svg'],
+    directUrls: ['https://www.argentina.gob.ar/sites/default/files/styles/isotipo/public/imagenEncabezado/cnea-logo-blanco-rgb_332x332_2.png?itok=J2_HD8fQ'],
+    webPages: ['https://www.argentina.gob.ar/cnea'],
+    domain: 'argentina.gob.ar',
+  },
+  'invap-se': {
+    wikimediaFiles: ['File:Logo INVAP.svg'],
+    directUrls: ['https://www.invap.com.ar/wp-content/themes/invap-2024/images/INVAP-50_LOGO-COLOR.svg'],
+    webPages: ['https://www.invap.com.ar/'],
+    domain: 'invap.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

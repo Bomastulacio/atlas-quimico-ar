@@ -116,8 +116,10 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'jugos-alto-valle-aromas',
       'boratos-acido-borico',
       'mani-aceite-cogeneracion',
+      'textil-tintoreria-acabado',
+      'ciclo-nuclear-quimico',
     ];
-    expect(getProductos()).toHaveLength(45);
+    expect(getProductos()).toHaveLength(47);
 
     for (const id of expectedIds) {
       const ficha = getFichaProducto(id);
@@ -176,8 +178,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(99);
-    expect(getDepartamentos()).toHaveLength(99);
+    expect(resumen.departamentosConDatos).toBe(106);
+    expect(getDepartamentos()).toHaveLength(106);
   });
 
   it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 100 plantas', () => {
@@ -197,16 +199,16 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(172);
+    expect(totalPlantas).toBe(189);
   });
 
-  it('alinea 1:1 los 99 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
+  it('alinea 1:1 los 106 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
     const deptGeo = getGeoDepartamentos();
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(99);
-    expect(deptData).toHaveLength(99);
+    expect(deptGeo.features).toHaveLength(106);
+    expect(deptData).toHaveLength(106);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -217,14 +219,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(99);
+    expect(searchDeptItems).toHaveLength(106);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(157);
+    expect(empresas).toHaveLength(171);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(138);
+    expect(operadorasConPlanta).toHaveLength(152);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -235,7 +237,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(157);
+    expect(searchEmpItems).toHaveLength(171);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -243,8 +245,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(157);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(172);
+    expect(cov.totales.empresasVerificadas).toBe(171);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(189);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -286,7 +288,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('construye los datos del comparador de productos, provincias y cadena de valor transversal (Etapa 9)', () => {
     const prodComp = getComparadorProductosData();
-    expect(prodComp).toHaveLength(45);
+    expect(prodComp).toHaveLength(47);
     const al = prodComp.find((p) => p.producto.producto_id === 'aluminio')!;
     expect(al.proceso?.energia_especifica.estado).toBe('dato');
     expect(al.ultimoComexUsd?.saldo_comercial.estado).toBe('dato');
@@ -340,9 +342,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 65 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
+  it('valida los 68 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
     const pfds = getPfdProcesos();
-    expect(pfds).toHaveLength(65);
+    expect(pfds).toHaveLength(68);
 
     for (const pfd of pfds) {
       expect(pfd.equipos.length).toBeGreaterThanOrEqual(7);
@@ -453,12 +455,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 154 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 168 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(154);
+    expect(conCuit).toHaveLength(168);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -568,9 +570,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 147 logos PNG originales (y fallback sin marca en empresas sin sitio propio) y departamentos multi-planta (Etapa 14)', () => {
+  it('valida los 161 logos PNG originales (y fallback sin marca en empresas sin sitio propio) y departamentos multi-planta (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(157);
+    expect(empresas).toHaveLength(171);
     const empresasSinSitioPropio = new Set([
       'marfra-sa',
       'evasio-marmetto-sa',
@@ -593,7 +595,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(147);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(161);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
@@ -601,9 +603,11 @@ describe('Capa única de acceso a datos (src/data)', () => {
       '02028',
       '06056',
       '06245',
+      '06270',
       '06364',
       '06665',
       '06882',
+      '10049',
       '14042',
       '14056',
       '14161',
@@ -618,6 +622,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       '34014',
       '38084',
       '42105',
+      '46014',
       '46042',
       '50063',
       '50070',
@@ -632,6 +637,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       '82084',
       '82119',
       '90014',
+      '94008',
     ]);
   });
 
@@ -782,9 +788,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
   });
 
-  it('valida las 45 muestras visuales de productos en WebP + PNG (320x320)', () => {
+  it('valida las 47 muestras visuales de productos en WebP + PNG (320x320)', () => {
     const productos = getProductos();
-    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(45);
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(47);
     for (const prod of productos) {
       const spec = getProductSpecimen(prod.producto_id);
       expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
@@ -1047,6 +1053,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(getPfdPorProceso('azucar-cogeneracion-bagazo')).toBeDefined();
     const cruzAlta = depts.find((d) => d.departamento.departamento_id === '90014')!;
     expect(cruzAlta.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'hilado-tnplatex-los-gutierrez',
       'la-florida-cruz-alta',
       'los-balcanes-ingenio-la-florida',
     ]);
@@ -1129,7 +1136,11 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'pinturas-dispersion-formulacion-batch'
     );
     const ezeizaDepto = depts.find((d) => d.departamento.departamento_id === '06270')!;
-    expect(ezeizaDepto.plantas.map((p) => p.planta_id)).toEqual(['sinteplast-complejo-ezeiza']);
+    expect(ezeizaDepto.plantas.map((p) => p.planta_id).sort()).toEqual([
+      'cnea-cae-ra3',
+      'conuar-ezeiza',
+      'sinteplast-complejo-ezeiza',
+    ]);
     const petroTronco = getCadenaValorTransversalData().troncos.find(
       (t) => t.troncoId === 'gas-bahia-blanca'
     )!;
@@ -1324,7 +1335,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
         }
       }
     }
-    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(39);
+    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(41);
   });
 
   it('regresión Tanda Jugos/Sidra Alto Valle, Boratos/Ácido Bórico y Maní/Cogeneración', () => {
@@ -1400,5 +1411,75 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(
       getFichaEmpresa('lorenzati-ruetsch-sa')!.vinculosComoProveedor.find((v) => v.vinculo_id === 'mani-b2b-lorenzati-gtb-cascara')?.volumen.valor
     ).toBe(100);
+  });
+
+  it('regresión Tanda Textil/Tintorería y Ciclo Nuclear Químico', () => {
+    // 1) Textil, Tintorería y Acabado (8 empresas BCRA, 10 plantas, 1 PFD ISO 10628, 4 nuevos deptos + 94008/90014)
+    for (const [empId, expectedCuit] of [
+      ['coteminas-argentina-sa', '30-70947227-1'],
+      ['santista-argentina-sa', '30-52243765-0'],
+      ['algodonera-del-valle-sa', '30-61172472-8'],
+      ['ritex-sa', '30-58836110-8'],
+      ['enod-sa', '30-65723744-9'],
+      ['colortex-sa', '30-60080273-5'],
+      ['hilado-sa', '30-62636962-2'],
+      ['sueno-fueguino-sa', '30-59241205-1'],
+    ] as const) {
+      expect(getFichaEmpresa(empId)?.empresa.cuit).toBe(expectedCuit);
+    }
+    expect(getPfdPorProceso('textil-tintoreria-acabado-continuo')).toBeDefined();
+    const textilFicha = getFichaProducto('textil-tintoreria-acabado')!;
+    expect(textilFicha.plantas).toHaveLength(10);
+    expect(textilFicha.procesos).toHaveLength(1);
+    for (const pl of textilFicha.plantas) {
+      const act = getPlantLocalActivity(pl, textilFicha.producto);
+      expect(act.preferredProcesoId).toBe('textil-tintoreria-acabado-continuo');
+      expect(act.hasExact3D).toBe(true);
+    }
+    const depts = getMapaDepartamentosData();
+    expect(depts.find((d) => d.departamento.departamento_id === '46014')?.plantas).toHaveLength(4);
+    expect(depts.find((d) => d.departamento.departamento_id === '10049')?.plantas).toHaveLength(2);
+    expect(depts.find((d) => d.departamento.departamento_id === '94008')?.plantas).toHaveLength(2);
+
+    // 2) Ciclo Nuclear Químico (6 empresas BCRA, 7 plantas, 2 rutas PFD ISO 10628, 6 B2B verificados)
+    for (const [empId, expectedCuit] of [
+      ['dioxitek-sa', '30-69127870-7'],
+      ['conuar-sa', '30-58967380-4'],
+      ['nucleoelectrica-argentina-sa', '33-68005999-9'],
+      ['ensi-se', '30-64491219-8'],
+      ['cnea', '30-54666021-0'],
+      ['invap-se', '30-58558124-7'],
+    ] as const) {
+      expect(getFichaEmpresa(empId)?.empresa.cuit).toBe(expectedCuit);
+    }
+    expect(getPfdPorProceso('ciclo-nuclear-uo2-combustibles')).toBeDefined();
+    expect(getPfdPorProceso('ciclo-nuclear-d2o-radioisotopos')).toBeDefined();
+    const nuclearFicha = getFichaProducto('ciclo-nuclear-quimico')!;
+    expect(nuclearFicha.plantas).toHaveLength(7);
+    expect(nuclearFicha.procesos).toHaveLength(2);
+    expect(buildProductPageView(nuclearFicha).kpis[0]!.value).toContain('MWh');
+
+    const dioxitekPl = nuclearFicha.plantas.find((p) => p.planta_id === 'dioxitek-alta-cordoba')!;
+    const conuarPl = nuclearFicha.plantas.find((p) => p.planta_id === 'conuar-ezeiza')!;
+    const piapPl = nuclearFicha.plantas.find((p) => p.planta_id === 'ensi-piap-arroyito')!;
+    const ra3Pl = nuclearFicha.plantas.find((p) => p.planta_id === 'cnea-cae-ra3')!;
+    const atuchaPl = nuclearFicha.plantas.find((p) => p.planta_id === 'nasa-atucha-lima')!;
+    expect(getPlantLocalActivity(dioxitekPl, nuclearFicha.producto).hasExact3D).toBe(true);
+    expect(getPlantLocalActivity(conuarPl, nuclearFicha.producto).hasExact3D).toBe(true);
+    expect(getPlantLocalActivity(atuchaPl, nuclearFicha.producto).hasExact3D).toBe(false);
+    expect(getPlantLocalActivity(piapPl, nuclearFicha.producto).hasExact3D).toBe(false);
+    expect(getPlantLocalActivity(ra3Pl, nuclearFicha.producto).hasExact3D).toBe(false);
+    expect(getPlantLocalActivity(piapPl, nuclearFicha.producto).preferredProcesoId).toBe(
+      'ciclo-nuclear-d2o-radioisotopos'
+    );
+
+    const cadena = getCadenaValorTransversalData();
+    expect(cadena.troncos).toHaveLength(6);
+    expect(cadena.troncos.find((t) => t.troncoId === 'celulosa-nea')?.productoIds).toContain(
+      'textil-tintoreria-acabado'
+    );
+    expect(cadena.troncos.find((t) => t.troncoId === 'puna-litio')?.productoIds).toContain(
+      'ciclo-nuclear-quimico'
+    );
   });
 });

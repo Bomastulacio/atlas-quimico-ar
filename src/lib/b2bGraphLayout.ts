@@ -190,6 +190,20 @@ const DISPLAY_ALIASES: Array<[RegExp, string]> = [
   [/^Adeco Agropecuaria/i, 'Adeco Agropecuaria'],
   [/^Pelayo Agronomía/i, 'Pelayo Agronomía'],
   [/^La Orquídea/i, 'La Orquídea'],
+  [/^Coteminas Argentina/i, 'Coteminas'],
+  [/^Santista Argentina/i, 'Santista Argentina'],
+  [/^Algodonera del Valle/i, 'Algodonera del Valle'],
+  [/^Ritex S\.A\./i, 'Grupo Ritex'],
+  [/^ENOD S\.A\./i, 'ENOD (CLADD)'],
+  [/^Colortex S\.A\./i, 'Colortex (Karatex)'],
+  [/^Hilado S\.A\./i, 'TN & Platex (Hilado)'],
+  [/^Sueño Fueguino/i, 'Sueño Fueguino'],
+  [/^Dioxitek/i, 'Dioxitek'],
+  [/^Combustibles Nucleares Argentinos/i, 'CONUAR'],
+  [/^Nucleoel[eé]ctrica Argentina/i, 'NA-SA'],
+  [/^Empresa Neuquina de Servicios/i, 'ENSI (PIAP)'],
+  [/^Comisi[oó]n Nacional de Energ[ií]a At[oó]mica/i, 'CNEA'],
+  [/^INVAP/i, 'INVAP'],
 ];
 
 /**
@@ -636,6 +650,7 @@ const METALS_PRODUCTS = new Set([
   'litio',
   'ferroaleaciones-carburo-calcio',
   'boratos-acido-borico',
+  'ciclo-nuclear-quimico',
 ]);
 const AGRO_PRODUCTS = new Set([
   'soja',
@@ -661,6 +676,7 @@ const AGRO_PRODUCTS = new Set([
   'arroz-cogeneracion',
   'jugos-alto-valle-aromas',
   'mani-aceite-cogeneracion',
+  'textil-tintoreria-acabado',
 ]);
 
 function isMetalsNode(node: B2BGraphNode, graph: B2BNetworkGraphData): boolean {

@@ -480,6 +480,27 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Textiles, tintorería y acabado: cono de hilado + trama + gota de baño H2O2/índigo
+    case 'textil-tintoreria':
+      return (
+        <svg {...common}>
+          <path d="M5.5 18.5L8 5.5H13L15.5 18.5H5.5Z" />
+          <path d="M7.2 10H13.8M6.5 14H14.5" />
+          <path d="M18.5 7.5C18.5 7.5 15.8 11.2 15.8 13.5C15.8 15.2 17 16.5 18.5 16.5C20 16.5 21.2 15.2 21.2 13.5C21.2 11.2 18.5 7.5 18.5 7.5Z" />
+        </svg>
+      );
+
+    // Ciclo nuclear químico: pastilla UO2 central + órbitas elípticas simétricas
+    case 'ciclo-nuclear-uo2':
+      return (
+        <svg {...common}>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none" />
+          <ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(35 12 12)" />
+          <ellipse cx="12" cy="12" rx="8.5" ry="3.4" transform="rotate(-35 12 12)" />
+          <ellipse cx="12" cy="12" rx="3.4" ry="8.5" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

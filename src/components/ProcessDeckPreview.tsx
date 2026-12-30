@@ -35,10 +35,10 @@ const CATEGORIA_META: Record<
   },
   mineria_quimica: {
     label: CATEGORIA_LABEL.mineria_quimica,
-    subtitle: 'Litio y boratos en salares, ácido bórico, soda Solvay, cal industrial, cemento, sal y vidrio',
-    shortSummary: 'Litio, boratos, vidrio, cal, cemento y soda',
+    subtitle: 'Litio y boratos en salares, ácido bórico, ciclo nuclear (UO2, D2O y radioisótopos), soda Solvay, cal, cemento, sal y vidrio',
+    shortSummary: 'Litio, boratos, ciclo nuclear, vidrio y minerales',
     naturalHeading: 'Procesos de minería química y minerales',
-    naturalLead: 'Salares de la Puna (litio y boratos), carbonato de sodio patagónico y hornos minerales del centro del país.',
+    naturalLead: 'Salares de la Puna (litio y boratos), química del uranio y agua pesada, carbonato de sodio patagónico y hornos minerales.',
   },
   fertilizantes: {
     label: CATEGORIA_LABEL.fertilizantes,
@@ -49,10 +49,10 @@ const CATEGORIA_META: Record<
   },
   agroindustria: {
     label: CATEGORIA_LABEL.agroindustria,
-    subtitle: 'Soja, maní y biomasa, jugos y sidra del Alto Valle, frigoríficos, lácteos, arroz, pesca, lana, vinos, azúcar y yerba',
-    shortSummary: 'Alimentos, jugos, maní, pesca, lana y fibras',
+    subtitle: 'Soja, maní y biomasa, jugos y sidra del Alto Valle, hilatura y tintorería textil, frigoríficos, lácteos, arroz, pesca, lana, vinos, azúcar y yerba',
+    shortSummary: 'Alimentos, jugos, maní, textiles, pesca y fibras',
     naturalHeading: 'Transformación de alimentos, aceites y fibras',
-    naturalLead: 'Molienda oleaginosa y manisera, jugos y sidra del Alto Valle, pesca, lana, vitivinicultura, frigoríficos, lácteos e ingenios.',
+    naturalLead: 'Molienda oleaginosa y manisera, jugos del Alto Valle, hilatura y tintorería textil, pesca, lana, frigoríficos, lácteos e ingenios.',
   },
   petroquimica: {
     label: CATEGORIA_LABEL.petroquimica,

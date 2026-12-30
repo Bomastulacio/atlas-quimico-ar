@@ -243,6 +243,21 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.santaritasrl.com",
         "www.tostaderolaorquidea.com.ar",
         "www.ulex.com.ar",
+        # Operadores auditados (Tanda Textil, Tintorería y Acabado)
+        "www.coteminas.com.ar",
+        "www.santista.com.ar",
+        "www.algodoneradelvalle.com.ar",
+        "gruporitex.com",
+        "www.cladd.com.ar",
+        "karatex.com.ar",
+        "tnplatex.com",
+        "www.suenofueguino.com.ar",
+        # Organismos y operadores nucleares (Tanda Ciclo Nuclear Químico)
+        "dioxitek.com.ar",
+        "conuar.ar",
+        "ensi.com.ar",
+        "www.invap.com.ar",
+        "www.na-sa.com.ar",
     }
 )
 

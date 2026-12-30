@@ -52,6 +52,8 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'jugos-alto-valle-aromas',
   'boratos-acido-borico',
   'mani-aceite-cogeneracion',
+  'textil-tintoreria-acabado',
+  'ciclo-nuclear-quimico',
 ]);
 
 export function getPlantLocalActivity(
@@ -1610,6 +1612,165 @@ export function getPlantLocalActivity(
         'Secado controlado, descascarado, blancheado HPS, extracción de aceite por hexano y cogeneración eléctrica con cáscara de maní.',
       hasExact3D: true,
       preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+
+  // Textiles, tintorería industrial y acabado (Catamarca, La Rioja, Santiago del Estero, Tucumán y Tierra del Fuego)
+  const isTextil = planta.producto_id === 'textil-tintoreria-acabado';
+  if (id === 'coteminas-la-banda' && isTextil) {
+    return {
+      badge: 'Tintorería / PTAR · Coteminas',
+      summary:
+        'Complejo textil integrado de Coteminas Argentina S.A. en La Banda (RP 11 Km 3): hilandería, tejeduría, tintorería, estampería, terminación y planta biológica de ultrafiltración (95% remoción DQO).',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (id === 'santista-famailla' && isTextil) {
+    return {
+      badge: 'Denim índigo · Santista',
+      summary:
+        'Planta integrada de Santista Argentina S.A. en Aguas Blancas (Famaillá, Tucumán): hilatura, tejeduría plana, teñido índigo, gabardinas workwear y planta biológica con lagunas aireadas (ISO 9001 e ISO 14001).',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (id === 'algodonera-del-valle-el-pantanillo' && isTextil) {
+    return {
+      badge: 'Hilandería · El Pantanillo',
+      summary:
+        'Complejo de Algodonera del Valle S.A. en El Pantanillo (Catamarca, >2.000 t/mes): hilados de algodón cardados, peinados, open-end y air-jet y tejidos de punto crudos.',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (id === 'ritex-la-rioja' && isTextil) {
+    return {
+      badge: 'Tintorería · Ritex La Rioja',
+      summary:
+        'Complejo vertical de Ritex S.A. en Parque Industrial La Rioja (>80.000 m²): 16.000 t/año en hilandería, >15.000 t/año en tejeduría y 11.000 t/año en tintorería.',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (id === 'enod-cladd-la-rioja' && isTextil) {
+    return {
+      badge: 'Tintorería 31,8 kt · ENOD',
+      summary:
+        'Planta de ENOD S.A. (Grupo CLADD) en Parque Industrial La Rioja: hilandería, tejeduría circular, tintorería (2.650.000 kg/mes) y estampería rotativa (1.600.000 m/mes).',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (id === 'colortex-karatex-la-rioja' && isTextil) {
+    return {
+      badge: 'Teñido continuo · Colortex',
+      summary:
+        'Complejo integrado de Colortex S.A. (Karatex, 29.000 m² en La Rioja): hilandería 100% algodón, tejeduría plana/toalla, blanqueo enzimático y tren de teñido continuo (>80 m).',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if ((id === 'hilado-tnplatex-catamarca' || id === 'hilado-tnplatex-la-rioja' || id === 'hilado-tnplatex-los-gutierrez') && isTextil) {
+    return {
+      badge: 'Hilatura / Tejido · TN&Platex',
+      summary:
+        'Complejo industrial de Hilado S.A. (TN & Platex): hilatura Open-End y convencional, tejido de punto crudo y textiles técnicos industriales.',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (id === 'sueno-fueguino-rio-grande' && isTextil) {
+    return {
+      badge: 'Textil · Sueño Fueguino',
+      summary:
+        'Planta industrial de Sueño Fueguino S.A. en Río Grande (desde 1981, Ley 19.640): fabricación y terminación textil de sábanas y blanquería.',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+  if (isTextil) {
+    return {
+      badge: 'Textil / Tintorería',
+      summary:
+        'Hilatura, tejeduría, blanqueo oxidativo con H2O2, mercerizado con NaOH, teñido reactivo/índigo y acabado textil.',
+      hasExact3D: true,
+      preferredProcesoId: 'textil-tintoreria-acabado-continuo',
+    };
+  }
+
+  // Ciclo Nuclear Químico (Dioxitek, CONUAR, NA-SA, ENSI PIAP, CNEA RA-3, INVAP)
+  const isNuclear = planta.producto_id === 'ciclo-nuclear-quimico';
+  if ((id === 'dioxitek-alta-cordoba' || n.includes('dioxitek')) && isNuclear) {
+    return {
+      badge: 'UO2 · Línea AUC',
+      summary:
+        'Única planta argentina de purificación química TBP, precipitación AUC (CNEA E.0.16.126) y reducción en lecho fluidizado H2 a polvo cerámico UO2 grado nuclear (récord 190 t en 2025).',
+      hasExact3D: true,
+      preferredProcesoId: 'ciclo-nuclear-uo2-combustibles',
+    };
+  }
+  if ((id === 'conuar-ezeiza' || n.includes('conuar')) && isNuclear) {
+    return {
+      badge: 'Combustibles y Zircaloy',
+      summary:
+        'Sinterizado de pastillas UO2 (1.750 °C), tubos sin costura de Zircaloy-4 (división TAA ex-FAE) y ensamble del 100% de los elementos combustibles de Atucha I/II, Embalse y RA-3 (210 t U en 2024; 185 t U en 2025).',
+      hasExact3D: true,
+      preferredProcesoId: 'ciclo-nuclear-uo2-combustibles',
+    };
+  }
+  if ((id === 'nasa-atucha-lima' || n.includes('atucha')) && isNuclear) {
+    return {
+      badge: 'Centrales Atucha I-II',
+      summary:
+        'Complejo Nuclear Atucha en Lima (Zárate): Atucha I (362 MWe en extensión de vida) y Atucha II (745 MWe; 5.408.370 MWh netos récord en 2025), alimentados con elementos combustibles de CONUAR.',
+      hasExact3D: false,
+      preferredProcesoId: 'ciclo-nuclear-uo2-combustibles',
+    };
+  }
+  if ((id === 'nasa-embalse' || n.includes('embalse')) && isNuclear) {
+    return {
+      badge: 'Central Embalse · CANDU',
+      summary:
+        'Central Nuclear Embalse (656 MWe CANDU, 5.352.203 MWh netos récord en 2025) con recarga continua de combustibles CONUAR e irradiación de barras de Cobalto-60 junto a CNEA y Dioxitek.',
+      hasExact3D: false,
+      preferredProcesoId: 'ciclo-nuclear-uo2-combustibles',
+    };
+  }
+  if ((id === 'ensi-piap-arroyito' || n.includes('piap')) && isNuclear) {
+    return {
+      badge: 'Agua pesada D2O (PIAP)',
+      summary:
+        'Planta Industrial de Agua Pesada en Arroyito (diseño 200 t/año al 99,85% D2O en dos líneas por intercambio monotérmico amoníaco-hidrógeno, en conservación desde 2017) operada por ENSI S.E.',
+      hasExact3D: false,
+      preferredProcesoId: 'ciclo-nuclear-d2o-radioisotopos',
+    };
+  }
+  if ((id === 'cnea-cae-ra3' || n.includes('ra-3')) && isNuclear) {
+    return {
+      badge: 'Radioisótopos · RA-3',
+      summary:
+        'Centro Atómico Ezeiza de la CNEA: reactor RA-3 (10 MW, 25 EC U3O8 al 19,9%) y celdas calientes para producción médica de Mo-99/Tc-99m, I-131, Sm-153, Cr-51 y P-32, junto al proyecto RA-10/PPRF.',
+      hasExact3D: false,
+      preferredProcesoId: 'ciclo-nuclear-d2o-radioisotopos',
+    };
+  }
+  if ((id === 'invap-bariloche' || n.includes('invap')) && isNuclear) {
+    return {
+      badge: 'Ingeniería nuclear · INVAP',
+      summary:
+        'Sede central de INVAP S.A.U. en Bariloche: diseño y fabricación de reactores de investigación (RA-10, OPAL) y plantas radioquímicas de radioisótopos por fisión (PPRF Mo-99/I-131) para CNEA.',
+      hasExact3D: false,
+      preferredProcesoId: 'ciclo-nuclear-d2o-radioisotopos',
+    };
+  }
+  if (isNuclear) {
+    return {
+      badge: 'Ciclo nuclear',
+      summary:
+        'Purificación de uranio a UO2, fabricación de combustibles PHWR y Zircaloy, agua pesada D2O y radioisótopos médicos.',
+      hasExact3D: true,
+      preferredProcesoId: 'ciclo-nuclear-uo2-combustibles',
     };
   }
 

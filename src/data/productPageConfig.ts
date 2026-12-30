@@ -287,6 +287,18 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina técnica interactiva en 3D del complejo manisero integrado: silos aireados y secado controlado (<10% H2O), descascarado con aspiración neumática de cáscara, horno blancheador y selectora óptica HPS, extracción de aceite por expeller y hexano y caldera acuotubular de cáscara para cogeneración al SADI.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'textil-tintoreria-acabado': {
+    title: 'Circuito 3D de referencia: Hilatura, blanqueo H2O2, mercerizado NaOH, tintorería y PTAR',
+    description:
+      'Lámina técnica interactiva en 3D del proceso húmedo y seco textil: apertura e hilatura, telar de tela cruda, desengomado enzimático y blanqueo libre de cloro (H2O2), mercerizado bajo tensión con reciclo de NaOH, autoclaves Jet y torre de oxidación índigo, rama ténter (170 °C) y clarificador biológico MBR/UF.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'ciclo-nuclear-quimico': {
+    title: 'Circuito 3D en movimiento: Purificación UO2 (Córdoba) y Combustibles PHWR (Ezeiza)',
+    description:
+      'Lámina técnica interactiva en 3D desde la disolución nítrica de U3O8 y extracción TBP hasta los haces combustibles: muestra la precipitación continua de AUC, la reducción térmica en lecho fluidizado con H2 a polvo UO2, el horno de sinterizado a 1.750 °C, la laminación de vainas Zircaloy-4 y la soldadura TIG bajo helio.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -603,6 +615,24 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'Na2B4O7 · HS 2528 / 2840',
     },
   },
+  'ciclo-nuclear-quimico': {
+    'ciclo-nuclear-uo2-combustibles': {
+      etiqueta: 'Purificación UO2 (línea AUC), Zircaloy-4 y Combustibles PHWR',
+      etiquetaCorta: 'UO2 y Combustibles',
+      ubicacion: 'Alta Córdoba (Dioxitek), Ezeiza (CONUAR) y Atucha / Embalse (NA-SA)',
+      ubicacionCorta: 'Córdoba y Ezeiza',
+      categoriaKicker: 'Ciclo nuclear · Combustibles UO2',
+      formulaTag: 'UO2 / Zircaloy-4',
+    },
+    'ciclo-nuclear-d2o-radioisotopos': {
+      etiqueta: 'Agua Pesada D2O (PIAP NH3/H2) y Radioisótopos Médicos (RA-3 / PPRF)',
+      etiquetaCorta: 'Agua pesada y Radioisótopos',
+      ubicacion: 'Arroyito (ENSI PIAP), Ezeiza (CNEA RA-3) y Bariloche (INVAP)',
+      ubicacionCorta: 'PIAP, RA-3 e INVAP',
+      categoriaKicker: 'Ciclo nuclear · D2O y Mo-99',
+      formulaTag: 'D2O / 99Mo / 131I',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -700,6 +730,13 @@ const NCM_LABELS: Record<string, string> = {
   '1508.10': 'Aceite de maní en bruto (HS 1508.10)',
   '1508.90': 'Aceite de maní refinado y sus fracciones (HS 1508.90)',
   '2008.11': 'Maníes tostados, blancheados elaborados y pasta de maní (HS 2008.11)',
+  '5205': 'Hilados de algodón con contenido >= 85% sin acondicionar (HS 5205)',
+  '5208': 'Tejidos de algodón >= 85% de gramaje <= 200 g/m² (HS 5208)',
+  '5209': 'Tejidos de algodón >= 85% de gramaje > 200 g/m², incl. denim (HS 5209)',
+  '5509': 'Hilados de fibras sintéticas discontinuas sin acondicionar (HS 5509)',
+  '6006': 'Demás tejidos de punto acabados (HS 6006)',
+  '2844': 'Elementos químicos e isótopos radiactivos, uranio y radioisótopos (HS 2844)',
+  '2845': 'Agua pesada D2O y demás isótopos estables (HS 2845)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -753,6 +790,8 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'No existe serie estadística pública abierta desagregada por planta para producción anual de PAC, cloro-soda, HCl ni H2O2 en Río Tercero (tras el cierre de TDI de PR3 en octubre 2024). Se declara explícitamente sin datos la serie física anual y se presentan los flujos aduaneros verificados UN Comtrade 2023-2025 (HS 2847.00, 2815.12, 2806.10 y 2827.32).',
   'jugos-alto-valle-aromas':
     'No existe serie anual estadística pública abierta unificada en toneladas de jugo concentrado 70 °Brix o litros de sidra para el Alto Valle en portales nacionales descargables. Se declaran sin datos las series anuales agregadas y se presentan capacidades verificadas por planta (Jugos S.A., Natural Juice y Pura Frutta) junto con las exportaciones oficiales UN Comtrade 2021-2025 (HS 2009.79, 2009.89 y 2206.00).',
+  'textil-tintoreria-acabado':
+    'El IPI Manufacturero del INDEC publica números índice (base 2004=100) y variaciones interanuales para productos textiles, hilados y acabado sin divulgar toneladas físicas anuales abiertas. Se consignan capacidades declaradas por planta y flujos aduaneros verificados 2021-2025 (UN Comtrade HS 5205, 5208, 5209, 5509 y 6006).',
 };
 
 function fmtNum(v: number, decimals = 0): string {

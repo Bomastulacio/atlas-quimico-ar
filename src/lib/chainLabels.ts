@@ -110,6 +110,10 @@ export function shortChainLabel(prod: Producto): string {
       return 'Boratos y H3BO3';
     case 'mani-aceite-cogeneracion':
       return 'Maní y bioenergía';
+    case 'textil-tintoreria-acabado':
+      return 'Textil y tintorería';
+    case 'ciclo-nuclear-quimico':
+      return 'Ciclo nuclear';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

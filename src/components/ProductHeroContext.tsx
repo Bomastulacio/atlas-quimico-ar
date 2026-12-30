@@ -414,6 +414,11 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'boratos-acido-borico' &&
         pr &&
         pr.proceso_id === 'boratos-refinacion-borax'
+      ) &&
+      !(
+        productoId === 'ciclo-nuclear-quimico' &&
+        pl &&
+        pl.planta_id === 'ensi-piap-arroyito'
       );
 
     if (allowNationalComex) {

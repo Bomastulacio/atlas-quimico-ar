@@ -344,6 +344,21 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/mani-aceite-cogeneracion',
   },
+  'textil-tintoreria-acabado': {
+    framing: 'cutout',
+    alt: 'Conos de hilado de algodón teñidos con índigo y colorantes reactivos, muestras de denim y gabardina acabada junto a vaso de laboratorio con baño de peróxido de hidrógeno',
+    localPath:
+      'C:/Users/Agostina Verri/.gemini/antigravity/scratch/teamwork_tmp/02cc380c-2ad6-4131-9e62-7954f42b19e0/track1_textil/textil_tintoreria_acabado_specimen.jpg',
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/textil-tintoreria-acabado',
+  },
+  'ciclo-nuclear-quimico': {
+    framing: 'cutout',
+    alt: 'Haces de elementos combustibles nucleares PHWR/CANDU de pastillas UO2 en vainas de Zircaloy',
+    wikimediaTitle: 'File:CANDU fuel bundles.jpg',
+    sourceLabel: 'Wikimedia Commons (AECL)',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:CANDU_fuel_bundles.jpg',
+  },
 };
 
 interface SpecimenEntry {

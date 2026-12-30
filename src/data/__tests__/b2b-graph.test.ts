@@ -22,7 +22,7 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
 
   it('construye el grafo nacional completo desde data/validated sin nodos huérfanos', () => {
     expect(graph.nodes.length).toBeGreaterThanOrEqual(30);
-    expect(graph.edges.length).toBe(54);
+    expect(graph.edges.length).toBe(60);
     expect(graph.corporateEdges.length).toBe(26);
 
     const ids = new Set(graph.nodes.map((n) => n.empresa_id));
@@ -108,6 +108,13 @@ describe('Diagramas de relaciones empresarias B2B (layout determinista sin solap
     );
     expect(metalsIds.has('minera-santa-rita-srl')).toBe(true);
     expect(metalsIds.has('manufacturas-los-andes-sa')).toBe(true);
+    expect(metalsIds.has('dioxitek-sa')).toBe(true);
+    expect(metalsIds.has('conuar-sa')).toBe(true);
+    expect(metalsIds.has('nucleoelectrica-argentina-sa')).toBe(true);
+    expect(metalsIds.has('cnea')).toBe(true);
+    expect(metalsIds.has('invap-se')).toBe(true);
+    expect(petroIds.has('dioxitek-sa')).toBe(false);
+    expect(petroIds.has('conuar-sa')).toBe(false);
   });
 
   it('genera diagramas de ecosistema sin solapes para hubs críticos (YPF, Aluar, Rio Tinto, Loma Negra)', () => {

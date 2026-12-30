@@ -41,6 +41,8 @@ import { QuimicaRioTerceroProcessAnatomy } from "@/components/QuimicaRioTerceroP
 import { JugosAltoValleProcessAnatomy } from "@/components/JugosAltoValleProcessAnatomy";
 import { BoratosAcidoBoricoProcessAnatomy } from "@/components/BoratosAcidoBoricoProcessAnatomy";
 import { ManiAceiteCogeneracionProcessAnatomy } from "@/components/ManiAceiteCogeneracionProcessAnatomy";
+import { TextilTintoreriaProcessAnatomy } from "@/components/TextilTintoreriaProcessAnatomy";
+import { CicloNuclearProcessAnatomy } from "@/components/CicloNuclearProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -610,6 +612,31 @@ const expManiConfiteria2024UsdM = (() => {
   const r = comexUsd.find((x) => x.ncm_codigo === "1202.42" && x.anio === 2024);
   return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
 })();
+const capacidadTintoreriaLaRiojaT = (() => {
+  const sum = ficha.plantas
+    .filter((p) => (p.planta_id === "ritex-la-rioja" || p.planta_id === "enod-cladd-la-rioja") && p.capacidad.estado === "dato")
+    .reduce((acc, p) => acc + (p.capacidad.estado === "dato" ? p.capacidad.valor : 0), 0);
+  return sum > 0 ? sum : null;
+})();
+const impTejidosPunto2025UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "6006" && x.anio === 2025);
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
+const pasosCicloNuclearUo2 =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "ciclo-nuclear-uo2-combustibles")?.pasos ??
+  procesoPrincipal.pasos;
+const nuclearUo2Val = (() => {
+  const r = produccionDatos.find((x) => x.provincia_id === "14" && x.anio === 2025);
+  return r?.medicion.estado === "dato" ? r.medicion.valor : null;
+})();
+const nuclearCombUVal = (() => {
+  const r = produccionDatos.find((x) => x.provincia_id === "06" && x.anio === 2025);
+  return r?.medicion.estado === "dato" ? r.medicion.valor : null;
+})();
+const nuclear2844ImpUsd = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "2844" && x.anio === 2025);
+  return r?.importacion.estado === "dato" ? r.importacion.valor : null;
+})();
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -635,7 +662,7 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
   <SiteHeader
     client:idle
     variant="solid"
-    searchItems={searchItems}
+    searchCount={searchItems.length}
     currentPath={`/productos/${ficha.producto.producto_id}`}
   />
 
@@ -964,6 +991,24 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosMani}
             produccionNacionalT={prodManiNacionalT}
             exportacionManiUsdM={expManiConfiteria2024UsdM}
+          />
+        )}
+        {slug === "textil-tintoreria-acabado" && (
+          <TextilTintoreriaProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={procesoPrincipal.pasos}
+            plantasCount={ficha.plantas.length}
+            capacidadTintoreriaLaRiojaT={capacidadTintoreriaLaRiojaT}
+            importacionComexUsdM={impTejidosPunto2025UsdM}
+          />
+        )}
+        {slug === "ciclo-nuclear-quimico" && (
+          <CicloNuclearProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosCicloNuclearUo2}
+            prodUo2T={nuclearUo2Val}
+            prodCombustibleUT={nuclearCombUVal}
+            importacion2844UsdM={nuclear2844ImpUsd}
           />
         )}
       </section>

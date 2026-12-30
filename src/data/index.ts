@@ -1816,6 +1816,7 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
         'boratos-acido-borico',
         'vidrio-industrial',
         'malteria-cerveceria',
+        'ciclo-nuclear-quimico',
       ].filter((id) => validIds.has(id)),
       vinculos: [
         {
@@ -1890,6 +1891,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           nodoTerritorial: 'Salta / Jujuy hacia polos vidrieros y cerámicos de Buenos Aires y Mendoza',
           tipo: 'encadenamiento_aguas_abajo',
         },
+        {
+          id: 'uranio-a-ciclo-nuclear',
+          desdeProductoId: null,
+          desdeEtiqueta: 'Concentrado U3O8 + HNO3 + NH3/CO2 + Zircaloy-4',
+          haciaProductoId: 'ciclo-nuclear-quimico',
+          flujoQuimico: 'Purificación TBP/AUC a UO2 y combustibles PHWR · Agua pesada D2O y radioisótopos Mo-99',
+          nodoTerritorial: 'Córdoba, Ezeiza, Zárate, Embalse, Arroyito y Bariloche',
+          tipo: 'insumo_primario',
+        },
       ],
     },
     {
@@ -1906,6 +1916,7 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
         'resina-colofonia',
         'tanino-quebracho',
         'algodon',
+        'textil-tintoreria-acabado',
         'yerba-mate-te',
         'arroz-cogeneracion',
       ].filter((id) => validIds.has(id)),
@@ -1945,6 +1956,15 @@ export function getCadenaValorTransversalData(): CadenaValorTransversalData {
           flujoQuimico: 'Desmote industrial, deslintado y blanqueo -> fibra textil de celulosa',
           nodoTerritorial: 'Las Breñas, Sáenz Peña y Villa Ángela (Chaco) · Bandera (Sgo. del Estero)',
           tipo: 'insumo_primario',
+        },
+        {
+          id: 'algodon-a-textil-tintoreria',
+          desdeProductoId: 'algodon',
+          desdeEtiqueta: 'Fibra de algodón desmotada + NaOH / H2O2 / colorantes reactivos e índigo',
+          haciaProductoId: 'textil-tintoreria-acabado',
+          flujoQuimico: 'Hilatura, blanqueo TCF, mercerizado NaOH, teñido y acabado + PTAR MBR/UF',
+          nodoTerritorial: 'Catamarca, La Rioja, La Banda (SDE), Famaillá (Tucumán) y Río Grande (TDF)',
+          tipo: 'encadenamiento_aguas_abajo',
         },
         {
           id: 'biomasa-a-yerba-te',
