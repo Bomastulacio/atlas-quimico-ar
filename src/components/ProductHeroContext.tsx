@@ -404,6 +404,16 @@ export const ProductHeroContext = memo(function ProductHeroContext({
         productoId === 'quimica-rio-tercero' &&
         pr &&
         pr.proceso_id === 'riotercero-cloro-soda-pac'
+      ) &&
+      !(
+        productoId === 'jugos-alto-valle-aromas' &&
+        ((pr && pr.proceso_id === 'jugos-sidra-fermentacion-valle') ||
+          (pl && pl.planta_id === 'jugos-planta-saenz-briones-allen'))
+      ) &&
+      !(
+        productoId === 'boratos-acido-borico' &&
+        pr &&
+        pr.proceso_id === 'boratos-refinacion-borax'
       );
 
     if (allowNationalComex) {

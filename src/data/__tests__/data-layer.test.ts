@@ -113,8 +113,11 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'ferroaleaciones-carburo-calcio',
       'arroz-cogeneracion',
       'quimica-rio-tercero',
+      'jugos-alto-valle-aromas',
+      'boratos-acido-borico',
+      'mani-aceite-cogeneracion',
     ];
-    expect(getProductos()).toHaveLength(42);
+    expect(getProductos()).toHaveLength(45);
 
     for (const id of expectedIds) {
       const ficha = getFichaProducto(id);
@@ -173,8 +176,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(resumen.totalProvincias).toBe(24);
     expect(resumen.porNivel.completa).toBe(24);
     expect(resumen.porNivel.sin_datos).toBe(0);
-    expect(resumen.departamentosConDatos).toBe(93);
-    expect(getDepartamentos()).toHaveLength(93);
+    expect(resumen.departamentosConDatos).toBe(99);
+    expect(getDepartamentos()).toHaveLength(99);
   });
 
   it('alinea 1:1 los 24 códigos Georef del GeoJSON IGN con las provincias y las 100 plantas', () => {
@@ -194,16 +197,16 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const totalPlantas = mapaData.reduce((acc, p) => acc + p.plantas.length, 0);
-    expect(totalPlantas).toBe(143);
+    expect(totalPlantas).toBe(172);
   });
 
-  it('alinea 1:1 los 93 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
+  it('alinea 1:1 los 99 departamentos confiables con el GeoJSON oficial IGN y el índice de búsqueda', () => {
     const deptGeo = getGeoDepartamentos();
     const deptData = getMapaDepartamentosData();
     const manifestGeo = getGeoManifest();
 
-    expect(deptGeo.features).toHaveLength(93);
-    expect(deptData).toHaveLength(93);
+    expect(deptGeo.features).toHaveLength(99);
+    expect(deptData).toHaveLength(99);
     expect(manifestGeo.departamentos_oficial?.hash_raw).toMatch(/^sha256:[a-f0-9]{64}$/);
 
     const geoDeptIds = new Set(deptGeo.features.map((f) => f.properties.id));
@@ -214,14 +217,14 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchDeptItems = getSearchIndex().filter((i) => i.kind === 'departamento');
-    expect(searchDeptItems).toHaveLength(93);
+    expect(searchDeptItems).toHaveLength(99);
   });
 
   it('expone el directorio verificable de empresas con plantas, productos y trazabilidad (Etapa 8)', () => {
     const empresas = getEmpresasConPlantas();
-    expect(empresas).toHaveLength(134);
+    expect(empresas).toHaveLength(157);
     const operadorasConPlanta = empresas.filter((item) => item.plantas.length > 0);
-    expect(operadorasConPlanta).toHaveLength(115);
+    expect(operadorasConPlanta).toHaveLength(138);
     for (const item of empresas) {
       if (item.plantas.length > 0) {
         expect(item.productos.length).toBeGreaterThanOrEqual(1);
@@ -232,7 +235,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
 
     const searchEmpItems = getSearchIndex().filter((i) => i.kind === 'empresa');
-    expect(searchEmpItems).toHaveLength(134);
+    expect(searchEmpItems).toHaveLength(157);
   });
 
   it('consolida el indicador de cobertura territorial por región y las 24 jurisdicciones (Etapa 8)', () => {
@@ -240,8 +243,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(cov.provincias).toHaveLength(24);
     expect(cov.totales.provinciasConDatos).toBe(24);
     expect(cov.totales.provinciasSinDatos).toBe(0);
-    expect(cov.totales.empresasVerificadas).toBe(134);
-    expect(cov.totales.plantasGeorreferenciadas).toBe(143);
+    expect(cov.totales.empresasVerificadas).toBe(157);
+    expect(cov.totales.plantasGeorreferenciadas).toBe(172);
     expect(cov.totales.plantasSinCapacidadPublica).toBeGreaterThanOrEqual(1);
 
     const sumaRegiones = cov.porRegion.reduce((acc, r) => acc + r.total, 0);
@@ -283,7 +286,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
 
   it('construye los datos del comparador de productos, provincias y cadena de valor transversal (Etapa 9)', () => {
     const prodComp = getComparadorProductosData();
-    expect(prodComp).toHaveLength(42);
+    expect(prodComp).toHaveLength(45);
     const al = prodComp.find((p) => p.producto.producto_id === 'aluminio')!;
     expect(al.proceso?.energia_especifica.estado).toBe('dato');
     expect(al.ultimoComexUsd?.saldo_comercial.estado).toBe('dato');
@@ -305,6 +308,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(agroTronco.productoIds).toContain('azucar-cana-cogeneracion');
     expect(agroTronco.productoIds).toContain('bioetanol-cana');
     expect(agroTronco.productoIds).toContain('lacteos-leche-polvo');
+    expect(agroTronco.productoIds).toContain('jugos-alto-valle-aromas');
+    expect(agroTronco.productoIds).toContain('mani-aceite-cogeneracion');
     const neaTronco = cadena.troncos.find((t) => t.troncoId === 'celulosa-nea')!;
     expect(neaTronco.productoIds).toContain('yerba-mate-te');
     const upRiver = cadena.troncos.find((t) => t.troncoId === 'oleaginoso-up-river')!;
@@ -335,9 +340,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 60 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
+  it('valida los 65 PFDs ISO 10628 completos y rutas territoriales diferenciadas por provincia/depto', () => {
     const pfds = getPfdProcesos();
-    expect(pfds).toHaveLength(60);
+    expect(pfds).toHaveLength(65);
 
     for (const pfd of pfds) {
       expect(pfd.equipos.length).toBeGreaterThanOrEqual(7);
@@ -448,12 +453,12 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(ypf.fuentesCitadas.some((f) => f.fuente_id === 'ypf-sec-20f-2025')).toBe(true);
   });
 
-  it('valida 131 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
+  it('valida 154 CUITs verificados con módulo 11, trazabilidad BCRA y 3 sin_datos legales', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
     const conCuit = empresas.filter((e) => e.cuit !== null);
     const sinCuit = empresas.filter((e) => e.cuit === null).map((e) => e.empresa_id).sort();
 
-    expect(conCuit).toHaveLength(131);
+    expect(conCuit).toHaveLength(154);
     expect(sinCuit).toEqual([
       'grupo-san-francisco-sa',
       'polo-citricola-concordia',
@@ -563,9 +568,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     ).toBe(true);
   });
 
-  it('valida los 126 logos PNG originales (y fallback sin marca en empresas sin sitio propio) y departamentos multi-planta (Etapa 14)', () => {
+  it('valida los 147 logos PNG originales (y fallback sin marca en empresas sin sitio propio) y departamentos multi-planta (Etapa 14)', () => {
     const empresas = getEmpresasConPlantas().map((e) => e.empresa);
-    expect(empresas).toHaveLength(134);
+    expect(empresas).toHaveLength(157);
     const empresasSinSitioPropio = new Set([
       'marfra-sa',
       'evasio-marmetto-sa',
@@ -575,6 +580,8 @@ describe('Capa única de acceso a datos (src/data)', () => {
       'electrometalurgica-andina-saic',
       'copra-sa',
       'agrofortuc-srl',
+      'procesadora-boratos-argentinos-sa',
+      'olega-sa',
     ]);
     for (const emp of empresas) {
       const logo = getCompanyLogo(emp.empresa_id);
@@ -586,7 +593,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       const pngPath = path.resolve(process.cwd(), 'public', logo!.src.replace(/^\//, ''));
       expect(fs.existsSync(pngPath), `No existe archivo PNG en disco: ${pngPath}`).toBe(true);
     }
-    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(126);
+    expect(Object.keys(COMPANY_LOGOS)).toHaveLength(147);
 
     const depts = getMapaDepartamentosData();
     const multiPlant = depts.filter((d) => d.plantas.length >= 2).map((d) => d.departamento.departamento_id).sort();
@@ -598,6 +605,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
       '06665',
       '06882',
       '14042',
+      '14056',
       '14161',
       '18105',
       '18168',
@@ -608,11 +616,16 @@ describe('Capa única de acceso a datos (src/data)', () => {
       '30021',
       '30098',
       '34014',
+      '38084',
+      '42105',
       '46042',
       '50063',
       '50070',
       '58014',
       '58035',
+      '62042',
+      '66105',
+      '66147',
       '70042',
       '82021',
       '82063',
@@ -769,9 +782,9 @@ describe('Capa única de acceso a datos (src/data)', () => {
     }
   });
 
-  it('valida las 42 muestras visuales de productos en WebP + PNG (320x320)', () => {
+  it('valida las 45 muestras visuales de productos en WebP + PNG (320x320)', () => {
     const productos = getProductos();
-    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(42);
+    expect(Object.keys(PRODUCT_SPECIMENS)).toHaveLength(45);
     for (const prod of productos) {
       const spec = getProductSpecimen(prod.producto_id);
       expect(spec, `Falta muestra visual para ${prod.producto_id}`).not.toBeNull();
@@ -1207,7 +1220,7 @@ describe('Capa única de acceso a datos (src/data)', () => {
     expect(quimRtFicha.plantas).toHaveLength(2);
     expect(quimRtFicha.procesos).toHaveLength(2);
     const terceroArribaDepto = depts.find((d) => d.departamento.departamento_id === '14161')!;
-    expect(terceroArribaDepto.plantas).toHaveLength(3);
+    expect(terceroArribaDepto.plantas).toHaveLength(4);
     const atanorPlanta = quimRtFicha.plantas.find((p) => p.planta_id === 'atanor-rio-tercero')!;
     expect(getPlantLocalActivity(atanorPlanta, quimRtFicha.producto).preferredProcesoId).toBe(
       'riotercero-peroxido-hidrogeno-eaq'
@@ -1311,6 +1324,81 @@ describe('Capa única de acceso a datos (src/data)', () => {
         }
       }
     }
-    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(36);
+    expect(mechanismFilesChecked).toBeGreaterThanOrEqual(39);
+  });
+
+  it('regresión Tanda Jugos/Sidra Alto Valle, Boratos/Ácido Bórico y Maní/Cogeneración', () => {
+    // 1) Jugos concentrados 70 °Brix, aromas y sidra del Alto Valle (7 plantas, 2 rutas PFD, CUITs y B2B)
+    expect(getFichaEmpresa('jugos-sa')?.empresa.cuit).toBe('30-57710831-1');
+    expect(getFichaEmpresa('natural-juice-sa')?.empresa.cuit).toBe('30-71118560-3');
+    expect(getFichaEmpresa('patagonia-beverage-srl')?.empresa.cuit).toBe('30-71459309-5');
+    expect(getFichaEmpresa('saenz-briones-saic')?.empresa.cuit).toBe('33-50108846-9');
+    expect(getFichaEmpresa('saenz-briones-saic')?.empresa.empresa_matriz_id).toBe('ccu-cicsa-sa');
+    expect(getFichaEmpresa('kleppe-sa')?.empresa.cuit).toBe('30-51160861-5');
+    expect(getFichaEmpresa('mono-azul-saciya')?.empresa.cuit).toBe('30-50405268-7');
+    expect(getPfdPorProceso('jugos-concentrado-aromas-valle')).toBeDefined();
+    expect(getPfdPorProceso('jugos-sidra-fermentacion-valle')).toBeDefined();
+
+    const jugosFicha = getFichaProducto('jugos-alto-valle-aromas')!;
+    expect(jugosFicha.plantas).toHaveLength(7);
+    expect(jugosFicha.procesos).toHaveLength(2);
+    const sidraPlanta = jugosFicha.plantas.find((p) => p.planta_id === 'jugos-planta-saenz-briones-allen')!;
+    expect(getPlantLocalActivity(sidraPlanta, jugosFicha.producto).preferredProcesoId).toBe(
+      'jugos-sidra-fermentacion-valle'
+    );
+    expect(getPlantLocalActivity(sidraPlanta, jugosFicha.producto).hasExact3D).toBe(false);
+    const jugosSaPlanta = jugosFicha.plantas.find((p) => p.planta_id === 'jugos-planta-jugos-sa-regina')!;
+    expect(getPlantLocalActivity(jugosSaPlanta, jugosFicha.producto).hasExact3D).toBe(true);
+    expect(
+      getFichaEmpresa('mono-azul-saciya')!.vinculosComoProveedor.map((v) => v.cliente_empresa_id)
+    ).toContain('patagonia-beverage-srl');
+
+    // 2) Boratos, bórax y ácido bórico (9 plantas, 2 rutas PFD, CUITs, multi-CUIT MSR -> MLASA y tronco puna-litio)
+    expect(getFichaEmpresa('borax-argentina-sa')?.empresa.cuit).toBe('30-52534065-8');
+    expect(getFichaEmpresa('minera-santa-rita-srl')?.empresa.cuit).toBe('30-69414505-8');
+    expect(getFichaEmpresa('manufacturas-los-andes-sa')?.empresa.cuit).toBe('33-70825498-9');
+    expect(getFichaEmpresa('manufacturas-los-andes-sa')?.empresa.empresa_matriz_id).toBe('minera-santa-rita-srl');
+    expect(getFichaEmpresa('ulex-sa')?.empresa.cuit).toBe('30-62346221-4');
+    expect(getFichaEmpresa('procesadora-boratos-argentinos-sa')?.empresa.cuit).toBe('33-70193747-9');
+    expect(getPfdPorProceso('boratos-acido-borico-h2so4')).toBeDefined();
+    expect(getPfdPorProceso('boratos-refinacion-borax')).toBeDefined();
+
+    const boratosFicha = getFichaProducto('boratos-acido-borico')!;
+    expect(boratosFicha.plantas).toHaveLength(9);
+    expect(boratosFicha.procesos).toHaveLength(2);
+    expect(buildProductPageView(boratosFicha).kpis[0]!.value).toContain('170.000');
+    const tincalayuPlanta = boratosFicha.plantas.find((p) => p.planta_id === 'borax-tincalayu')!;
+    expect(getPlantLocalActivity(tincalayuPlanta, boratosFicha.producto).preferredProcesoId).toBe(
+      'boratos-refinacion-borax'
+    );
+    const msrFicha = getFichaEmpresa('minera-santa-rita-srl')!;
+    expect(msrFicha.vinculosComoProveedor.map((v) => v.vinculo_id)).toContain('boratos-b2b-msr-mlasa-insumos');
+
+    // 3) Maní industrial, aceite y cogeneración con cáscara (13 plantas, 1 PFD, CUITs, multi-CUIT Prodeman/Lorenzati y B2B biomasa)
+    expect(getFichaEmpresa('agd-sa')?.empresa.cuit).toBe('30-50287435-3');
+    expect(getFichaEmpresa('prodeman-sa')?.empresa.cuit).toBe('33-66908849-9');
+    expect(getFichaEmpresa('oc-bioenergia-sas')?.empresa.cuit).toBe('30-71585594-8');
+    expect(getFichaEmpresa('oc-bioenergia-sas')?.empresa.empresa_matriz_id).toBe('prodeman-sa');
+    expect(getFichaEmpresa('lorenzati-ruetsch-sa')?.empresa.cuit).toBe('30-54272633-0');
+    expect(getFichaEmpresa('generacion-ticino-biomasa-sa')?.empresa.cuit).toBe('30-71577054-3');
+    expect(getFichaEmpresa('generacion-ticino-biomasa-sa')?.empresa.empresa_matriz_id).toBe('lorenzati-ruetsch-sa');
+    expect(getFichaEmpresa('golden-peanut-sa')?.empresa.cuit).toBe('30-64225906-3');
+    expect(getFichaEmpresa('olega-sa')?.empresa.cuit).toBe('33-56842524-9');
+    expect(getFichaEmpresa('maniagro-sa')?.empresa.cuit).toBe('30-62998477-8');
+    expect(getFichaEmpresa('manisel-sa')?.empresa.cuit).toBe('30-66941385-4');
+    expect(getFichaEmpresa('adeco-agropecuaria-sa')?.empresa.cuit).toBe('30-61870567-2');
+    expect(getFichaEmpresa('pelayo-agronomia-sa')?.empresa.cuit).toBe('30-70920121-9');
+    expect(getFichaEmpresa('tostadero-la-orquidea')?.empresa.cuit).toBe('30-70765244-2');
+    expect(getPfdPorProceso('mani-descascarado-aceite-cogeneracion')).toBeDefined();
+
+    const maniFicha = getFichaProducto('mani-aceite-cogeneracion')!;
+    expect(maniFicha.plantas).toHaveLength(13);
+    expect(buildProductPageView(maniFicha).kpis[0]!.value).toContain('1,81 Mt');
+    expect(
+      getFichaEmpresa('prodeman-sa')!.vinculosComoProveedor.find((v) => v.vinculo_id === 'mani-b2b-prodeman-ocbio-cascara')?.volumen.valor
+    ).toBe(50000);
+    expect(
+      getFichaEmpresa('lorenzati-ruetsch-sa')!.vinculosComoProveedor.find((v) => v.vinculo_id === 'mani-b2b-lorenzati-gtb-cascara')?.volumen.valor
+    ).toBe(100);
   });
 });

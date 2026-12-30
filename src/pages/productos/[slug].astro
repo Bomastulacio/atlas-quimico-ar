@@ -38,6 +38,9 @@ import { LanaLanolinaProcessAnatomy } from "@/components/LanaLanolinaProcessAnat
 import { FerroaleacionesCarburoProcessAnatomy } from "@/components/FerroaleacionesCarburoProcessAnatomy";
 import { ArrozCogeneracionProcessAnatomy } from "@/components/ArrozCogeneracionProcessAnatomy";
 import { QuimicaRioTerceroProcessAnatomy } from "@/components/QuimicaRioTerceroProcessAnatomy";
+import { JugosAltoValleProcessAnatomy } from "@/components/JugosAltoValleProcessAnatomy";
+import { BoratosAcidoBoricoProcessAnatomy } from "@/components/BoratosAcidoBoricoProcessAnatomy";
+import { ManiAceiteCogeneracionProcessAnatomy } from "@/components/ManiAceiteCogeneracionProcessAnatomy";
 import { StandaloneCompanyMarket } from "@/components/CompanyMarketCard";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { ProcessFlowDiagram } from "@/components/ProcessFlowDiagram";
@@ -562,6 +565,51 @@ const impHCl2025UsdM = (() => {
 const pasosQuimicaRT =
   ficha.procesos.find((p) => p.proceso.proceso_id === "riotercero-cloro-soda-pac")?.pasos ??
   procesoPrincipal.pasos;
+const pasosJugos =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "jugos-concentrado-aromas-valle")?.pasos ??
+  procesoPrincipal.pasos;
+const moliendaJugosDiaT = (() => {
+  const pl = ficha.plantas.find((p) => p.planta_id === "jugos-planta-jugos-sa-regina");
+  return pl?.capacidad.estado === "dato" ? pl.capacidad.valor : null;
+})();
+const expJugosVolT = (() => {
+  const latestYear = comexVol.find(
+    (x) => (x.ncm_codigo === "2009.79" || x.ncm_codigo === "2009.89") && x.exportacion.estado === "dato"
+  )?.anio;
+  if (!latestYear) return null;
+  const rows = comexVol.filter(
+    (x) => x.anio === latestYear && (x.ncm_codigo === "2009.79" || x.ncm_codigo === "2009.89")
+  );
+  let sum = 0;
+  for (const r of rows) {
+    if (r.exportacion.estado === "dato") sum += r.exportacion.valor;
+  }
+  return sum > 0 ? Number(sum.toFixed(2)) : null;
+})();
+const pasosBoratos =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "boratos-acido-borico-h2so4")?.pasos ??
+  procesoPrincipal.pasos;
+const prodBoratosNacionalT = (() => {
+  const r =
+    produccionDatos.find((x) => x.provincia_id === null && x.anio === 2024) ??
+    produccionDatos.find((x) => x.provincia_id === null);
+  return r?.medicion.estado === "dato" ? r.medicion.valor : null;
+})();
+const expAcidoBorico2023T = (() => {
+  const r = comexVol.find((x) => x.ncm_codigo === "2810.00" && x.anio === 2023);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
+const pasosMani =
+  ficha.procesos.find((p) => p.proceso.proceso_id === "mani-descascarado-aceite-cogeneracion")?.pasos ??
+  procesoPrincipal.pasos;
+const prodManiNacionalT = (() => {
+  const r = produccionDatos.find((x) => x.provincia_id === null);
+  return r?.medicion.estado === "dato" ? r.medicion.valor : null;
+})();
+const expManiConfiteria2024UsdM = (() => {
+  const r = comexUsd.find((x) => x.ncm_codigo === "1202.42" && x.anio === 2024);
+  return r?.exportacion.estado === "dato" ? r.exportacion.valor : null;
+})();
 
 const mercadoEmpresaIds = new Set(
   mercadoSnapshot.empresas.map((m) => m.empresa_id),
@@ -892,6 +940,30 @@ const ESTADO_PLANTA_LABEL: Record<string, string> = {
             pasos={pasosQuimicaRT}
             importacionH2O2UsdM={impH2O22025UsdM}
             importacionHClUsdM={impHCl2025UsdM}
+          />
+        )}
+        {slug === "jugos-alto-valle-aromas" && (
+          <JugosAltoValleProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosJugos}
+            moliendaCapacidadDiaT={moliendaJugosDiaT}
+            exportacionJugosT={expJugosVolT}
+          />
+        )}
+        {slug === "boratos-acido-borico" && (
+          <BoratosAcidoBoricoProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosBoratos}
+            produccionArgentinaT={prodBoratosNacionalT}
+            exportacionAcidoBoricoT={expAcidoBorico2023T}
+          />
+        )}
+        {slug === "mani-aceite-cogeneracion" && (
+          <ManiAceiteCogeneracionProcessAnatomy
+            client:visible={{ rootMargin: "250px" }}
+            pasos={pasosMani}
+            produccionNacionalT={prodManiNacionalT}
+            exportacionManiUsdM={expManiConfiteria2024UsdM}
           />
         )}
       </section>

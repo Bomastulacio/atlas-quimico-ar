@@ -49,6 +49,9 @@ const PRODUCTS_WITH_3D = new Set<string>([
   'ferroaleaciones-carburo-calcio',
   'arroz-cogeneracion',
   'quimica-rio-tercero',
+  'jugos-alto-valle-aromas',
+  'boratos-acido-borico',
+  'mani-aceite-cogeneracion',
 ]);
 
 export function getPlantLocalActivity(
@@ -1310,6 +1313,303 @@ export function getPlantLocalActivity(
         'Electrólisis cloro-soda, síntesis de HCl y policloruro de aluminio (PAC) junto al ciclo antraquinona para peróxido de hidrógeno (H2O2) en Río Tercero.',
       hasExact3D: true,
       preferredProcesoId: 'riotercero-cloro-soda-pac',
+    };
+  }
+
+  // Jugos concentrados 70 °Brix, aromas volátiles y sidra del Alto Valle (Río Negro / Neuquén)
+  const isJugos = planta.producto_id === 'jugos-alto-valle-aromas';
+  if (id === 'jugos-planta-jugos-sa-regina' && isJugos) {
+    return {
+      badge: 'Jugo 70 °Brix · Jugos S.A.',
+      summary:
+        'Complejo industrial de Jugos S.A. en Villa Regina (1.600 t/día de molienda de manzanas y peras): prensa, maceración con pectinasas, ultrafiltración, recuperación de aromas 1:150, evaporación al vacío a 70 °Brix y línea de sidra base.',
+      hasExact3D: true,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+  if (id === 'jugos-planta-natural-juice-roca' && isJugos) {
+    return {
+      badge: 'Jugo 70 °Brix · Natural Juice',
+      summary:
+        'Planta de Natural Juice S.A. / Proin en General Roca (800 t/día de capacidad de procesamiento): ultrafiltración tangencial, columna de stripping de aromas y evaporación multiefecto al vacío hacia concentrado 70 °Brix.',
+      hasExact3D: true,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+  if (id === 'jugos-planta-pura-frutta-regina' && isJugos) {
+    return {
+      badge: 'Jugo NFC · Pura Frutta',
+      summary:
+        'Planta aséptica de Patagonia Beverage S.R.L. (Pura Frutta) en Villa Regina (24.000 m³/año): prensado en frío y envasado aséptico de jugos 100% exprimidos NFC sin concentrar ni azúcares agregados.',
+      hasExact3D: false,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+  if (id === 'jugos-planta-saenz-briones-allen' && isJugos) {
+    return {
+      badge: 'Sidra · Sáenz Briones',
+      summary:
+        'Bodega sidrera de Sáenz Briones y Cía. S.A.I.C. (CCU Argentina) en Allen (Río Negro): molienda y prensado de manzanas del Alto Valle, fermentación alcohólica controlada (14-18 °C), maduración en frío y fraccionamiento.',
+      hasExact3D: false,
+      preferredProcesoId: 'jugos-sidra-fermentacion-valle',
+    };
+  }
+  if (id === 'jugos-planta-kleppe-cipolletti' && isJugos) {
+    return {
+      badge: 'Fruta industria · Kleppe',
+      summary:
+        'Complejo frutícola e industrial de Kleppe S.A. en Cipolletti (Río Negro): clasificación, conservación en atmósfera controlada y suministro de manzana y pera de industria hacia líneas de jugos y sidra.',
+      hasExact3D: false,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+  if (id === 'jugos-planta-mono-azul-regina' && isJugos) {
+    return {
+      badge: 'Fruta / NFC · Moño Azul',
+      summary:
+        'Complejo de Moño Azul S.A.C.I. y A. en Villa Regina: acondicionamiento frigorífico y abastecimiento integrado de manzanas y peras del Alto Valle para jugos NFC y concentrados.',
+      hasExact3D: false,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+  if (id === 'jugos-planta-mono-azul-vista-alegre' && isJugos) {
+    return {
+      badge: 'Fruta valle · Vista Alegre',
+      summary:
+        'Establecimiento de Moño Azul S.A.C.I. y A. en Vista Alegre Norte (Añelo, Neuquén): empaque y conservación frigorífica de pomáceas del valle neuquino con destino industrial y fresco.',
+      hasExact3D: false,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+  if (isJugos) {
+    return {
+      badge: 'Jugos / Sidra Alto Valle',
+      summary:
+        'Prensado de manzanas y peras, ultrafiltración, stripping de aromas (1:150), evaporación 70 °Brix y fermentación controlada de sidra.',
+      hasExact3D: true,
+      preferredProcesoId: 'jugos-concentrado-aromas-valle',
+    };
+  }
+
+  // Boratos, bórax y ácido bórico (Salta y Jujuy / Puna y Campo Quijano)
+  const isBoratos = planta.producto_id === 'boratos-acido-borico';
+  if (id === 'borax-campo-quijano' && isBoratos) {
+    return {
+      badge: 'H3BO3 / Bórax · Campo Quijano',
+      summary:
+        'Complejo industrial de Borax Argentina S.A. en Campo Quijano (Salta): síntesis de ácido bórico por acidulación sulfúrica, fusión de bórax anhidro y formulación de boratos refinados.',
+      hasExact3D: true,
+      preferredProcesoId: 'boratos-acido-borico-h2so4',
+    };
+  }
+  if (id === 'mlasa-campo-quijano' && isBoratos) {
+    return {
+      badge: 'Ácido bórico · MLASA / MSR',
+      summary:
+        'Planta de Manufacturas Los Andes S.A. (vinculada a Minera Santa Rita S.R.L.) en Campo Quijano (36.000 t/año): lixiviación continua de ulexita con H2SO4, filtración en caliente, cristalización y secado de ácido bórico.',
+      hasExact3D: true,
+      preferredProcesoId: 'boratos-acido-borico-h2so4',
+    };
+  }
+  if (id === 'msr-olacapato' && isBoratos) {
+    return {
+      badge: 'Ulexita + H2SO4 · Olacapato',
+      summary:
+        'Complejo minero-industrial de Minera Santa Rita S.R.L. (MSR) en Olacapato (60.000 t/año de capacidad): beneficio de boratos de la Puna y planta modular cautiva de ácido sulfúrico (50 t/día).',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-acido-borico-h2so4',
+    };
+  }
+  if (id === 'borax-tincalayu' && isBoratos) {
+    return {
+      badge: 'Tincal / Bórax · Tincalayu',
+      summary:
+        'Yacimiento a cielo abierto y planta de refinación de Borax Argentina S.A. en Salar del Hombre Muerto (Tincalayu, Salta): disolución en caliente y cristalización de bórax decahidratado y pentahidratado.',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-refinacion-borax',
+    };
+  }
+  if (id === 'borax-sijes' && isBoratos) {
+    return {
+      badge: 'Hidroboracita · Sijes',
+      summary:
+        'Yacimiento y concentrador magnético seco de Borax Argentina S.A. en Salar de Pastos Grandes (Sijes, Salta): concentración de hidroboracita y colemanita de alta ley.',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-refinacion-borax',
+    };
+  }
+  if (id === 'borax-porvenir' && isBoratos) {
+    return {
+      badge: 'Ulexita · Cauchari',
+      summary:
+        'Yacimiento El Porvenir de Borax Argentina S.A. en Salar de Cauchari (Susques, Jujuy): extracción selectiva de ulexita evaporítica para abastecimiento de plantas químicas.',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-refinacion-borax',
+    };
+  }
+  if (id === 'ulex-sol-de-manana' && isBoratos) {
+    return {
+      badge: 'Hidroboracita · Ulex Sijes',
+      summary:
+        'Mina Sol de Mañana de Ulex S.A. en Sijes (Los Andes, Salta): extracción de hidroboracita y colemanita de la Puna salteña.',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-refinacion-borax',
+    };
+  }
+  if (id === 'ulex-planta-alvarado' && isBoratos) {
+    return {
+      badge: 'Boratos · Ulex Alvarado',
+      summary:
+        'Planta industrial de Ulex S.A. en Estación Alvarado (Salta Capital): trituración, lavado, secado térmico y clasificación granulométrica de boratos refinados para exportación.',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-refinacion-borax',
+    };
+  }
+  if (id === 'pba-rio-blanco-palpala' && isBoratos) {
+    return {
+      badge: 'Ulexita · PBA Palpalá',
+      summary:
+        'Planta industrial de Procesadora de Boratos Argentinos S.A. en Río Blanco (Palpalá, Jujuy): deshidratación, calcinación, molienda fina y embolsado de concentrados de ulexita.',
+      hasExact3D: false,
+      preferredProcesoId: 'boratos-refinacion-borax',
+    };
+  }
+  if (isBoratos) {
+    return {
+      badge: 'Boratos / H3BO3',
+      summary:
+        'Extracción de boratos en la Puna, refinación de bórax y acidulación sulfúrica continua hacia ácido bórico cristalino.',
+      hasExact3D: true,
+      preferredProcesoId: 'boratos-acido-borico-h2so4',
+    };
+  }
+
+  // Maní industrial, aceite y cogeneración con cáscara (Córdoba y La Pampa)
+  const isMani = planta.producto_id === 'mani-aceite-cogeneracion';
+  if (id === 'agd-general-deheza-mani' && isMani) {
+    return {
+      badge: 'Maní HPS / Aceite · AGD',
+      summary:
+        'Complejo industrial de Aceitera General Deheza S.A. en General Deheza (600 t/día): selección HPS, blancheado, extracción continua de aceite de maní Reflex y harinas proteicas.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'agd-alejandro-roca-mani' && isMani) {
+    return {
+      badge: 'Maní HPS · AGD Roca',
+      summary:
+        'Planta manisera de Aceitera General Deheza S.A. en Alejandro Roca (600 t/día): recepción, secado controlado, descascarado y blancheado de maní confitero de exportación.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'prodeman-general-cabrera' && isMani) {
+    return {
+      badge: 'Maní HPS · Prodeman',
+      summary:
+        'Complejo industrial de Pro De Man S.A. en General Cabrera (150.000 t/año): secado, descascarado, blancheado, selectora óptica HPS, tostado y subproductos integrados con biomasa.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'oc-bioenergia-general-cabrera' && isMani) {
+    return {
+      badge: 'Biomasa cáscara · 10 MW',
+      summary:
+        'Central de bioenergía OC Bioenergía S.A.S. (Prodeman, 10 MW en General Cabrera): caldera acuotubular alimentada con ~50.000 t/año de cáscara de maní para inyección eléctrica al SADI.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'lorenzati-ruetsch-ticino' && isMani) {
+    return {
+      badge: 'Maní y aceite · Lorenzati',
+      summary:
+        'Complejo manisero y aceitero de Lorenzati, Ruetsch y Cía. S.A. en Ticino: descascarado, blancheado HPS, prensado expeller y extracción de aceite con envío de cáscara a cogeneración.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'gtb-ticino-biomasa' && isMani) {
+    return {
+      badge: 'Biomasa cáscara · 4 MW',
+      summary:
+        'Central térmica Generación Ticino Biomasa S.A. (4 MW MEM en Ticino): combustión de ~100 t/día de cáscara de maní para abastecer energía eléctrica renovable a la red.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'golden-peanut-alejandro-roca' && isMani) {
+    return {
+      badge: 'Maní alto oleico · Golden',
+      summary:
+        'Planta de Golden Peanut and Tree Nuts S.A. en Alejandro Roca (100.000 t/año): descascarado, blancheado y selección óptica de maní alto oleico para exportación.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'olega-villa-reduccion' && isMani) {
+    return {
+      badge: 'Maní HPS · Olega',
+      summary:
+        'Planta procesadora de Olega S.A.C.I.I.A. y F. en Villa Reducción (Juárez Celman, Córdoba): acondicionamiento, secado, descascarado y selección de maní confitero.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'maniagro-carnerillo' && isMani) {
+    return {
+      badge: 'Maní HPS · Maniagro',
+      summary:
+        'Planta industrial de Maniagro S.A. en Carnerillo (Juárez Celman, Córdoba): recepción, descascarado, blancheado y clasificación óptica de maní de exportación.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'manisel-pasco' && isMani) {
+    return {
+      badge: 'Maní HPS · Manisel',
+      summary:
+        'Planta manisera de Manisel S.A. en Pasco (General San Martín, Córdoba): limpieza, descascarado mecánico, blancheado térmico y selección electrónica.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'adecoagro-dalmacio-velez-mani' && isMani) {
+    return {
+      badge: 'Maní · Adecoagro D. Vélez',
+      summary:
+        'Planta procesadora de Adeco Agropecuaria S.A. en Dalmacio Vélez Sarsfield (Tercero Arriba, Córdoba): acondicionamiento, descascarado y clasificación de maní de exportación.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'pelayo-general-pico' && isMani) {
+    return {
+      badge: 'Maní HACCP · Pelayo',
+      summary:
+        'Planta procesadora de Pelayo Agronomía S.A. en General Pico (Maracó, La Pampa): limpieza, descascarado, blancheado y exportación de maní confitero bajo certificación HACCP.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (id === 'la-orquidea-general-pico' && isMani) {
+    return {
+      badge: 'Tostado maní · La Orquídea',
+      summary:
+        'Establecimiento Tostadero La Orquídea en el Parque Agroalimentario de General Pico (La Pampa): tostado, confitado y elaboración de derivados de maní.',
+      hasExact3D: false,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
+    };
+  }
+  if (isMani) {
+    return {
+      badge: 'Maní / Cogeneración',
+      summary:
+        'Secado controlado, descascarado, blancheado HPS, extracción de aceite por hexano y cogeneración eléctrica con cáscara de maní.',
+      hasExact3D: true,
+      preferredProcesoId: 'mani-descascarado-aceite-cogeneracion',
     };
   }
 

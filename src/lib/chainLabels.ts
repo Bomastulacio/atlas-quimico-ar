@@ -104,6 +104,12 @@ export function shortChainLabel(prod: Producto): string {
       return 'Arroz / Biomasa';
     case 'quimica-rio-tercero':
       return 'PAC / H2O2 Río Tercero';
+    case 'jugos-alto-valle-aromas':
+      return 'Jugos y sidra';
+    case 'boratos-acido-borico':
+      return 'Boratos y H3BO3';
+    case 'mani-aceite-cogeneracion':
+      return 'Maní y bioenergía';
     default:
       return prod.nombre.split(' ')[0] ?? prod.producto_id;
   }

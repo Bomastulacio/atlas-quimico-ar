@@ -450,6 +450,36 @@ export function ProductIcon({ iconId, size = 18, className = '', ...props }: Pro
         </svg>
       );
 
+    // Jugos concentrados 70 °Brix, aromas y sidra del Alto Valle: manzana estilizada + alambique de stripping
+    case 'jugos-alto-valle-aromas':
+      return (
+        <svg {...common}>
+          <path d="M12 7.5C9.5 6.8 6.5 8.5 6.5 12.8C6.5 17.2 9.2 20 11.4 20C12 20 12 19.3 12.6 20C14.8 20 17.5 17.2 17.5 12.8C17.5 8.5 14.5 6.8 12 7.5Z" />
+          <path d="M12 7.5V4.2" />
+          <path d="M12 4.5C14 3.5 16 4 17 5.5" />
+          <circle cx="10.2" cy="13.5" r="1.1" fill="currentColor" stroke="none" />
+        </svg>
+      );
+
+    // Boratos, bórax y ácido bórico: cristal romboédrico/hexagonal con centro trigonal B(OH)3
+    case 'boratos-cristal':
+      return (
+        <svg {...common}>
+          <polygon points="12,3.5 19,8.5 16.5,19 7.5,19 5,8.5" />
+          <circle cx="12" cy="12" r="1.8" />
+          <path d="M12 5.5V10.2M16.5 15L13.5 13M7.5 15L10.5 13" />
+        </svg>
+      );
+
+    // Maní industrial, aceite y cogeneración con cáscara: vaina bilobulada + gota/rayo bioenergético
+    case 'mani-aceite-cogeneracion':
+      return (
+        <svg {...common}>
+          <path d="M8.5 5.5C6.2 5.5 4.8 7.5 5.3 9.7C5.6 11 6.5 11.7 6.5 12.5C6.5 13.3 5.4 14.2 5.4 16C5.4 18.2 7 20 9.2 20C11.3 20 12.8 18.4 12.8 16.2C12.8 14.6 11.8 13.6 11.8 12.5C11.8 11.4 12.5 10.6 12.5 9C12.5 6.8 10.8 5.5 8.5 5.5Z" />
+          <path d="M17.8 6.5L15 12.5H18.8L16 19" />
+        </svg>
+      );
+
     default:
       return (
         <svg {...common}>

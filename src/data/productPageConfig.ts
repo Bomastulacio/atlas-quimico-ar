@@ -269,6 +269,24 @@ const ANATOMY_BY_PRODUCT: Record<string, ProductAnatomyHeader> = {
       'Lámina técnica interactiva en 3D del complejo inorgánico del Polo Químico de Río Tercero (Córdoba): purificación de salmuera, electrolizador de membrana Cl2/NaOH/H2, horno quemador de síntesis de HCl 33% y torre de hipoclorito, reactor autoclave de digestión de hidróxido de aluminio para PAC y tanques de despacho.',
     hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
   },
+  'jugos-alto-valle-aromas': {
+    title: 'Circuito 3D en movimiento en el Alto Valle (Villa Regina y General Roca)',
+    description:
+      'Lámina técnica interactiva en 3D de la industrialización de manzanas y peras: lavado y prensado de fruta, maceración enzimática con pectinasas y ultrafiltración, columna de stripping de aromas volátiles (1:150), evaporación multiefecto al vacío (70 °Brix) y despacho aséptico en frío.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'boratos-acido-borico': {
+    title: 'Circuito 3D de referencia: Lixiviación ácida de boratos y cristalización de H3BO3 (Campo Quijano)',
+    description:
+      'Lámina técnica interactiva en 3D del beneficio químico de ulexita e hidroboracita de la Puna: molienda fina, lixiviación continua con H2SO4 y agua madre a 90 °C, separación hidráulica y filtro prensa de yeso, cristalizadores por enfriamiento, centrifugado y secador rotativo de ácido bórico.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
+  'mani-aceite-cogeneracion': {
+    title: 'Circuito 3D de referencia: Procesamiento de maní, aceite y caldera de cáscara (Córdoba / La Pampa)',
+    description:
+      'Lámina técnica interactiva en 3D del complejo manisero integrado: silos aireados y secado controlado (<10% H2O), descascarado con aspiración neumática de cáscara, horno blancheador y selectora óptica HPS, extracción de aceite por expeller y hexano y caldera acuotubular de cáscara para cogeneración al SADI.',
+    hint: 'Orbitá en 3D, cambiá de etapa o grabá un clip WebM a 60 fps',
+  },
 };
 
 const PROCESO_META_BY_PRODUCT: Record<
@@ -549,6 +567,42 @@ const PROCESO_META_BY_PRODUCT: Record<
       formulaTag: 'H2O2 · HS 2847.00',
     },
   },
+  'jugos-alto-valle-aromas': {
+    'jugos-concentrado-aromas-valle': {
+      etiqueta: 'Concentración de jugo de manzana y pera (70 °Brix) y recuperación de aromas',
+      etiquetaCorta: 'Jugo 70 °Brix y aromas',
+      ubicacion: 'Villa Regina, General Roca y Cipolletti (Alto Valle, RN / NQN)',
+      ubicacionCorta: 'Alto Valle · Jugos',
+      categoriaKicker: 'Jugos concentrados · 70 °Brix',
+      formulaTag: '70 °Brix · Ésteres 1:150',
+    },
+    'jugos-sidra-fermentacion-valle': {
+      etiqueta: 'Elaboración industrial de sidra de manzana (fermentación controlada)',
+      etiquetaCorta: 'Sidra y fermentación',
+      ubicacion: 'Allen y Villa Regina (Alto Valle de Río Negro)',
+      ubicacionCorta: 'Allen y Regina · Sidra',
+      categoriaKicker: 'Sidrería industrial · Fermentación',
+      formulaTag: 'C2H5OH · HS 2206.00',
+    },
+  },
+  'boratos-acido-borico': {
+    'boratos-acido-borico-h2so4': {
+      etiqueta: 'Acidulación sulfúrica de ulexita e hidroboracita hacia ácido bórico',
+      etiquetaCorta: 'Ácido bórico (H3BO3)',
+      ubicacion: 'Campo Quijano y Olacapato (Salta)',
+      ubicacionCorta: 'Campo Quijano · Salta',
+      categoriaKicker: 'Ácido bórico · Lixiviación H2SO4',
+      formulaTag: 'H3BO3 · HS 2810.00',
+    },
+    'boratos-refinacion-borax': {
+      etiqueta: 'Concentración de boratos y refinación de bórax (Tincalayu, Sijes y Palpalá)',
+      etiquetaCorta: 'Boratos y bórax',
+      ubicacion: 'Salar del Hombre Muerto, Sijes, Alvarado (Salta) y Palpalá / Cauchari (Jujuy)',
+      ubicacionCorta: 'Puna · Salta y Jujuy',
+      categoriaKicker: 'Boratos y bórax refinado',
+      formulaTag: 'Na2B4O7 · HS 2528 / 2840',
+    },
+  },
 };
 
 const NCM_LABELS: Record<string, string> = {
@@ -636,6 +690,16 @@ const NCM_LABELS: Record<string, string> = {
   '2815.12': 'Hidróxido de sodio (soda cáustica) en disolución acuosa (HS 2815.12)',
   '2806.10': 'Cloruro de hidrógeno / ácido clorhídrico HCl (HS 2806.10)',
   '2827.32': 'Cloruro y policloruro de aluminio PAC (HS 2827.32)',
+  '2009.79': 'Jugo de manzana concentrado y demás jugos de manzana > 20 °Brix (HS 2009.79)',
+  '2009.89': 'Jugo concentrado de pera y demás frutas de pepita (HS 2009.89)',
+  '2206.00': 'Sidra, perada y demás bebidas fermentadas de frutas (HS 2206.00)',
+  '2810.00': 'Ácido bórico y óxidos de boro (HS 2810.00)',
+  '2528.00': 'Boratos naturales en bruto y sus concentrados (HS 2528.00)',
+  '2840.19': 'Tetraborato de disodio / bórax refinado hidratado y anhidro (HS 2840.19)',
+  '1202.42': 'Maní sin cáscara confitero / blancheado incluso quebrantado (HS 1202.42)',
+  '1508.10': 'Aceite de maní en bruto (HS 1508.10)',
+  '1508.90': 'Aceite de maní refinado y sus fracciones (HS 1508.90)',
+  '2008.11': 'Maníes tostados, blancheados elaborados y pasta de maní (HS 2008.11)',
 };
 
 const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
@@ -687,6 +751,8 @@ const SIN_DATOS_PRODUCCION_COPY: Record<string, string> = {
     'Las dos plantas electrometalúrgicas argentinas relevadas se encuentran inactivas (EMA en Chimbas paralizada desde fines de 2021; Ferroglobe Mendoza en parada operativa temporal desde febrero 2025 con 50 MVA instalados). Se declara explícitamente sin datos la serie física anual actual y se exhiben las importaciones verificadas UN Comtrade 2023-2025 de ferrosilicio (HS 7202.21) y carburo de calcio (HS 2849.10).',
   'quimica-rio-tercero':
     'No existe serie estadística pública abierta desagregada por planta para producción anual de PAC, cloro-soda, HCl ni H2O2 en Río Tercero (tras el cierre de TDI de PR3 en octubre 2024). Se declara explícitamente sin datos la serie física anual y se presentan los flujos aduaneros verificados UN Comtrade 2023-2025 (HS 2847.00, 2815.12, 2806.10 y 2827.32).',
+  'jugos-alto-valle-aromas':
+    'No existe serie anual estadística pública abierta unificada en toneladas de jugo concentrado 70 °Brix o litros de sidra para el Alto Valle en portales nacionales descargables. Se declaran sin datos las series anuales agregadas y se presentan capacidades verificadas por planta (Jugos S.A., Natural Juice y Pura Frutta) junto con las exportaciones oficiales UN Comtrade 2021-2025 (HS 2009.79, 2009.89 y 2206.00).',
 };
 
 function fmtNum(v: number, decimals = 0): string {

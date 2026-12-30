@@ -730,6 +730,93 @@ const LOGO_SOURCES: Record<string, LogoSourceSpec> = {
     webPages: ['https://www.albaugh.com/'],
     domain: 'albaugh.com',
   },
+  'jugos-sa': {
+    directUrls: ['https://static.wixstatic.com/media/a2f3b8_9f3074bd222048c1aea9f9d507947f6e.png'],
+    webPages: ['https://jugossa.com/', 'https://www.jugos-sa.com.ar/'],
+    domain: 'jugossa.com',
+  },
+  'natural-juice-sa': {
+    webPages: ['https://naturaljuice.com.ar/'],
+    domain: 'naturaljuice.com.ar',
+  },
+  'patagonia-beverage-srl': {
+    webPages: ['https://purafrutta.com/'],
+    domain: 'purafrutta.com',
+  },
+  'saenz-briones-saic': {
+    aliasTo: 'ccu-cicsa-sa',
+    webPages: ['https://www.ccu.com.ar/'],
+    domain: 'ccu.com.ar',
+  },
+  'kleppe-sa': {
+    webPages: ['https://www.kleppe.com.ar/'],
+    domain: 'kleppe.com.ar',
+  },
+  'mono-azul-saciya': {
+    webPages: ['https://www.mazul.com.ar/'],
+    domain: 'mazul.com.ar',
+  },
+  'borax-argentina-sa': {
+    webPages: ['https://www.boraxargentina.com/'],
+    domain: 'boraxargentina.com',
+  },
+  'minera-santa-rita-srl': {
+    webPages: ['https://www.santaritasrl.com/'],
+    domain: 'santaritasrl.com',
+  },
+  'manufacturas-los-andes-sa': {
+    webPages: ['https://www.mandes.com.ar/'],
+    domain: 'mandes.com.ar',
+    aliasTo: 'minera-santa-rita-srl',
+  },
+  'ulex-sa': {
+    webPages: ['https://www.ulex.com.ar/'],
+    domain: 'ulex.com.ar',
+  },
+  'agd-sa': {
+    wikimediaFiles: ['File:Logo AGD.webp'],
+    webPages: ['https://www.agd.com.ar/'],
+    domain: 'agd.com.ar',
+  },
+  'prodeman-sa': {
+    directUrls: ['https://www.prodeman.com/static/resources/main/logo_simplified.e6b05ec023d4.png'],
+    domain: 'prodeman.com',
+  },
+  'oc-bioenergia-sas': {
+    aliasTo: 'prodeman-sa',
+  },
+  'lorenzati-ruetsch-sa': {
+    webPages: ['https://www.lorenzati.com/'],
+    domain: 'lorenzati.com',
+  },
+  'generacion-ticino-biomasa-sa': {
+    aliasTo: 'lorenzati-ruetsch-sa',
+  },
+  'golden-peanut-sa': {
+    webPages: ['https://www.goldenpeanut.com/'],
+    domain: 'goldenpeanut.com',
+  },
+  'olega-sa': {
+    domain: 'olega.com.ar',
+  },
+  'maniagro-sa': {
+    webPages: ['https://www.maniagroargentina.com.ar/'],
+    domain: 'maniagroargentina.com.ar',
+  },
+  'manisel-sa': {
+    webPages: ['https://www.manisel.com.ar/'],
+    domain: 'manisel.com.ar',
+  },
+  'adeco-agropecuaria-sa': {
+    aliasTo: 'l3n-sa',
+  },
+  'pelayo-agronomia-sa': {
+    domain: 'pelayosa.com.ar',
+  },
+  'tostadero-la-orquidea': {
+    webPages: ['https://www.tostaderolaorquidea.com.ar/'],
+    domain: 'tostaderolaorquidea.com.ar',
+  },
 };
 
 async function fetchWithTimeout(url: string, timeoutMs = 12000): Promise<Response> {

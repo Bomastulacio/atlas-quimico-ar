@@ -222,6 +222,27 @@ DEFAULT_ALLOWED_DOMAINS: frozenset[str] = frozenset(
         "www.formosa.gob.ar",
         "www.pr3.com.ar",
         "www.albaugh.com",
+        # Organismos y operadores auditados (Tanda Jugos/Sidra Alto Valle, Boratos/Ácido Bórico y Maní/Cogeneración)
+        "boletinoficial.jujuy.gob.ar",
+        "camaradelmani.org.ar",
+        "jugossa.com",
+        "naturaljuice.com.ar",
+        "purafrutta.com",
+        "www.agd.com.ar",
+        "www.boraxargentina.com",
+        "www.cafi.org.ar",
+        "www.goldenpeanut.com",
+        "www.kleppe.com.ar",
+        "www.lorenzati.com",
+        "www.mandes.com.ar",
+        "www.maniagroargentina.com.ar",
+        "www.manisel.com.ar",
+        "www.mazul.com.ar",
+        "www.prodeman.com",
+        "www.salta.gob.ar",
+        "www.santaritasrl.com",
+        "www.tostaderolaorquidea.com.ar",
+        "www.ulex.com.ar",
     }
 )
 

@@ -323,6 +323,27 @@ const SPECIMEN_SOURCES: Record<string, SpecimenSpec> = {
     sourceLabel: 'Estudio Atlas Químico',
     sourceUrl: 'local://studio/quimica-rio-tercero',
   },
+  'jugos-alto-valle-aromas': {
+    framing: 'photo',
+    alt: 'Sidra de manzana y jugo clarificado de manzana del Alto Valle',
+    wikimediaTitle: 'File:Cider and apple juice.jpg',
+    sourceLabel: 'Wikimedia Commons',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cider_and_apple_juice.jpg',
+  },
+  'boratos-acido-borico': {
+    framing: 'cutout',
+    alt: 'Cristales monoclínicos de bórax, escamas blancas de ácido bórico y mineral fibroso de ulexita',
+    localPath: 'C:/Users/Agostina Verri/.gemini/antigravity/brain/0903737d-e99a-41cf-9bc3-a39ceee46164/boratos_acido_borico_specimen_1798551813776.jpg',
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/boratos-acido-borico',
+  },
+  'mani-aceite-cogeneracion': {
+    framing: 'cutout',
+    alt: 'Vainas de maní con cáscara, granos blancheados, vaso de laboratorio con aceite ámbar de maní y cáscaras secas para biomasa',
+    localPath: 'C:/Users/Agostina Verri/.gemini/antigravity/brain/a8a2edbb-b4b7-4bc0-994b-865b756a2f04/specimen_mani_aceite_cogeneracion_1798551827246.jpg',
+    sourceLabel: 'Estudio Atlas Químico',
+    sourceUrl: 'local://studio/mani-aceite-cogeneracion',
+  },
 };
 
 interface SpecimenEntry {
